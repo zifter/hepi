@@ -4,7 +4,7 @@
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "needs data",
- "verdict": "fails",
+ "verdict": "not proven",
  "evidence": {
   "en": "Tuning",
   "ru": "Данные настройки"
@@ -117,8 +117,8 @@
   "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
  },
  "conclusion": {
-  "en": "The models decide nothing; they are good for display and rough collision checks.",
-  "ru": "Модели ничего не решают; годятся для показа и грубой проверки столкновений."
+  "en": "No pair was decided by a model. Whether they carry a weak signal is open. As a judge they are too weak in any case: even the upper end, 0.69, is below the 0.80 we ask for joins against copies.",
+  "ru": "Ни одну пару модель не решила. Есть ли в них слабый сигнал, неизвестно. Но как судья они слабы в любом случае: даже верхняя граница, 0.69, ниже 0.80, которые мы требуем для стыков против копий."
  },
  "weak": {
   "en": "An error of 0.49 mm on the face and 0.89 mm on the break.",
@@ -131,10 +131,6 @@
  "look": {
   "en": "Nothing to run here yet: the numbers are quoted from our notes.",
   "ru": "Запускать здесь пока нечего: числа взяты из наших записей."
- },
- "verdict_differs": {
-  "en": "By the rule this is not proven: the interval reaches 0.69.",
-  "ru": "По правилу это «не доказано»: интервал доходит до 0.69."
  },
  "needs": {
   "tier": 3,

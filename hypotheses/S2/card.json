@@ -10,8 +10,8 @@
   "ru": "Данные настройки"
  },
  "result": {
-  "en": "error 0.36–0.40 mm, 0.2–0.3 needed",
-  "ru": "ошибка 0.36–0.40 мм, нужно 0.2–0.3"
+  "en": "error 0.66–0.73 mm on broken edges, 0.2–0.3 needed",
+  "ru": "ошибка 0.66–0.73 мм на изломах, нужно 0.2–0.3"
  },
  "observation": {
   "en": "A museum photo often shows six views of a piece.",
@@ -56,8 +56,8 @@
  ],
  "plan": {
   "data": {
-   "en": "42 real scans, rebuilt from six rendered views; 16 touching joins with photographed edges.",
-   "ru": "42 настоящих скана, восстановленных по шести видам; 16 касающихся стыков со снятыми краями."
+   "en": "42 real scans rebuilt from six rendered views; 14 of them are broken pieces with 56 edges. 16 touching joins with photographed edges.",
+   "ru": "42 настоящих скана, восстановленных по шести видам; 14 из них обломки, у них 56 краёв. 16 касающихся стыков со снятыми краями."
   },
   "unit": {
    "en": "scan",
@@ -67,8 +67,8 @@
   "smallest_effect": 0.1,
   "variants": null,
   "power": {
-   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.07 in four cases out of five. The smallest effect that matters to us is 0.1.",
-   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.07 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.1."
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.34 in four cases out of five. The smallest effect that matters to us is 0.1.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.34 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.1."
   }
  },
  "rule": {
@@ -93,33 +93,52 @@
  "rule_written": "later",
  "prereg": null,
  "metrics": {
-  "outline": {
+  "error": {
    "label": {
-    "en": "Error from outlines, mm",
-    "ru": "Ошибка по силуэтам, мм"
+    "en": "Error on broken edges with a depth network, mm",
+    "ru": "Ошибка на изломах с сетью глубины, мм"
    },
-   "value": 0.4,
-   "low": 0.361,
-   "high": 0.429,
+   "value": 0.725,
+   "low": 0.548,
+   "high": 1.024,
+   "compute": {
+    "file": "data.csv",
+    "kind": "median",
+    "column": "error_from_depth_network_mm",
+    "where": {
+     "view": "edge",
+     "piece": "broken"
+    }
+   },
+   "from_table": true
+  },
+  "outline_broken": {
+   "label": {
+    "en": "Error on broken edges from outlines, mm",
+    "ru": "Ошибка на изломах по силуэтам, мм"
+   },
+   "value": 0.66,
+   "low": 0.525,
+   "high": 1.009,
    "compute": {
     "file": "data.csv",
     "kind": "median",
     "column": "error_from_outline_mm",
     "where": {
-     "view": "edge"
+     "view": "edge",
+     "piece": "broken"
     }
    },
-   "shown": "0.40",
-   "rounded": true
+   "shown": "0.66"
   },
-  "error": {
+  "all_edges": {
    "label": {
-    "en": "Error with a depth network, mm",
-    "ru": "Ошибка с сетью глубины, мм"
+    "en": "All edges, depth network, mm",
+    "ru": "Все края, сеть глубины, мм"
    },
    "value": 0.356,
-   "low": 0.3,
-   "high": 0.393,
+   "low": 0.275,
+   "high": 0.431,
    "compute": {
     "file": "data.csv",
     "kind": "median",
@@ -128,22 +147,60 @@
      "view": "edge"
     }
    },
+   "shown": "0.36"
+  },
+  "outline": {
+   "label": {
+    "en": "All edges, outlines, mm",
+    "ru": "Все края, силуэты, мм"
+   },
+   "value": 0.397,
+   "low": 0.342,
+   "high": 0.462,
+   "compute": {
+    "file": "data.csv",
+    "kind": "median",
+    "column": "error_from_outline_mm",
+    "where": {
+     "view": "edge"
+    }
+   },
+   "shown": "0.40"
+  },
+  "complete": {
+   "label": {
+    "en": "Edges of complete tablets, depth network, mm",
+    "ru": "Края целых табличек, сеть глубины, мм"
+   },
+   "value": 0.26,
+   "low": 0.229,
+   "high": 0.313,
+   "compute": {
+    "file": "data.csv",
+    "kind": "median",
+    "column": "error_from_depth_network_mm",
+    "where": {
+     "view": "edge",
+     "piece": "complete"
+    }
+   },
    "from_table": true
   },
   "flat": {
    "label": {
-    "en": "Error of a flat plane, mm",
-    "ru": "Ошибка плоскости, мм"
+    "en": "Broken edges taken as flat, mm",
+    "ru": "Изломы, принятые за плоские, мм"
    },
-   "value": 1.08,
-   "low": 0.97,
-   "high": 1.297,
+   "value": 3.127,
+   "low": 2.032,
+   "high": 4.394,
    "compute": {
     "file": "data.csv",
     "kind": "median",
     "column": "error_of_flat_plane_mm",
     "where": {
-     "view": "edge"
+     "view": "edge",
+     "piece": "broken"
     }
    },
    "from_table": true
@@ -167,28 +224,24 @@
   }
  },
  "rule_note": {
-  "en": "The rule was put into this form later, after the result was known.",
-  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+  "en": "The rule was put into this form later, after the result was known. The first version of this card averaged broken edges with the smooth edges of complete tablets and took the four sides of a scan as independent; corrected on 2026-12-25.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен. Первая версия карточки смешивала изломы с гладкими краями целых табличек и считала четыре стороны одного скана независимыми; исправлено 2026-12-25."
  },
  "conclusion": {
-  "en": "The shape is too coarse for a break.",
-  "ru": "Форма слишком груба для излома."
+  "en": "Too coarse for a break: the error is about 0.7 mm, and 0.3 is needed. On the smooth edges of complete tablets it is good enough, but nothing has to be matched there.",
+  "ru": "Слишком грубо для излома: ошибка около 0.7 мм, а нужно 0.3. На гладких краях целых табличек точности хватает, но там нечего подгонять."
  },
  "weak": {
-  "en": "Only 16 suitable joins, so thickness is open. Not counted again after the scale fix.",
-  "ru": "Лишь 16 подходящих стыков, вопрос о толщине открыт. После исправления масштаба не пересчитано."
+  "en": "One agent judged by eye which scans are broken pieces. Only 16 suitable joins, so thickness is open. Not counted again after the scale fix.",
+  "ru": "Какие сканы обломки, один агент решил на глаз. Лишь 16 подходящих стыков, вопрос о толщине открыт. После исправления масштаба не пересчитано."
  },
  "learned": {
   "en": "Opposite views share one outline: six views are really three.",
   "ru": "У противоположных видов один контур: шесть видов на деле три."
  },
  "look": {
-  "en": "The main number again (error with a depth network, mm), and the same answer from the rule.",
-  "ru": "То же главное число (ошибка с сетью глубины, мм) и тот же ответ правила."
- },
- "verdict_differs": {
-  "en": "The lower end of the interval is 0.300 and the rule asks for more than 0.300, so by the rule this is \"not proven\", by a hair.",
-  "ru": "Нижняя граница интервала 0.300, а правило требует больше 0.300, поэтому по правилу это «не доказано», на самой границе."
+  "en": "The main number again (error on broken edges with a depth network, mm), and the same answer from the rule.",
+  "ru": "То же главное число (ошибка на изломах с сетью глубины, мм) и тот же ответ правила."
  },
  "needs": {
   "tier": 4,
@@ -234,21 +287,24 @@
  "picture": {
   "type": "dist",
   "column": "error_from_depth_network_mm",
-  "kinds": "view",
+  "kinds": "piece",
   "classes": {
-   "face": {
-    "en": "face",
-    "ru": "лицо"
+   "broken": {
+    "en": "broken edge",
+    "ru": "излом"
    },
-   "edge": {
-    "en": "edge",
-    "ru": "край"
+   "complete": {
+    "en": "edge of a complete tablet",
+    "ru": "край целой таблички"
    }
   },
   "xlabel": {
    "en": "error of the rebuilt shape, mm; a break needs 0.3",
    "ru": "ошибка формы, мм; для излома нужно 0.3"
   },
-  "line": 0.3
+  "line": 0.3,
+  "where": {
+   "view": "edge"
+  }
  }
 }

@@ -4,22 +4,22 @@
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
- "verdict": "holds",
+ "verdict": "fails",
  "evidence": {
   "en": "Tuning",
   "ru": "Данные настройки"
  },
  "result": {
-  "en": "0.704 [0.63; 0.77], target 0.80",
-  "ru": "0.704 [0.63; 0.77], цель 0.80"
+  "en": "0.704 [0.63; 0.77]: a real difference, target 0.80 missed",
+  "ru": "0.704 [0.63; 0.77]: различие есть, цель 0.80 не достигнута"
  },
  "observation": {
   "en": "Hard copies carry the same text, so only the clay and the hand can tell them apart.",
   "ru": "У трудных копий тот же текст, поэтому различить их могут только глина и рука."
  },
  "question": {
-  "en": "Does handwriting separate joins from hard copies?",
-  "ru": "Отличает ли почерк стыки от трудных копий?"
+  "en": "Does handwriting separate joins from hard copies well enough to use?",
+  "ru": "Отличает ли почерк стыки от трудных копий достаточно хорошо для дела?"
  },
  "hypothesis": {
   "en": "Writing and an image network separate joins from hard copies well enough to use.",
@@ -30,8 +30,8 @@
   "ru": "0.80 или больше."
  },
  "if_false": {
-  "en": "Below 0.80, or no better than photo conditions.",
-  "ru": "Ниже 0.80 или не лучше условий съёмки."
+  "en": "Below 0.80. A weaker signal may still be there.",
+  "ru": "Ниже 0.80. Более слабый сигнал при этом возможен."
  },
  "h0": {
   "en": "The score stays below 0.80.",
@@ -204,8 +204,8 @@
   "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. Это было условие всего проекта: 0.80, нижняя граница 0.65."
  },
  "conclusion": {
-  "en": "There is a signal, but it misses the level we asked for.",
-  "ru": "Сигнал есть, но до нужного уровня не дотягивает."
+  "en": "The difference is real on these data: 0.704 [0.63; 0.77], better than a coin and better than photo conditions. It is enough for one argument among several. It is not enough to decide a pair or to filter a list: we asked for 0.80, and the whole interval is below that.",
+  "ru": "Различие на этих данных есть: 0.704 [0.63; 0.77], лучше монетки и лучше условий съёмки. Этого хватает для одного довода среди нескольких. Чтобы решить судьбу пары или отсеять список, не хватает: мы требовали 0.80, а весь интервал ниже."
  },
  "weak": {
   "en": "No independent check was made.",
@@ -218,10 +218,6 @@
  "look": {
   "en": "The main number again (writing and network: chance to rank a join above a hard copy), and the same answer from the rule.",
   "ru": "То же главное число (почерк и сеть: шанс поставить стык выше трудной копии) и тот же ответ правила."
- },
- "verdict_differs": {
-  "en": "The log says that a signal is there, which is true. The rule written in advance asked for 0.80, and that was missed.",
-  "ru": "В журнале сказано, что сигнал есть, и это верно. Но записанное заранее правило требовало 0.80, и это не выполнено."
  },
  "needs": {
   "tier": 3,
