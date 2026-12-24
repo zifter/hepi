@@ -86,5 +86,5 @@ The snapshot of tier 1 can be downloaded from Zenodo today. The newer signs and 
 - Merge negative results. Close a pull request only with a reason.
 - After a verdict by a specialist, change the pair's status in the same pull request.
 - Close a draft without news after 30 days, so that the question is free again.
-- Two pull requests often touch the same end of LOG.md. Resolve that conflict yourself instead of sending it back.
+- Log entries are separate files and do not collide. If two pull requests change the same track page, resolve that conflict yourself instead of sending it back.
 - If something private or unlicensed was merged, deleting the file is not enough: the history and all forks keep it. Make the repository private first, then clean up.

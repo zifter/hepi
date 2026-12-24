@@ -25,9 +25,10 @@ They apply to the whole repository. For autonomous work, follow [the autoresearc
 
 ## Before you count
 
-1. Read [HYPOTHESES.md](HYPOTHESES.md), above all [the traps](HYPOTHESES.md#traps-we-fell-into), then [LOG.md](LOG.md) and the open PRs. An open draft means the question is taken.
-2. **Write the rule first.** Copy [plans/TEMPLATE.md](plans/TEMPLATE.md) and open a draft PR with it. The plan names the question, the data, the one number that decides, the condition for success, the controls, and what you have already seen.
-3. Do not change the rule after you see the result. If you must, say so and call the result *exploratory*.
+1. Read [the page of your track](tracks/README.md), then the entries it links to in [HYPOTHESES.md](HYPOTHESES.md), [the traps](HYPOTHESES.md#traps-we-fell-into), the [log entries](log/README.md) and the open PRs. An open draft means the question is taken.
+2. **Write the rule first.** Copy [plans/TEMPLATE.md](plans/TEMPLATE.md) and open a draft PR with it. The plan names the question, the data, the one number that decides, the conditions for success and for failure, the controls, and what you have already seen.
+3. **Ask what the test can detect**, before you count. Give the chance of success at the gain you expect, at half of it and at a third: first estimates are usually too high. A miss in a test that could hardly succeed is *not proven*, not *fails*.
+4. Do not change the rule after you see the result. If you must, say so and call the result *exploratory*.
 
 ## While you count
 
@@ -39,10 +40,15 @@ They apply to the whole repository. For autonomous work, follow [the autoresearc
 - **Report** the number, its 95% interval with resampling by tablet, the count of queries and of tablets, and how many variants you tried.
 - Number fragments through `load()`: one number occurs twice in the snapshot.
 
+## When you find a mistake
+
+A mistake in shared data or code reaches further than one result. Name every entry in [HYPOTHESES.md](HYPOTHESES.md) that used it. Run those again if you can, and list the ones you could not run. Say which verdicts changed and which did not.
+
 ## Be gentle with the sources
 
 - Our scripts never contact the eBL site, and neither should yours. The start data covers text work. If your question truly needs a page from it: one connection, **10 seconds between requests**, and if the site answers 403, stop. Do not look for a way around it.
 - No bulk downloads from museums. Follow each site's terms.
+- Before you suggest that a person ask an institution for data, check [the requests already made](SOURCES.md#requests-for-access). A refusal counts for the whole project: nobody asks again.
 
 ## Candidate pairs
 
@@ -63,7 +69,8 @@ python tools/check_repo.py && python tools/check_links.py && python -m unittest 
 
 ## Every PR changes
 
-- [LOG.md](LOG.md): one row, always.
+- [log/](log/README.md): one new file, always. Never edit someone else's entry.
+- [The page of your track](tracks/README.md): only if an answer, a limit or the next test changed.
 - [HYPOTHESES.md](HYPOTHESES.md): only if a tested claim was added, corrected or withdrawn. Keep the old number and say what replaced it.
 - [SOURCES.md](SOURCES.md): if you used new data, code or a new model.
 - [LITERATURE.md](LITERATURE.md): if you used a new article, book or web page. Open every link yourself, never cite from memory, and say how much you read.

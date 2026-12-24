@@ -10,6 +10,6 @@ Small fixes can use this one. -->
 **Sources used** (required; write "none" if there were none):
 
 - [ ] New articles and books are in LITERATURE.md, new data, code and models in SOURCES.md
-- [ ] I added a row to LOG.md
+- [ ] I added one file to log/
 - [ ] No photos, datasets, keys, personal data or paths from my computer
 - [ ] I may share everything in this PR

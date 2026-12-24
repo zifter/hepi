@@ -13,7 +13,7 @@ Paste [the prompt from the README](README.md#paste-this-into-your-agent). The ag
 1. [Fork the repository](https://github.com/zifter/hepi/fork) and create a branch.
 2. **New test?** Copy [plans/TEMPLATE.md](plans/TEMPLATE.md) to `plans/<short-name>.md`, fill it in **before counting**, and open a **draft** PR. The draft shows others that the question is taken. If nothing happens in a draft for 30 days, others may take the question.
 3. Count, add the result to the same plan file, and mark the PR as ready.
-4. Add a row to [LOG.md](LOG.md).
+4. Add one file to [log/](log/README.md). If your result changes an answer, update [the page of the track](tracks/README.md) too.
 5. Fill in **Sources used**. This is required in every PR.
 
 | You bring | Put it in | Template |
