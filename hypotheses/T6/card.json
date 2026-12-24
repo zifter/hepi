@@ -1,0 +1,198 @@
+{
+ "id": "T6",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "partial",
+ "verdict": "fails",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "right shift 0.35, older method 0.38",
+  "ru": "верный сдвиг 0.35, старый способ 0.38"
+ },
+ "observation": {
+  "en": "If we know where in a composition each piece stands, we know how far apart they are.",
+  "ru": "Если известно, где в произведении стоит каждый кусок, известно и расстояние между ними."
+ },
+ "question": {
+  "en": "Does the place in the composition identify the partner?",
+  "ru": "Указывает ли место в произведении на партнёра?"
+ },
+ "hypothesis": {
+  "en": "Placing both pieces in the composition gives the right line shift more often than the older direct comparison.",
+  "ru": "Если найти место обоих кусков в произведении, верный сдвиг строк выйдет чаще, чем при старом прямом сравнении."
+ },
+ "if_true": {
+  "en": "Clearly more right shifts on the same joins.",
+  "ru": "Заметно больше верных сдвигов на тех же стыках."
+ },
+ "if_false": {
+  "en": "The same or fewer.",
+  "ru": "Столько же или меньше."
+ },
+ "h0": {
+  "en": "Both methods find the right shift equally often.",
+  "ru": "Оба способа находят верный сдвиг одинаково часто."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Any text of this size gives some shift.",
+    "ru": "Любой текст такого размера даёт какой-то сдвиг."
+   },
+   "how": {
+    "en": "Random shifts in the rules about impossible positions.",
+    "ru": "Случайные сдвиги в правилах о невозможных положениях."
+   },
+   "metric": null
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "40 real joins whose line shift an editor has given.",
+   "ru": "40 настоящих стыков, для которых издатель указал сдвиг строк."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain",
+  "smallest_effect": 0.1,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.22 in four cases out of five. The smallest effect that matters to us is 0.1.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.22 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.1."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.1
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "new": {
+   "label": {
+    "en": "New method right",
+    "ru": "Новый способ прав"
+   },
+   "value": 0.35,
+   "low": 0.19,
+   "high": 0.51,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "new_method_right"
+   }
+  },
+  "old": {
+   "label": {
+    "en": "Older method right",
+    "ru": "Старый способ прав"
+   },
+   "value": 0.375,
+   "low": 0.189,
+   "high": 0.548,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "older_method_right"
+   },
+   "shown": "0.38"
+  },
+  "gain": {
+   "label": {
+    "en": "Difference",
+    "ru": "Разница"
+   },
+   "value": -0.025,
+   "low": -0.178,
+   "high": 0.125,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "new_method_right",
+    "over": "older_method_right"
+   },
+   "from_table": true
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "No gain was seen. With 40 joins, a real gain of ten points could have been missed.",
+  "ru": "Прироста не видно. Но на 40 стыках можно было не заметить и настоящий прирост в десять пунктов."
+ },
+ "weak": {
+  "en": "Few joins with a known shift.",
+  "ru": "Мало стыков с известным сдвигом."
+ },
+ "learned": {
+  "en": "A test this small cannot close the question.",
+  "ru": "Такая маленькая проверка вопрос не закрывает."
+ },
+ "look": {
+  "en": "The main number again (difference), and the same answer from the rule.",
+  "ru": "То же главное число (разница) и тот же ответ правила."
+ },
+ "verdict_differs": {
+  "en": "By the rule this is not proven: the interval still allows a gain of ten points or more.",
+  "ru": "По правилу это «не доказано»: интервал допускает и прирост в десять пунктов и больше."
+ },
+ "needs": {
+  "tier": 1,
+  "download_gb": 0,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [
+  {
+   "reason": "weak test",
+   "note": {
+    "en": "Only 40 joins; a gain of ten points would often be missed.",
+    "ru": "Всего 40 стыков; прирост в десять пунктов легко пропустить."
+   },
+   "link": ""
+  }
+ ],
+ "picture": {
+  "type": "forest"
+ }
+}

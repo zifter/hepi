@@ -1,0 +1,208 @@
+{
+ "id": "R8",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "not portable yet",
+ "verdict": "closed",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "about 7% right in the top 1%",
+  "ru": "верны около 7% в самом уверенном 1%"
+ },
+ "observation": {
+  "en": "If readings worked, 68,937 fragments without text could be searched at once.",
+  "ru": "Если бы чтения работали, можно было бы искать сразу по 68 937 обломкам без текста."
+ },
+ "question": {
+  "en": "Can we mass-search fragments that have no text?",
+  "ru": "Можно ли массово искать среди обломков без текста?"
+ },
+ "hypothesis": {
+  "en": "Among the most confident answers at least half would be right.",
+  "ru": "Среди самых уверенных ответов верна была бы хотя бы половина."
+ },
+ "if_true": {
+  "en": "High precision at the top of the list.",
+  "ru": "Высокая точность в начале списка."
+ },
+ "if_false": {
+  "en": "Mostly false pairs even there.",
+  "ru": "Даже там в основном ложные пары."
+ },
+ "h0": {
+  "en": "Confidence does not separate right answers from wrong ones.",
+  "ru": "Уверенность не отличает верные ответы от неверных."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Pieces without any partner get confident answers too.",
+    "ru": "Куски без партнёра тоже получают уверенные ответы."
+   },
+   "how": {
+    "en": "314 pieces with no known partner.",
+    "ru": "314 кусков без известного партнёра."
+   },
+   "metric": null
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "154 pieces with a partner and 314 without; 3.5% assumed to have one.",
+   "ru": "154 куска с партнёром и 314 без; принято, что партнёр есть у 3,5%."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "precision",
+  "smallest_effect": 0.5,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.13 in four cases out of five. The smallest effect that matters to us is 0.5.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.13 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.5."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "precision",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ],
+  "failure": [
+   {
+    "metric": "precision",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.5
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "precision": {
+   "label": {
+    "en": "Right among the top 1%, new reading",
+    "ru": "Верных среди верхнего 1%, новое чтение"
+   },
+   "value": 0.07,
+   "low": 0,
+   "high": 0.18
+  },
+  "precision_site": {
+   "label": {
+    "en": "Right among the top 1%, site reading",
+    "ru": "Верных среди верхнего 1%, чтение сайта"
+   },
+   "value": 0,
+   "low": 0,
+   "high": 0.07,
+   "shown": "0.00"
+  },
+  "first": {
+   "label": {
+    "en": "First answer right, pieces with a partner",
+    "ru": "Первый ответ верен, куски с партнёром"
+   },
+   "value": 0.071,
+   "low": 0.025,
+   "high": 0.129,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "right_new_reading",
+    "where": {
+     "kind": "has a partner"
+    }
+   },
+   "from_table": true
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "The list would be mostly false pairs.",
+  "ru": "Список состоял бы в основном из ложных пар."
+ },
+ "weak": {
+  "en": "The estimate rests on 11 correct answers and was made before the leak was found.",
+  "ru": "Оценка держится на 11 верных ответах и сделана до того, как нашли утечку."
+ },
+ "learned": {
+  "en": "Searching everything needs far better readings than searching one piece.",
+  "ru": "Для поиска по всему нужны намного лучшие чтения, чем для одного куска."
+ },
+ "look": {
+  "en": "Nothing to run here yet: the numbers are quoted from our notes.",
+  "ru": "Запускать здесь пока нечего: числа взяты из наших записей."
+ },
+ "verdict_differs": {
+  "en": "Closed is our decision to stop here. By the rule the result is \"fails\".",
+  "ru": "«Закрыто» значит, что мы решили остановиться. По правилу итог: «не работает»."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1,
+  "gpu": true
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [
+  {
+   "reason": "trap",
+   "note": {
+    "en": "The site also reads photos of pieces that are already glued together.",
+    "ru": "Сайт читает и фото уже склеенных кусков."
+   },
+   "link": "trap-glued"
+  }
+ ],
+ "picture": {
+  "type": "dist",
+  "column": "confidence_new_reading",
+  "kinds": "kind",
+  "classes": {
+   "has a partner": {
+    "en": "has a partner",
+    "ru": "партнёр есть"
+   },
+   "no known partner": {
+    "en": "no known partner",
+    "ru": "партнёр неизвестен"
+   }
+  },
+  "xlabel": {
+   "en": "confidence of the first answer",
+   "ru": "уверенность в первом ответе"
+  },
+  "higher": true
+ }
+}

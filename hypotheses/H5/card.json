@@ -1,0 +1,230 @@
+{
+ "id": "H5",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "partial",
+ "verdict": "fails",
+ "evidence": {
+  "en": "Held-out",
+  "ru": "Отложенные данные"
+ },
+ "result": {
+  "en": "loses 7.0% of joins, limit 5%",
+  "ru": "теряет 7.0% стыков, предел 5%"
+ },
+ "observation": {
+  "en": "The same words written by one hand on one tablet should be equally wide.",
+  "ru": "Одни и те же слова одной рукой на одной табличке должны быть одинаковой ширины."
+ },
+ "question": {
+  "en": "Does the width of identical words filter out copies?",
+  "ru": "Отсеивает ли копии ширина одинаковых слов?"
+ },
+ "hypothesis": {
+  "en": "The width of identical words rejects copies and loses almost no joins.",
+  "ru": "Ширина одинаковых слов отбрасывает копии и почти не теряет стыков."
+ },
+ "if_true": {
+  "en": "At most 5% of joins lost, upper end at most 10%, and more copies rejected than before.",
+  "ru": "Потеряно не больше 5% стыков, верхняя граница не выше 10%, и копий отброшено больше прежнего."
+ },
+ "if_false": {
+  "en": "More joins lost.",
+  "ru": "Стыков теряется больше."
+ },
+ "h0": {
+  "en": "The filter loses more than 5% of true joins.",
+  "ru": "Фильтр теряет больше 5% настоящих стыков."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "It rejects more only because it is stricter.",
+    "ru": "Он отбрасывает больше просто потому, что строже."
+   },
+   "how": {
+    "en": "Compared at an equal loss of joins: 14% against 13%.",
+    "ru": "Сравнение при равной потере стыков: 14% против 13%."
+   },
+   "metric": null
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "100 joins, 134 copies and 304 strangers, held-out half, one run.",
+   "ru": "100 стыков, 134 копии и 304 чужие пары, отложенная половина, один счёт."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "loss",
+  "smallest_effect": 0.05,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.06 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.06 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "loss",
+    "bound": "value",
+    "op": "<=",
+    "value": 0.05
+   },
+   {
+    "metric": "loss",
+    "bound": "ci_high",
+    "op": "<=",
+    "value": 0.1
+   },
+   {
+    "metric": "copies",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "loss",
+    "bound": "value",
+    "op": ">",
+    "value": 0.05
+   },
+   {
+    "metric": "loss",
+    "bound": "ci_high",
+    "op": ">",
+    "value": 0.1
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "loss": {
+   "label": {
+    "en": "True joins rejected",
+    "ru": "Отброшено настоящих стыков"
+   },
+   "value": 0.07,
+   "low": 0.027,
+   "high": 0.117,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "rejected",
+    "where": {
+     "kind": "join"
+    }
+   }
+  },
+  "copies": {
+   "label": {
+    "en": "Copies rejected",
+    "ru": "Отброшено копий"
+   },
+   "value": 0.172,
+   "low": 0.092,
+   "high": 0.266,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "rejected",
+    "where": {
+     "kind": "copy"
+    }
+   }
+  },
+  "strangers": {
+   "label": {
+    "en": "Strangers rejected",
+    "ru": "Отброшено чужих"
+   },
+   "value": 0.158,
+   "low": 0.113,
+   "high": 0.201,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "rejected",
+    "where": {
+     "kind": "stranger"
+    }
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить."
+ },
+ "conclusion": {
+  "en": "It loses too many true joins.",
+  "ru": "Теряет слишком много настоящих стыков."
+ },
+ "weak": {
+  "en": "The same sign pair varies by 15% within one piece, and only 100 of 263 joins could be measured.",
+  "ru": "Одна и та же пара знаков гуляет на 15% внутри одного куска, а измерить удалось лишь 100 стыков из 263."
+ },
+ "learned": {
+  "en": "A filter is judged by what it throws away by mistake.",
+  "ru": "Фильтр судят по тому, что он отбрасывает по ошибке."
+ },
+ "look": {
+  "en": "The main number again (true joins rejected), and the same answer from the rule.",
+  "ru": "То же главное число (отброшено настоящих стыков) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "dist",
+  "column": "width_difference_same_words",
+  "kinds": "kind",
+  "classes": {
+   "join": {
+    "en": "same tablet",
+    "ru": "та же табличка"
+   },
+   "copy": {
+    "en": "copy",
+    "ru": "копия"
+   },
+   "stranger": {
+    "en": "stranger",
+    "ru": "чужие"
+   }
+  },
+  "xlabel": {
+   "en": "difference in width of identical words, rejected to the right of the line",
+   "ru": "разница ширины одинаковых слов, правее черты отброшено"
+  },
+  "line": 2.416
+ }
+}

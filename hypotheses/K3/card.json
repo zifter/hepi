@@ -1,0 +1,232 @@
+{
+ "id": "K3",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "partial",
+ "verdict": "fails",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "strict rule keeps 12.5% of touching joins",
+  "ru": "строгое правило сохраняет 12.5% касающихся стыков"
+ },
+ "observation": {
+  "en": "Editors are convinced when broken lines run on from one piece to the other.",
+  "ru": "Издателей убеждает, когда строки продолжаются с куска на кусок."
+ },
+ "question": {
+  "en": "Can \"the lines continue each other\" be automated?",
+  "ru": "Можно ли автоматизировать «строки продолжают друг друга»?"
+ },
+ "hypothesis": {
+  "en": "A program can check \"the lines continue each other\" and keep the true joins.",
+  "ru": "Программа может проверить, что «строки продолжают друг друга», и не потерять стыков."
+ },
+ "if_true": {
+  "en": "It keeps at least 90% of touching joins and drops most copies.",
+  "ru": "Остаётся не меньше 90% касающихся стыков, копии отсеиваются."
+ },
+ "if_false": {
+  "en": "Many true joins are lost.",
+  "ru": "Много настоящих стыков теряется."
+ },
+ "h0": {
+  "en": "The rule keeps fewer than 90% of true joins.",
+  "ru": "Правило сохраняет меньше 90% стыков."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Copies pass as well.",
+    "ru": "Копии тоже проходят."
+   },
+   "how": {
+    "en": "The same rule on known copies.",
+    "ru": "То же правило на известных копиях."
+   },
+   "metric": "copies"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "450 pairs of each kind; the half not used to choose the rule.",
+   "ru": "По 450 пар каждого вида; половина, по которой правило не выбирали."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "kept",
+  "smallest_effect": 0.1,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.10 in four cases out of five. The smallest effect that matters to us is 0.1.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.10 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.1."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "kept",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.9
+   }
+  ],
+  "failure": [
+   {
+    "metric": "kept",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.9
+   }
+  ],
+  "controls": [
+   {
+    "metric": "copies",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.2
+   }
+  ]
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "kept": {
+   "label": {
+    "en": "Touching joins kept, soft rule",
+    "ru": "Касающихся стыков осталось, мягкое правило"
+   },
+   "value": 0.61,
+   "low": 0.542,
+   "high": 0.682,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "soft_rule_passes",
+    "where": {
+     "kind": "touching join",
+     "half": "1"
+    }
+   },
+   "shown": "61%",
+   "rounded": true
+  },
+  "gap": {
+   "label": {
+    "en": "Joins with a gap kept",
+    "ru": "Стыков с промежутком осталось"
+   },
+   "value": 0.57,
+   "low": 0.491,
+   "high": 0.639,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "soft_rule_passes",
+    "where": {
+     "kind": "join with a gap",
+     "half": "1"
+    }
+   },
+   "shown": "57%",
+   "rounded": true
+  },
+  "copies": {
+   "label": {
+    "en": "Copies that pass",
+    "ru": "Копий прошло"
+   },
+   "value": 0.11,
+   "low": 0.074,
+   "high": 0.158,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "soft_rule_passes",
+    "where": {
+     "kind": "copy",
+     "half": "1"
+    }
+   },
+   "shown": "11%",
+   "rounded": true
+  },
+  "strict": {
+   "label": {
+    "en": "Touching joins kept, strict rule",
+    "ru": "Касающихся стыков осталось, строгое правило"
+   },
+   "value": 0.125,
+   "low": null,
+   "high": null,
+   "shown": "12.5%"
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "Useful as one argument, not as a filter.",
+  "ru": "Полезно как один из доводов, но не как фильтр."
+ },
+ "weak": {
+  "en": "In archival documents stock phrases look like copies, and no known archival joins were at hand.",
+  "ru": "В архивных документах шаблонные фразы похожи на копии, а известных архивных стыков под рукой не было."
+ },
+ "learned": {
+  "en": "What convinces a person is rare: most true joins do not show it.",
+  "ru": "То, что убеждает человека, встречается редко: у большинства стыков этого нет."
+ },
+ "look": {
+  "en": "The main number again (touching joins kept, soft rule), and the same answer from the rule.",
+  "ru": "То же главное число (касающихся стыков осталось, мягкое правило) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 1,
+  "download_gb": 0,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "words",
+  "column": "soft_rule_passes",
+  "by": "kind",
+  "labels": {
+   "1": {
+    "en": "passes",
+    "ru": "проходит"
+   },
+   "0": {
+    "en": "dropped",
+    "ru": "отброшено"
+   }
+  },
+  "where": {
+   "half": "1"
+  }
+ }
+}

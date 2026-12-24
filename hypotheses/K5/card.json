@@ -1,0 +1,174 @@
+{
+ "id": "K5",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "needs data",
+ "verdict": "not proven",
+ "evidence": {
+  "en": "Case work",
+  "ru": "Разбор вручную"
+ },
+ "result": {
+  "en": "handwriting found 2 of 4 joins",
+  "ru": "почерк узнал 2 стыка из 4"
+ },
+ "observation": {
+  "en": "For a real decision people put text, hand, clay and shape together.",
+  "ru": "Для настоящего решения люди складывают текст, руку, глину и форму."
+ },
+ "question": {
+  "en": "Does a full dossier separate joins from hard copies?",
+  "ru": "Отличает ли полное досье стыки от трудных копий?"
+ },
+ "hypothesis": {
+  "en": "A full dossier separates joins from hard copies.",
+  "ru": "Полное досье отличает стыки от трудных копий."
+ },
+ "if_true": {
+  "en": "Most of its parts speak for joins and against copies.",
+  "ru": "Большинство частей говорит за стыки и против копий."
+ },
+ "if_false": {
+  "en": "They speak for both.",
+  "ru": "Они говорят за тех и других."
+ },
+ "h0": {
+  "en": "The dossier speaks for joins no more often than for copies.",
+  "ru": "Досье говорит за стыки не чаще, чем за копии."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The person who judged knew the answers.",
+    "ru": "Судивший знал ответы."
+   },
+   "how": {
+    "en": "Not excluded: the test was not blind.",
+    "ru": "Не исключено: проверка не была слепой."
+   },
+   "metric": "blind"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "4 known joins and 4 hard copies, drawn before measuring.",
+   "ru": "4 известных стыка и 4 трудные копии, выбраны жребием до измерений."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "hand",
+  "smallest_effect": 0.3,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.62 in four cases out of five. The smallest effect that matters to us is 0.3.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.62 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.3."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "hand",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ],
+  "failure": [
+   {
+    "metric": "hand",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.5
+   }
+  ],
+  "controls": [
+   {
+    "metric": "blind",
+    "bound": "value",
+    "op": ">",
+    "value": 0
+   }
+  ]
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "hand": {
+   "label": {
+    "en": "Joins recognised by handwriting (2 of 4)",
+    "ru": "Стыков узнано по почерку (2 из 4)"
+   },
+   "value": 0.5,
+   "low": 0.068,
+   "high": 0.932,
+   "shown": "2 of 4"
+  },
+  "text": {
+   "label": {
+    "en": "Joins that text speaks for (4 of 4)",
+    "ru": "Стыков, за которые говорит текст (4 из 4)"
+   },
+   "value": 1.0,
+   "low": 0.398,
+   "high": 1.0,
+   "shown": "all 4"
+  },
+  "blind": {
+   "label": {
+    "en": "Blind test",
+    "ru": "Слепая проверка"
+   },
+   "value": null,
+   "low": null,
+   "high": null,
+   "not_measured": true
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "Eight pairs cannot prove a method.",
+  "ru": "Восемь пар метод не доказывают."
+ },
+ "weak": {
+  "en": "The test was not blind, and our two write-ups of the handwriting part disagree.",
+  "ru": "Проверка не слепая, а две наши записи о почерке расходятся."
+ },
+ "learned": {
+  "en": "Before a dossier convinces others, it has to pass on pairs with known answers.",
+  "ru": "Прежде чем досье убедит других, оно должно пройти на парах с известным ответом."
+ },
+ "look": {
+  "en": "Nothing to run here yet: the numbers are quoted from our notes.",
+  "ru": "Запускать здесь пока нечего: числа взяты из наших записей."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "It needs museum photos of the eight pairs and a judge who does not know the answers.",
+   "ru": "Нужны музейные фото восьми пар и судья, который не знает ответов."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": []
+}

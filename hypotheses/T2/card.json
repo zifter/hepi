@@ -1,0 +1,221 @@
+{
+ "id": "T2",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-22",
+ "status": "partial",
+ "verdict": "not proven",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "16/28 right, 5/28 false alarms",
+  "ru": "верно 16 из 28, ложных тревог 5 из 28"
+ },
+ "observation": {
+  "en": "In real use the partner is often not in the list at all. An agent that always names somebody is then wrong every time.",
+  "ru": "В настоящей работе партнёра в списке часто просто нет. Агент, который всегда кого-то называет, тогда каждый раз ошибается."
+ },
+ "question": {
+  "en": "Can an agent also say \"no join here\"?",
+  "ru": "Может ли агент сказать «стыка здесь нет»?"
+ },
+ "hypothesis": {
+  "en": "An agent can tell a list that holds the partner from a list that does not.",
+  "ru": "Агент отличает список, где партнёр есть, от списка, где его нет."
+ },
+ "if_true": {
+  "en": "It names the right piece often, and stays silent when the partner is taken out.",
+  "ru": "Он часто называет верный кусок и молчит, когда партнёра убрали."
+ },
+ "if_false": {
+  "en": "It raises false alarms about as often as it finds real partners.",
+  "ru": "Ложных тревог примерно столько же, сколько верных находок."
+ },
+ "h0": {
+  "en": "The stated chance of a join does not depend on whether the partner is in the list.",
+  "ru": "Названная вероятность стыка не зависит от того, есть ли партнёр в списке."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The agent always names something.",
+    "ru": "Агент всегда кого-то называет."
+   },
+   "how": {
+    "en": "The same query without its partner.",
+    "ru": "Тот же запрос без партнёра."
+   },
+   "metric": "false_alarm"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "28 queries of the tuning half, each shown twice.",
+   "ru": "28 запросов из данных настройки, каждый показан дважды."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "false_alarm",
+  "smallest_effect": 0.1,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.22 in four cases out of five. The smallest effect that matters to us is 0.1.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.22 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.1."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "false_alarm",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.1
+   },
+   {
+    "metric": "right",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.3
+   }
+  ],
+  "failure": [
+   {
+    "metric": "false_alarm",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.1
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "right": {
+   "label": {
+    "en": "Right piece named (stated chance 0.5 or more)",
+    "ru": "Назван верный кусок (уверенность от 0.5)"
+   },
+   "value": 0.571,
+   "low": 0.372,
+   "high": 0.755,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "named_right_at_half",
+    "where": {
+     "list": "partner in list"
+    },
+    "interval": "exact"
+   },
+   "shown": "16/28"
+  },
+  "wrong": {
+   "label": {
+    "en": "Wrong piece named",
+    "ru": "Назван неверный кусок"
+   },
+   "value": 0.179,
+   "low": 0.061,
+   "high": 0.369,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "named_wrong_at_half",
+    "where": {
+     "list": "partner in list"
+    },
+    "interval": "exact"
+   },
+   "shown": "5/28"
+  },
+  "false_alarm": {
+   "label": {
+    "en": "False alarms without a partner",
+    "ru": "Ложные тревоги без партнёра"
+   },
+   "value": 0.179,
+   "low": 0.061,
+   "high": 0.369,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "named_any_at_half",
+    "where": {
+     "list": "partner removed"
+    },
+    "interval": "exact"
+   },
+   "shown": "5/28"
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "The idea looks workable, but 28 queries cannot show that false alarms are rare enough.",
+  "ru": "Идея выглядит рабочей, но 28 запросов не показывают, что ложные тревоги достаточно редки."
+ },
+ "weak": {
+  "en": "A very small sample, and the threshold was never tried on held-out data.",
+  "ru": "Очень малая выборка, порог не проверен на отложенных данных."
+ },
+ "learned": {
+  "en": "The hard part of a real search is to say no.",
+  "ru": "В настоящем поиске труднее всего сказать «нет»."
+ },
+ "look": {
+  "en": "The main number again (false alarms without a partner), and the same answer from the rule.",
+  "ru": "То же главное число (ложные тревоги без партнёра) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 1,
+  "download_gb": 0,
+  "memory_gb": 1,
+  "tokens": "56 calls of a large model || 56 вызовов большой модели"
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "dist",
+  "column": "any_join_probability",
+  "kinds": "list",
+  "classes": {
+   "partner in list": {
+    "en": "partner in the list",
+    "ru": "партнёр в списке"
+   },
+   "partner removed": {
+    "en": "partner removed",
+    "ru": "партнёра убрали"
+   }
+  },
+  "xlabel": {
+   "en": "stated chance that a join is there",
+   "ru": "названная вероятность, что стык есть"
+  },
+  "higher": true
+ }
+}

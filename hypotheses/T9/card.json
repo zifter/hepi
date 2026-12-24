@@ -1,0 +1,197 @@
+{
+ "id": "T9",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "partial",
+ "verdict": "not proven",
+ "evidence": {
+  "en": "Fresh check",
+  "ru": "Свежая проверка"
+ },
+ "result": {
+  "en": "3 confirmed, all already known",
+  "ru": "3 подтверждены, все уже известны"
+ },
+ "observation": {
+  "en": "The database holds thousands of pairs that nobody has compared.",
+  "ru": "В базе тысячи пар, которые никто не сравнивал."
+ },
+ "question": {
+  "en": "Does a whole-database search find new joins?",
+  "ru": "Находит ли поиск по всей базе новые стыки?"
+ },
+ "hypothesis": {
+  "en": "The first pairs of a search through the whole database include joins that nobody has recorded.",
+  "ru": "Среди первых пар поиска по всей базе есть стыки, которых никто не записал."
+ },
+ "if_true": {
+  "en": "The site or a specialist confirms pairs that were not known.",
+  "ru": "Сайт или специалист подтверждает неизвестные пары."
+ },
+ "if_false": {
+  "en": "Only known joins are confirmed, or none.",
+  "ru": "Подтверждаются только известные стыки или ни одного."
+ },
+ "h0": {
+  "en": "The list holds no unrecorded join.",
+  "ru": "В списке нет ни одного незаписанного стыка."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The pairs are copies.",
+    "ru": "Пары оказываются копиями."
+   },
+   "how": {
+    "en": "21 pairs were read closely by an agent.",
+    "ru": "21 пару подробно разобрал агент."
+   },
+   "metric": null
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "60 main and 30 further pairs, order fixed before asking the site.",
+   "ru": "60 главных и 30 дополнительных пар, порядок закреплён до обращения к сайту."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "confirmed_main",
+  "smallest_effect": 0.02,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.06 in four cases out of five. The smallest effect that matters to us is 0.02.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.06 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.02."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "new_joins",
+    "bound": "value",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "confirmed_main",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.02
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "confirmed": {
+   "label": {
+    "en": "Confirmed by the site, all 90",
+    "ru": "Подтверждено сайтом, все 90"
+   },
+   "value": 0.033,
+   "low": 0.007,
+   "high": 0.094,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "confirmed_by_site",
+    "interval": "exact"
+   },
+   "shown": "3"
+  },
+  "confirmed_main": {
+   "label": {
+    "en": "Confirmed, main 60",
+    "ru": "Подтверждено, главные 60"
+   },
+   "value": 0.017,
+   "low": 0.0,
+   "high": 0.089,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "confirmed_by_site",
+    "where": {
+     "list": "main 60"
+    },
+    "interval": "exact"
+   },
+   "shown": "one was"
+  },
+  "new_joins": {
+   "label": {
+    "en": "Joins that were not known before",
+    "ru": "Ранее неизвестные стыки"
+   },
+   "value": 0,
+   "low": null,
+   "high": null,
+   "shown": "all three"
+  }
+ },
+ "rule_note": {
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить."
+ },
+ "conclusion": {
+  "en": "The search finds real joins, but every confirmed one was known.",
+  "ru": "Поиск находит настоящие стыки, но все подтверждённые были известны."
+ },
+ "weak": {
+  "en": "A pair the site does not list may still be a join.",
+  "ru": "Пара, которой нет на сайте, всё же может быть стыком."
+ },
+ "learned": {
+  "en": "The site can confirm only what scholars already know. New joins need a person.",
+  "ru": "Сайт подтверждает лишь то, что учёные уже знают. Для новых стыков нужен человек."
+ },
+ "look": {
+  "en": "The main number again (confirmed, main 60), and the same answer from the rule.",
+  "ru": "То же главное число (подтверждено, главные 60) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 1,
+  "download_gb": 0,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "words",
+  "column": "confirmed_by_site",
+  "by": "list",
+  "labels": {
+   "1": {
+    "en": "joined on the site",
+    "ru": "соединены на сайте"
+   },
+   "0": {
+    "en": "not listed there",
+    "ru": "на сайте нет"
+   }
+  }
+ }
+}

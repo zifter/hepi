@@ -1,0 +1,215 @@
+{
+ "id": "C4",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "partial",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Held-out",
+  "ru": "Отложенные данные"
+ },
+ "result": {
+  "en": "0.715, scanner noise 0.523",
+  "ru": "0.715, шум сканера 0.523"
+ },
+ "observation": {
+  "en": "A 3D scan holds the relief without light and colour.",
+  "ru": "В 3D-скане есть рельеф без света и цвета."
+ },
+ "question": {
+  "en": "Does 3D surface relief identify a tablet?",
+  "ru": "Узнаётся ли табличка по 3D-рельефу поверхности?"
+ },
+ "hypothesis": {
+  "en": "The fine relief of the front recognises the back of the same tablet.",
+  "ru": "Мелкий рельеф лица узнаёт оборот той же таблички."
+ },
+ "if_true": {
+  "en": "The own back is nearer than others, and scanner noise does not do the same.",
+  "ru": "Свой оборот ближе чужих, а шум сканера так не умеет."
+ },
+ "if_false": {
+  "en": "No nearer than chance, or the scanner explains it.",
+  "ru": "Не ближе случайного, или всё объясняет сканер."
+ },
+ "h0": {
+  "en": "The own back is no nearer than chance.",
+  "ru": "Свой оборот не ближе случайного."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Both sides come from one scan.",
+    "ru": "Обе стороны с одного скана."
+   },
+   "how": {
+    "en": "Scanner noise only.",
+    "ru": "Только шум сканера."
+   },
+   "metric": "gain"
+  },
+  {
+   "what": {
+    "en": "Tablets with close numbers were kept alike.",
+    "ru": "Таблички с близкими номерами хранились одинаково."
+   },
+   "how": {
+    "en": "Compared only with close museum numbers: 0.686.",
+    "ru": "Сравнение только с близкими номерами: 0.686."
+   },
+   "metric": "close_numbers"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "152 comparisons of front and back, held-out part.",
+   "ru": "152 сравнения лица и оборота, отложенная часть."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "score",
+  "smallest_effect": 0.05,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.06 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.06 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "score",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ],
+  "failure": [
+   {
+    "metric": "score",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.55
+   }
+  ],
+  "controls": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ]
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "score": {
+   "label": {
+    "en": "Other backs that are farther than the own one",
+    "ru": "Доля чужих оборотов, которые дальше своего"
+   },
+   "value": 0.715,
+   "low": 0.67,
+   "high": 0.76,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "relief_back_closer_than_share_of_others"
+   }
+  },
+  "noise": {
+   "label": {
+    "en": "The same from scanner noise",
+    "ru": "То же по шуму сканера"
+   },
+   "value": 0.523,
+   "low": 0.48,
+   "high": 0.57,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "scanner_noise_back_closer"
+   }
+  },
+  "gain": {
+   "label": {
+    "en": "Relief minus noise",
+    "ru": "Рельеф минус шум"
+   },
+   "value": 0.191,
+   "low": 0.141,
+   "high": 0.246,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "relief_back_closer_than_share_of_others",
+    "over": "scanner_noise_back_closer"
+   },
+   "from_table": true
+  },
+  "close_numbers": {
+   "label": {
+    "en": "Tablets with close numbers only",
+    "ru": "Только таблички с близкими номерами"
+   },
+   "value": 0.686,
+   "low": 0.64,
+   "high": 0.73
+  }
+ },
+ "rule_note": {
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить."
+ },
+ "conclusion": {
+  "en": "A weak yes, for one intact model.",
+  "ru": "Слабое «да», для одной целой модели."
+ },
+ "weak": {
+  "en": "Never tested on separated pieces of one tablet: the archives hold only one such pair.",
+  "ru": "На разбросанных кусках одной таблички не проверено: в архивах есть лишь одна такая пара."
+ },
+ "learned": {
+  "en": "Relief without light keeps more of the clay than a photo does.",
+  "ru": "Рельеф без света хранит о глине больше, чем фото."
+ },
+ "look": {
+  "en": "The main number again (other backs that are farther than the own one), and the same answer from the rule.",
+  "ru": "То же главное число (доля чужих оборотов, которые дальше своего) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 4,
+  "download_gb": 35,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  },
+  {
+   "text": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, CC BY-SA 4.0",
+   "url": "https://doi.org/10.11588/data/IE8CCN"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "forest"
+ }
+}

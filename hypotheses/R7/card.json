@@ -1,0 +1,229 @@
+{
+ "id": "R7",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "partial",
+ "verdict": "closed",
+ "evidence": {
+  "en": "Fresh check",
+  "ru": "Свежая проверка"
+ },
+ "result": {
+  "en": "+0.135, then 0.000 without the leak",
+  "ru": "+0.135, затем 0.000 без утечки"
+ },
+ "observation": {
+  "en": "The rare-sign classifier helped to find copies (R6).",
+  "ru": "Классификатор редких знаков помог находить копии (R6)."
+ },
+ "question": {
+  "en": "Does the same classifier help find joins?",
+  "ru": "Помогает ли он же находить стыки?"
+ },
+ "hypothesis": {
+  "en": "The same reading finds more joins than the site reading.",
+  "ru": "То же чтение находит больше стыков, чем чтение сайта."
+ },
+ "if_true": {
+  "en": "A gain also where the partner cannot be seen in the photo.",
+  "ru": "Прирост есть и там, где партнёра на фото не видно."
+ },
+ "if_false": {
+  "en": "A gain only on photos of pieces already glued together.",
+  "ru": "Прирост только на фото уже склеенных кусков."
+ },
+ "h0": {
+  "en": "Without a visible partner, nothing changes.",
+  "ru": "Если партнёра не видно, ничего не меняется."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The partner is in the same photo.",
+    "ru": "Партнёр снят на том же фото."
+   },
+   "how": {
+    "en": "96 queries that share no sign triple with the target.",
+    "ru": "96 запросов без общих троек с целью."
+   },
+   "metric": "gain_strict"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "208 queries from 154 tablets.",
+   "ru": "208 запросов со 154 табличек."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain",
+  "smallest_effect": 0.05,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.08 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.08 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": "<=",
+    "value": 0
+   }
+  ],
+  "controls": [
+   {
+    "metric": "gain_strict",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ]
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "gain": {
+   "label": {
+    "en": "Gain, first ten",
+    "ru": "Прирост, первые 10"
+   },
+   "value": 0.135,
+   "low": 0.079,
+   "high": 0.192,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_new_reading",
+    "over": "rank_site_reading",
+    "top": 10
+   }
+  },
+  "gain_strict": {
+   "label": {
+    "en": "Gain without a visible partner, exact scoring",
+    "ru": "Прирост, когда партнёра не видно, точный счёт"
+   },
+   "value": 0,
+   "low": -0.052,
+   "high": 0.052,
+   "compute": {
+    "file": "data-exact.csv",
+    "kind": "top_gain",
+    "column": "rank_new_reading",
+    "over": "rank_site_reading",
+    "top": 10,
+    "where": {
+     "shares_a_sign_triple_with_target": "0"
+    }
+   }
+  },
+  "glued": {
+   "label": {
+    "en": "Gain on glued photos, exact scoring",
+    "ru": "Прирост на фото склеенных кусков, точный счёт"
+   },
+   "value": 0.262,
+   "low": 0.186,
+   "high": 0.345,
+   "compute": {
+    "file": "data-exact.csv",
+    "kind": "top_gain",
+    "column": "rank_new_reading",
+    "over": "rank_site_reading",
+    "top": 10,
+    "where": {
+     "glued_photo": "1"
+    }
+   }
+  },
+  "ordinary": {
+   "label": {
+    "en": "Gain on ordinary photos, exact scoring",
+    "ru": "Прирост на обычных фото, точный счёт"
+   },
+   "value": -0.015,
+   "low": -0.088,
+   "high": 0.056,
+   "compute": {
+    "file": "data-exact.csv",
+    "kind": "top_gain",
+    "column": "rank_new_reading",
+    "over": "rank_site_reading",
+    "top": 10,
+    "where": {
+     "single_photo": "1"
+    }
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить."
+ },
+ "conclusion": {
+  "en": "The gain came from photos that already showed the partner.",
+  "ru": "Прирост дали фото, на которых партнёр уже был виден."
+ },
+ "weak": {
+  "en": "The filters against the leak were chosen after scoring.",
+  "ru": "Отсев против утечки выбран после счёта."
+ },
+ "learned": {
+  "en": "The answer can hide in the picture. A written condition does not protect from a leak nobody thought of.",
+  "ru": "Ответ может прятаться в снимке. Записанное условие не спасает от утечки, о которой никто не подумал."
+ },
+ "look": {
+  "en": "The main number again (gain, first ten), and the same answer from the rule.",
+  "ru": "То же главное число (прирост, первые 10) и тот же ответ правила."
+ },
+ "verdict_differs": {
+  "en": "Closed is our decision to stop here. By the rule the result is \"not proven\".",
+  "ru": "«Закрыто» значит, что мы решили остановиться. По правилу итог: «не доказано»."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1,
+  "gpu": true
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  },
+  {
+   "text": "Sign detector and photos, Zenodo 17395154, CC BY 4.0",
+   "url": "https://zenodo.org/records/17395154"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "forest"
+ }
+}

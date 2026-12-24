@@ -1,0 +1,162 @@
+{
+ "id": "P3",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "needs data",
+ "verdict": "closed",
+ "evidence": {
+  "en": "Case work",
+  "ru": "Разбор вручную"
+ },
+ "result": {
+  "en": "all four rejected",
+  "ru": "все четыре отклонены"
+ },
+ "observation": {
+  "en": "Four pairs from our lists looked convincing at first.",
+  "ru": "Четыре пары из наших списков сначала выглядели убедительно."
+ },
+ "question": {
+  "en": "Four promising pairs",
+  "ru": "Четыре многообещающие пары"
+ },
+ "hypothesis": {
+  "en": "At least one of these four pairs is a join.",
+  "ru": "Хотя бы одна из четырёх пар: стык."
+ },
+ "if_true": {
+  "en": "Bodies, edges, columns and lines agree.",
+  "ru": "Тела, края, колонки и строки согласуются."
+ },
+ "if_false": {
+  "en": "One of them contradicts.",
+  "ru": "Что-то одно противоречит."
+ },
+ "h0": {
+  "en": "None of the four is a join.",
+  "ru": "Ни одна из четырёх не стык."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "They are copies.",
+    "ru": "Это копии."
+   },
+   "how": {
+    "en": "Lines compared one by one.",
+    "ru": "Строки сравнены одна за другой."
+   },
+   "metric": null
+  },
+  {
+   "what": {
+    "en": "Text continues by chance.",
+    "ru": "Текст продолжается случайно."
+   },
+   "how": {
+    "en": "Bodies, edges and column numbers.",
+    "ru": "Тела, края и номера колонок."
+   },
+   "metric": null
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "Four pairs, studied one by one.",
+   "ru": "Четыре пары, разобранные по одной."
+  },
+  "unit": {
+   "en": "pair",
+   "ru": "пара"
+  },
+  "measure": "joins",
+  "smallest_effect": 1,
+  "variants": 1,
+  "power": {
+   "en": "Case work: each pair is decided by a contradiction, not by statistics.",
+   "ru": "Разбор случаев: каждую пару решает противоречие, а не статистика."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "joins",
+    "bound": "value",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "joins",
+    "bound": "value",
+    "op": "<=",
+    "value": 0
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "joins": {
+   "label": {
+    "en": "Joins among the four",
+    "ru": "Стыков среди четырёх"
+   },
+   "value": 0,
+   "low": null,
+   "high": null,
+   "shown": "All four"
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "All four were rejected, each for its own reason.",
+  "ru": "Все четыре отвергнуты, каждая по своей причине."
+ },
+ "weak": {
+  "en": "For one pair the overlap of the bodies was computed once.",
+  "ru": "Для одной пары перекрытие тел считали один раз."
+ },
+ "learned": {
+  "en": "Check bodies, edges and columns first, and only then the writing.",
+  "ru": "Сначала проверяйте тела, края и колонки, и только потом письмо."
+ },
+ "look": {
+  "en": "Nothing to run here yet: the numbers are quoted from our notes.",
+  "ru": "Запускать здесь пока нечего: числа взяты из наших записей."
+ },
+ "verdict_differs": {
+  "en": "Closed is our decision to stop here. By the rule the result is \"fails\".",
+  "ru": "«Закрыто» значит, что мы решили остановиться. По правилу итог: «не работает»."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The pairs are not named, and the photos belong to museums.",
+   "ru": "Пары не названы, а фото принадлежат музеям."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": []
+}

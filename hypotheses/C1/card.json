@@ -1,0 +1,210 @@
+{
+ "id": "C1",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "partial",
+ "verdict": "fails",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "nothing added; joins can differ in colour",
+  "ru": "ничего не добавил, у стыков цвет бывает разным"
+ },
+ "observation": {
+  "en": "Clay of one tablet may have one colour.",
+  "ru": "У глины одной таблички может быть один цвет."
+ },
+ "question": {
+  "en": "Does clay colour help?",
+  "ru": "Помогает ли цвет глины?"
+ },
+ "hypothesis": {
+  "en": "Clay colour adds to what writing and photo conditions tell.",
+  "ru": "Цвет глины добавляет к почерку и условиям съёмки."
+ },
+ "if_true": {
+  "en": "A gain when colour is added.",
+  "ru": "Прирост при добавлении цвета."
+ },
+ "if_false": {
+  "en": "No gain.",
+  "ru": "Прироста нет."
+ },
+ "h0": {
+  "en": "Colour adds nothing.",
+  "ru": "Цвет ничего не добавляет."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Light differs from photo to photo.",
+    "ru": "Свет на снимках разный."
+   },
+   "how": {
+    "en": "Colours corrected by the colour chart in the photo.",
+    "ru": "Цвета поправлены по цветовой шкале на снимке."
+   },
+   "metric": null
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "124 joins (102 groups) and 98 copies (91 groups).",
+   "ru": "124 стыка (102 группы) и 98 копий (91 группа)."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain",
+  "smallest_effect": 0.05,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.01 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.01 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "gain": {
+   "label": {
+    "en": "What colour adds",
+    "ru": "Сколько добавляет цвет"
+   },
+   "value": -0.004,
+   "low": -0.009,
+   "high": 0.001,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc_gain",
+    "column": "photo_writing_and_colour",
+    "positive": "join",
+    "negative": "copy",
+    "over": "photo_and_writing"
+   },
+   "from_table": true
+  },
+  "without": {
+   "label": {
+    "en": "Gain of writing over photo conditions",
+    "ru": "Прирост почерка к условиям съёмки"
+   },
+   "value": 0.1,
+   "low": 0.024,
+   "high": 0.164,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc_gain",
+    "column": "photo_and_writing",
+    "positive": "join",
+    "negative": "copy",
+    "over": "photo_conditions"
+   }
+  },
+  "with_colour": {
+   "label": {
+    "en": "The same with colour",
+    "ru": "То же с цветом"
+   },
+   "value": 0.096,
+   "low": 0.021,
+   "high": 0.161,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc_gain",
+    "column": "photo_writing_and_colour",
+    "positive": "join",
+    "negative": "copy",
+    "over": "photo_conditions"
+   }
+  },
+  "break_colour": {
+   "label": {
+    "en": "Colour of the break alone, hard copies",
+    "ru": "Один цвет излома, трудные копии"
+   },
+   "value": 0.51,
+   "low": null,
+   "high": null
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "Nothing added. A different colour does not speak against a join either.",
+  "ru": "Ничего не добавляет. И другой цвет не довод против стыка."
+ },
+ "weak": {
+  "en": "An early gain on 24 joins probably came from photo conditions.",
+  "ru": "Ранний прирост на 24 стыках, вероятно, дала съёмка."
+ },
+ "learned": {
+  "en": "Neighbouring pieces of one published tablet are black, grey and reddish: they lay in different soil.",
+  "ru": "Соседние куски одной изданной таблички чёрные, серые и рыжеватые: они лежали в разной земле."
+ },
+ "look": {
+  "en": "The main number again (what colour adds), and the same answer from the rule.",
+  "ru": "То же главное число (сколько добавляет цвет) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [
+  {
+   "reason": "trap",
+   "note": {
+    "en": "Counted before the error in the photo scale was fixed.",
+    "ru": "Посчитано до исправления ошибки в масштабе фото."
+   },
+   "link": "trap-scale"
+  }
+ ],
+ "picture": {
+  "type": "forest"
+ }
+}

@@ -1,0 +1,263 @@
+{
+ "id": "R1",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "partial",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "top-10 0.146, wrong reading 0.009",
+  "ru": "первые 10: 0.146, с чужим чтением 0.009"
+ },
+ "observation": {
+  "en": "68,937 fragments have only a photo. The eBL site reads signs from photos by machine.",
+  "ru": "У 68 937 обломков есть только фото. Сайт eBL читает знаки с фото автоматически."
+ },
+ "question": {
+  "en": "Can we search with automatic sign readings from photos?",
+  "ru": "Можно ли искать по автоматическому чтению фото?"
+ },
+ "hypothesis": {
+  "en": "A machine reading of a photo is enough to find the partner more often than chance.",
+  "ru": "Машинного чтения фото хватает, чтобы находить партнёра чаще случайного."
+ },
+ "if_true": {
+  "en": "The right reading finds partners, the reading of another tablet does not.",
+  "ru": "Верное чтение находит партнёров, чтение чужой таблички нет."
+ },
+ "if_false": {
+  "en": "Both find equally little.",
+  "ru": "Оба находят одинаково мало."
+ },
+ "h0": {
+  "en": "The right reading finds partners no more often than a wrong one.",
+  "ru": "Верное чтение находит партнёра не чаще чужого."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The partner is in the same photo.",
+    "ru": "Партнёр снят на том же фото."
+   },
+   "how": {
+    "en": "Queries that share even one sign triple with the target were removed.",
+    "ru": "Убраны запросы, у которых с целью есть хоть одна общая тройка знаков."
+   },
+   "metric": "gain_strict"
+  },
+  {
+   "what": {
+    "en": "Long texts attract everything.",
+    "ru": "Длинные тексты притягивают всё подряд."
+   },
+   "how": {
+    "en": "The reading of another tablet.",
+    "ru": "Чтение чужой таблички."
+   },
+   "metric": "wrong"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "282 queries from 245 tablets, 219 after the strict filter.",
+   "ru": "282 запроса с 245 табличек, 219 после строгого отсева."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain_strict",
+  "smallest_effect": 0.05,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.07 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.07 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain_strict",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain_strict",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": [
+   {
+    "metric": "wrong",
+    "bound": "value",
+    "op": "<",
+    "value": 0.05
+   }
+  ]
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "right": {
+   "label": {
+    "en": "Site reading, first ten",
+    "ru": "Чтение сайта, первые 10"
+   },
+   "value": 0.202,
+   "low": 0.153,
+   "high": 0.254,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_site_reading",
+    "top": 10
+   }
+  },
+  "text": {
+   "label": {
+    "en": "Real text, first ten",
+    "ru": "Настоящий текст, первые 10"
+   },
+   "value": 0.585,
+   "low": 0.527,
+   "high": 0.645,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_real_text",
+    "top": 10
+   }
+  },
+  "wrong": {
+   "label": {
+    "en": "Reading of another tablet",
+    "ru": "Чтение чужой таблички"
+   },
+   "value": 0.007,
+   "low": 0.0,
+   "high": 0.018,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_wrong_reading",
+    "top": 10
+   }
+  },
+  "right_strict": {
+   "label": {
+    "en": "Site reading, no shared triple",
+    "ru": "Чтение сайта, без общих троек"
+   },
+   "value": 0.146,
+   "low": 0.1,
+   "high": 0.197,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_site_reading",
+    "top": 10,
+    "where": {
+     "shares_a_sign_triple_with_target": "0"
+    }
+   }
+  },
+  "gain_strict": {
+   "label": {
+    "en": "Right minus wrong reading, no shared triple",
+    "ru": "Верное чтение минус чужое, без общих троек"
+   },
+   "value": 0.137,
+   "low": 0.088,
+   "high": 0.19,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_site_reading",
+    "over": "rank_wrong_reading",
+    "top": 10,
+    "where": {
+     "shares_a_sign_triple_with_target": "0"
+    }
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "It works, weakly: about a quarter of what real text gives.",
+  "ru": "Работает, но слабо: примерно четверть того, что даёт настоящий текст."
+ },
+ "weak": {
+  "en": "Only 22% of sign triples are read correctly, and our own rule of usefulness (half of the text result) was missed.",
+  "ru": "Верно прочитано лишь 22% троек знаков, и наше условие пользы (половина результата по тексту) не выполнено."
+ },
+ "learned": {
+  "en": "A weak reading still carries some signal, and the photo itself can hold the answer.",
+  "ru": "Даже слабое чтение несёт сигнал, а само фото может содержать ответ."
+ },
+ "look": {
+  "en": "The main number again (right minus wrong reading, no shared triple), and the same answer from the rule.",
+  "ru": "То же главное число (верное чтение минус чужое, без общих троек) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [
+  {
+   "reason": "trap",
+   "note": {
+    "en": "The site also reads photos of pieces that are already glued together.",
+    "ru": "Сайт читает и фото уже склеенных кусков."
+   },
+   "link": "trap-glued"
+  }
+ ],
+ "picture": {
+  "type": "curve",
+  "columns": {
+   "rank_real_text": {
+    "en": "real text",
+    "ru": "настоящий текст"
+   },
+   "rank_site_reading": {
+    "en": "site reading",
+    "ru": "чтение сайта"
+   },
+   "rank_wrong_reading": {
+    "en": "wrong reading",
+    "ru": "чужое чтение"
+   }
+  }
+ }
+}

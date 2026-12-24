@@ -1,0 +1,220 @@
+{
+ "id": "H1",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "partial",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "0.694 [0.62; 0.76]",
+  "ru": "0.694 [0.62; 0.76]"
+ },
+ "observation": {
+  "en": "One scribe wrote one tablet, so both pieces should show the same hand and letter size.",
+  "ru": "Табличку писал один писец, поэтому у кусков должны совпадать рука и размер знаков."
+ },
+ "question": {
+  "en": "Do letter size and handwriting separate joins from ordinary copies?",
+  "ru": "Отличают ли размер букв и почерк стыки от обычных копий?"
+ },
+ "hypothesis": {
+  "en": "Letter size and handwriting separate joins from ordinary copies better than photo conditions do.",
+  "ru": "Размер знаков и почерк отличают стыки от обычных копий лучше, чем условия съёмки."
+ },
+ "if_true": {
+  "en": "Writing adds something to photo conditions.",
+  "ru": "Почерк добавляет что-то к условиям съёмки."
+ },
+ "if_false": {
+  "en": "Everything comes from the photo.",
+  "ru": "Всё объясняется съёмкой."
+ },
+ "h0": {
+  "en": "Writing adds nothing to photo conditions.",
+  "ru": "Почерк ничего не добавляет к условиям съёмки."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Pieces of one tablet are photographed alike.",
+    "ru": "Куски одной таблички сняты одинаково."
+   },
+   "how": {
+    "en": "A score from photo conditions alone, and the gain over it.",
+    "ru": "Оценка по одним условиям съёмки и прирост к ней."
+   },
+   "metric": "gain"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "124 joins (102 groups) and 98 copies (91 groups).",
+   "ru": "124 стыка (102 группы) и 98 копий (91 группа)."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain",
+  "smallest_effect": 0.05,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.09 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.09 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "writing",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "writing": {
+   "label": {
+    "en": "Writing: chance to rank a join above a copy",
+    "ru": "Почерк: шанс поставить стык выше копии"
+   },
+   "value": 0.694,
+   "low": 0.62,
+   "high": 0.76,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "writing",
+    "positive": "join",
+    "negative": "copy"
+   }
+  },
+  "photo": {
+   "label": {
+    "en": "Photo conditions alone",
+    "ru": "Одни условия съёмки"
+   },
+   "value": 0.612,
+   "low": 0.542,
+   "high": 0.684,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "photo_conditions",
+    "positive": "join",
+    "negative": "copy"
+   }
+  },
+  "gain": {
+   "label": {
+    "en": "What writing adds to photo conditions",
+    "ru": "Сколько почерк добавляет к условиям съёмки"
+   },
+   "value": 0.1,
+   "low": 0.035,
+   "high": 0.167,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc_gain",
+    "column": "photo_and_writing",
+    "positive": "join",
+    "negative": "copy",
+    "over": "photo_conditions"
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "A weak but real signal, on data used for tuning.",
+  "ru": "Слабый, но настоящий сигнал, на данных настройки."
+ },
+ "weak": {
+  "en": "These copies were chosen by shared text, so text alone separates them far better (0.970).",
+  "ru": "Эти копии отобраны по общему тексту, и один текст отличает их намного лучше (0.970)."
+ },
+ "learned": {
+  "en": "Every sign from a photo has to beat the photo itself.",
+  "ru": "Любой признак с фото должен превзойти саму съёмку."
+ },
+ "look": {
+  "en": "The main number again (what writing adds to photo conditions), and the same answer from the rule.",
+  "ru": "То же главное число (сколько почерк добавляет к условиям съёмки) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [
+  {
+   "reason": "trap",
+   "note": {
+    "en": "Counted before the error in the photo scale was fixed.",
+    "ru": "Посчитано до исправления ошибки в масштабе фото."
+   },
+   "link": "trap-scale"
+  }
+ ],
+ "picture": {
+  "type": "dist",
+  "column": "writing",
+  "kinds": "kind",
+  "classes": {
+   "join": {
+    "en": "same tablet",
+    "ru": "та же табличка"
+   },
+   "copy": {
+    "en": "copy",
+    "ru": "копия"
+   }
+  },
+  "xlabel": {
+   "en": "difference between the two pieces, smaller is more alike",
+   "ru": "различие двух кусков, меньше значит похожее"
+  }
+ }
+}

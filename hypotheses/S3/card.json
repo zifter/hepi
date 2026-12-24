@@ -1,0 +1,254 @@
+{
+ "id": "S3",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "partial",
+ "verdict": "not proven",
+ "evidence": {
+  "en": "Simulation",
+  "ru": "Моделирование"
+ },
+ "result": {
+  "en": "0.904 at 0.3 mm error",
+  "ru": "0.904 при ошибке 0.3 мм"
+ },
+ "observation": {
+  "en": "A real break is a surface that fits only its other half.",
+  "ru": "Настоящий излом подходит только к своей второй половине."
+ },
+ "question": {
+  "en": "Would a precise scan settle a break?",
+  "ru": "Решил бы вопрос излома точный скан?"
+ },
+ "hypothesis": {
+  "en": "A scan with an error of 0.3 mm tells a true break from a false one.",
+  "ru": "Скан с ошибкой 0.3 мм отличает верный излом от ложного."
+ },
+ "if_true": {
+  "en": "Almost all true breaks fit better, also on real broken pieces.",
+  "ru": "Почти все верные изломы подходят лучше, в том числе на настоящих обломках."
+ },
+ "if_false": {
+  "en": "False breaks fit as well.",
+  "ru": "Ложные подходят не хуже."
+ },
+ "h0": {
+  "en": "At 0.3 mm the fit tells nothing.",
+  "ru": "При 0.3 мм подгонка ничего не говорит."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The outline alone is enough.",
+    "ru": "Хватает и одного контура."
+   },
+   "how": {
+    "en": "Outlines from six photos: 0.561.",
+    "ru": "Контуры с шести фото: 0.561."
+   },
+   "metric": "outline"
+  },
+  {
+   "what": {
+    "en": "Computer cracks are simpler than real ones.",
+    "ru": "Трещины в компьютере проще настоящих."
+   },
+   "how": {
+    "en": "No real broken pairs were tried.",
+    "ru": "На настоящих обломках не проверено."
+   },
+   "metric": "real"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "168 true and 504 false virtual breaks that share 12 mm.",
+   "ru": "168 верных и 504 ложных искусственных излома с общим краем 12 мм."
+  },
+  "unit": {
+   "en": "scan",
+   "ru": "скан"
+  },
+  "measure": "at_03",
+  "smallest_effect": 0.05,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.03 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.03 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "at_03",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.8
+   }
+  ],
+  "failure": [
+   {
+    "metric": "at_03",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.8
+   }
+  ],
+  "controls": [
+   {
+    "metric": "real",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ]
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "perfect": {
+   "label": {
+    "en": "Perfect scan",
+    "ru": "Идеальный скан"
+   },
+   "value": 1.0,
+   "low": 1.0,
+   "high": 1.0,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "perfect_3d",
+    "positive": "true break",
+    "negative": "false, similar size"
+   },
+   "shown": "1.000"
+  },
+  "at_03": {
+   "label": {
+    "en": "Error 0.3 mm",
+    "ru": "Ошибка 0.3 мм"
+   },
+   "value": 0.904,
+   "low": 0.881,
+   "high": 0.925,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "err_0.3mm",
+    "positive": "true break",
+    "negative": "false, similar size"
+   }
+  },
+  "at_05": {
+   "label": {
+    "en": "Error 0.5 mm",
+    "ru": "Ошибка 0.5 мм"
+   },
+   "value": 0.739,
+   "low": 0.687,
+   "high": 0.783,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "err_0.5mm",
+    "positive": "true break",
+    "negative": "false, similar size"
+   }
+  },
+  "at_08": {
+   "label": {
+    "en": "Error 0.8 mm",
+    "ru": "Ошибка 0.8 мм"
+   },
+   "value": 0.605,
+   "low": 0.543,
+   "high": 0.66,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "err_0.8mm",
+    "positive": "true break",
+    "negative": "false, similar size"
+   },
+   "from_table": true
+  },
+  "outline": {
+   "label": {
+    "en": "Outlines only",
+    "ru": "Только контуры"
+   },
+   "value": 0.561,
+   "low": 0.506,
+   "high": 0.613,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "six_photo_outlines",
+    "positive": "true break",
+    "negative": "false, similar size"
+   }
+  },
+  "real": {
+   "label": {
+    "en": "Real broken pieces",
+    "ru": "Настоящие обломки"
+   },
+   "value": null,
+   "low": null,
+   "high": null,
+   "not_measured": true
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "Promising, but only in a computer.",
+  "ru": "Обещающе, но только в компьютере."
+ },
+ "weak": {
+  "en": "The crack model is simple, so the numbers are too high.",
+  "ru": "Модель трещины проста, числа завышены."
+ },
+ "learned": {
+  "en": "0.3 mm is the target for a scan. At 0.8 mm the break no longer helps.",
+  "ru": "Цель для скана: 0.3 мм. При 0.8 мм излом уже не помогает."
+ },
+ "look": {
+  "en": "The main number again (error 0.3 mm), and the same answer from the rule.",
+  "ru": "То же главное число (ошибка 0.3 мм) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 4,
+  "download_gb": 10.6,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  },
+  {
+   "text": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, CC BY-SA 4.0",
+   "url": "https://doi.org/10.11588/data/IE8CCN"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "forest"
+ }
+}

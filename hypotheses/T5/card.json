@@ -1,0 +1,216 @@
+{
+ "id": "T5",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "partial",
+ "verdict": "not proven",
+ "evidence": {
+  "en": "Tuning, then held-out side number",
+  "ru": "Настройка, затем побочное число на отложенных"
+ },
+ "result": {
+  "en": "+0.050 on tuning, +0.046 held-out",
+  "ru": "+0.050 на настройке, +0.046 на отложенных"
+ },
+ "observation": {
+  "en": "A true pair should look good from both sides. A piece with a common text looks good to everybody.",
+  "ru": "Настоящая пара должна выглядеть хорошо с обеих сторон. Кусок с частым текстом хорош для всех."
+ },
+ "question": {
+  "en": "Does it help if two pieces rank each other highly?",
+  "ru": "Помогает ли взаимное высокое место двух кусков?"
+ },
+ "hypothesis": {
+  "en": "Asking whether the query is also a good result for the candidate brings more partners into the first ten.",
+  "ru": "Если спросить и обратное, хорош ли запрос для кандидата, в первую десятку попадёт больше партнёров."
+ },
+ "if_true": {
+  "en": "A gain on queries that were never used to choose the feature.",
+  "ru": "Прирост на запросах, по которым признак не выбирали."
+ },
+ "if_false": {
+  "en": "A gain only on the old queries.",
+  "ru": "Прирост только на старых запросах."
+ },
+ "h0": {
+  "en": "Reciprocity adds nothing on new queries.",
+  "ru": "На новых запросах взаимность ничего не добавляет."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The feature was chosen on the same queries.",
+    "ru": "Признак выбран на тех же запросах."
+   },
+   "how": {
+    "en": "Newly added queries counted apart.",
+    "ru": "Новые запросы посчитаны отдельно."
+   },
+   "metric": "gain_new"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "324 queries of the tuning half; 347 held-out queries as a side number.",
+   "ru": "324 запроса из данных настройки; 347 отложенных как побочное число."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain_dev",
+  "smallest_effect": 0.05,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.05 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.05 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain_dev",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain_dev",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": [
+   {
+    "metric": "gain_new",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ]
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "gain_dev": {
+   "label": {
+    "en": "Gain, tuning data, first ten",
+    "ru": "Прирост на данных настройки, первые 10"
+   },
+   "value": 0.05,
+   "low": 0.018,
+   "high": 0.083,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": [
+     "reciprocal_1",
+     "reciprocal_2",
+     "reciprocal_3"
+    ],
+    "over": [
+     "baseline_1",
+     "baseline_2",
+     "baseline_3"
+    ],
+    "top": 10
+   }
+  },
+  "gain_new": {
+   "label": {
+    "en": "Gain, new queries only",
+    "ru": "Прирост только на новых запросах"
+   },
+   "value": 0.021,
+   "low": -0.009,
+   "high": 0.056,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": [
+     "reciprocal_1",
+     "reciprocal_2",
+     "reciprocal_3"
+    ],
+    "over": [
+     "baseline_1",
+     "baseline_2",
+     "baseline_3"
+    ],
+    "top": 10,
+    "where": {
+     "query_was_used_before": "0"
+    }
+   }
+  },
+  "gain_heldout": {
+   "label": {
+    "en": "Gain, held-out half (side number)",
+    "ru": "Прирост на отложенных данных (побочное число)"
+   },
+   "value": 0.046,
+   "low": 0.011,
+   "high": 0.082,
+   "compute": {
+    "file": "T7/data.csv",
+    "kind": "top_gain",
+    "column": "rank_reciprocal",
+    "over": "rank_baseline",
+    "top": 10
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known. The held-out number was named a side number in advance.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен. Число на отложенных данных заранее названо побочным."
+ },
+ "conclusion": {
+  "en": "Probably useful, not proven as a claim of its own.",
+  "ru": "Вероятно, полезно, но отдельно не доказано."
+ },
+ "weak": {
+  "en": "On the held-out half the gain comes from touching joins, not from joins with a gap.",
+  "ru": "На отложенных данных прирост дают касающиеся стыки, а не стыки с промежутком."
+ },
+ "learned": {
+  "en": "Choosing on the data that you then count makes a gain look twice as big.",
+  "ru": "Если выбирать на тех же данных, где считаешь, прирост кажется вдвое больше."
+ },
+ "look": {
+  "en": "The main number again (gain, tuning data, first ten), and the same answer from the rule.",
+  "ru": "То же главное число (прирост на данных настройки, первые 10) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 1,
+  "download_gb": 0,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The held-out part comes out of the full run of T7. The tuning part needs an older script that is not published.",
+   "ru": "Отложенная часть получается при полном прогоне T7. Для части на данных настройки нужен старый скрипт, он не выложен."
+  }
+ },
+ "code": [
+  "src/final.py"
+ ],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "forest"
+ }
+}
