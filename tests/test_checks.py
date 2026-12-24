@@ -13,6 +13,7 @@ class Repo(unittest.TestCase):
         self.assertTrue(check_repo.problems("a.png", b"\x89PNG\0\xff"))
         self.assertTrue(check_repo.problems("a.csv", b"1," * 200_000))
         self.assertFalse(check_repo.problems("a.csv", b"1,2\n"))
+        self.assertFalse(check_repo.problems("a.bib", b"@misc{a,\n  title = {b}\n}\n"))
 
     def test_drawings_and_page(self):
         svg = b"<svg xmlns='http://www.w3.org/2000/svg'><a href='#x'/></svg>"

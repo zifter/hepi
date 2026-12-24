@@ -1,4 +1,4 @@
-"""Search by shared sign sequences (TF-IDF). Variants are compared on dev; the best one is scored on test."""
+"""Search by shared sign sequences (TF-IDF, Sparck Jones 1972). Variants are compared on dev; the best one is scored on test."""
 
 import collections, json, math
 from common import JOBS, RESULTS, WORK, load, ngrams

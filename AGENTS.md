@@ -73,7 +73,7 @@ python tools/check_repo.py && python tools/check_links.py && python -m unittest 
 - [The page of your track](tracks/README.md): only if an answer, a limit or the next test changed.
 - [HYPOTHESES.md](HYPOTHESES.md): only if a tested claim was added, corrected or withdrawn. Keep the old number and say what replaced it.
 - [SOURCES.md](SOURCES.md): if you used new data, code or a new model.
-- [LITERATURE.md](LITERATURE.md): if you used a new article, book or web page. Open every link yourself, never cite from memory, and say how much you read.
+- [LITERATURE.md](LITERATURE.md): if you used a new article, book or web page. Open every link yourself, never cite from memory, and say how much you read. Add the same work to [literature.bib](literature.bib).
 
 Every PR text has a filled-in **Sources used** section.
 

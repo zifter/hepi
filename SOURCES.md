@@ -49,7 +49,7 @@ There are **no tablet photos** in this tier. The museums own them, and we may no
 | `ob-signs` Old Babylonian signs, [Zenodo 18335468](https://zenodo.org/records/18335468) | G. R. Smidt, A. Goddeeris, G. Olivier, K. De Graef, H. Hameeuw, E. Verwimp | 1.5 GB | CC BY 4.0 | `9252f452eb9dc2a543d8ef87024d3229` (images) |
 | `detector` trained sign detector, 173 classes, [Zenodo 17395154](https://zenodo.org/records/17395154) | W. Che | 541 MB | CC BY 4.0 | `7045408f60bfd54d20880cececf75e25` |
 
-**Not offered by our script:** *Sign Detection for Cuneiform Tablets*, [Zenodo 10693601](https://zenodo.org/records/10693601), Y. Cobanoglu, L. Sáenz, E. Jiménez, 10.9 GB. **The record names no licence.** Without one you may not pass on the files, the weights or anything made from them. Do not add any of it to a PR.
+**Not offered by our script:** *Sign Detection for Cuneiform Tablets*, [Zenodo 10693601](https://zenodo.org/records/10693601), Y. Cobanoglu, L. Sáenz, E. Jiménez, 10.9 GB. **The record names no licence.** Without one you may not pass on the files, the weights or anything made from them. Do not add any of it to a PR. The same holds for [Zenodo 10693501](https://zenodo.org/records/10693501), trained weights from the same authors: no licence given, and we did not use them.
 
 ## Tier 4: 3d
 
@@ -60,7 +60,7 @@ There are **no tablet photos** in this tier. The museums own them, and we may no
 | `heicubeda-info` and `heicubeda-views` | H. Mara | 40 MB and 10.6 GB | CC BY-SA 4.0 | in the record |
 | `--parts N`: 3D models, part C of HeiCuBeDa | H. Mara | see below | CC BY-SA 4.0 | see below |
 
-*HeiCuBeDa Hilprecht, Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection*, version 2.0, [doi:10.11588/data/IE8CCN](https://doi.org/10.11588/data/IE8CCN). The whole dataset is 584 GB. Part C is 323 GB in 20 archives. For a first test take part 2, the smallest: `python src/fetch.py 3d --parts 2`. We used 14 parts, 168 GB with the side views, and that was enough for C4.
+*HeiCuBeDa Hilprecht, Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection*, version 2.0, [doi:10.11588/data/IE8CCN](https://doi.org/10.11588/data/IE8CCN). The whole dataset is 584 GB. Part C is 323 GB in 20 archives. The licence was read on 2026-12-25 from the heiDATA record of version 2. For a first test take part 2, the smallest: `python src/fetch.py 3d --parts 2`. We used 14 parts, 168 GB with the side views, and that was enough for C4.
 
 | Part | GB | md5 | Part | GB | md5 |
 | ---: | ---: | --- | ---: | ---: | --- |
@@ -74,6 +74,56 @@ There are **no tablet photos** in this tier. The museums own them, and we may no
 | 8 | 26.8 | `7b9532ef5c3f77eaffdafedd8e33fbae` | 18 | 17.2 | `f10475d7a88aa26506acca82b044f2ba` |
 | 9 | 34.7 | `42f5f61a2d33f093e230708a1687bab4` | 19 | 14.9 | `78c81c352256a7fa955f1110dfbe7e6e` |
 | 10 | 27.1 | `611b9d886649711873e83f4c3cf7f018` | 20 | 9.0 | `9d9484a6e9f527606fab3031ca80fa7a` |
+
+## Datasets we know of but did not use
+
+| Dataset | Authors | Licence | Why it is here |
+| --- | --- | --- | --- |
+| Older filtered readings, [Zenodo 17858172](https://zenodo.org/records/17858172) | B. Mak | CC BY 4.0 | replaced by `readings-filtered` above |
+| MaiCuBeDa Hilprecht, [doi:10.11588/data/QSNIQ2](https://doi.org/10.11588/data/QSNIQ2), 9.3 GB, and MaiCuBeDa HT, [doi:10.11588/data/8TCR5C](https://doi.org/10.11588/data/8TCR5C), 1.4 GB ([paper](LITERATURE.md#homburg2025mainz)) | T. Homburg, L. Ahlborn, K.-C. Bruhn, H. Mara | CC BY-SA 4.0 | labelled signs on 3D renderings |
+| Turtle for HeiCuBeDa, [Zenodo 4611086](https://zenodo.org/records/4611086) | T. Homburg, H. Mara | CC BY 4.0 | HeiCuBeDa data in Turtle format |
+| [SumTablets](https://huggingface.co/datasets/colesimmons/SumTablets) ([paper](LITERATURE.md#simmons2024sumtablets)) | C. Simmons, R. Diehl Martinez, D. Jurafsky | CC BY 4.0 | transliterations of Sumerian tablets |
+| RePAIR, [Zenodo 15800029](https://zenodo.org/records/15800029) ([paper](LITERATURE.md#tsesmelis2024assembling)) | T. Tsesmelis and others | **its own terms**, which you must accept first | broken frescoes, a test for joining by shape |
+
+## Code and models
+
+Nothing here is copied into this repository. "Not published" means that the test ran on our own computer and its script is not here yet. The works behind the models are in [LITERATURE.md](LITERATURE.md#methods-used-without-a-citation).
+
+### Models
+
+| Model | Authors | Licence | Used for |
+| --- | --- | --- | --- |
+| `detector`, [Zenodo 17395154](https://zenodo.org/records/17395154), see tier 3 | W. Che | CC BY 4.0 | finding signs on photos: [R3](HYPOTHESES.md#r3), handwriting. Not published |
+| [vit_small_patch14_dinov2.lvd142m](https://huggingface.co/timm/vit_small_patch14_dinov2.lvd142m) | Meta AI, packed by timm | Apache-2.0 | handwriting and clay: [H3](HYPOTHESES.md#h3), [H4](HYPOTHESES.md#h4), [C2](HYPOTHESES.md#c2). Not published |
+| [deit3_small_patch16_224.fb_in22k_ft_in1k](https://huggingface.co/timm/deit3_small_patch16_224.fb_in22k_ft_in1k) | Meta AI, packed by timm | Apache-2.0 | start of the rare-sign classifier: [R6](HYPOTHESES.md#r6). Our trained version learned from `sign-images`, which is **non-commercial**. Not published |
+| [Depth-Anything-V2-Small-hf](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf) | Depth Anything team | Apache-2.0 | depth from a photo: [S2](HYPOTHESES.md#s2). Not published |
+| [Depth-Anything-V2-Large-hf](https://huggingface.co/depth-anything/Depth-Anything-V2-Large-hf) | Depth Anything team | **CC BY-NC 4.0** | only to compare with the small one |
+| Claude Opus, through [Claude Code](https://claude.com/claude-code) | Anthropic | terms of the service, no weights | reading the shortlist: [agent.py](src/agent.py), [stress.py](src/stress.py) |
+| [cuneiform-stoicheia](https://huggingface.co/Ericu950/cuneiform-stoicheia), [code](https://github.com/ericu9500/cuneiform-stoicheia) | Ericu950 | **CC BY-NC-SA 4.0**, code MIT | restores signs. Studied, never run |
+| [hitit-cuneiform-ocr](https://huggingface.co/savastakan/hitit-cuneiform-ocr) | savastakan | Apache-2.0 | reads Hittite. Studied, never run |
+
+### Code by others
+
+The published search needs only numpy, scipy and scikit-learn ([requirements.txt](requirements.txt)). The rest was read, or used in tests that are not published.
+
+| Code | Licence | What we took from it |
+| --- | --- | --- |
+| [cuneiform-ocr](https://github.com/ElectronicBabylonianLiterature/cuneiform-ocr), eBL | **no licence given** | how the detector works and how signs are grouped into lines. **Copy nothing from it** |
+| [cuneiform-ocr-data](https://github.com/ElectronicBabylonianLiterature/cuneiform-ocr-data), eBL | **no licence given** | a table of sign names and numbers, read in the tests from R3 on. **Do not add the table to a PR** |
+| [ngram-matcher](https://github.com/ElectronicBabylonianLiterature/ngram-matcher), eBL | **no licence given** | the idea of a measure of shared sign sequences. We wrote our own |
+| [signs-classification](https://github.com/ElectronicBabylonianLiterature/signs-classification), eBL | **no licence given** | an example of a sign classifier. We wrote our own |
+| [transliterated-fragments](https://github.com/ElectronicBabylonianLiterature/transliterated-fragments), eBL | MIT | how the text snapshot was exported |
+| [ebl-api](https://github.com/ElectronicBabylonianLiterature/ebl-api), eBL | MIT | the format of the records |
+| [mmdetection](https://github.com/open-mmlab/mmdetection), OpenMMLab | Apache-2.0 | the format of the detector weights |
+| [GigaMesh](https://gigamesh.eu/) | not checked | nothing directly: the HeiCuBeDa scans were prepared with it |
+| [midrash_bob](https://github.com/TAU-CH/midrash_bob) | MIT | nothing yet: code of [Bag of Bags](LITERATURE.md#gogawale2026bags) |
+| [structure-from-sherds](https://github.com/SeongJong-Yoo/structure-from-sherds) | MIT | nothing: code of [Structure-from-Sherds++](LITERATURE.md#yoo2025structure) |
+| [wisepanda](https://github.com/zhujinchi/wisepanda) | Apache-2.0, stated only in the README | nothing: code for [bamboo slips](LITERATURE.md#zhu2025rejoining) |
+| [PairingNet](https://github.com/zhourixin/PairingNet) | **no licence given** | nothing: code of [PairingNet](LITERATURE.md#zhou2023pairingnet) |
+| [Atrahasis](https://github.com/DigitalPasts/Atrahasis) | **no licence given** | nothing: code for [restoring Babylonian texts](LITERATURE.md#fetaya2020restoration) |
+| [ithaca](https://github.com/google-deepmind/ithaca), [predictingthepast](https://github.com/google-deepmind/predictingthepast) | Apache-2.0 | nothing: code of [Ithaca](LITERATURE.md#assael2022restoring) and [Aeneas](LITERATURE.md#assael2025contextualizing) |
+| [whales2human](https://github.com/DenisSergeevitch/whales2human) | MIT | how a public research repository for agents can work |
+| [demolab](https://github.com/google-gemini/demolab) | Apache-2.0 | rules for the drawings and the page. No files copied |
 
 ## Requests for access
 

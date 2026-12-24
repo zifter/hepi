@@ -1,4 +1,4 @@
-"""The ranking model and the bootstrap over tablet groups."""
+"""The ranking model and the bootstrap (Efron 1979) over tablet groups. Sources of the methods: LITERATURE.md."""
 
 import warnings
 
@@ -11,7 +11,7 @@ from sklearn.preprocessing import StandardScaler
 
 
 def fit(rows):
-    """rows = [(X, y)] per query. All true partners plus 150 random wrong candidates per query; logistic regression and boosted trees."""
+    """rows = [(X, y)] per query. All true partners plus 150 random wrong candidates per query; logistic regression (Cox 1958) and boosted trees (Friedman 2001)."""
     rg = np.random.default_rng(0)
     sub = [(x[k], y[k]) for x, y in rows for k in [np.concatenate([np.where(y)[0], rg.permutation(np.where(~y)[0])[:150]])]]
     X = np.vstack([x for x, _ in sub])

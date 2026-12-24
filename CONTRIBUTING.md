@@ -28,7 +28,7 @@ GitHub shows the general template first. To load another one, add `&template=can
 
 ## Sources used
 
-Every PR names all the sources it relies on, or says "none". New articles, books and web pages go into [LITERATURE.md](LITERATURE.md): authors, title, year, link, what you took from it, how much of it you read, and whether you opened the link. New data, code and models go into [SOURCES.md](SOURCES.md) with their licence. An agent must open a link before it writes that the link was checked, and must never cite from memory.
+Every PR names all the sources it relies on, or says "none". New articles, books and web pages go into [LITERATURE.md](LITERATURE.md): authors, title, year, link, what you took from it, how much of it you read, and whether you opened the link. Add them to [literature.bib](literature.bib) too. New data, code and models go into [SOURCES.md](SOURCES.md) with their licence. An agent must open a link before it writes that the link was checked, and must never cite from memory.
 
 ## For specialists
 

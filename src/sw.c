@@ -1,4 +1,4 @@
-// Local alignment of two lines of signs. A sign is s (ABZ number) and b (reading without its index). s=-1 is a gap (lost or unreadable).
+// Local alignment (Smith and Waterman 1981) of two lines of signs. A sign is s (ABZ number) and b (reading without its index). s=-1 is a gap (lost or unreadable).
 // A match scores the rarity of the sign; a gap costs next to nothing. Returns the score and the ends of the matching span.
 #include <string.h>
 #define M 120
