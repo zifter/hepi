@@ -65,7 +65,7 @@
   },
   "measure": "loss",
   "smallest_effect": 0.05,
-  "variants": 1,
+  "variants": null,
   "power": {
    "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.07 in four cases out of five. The smallest effect that matters to us is 0.05.",
    "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.07 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
@@ -179,6 +179,14 @@
   }
  ],
  "review": [
+  {
+   "reason": "weak test",
+   "note": {
+    "en": "The verdict rests on the middle value: the interval, 3.6% to 14.1%, still includes the allowed 5%.",
+    "ru": "Вывод держится на среднем значении: в интервал от 3,6% до 14,1% допустимые 5% ещё входят."
+   },
+   "link": ""
+  },
   {
    "reason": "trap",
    "note": {

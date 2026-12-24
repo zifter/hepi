@@ -65,7 +65,7 @@
   },
   "measure": "gain",
   "smallest_effect": 0.05,
-  "variants": 1,
+  "variants": null,
   "power": {
    "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.06 in four cases out of five. The smallest effect that matters to us is 0.05.",
    "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.06 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."

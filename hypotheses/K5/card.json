@@ -65,7 +65,7 @@
   },
   "measure": "hand",
   "smallest_effect": 0.3,
-  "variants": 1,
+  "variants": null,
   "power": {
    "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.62 in four cases out of five. The smallest effect that matters to us is 0.3.",
    "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.62 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.3."

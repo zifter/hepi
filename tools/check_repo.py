@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.dont_write_bytecode = True
-import cards
+import build_site, cards
 MAX = 300_000  # bytes per file
 TEXT = {".md", ".py", ".c", ".csv", ".txt", ".toml", ".yml", ".yaml", ".json"}
 NAMES = {"LICENSE", ".gitignore"}
@@ -100,6 +100,9 @@ if __name__ == "__main__":
             bad += 1
     for x in cards.all_problems():
         print(x)
+        bad += 1
+    if not build_site.OUT.is_file() or build_site.OUT.read_text(encoding="utf8") != build_site.text():
+        print("docs/cards.js is out of date: run python tools/build_site.py")
         bad += 1
     print(n, "files checked,", bad, "problems")
     sys.exit(bool(bad))

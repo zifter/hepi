@@ -76,7 +76,7 @@
   },
   "measure": "joins",
   "smallest_effect": 1,
-  "variants": 1,
+  "variants": null,
   "power": {
    "en": "Case work: each pair is decided by a contradiction, not by statistics.",
    "ru": "Разбор случаев: каждую пару решает противоречие, а не статистика."

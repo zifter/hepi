@@ -65,7 +65,7 @@
   },
   "measure": "proven",
   "smallest_effect": 1,
-  "variants": 1,
+  "variants": null,
   "power": {
    "en": "Case work: a specialist, photos of the edges or a 3D scan decide.",
    "ru": "Разбор случаев: решают специалист, фото краёв или 3D-скан."

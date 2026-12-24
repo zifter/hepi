@@ -128,6 +128,11 @@ def stale(card, i, done, today=None):
         if last["result"] == "mismatch":
             out.append(("mismatch", {"en": "The last check gave other numbers.", "ru": "Последняя проверка дала другие числа."}, ""))
     out += [(r["reason"], r["note"], r.get("link", "")) for r in card.get("review", [])]
+    d = detectable(card)
+    if d and d > card["plan"]["smallest_effect"] and verdict(card) == "not proven" and not any(r[0] == "weak test" for r in out):
+        en = f"The interval is wide: this test finds an effect of {d:.2f} in 4 cases of 5, and {card['plan']['smallest_effect']} would matter."
+        ru = f"Интервал широк: такая проверка находит эффект {d:.2f} в 4 случаях из 5, а важен уже {card['plan']['smallest_effect']}."
+        out.append(("weak test", {"en": en, "ru": ru}, ""))
     if not done:
         out.append(("never", {"en": "Nobody has recounted it here.", "ru": "Здесь ещё никто не пересчитывал."}, ""))
     elif today and (today - date.fromisoformat(last["date"])).days > OLD_AFTER:

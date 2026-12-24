@@ -146,14 +146,58 @@ svg text.m{fill:var(--muted)}svg text.a{fill:var(--accent);font-weight:700}
 .tracks .st{font-weight:700}.tracks .has .st,.tracks .running .st{color:var(--accent)}
 
 /* hypotheses */
-.strip{display:flex;gap:3px;height:42px;margin:0 0 20px}
-.strip i{flex:1;background:var(--clay2);opacity:.45;transition:opacity .2s var(--ease)}
-.strip i.k{background:var(--accent);opacity:1}
-table{width:100%;border-collapse:collapse;margin-top:22px}
-th{text-align:left;font-size:var(--sm);color:var(--muted);font-weight:600}
-th,td{padding:12px 18px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
-td:first-child{font-weight:700;width:4em}td:nth-child(2){width:38%}td:last-child,td:nth-child(4){font-size:var(--sm)}
-td:last-child{font-weight:700;white-space:nowrap}
+.mach{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;margin-bottom:32px}
+.filters{display:flex;flex-wrap:wrap;gap:14px 20px;margin-bottom:16px}
+.filters label{display:grid;gap:4px;font-size:var(--sm);color:var(--muted)}
+.filters select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:8px;min-height:44px;padding:0 10px;max-width:100%}
+#cards{list-style:none}
+#cards>li{border-top:1px solid var(--line)}#cards>li:last-child{border-bottom:1px solid var(--line)}
+#cards h3{font-weight:400}
+.hhead,#cards h3 button{display:grid;grid-template-columns:3em minmax(0,1.25fr) minmax(0,1fr) 8.5em 13em;gap:4px 24px;text-align:left;width:100%;align-items:baseline}
+.hhead{margin-top:20px;padding-bottom:8px}
+#cards h3 button{padding:14px 0;line-height:1.45}
+#cards h3 button:hover .q{color:var(--accent)}
+#cards .id,#cards .v{font-weight:700}#cards .q{font-weight:650}
+#cards [aria-expanded=true] .q,#cards [aria-expanded=true] .id{color:var(--accent)}
+.card{padding:20px 0 44px 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px clamp(28px,5vw,72px)}
+.card h4{font-size:var(--body);font-weight:700;margin:0 0 10px;line-height:1.35}
+.card section{padding:0;margin:0;max-width:none}.card .wide{grid-column:1/-1}
+.card p+p{margin-top:10px}
+.cmd{display:grid;gap:8px;margin:12px 0}
+.cmd div{display:flex;align-items:stretch;border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.cmd code{flex:1;min-width:0;padding:11px 14px;font:var(--sm)/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.cmd button{padding:0 16px;font-size:var(--sm);font-weight:650;border-left:1px solid var(--line);min-width:8em}.cmd button:hover{color:var(--accent)}
+.chain{list-style:none}
+.chain li{display:grid;grid-template-columns:12em minmax(0,1fr) 9em;gap:4px 24px;padding:12px 0;border-top:1px solid var(--line)}
+.chain b{font-weight:700}.chain .by{font-size:var(--sm);color:var(--muted);text-align:right}.chain .by.s{color:var(--accent);font-weight:650}
+.chain p+p{margin-top:6px}
+.fig{margin:0}.fig figcaption{margin-top:14px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;font-size:var(--sm);margin-bottom:12px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+.c0{background:var(--accent)}.c1{background:var(--edge)}.c2{background:var(--clay2)}.c3{background:var(--clay)}
+.frow{padding:9px 0}.frow .t{display:flex;justify-content:space-between;gap:16px;font-size:var(--sm);line-height:1.4}.frow .t span:last-child{white-space:nowrap}
+.frow.main .t{font-weight:700}
+.axis{position:relative;height:18px;margin-top:3px}
+.axis::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:1px solid var(--line)}
+.axis i{position:absolute;top:7px;height:5px;background:var(--clay2)}.main .axis i{background:var(--accent);opacity:.45}
+.axis u{position:absolute;top:0;height:18px;border-left:2px solid var(--ink)}
+.axis b{position:absolute;top:4px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--edge)}.main .axis b{background:var(--accent)}
+.hist{padding:6px 0 10px}.hist .bars{display:flex;align-items:flex-end;gap:2px;height:64px;border-bottom:1px solid var(--edge);position:relative}
+.hist .bars i{flex:1}.hist .bars u{position:absolute;top:0;bottom:0;border-left:2px dashed var(--ink)}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:var(--sm);color:var(--muted)}
+.stack{padding:7px 0;font-size:var(--sm)}.stack div{display:flex;height:22px;gap:2px;margin-top:3px}.stack i{min-width:2px}
+.curve{display:block;width:100%;height:220px;overflow:visible}.curve path{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.curve line{stroke:var(--line);vector-effect:non-scaling-stroke}
+.s0{stroke:var(--accent)}.s1{stroke:var(--edge)}.s2{stroke:var(--edge);stroke-dasharray:7 5}.s3{stroke:var(--clay2)}
+.key svg{width:26px;height:10px;margin-right:7px}.key path{fill:none;stroke-width:3}
+.plotbox{display:grid;grid-template-columns:2.8em minmax(0,1fr);gap:4px 6px;font-size:var(--sm);color:var(--muted)}
+.plotbox .yy{display:flex;flex-direction:column;justify-content:space-between;text-align:right;line-height:1;height:220px}
+.plotbox .xx{grid-column:2;position:relative;height:1.5em}.plotbox .xx span{position:absolute;transform:translateX(-50%)}
+.ten{margin-top:22px;font-size:var(--sm)}.ten table{border-collapse:collapse;margin-top:8px}.ten th,.ten td{text-align:left;padding:4px 22px 4px 0;font-weight:400}
+.ten th{color:var(--muted)}.ten span{display:inline-flex;gap:2px;vertical-align:middle}.ten span i{width:9px;height:14px;background:var(--clay)}.ten span i.k{background:var(--accent)}
+.piece{background:var(--tint);padding:14px 16px;margin-bottom:8px;overflow-wrap:anywhere;line-height:1.6}.piece small{display:block;font-size:var(--sm);color:var(--muted)}
+.piece s{text-decoration:none;color:var(--muted)}.piece strong{font-weight:650}
+.hw{overflow-x:auto}.hist2{width:100%;border-collapse:collapse;font-size:var(--sm)}.hist2 th,.hist2 td{text-align:left;padding:8px 18px 8px 0;border-top:1px solid var(--line);vertical-align:top}.hist2 th{color:var(--muted);font-weight:600;border:0}
 footer{margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line);padding:36px var(--pad) 56px}
 footer p+p{margin-top:12px}
 
@@ -170,12 +214,11 @@ footer p+p{margin-top:12px}
   .loop{grid-template-columns:1fr}.loop li{padding:0 0 26px 38px}
   .loop li::before{left:8px;right:auto;top:4px;bottom:-4px;border-top:0;border-left:3px solid var(--accent)}
   .loop li:last-child::before{display:none}
-  .filters{display:grid;grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}
-  .filters label+label span{border-left:0;border-top:1px solid var(--line)}
-  .strip{gap:2px}
-  thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
-  tr{display:grid;grid-template-columns:3.2em 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
-  td{border:0;padding:0}td:nth-child(2){width:auto;font-weight:650}td:nth-child(n+3){grid-column:2;margin-top:4px}
+  .mach,.card{grid-template-columns:minmax(0,1fr)}
+  .filters{display:grid;grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.filters select{width:100%}
+  .hhead{display:none}
+  #cards h3 button{grid-template-columns:2.6em minmax(0,1fr)}#cards h3 button span:nth-child(n+3){grid-column:2}
+  .chain li{grid-template-columns:minmax(0,1fr) auto}.chain li>div{grid-column:1/-1;grid-row:2}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -224,10 +267,11 @@ footer p+p{margin-top:12px}
 </section>
 <section id="hypotheses">
   <h2 data-t="hh"></h2><p class="intro" data-t="hi"></p>
-  <div class="strip" id="strip" aria-hidden="true"></div>
-  <div class="seg filters" role="radiogroup" id="filters" data-label="hl"></div>
-  <p class="sm" style="margin-top:14px" id="hcount" aria-live="polite"></p>
-  <table><thead><tr><th>ID</th><th data-t="c1"></th><th data-t="c2"></th><th data-t="c3"></th><th data-t="c4"></th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="mach"><p data-t="hm"></p><p data-t="hp"></p></div>
+  <form class="filters" id="filters" data-label="hl"></form>
+  <p class="sm" id="hcount" aria-live="polite"></p>
+  <div class="hhead sm" aria-hidden="true"><span></span><span data-t="c1"></span><span data-t="c2"></span><span data-t="c4"></span><span data-t="c3"></span></div>
+  <ol id="cards"></ol>
 </section>
 </main>
 <footer>
@@ -235,16 +279,17 @@ footer p+p{margin-top:12px}
   <p data-t="f2"></p>
   <p data-t="f3"></p>
 </footer>
+<script src="cards.js"></script>
 <script>
 "use strict";
-const H='https://github.com/zifter/hepi/blob/main/HYPOTHESES.md#';
-const ref=(id,txt)=>`<a href="${H}${id}">${txt||id.toUpperCase()}</a>`;
+const REPO='https://github.com/zifter/hepi/blob/main/',H=REPO+'HYPOTHESES.md#';
+const ref=(id,txt)=>`<a href="#${id.toUpperCase()}">${txt||id.toUpperCase()}</a>`;
 let L=0; const t=p=>Array.isArray(p)?p[L]:p; const $=s=>document.querySelector(s);
 /* ==================== DATA: everything the page says ====================
    Texts are pairs: [English, Russian]. Numbers come from HYPOTHESES.md.
    To change the status of a track, edit "status" in TRACKS:
    has = has results, running = first test done, not published, open = open.
-   HYP mirrors the summary table of HYPOTHESES.md; v is the verdict. */
+   HYP, the hypotheses, comes from cards.js, which tools/build_site.py writes. */
 const STATUS={has:['In progress, has results','В работе, есть результаты'],running:['First test done, write-up to come as a pull request','Первая проверка сделана, описание придёт отдельным PR'],open:['Open','Открыто']};
 const TRACKS=[
 {status:'has',n:['Joins','Стыки'],q:['Which fragments belong to the same tablet? 44 entries in the catalogue, no new join proven. The process below shows this track.','Какие обломки от одной таблички? В каталоге 44 записи, новых доказанных стыков нет. Процесс ниже показывает это направление.']},
@@ -252,52 +297,6 @@ const TRACKS=[
 {status:'open',n:['Restore lost text','Восстановить утраченный текст'],q:['What stood in the gap, judging by copies of the same text?','Что стояло в пробеле, если судить по копиям того же текста?'],test:['hide signs that survive and ask for them back.','спрятать уцелевшие знаки и попросить их вернуть.']},
 {status:'open',n:['Reassemble a tablet','Собрать табличку'],q:['Where does each known piece go, and what is still missing?','Где место каждого известного куска и чего ещё не хватает?'],test:['hide the position of one joined piece and predict it.','скрыть место одного из соединённых кусков и предсказать его.']},
 {status:'running',n:['Undeciphered scripts','Непрочитанные письменности'],q:['Can the same methods help with proto-Elamite? Nobody can check a reading here, so we claim no meaning.','Помогут ли те же способы с протоэламской? Проверить чтение здесь некому, поэтому о смысле мы ничего не утверждаем.']}];
-const HYP=[
-{"id": "T1", "q": ["Can an agent pick the join from 50 candidates?", "Может ли агент выбрать стык из 50 кандидатов?"], "r": ["33/55 first, simple model 16/55", "первым в 33 из 55, простая модель в 16 из 55"], "e": ["Held-out", "Отложенные данные"], "v": "holds"},
-{"id": "T2", "q": ["Can an agent also say \"no join here\"?", "Может ли агент сказать «стыка здесь нет»?"], "r": ["16/28 right, 5/28 false alarms", "верно 16 из 28, ложных тревог 5 из 28"], "e": ["Tuning", "Данные настройки"], "v": "not proven"},
-{"id": "T3", "q": ["Do combined text signals and a neural encoder improve search?", "Улучшают ли поиск сводные признаки текста и нейросеть?"], "r": ["top-50 0.582 → 0.717, on text with restorations", "первые 50: 0.582 → 0.717, но на тексте с восстановлениями"], "e": ["Tuning", "Данные настройки"], "v": "not proven"},
-{"id": "T4", "q": ["Does line layout help?", "Помогает ли расположение строк?"], "r": ["+0.055, then 0.000 without restorations", "+0.055, затем 0.000 без восстановлений"], "e": ["Tuning", "Данные настройки"], "v": "fails"},
-{"id": "T5", "q": ["Does it help if two pieces rank each other highly?", "Помогает ли взаимное высокое место двух кусков?"], "r": ["+0.050 on tuning, +0.046 held-out", "+0.050 на настройке, +0.046 на отложенных"], "e": ["Tuning, then held-out side number", "Настройка, затем побочное число на отложенных"], "v": "not proven"},
-{"id": "T6", "q": ["Does the place in the composition identify the partner?", "Указывает ли место в произведении на партнёра?"], "r": ["right shift 0.35, older method 0.38", "верный сдвиг 0.35, старый способ 0.38"], "e": ["Tuning", "Данные настройки"], "v": "fails"},
-{"id": "T7", "q": ["Does search through the same composition beat the baseline?", "Лучше ли базового поиск с учётом произведения?"], "r": ["top-10 +0.135 [0.086; 0.184]", "первые 10: +0.135 [0.086; 0.184]"], "e": ["Held-out", "Отложенные данные"], "v": "holds"},
-{"id": "T8", "q": ["Does retraining on more known joins help?", "Помогает ли обучение на большем числе известных стыков?"], "r": ["+0.046 [0.009; 0.088]", "+0.046 [0.009; 0.088]"], "e": ["Tuning", "Данные настройки"], "v": "not proven"},
-{"id": "T9", "q": ["Does a whole-database search find new joins?", "Находит ли поиск по всей базе новые стыки?"], "r": ["3 confirmed, all already known", "3 подтверждены, все уже известны"], "e": ["Fresh check", "Свежая проверка"], "v": "not proven"},
-{"id": "T10", "q": ["Is any of four other ways to pick pairs better?", "Лучше ли какой-то из четырёх других способов отбора пар?"], "r": ["1 confirmed of 159, already known", "подтверждена 1 из 159, уже известна"], "e": ["Fresh check", "Свежая проверка"], "v": "fails"},
-{"id": "T11", "q": ["Do newly published fragments join older ones?", "Стыкуются ли недавно изданные обломки со старыми?"], "r": ["17 pairs passed, 0 joins", "прошли 17 пар, стыков 0"], "e": ["Case work", "Разбор вручную"], "v": "closed"},
-{"id": "T12", "q": ["Do newly published fragments join each other?", "Стыкуются ли недавно изданные обломки между собой?"], "r": ["no proven join; third batch unfinished", "доказанных стыков нет, третья порция не закончена"], "e": ["Case work", "Разбор вручную"], "v": "not proven"},
-{"id": "R1", "q": ["Can we search with automatic sign readings from photos?", "Можно ли искать по автоматическому чтению фото?"], "r": ["top-10 0.146, wrong reading 0.009", "первые 10: 0.146, с чужим чтением 0.009"], "e": ["Tuning", "Данные настройки"], "v": "holds"},
-{"id": "R2", "q": ["Does training on automatic readings help?", "Помогает ли обучение на автоматических чтениях?"], "r": ["+0.021 [−0.011; 0.054]", "+0.021 [−0.011; 0.054]"], "e": ["Tuning", "Данные настройки"], "v": "fails"},
-{"id": "R3", "q": ["Does a more accurate reading improve search?", "Улучшает ли поиск более точное чтение?"], "r": ["+0.005 [−0.052; 0.064]", "+0.005 [−0.052; 0.064]"], "e": ["Fresh check", "Свежая проверка"], "v": "fails"},
-{"id": "R4", "q": ["Can a language model repair readings without the photo?", "Может ли языковая модель исправить чтение без фото?"], "r": ["+0.011 [−0.019; 0.040]", "+0.011 [−0.019; 0.040]"], "e": ["Fresh check", "Свежая проверка"], "v": "fails"},
-{"id": "R5", "q": ["Are two readings better than one?", "Лучше ли два чтения, чем одно?"], "r": ["+0.062 exploratory, then +0.004", "+0.062 в прикидке, затем +0.004"], "e": ["Fresh check", "Свежая проверка"], "v": "fails"},
-{"id": "R6", "q": ["Does a rare-sign classifier help find copies?", "Помогает ли классификатор редких знаков находить копии?"], "r": ["top-10 0.553 → 0.641", "первые 10: 0.553 → 0.641"], "e": ["Tuning", "Данные настройки"], "v": "holds"},
-{"id": "R7", "q": ["Does the same classifier help find joins?", "Помогает ли он же находить стыки?"], "r": ["+0.135, then 0.000 without the leak", "+0.135, затем 0.000 без утечки"], "e": ["Fresh check", "Свежая проверка"], "v": "closed"},
-{"id": "R8", "q": ["Can we mass-search fragments that have no text?", "Можно ли массово искать среди обломков без текста?"], "r": ["about 7% right in the top 1%", "верны около 7% в самом уверенном 1%"], "e": ["Tuning", "Данные настройки"], "v": "closed"},
-{"id": "H1", "q": ["Do letter size and handwriting separate joins from ordinary copies?", "Отличают ли размер букв и почерк стыки от обычных копий?"], "r": ["0.694 [0.62; 0.76]", "0.694 [0.62; 0.76]"], "e": ["Tuning", "Данные настройки"], "v": "holds"},
-{"id": "H2", "q": ["Can a large difference in sign width rule out a join?", "Может ли большая разница в ширине знаков исключить стык?"], "r": ["rejects 7.7% of real joins", "отбрасывает 7.7% настоящих стыков"], "e": ["Tuning", "Данные настройки"], "v": "fails"},
-{"id": "H3", "q": ["Does handwriting separate joins from hard copies?", "Отличает ли почерк стыки от трудных копий?"], "r": ["0.704 [0.63; 0.77], target 0.80", "0.704 [0.63; 0.77], цель 0.80"], "e": ["Tuning", "Данные настройки"], "v": "holds"},
-{"id": "H4", "q": ["Can a network learn the scribe's hand?", "Может ли сеть выучить руку писца?"], "r": ["0.732, shuffled labels 0.731", "0.732, с перемешанными метками 0.731"], "e": ["Tuning", "Данные настройки"], "v": "fails"},
-{"id": "H5", "q": ["Does the width of identical words filter out copies?", "Отсеивает ли копии ширина одинаковых слов?"], "r": ["loses 7.0% of joins, limit 5%", "теряет 7.0% стыков, предел 5%"], "e": ["Held-out", "Отложенные данные"], "v": "fails"},
-{"id": "H6", "q": ["Do wedge shapes identify a tablet in modern clay?", "Узнаётся ли табличка по клиньям в современной глине?"], "r": ["0.876 [0.82; 0.93]", "0.876 [0.82; 0.93]"], "e": ["Tuning", "Данные настройки"], "v": "holds"},
-{"id": "H7", "q": ["Do wedge shapes identify an ancient tablet?", "Узнаётся ли древняя табличка по клиньям?"], "r": ["0.820, rejected marks 0.717", "0.820, забракованные отметины 0.717"], "e": ["Tuning", "Данные настройки"], "v": "not proven"},
-{"id": "C1", "q": ["Does clay colour help?", "Помогает ли цвет глины?"], "r": ["nothing added; joins can differ in colour", "ничего не добавил, у стыков цвет бывает разным"], "e": ["Tuning", "Данные настройки"], "v": "fails"},
-{"id": "C2", "q": ["Does the material of the break help?", "Помогает ли материал излома?"], "r": ["+0.016 [−0.009; 0.041]", "+0.016 [−0.009; 0.041]"], "e": ["Tuning", "Данные настройки"], "v": "fails"},
-{"id": "C3", "q": ["Does grey clay texture on photos help?", "Помогает ли серая текстура глины на фото?"], "r": ["0.629, noise and sharpness alone 0.722", "0.629, одни шум и резкость 0.722"], "e": ["Held-out", "Отложенные данные"], "v": "closed"},
-{"id": "C4", "q": ["Does 3D surface relief identify a tablet?", "Узнаётся ли табличка по 3D-рельефу поверхности?"], "r": ["0.715, scanner noise 0.523", "0.715, шум сканера 0.523"], "e": ["Held-out", "Отложенные данные"], "v": "holds"},
-{"id": "S1", "q": ["Can broken edges be matched on photos?", "Можно ли сличать изломы по фото?"], "r": ["0.483 [0.33; 0.63]", "0.483 [0.33; 0.63]"], "e": ["Tuning", "Данные настройки"], "v": "fails"},
-{"id": "S2", "q": ["Do six photo views give enough 3D shape?", "Хватает ли шести видов на фото для 3D-формы?"], "r": ["error 0.36–0.40 mm, 0.2–0.3 needed", "ошибка 0.36–0.40 мм, нужно 0.2–0.3"], "e": ["Tuning", "Данные настройки"], "v": "fails"},
-{"id": "S3", "q": ["Would a precise scan settle a break?", "Решил бы вопрос излома точный скан?"], "r": ["0.904 at 0.3 mm error", "0.904 при ошибке 0.3 мм"], "e": ["Simulation", "Моделирование"], "v": "not proven"},
-{"id": "S4", "q": ["Do approximate 3D models settle single pairs?", "Решают ли приблизительные 3D-модели отдельные пары?"], "r": ["0.53 [0.38; 0.69]", "0.53 [0.38; 0.69]"], "e": ["Tuning", "Данные настройки"], "v": "fails"},
-{"id": "K1", "q": ["Does text search rank joins above copies?", "Ставит ли поиск по тексту стыки выше копий?"], "r": ["copy ranked higher in 48–58%", "копия выше в 48–58% случаев"], "e": ["Held-out", "Отложенные данные"], "v": "fails"},
-{"id": "K2", "q": ["Does shared surviving text reveal a copy?", "Выдаёт ли копию общий уцелевший текст?"], "r": ["0.858; 0.577 when nothing is shared", "0.858, но 0.577, если общего нет"], "e": ["Tuning", "Данные настройки"], "v": "holds"},
-{"id": "K3", "q": ["Can \"the lines continue each other\" be automated?", "Можно ли автоматизировать «строки продолжают друг друга»?"], "r": ["strict rule keeps 12.5% of touching joins", "строгое правило сохраняет 12.5% касающихся стыков"], "e": ["Tuning", "Данные настройки"], "v": "fails"},
-{"id": "K4", "q": ["Do our tools agree with scholars' \"not a join\"?", "Согласны ли наши инструменты с «не стык» учёных?"], "r": ["0.651, piece size alone 0.650", "0.651, один размер куска 0.650"], "e": ["Tuning", "Данные настройки"], "v": "fails"},
-{"id": "K5", "q": ["Does a full dossier separate joins from hard copies?", "Отличает ли полное досье стыки от трудных копий?"], "r": ["handwriting found 2 of 4 joins", "почерк узнал 2 стыка из 4"], "e": ["Case work", "Разбор вручную"], "v": "not proven"},
-{"id": "P1", "q": ["Are foreign museum numbers on photos unrecorded joins?", "Чужие музейные номера на фото: незаписанные стыки?"], "r": ["62 numbers, no new join", "62 номера, новых стыков нет"], "e": ["Case work", "Разбор вручную"], "v": "closed"},
-{"id": "P2", "q": ["Does a scholar's \"possibly a join\" predict one?", "Предсказывает ли стык пометка учёного «возможно»?"], "r": ["69 of 249 are joined today", "69 из 249 сейчас соединены"], "e": ["Tuning", "Данные настройки"], "v": "not proven"},
-{"id": "P3", "q": ["Four promising pairs", "Четыре многообещающие пары"], "r": ["all four rejected", "все четыре отклонены"], "e": ["Case work", "Разбор вручную"], "v": "closed"},
-{"id": "P4", "q": ["Are our own candidates joins?", "Стыки ли наши собственные кандидаты?"], "r": ["21 candidates, none proven", "21 кандидат, ни один не доказан"], "e": ["Case work", "Разбор вручную"], "v": "not proven"}
-];
 const T={
 skip:['Skip to the process','К процессу'],navl:['Sections','Разделы'],
 n0:['Tracks','Направления'],n1:['Process','Процесс'],n2:['Join or copy?','Стык или копия?'],n3:['Research loop','Цикл исследования'],n4:['Hypotheses','Гипотезы'],
@@ -318,9 +317,11 @@ ri:['The process above is built from tests like these. Choose a real one and fol
 rl:['Example','Пример'],
 rb:['The next hypothesis starts from what failed','Следующая гипотеза растёт из того, что не вышло'],
 hh:['Every question we tested, including the failures','Все проверенные вопросы, включая неудачи'],
-hi:['"Holds" does not mean ready to find joins. Most positive entries hold only within limits given in the catalogue. Square brackets are 95% intervals.','«Подтверждено» не значит «готово искать стыки». Большинство таких выводов верны лишь в границах, указанных в каталоге. В квадратных скобках 95% интервалы.'],
-hl:['Filter by verdict','Фильтр по выводу'],
-c1:['Question','Вопрос'],c2:['Key result','Главный результат'],c3:['Evidence','Проверка'],c4:['Verdict','Вывод'],
+hi:['"Holds" does not mean ready to find joins: most of these hold only within limits. Open a question to see how the method works, where it goes wrong, and how to count it again yourself. Square brackets are 95% intervals.','«Подтверждено» не значит «готово искать стыки»: большинство таких выводов верны лишь в известных границах. Откройте вопрос, чтобы увидеть, как метод работает, где ошибается и как пересчитать всё самому. В квадратных скобках 95% интервалы.'],
+hm:['<strong>What a script checks.</strong> Every step is filled in, the numbers come out of the table again, the verdict follows from the rule, and, for new tests, the rule was public before the result.','<strong>Что проверяет программа.</strong> Все шаги заполнены, числа снова получаются из таблицы, вывод следует из правила, а у новых проверок правило было открыто до результата.'],
+hp:['<strong>What only a person can judge.</strong> Whether the data are right, whether this is the right measure, and whether another explanation was forgotten.','<strong>Что может оценить только человек.</strong> Верны ли данные, та ли это мера и не забыто ли другое объяснение.'],
+hl:['Filter the questions','Отбор вопросов'],
+c1:['Question','Вопрос'],c2:['Key result','Главный результат'],c3:['Last check','Последняя проверка'],c4:['Verdict','Вывод'],
 f1:[`Numbers come from <a href="${H.slice(0,-1)}">HYPOTHESES.md</a>, where each has its controls and weak points. All drawings are illustrative.`,`Числа взяты из <a href="${H.slice(0,-1)}">HYPOTHESES.md</a>: там у каждого указаны контроли и слабые места (на английском). Все рисунки условные.`],
 f2:['The texts were read and edited by the scholars of the <a href="https://www.ebl.lmu.de/">electronic Babylonian Library</a> and many others. They have not reviewed this project and are not responsible for our mistakes.','Тексты прочитали и издали учёные <a href="https://www.ebl.lmu.de/">electronic Babylonian Library</a> и многие другие. Они не проверяли этот проект и не отвечают за наши ошибки.'],
 f3:['Designed with the research-visuals and gemini-frontend-design skills from <a href="https://github.com/google-gemini/demolab">google-gemini/demolab</a> (commit 19edd061, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>). No files from it are included. This page loads nothing from other sites and does not track you.','Дизайн сделан по навыкам research-visuals и gemini-frontend-design из <a href="https://github.com/google-gemini/demolab">google-gemini/demolab</a> (коммит 19edd061, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>). Файлы оттуда не включены. Страница ничего не загружает с других сайтов и не следит за вами.']
@@ -494,25 +495,113 @@ function drawLoop(){const c=cases[cs];$('#loop').innerHTML=stages.map((s,i)=>`<l
 /* ---------- tracks ---------- */
 function drawTracks(){$('#tracklist').innerHTML=TRACKS.map(k=>`<li class="${k.status}"><h3>${t(k.n)}</h3><p>${t(k.q)}${k.test?` <span style="color:var(--muted)">${t(T.tcheck)}: ${t(k.test)}</span>`:''}</p><p class="st">${t(STATUS[k.status])}</p></li>`).join('')}
 
-/* ---------- hypotheses ---------- */
-const V={all:['All','Все'],holds:['Holds','Подтверждено'],fails:['Fails','Не подтвердилось'],'not proven':['Not proven','Не доказано'],closed:['Closed','Закрыто']};
-let vf='all';const cnt=v=>v==='all'?HYP.length:HYP.filter(h=>h.v===v).length;
-function drawHyp(){const on=HYP.filter(h=>vf==='all'||h.v===vf);
- $('#strip').innerHTML=HYP.map(h=>`<i class="${on.includes(h)?'k':''}"></i>`).join('');
+/* ---------- hypotheses, from cards.js ---------- */
+const V={holds:['Holds','Подтверждено'],fails:['Fails','Не подтвердилось'],'not proven':['Not proven','Не доказано'],closed:['Closed','Закрыто']};
+const S={runs:['Runs from open data','Считается из открытых данных'],partial:['Last step only','Только последний шаг'],'needs data':['Needs data we cannot share','Нужны данные, которые нельзя выложить'],'not portable yet':['Not published yet','Ещё не выложено'],planned:['Planned','Задумано']};
+const DUE={changed:['data, code or rule changed','изменились данные, код или правило'],mismatch:['last check did not match','последняя проверка не совпала'],trap:['touched by a known trap','задета известной ловушкой'],'weak test':['test may be too weak','проверка могла быть слишком слабой'],'new data':['new data or method','новые данные или метод'],never:['never rechecked','не перепроверялась'],old:['checked long ago','давно не проверяли']};
+const TOPIC={T:['text','текст'],R:['reading photos','чтение фото'],H:['handwriting','почерк'],C:['clay','глина'],S:['shape and 3D','форма и 3D'],K:['copies','копии'],P:['checked pairs','проверенные пары']};
+const TRACK={joins:0,identify:1,restore:2,reassemble:3,undeciphered:4};
+const RES={match:['matches','совпало'],mismatch:['does not match','не совпало'],partial:['matches in part','совпало частично']};
+const LV={exploratory:['Exploratory','Разведка'],preregistered:['Rule recorded in advance','Правило записано заранее'],'independently repeated':['Independently repeated','Независимо повторено']};
+const flt={topic:'',verdict:'',status:'',due:'',sort:'id'},opened=new Set();
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const te=p=>esc(t(p)),num=(v,d=3)=>v==null?'':(+v.toFixed(d)+'').replace('-','−');
+const days=d=>Math.max(0,Math.floor((Date.now()-Date.parse(d+'T00:00:00Z'))/864e5));
+const lastOf=h=>h.checks[h.checks.length-1];
+const due=h=>{const c=lastOf(h);return c&&days(c[0])>OLD_AFTER?[...h.due,['old',[`Last checked on ${c[0]}.`,`Последняя проверка ${c[0]}.`],'']]:h.due};
+const ago=d=>{const n=days(d);return n===0?t(['today','сегодня']):t([n===1?'1 day ago':`${n} days ago`,`${n} дн. назад`])};
+const ci=(v,l,h)=>v==null?t(['not measured','не измерено']):num(v)+(l!=null&&h!=null?` [${num(l)}; ${num(h)}]`:'');
+
+function drawFilters(){const topics=[...new Set(HYP.map(h=>h.track+'.'+h.id[0]))];
+ const opt=(k,items)=>items.map(([v,p])=>`<option value="${v}"${flt[k]===v?' selected':''}>${p}</option>`).join('');
+ const all=['',t(['All','Все'])],count=(k,o,g)=>Object.keys(o).map(v=>[v,HYP.filter(h=>g(h,v)).length,o[v]]).filter(x=>x[1]).map(([v,n,p])=>[v,`${t(p)} (${n})`]);
+ $('#filters').innerHTML=[
+ ['topic',['Track and topic','Направление и тема'],[all,...topics.map(x=>{const [a,b]=x.split('.');return [x,`${t(TRACKS[TRACK[a]].n)}: ${t(TOPIC[b]||[b,b])}`]})]],
+ ['verdict',['Verdict','Вывод'],[all,...count('verdict',V,(h,v)=>h.verdict===v)]],
+ ['status',['Can you check it?','Можно ли проверить?'],[all,...count('status',S,(h,v)=>h.status===v)]],
+ ['due',['Time to look again','Пора пересмотреть'],[all,['any',`${t(['Any reason','Любая причина'])} (${HYP.filter(h=>due(h).length).length})`],...count('due',DUE,(h,v)=>due(h).some(d=>d[0]===v))]],
+ ['sort',['Order','Порядок'],[['id',t(['By number','По номеру'])],['age',t(['Longest unchecked first','Сначала давно не проверенные'])],['due',t(['Most urgent to review first','Сначала самые срочные'])]]]
+ ].map(([k,l,o])=>`<label>${t(l)}<select name="${k}">${opt(k,o)}</select></label>`).join('');
+ $('#filters').onchange=e=>{flt[e.target.name]=e.target.value;drawHyp()};$('#filters').onsubmit=e=>e.preventDefault()}
+
+const shown=h=>(!flt.topic||flt.topic===h.track+'.'+h.id[0])&&(!flt.verdict||h.verdict===flt.verdict)&&(!flt.status||h.status===flt.status)&&(!flt.due||(flt.due==='any'?due(h).length:due(h).some(d=>d[0]===flt.due)));
+function drawHyp(){const on=HYP.filter(shown),rank=Object.keys(DUE),r=h=>{const d=due(h)[0];return d?rank.indexOf(d[0]):99};
+ if(flt.sort==='age')on.sort((a,b)=>(lastOf(a)?Date.parse(lastOf(a)[0]):0)-(lastOf(b)?Date.parse(lastOf(b)[0]):0));
+ if(flt.sort==='due')on.sort((a,b)=>r(a)-r(b));
  $('#hcount').textContent=t([`Showing ${on.length} of ${HYP.length}`,`Показано ${on.length} из ${HYP.length}`]);
- $('#rows').innerHTML=on.map(h=>`<tr><td>${ref(h.id.toLowerCase(),h.id)}</td><td>${t(h.q)}</td><td>${t(h.r)}</td><td>${t(h.e)}</td><td>${t(V[h.v])}</td></tr>`).join('')}
+ $('#cards').innerHTML=on.map(h=>{const c=lastOf(h),d=due(h)[0],o=opened.has(h.id);
+  return `<li id="${h.id}"><h3><button aria-expanded="${o}" aria-controls="b${h.id}" data-id="${h.id}"><span class="id">${h.id}</span><span class="q">${te(h.question)}</span><span>${te(h.result)}</span><span class="v">${t(V[h.verdict])}</span><span class="sm">${c?`${ago(c[0])}, ${t(RES[c[2]])}`:t(DUE.never)}${d&&d[0]!=='never'?`<br>${t(['Review','Пересмотреть'])}: ${t(DUE[d[0]])}`:''}</span></button></h3><div id="b${h.id}"${o?'':' hidden'}>${o?body(h):''}</div></li>`}).join('')}
+function toggle(id,on){const h=HYP.find(x=>x.id===id),b=$('#b'+id),k=document.querySelector(`[data-id="${id}"]`);if(!b)return;
+ on?opened.add(id):opened.delete(id);k.setAttribute('aria-expanded',on);b.hidden=!on;b.innerHTML=on?body(h):''}
+$('#cards').addEventListener('click',e=>{const k=e.target.closest('[data-id]'),c=e.target.closest('[data-copy]');
+ if(k){const on=!opened.has(k.dataset.id);toggle(k.dataset.id,on);try{history.replaceState(null,'',on?'#'+k.dataset.id:location.pathname+location.search)}catch(e){}}
+ if(c){const s=c.dataset.copy,ok=()=>{c.textContent=t(['Copied','Скопировано']);setTimeout(()=>c.textContent=t(['Copy','Копировать']),1600)};
+  const old=()=>{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove();c.focus();ok()};
+  navigator.clipboard?navigator.clipboard.writeText(s).then(ok,old):old()}});
+function fromHash(){const id=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(!HYP.some(h=>h.id===id))return;
+ if(!document.getElementById(id)){flt.topic=flt.verdict=flt.status=flt.due='';drawFilters();drawHyp()}
+ toggle(id,true);const show=()=>setTimeout(()=>{document.getElementById(id).scrollIntoView({block:'start'});document.querySelector(`[data-id="${id}"]`).focus({preventScroll:true})},30);
+ document.readyState==='complete'?show():addEventListener('load',show,{once:true})}
+
+/* pictures: every number comes from the tables in hypotheses/ */
+const key=(names,line)=>`<ul class="key">${names.map((n,i)=>`<li>${line?`<svg viewBox="0 0 26 10" aria-hidden="true"><path class="s${i}" d="M0 5H26"/></svg>`:`<i class="c${i}"></i>`}${te(n)}</li>`).join('')}</ul>`;
+function forest(h){const m=h.metrics.filter(x=>x[2]!=null&&x[2]<=2),all=m.flatMap(x=>[x[2],x[3]??x[2],x[4]??x[2]]),lo=Math.min(0,...all),hi=Math.max(...all,.1),X=v=>((v-lo)/(hi-lo)*100).toFixed(1);
+ const lim=Object.fromEntries([...h.rule.controls,...h.rule.success].map(c=>[c[0],c[3]]));
+ return `<h4>${t(['The numbers with their intervals','Числа с интервалами'])}</h4>${m.map(x=>`<div class="frow${x[0]===h.measure?' main':''}"><div class="t"><span>${te(x[1])}</span><span>${ci(x[2],x[3],x[4])}</span></div><div class="axis" aria-hidden="true">${x[3]!=null&&x[4]!=null?`<i style="left:${X(x[3])}%;width:${(X(x[4])-X(x[3])).toFixed(1)}%"></i>`:''}${x[0] in lim&&lim[x[0]]>=lo&&lim[x[0]]<=hi?`<u style="left:${X(lim[x[0]])}%"></u>`:''}<b style="left:${X(x[2])}%"></b></div></div>`).join('')}
+ <figcaption class="sm">${t(['The dot is the result, the bar its 95% interval. The number that decides is in colour. The upright line is the mark from the rule.','Точка: результат, полоса: его 95% интервал. Решающее число выделено цветом. Вертикальная черта: граница из правила.'])}</figcaption>`}
+function curve(h,p){const n=p.x.length-1,top=Math.min(1,Math.ceil(Math.max(...p.y.flat())*10+.3)/10),X=i=>(Math.log(p.x[i])/Math.log(p.x[n])*100),Y=v=>(100-v/top*100).toFixed(1);
+ return `<h4>${t(['How often the right piece is among the first N','Как часто нужный кусок среди первых N'])}</h4>${key(p.names,1)}<div class="plotbox"><div class="yy" aria-hidden="true"><span>${Math.round(top*100)}%</span><span>${Math.round(top*50)}%</span><span>0</span></div><svg class="curve" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="${t(['Share of queries by length of the list','Доля запросов по длине списка'])}"><line x1="0" x2="100" y1="0" y2="0"/><line x1="0" x2="100" y1="50" y2="50"/><line x1="0" x2="100" y1="100" y2="100"/>${p.y.map((y,i)=>`<path class="s${i}" d="M${y.map((v,j)=>X(j).toFixed(1)+' '+Y(v)).join('L')}"/>`).reverse().join('')}</svg><div class="xx" aria-hidden="true">${[1,10,50,1000].filter(v=>p.x.includes(v)&&(v!==50||p.x[n]===50)).map(v=>`<span style="left:${X(p.x.indexOf(v))}%">${v}</span>`).join('')}</div></div>
+ <div class="ten"><p>${t(['Eight of the queries. Ten places each; the coloured one holds the right piece.','Восемь запросов из таблицы. У каждого десять мест, цветное занимает нужный кусок.'])}</p><table><thead><tr>${p.names.slice(0,2).map(x=>`<th>${te(x)}</th>`).join('')}</tr></thead><tbody>${p.ten.map(r=>`<tr>${r.map(v=>`<td><span aria-hidden="true">${Array.from({length:10},(_,k)=>`<i${k+1===v?' class="k"':''}></i>`).join('')}</span> ${v||t(['no','нет'])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function dist(h,p){const m=Math.max(...p.bars.flat()),X=v=>((v-p.lo)/(p.hi-p.lo)*100).toFixed(1);
+ return `<h4>${te(p.xlabel)}</h4>${p.bars.map((b,i)=>`<div class="hist"><div class="ends"><span style="color:var(--ink)">${te(p.names[i])}, ${p.n[i]}</span><span>${t(['middle','середина'])} ${num(p.mid[i],2)}</span></div><div class="bars" aria-hidden="true">${b.map(v=>`<i class="c${i}" style="height:${(v/m*100).toFixed(0)}%"></i>`).join('')}${p.line!=null?`<u style="left:${X(p.line)}%"></u>`:''}</div></div>`).join('')}<div class="ends"><span>${num(p.lo,2)}</span><span>${num(p.hi,2)}</span></div>
+ <figcaption class="sm">${t(['Each group is drawn to its own size. Where the groups overlap, the method cannot tell them apart.','Каждая группа приведена к своему размеру. Где группы перекрываются, метод их не различает.'])}</figcaption>`}
+function words(h,p){return `<h4>${t(['What became of each group','Что вышло в каждой группе'])}</h4>${key(p.labels)}${p.groups.map(([g,n])=>{const s=n.reduce((a,b)=>a+b,0);return `<div class="stack"><span>${te(g)}: ${n.map((v,i)=>`${v} ${te(p.labels[i])}`).join(', ')}</span><div aria-hidden="true">${n.map((v,i)=>v?`<i class="c${i}" style="flex:${v/s}"></i>`:'').join('')}</div></div>`}).join('')}`}
+const sample=e=>`<h4>${t(['An example','Пример'])}</h4>${e.text.map(([n,l])=>`<div class="piece" lang="akk"><small>${n}</small>${l.map(([k,a,b,c])=>`<div>${k}. <strong>${esc(a)}</strong><s>[${esc(b)}]</s><strong>${esc(c)}</strong></div>`).join('')}</div>`).join('')}<figcaption class="sm">${te(e.caption)} <a href="${e.source.url}">${esc(e.source.text)}</a></figcaption>`;
+function figure(h){const p=h.picture,d={curve,dist,words}[p&&p.type];
+ return (p&&p.example?`<figure class="fig" style="margin-bottom:32px">${sample(p.example)}</figure>`:'')+(h.metrics.some(m=>m[2]!=null&&m[2]<=2)?`<figure class="fig">${d?d(h,p):forest(h)}</figure>`:'')}
+
+function cond(h,c){const m=h.metrics.find(x=>x[0]===c[0]),b={value:['',''],ci_low:['lower end of the interval, ','нижняя граница интервала, '],ci_high:['upper end of the interval, ','верхняя граница интервала, ']}[c[1]];
+ return `${t(b)}${te(m[1])} ${esc({'>=':'≥','<=':'≤'}[c[2]]||c[2])} ${num(c[3])}: <strong>${t(c[4]==null?['not measured','не измерено']:c[4]?['yes','да']:['no','нет'])}</strong>`}
+function body(h){const n=h.needs,B={s:['script','программа'],p:['person','человек'],b:['script and person','программа и человек']};
+ const need=[t([`data level ${n.tier}`,`уровень данных ${n.tier}`]),n.download_gb?t([`${n.download_gb<1?Math.round(n.download_gb*1000)+' MB':n.download_gb+' GB'} to download`,`скачать ${n.download_gb<1?Math.round(n.download_gb*1000)+' МБ':n.download_gb+' ГБ'}`]):'',h.status==='runs'?t([`${n.memory_gb} GB of memory, about ${n.minutes} min`,`${n.memory_gb} ГБ памяти, около ${n.minutes} мин`]):'',n.gpu?t(['a graphics card','видеокарта']):'',n.tokens?esc(t(n.tokens.split(' || '))):''].filter(Boolean).join(', ');
+ const cmds=h.status==='runs'?[`python verify.py ${h.id}`,`python verify.py ${h.id} --full`]:h.metrics.some(m=>m[5]==='script')?[`python verify.py ${h.id}`]:[];
+ const rl=(k,l)=>h.rule[k].length?`<p><b>${t(l)}</b><br>${h.rule[k].map(c=>cond(h,c)).join('<br>')}</p>`:'';
+ const script=h.metrics.filter(m=>m[5]==='script').length;
+ const steps=[
+ [['Observation','Наблюдение'],`<p>${te(h.observation)}</p>`,'p'],
+ [['Hypothesis','Гипотеза'],`<p>${te(h.hypothesis)}</p>`,'p'],
+ [['Prediction','Предсказание'],`<p>${t(['If true:','Если верна:'])} ${te(h.if_true)}</p><p>${t(['If not:','Если нет:'])} ${te(h.if_false)}</p>`,'p'],
+ [['Null hypothesis','Нулевая гипотеза'],`<p>H0: ${te(h.h0)}</p>`,'p'],
+ [['Other explanations','Другие объяснения'],h.rivals.map(r=>`<p>${te(r[0])} <span style="color:var(--muted)">${te(r[1])}</span></p>`).join(''),h.rivals.some(r=>r[2])?'b':'p'],
+ [['Plan','План'],`<p>${te(h.data)} ${t(['Counted as independent:','Независимая единица:'])} ${te(h.unit)}.</p><p>${te(h.power)}</p><p>${h.variants?t([`Variants tried: ${h.variants}.`,`Испробовано вариантов: ${h.variants}.`]):t(['The number of variants was not written down.','Число вариантов не записано.'])}</p>`,'b'],
+ [['Rule','Правило'],rl('success',['Success needs all of','Успех, если всё это верно'])+rl('controls',['Controls that must hold','Контроли, которые должны сойтись'])+rl('failure',['Failure is any of','Провал, если верно хоть одно'])+`<p class="sm">${te(h.rule_note)}</p>`,'s'],
+ [['Result','Результат'],h.metrics.map(m=>`<p>${te(m[1])}: <strong>${ci(m[2],m[3],m[4])}</strong>${m[5]==='quoted'?` <span class="sm">${t(['quoted from our notes','из наших записей'])}</span>`:''}</p>`).join(''),script===h.metrics.length?'s':script?'b':'p'],
+ [['Verdict','Вывод'],`<p>${t(['By the rule:','По правилу:'])} <strong>${t(V[h.rule_verdict])}</strong>${h.verdict!==h.rule_verdict?`. ${t(['In the log:','В журнале:'])} <strong>${t(V[h.verdict])}</strong>`:''}</p>${h.differs?`<p>${te(h.differs)}</p>`:''}<p>${te(h.conclusion)}</p>`,'b'],
+ [['Strength of evidence','Сила доказательства'],`<p>${t(LV[h.level])}${h.level==='exploratory'?t([': no public record shows the rule from before the result.',': нет открытой записи правила, сделанной до результата.']):''}${h.prereg?` <a href="${h.prereg}">${t(['Recorded plan','Записанный план'])}</a>`:''}</p>`,'s'],
+ [['What changed','Что изменилось'],`<p>${te(h.learned)}</p>`,'p']];
+ return `<div class="card"><section>${figure(h)||`<h4>${t(['No picture','Без рисунка'])}</h4><p>${t(['The numbers of single pairs cannot be shown here.','Числа по отдельным парам показать нельзя.'])}</p>`}</section>
+ <section><h4>${t(['Check it yourself','Проверить самому'])}</h4><p>${t(S[h.status])}. ${t(({runs:['Everything can be counted again on your computer.','Всё можно посчитать заново на своём компьютере.'],partial:['The saved table gives the numbers and intervals again. The way from the raw data to the table is not published yet.','Из сохранённой таблицы снова получаются числа и интервалы. Путь от исходных данных до таблицы ещё не выложен.']})[h.status]||'')}</p>
+ ${cmds.length?`<div class="cmd">${cmds.map(c=>`<div><code>${c}</code><button type="button" data-copy="${c}">${t(['Copy','Копировать'])}</button></div>`).join('')}</div>${cmds[1]?`<p class="sm">${t(['The first command counts from the saved table in seconds. The second repeats the whole test.','Первая команда считает по сохранённой таблице за секунды. Вторая повторяет весь опыт.'])}</p>`:''}`:''}
+ <p><b>${t(['Needed for the whole test:','Нужно для всего опыта:'])}</b> ${need}. ${te(h.full_note)}</p>
+ <p><b>${t(['What you should see:','Что должно получиться:'])}</b> ${te(h.look)}</p>
+ <h4 style="margin-top:28px">${t(['Weak point','Слабое место'])}</h4><p>${te(h.weak)}</p>
+ ${due(h).length?`<h4 style="margin-top:28px">${t(['Time to look again','Пора пересмотреть'])}</h4>${due(h).map(d=>`<p>${te(d[1])}${d[2]?` <a href="${d[2].startsWith('http')?d[2]:H+d[2]}">${t(['Details','Подробнее'])}</a>`:''}</p>`).join('')}`:''}</section>
+ <section class="wide"><h4>${t(['The reasoning, step by step','Ход рассуждения по шагам'])}</h4><ol class="chain">${steps.map(([l,x,b])=>`<li><b>${t(l)}</b><div>${x}</div><span class="by${b==='s'?' s':''}">${t(B[b])}</span></li>`).join('')}</ol><p class="sm">${t(['On the right: who can check this step.','Справа: кто может проверить этот шаг.'])}</p></section>
+ <section><h4>${t(['History of checks','История проверок'])}</h4><p>${t(['First done','Опыт сделан'])} ${h.first}.</p>${h.checks.length?`<div class="hw"><table class="hist2"><thead><tr><th>${t(['Date','Дата'])}</th><th>${t(['Who','Кто'])}</th><th>${t(['Outcome','Итог'])}</th><th>${t(['What','Что'])}</th></tr></thead><tbody>${[...h.checks].reverse().map(c=>`<tr><td>${c[0]}</td><td>${esc(c[1])}</td><td>${t(RES[c[2]])}</td><td>${t(c[3]==='full'?['whole test','весь опыт']:['saved table','сохранённая таблица'])}, ${t(c[5]?['new data','новые данные']:c[6]?['same code','тот же код']:['own code','свой код'])}</td></tr>`).join('')}</tbody></table></div>`:`<p>${t(['Not rechecked since then.','С тех пор не перепроверялась.'])}</p>`}</section>
+ <section><h4>${t(['Sources','Источники'])}</h4>${h.sources.map(s=>`<p><a href="${s[1]}">${esc(s[0])}</a></p>`).join('')}<p><a href="${H+h.id.toLowerCase()}">${t(['Full entry in HYPOTHESES.md','Полная запись в HYPOTHESES.md'])}</a>${t([' ',' (на английском) '])}<br><a href="https://github.com/zifter/hepi/tree/main/hypotheses/${h.id}">${t(['Card, table and checks','Карточка, таблица и проверки'])}</a></p></section></div>`}
 
 /* ---------- start ---------- */
 function setLang(l){L=l==='ru'?1:0;document.documentElement.lang=L?'ru':'en';document.title=t(['hepi: finding and restoring broken cuneiform tablets','hepi: поиск и восстановление разбитых табличек']);
  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t(T[e.dataset.t]));document.querySelectorAll('[data-label]').forEach(e=>e.setAttribute('aria-label',t(T[e.dataset.label])));
  document.querySelector(`input[name=lang][value=${L?'ru':'en'}]`).checked=true;
  drawTracks();drawMap();go(cur);drawGame();seg($('#cases'),'case',cases.map((c,i)=>[i,t(c.n)]),cs,v=>{cs=+v;drawLoop()});drawLoop();
- seg($('#filters'),'verdict',Object.keys(V).map(v=>[v,`${t(V[v])} ${cnt(v)}`]),vf,v=>{vf=v;drawHyp()});drawHyp()}
+ drawFilters();drawHyp()}
 document.querySelectorAll('input[name=lang]').forEach(i=>i.onchange=()=>{setLang(i.value);try{const u=new URL(location);i.value==='ru'?u.searchParams.set('lang','ru'):u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}});
 (()=>{const o={txt:41,y:12,lh:42,sw:46,nr:5},A=frag({...o,tl:[-20,8],tr:[742,8],br:[690,222],bl:[-20,222],s:{r:[7,16]},x:-10,nc:17}),B=frag({...o,tl:[742,8],tr:[1460,8],br:[1460,222],bl:[690,222],s:{l:[7,16]},x:-10,nc:32});
  $('#band').innerHTML=`<g class="L"><g transform="translate(-26 0)">${A.svg}</g></g><g class="R"><g transform="translate(26 0)">${B.svg}</g></g>`})();
 addEventListener('scroll',()=>$('header').classList.toggle('scrolled',scrollY>8),{passive:true});
 setLang(new URLSearchParams(location.search).get('lang'));
+addEventListener('hashchange',fromHash);fromHash();
 </script>
 </body>
 </html>

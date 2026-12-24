@@ -65,7 +65,7 @@
   },
   "measure": "proven",
   "smallest_effect": 0.02,
-  "variants": 1,
+  "variants": null,
   "power": {
    "en": "Not worked out in advance, and there is no interval to judge it by.",
    "ru": "Заранее не считали, а интервала, по которому можно судить, нет."
