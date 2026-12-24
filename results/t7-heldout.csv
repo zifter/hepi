@@ -1,0 +1,31 @@
+method,measure,value,ci95_low,ci95_high
+baseline,top-1,0.118,0.078,0.163
+baseline,top-10,0.337,0.271,0.404
+baseline,top-50,0.507,0.436,0.577
+baseline,top-10 gain over baseline,0.0,0.0,0.0
+baseline,top-10 gain over reciprocal,-0.046,-0.082,-0.011
+baseline,copy ranked above join,0.535,0.436,0.647
+reciprocal,top-1,0.118,0.077,0.163
+reciprocal,top-10,0.383,0.308,0.458
+reciprocal,top-50,0.536,0.463,0.606
+reciprocal,top-10 gain over baseline,0.046,0.011,0.082
+reciprocal,top-10 gain over reciprocal,0.0,0.0,0.0
+reciprocal,copy ranked above join,0.52,0.42,0.629
+all restorations,top-1,0.256,0.196,0.318
+all restorations,top-10,0.522,0.445,0.595
+all restorations,top-50,0.64,0.57,0.706
+all restorations,top-10 gain over baseline,0.184,0.129,0.241
+all restorations,top-10 gain over reciprocal,0.138,0.086,0.193
+all restorations,copy ranked above join,0.48,0.386,0.582
+strict,top-1,0.179,0.129,0.228
+strict,top-10,0.473,0.398,0.544
+strict,top-50,0.62,0.549,0.687
+strict,top-10 gain over baseline,0.135,0.086,0.184
+strict,top-10 gain over reciprocal,0.089,0.046,0.133
+strict,copy ranked above join,0.583,0.483,0.694
+no restorations,top-1,0.159,0.109,0.208
+no restorations,top-10,0.418,0.346,0.488
+no restorations,top-50,0.591,0.518,0.66
+no restorations,top-10 gain over baseline,0.081,0.04,0.12
+no restorations,top-10 gain over reciprocal,0.035,0.0,0.069
+no restorations,copy ranked above join,0.496,0.404,0.595

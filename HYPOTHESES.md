@@ -1,0 +1,577 @@
+# Hypotheses
+
+A catalogue of every question this project has tested, including the ones that failed.
+
+A cuneiform tablet often survives as several pieces with different museum numbers. We look for pieces of **the same tablet** (a *join*) among tens of thousands of fragments. **We have not proven a single new join.** Pairs our search found that turned out to be real were already known to scholars.
+
+**Counts:** 44 entries: 9 holds, 18 fails, 11 not proven, 6 closed.
+
+## What works best
+
+1. **Text search that knows the composition** ([T7](#t7)). On a held-out half used once, a known join is in the first ten results for 47.3% of queries, against 33.7% for the baseline: +0.135 [0.086; 0.184]. It finds candidates. It does not tell a join from a copy.
+2. **An agent that reads the shortlist** ([T1](#t1)). When the right piece is already among 50 candidates, an agent puts it first in 33 of 55 cases, against 16 of 55 for a trained simple model (p = 0.0009). About half of all queries never get that far.
+3. **Handwriting measured on photos** ([H3](#h3)). For different tablets of the same composition with no shared text, text alone is a coin toss (0.520). Adding writing and handwriting gives +0.159 [0.073; 0.243]. This is tuning data only, it missed our own target of 0.80, and it did not help on pairs that scholars had rejected ([K4](#k4)).
+
+## How to read this page
+
+- **Join**: two pieces of one tablet, either touching (`+`) or with a gap between them (`(+)`). **Copy**: a different tablet with the same text. **Hard copy**: a different tablet of the same composition that shares no surviving text with the piece. **Stranger**: an unrelated tablet.
+- **Top-10**: the share of queries whose true partner is among the first ten results.
+- **Score** (0 to 1): how often a true join looks closer than a wrong pair. 0.5 is a coin toss, 1 is perfect.
+- **Triple**: three neighbouring signs. We use shared triples to measure shared text.
+- Square brackets are 95% intervals. Most are resampled by tablet.
+- **Evidence** says how much a number can be trusted:
+  - **Held-out**: data set aside in advance and scored with a frozen method.
+  - **Fresh check**: new queries with the rule written first, though some tablets or methods may have been seen before.
+  - **Tuning**: data also used to develop the method, even when cross-validated. Expect some optimism.
+  - **Case work**: individual pairs examined by hand.
+- **Verdicts**: *holds*, *fails*, *not proven* (the data cannot decide, or the planned check never happened), *closed* (we stopped, for the reason given).
+- **Code** links point to files in this repository. *Code not published* means the script still lives in our working copy: the numbers cannot be checked from here yet. Ask for a script in a [pull request](CONTRIBUTING.md) if you need it.
+- Later work sometimes corrected an earlier number. This page uses the later number and says so.
+
+## Summary
+
+| ID | Question | Evidence | Key result | Verdict |
+| --- | --- | --- | --- | --- |
+| [T1](#t1) | Can an agent pick the join from 50 candidates? | Held-out | 33/55 first, simple model 16/55 | holds |
+| [T2](#t2) | Can an agent also say "no join here"? | Tuning | 16/28 right, 5/28 false alarms | not proven |
+| [T3](#t3) | Do combined text signals and a neural encoder improve search? | Tuning | top-50 0.582 → 0.717, on text with restorations | not proven |
+| [T4](#t4) | Does line layout help? | Tuning | +0.055, then 0.000 without restorations | fails |
+| [T5](#t5) | Does it help if two pieces rank each other highly? | Tuning, then held-out side number | +0.050 on tuning, +0.046 held-out | not proven |
+| [T6](#t6) | Does the place in the composition identify the partner? | Tuning | right shift 0.35, older method 0.38 | fails |
+| [T7](#t7) | Does search through the same composition beat the baseline? | Held-out | top-10 +0.135 [0.086; 0.184] | holds |
+| [T8](#t8) | Does retraining on more known joins help? | Tuning | +0.046 [0.009; 0.088] | not proven |
+| [T9](#t9) | Does a whole-database search find new joins? | Fresh check | 3 confirmed, all already known | not proven |
+| [T10](#t10) | Is any of four other ways to pick pairs better? | Fresh check | 1 confirmed of 159, already known | fails |
+| [T11](#t11) | Do newly published fragments join older ones? | Case work | 17 pairs passed, 0 joins | closed |
+| [T12](#t12) | Do newly published fragments join each other? | Case work | no proven join; third batch unfinished | not proven |
+| [R1](#r1) | Can we search with automatic sign readings from photos? | Tuning | top-10 0.146, wrong reading 0.009 | holds |
+| [R2](#r2) | Does training on automatic readings help? | Tuning | +0.021 [−0.011; 0.054] | fails |
+| [R3](#r3) | Does a more accurate reading improve search? | Fresh check | +0.005 [−0.052; 0.064] | fails |
+| [R4](#r4) | Can a language model repair readings without the photo? | Fresh check | +0.011 [−0.019; 0.040] | fails |
+| [R5](#r5) | Are two readings better than one? | Fresh check | +0.062 exploratory, then +0.004 | fails |
+| [R6](#r6) | Does a rare-sign classifier help find copies? | Tuning | top-10 0.553 → 0.641 | holds |
+| [R7](#r7) | Does the same classifier help find joins? | Fresh check | +0.135, then 0.000 without the leak | closed |
+| [R8](#r8) | Can we mass-search fragments that have no text? | Tuning | about 7% right in the top 1% | closed |
+| [H1](#h1) | Do letter size and handwriting separate joins from ordinary copies? | Tuning | 0.694 [0.62; 0.76] | holds |
+| [H2](#h2) | Can a large difference in sign width rule out a join? | Tuning | rejects 7.7% of real joins | fails |
+| [H3](#h3) | Does handwriting separate joins from hard copies? | Tuning | 0.704 [0.63; 0.77], target 0.80 | holds |
+| [H4](#h4) | Can a network learn the scribe's hand? | Tuning | 0.732, shuffled labels 0.731 | fails |
+| [H5](#h5) | Does the width of identical words filter out copies? | Held-out | loses 7.0% of joins, limit 5% | fails |
+| [H6](#h6) | Do wedge shapes identify a tablet in modern clay? | Tuning | 0.876 [0.82; 0.93] | holds |
+| [H7](#h7) | Do wedge shapes identify an ancient tablet? | Tuning | 0.820, rejected marks 0.717 | not proven |
+| [C1](#c1) | Does clay colour help? | Tuning | nothing added; joins can differ in colour | fails |
+| [C2](#c2) | Does the material of the break help? | Tuning | +0.016 [−0.009; 0.041] | fails |
+| [C3](#c3) | Does grey clay texture on photos help? | Held-out | 0.629, noise and sharpness alone 0.722 | closed |
+| [C4](#c4) | Does 3D surface relief identify a tablet? | Held-out | 0.715, scanner noise 0.523 | holds |
+| [S1](#s1) | Can broken edges be matched on photos? | Tuning | 0.483 [0.33; 0.63] | fails |
+| [S2](#s2) | Do six photo views give enough 3D shape? | Tuning | error 0.36–0.40 mm, 0.2–0.3 needed | fails |
+| [S3](#s3) | Would a precise scan settle a break? | Simulation | 0.904 at 0.3 mm error | not proven |
+| [S4](#s4) | Do approximate 3D models settle single pairs? | Tuning | 0.53 [0.38; 0.69] | fails |
+| [K1](#k1) | Does text search rank joins above copies? | Held-out | copy ranked higher in 48–58% | fails |
+| [K2](#k2) | Does shared surviving text reveal a copy? | Tuning | 0.858; 0.577 when nothing is shared | holds |
+| [K3](#k3) | Can "the lines continue each other" be automated? | Tuning | strict rule keeps 12.5% of touching joins | fails |
+| [K4](#k4) | Do our tools agree with scholars' "not a join"? | Tuning | 0.651, piece size alone 0.650 | fails |
+| [K5](#k5) | Does a full dossier separate joins from hard copies? | Case work | handwriting found 2 of 4 joins | not proven |
+| [P1](#p1) | Are foreign museum numbers on photos unrecorded joins? | Case work | 62 numbers, no new join | closed |
+| [P2](#p2) | Does a scholar's "possibly a join" predict one? | Tuning | 69 of 249 are joined today | not proven |
+| [P3](#p3) | Four promising pairs | Case work | all four rejected | closed |
+| [P4](#p4) | Are our own candidates joins? | Case work | 21 candidates, none proven | not proven |
+
+*Holds* does not mean "ready to find joins". R1, R6, H1, H3, H6, C4 and K2 hold only within the limits given in their entries.
+
+---
+
+## Text
+
+<a id="t1"></a>
+### T1. Can an agent pick the join from a list of 50 candidates?
+
+- **Compared:** 55 queries, one per tablet group, each with the true partner among 50 candidates. Agent (Opus) against a logistic regression trained on tuning data and plain sign search.
+- **Result (held-out):** first place 33, 16 and 11 of 55. Against the regression the agent won 21 and lost 4, p = 0.0009. Top-10: 53 against 47, p = 0.07, not proven.
+- **Control:** with editors' restorations removed, 34 of 55. Asked from memory, the model named the fragment's own number once in 55 and the partner once in 55.
+- **Verdict: holds**, for this narrow task.
+- **Weak point:** the true partner reaches the top 50 in only 49% of cases (243 queries). The agent was told a partner exists. Its confidence is too high: at a stated 0.8 or more, 23 of 34 were right.
+- **Code:** [agent.py](src/agent.py), [stress.py](src/stress.py), [score.py](src/score.py), [rerank_simple.py](src/rerank_simple.py).
+
+<a id="t2"></a>
+### T2. Can an agent also say "there is no join here"?
+
+- **Compared:** 28 queries, each shown once with the partner in the list and once without.
+- **Result (tuning):** at threshold 0.5, 16/28 correct, 5/28 wrong piece, 5/28 false alarms when no partner was present. At 0.9: 8, 4 and 2. Separation score 0.826; no interval was recorded.
+- **Control:** the same query without its partner.
+- **Verdict: not proven.** The threshold was never checked on held-out data.
+- **Weak point:** very small sample.
+- **Code:** not published.
+
+<a id="t3"></a>
+### T3. Do combined text signals and a neural encoder improve search?
+
+- **Compared:** 237 queries. Sign search alone, a combination of signals, and the combination plus a trained encoder.
+- **Result (tuning):** top-50 0.582, 0.696 and 0.717. The encoder alone was weaker than plain search (0.392). No interval was recorded.
+- **Control:** cross-validation by tablet group.
+- **Verdict: not proven.** The encoder's 2–3 points were never tested. All these numbers used text that editors had restored, so [T7](#t7) replaces them.
+- **Weak point:** see [restored text](#trap-restored).
+- **Code:** not published.
+
+<a id="t4"></a>
+### T4. Does the layout of lines help?
+
+- **Compared:** 237 queries, combined search with and without line layout, 6 variants tried.
+- **Result (tuning):** first place +0.055 [0.026; 0.086].
+- **Control:** the same test without restored signs: 0.000 [−0.010; 0.011].
+- **Verdict: fails.** The later entry cancels the earlier gain.
+- **Weak point:** the corrected figure comes from one agent's analysis.
+- **Code:** not published.
+
+<a id="t5"></a>
+### T5. Does it help if two pieces rank each other highly?
+
+- **Compared:** baseline against baseline plus reciprocity, with copies left among the candidates.
+- **Result:** tuning, 324 queries: top-10 +0.050 [0.018; 0.083], but on newly added queries only +0.021 [−0.009; 0.056]. Held-out, 347 queries: 0.337 → 0.383, +0.046 [0.011; 0.082].
+- **Control:** old and new queries reported separately. An earlier +0.085 was inflated by choosing the feature on the same data.
+- **Verdict: not proven** as a claim of its own. The held-out number is encouraging, but the written rule named it a side number.
+- **Weak point:** in the held-out half the gain comes from touching joins, not from joins with a gap.
+- **Code:** reciprocity is the `reciprocal` set in [final.py](src/final.py).
+
+<a id="t6"></a>
+### T6. Does the place in the composition identify the partner?
+
+- **Compared:** the predicted line shift between two pieces on 40 real joins, and "physically impossible" rules.
+- **Result (tuning):** right shift 0.35 [0.19; 0.51], against 0.38 for the older method. The physical rules scored 0.696 and lowered top-10 by 0.008.
+- **Control:** random shifts scored 0.603 on the physical rules.
+- **Verdict: fails.**
+- **Weak point:** few joins with a known shift.
+- **Code:** not published.
+
+<a id="t7"></a>
+### T7. Does search through the same composition beat the baseline?
+
+- **Compared:** 347 queries from 136 groups. The "strict" model counts a restored sign only if it survives in at least two unrelated pieces.
+- **Result (held-out, one run):** top-10 0.337 → 0.473 [0.398; 0.544], +0.135 [0.086; 0.184]. Using no restorations at all: +0.081 [0.040; 0.120].
+- **Control:** rule and model checksum were committed before the half was opened. The tuning result was similar (0.460).
+- **Verdict: holds.** This is our strongest result.
+- **Correction:** 19 of 617 earlier pairs turned out to have the partner's text in the record. Without them, top-10 is 0.458 and the gain is +0.142 [0.095; 0.190].
+- **Weak point:** it does not separate copies ([K1](#k1)). We expected 349 queries and got 347; the difference was never explained. The queries of T1 came from the same half. That half is now spent.
+- **Code:** [final.py](src/final.py), [feats.py](src/feats.py), [strict.py](src/strict.py); how to run it: [README](README.md#reproduce-the-best-result); numbers: [results](results/README.md).
+
+<a id="t8"></a>
+### T8. Does retraining on more known joins help?
+
+- **Compared:** previous and retrained model on 328 queries from 136 tablets.
+- **Result (tuning, nested):** touching joins, top-10 0.482 → 0.527 [0.452; 0.597], +0.046 [0.009; 0.088]. Joins with a gap: +0.022 [−0.014; 0.061].
+- **Control:** separating the causes. New examples alone gave +0.003 [−0.022; 0.031]; the gain came from larger decision trees.
+- **Verdict: not proven.** The planned independent check could not run: of 109 downloaded pieces, 108 had no text and the last one leaked.
+- **Weak point:** cross-validation only.
+- **Code:** not published.
+
+<a id="t9"></a>
+### T9. Does a whole-database search find new joins?
+
+- **Compared:** 19,943 queries and 154,638 pairs. The order of 60 + 30 pairs was frozen before asking the eBL site.
+- **Result (fresh check):** the site confirmed 3 pairs missing from our labels. Scholars already knew all three. Of the main 60, one was confirmed.
+- **Control:** calibration where a join is known to exist: 5 of 21 right at p ≥ 0.2, 0.24 [0.11; 0.45]. For new pairs it is probably lower.
+- **Verdict: not proven.** The search finds real joins, but no new one.
+- **Weak point:** a pair the site does not list may still be a join. Only 21 pairs were examined closely.
+- **Code:** not published.
+
+<a id="t10"></a>
+### T10. Is any of four other ways to pick pairs better?
+
+- **Compared:** (A) lines that interlock on a third manuscript, (B) search against an assembled tablet, (C) mutual first places, (D) filling a gap in a tablet.
+- **Result (fresh check):** confirmed 0/39, 0/40, 1/40 and 0/40. The one hit was already known to the site.
+- **Control:** 40 pairs with a random partner from the same composition: 0/40.
+- **Verdict: fails** to show an advantage.
+- **Weak point:** this test cannot see a difference of a few percent.
+- **Code:** not published.
+
+<a id="t11"></a>
+### T11. Do newly published fragments join older ones?
+
+- **Compared:** 15,635 fragments absent from the 2023 snapshot against its 23,288.
+- **Result (case work):** 17 pairs passed the threshold; none is a join.
+- **Control:** a known partner reached the top 10 for 65–67% of new pieces (n = 46–51), a wrong one for 0.4%. The new records do not mark restored signs; that costs −0.084 [−0.124; −0.046] in top-10 (513 queries).
+- **Verdict: closed**, no good new pairs.
+- **Weak point:** at the last count, 55 of 150 full records had not been downloaded.
+- **Code:** not published.
+
+<a id="t12"></a>
+### T12. Do newly published fragments join each other?
+
+- **Compared:** the same 15,635 fragments among themselves. The second batch had 158 pairs. A third batch of 386 was approved.
+- **Result (case work):** no proven join. The first batch gave 4 candidates (counted in [P4](#p4)), the second gave none ready for a dossier.
+- **Control:** 7 of 12 known new–new joins reached the top 10. For 596 older pieces in the same format: 78% [73; 82].
+- **Verdict: not proven, still open.** Work on the third batch has no final result yet.
+- **Weak point:** the control is almost all from Kuyunjik (Nineveh), while the third batch is mostly archival documents from elsewhere. The first-batch numbers were not recounted independently.
+- **Code:** not published.
+
+## Reading from photos
+
+<a id="r1"></a>
+### R1. Can we search with automatic sign readings from photos?
+
+- **Compared:** 282 queries from 245 tablets. The query text was replaced by the site's automatic reading.
+- **Result (tuning, nested):** top-10 0.202 [0.153; 0.254]; with real text 0.585.
+- **Control:** another tablet's reading gives 0.007. **Correction:** after removing every query whose reading shares even one triple with the target, 219 remain: 0.146 against 0.009, +0.137 [0.088; 0.190].
+- **Verdict: holds, weakly.** It missed our usefulness rule of at least half the text result.
+- **Weak point:** only 22% of the sign triples are read correctly.
+- **Code:** not published.
+
+<a id="r2"></a>
+### R2. Does training on automatic readings help?
+
+- **Compared:** previous and new model on the same 282 queries, 4 variants.
+- **Result (tuning, nested):** 0.202 → 0.223, +0.021 [−0.011; 0.054]. On the 219 strict queries: +0.023 [−0.013; 0.058].
+- **Control:** another tablet's reading passed the confidence threshold as often as the right one (14 and 10 of 282).
+- **Verdict: fails** both conditions written in advance.
+- **Weak point:** three single variants had intervals above zero, but choosing one after scoring is not allowed.
+- **Code:** not published.
+
+<a id="r3"></a>
+### R3. Does a more accurate reading improve search?
+
+- **Compared:** the site's reading against an open detector plus a language model; 193 queries, 95 tablets.
+- **Result (fresh check):** correct triples rose from 0.218 to 0.443, but top-10 went from 0.254 to 0.259, +0.005 [−0.052; 0.064].
+- **Control:** without any visible target (115 queries): −0.009 [−0.070; 0.062].
+- **Verdict: fails.**
+- **Weak point:** many queries came from tablets used before. Likely cause: the new reading finds fewer rare signs, and search depends on them.
+- **Code:** not published.
+
+<a id="r4"></a>
+### R4. Can a language model repair readings without the photo?
+
+- **Compared:** the site's reading before and after repair; 648 queries, 367 of them never tested with readings before.
+- **Result (fresh check):** +0.011 [−0.019; 0.040] on the 367, +0.011 [−0.010; 0.032] on all.
+- **Control:** without any visible target (239 queries): +0.008 [−0.022; 0.040].
+- **Verdict: fails.**
+- **Weak point:** one setting, chosen on 200 tuning pieces.
+- **Code:** not published.
+
+<a id="r5"></a>
+### R5. Are two readings better than one?
+
+- **Compared:** the site's reading against both readings merged.
+- **Result:** exploratory, 193 queries: +0.062 [0.021; 0.107]. **Fresh check, 257 queries, 173 tablets: +0.004 [−0.031; 0.039].** Exact scoring: +0.012 [−0.022; 0.047].
+- **Control:** merging with another tablet's reading lowers the result by 0.086.
+- **Verdict: fails.** The first gain did not repeat.
+- **Correction:** a side gain in top-50 (+0.047) was not confirmed by exact scoring: +0.031 [−0.007; 0.068].
+- **Weak point:** 45 queries shared tablets with the exploratory set; without them, +0.014 [−0.024; 0.052].
+- **Code:** not published.
+
+<a id="r6"></a>
+### R6. Does a rare-sign classifier help find copies?
+
+- **Compared:** the new reading with and without the classifier; 217 pieces, 211 tablets, target is a known **copy**.
+- **Result (tuning pieces, rule written first):** top-10 0.553 → 0.641. Top-10 plus mean reciprocal rank: +0.128 [0.066; 0.190].
+- **Control:** with all copies removed from the language model: +0.120 [0.059; 0.182].
+- **Verdict: holds, for copies only.**
+- **Weak point:** an earlier attempt missed its own condition (0.836 of signs right, 0.87 required), so a new rule was written for other pieces.
+- **Code:** not published.
+
+<a id="r7"></a>
+### R7. Does the same classifier help find joins?
+
+- **Compared:** the site's reading against the new one; 208 queries, 154 tablets.
+- **Result (fresh check):** 0.207 → 0.341, +0.135 [0.079; 0.192]. The written condition was met. **We do not count it as a success.**
+- **Control:** many photos show the piece already glued to its partner. With no shared triple (96 queries, exact scoring): 0.000 [−0.052; 0.052]. On glued photos +0.262, on ordinary ones −0.015.
+- **Verdict: closed** until a clearly more accurate reading appears.
+- **Weak point:** the leak filters were chosen after scoring. Two separate filters gave different sizes, but both shrink towards zero as the queries get cleaner.
+- **Code:** not published.
+
+<a id="r8"></a>
+### R8. Can we mass-search the 68,937 fragments that have no text?
+
+- **Compared:** expected precision of the most confident first places, assuming 3.5% of pieces have a partner in the database.
+- **Result (tuning):** top 1%: about 0.07 [0; 0.18] right. Top 2%: 0.045 [0; 0.10].
+- **Control:** with the site's reading, 0.00 [0; 0.07] and 0.02 [0; 0.05].
+- **Verdict: closed.** The list would be mostly false pairs.
+- **Weak point:** the estimate rests on 11 correct first places, and it predates the leak recheck.
+- **Code:** not published.
+
+## Handwriting and wedges
+
+<a id="h1"></a>
+### H1. Do letter size and handwriting separate joins from ordinary copies?
+
+- **Compared:** 124 joins (102 groups) and 98 copies (91 groups), same museum and period.
+- **Result (tuning):** size + handwriting + texture 0.694 [0.62; 0.76] against copies, 0.702 [0.65; 0.75] against strangers.
+- **Control:** photo conditions alone score 0.612. Writing **added** to them gives +0.100 [0.035; 0.167]. Writing **instead** of them: +0.082 [−0.015; 0.176], not proven.
+- **Verdict: holds, weakly.**
+- **Correction:** these numbers replace an earlier test on 24 joins. A later [scale fix](#trap-scale) moved a closely related score from 0.686 to 0.675; the conclusion did not change.
+- **Weak point:** these copies were chosen by shared text, so text alone separates them far better (0.970).
+- **Code:** not published.
+
+<a id="h2"></a>
+### H2. Can a large difference in sign width rule out a join?
+
+- **Compared:** a ban on pairs whose identical signs differ in width by more than 40%.
+- **Result (tuning):** the first test lost 0 of 22 joins. The larger one lost 9 of 117, 7.7% [3.6; 14.1].
+- **Control:** in the first test the ban removed 30% of strangers and 38% of copies.
+- **Verdict: fails.** The ban was withdrawn.
+- **Weak point:** measured before the scale fix.
+- **Code:** not published.
+
+<a id="h3"></a>
+### H3. Does handwriting separate joins from hard copies?
+
+- **Compared:** 124 joins and 89 hard copies (55 groups).
+- **Result (tuning):** writing + image network 0.704 [0.63; 0.77] after the scale fix (0.703 before). Text alone 0.520; adding writing and handwriting to text: +0.159 [0.073; 0.243], measured before the fix.
+- **Control:** photo conditions 0.515; the gain over them is +0.189 [0.084; 0.307]. For pairs photographed the same way: 0.684 [0.57; 0.79]. Cut-outs **without signs** still give 0.600, so part of the signal is clay or photography.
+- **Verdict: holds on tuning data, but the target was missed.** We required 0.80, so no held-out test was run.
+- **Weak point:** no independent check. See also [K4](#k4).
+- **Code:** not published.
+
+<a id="h4"></a>
+### H4. Can a network learn the scribe's hand?
+
+- **Compared:** a ready-made image network (DINOv2) against a layer trained on known tablets; hard copies.
+- **Result (tuning):** ready-made 0.720 [0.65; 0.79], trained 0.732 [0.66; 0.80].
+- **Control:** the same training with shuffled tablet labels: 0.731 [0.66; 0.80].
+- **Verdict: fails.** Training did not learn the hand.
+- **Weak point:** a small training set.
+- **Code:** not published.
+
+<a id="h5"></a>
+### H5. Does the width of identical words filter out copies?
+
+- **Compared:** 100 joins, 134 copies and 304 strangers with measurable shared sign sequences.
+- **Result (held-out half, one run):** rejected 7.0% [2.7; 11.7] of joins, 17.2% [9.2; 26.6] of copies and 15.8% [11.3; 20.1] of strangers.
+- **Control:** at an equal loss of joins, 14% of copies rejected against 13% for the older single-sign measure.
+- **Verdict: fails.** The rule allowed a 5% loss of joins, with an upper bound of 10%.
+- **Weak point:** the same sign pair varies by 15% (median) within one piece, partly because of box errors. Only 100 of 263 joins could be measured.
+- **Code:** not published.
+
+<a id="h6"></a>
+### H6. Do wedge shapes identify a tablet in modern clay?
+
+- **Compared:** two halves of the same impression series; 35 series with at least 10 wedges, 3D scans of modern impressions in modelling clay.
+- **Result (tuning):** own half closer than another's: 0.876 [0.82; 0.93]. Own half ranked first of 35 in 37% of cases (chance 3%).
+- **Control:** same typeface only 0.865 [0.80; 0.92]. Angles after removing wedge size: 0.790 [0.71; 0.86].
+- **Verdict: holds, for modern impressions.**
+- **Correction:** replaces 0.826 on 15 tablets.
+- **Weak point:** both halves share a scan. It is not proven that the stylus is what differs.
+- **Code:** not published.
+
+<a id="h7"></a>
+### H7. Do wedge shapes identify an ancient tablet?
+
+- **Compared:** halves of one side on scans from the Hilprecht Collection; 42 tablets scanned, 33 with enough clear wedges.
+- **Result (tuning):** 0.820 [0.74; 0.89] left/right, 0.800 [0.72; 0.88] top/bottom.
+- **Control:** marks rejected as "not wedges" (ruling lines, chips) still give 0.717 and 0.698. Front against back: wedges 0.751, rejected marks 0.738.
+- **Verdict: not proven.** Much of the signal is the general state of the surface.
+- **Weak point:** halves of one scan are easier than separated pieces. There is no hand-made ground truth for wedges.
+- **Code:** not published.
+
+## Clay and texture
+
+<a id="c1"></a>
+### C1. Does clay colour help?
+
+- **Compared:** colour added to writing on 124 joins and 98 copies; colour of the break against hard copies.
+- **Result (tuning):** gain over photo conditions +0.100 without colour, +0.096 with it. Colour of the break alone: 0.51.
+- **Control:** the colour chart in the photo.
+- **Verdict: fails.** Colour is not evidence **against** a join either: on two published tablets the joined neighbours are black, grey and reddish.
+- **Weak point:** an early gain on 24 joins (0.733 → 0.743) probably reflected photo conditions.
+- **Code:** not published.
+
+<a id="c2"></a>
+### C2. Does the material of the break help?
+
+- **Compared:** image features of the broken surface, joins against hard copies.
+- **Result (tuning):** alone 0.70 [0.61; 0.79] (64 joins, 51 hard copies with usable cut-outs). Added to writing and handwriting: +0.016 [−0.009; 0.041].
+- **Control:** the **number of views in the photo**, with no clay at all, gives 0.69. The ordinary surface does as well as the break.
+- **Verdict: fails** to add anything.
+- **Weak point:** not recalculated after the scale fix.
+- **Code:** not published.
+
+<a id="c3"></a>
+### C3. Does grey clay texture on photos help?
+
+- **Compared:** the same tablet on another view (70 pieces); neighbours on glued photos (39); joins photographed separately (33 pairs, 27 tablets).
+- **Result (held-out part):** 0.629 [0.59; 0.67], 0.645 [0.58; 0.71] and 0.586 [0.47; 0.71].
+- **Control:** image noise and sharpness alone: 0.722 and 0.857 on the first two.
+- **Verdict: closed.** Photo conditions explain more than clay does.
+- **Weak point:** one agent marked the glued pieces by hand.
+- **Code:** not published.
+
+<a id="c4"></a>
+### C4. Does 3D surface relief identify a tablet?
+
+- **Compared:** front against back of the same 3D model, 152 comparisons.
+- **Result (held-out part):** 0.715 [0.67; 0.76].
+- **Control:** scanner noise 0.523 [0.48; 0.57]. Among tablets with close museum numbers: 0.686 [0.64; 0.73].
+- **Verdict: holds, weakly, for one intact model.**
+- **Weak point:** never tested on separated pieces of one tablet. The archives we have contain only one such pair.
+- **Code:** not published.
+
+## Shape and 3D
+
+<a id="s1"></a>
+### S1. Can broken edges be matched on photos?
+
+- **Compared:** edge profiles aligned by text lines, joins against strangers.
+- **Result (tuning):** 0.483 [0.33; 0.63]. Touching joins only: 0.431 (n = 9, no interval recorded).
+- **Control:** strangers with the same alignment.
+- **Verdict: fails.** Gaps between pieces are not the only reason.
+- **Weak point:** very few touching joins.
+- **Code:** not published.
+
+<a id="s2"></a>
+### S2. Do six photo views give enough 3D shape?
+
+- **Compared:** shape rebuilt from photos against 42 real scans; then 16 touching joins with edges photographed on both pieces.
+- **Result (tuning):** error 0.40 mm from outlines, 0.36–0.39 mm from a depth network. A break needs about 0.2–0.3 mm. Thickness against hard copies: 0.637 [0.39; 0.92]; other features are near 0.5.
+- **Control:** opposite views show the same outline, so six views are really three.
+- **Verdict: fails.**
+- **Weak point:** only 16 suitable joins. Not recalculated after the scale fix.
+- **Code:** not published.
+
+<a id="s3"></a>
+### S3. Would a precise scan settle a break?
+
+- **Compared:** 168 true and 504 false virtual breaks with a 12 mm shared edge.
+- **Result (simulation):** perfect 3D 1.000; 0.3 mm error 0.904; 0.5 mm error 0.739. No intervals in the notes.
+- **Control:** outlines only: 0.561.
+- **Verdict: not proven.** Promising, but never tried on real broken pieces.
+- **Weak point:** the crack model is simplified, so these numbers are too high.
+- **Code:** not published.
+
+<a id="s4"></a>
+### S4. Do approximate 3D models settle single pairs?
+
+- **Compared:** models of 13 pairs; background of 33 touching joins and 39 hard copies.
+- **Result (tuning):** 0.53 [0.38; 0.69]. All 13 pairs: "does not decide".
+- **Control:** 4 known joins against 4 known copies: 0.59.
+- **Verdict: fails.** The models are useful for display and rough collision checks.
+- **Weak point:** error of 0.49 mm on the face and 0.89 mm on the break.
+- **Code:** not published.
+
+## Copies against joins
+
+<a id="k1"></a>
+### K1. Does text search rank joins above copies?
+
+- **Compared:** 127 held-out queries with both a known join and a known copy.
+- **Result (held-out):** the copy ranks higher in 48–58% of cases, depending on the model. For the strict model: 0.583 [0.483; 0.694].
+- **Control:** the plain baseline: 0.535 [0.436; 0.647].
+- **Verdict: fails.** On tuning data one model had looked better (0.404); that did not carry over.
+- **Weak point:** a side number in the final test.
+- **Code:** [final.py](src/final.py), numbers: [results](results/README.md).
+
+<a id="k2"></a>
+### K2. Does a lot of shared surviving text reveal a copy?
+
+- **Compared:** known joins against 199 copies named in scholars' notes, then against 201 inferred copies whose pieces share no text.
+- **Result (tuning):** 0.858 [0.81; 0.90] on the first set, 0.577 [0.52; 0.64] on the second.
+- **Control:** pieces of equal size: 0.811.
+- **Verdict: holds, but only when the copies overlap.** Different tablets with different parts of one composition look like joins.
+- **Weak point:** the second case is the one that matters most for new finds.
+- **Code:** not published.
+
+<a id="k3"></a>
+### K3. Can "the lines continue each other" be automated?
+
+- **Compared:** the rule on known joins and copies (450 pairs of each kind for the soft version, split in half).
+- **Result (tuning; soft rule measured on the half not used to choose it):** the strict rule keeps 12.5% of touching joins and 1.5% of copies. The soft rule keeps 61% of touching joins, 57% of joins with a gap and 11% of copies.
+- **Control:** known copies.
+- **Verdict: fails** as an automatic filter. The strict rule loses about 85% of real joins.
+- **Weak point:** the soft rule breaks on archival documents, where stock phrases look like copies. No known archival joins were available to measure it.
+- **Code:** not published.
+
+<a id="k4"></a>
+### K4. Do our tools agree with scholars' "not a join"?
+
+- **Compared:** 124 joins and 42 pairs (31 groups) that a scholar had rejected.
+- **Result (tuning):** text + writing + handwriting 0.651 [0.54; 0.78].
+- **Control:** the size of the piece alone: 0.650 [0.55; 0.74]. Pairs photographed the same way, writing + network: 0.543.
+- **Verdict: fails.** On the hardest real cases our tools do no better than piece size.
+- **Weak point:** 42 pairs, and wide intervals.
+- **Code:** not published.
+
+<a id="k5"></a>
+### K5. Does a full dossier separate joins from hard copies?
+
+- **Compared:** the same measurements on 4 known joins and 4 hard copies, chosen at random before measuring.
+- **Result (case work):** handwriting recognised 2 of 4 joins, with no false "for" in the summary. Text spoke for all 4 joins and against 3 of 4 copies.
+- **Control:** the 8 pairs are themselves the control. A later note does record a false handwriting signal on one of the control copies.
+- **Verdict: not proven.** The test was not blind: the answers were visible in the notes.
+- **Weak point:** eight pairs. Our two write-ups of the handwriting part do not agree.
+- **Code:** not published.
+
+## Checked pairs
+
+<a id="p1"></a>
+### P1. Are foreign museum numbers on glued photos unrecorded joins?
+
+- **Compared:** 62 unexpected numbers read on photos of glued tablets, checked against CDLI and eBL.
+- **Result (case work):** 30 are in the same CDLI group and 2 in eBL. Nearly all of the other 30 are misread digits. Four cases remain unexplained.
+- **Control:** the catalogue check itself.
+- **Verdict: closed**, no new joins.
+- **Correction:** the first note thought these looked like museum joins missing from our data.
+- **Weak point:** the four unexplained cases have not been resolved.
+- **Code:** not published.
+
+<a id="p2"></a>
+### P2. Does a scholar's "possibly a join" predict one?
+
+- **Compared:** old remarks with the current state of the eBL site.
+- **Result (tuning):** of 249 "possible" pairs, 69 are joined today, 150 are apart and 30 have no answer. "Probable": 23, 29 and 10 of 62. "Certainly not": 6, 35 and 18 of 59.
+- **Control:** a second count from the raw answers gave 64 instead of 69, because some numbers were not matched.
+- **Verdict: not proven** as an independent signal. The people who write the remarks often enter the joins too.
+- **Weak point:** "apart" on the site does not mean "disproved". No intervals were recorded.
+- **Code:** not published.
+
+<a id="p3"></a>
+### P3. Four pairs we rejected
+
+All four are **closed: not a join**. This is case work, without intervals.
+
+| Pair | Looked good because | Rejected because |
+| --- | --- | --- |
+| 1 | passed the text threshold | They are copies. One piece has an extra line exactly where the lines of the other follow each other directly, and one passage survives on both. |
+| 2 | the text continues | The body of one piece would fill a place where the other has its own intact clay. Vertical rulings differ too. |
+| 3 | two lines continue without repetition | An intact right edge puts one passage in column 4, while the other piece has the lines just before it in column 5. |
+| 4 | similar line spacing and handwriting | One column would have to be about 53 cm tall. |
+
+Museum numbers are left out here on purpose: a rejected pair is a judgement, and nobody outside the project has reviewed it.
+
+**Weak point:** for pair 2 the overlap of the bodies was computed once and not recalculated.
+
+<a id="p4"></a>
+### P4. Are our own candidates joins?
+
+**21 candidates, details withheld until review**: 17 studied one by one and 4 from the search among new fragments.
+
+- **Result (case work):** none is proven. Several have been weakened by later checks, and at least one is probably known in print already.
+- **Control:** our own standard asks for each measurement to be placed among known joins, hard copies and strangers. See [K5](#k5) for how little that has been tested.
+- **Verdict: not proven.** Many need photos of the edges, a 3D scan or a look at the originals.
+- **Weak point:** nobody outside the project has reviewed them.
+- **Code:** not published.
+
+---
+
+## Traps we fell into
+
+If you test something here, check these first.
+
+<a id="trap-glued"></a>
+1. **The answer was in the photo.** Large pieces are often photographed already glued to their partner. A photo reader then "finds" the join by reading it. This produced the whole gain in [R7](#r7). In our list of 1,778 pieces, 410 are on glued photos, and so are a third of the photographed pieces with a touching join. *Rule:* before scoring, drop queries whose reading shares text with the target, and look at the photos.
+2. **The leak filter measured against the wrong length.** We compared shared text with the length of the **reading**. For a large piece that share stays small even when the target is read almost completely. Compare with the length of the **target** as well.
+<a id="trap-restored"></a>
+3. **Editors' restorations.** Signs in `[ ]` are not on the clay. Editors fill them in from other manuscripts, sometimes from the partner itself. They make up 21.5% of the text in the database. Without them a simple search drops from 0.401 to 0.232 in top-10, and one promising pair fell from place 2 to 652.
+4. **Copies instead of joins.** A search for similar text finds other tablets with the same text. Filling each other's gaps is not proof either, because a copy does that too. Always include known copies and hard copies.
+5. **The number of views in a photo.** With no clay features at all, it scores 0.69 against hard copies ([C2](#c2)). Every photo feature needs this control, plus controls for date, sharpness, noise and piece size.
+<a id="trap-scale"></a>
+6. **Wrong scale.** A pink square on the ruler was counted as red, so 76 of 723 checked photos came out 12–29% too large. Separately, 2 cm and 5 cm rulers were confused. After the first fix no checked photo was more than 5% off. The code published here does not measure photos.
+7. **Two pieces under one number.** One number we studied is two separate pieces, A and B. Numbering such as "A+1'" marks a break, so heights must not be computed across it.
+8. **One tablet, two records.** One fragment number appears twice in the source file. Load data through `load()` in [common.py](src/common.py).
+9. **The partner's text inside the record.** In 19 of 617 earlier pairs the record contained the partner's text. Newer pieces often have no text of their own because the site stores it under another piece of the join.
+10. **Front measured against back.** Letter sizes for one candidate were taken from the back, though the front was the side being joined. Its handwriting evidence was withdrawn. The two sides of one piece differ by 6–9% (median).
+11. **Matching writing before checking the body.** Similar line spacing and continuing text looked convincing until we saw that both pieces filled the same space, or that column numbers clashed. Check bodies, edges, rulings and columns first.
+12. **Exploratory gains that vanish.** +0.062 became +0.004 on new queries ([R5](#r5)). A ban that lost 0 of 22 joins lost 9 of 117 on more data ([H2](#h2)).
+13. **Incomplete labels.** In 186 site answers, 59 pairs belonged to one tablet, and 38 of them were missing from our labels. Seven of our "copies" are joined on the site.
+14. **The same tablets in both halves.** 628 pieces fell into both the tuning and the held-out half, almost all through copies. We excluded the overlap before the final test.
+15. **More correct signs is not better search.** Correct triples doubled in [R3](#r3), but search did not improve, probably because rare signs matter most.
+
+## Data still untouched
+
+The main held-out half is **spent**: it cannot confirm new improvements to text search. A new claim needs new joins that neither the models nor we have seen. Before scoring, write the rule, freeze the method and check the traps above.

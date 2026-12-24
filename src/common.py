@@ -1,0 +1,49 @@
+"""Shared helpers: paths, loading the eBL snapshot, removing hints from the text.
+
+Two folders, both outside git:
+  JOINS_DATA  downloaded inputs, read only (default ./data)
+  JOINS_WORK  everything the scripts compute (default ./work)"""
+
+import hashlib, json, os, re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = Path(os.environ.get("JOINS_DATA") or ROOT / "data").expanduser()
+WORK = Path(os.environ.get("JOINS_WORK") or ROOT / "work").expanduser()
+WORK.mkdir(parents=True, exist_ok=True)
+RESULTS = WORK / "results"
+RESULTS.mkdir(exist_ok=True)
+JOBS = int(os.environ.get("JOINS_JOBS", 2))  # parallel processes
+
+
+def load():
+    """{fragment number: record}. One number occurs twice in the snapshot, so always number fragments through this function."""
+    return {f["_id"]: f for f in json.load(open(DATA / "fragments.json", encoding="utf8"))}
+
+
+def clean_atf(atf):
+    """Drops comment lines (#note, //parallels): scholars write the answer there."""
+    keep = [l for l in atf.split("\n") if l.strip() and not l.startswith(("#", "//", "$", "&"))]
+    return "\n".join(re.sub(r"@(?:bib|url)\{[^}]*\}(?:\{[^}]*\})?", "", l) for l in keep)
+
+
+def sign_lines(f):
+    return [l.split() for l in f["signs"].split("\n") if l.strip()]
+
+
+def ngrams(f, ns=(1, 2, 3)):
+    out = set()
+    for t in sign_lines(f):
+        for n in ns:
+            for i in range(len(t) - n + 1):
+                g = tuple(t[i : i + n])
+                if "X" not in g:  # X = unreadable sign
+                    out.add(g)
+    return out
+
+
+def halves(ids):
+    """{fragment number: "dev" or "test"}. The halves were frozen before any result was seen: a seeded coin toss per group of possibly-one-tablet.
+    splits/heldout-sha256.txt lists the held-out fragments as the first 10 hex digits of the sha256 of their numbers."""
+    test = set((ROOT / "splits" / "heldout-sha256.txt").read_text().split())
+    return {i: "test" if hashlib.sha256(i.encode()).hexdigest()[:10] in test else "dev" for i in ids}

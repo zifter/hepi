@@ -1,0 +1,19 @@
+# Results
+
+Tables of numbers only: no texts, no photos, no fragment numbers.
+
+| File | What | Rerun with the code published here |
+| --- | --- | --- |
+| [t7-heldout.csv](t7-heldout.csv) | [T7](../HYPOTHESES.md#t7), [K1](../HYPOTHESES.md#k1): search that knows the composition, held-out half, 347 queries from 136 tablets, 127 of them with both a join and a copy | Yes, all numbers are the same |
+| [t7-dev-half.csv](t7-dev-half.csv) | the same method checked on one half of the tuning half, 159 queries from 67 tablets | Yes, all numbers are the same |
+| [plain-search.csv](plain-search.csv) | plain sign search, held-out half | Yes, all numbers are the same |
+| [t1-agent.csv](t1-agent.csv) | [T1](../HYPOTHESES.md#t1): the right piece in the first 1, 3 and 10 of 50, for 55 queries | In part. The two rivals were computed again. The agent was **not** asked again: we scored its stored answers |
+
+- **Rows of the T7 tables:** *baseline* is the plain search. *reciprocal* also asks whether the query is a good result for the candidate. *strict* is the method we stand by: it does not count restorations that a partner could have supplied. *all restorations* counts them all and is too good to be true. *no restorations* ignores them all.
+- **Intervals** come from resampling whole tablets, not single queries.
+- **"copy ranked above join"** is the share of queries where a known copy stands before the known join. Lower is better, and 0.5 is no better than a coin.
+- **19 of the 617 answer pairs** in the held-out half have a leak: the catalogue entry of one piece names the other. Without them the strict top-10 is 0.458. This check was made with a script that is not published yet.
+
+## Licence
+
+These tables are derived from the eBL text snapshot ([SOURCES.md](../SOURCES.md#tier-1-start)). They are published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), not under the MIT licence of the code. The same goes for the list of halves in [splits](../splits/heldout-sha256.txt). Please credit the electronic Babylonian Library and the authors of the snapshot.

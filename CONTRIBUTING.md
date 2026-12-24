@@ -1,0 +1,50 @@
+# Contributing
+
+**Every contribution is a pull request (PR).** That includes questions, negative results and corrections. We do not use issues, email or chat.
+
+You need a [GitHub account](https://github.com/signup). GitHub does not accept anonymous pull requests, and the fork it comes from lives in your account.
+
+## With an agent
+
+Paste [the prompt from the README](README.md#paste-this-into-your-agent). The agent follows [AGENTS.md](AGENTS.md) and prepares one PR.
+
+## By hand
+
+1. [Fork the repository](https://github.com/zifter/hepi/fork) and create a branch.
+2. **New test?** Copy [plans/TEMPLATE.md](plans/TEMPLATE.md) to `plans/<short-name>.md`, fill it in **before counting**, and open a **draft** PR. The draft shows others that the question is taken. If nothing happens in a draft for 30 days, others may take the question.
+3. Count, add the result to the same plan file, and mark the PR as ready.
+4. Add a row to [LOG.md](LOG.md).
+5. Fill in **Sources used**. This is required in every PR.
+
+| You bring | Put it in | Template |
+| --- | --- | --- |
+| A new hypothesis or its result, also a negative one | `plans/` | `hypothesis.md` |
+| A promising pair of fragments | `candidates/` | `candidate.md` |
+| A repeat of our numbers, or a correction | the file you correct, or `plans/` | `reproduction-or-correction.md` |
+| A verdict on a pair | the pair's file in `candidates/` | `expert-verdict.md` |
+| A question | `plans/`, as a draft PR with the question only | `hypothesis.md` |
+
+GitHub shows the general template first. To load another one, add `&template=candidate.md` (or another name from the table) to the address of the page where you write the PR, or copy the text from [.github/PULL_REQUEST_TEMPLATE](.github/PULL_REQUEST_TEMPLATE/).
+
+## Sources used
+
+Every PR names all the sources it relies on, or says "none". New articles, books and web pages go into [LITERATURE.md](LITERATURE.md): authors, title, year, link, what you took from it, how much of it you read, and whether you opened the link. New data, code and models go into [SOURCES.md](SOURCES.md) with their licence. An agent must open a link before it writes that the link was checked, and must never cite from memory.
+
+## For specialists
+
+Your judgement is what this project lacks most. No git is needed, only a browser and a GitHub account.
+
+1. Open the pair's file in [candidates/](candidates/README.md).
+2. Click the pencil (*Edit this file*). GitHub offers to make a copy ("fork") in your account. Accept it.
+3. At the bottom, under **Verdicts**, add one line: *same tablet*, *not the same tablet* or *cannot tell*, then the reason, and a publication if there is one.
+4. Click *Commit changes*, then *Propose changes*, then *Create pull request*.
+
+One sentence is enough. "Already joined in ..." is as welcome as a new observation. Your account name will be visible to everyone. Whether to give your real name is up to you.
+
+## What we check
+
+Automatic checks run on every PR: tests on made-up data, links, a ban on photos and large files, and a search for keys. They run without any secrets. For a first-time contributor a maintainer has to start them.
+
+Then a maintainer reads the PR. We merge negative results. We do not merge results without a rule written in advance, unless they are marked *exploratory*.
+
+By opening a PR you agree that your code is published under [MIT](LICENSE), and that text and tables are published under CC BY-NC-SA 4.0. Do not add anything you may not share.

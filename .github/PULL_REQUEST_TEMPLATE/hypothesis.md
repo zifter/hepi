@@ -1,0 +1,35 @@
+<!-- Open this as a DRAFT with the plan only, before you count anything. -->
+
+**Track:** joins / identify / restore / reassemble / undeciphered
+
+**Question, in one sentence:**
+
+**Plan file:** `plans/...`
+
+**Closest earlier test, and what is new here:**
+
+**What you had already seen when you wrote the rule:**
+
+<!-- Fill in the rest when the result is ready. -->
+
+**Result against the comparison** (95% interval by tablet, number of queries and tablets):
+
+**Controls** (for joins: strangers and copies):
+
+**Queries removed because of leaks:**
+
+**Variants tried:**
+
+**Verdict:** holds / fails / not proven / exploratory
+
+**Weakest point:**
+
+**Agent or model used, and what a person checked:**
+
+**Sources used** (required; write "none" if there were none):
+
+- [ ] New articles and books are in LITERATURE.md, new data, code and models in SOURCES.md
+- [ ] The plan was committed before the result
+- [ ] I split by tablet and did not tune on the test half
+- [ ] I added a row to LOG.md
+- [ ] No photos, datasets, keys, personal data or paths from my computer

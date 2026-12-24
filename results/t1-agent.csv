@@ -1,0 +1,4 @@
+method,queries,right_in_top_1,right_in_top_3,right_in_top_10
+sign search,55,11,23,37
+simple model,55,16,31,47
+agent,55,33,48,53

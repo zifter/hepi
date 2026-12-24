@@ -1,0 +1,35 @@
+# downloaded and computed data never go into git
+/data/
+/work/
+/sample/
+/sample-work/
+*.zip
+*.gz
+*.tar
+*.npz
+*.npy
+*.pkl
+*.pt
+*.so
+# photos and models
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.tif
+*.tiff
+*.ply
+*.obj
+*.glb
+# local files and secrets
+.env
+.env.*
+*.pem
+*.key
+.claude/
+.codex/
+.venv/
+__pycache__/
+.DS_Store
+.idea/
+.vscode/

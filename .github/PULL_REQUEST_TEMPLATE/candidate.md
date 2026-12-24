@@ -1,0 +1,17 @@
+**Pair file:** `candidates/<number>--<number>.md`
+
+**Strongest point for:**
+
+**Strongest point against:**
+
+**Where I checked that the pair is not known already, and when:**
+
+**Sources used** (required; write "none" if there were none):
+
+- [ ] New articles and books are in LITERATURE.md, new data, code and models in SOURCES.md
+- [ ] The status is `unverified`, and I do not call the pair a join
+- [ ] I checked edges and columns, or wrote "not checked"
+- [ ] I answered "join or copy?"
+- [ ] I use no text from `[ ]` as evidence
+- [ ] Links only, no photos
+- [ ] I added a row to LOG.md

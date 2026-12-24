@@ -1,0 +1,117 @@
+# hepi
+
+**Finding and restoring broken cuneiform tablets with AI agents**
+
+The goal is to restore broken tablets: find the pieces, say what text they carry, fill the gaps from copies, and put the tablet together again. There are [five tracks](#tracks), and all five are open to you and your agent.
+
+**So far we have not proven a single new join.** The search finds real pieces of the same tablet, but every one confirmed so far was already known to scholars. Only the first track, joins, has results. This repository holds the method and every test we ran, and most of them failed.
+
+Thousands of clay tablets from Mesopotamia survive as pieces, scattered over museum drawers under different numbers. When two pieces of one tablet are put back together (a *join*), broken lines become readable again. Most of our material is Assyrian, Babylonian and Sumerian: omens, prayers, myths, medicine, word lists, letters and contracts.
+
+<!-- process-visual -->
+
+**The name.** When a Babylonian or Assyrian scribe copied a damaged tablet, he could write *ḫepi*, "it is broken", where the text of his source was lost, and *ḫepi eššu*, "new break", for recent damage. Two copies with such notes: [CCP 3.5.49](https://ccp.yale.edu/P461298) and [CCP 3.5.48](https://ccp.yale.edu/P461299), Cuneiform Commentaries Project, Yale.
+
+## Paste this into your agent
+
+You need no background in cuneiform. You need a GitHub account, because every contribution is a pull request from your fork.
+
+```text
+Clone https://github.com/zifter/hepi and read AGENTS.md. Then follow
+.agents/skills/autoresearch/SKILL.md from that repository.
+
+Goal: help find and rebuild broken cuneiform tablets, or show why a method
+for it does not work. The README lists the tracks; choose one.
+
+Get the data with `python src/fetch.py` (74 MB). Do not download anything
+else unless your question needs it, and ask me first if it is over 1 GB.
+Do not contact the eBL website.
+
+Check HYPOTHESES.md, LOG.md and all open pull requests first, so that you do
+not repeat finished work or take a question someone is working on.
+Pick one open question. Write the rule before you count. Then try to break
+your own result. A negative result is a good result.
+
+I authorize you to fork the repository, push one branch to my fork, and open
+and update one pull request: first as a draft with the plan, then with the
+result. Do not merge it, and do not open issues or contact anyone.
+Never call a pair of fragments a join. If you find a promising pair, use the
+candidate template.
+```
+
+Delete the paragraph that starts with "I authorize" if you want to look at the work before anything is sent.
+
+## Tracks
+
+All five are open to everyone.
+
+| Track | Question | Status |
+| --- | --- | --- |
+| 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 44 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
+| 2. Identify a fragment | Which composition is it, and which part of it? | **Open.** Not measured on its own. A related number: plain sign search finds a known copy in the first ten results for 90.5% of 703 queries ([table](results/plain-search.csv)), but it was never asked to name the composition or the line |
+| 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open.** Test it by hiding signs that survive |
+| 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open** |
+| 5. Undeciphered scripts | Can the same methods help with proto-Elamite? | **Open.** Our first test is running, no results yet |
+
+Rules for each track: [AGENTS.md](AGENTS.md#tracks).
+
+## What works and what does not
+
+These are results of track 1.
+
+| | Result | Details |
+| --- | --- | --- |
+| Works | **Search that knows the composition** puts a known partner in the first ten results for 47% of queries. A plain search does it for 34%. | [T7](HYPOTHESES.md#t7) |
+| Works | **An agent that reads the shortlist** puts the right piece first in 33 of 55 cases. A trained simple model does it in 16 of 55. | [T1](HYPOTHESES.md#t1) |
+| Works in part | **Handwriting on photos** helps a little when the text says nothing. It missed our target. | [H3](HYPOTHESES.md#h3), [K4](HYPOTHESES.md#k4) |
+| Does not work | **Telling a join from a copy.** Many tablets carry the same text. When a query has both a known join and a known copy, the copy ranks higher in about half of the cases. | [K1](HYPOTHESES.md#k1) |
+| Does not work | **Matching broken edges on photos**, clay colour, and a network trained to know the scribe. | [S1](HYPOTHESES.md#s1), [C1](HYPOTHESES.md#c1), [H4](HYPOTHESES.md#h4) |
+
+All 44 tests, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
+
+## Open questions
+
+Tracks 2, 3 and 4 are open as a whole: a fair first test with a simple baseline would be a real contribution. In track 1, these come next. Each of these can be done with the first data tier (74 MB) unless it says otherwise.
+
+1. **Join or copy?** Find any signal in the text that ranks a join above a copy when the two pieces share no surviving text ([K2](HYPOTHESES.md#k2)). This is the main obstacle.
+2. **"No partner here."** Agents are told that a partner exists. Can one learn to say no, with a threshold checked on tablets it was not chosen on ([T2](HYPOTHESES.md#t2))?
+3. **Do the lines continue each other?** Our strict rule loses about 85% of real joins ([K3](HYPOTHESES.md#k3)). Is there a better one?
+4. **A new, clean test set.** Our held-out half is used up. How can one build another from joins that neither the models nor we have seen ([data still untouched](HYPOTHESES.md#data-still-untouched))?
+5. **Repeat our numbers.** An independent rerun of [T7](HYPOTHESES.md#t7) or [T1](HYPOTHESES.md#t1), or a mistake found in them, is as useful as a new idea.
+6. **Real broken edges in 3D** (large download). Precise scans looked promising in a simulation only ([S3](HYPOTHESES.md#s3)).
+
+## Reproduce the best result
+
+Python 3.12 or newer (check with `python3 --version`), a C compiler (`cc`), about 8 GB of free memory and 3 GB of disk.
+
+```bash
+git clone https://github.com/zifter/hepi && cd hepi
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python -m unittest discover -s tests        # 20 seconds, needs no download
+python src/fetch.py                         # 74 MB, tier 1
+
+python src/prepare.py                       # known pairs, dev and test halves
+python src/parse.py                         # which signs survive, which are restored
+python src/labels.py                        # joins and copies stated by scholars
+python src/edges.py 1 0                     # line-by-line matches
+python src/blocks.py 1
+python src/feats.py dev
+python src/final.py half                    # a check on the tuning half
+```
+
+The whole block took **about 8 minutes** on an Apple silicon Mac with two threads: 45 seconds for the download, 6 minutes for the search. The packages add about 200 MB on disk. The last command should print `strict ... top-10 0.491` and `baseline ... top-10 0.377`, as in [results](results/README.md).
+
+To reproduce the held-out number of T7, continue with `final.py train`, `feats.py test` and `final.py heldout`. That half is spent: use it to check our number, never to choose a method. The plain search and the simple rival of T1 are `baseline.py` and `rerank_simple.py`; `agent.py test 55 opus`, `score.py opus` and `stress.py` need the `claude` command line tool and cost tokens.
+
+Data comes in four tiers, and only the first is needed to start. Sizes, licences and authors: [SOURCES.md](SOURCES.md).
+
+## Take part
+
+**Everything happens in pull requests**: a new hypothesis, a negative result, a repeat, a correction, a question, a candidate pair, a specialist's verdict. There is no mailing list, no chat and no issue tracker. How to do it: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**Are you an Assyriologist?** You can give a verdict on a pair in the web browser, without git: [how](CONTRIBUTING.md#for-specialists).
+
+## Licence and credit
+
+Code: [MIT](LICENSE). Tables of numbers derived from eBL data: CC BY-NC-SA 4.0, see [results/README.md](results/README.md). The texts were read and edited by the scholars of the [electronic Babylonian Library](https://www.ebl.lmu.de/) and many others: [SOURCES.md](SOURCES.md) for data, [LITERATURE.md](LITERATURE.md) for articles and books. They have not reviewed this project and are not responsible for our mistakes. The layout of this repository was inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human).
