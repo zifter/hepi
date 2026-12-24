@@ -39,6 +39,12 @@ class Repo(unittest.TestCase):
 
 
 class Links(unittest.TestCase):
+    def test_log_entries(self):
+        t = "# x\n" + "".join(f"- **{x}:** y\n" for x in check_repo.LOG)
+        self.assertFalse(check_repo.problems("log/2026-12-31-a-test.md", t.encode()))
+        self.assertTrue(check_repo.problems("log/a-test.md", t.encode()))
+        self.assertTrue(check_repo.problems("log/2026-12-31-a-test.md", t.replace("**Verdict:** y", "**Verdict:**").encode()))
+
     def test_links(self):
         f = ROOT / "README.md"
         self.assertFalse(check_links.check(f, "[a](LICENSE) [b](HYPOTHESES.md#t7)")[0])

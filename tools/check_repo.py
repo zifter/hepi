@@ -1,4 +1,4 @@
-"""Checks what may be in the repository: no photos (drawings as assets/*.svg are fine), no large or binary files, no local paths or e-mail addresses, and well-formed candidate files.
+"""Checks what may be in the repository: no photos (drawings as assets/*.svg are fine), no large or binary files, no local paths or e-mail addresses, and well-formed candidate files and log entries.
 
 Usage: check_repo.py. Looks at every file git knows about or would add. Exit code 1 if something is wrong."""
 
@@ -20,6 +20,7 @@ BAD = {
     ),
 }
 HEADINGS = ["## For", "## Against", "## Edges and columns", "## Join or copy?", "## Missing", "## Verdicts"]
+LOG = ["Date", "Who", "Kind", "Track", "Result against comparison", "Verdict", "Next step"]
 
 
 def candidate(name, text):
@@ -44,6 +45,12 @@ def candidate(name, text):
     return out
 
 
+def log_entry(name, text):
+    """Problems of one file in log/."""
+    out = [] if re.fullmatch(r"\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md", name) else ["name it YYYY-MM-DD-short-name.md"]
+    return out + [f"line missing or empty: {x}" for x in LOG if not re.search(rf"^- \*\*{x}:\*\* *\S", text, re.M)]
+
+
 def problems(path, data):
     """Problems of one file, given its path inside the repository and its bytes."""
     p = Path(path)
@@ -66,6 +73,8 @@ def problems(path, data):
         out += [f"line {n}: {what}" for what, rx in BAD.items() if rx.search(line)]
     if p.parts[0] == "candidates" and p.suffix == ".md" and p.name != "README.md":
         out += candidate(p.name, text)
+    if p.parts[0] == "log" and p.name != "README.md":
+        out += log_entry(p.name, text)
     return out
 
 

@@ -1,0 +1,15 @@
+# Track 1. Joins
+
+**Question:** which fragments belong to the same tablet? **No new join is proven yet.**
+
+| Question | Best answer so far | Limit | What would settle it |
+| --- | --- | --- | --- |
+| Can search bring the partner into a short list? | Yes, in part. Top-10 is 47.3% against 33.7% for the baseline ([T7](../HYPOTHESES.md#t7)) | The held-out half is spent | Joins that neither the models nor we have seen |
+| Can an agent pick the partner from the list? | Yes, 33 of 55 against 16 of 55 ([T1](../HYPOTHESES.md#t1)) | Only if the partner is in the list. The agent was told that it is | An independent repeat |
+| Can it say "no partner here"? | Not proven: 16 of 28 right, 5 false alarms ([T2](../HYPOTHESES.md#t2)) | Very small sample | A threshold checked on tablets it was not chosen on |
+| **Join or copy?** | Search cannot tell: the copy ranks higher in 48–58% ([K1](../HYPOTHESES.md#k1)). Shared surviving text gives a copy away ([K2](../HYPOTHESES.md#k2)) | Close to a coin toss when the pieces share no text (0.577) | Any signal that beats hard copies |
+| Do the lines continue each other? | The strict rule fails, it keeps 12.5% of touching joins ([K3](../HYPOTHESES.md#k3)) | The soft rule breaks on archival documents | A better rule, also tested on archival joins |
+| Does handwriting help? | A little: 0.704 against hard copies ([H3](../HYPOTHESES.md#h3)) | Tuning data, below our target of 0.80. No help on pairs that scholars rejected ([K4](../HYPOTHESES.md#k4)) | A test on new pairs |
+| Do broken edges fit? | Not on photos ([S1](../HYPOTHESES.md#s1)) | Precise scans looked good in a simulation only ([S3](../HYPOTHESES.md#s3)) | Real broken edges in 3D |
+
+**Before you start:** [the traps](../HYPOTHESES.md#traps-we-fell-into), above all the leaks through glued photos and restored signs. All 44 tests: [summary](../HYPOTHESES.md#summary). Rules: [AGENTS.md](../AGENTS.md#tracks).

@@ -21,7 +21,7 @@ If your user named a track, take it. Otherwise read [the tracks](../../../AGENTS
 
 Then choose the question:
 
-1. Read [HYPOTHESES.md](../../../HYPOTHESES.md) with its traps, [LOG.md](../../../LOG.md) and [the open questions](../../../README.md#open-questions).
+1. Read [the page of your track](../../../tracks/README.md), [HYPOTHESES.md](../../../HYPOTHESES.md) with its traps, the [log entries](../../../log/README.md) and [the open questions](../../../README.md#open-questions).
 2. List open PRs, drafts included: `gh pr list -R zifter/hepi --state open`, or read the page. A draft means the question is taken. A repeat by someone else is still useful if you say it is one.
 3. Pick a question where two explanations predict different numbers. Prefer one that needs only tier 1 of [the data](../../../SOURCES.md).
 4. Name the closest earlier test and say what is new. If only a threshold differs, choose again.
@@ -31,7 +31,7 @@ Then choose the question:
 
 Copy [plans/TEMPLATE.md](../../../plans/TEMPLATE.md) to `plans/<short-name>.md` and fill in the first part. Commit it **before you count**. If you may publish, open a draft PR now, with the `hypothesis.md` template.
 
-Estimate first whether your data can show the effect at all. With 55 queries, a gain of a few percent is invisible.
+Estimate first whether your data can show the effect at all. With 55 queries, a gain of a few percent is invisible. Give the chance of success at the gain you expect, at half of it and at a third. If it is low even at the full size, choose another question or find more data.
 
 ## 4. Count
 
@@ -57,7 +57,7 @@ If the result dies here, that is your result.
 ## 6. Hand it over
 
 1. Complete the plan file: result, controls, weak points, commands, sources used. Add new works to [LITERATURE.md](../../../LITERATURE.md) and new data to [SOURCES.md](../../../SOURCES.md).
-2. Update LOG.md, and HYPOTHESES.md if a claim changed.
+2. Add your file to [log/](../../../log/README.md). Update HYPOTHESES.md and the page of the track if a claim changed.
 3. Run the checks listed at the end of [AGENTS.md](../../../AGENTS.md), and read your own diff for names, paths and photos.
 4. With permission: update your PR and mark it ready. Never merge it. Without: hand over the branch, the PR text and the steps that remain.
 

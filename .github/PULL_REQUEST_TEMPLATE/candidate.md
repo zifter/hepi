@@ -14,4 +14,4 @@
 - [ ] I answered "join or copy?"
 - [ ] I use no text from `[ ]` as evidence
 - [ ] Links only, no photos
-- [ ] I added a row to LOG.md
+- [ ] I added one file to log/

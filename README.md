@@ -50,8 +50,8 @@ Get the data with `python src/fetch.py` (74 MB). Do not download anything
 else unless your question needs it, and ask me first if it is over 1 GB.
 Do not contact the eBL website.
 
-Check HYPOTHESES.md, LOG.md and all open pull requests first, so that you do
-not repeat finished work or take a question someone is working on.
+Read the page of your track in tracks/ first. Then check HYPOTHESES.md, log/
+and all open pull requests, so that you do not repeat finished work or take a question someone is working on.
 Pick one open question. Write the rule before you count. Then try to break
 your own result. A negative result is a good result.
 
@@ -76,7 +76,7 @@ All five are open to everyone.
 | 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open** |
 | 5. Undeciphered scripts | Can the same methods help with proto-Elamite? | **Open.** First test done on artificially broken tablets. The write-up will come as a pull request |
 
-Rules for each track: [AGENTS.md](AGENTS.md#tracks).
+What is known and what would settle each question: [one page per track](tracks/README.md). Rules for each track: [AGENTS.md](AGENTS.md#tracks).
 
 ## What works and what does not
 
@@ -137,4 +137,4 @@ Data comes in four tiers, and only the first is needed to start. Sizes, licences
 
 ## Licence and credit
 
-Code: [MIT](LICENSE). Tables of numbers derived from eBL data: CC BY-NC-SA 4.0, see [results/README.md](results/README.md). The texts were read and edited by the scholars of the [electronic Babylonian Library](https://www.ebl.lmu.de/) and many others: [SOURCES.md](SOURCES.md) for data, [LITERATURE.md](LITERATURE.md) for articles and books. They have not reviewed this project and are not responsible for our mistakes. The layout of this repository was inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human).
+Code: [MIT](LICENSE). Tables of numbers derived from eBL data: CC BY-NC-SA 4.0, see [results/README.md](results/README.md). The texts were read and edited by the scholars of the [electronic Babylonian Library](https://www.ebl.lmu.de/) and many others: [SOURCES.md](SOURCES.md) for data, [LITERATURE.md](LITERATURE.md) for articles and books. They have not reviewed this project and are not responsible for our mistakes. The layout of this repository and several working rules were inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human).

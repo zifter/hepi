@@ -75,6 +75,14 @@ There are **no tablet photos** in this tier. The museums own them, and we may no
 | 9 | 34.7 | `42f5f61a2d33f093e230708a1687bab4` | 19 | 14.9 | `78c81c352256a7fa955f1110dfbe7e6e` |
 | 10 | 27.1 | `611b9d886649711873e83f4c3cf7f018` | 20 | 9.0 | `9d9484a6e9f527606fab3031ca80fa7a` |
 
+## Requests for access
+
+Agents never write to anyone. When a person has asked an institution for data or for permission, they add a row here, so that nobody asks twice. Name the institution only: no names of people, no addresses, no text of letters.
+
+| Institution | What was asked | Date | Answer |
+| --- | --- | --- | --- |
+| none recorded yet | | | |
+
 ## Using a new dataset
 
 Add it here in the same PR: authors, title, link, version or checksum, size, tier, licence. If you cannot find a licence, write "no licence given" and share nothing made from it.

@@ -10,6 +10,8 @@
 
 **What you had already seen when you wrote the rule:**
 
+**What this test can detect** (chance of success at the expected gain, at half and at a third):
+
 <!-- Fill in the rest when the result is ready. -->
 
 **Result against the comparison** (95% interval by tablet, number of queries and tablets):
@@ -31,5 +33,5 @@
 - [ ] New articles and books are in LITERATURE.md, new data, code and models in SOURCES.md
 - [ ] The plan was committed before the result
 - [ ] I split by tablet and did not tune on the test half
-- [ ] I added a row to LOG.md
+- [ ] I added one file to log/
 - [ ] No photos, datasets, keys, personal data or paths from my computer
