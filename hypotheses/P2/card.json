@@ -1,0 +1,235 @@
+{
+ "id": "P2",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "partial",
+ "verdict": "not proven",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "69 of 249 are joined today",
+  "ru": "69 из 249 сейчас соединены"
+ },
+ "observation": {
+  "en": "Editors sometimes note \"possibly the same tablet\".",
+  "ru": "Издатели иногда пишут «возможно, та же табличка»."
+ },
+ "question": {
+  "en": "Does a scholar's \"possibly a join\" predict one?",
+  "ru": "Предсказывает ли стык пометка учёного «возможно»?"
+ },
+ "hypothesis": {
+  "en": "A remark \"possibly a join\" predicts a join better than \"certainly not\" does.",
+  "ru": "Пометка «возможно, стык» предсказывает стык лучше, чем «точно нет»."
+ },
+ "if_true": {
+  "en": "More of the \"possible\" pairs are joined today, and by other people.",
+  "ru": "Из «возможных» сегодня соединено больше, причём другими людьми."
+ },
+ "if_false": {
+  "en": "The same share, or the same people joined them.",
+  "ru": "Доля та же, или соединили те же люди."
+ },
+ "h0": {
+  "en": "Remarks do not go along with later joins.",
+  "ru": "Пометки не связаны с поздними стыками."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The authors of remarks enter the joins themselves.",
+    "ru": "Авторы пометок сами и вносят стыки."
+   },
+   "how": {
+    "en": "Not separated.",
+    "ru": "Не разделено."
+   },
+   "metric": "independent"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "249 \"possible\", 62 \"probable\" and 59 \"certainly not\" pairs.",
+   "ru": "249 «возможных», 62 «вероятных» и 59 «точно не» пар."
+  },
+  "unit": {
+   "en": "pair",
+   "ru": "пара"
+  },
+  "measure": "score",
+  "smallest_effect": 0.05,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.09 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.09 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "score",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ],
+  "failure": [
+   {
+    "metric": "score",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.55
+   }
+  ],
+  "controls": [
+   {
+    "metric": "independent",
+    "bound": "value",
+    "op": ">",
+    "value": 0
+   }
+  ]
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "possible": {
+   "label": {
+    "en": "\"Possible\", joined today",
+    "ru": "«Возможно», соединены сегодня"
+   },
+   "value": 0.277,
+   "low": 0.229,
+   "high": 0.333,
+   "compute": {
+    "file": "data.csv",
+    "kind": "is",
+    "column": "state_on_site",
+    "where": {
+     "kind": "possible"
+    },
+    "words": [
+     "joined, touching",
+     "joined, same tablet"
+    ]
+   },
+   "shown": "69"
+  },
+  "certainly_not": {
+   "label": {
+    "en": "\"Certainly not\", joined today",
+    "ru": "«Точно нет», соединены сегодня"
+   },
+   "value": 0.102,
+   "low": 0.034,
+   "high": 0.186,
+   "compute": {
+    "file": "data.csv",
+    "kind": "is",
+    "column": "state_on_site",
+    "where": {
+     "kind": "no"
+    },
+    "words": [
+     "joined, touching",
+     "joined, same tablet"
+    ]
+   },
+   "shown": "6"
+  },
+  "score": {
+   "label": {
+    "en": "Chance that a \"possible\" pair is ahead of a \"no\" pair",
+    "ru": "Шанс, что «возможная» пара опередит пару с «нет»"
+   },
+   "value": 0.584,
+   "low": 0.52,
+   "high": 0.645,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "joined_today",
+    "positive": "possible",
+    "negative": "no",
+    "higher": true
+   },
+   "from_table": true
+  },
+  "independent": {
+   "label": {
+    "en": "The same with joins made by others",
+    "ru": "То же для стыков, внесённых другими"
+   },
+   "value": null,
+   "low": null,
+   "high": null,
+   "not_measured": true
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "The remarks go along with later joins, but they are not an independent signal.",
+  "ru": "Пометки связаны с поздними стыками, но это не независимый признак."
+ },
+ "weak": {
+  "en": "\"Apart\" on the site does not mean \"disproved\".",
+  "ru": "«Порознь» на сайте не значит «опровергнуто»."
+ },
+ "learned": {
+  "en": "A forecast by the person who later records the outcome proves little.",
+  "ru": "Прогноз того, кто потом сам записывает исход, мало что доказывает."
+ },
+ "look": {
+  "en": "The main number again (chance that a \"possible\" pair is ahead of a \"no\" pair), and the same answer from the rule.",
+  "ru": "То же главное число (шанс, что «возможная» пара опередит пару с «нет») и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 1,
+  "download_gb": 0,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "words",
+  "column": "joined_today",
+  "by": "kind",
+  "labels": {
+   "1": {
+    "en": "joined today",
+    "ru": "соединены сегодня"
+   },
+   "0": {
+    "en": "apart",
+    "ru": "порознь"
+   },
+   "": {
+    "en": "no answer",
+    "ru": "нет ответа"
+   }
+  }
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "id": "H2",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "partial",
+ "verdict": "fails",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "rejects 7.7% of real joins",
+  "ru": "отбрасывает 7.7% настоящих стыков"
+ },
+ "observation": {
+  "en": "Signs on one tablet have about the same width.",
+  "ru": "На одной табличке знаки примерно одной ширины."
+ },
+ "question": {
+  "en": "Can a large difference in sign width rule out a join?",
+  "ru": "Может ли большая разница в ширине знаков исключить стык?"
+ },
+ "hypothesis": {
+  "en": "A difference in sign width of more than 40% rules out a join.",
+  "ru": "Разница ширины знаков больше 40% исключает стык."
+ },
+ "if_true": {
+  "en": "Almost no true join breaks the rule.",
+  "ru": "Почти ни один настоящий стык правило не нарушает."
+ },
+ "if_false": {
+  "en": "True joins break it too often.",
+  "ru": "Настоящие стыки нарушают его слишком часто."
+ },
+ "h0": {
+  "en": "The ban loses more than 5% of true joins.",
+  "ru": "Запрет теряет больше 5% настоящих стыков."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The first test was too small.",
+    "ru": "Первая проверка была слишком мала."
+   },
+   "how": {
+    "en": "The same ban on five times as many joins.",
+    "ru": "Тот же запрет на впятеро большем числе стыков."
+   },
+   "metric": "loss"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "117 joins with a measurable width.",
+   "ru": "117 стыков с измеримой шириной."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "loss",
+  "smallest_effect": 0.05,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.07 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.07 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "loss",
+    "bound": "value",
+    "op": "<=",
+    "value": 0.05
+   },
+   {
+    "metric": "loss",
+    "bound": "ci_high",
+    "op": "<=",
+    "value": 0.1
+   }
+  ],
+  "failure": [
+   {
+    "metric": "loss",
+    "bound": "value",
+    "op": ">",
+    "value": 0.05
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "loss": {
+   "label": {
+    "en": "True joins thrown away",
+    "ru": "Отброшено настоящих стыков"
+   },
+   "value": 0.077,
+   "low": 0.036,
+   "high": 0.141,
+   "compute": {
+    "file": "data.csv",
+    "kind": "above",
+    "column": "sign_width_log_ratio",
+    "where": {
+     "kind": "join"
+    },
+    "limit": 0.33647,
+    "interval": "exact"
+   }
+  },
+  "copies": {
+   "label": {
+    "en": "Copies thrown away",
+    "ru": "Отброшено копий"
+   },
+   "value": 0.211,
+   "low": 0.134,
+   "high": 0.306,
+   "compute": {
+    "file": "data.csv",
+    "kind": "above",
+    "column": "sign_width_log_ratio",
+    "where": {
+     "kind": "copy"
+    },
+    "limit": 0.33647,
+    "interval": "exact"
+   },
+   "from_table": true
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "The ban was withdrawn.",
+  "ru": "Запрет снят."
+ },
+ "weak": {
+  "en": "Measured before the scale fix, which can only have made widths look more different.",
+  "ru": "Измерено до исправления масштаба, который мог лишь увеличить кажущуюся разницу."
+ },
+ "learned": {
+  "en": "Zero losses in 22 still allow a loss of 15%.",
+  "ru": "Ноль потерь из 22 ещё допускает потерю 15%."
+ },
+ "look": {
+  "en": "The main number again (true joins thrown away), and the same answer from the rule.",
+  "ru": "То же главное число (отброшено настоящих стыков) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [
+  {
+   "reason": "weak test",
+   "note": {
+    "en": "The verdict rests on the middle value: the interval, 3.6% to 14.1%, still includes the allowed 5%.",
+    "ru": "Вывод держится на среднем значении: в интервал от 3,6% до 14,1% допустимые 5% ещё входят."
+   },
+   "link": ""
+  },
+  {
+   "reason": "trap",
+   "note": {
+    "en": "Counted before the error in the photo scale was fixed.",
+    "ru": "Посчитано до исправления ошибки в масштабе фото."
+   },
+   "link": "trap-scale"
+  }
+ ],
+ "picture": {
+  "type": "dist",
+  "column": "sign_width_log_ratio",
+  "kinds": "kind",
+  "classes": {
+   "join": {
+    "en": "same tablet",
+    "ru": "та же табличка"
+   },
+   "copy": {
+    "en": "copy",
+    "ru": "копия"
+   }
+  },
+  "xlabel": {
+   "en": "difference in sign width (logarithm), the ban starts at the line",
+   "ru": "разница ширины знаков (логарифм), запрет начинается от черты"
+  },
+  "line": 0.336
+ }
+}

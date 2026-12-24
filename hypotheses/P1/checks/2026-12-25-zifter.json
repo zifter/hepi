@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-25",
+ "by": "zifter",
+ "result": "partial",
+ "scope": "table",
+ "verdict": "not proven",
+ "numbers": {
+  "listed": [
+   0.484,
+   0.355,
+   0.614
+  ],
+  "nowhere": [
+   0.468,
+   0.34,
+   0.599
+  ]
+ },
+ "commit": "dbc1880055e44d3b80f613d30b32b6ac1d53b5b9",
+ "data_md5": {
+  "P1/data.csv": "0ea0cccb1855d7e61aaa403ddb398a85"
+ },
+ "data_sha256": "d6a3eea618363b99",
+ "code_sha256": "e3b0c44298fc1c14",
+ "rule_sha256": "de1ebdb8c65de445b1e612a92b498d6d4bbf813ca9f08eaaa1a310ba4499b931",
+ "same_code": true,
+ "new_data": false,
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "seconds": 0.0,
+ "note": ""
+}

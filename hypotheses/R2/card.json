@@ -1,0 +1,214 @@
+{
+ "id": "R2",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "partial",
+ "verdict": "fails",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "+0.021 [−0.011; 0.054]",
+  "ru": "+0.021 [−0.011; 0.054]"
+ },
+ "observation": {
+  "en": "The search model learned from clean text, but has to work on faulty readings.",
+  "ru": "Модель поиска училась на чистом тексте, а работать должна на чтениях с ошибками."
+ },
+ "question": {
+  "en": "Does training on automatic readings help?",
+  "ru": "Помогает ли обучение на автоматических чтениях?"
+ },
+ "hypothesis": {
+  "en": "Training on machine readings makes the search on readings better.",
+  "ru": "Обучение на машинных чтениях улучшает поиск по чтениям."
+ },
+ "if_true": {
+  "en": "A gain on tablets left out of training.",
+  "ru": "Прирост на табличках, не бывших в обучении."
+ },
+ "if_false": {
+  "en": "No gain.",
+  "ru": "Прироста нет."
+ },
+ "h0": {
+  "en": "Retraining changes nothing.",
+  "ru": "Переобучение ничего не меняет."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The partner is in the same photo.",
+    "ru": "Партнёр снят на том же фото."
+   },
+   "how": {
+    "en": "The same without queries that share a triple with the target.",
+    "ru": "То же без запросов с общей тройкой."
+   },
+   "metric": "gain_strict"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "282 queries from 245 tablets, nested cross-checking.",
+   "ru": "282 запроса с 245 табличек, вложенная перекрёстная проверка."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain",
+  "smallest_effect": 0.05,
+  "variants": 4,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.05 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.05 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  },
+  "correction": ""
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "retrained",
+    "bound": "value",
+    "op": ">=",
+    "value": 0.293
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": "<=",
+    "value": 0
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "gain": {
+   "label": {
+    "en": "Gain, first ten",
+    "ru": "Прирост, первые 10"
+   },
+   "value": 0.021,
+   "low": -0.011,
+   "high": 0.054,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_retrained",
+    "over": "rank_site_reading",
+    "top": 10
+   }
+  },
+  "retrained": {
+   "label": {
+    "en": "Retrained model, first ten",
+    "ru": "Новая модель, первые 10"
+   },
+   "value": 0.223,
+   "low": 0.173,
+   "high": 0.276,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_retrained",
+    "top": 10
+   }
+  },
+  "gain_strict": {
+   "label": {
+    "en": "Gain, no shared triple",
+    "ru": "Прирост, без общих троек"
+   },
+   "value": 0.023,
+   "low": -0.013,
+   "high": 0.058,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_retrained",
+    "over": "rank_site_reading",
+    "top": 10,
+    "where": {
+     "shares_a_sign_triple_with_target": "0"
+    }
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить."
+ },
+ "conclusion": {
+  "en": "Both conditions written in advance were missed.",
+  "ru": "Оба заранее записанных условия не выполнены."
+ },
+ "weak": {
+  "en": "The interval still allows a gain of five points: this shows no success, not that there is no effect.",
+  "ru": "Интервал допускает прирост в пять пунктов: успеха нет, но и отсутствие эффекта не показано."
+ },
+ "learned": {
+  "en": "Learning from faulty readings does not replace better readings.",
+  "ru": "Обучение на плохих чтениях не заменяет хороших чтений."
+ },
+ "look": {
+  "en": "The main number again (gain, first ten), and the same answer from the rule.",
+  "ru": "То же главное число (прирост, первые 10) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [
+  {
+   "reason": "weak test",
+   "note": {
+    "en": "A gain up to five points would fit these data.",
+    "ru": "С этими данными совместим и прирост до пяти пунктов."
+   },
+   "link": ""
+  },
+  {
+   "reason": "trap",
+   "note": {
+    "en": "The site also reads photos of pieces that are already glued together.",
+    "ru": "Сайт читает и фото уже склеенных кусков."
+   },
+   "link": "trap-glued"
+  }
+ ],
+ "picture": {
+  "type": "forest"
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "id": "C3",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "partial",
+ "verdict": "closed",
+ "evidence": {
+  "en": "Held-out",
+  "ru": "Отложенные данные"
+ },
+ "result": {
+  "en": "0.629, noise and sharpness alone 0.722",
+  "ru": "0.629, одни шум и резкость 0.722"
+ },
+ "observation": {
+  "en": "Each clay has its own fine grain.",
+  "ru": "У каждой глины своё мелкое зерно."
+ },
+ "question": {
+  "en": "Does grey clay texture on photos help?",
+  "ru": "Помогает ли серая текстура глины на фото?"
+ },
+ "hypothesis": {
+  "en": "Grey texture on photos recognises the tablet.",
+  "ru": "Серая фактура на фото узнаёт табличку."
+ },
+ "if_true": {
+  "en": "Texture does better than noise and sharpness of the photo.",
+  "ru": "Фактура лучше, чем шум и резкость снимка."
+ },
+ "if_false": {
+  "en": "Noise and sharpness do as well or better.",
+  "ru": "Шум и резкость не хуже или лучше."
+ },
+ "h0": {
+  "en": "Texture tells no more than the photo conditions.",
+  "ru": "Фактура говорит не больше, чем условия съёмки."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The two views were taken on one day with one camera.",
+    "ru": "Оба вида сняты в один день одной камерой."
+   },
+   "how": {
+    "en": "Noise and sharpness only.",
+    "ru": "Только шум и резкость."
+   },
+   "metric": "gain"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "70 pieces on another view, 39 neighbours on glued photos, 33 separate pairs.",
+   "ru": "70 кусков на другом виде, 39 соседей на склеенных фото, 33 отдельные пары."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain",
+  "smallest_effect": 0.05,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.07 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.07 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "texture": {
+   "label": {
+    "en": "Texture, the same piece on another view",
+    "ru": "Фактура, тот же кусок на другом виде"
+   },
+   "value": 0.629,
+   "low": 0.59,
+   "high": 0.67,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "texture_own_closer",
+    "where": {
+     "test": "same piece, other view"
+    }
+   }
+  },
+  "noise": {
+   "label": {
+    "en": "Noise and sharpness, the same",
+    "ru": "Шум и резкость, то же"
+   },
+   "value": 0.722,
+   "low": 0.686,
+   "high": 0.758,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "noise_and_sharpness_own_closer",
+    "where": {
+     "test": "same piece, other view"
+    }
+   }
+  },
+  "neighbours": {
+   "label": {
+    "en": "Texture, neighbours on one glued photo",
+    "ru": "Фактура, соседи на склеенном фото"
+   },
+   "value": 0.645,
+   "low": 0.58,
+   "high": 0.71,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "texture_own_closer",
+    "where": {
+     "test": "neighbours on one glued photo"
+    }
+   }
+  },
+  "apart": {
+   "label": {
+    "en": "Texture, joins photographed apart",
+    "ru": "Фактура, стыки, снятые порознь"
+   },
+   "value": 0.586,
+   "low": 0.47,
+   "high": 0.71,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "texture_own_closer",
+    "where": {
+     "test": "joined pieces photographed apart"
+    }
+   }
+  },
+  "gain": {
+   "label": {
+    "en": "Texture minus noise and sharpness",
+    "ru": "Фактура минус шум и резкость"
+   },
+   "value": -0.094,
+   "low": -0.148,
+   "high": -0.043,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "texture_own_closer",
+    "over": "noise_and_sharpness_own_closer",
+    "where": {
+     "test": "same piece, other view"
+    }
+   },
+   "from_table": true
+  }
+ },
+ "rule_note": {
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked. Our notes asked for the texture to beat the control.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. В наших записях требовалось, чтобы фактура превзошла контроль."
+ },
+ "conclusion": {
+  "en": "Photo conditions explain more than clay does.",
+  "ru": "Условия съёмки объясняют больше, чем глина."
+ },
+ "weak": {
+  "en": "One agent marked the glued pieces by hand.",
+  "ru": "Склеенные куски вручную разметил один агент."
+ },
+ "learned": {
+  "en": "If the noise of the camera recognises the tablet better than its clay, clay has not been measured.",
+  "ru": "Если шум камеры узнаёт табличку лучше глины, то глину мы не измерили."
+ },
+ "look": {
+  "en": "The main number again (texture minus noise and sharpness), and the same answer from the rule.",
+  "ru": "То же главное число (фактура минус шум и резкость) и тот же ответ правила."
+ },
+ "verdict_differs": {
+  "en": "Closed is our decision to stop here. By the rule the result is \"fails\".",
+  "ru": "«Закрыто» значит, что мы решили остановиться. По правилу итог: «не работает»."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "forest"
+ }
+}

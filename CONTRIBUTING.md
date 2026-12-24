@@ -4,6 +4,8 @@
 
 You need a [GitHub account](https://github.com/signup). GitHub does not accept anonymous pull requests, and the fork it comes from lives in your account.
 
+**Where to start:** `python verify.py --stale` lists what is due for another look, and why. A repeat takes minutes.
+
 ## With an agent
 
 Paste [the prompt from the README](README.md#paste-this-into-your-agent). The agent follows [AGENTS.md](AGENTS.md) and prepares one PR.
@@ -11,8 +13,8 @@ Paste [the prompt from the README](README.md#paste-this-into-your-agent). The ag
 ## By hand
 
 1. [Fork the repository](https://github.com/zifter/hepi/fork) and create a branch.
-2. **New test?** Copy [plans/TEMPLATE.md](plans/TEMPLATE.md) to `plans/<short-name>.md`, fill it in **before counting**, and open a **draft** PR. The draft shows others that the question is taken. If nothing happens in a draft for 30 days, others may take the question.
-3. Count, add the result to the same plan file, and mark the PR as ready.
+2. **New test?** Copy [plans/TEMPLATE.md](plans/TEMPLATE.md) to `plans/<short-name>.md`, fill it in **before counting**, make [a card](hypotheses/README.md#add-one) with the rule, and open a **draft** PR. The draft shows others that the question is taken. If nothing happens in a draft for 30 days, others may take the question.
+3. Count, add the result to the same plan file and to the card, run `python verify.py <ID>` and `python tools/build_site.py`, and mark the PR as ready.
 4. Add one file to [log/](log/README.md). If your result changes an answer, update [the page of the track](tracks/README.md) too.
 5. Fill in **Sources used**. This is required in every PR.
 
@@ -20,7 +22,8 @@ Paste [the prompt from the README](README.md#paste-this-into-your-agent). The ag
 | --- | --- | --- |
 | A new hypothesis or its result, also a negative one | `plans/` | `hypothesis.md` |
 | A promising pair of fragments | `candidates/` | `candidate.md` |
-| A repeat of our numbers, or a correction | the file you correct, or `plans/` | `reproduction-or-correction.md` |
+| A repeat of our numbers | `hypotheses/<ID>/checks/`, written by `python verify.py <ID> --record` | `reproduction-or-correction.md` |
+| A correction | the file you correct, or `plans/` | `reproduction-or-correction.md` |
 | A verdict on a pair | the pair's file in `candidates/` | `expert-verdict.md` |
 | A question | `plans/`, as a draft PR with the question only | `hypothesis.md` |
 
@@ -44,6 +47,8 @@ One sentence is enough. "Already joined in ..." is as welcome as a new observati
 ## What we check
 
 Automatic checks run on every PR: tests on made-up data, links, a ban on photos and large files, and a search for keys. They run without any secrets. For a first-time contributor a maintainer has to start them.
+
+The checks also recompute every verdict from its numbers and rule, and compare the rule with the one in your draft. The reviewer runs `python verify.py <ID>` as well.
 
 Then a maintainer reads the PR. We merge negative results. We do not merge results without a rule written in advance, unless they are marked *exploratory*.
 

@@ -1,0 +1,212 @@
+{
+ "id": "K1",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "runs",
+ "verdict": "fails",
+ "evidence": {
+  "en": "Held-out",
+  "ru": "Отложенные данные"
+ },
+ "result": {
+  "en": "copy ranked higher in 48–58%",
+  "ru": "копия выше в 48–58% случаев"
+ },
+ "observation": {
+  "en": "Search finds similar text, and a copy of a text is similar too.",
+  "ru": "Поиск находит похожий текст, а копия текста тоже похожа."
+ },
+ "question": {
+  "en": "Does text search rank joins above copies?",
+  "ru": "Ставит ли поиск по тексту стыки выше копий?"
+ },
+ "hypothesis": {
+  "en": "The text search ranks true joins above copies.",
+  "ru": "Поиск по тексту ставит настоящие стыки выше копий."
+ },
+ "if_true": {
+  "en": "For most queries the join stands higher.",
+  "ru": "У большинства запросов стык стоит выше."
+ },
+ "if_false": {
+  "en": "The copy stands as high or higher.",
+  "ru": "Копия стоит так же высоко или выше."
+ },
+ "h0": {
+  "en": "A copy ranks above the join at least as often as below it.",
+  "ru": "Копия стоит выше стыка не реже, чем ниже."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The plain search does the same.",
+    "ru": "Простой поиск ведёт себя так же."
+   },
+   "how": {
+    "en": "The same count for the baseline: 0.535.",
+    "ru": "Тот же счёт для простого поиска: 0.535."
+   },
+   "metric": "baseline"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "127 held-out queries with both a known join and a known copy.",
+   "ru": "127 отложенных запросов, у которых известны и стык, и копия."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "above",
+  "smallest_effect": 0.05,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.15 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.15 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "above",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.5
+   }
+  ],
+  "failure": [
+   {
+    "metric": "above",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.45
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "above": {
+   "label": {
+    "en": "Copy ranked above the join, new search",
+    "ru": "Копия выше стыка, новый поиск"
+   },
+   "value": 0.583,
+   "low": 0.483,
+   "high": 0.694,
+   "compute": {
+    "file": "T7/data.csv",
+    "kind": "mean",
+    "column": "copy_above_join_strict",
+    "where": {
+     "has_join_and_copy": "1"
+    }
+   }
+  },
+  "baseline": {
+   "label": {
+    "en": "The same, plain search",
+    "ru": "То же, простой поиск"
+   },
+   "value": 0.535,
+   "low": 0.436,
+   "high": 0.647,
+   "compute": {
+    "file": "T7/data.csv",
+    "kind": "mean",
+    "column": "copy_above_join_baseline",
+    "where": {
+     "has_join_and_copy": "1"
+    }
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "A high place in the list does not mean the same tablet.",
+  "ru": "Высокое место в списке не значит, что это та же табличка."
+ },
+ "weak": {
+  "en": "A side number of the final test.",
+  "ru": "Побочное число итоговой проверки."
+ },
+ "learned": {
+  "en": "Finding the text and finding the tablet are different tasks.",
+  "ru": "Найти текст и найти табличку: разные задачи."
+ },
+ "look": {
+  "en": "The main number again (copy ranked above the join, new search), and the same answer from the rule.",
+  "ru": "То же главное число (копия выше стыка, новый поиск) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 1,
+  "download_gb": 0.074,
+  "memory_gb": 8,
+  "minutes": 13
+ },
+ "full": {
+  "steps": [
+   "src/prepare.py",
+   "src/parse.py",
+   "src/labels.py",
+   "src/edges.py 1 0",
+   "src/blocks.py 1",
+   "src/feats.py dev",
+   "src/final.py half",
+   "src/final.py train",
+   "src/feats.py test",
+   "src/final.py heldout"
+  ],
+  "note": {
+   "en": "The same run as T7.",
+   "ru": "Тот же прогон, что и в T7."
+  }
+ },
+ "code": [
+  "src/prepare.py",
+  "src/parse.py",
+  "src/labels.py",
+  "src/edges.py",
+  "src/blocks.py",
+  "src/feats.py",
+  "src/strict.py",
+  "src/evalr.py",
+  "src/final.py"
+ ],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "words",
+  "column": "copy_above_join_strict",
+  "by": null,
+  "file": "T7/data.csv",
+  "labels": {
+   "1": {
+    "en": "copy higher",
+    "ru": "копия выше"
+   },
+   "0": {
+    "en": "join higher",
+    "ru": "стык выше"
+   }
+  },
+  "where": {
+   "has_join_and_copy": "1"
+  }
+ }
+}

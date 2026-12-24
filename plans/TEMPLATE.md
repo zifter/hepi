@@ -2,8 +2,12 @@
 
 Status: plan | counting | done
 
+The same rule goes into a card, where a script can check it: [how](../hypotheses/README.md#add-one). Why these steps: [METHOD.md](../METHOD.md).
+
 ## Rule, written before counting
 
+- **Card:** `hypotheses/<ID>/card.json`
+- **Hypothesis:** one statement that a number could prove wrong. **H0:** what would be true if it is wrong.
 - **Track:** joins | identify | restore | reassemble | undeciphered.
 - **Question:** one sentence.
 - **Closest earlier test:** ID from HYPOTHESES.md, and what is different here.
@@ -28,7 +32,7 @@ Date, change, reason, and whether you had seen any result. Write "none" if there
 - Variants tried.
 - Verdict: holds | fails | not proven | exploratory. If the test could hardly have seen the effect, a miss is *not proven*, not *fails*.
 - Weak points.
-- Commands to repeat it.
+- Commands to repeat it: `python verify.py <ID>`, and what else is needed.
 
 ## Sources used
 

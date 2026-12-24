@@ -16,7 +16,7 @@ Thousands of clay tablets from Mesopotamia survive as pieces, scattered over mus
   </picture>
 </a>
 
-[Walk through the process and try to tell a join from a copy](https://zifter.github.io/hepi/) (English and Russian).
+[Walk through the process, try to tell a join from a copy, and open any of the 44 hypotheses](https://zifter.github.io/hepi/) (English and Russian).
 
 How we look for pieces of the same tablet (track 1, joins):
 
@@ -91,7 +91,18 @@ These are results of track 1.
 | Does not work | **Telling a join from a copy.** Many tablets carry the same text. When a query has both a known join and a known copy, the copy ranks higher in about half of the cases. | [K1](HYPOTHESES.md#k1) |
 | Does not work | **Matching broken edges on photos**, clay colour, and a network trained to know the scribe. | [S1](HYPOTHESES.md#s1), [C1](HYPOTHESES.md#c1), [H4](HYPOTHESES.md#h4) |
 
-All 44 tests, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
+All 44 tests, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or as [cards with pictures](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
+
+## Check any of them yourself
+
+```bash
+pip install -r requirements.txt
+python verify.py --list      # what can be checked, and how far
+python verify.py H1          # recount the numbers of H1 and apply its rule, seconds
+python verify.py --stale     # what is due for another look, and why
+```
+
+Three entries run from the open data ([T7](HYPOTHESES.md#t7), [K1](HYPOTHESES.md#k1), [K2](HYPOTHESES.md#k2)), 33 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
 
 ## Open questions
 
@@ -126,7 +137,7 @@ python src/final.py half                    # a check on the tuning half
 
 The whole block took **about 8 minutes** on an Apple silicon Mac with two threads: 45 seconds for the download, 6 minutes for the search. The packages add about 200 MB on disk. The last command should print `strict ... top-10 0.491` and `baseline ... top-10 0.377`, as in [results](results/README.md).
 
-To reproduce the held-out number of T7, continue with `final.py train`, `feats.py test` and `final.py heldout`. That half is spent: use it to check our number, never to choose a method. The plain search and the simple rival of T1 are `baseline.py` and `rerank_simple.py`; `agent.py test 55 opus`, `score.py opus` and `stress.py` need the `claude` command line tool and cost tokens.
+To reproduce the held-out number of T7, continue with `final.py train`, `feats.py test` and `final.py heldout`, or let `python verify.py T7 --full` do all of it and compare. That half is spent: use it to check our number, never to choose a method. The plain search and the simple rival of T1 are `baseline.py` and `rerank_simple.py`; `agent.py test 55 opus`, `score.py opus` and `stress.py` need the `claude` command line tool and cost tokens.
 
 Data comes in four tiers, and only the first is needed to start. Sizes, licences and authors: [SOURCES.md](SOURCES.md).
 

@@ -1,0 +1,232 @@
+{
+ "id": "R6",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "partial",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "top-10 0.553 → 0.641",
+  "ru": "первые 10: 0.553 → 0.641"
+ },
+ "observation": {
+  "en": "Rare signs decide a search, and the detector does not know them.",
+  "ru": "Поиск решают редкие знаки, а детектор их не знает."
+ },
+ "question": {
+  "en": "Does a rare-sign classifier help find copies?",
+  "ru": "Помогает ли классификатор редких знаков находить копии?"
+ },
+ "hypothesis": {
+  "en": "A classifier for rare signs brings more known copies into the first ten.",
+  "ru": "Классификатор редких знаков поднимает в первую десятку больше известных копий."
+ },
+ "if_true": {
+  "en": "A gain that stays when the language model has never seen the copies.",
+  "ru": "Прирост, который остаётся, даже если языковая модель копий не видела."
+ },
+ "if_false": {
+  "en": "No gain, or only from remembered copies.",
+  "ru": "Прироста нет, или он только от запомненных копий."
+ },
+ "h0": {
+  "en": "The classifier changes nothing.",
+  "ru": "Классификатор ничего не меняет."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The language model remembers the copy.",
+    "ru": "Языковая модель помнит копию."
+   },
+   "how": {
+    "en": "All copies removed from the language model.",
+    "ru": "Все копии убраны из языковой модели."
+   },
+   "metric": "gain_clean"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "217 pieces from 211 tablets with a known copy.",
+   "ru": "217 кусков с 211 табличек, у которых есть известная копия."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain",
+  "smallest_effect": 0.05,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.09 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.09 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": "<=",
+    "value": 0
+   }
+  ],
+  "controls": [
+   {
+    "metric": "gain_clean",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ]
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "gain": {
+   "label": {
+    "en": "Gain, first ten plus one over the place",
+    "ru": "Прирост, первые 10 плюс единица на место"
+   },
+   "value": 0.128,
+   "low": 0.066,
+   "high": 0.19,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_mrr_gain",
+    "column": "rank_with_classifier",
+    "over": "rank_without_classifier",
+    "top": 10
+   }
+  },
+  "gain_clean": {
+   "label": {
+    "en": "The same, copies removed from the language model",
+    "ru": "То же, копии убраны из языковой модели"
+   },
+   "value": 0.12,
+   "low": 0.059,
+   "high": 0.182,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_mrr_gain",
+    "column": "rank_with_classifier_no_copies_in_lm",
+    "over": "rank_without_classifier_no_copies_in_lm",
+    "top": 10
+   }
+  },
+  "before": {
+   "label": {
+    "en": "Without the classifier, first ten",
+    "ru": "Без классификатора, первые 10"
+   },
+   "value": 0.553,
+   "low": 0.486,
+   "high": 0.618,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_without_classifier",
+    "top": 10
+   }
+  },
+  "after": {
+   "label": {
+    "en": "With the classifier, first ten",
+    "ru": "С классификатором, первые 10"
+   },
+   "value": 0.641,
+   "low": 0.575,
+   "high": 0.702,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_with_classifier",
+    "top": 10
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить."
+ },
+ "conclusion": {
+  "en": "It helps to find copies. For joins see R7.",
+  "ru": "Копии находить помогает. Про стыки см. R7."
+ },
+ "weak": {
+  "en": "An earlier attempt missed its own condition, so a new rule was written for other pieces.",
+  "ru": "Прежняя попытка не выполнила своё условие, для других кусков записано новое правило."
+ },
+ "learned": {
+  "en": "What helps with copies need not help with joins.",
+  "ru": "То, что помогает с копиями, не обязано помогать со стыками."
+ },
+ "look": {
+  "en": "The main number again (gain, first ten plus one over the place), and the same answer from the rule.",
+  "ru": "То же главное число (прирост, первые 10 плюс единица на место) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1,
+  "gpu": true
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  },
+  {
+   "text": "Sign detector and photos, Zenodo 17395154, CC BY 4.0",
+   "url": "https://zenodo.org/records/17395154"
+  },
+  {
+   "text": "Sign images, Zenodo 17949595, CC BY-NC 4.0",
+   "url": "https://zenodo.org/records/17949595"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "curve",
+  "columns": {
+   "rank_with_classifier": {
+    "en": "with classifier",
+    "ru": "с классификатором"
+   },
+   "rank_without_classifier": {
+    "en": "without",
+    "ru": "без него"
+   },
+   "rank_site_reading": {
+    "en": "site reading",
+    "ru": "чтение сайта"
+   }
+  }
+ }
+}

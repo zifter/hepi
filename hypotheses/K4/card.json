@@ -1,0 +1,209 @@
+{
+ "id": "K4",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "partial",
+ "verdict": "fails",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "0.651, piece size alone 0.650",
+  "ru": "0.651, один размер куска 0.650"
+ },
+ "observation": {
+  "en": "Scholars have rejected some pairs that look alike. These are the hardest cases.",
+  "ru": "Некоторые похожие пары учёные отвергли. Это самые трудные случаи."
+ },
+ "question": {
+  "en": "Do our tools agree with scholars' \"not a join\"?",
+  "ru": "Согласны ли наши инструменты с «не стык» учёных?"
+ },
+ "hypothesis": {
+  "en": "Our tools agree with scholars who say \"not a join\".",
+  "ru": "Наши средства согласны с учёными, которые говорят «не стык»."
+ },
+ "if_true": {
+  "en": "Text and writing do better than the size of the piece.",
+  "ru": "Текст и почерк справляются лучше, чем размер куска."
+ },
+ "if_false": {
+  "en": "Size alone does as well.",
+  "ru": "Одного размера достаточно."
+ },
+ "h0": {
+  "en": "The tools do no better than piece size.",
+  "ru": "Средства не лучше размера куска."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Rejected pieces differ in size.",
+    "ru": "Отвергнутые куски другого размера."
+   },
+   "how": {
+    "en": "The size of the piece alone.",
+    "ru": "Один размер куска."
+   },
+   "metric": "gain"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "124 joins and 42 rejected pairs (31 groups).",
+   "ru": "124 стыка и 42 отвергнутые пары (31 группа)."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain",
+  "smallest_effect": 0.05,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.20 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.20 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "score",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "score": {
+   "label": {
+    "en": "Text, writing and network",
+    "ru": "Текст, почерк и сеть"
+   },
+   "value": 0.651,
+   "low": 0.54,
+   "high": 0.78,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "text_writing_network",
+    "positive": "join",
+    "negative": "scholar says no"
+   }
+  },
+  "size": {
+   "label": {
+    "en": "Piece size alone",
+    "ru": "Один размер куска"
+   },
+   "value": 0.65,
+   "low": 0.55,
+   "high": 0.74,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "piece_size",
+    "positive": "join",
+    "negative": "scholar says no"
+   }
+  },
+  "gain": {
+   "label": {
+    "en": "Tools minus size",
+    "ru": "Средства минус размер"
+   },
+   "value": 0.002,
+   "low": -0.135,
+   "high": 0.141,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc_gain",
+    "column": "text_writing_network",
+    "positive": "join",
+    "negative": "scholar says no",
+    "over": "piece_size"
+   },
+   "from_table": true
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "On the hardest real cases our tools show no advantage over piece size.",
+  "ru": "На самых трудных случаях наши средства не показали преимущества над размером куска."
+ },
+ "weak": {
+  "en": "42 pairs and wide intervals.",
+  "ru": "42 пары и широкие интервалы."
+ },
+ "learned": {
+  "en": "The test that matters most has the fewest examples.",
+  "ru": "У самой важной проверки меньше всего примеров."
+ },
+ "look": {
+  "en": "The main number again (tools minus size), and the same answer from the rule.",
+  "ru": "То же главное число (средства минус размер) и тот же ответ правила."
+ },
+ "verdict_differs": {
+  "en": "By the rule this is not proven: with 42 pairs, a real advantage would still fit the interval.",
+  "ru": "По правилу это «не доказано»: при 42 парах в интервал ещё помещается настоящее преимущество."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [
+  {
+   "reason": "weak test",
+   "note": {
+    "en": "42 rejected pairs from 31 groups.",
+    "ru": "42 отвергнутые пары из 31 группы."
+   },
+   "link": ""
+  }
+ ],
+ "picture": {
+  "type": "forest"
+ }
+}

@@ -1,0 +1,265 @@
+{
+ "id": "H3",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "partial",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "0.704 [0.63; 0.77], target 0.80",
+  "ru": "0.704 [0.63; 0.77], цель 0.80"
+ },
+ "observation": {
+  "en": "Hard copies carry the same text, so only the clay and the hand can tell them apart.",
+  "ru": "У трудных копий тот же текст, поэтому различить их могут только глина и рука."
+ },
+ "question": {
+  "en": "Does handwriting separate joins from hard copies?",
+  "ru": "Отличает ли почерк стыки от трудных копий?"
+ },
+ "hypothesis": {
+  "en": "Writing and an image network separate joins from hard copies well enough to use.",
+  "ru": "Почерк и нейросеть по снимкам отличают стыки от трудных копий достаточно хорошо для дела."
+ },
+ "if_true": {
+  "en": "0.80 or more.",
+  "ru": "0.80 или больше."
+ },
+ "if_false": {
+  "en": "Below 0.80, or no better than photo conditions.",
+  "ru": "Ниже 0.80 или не лучше условий съёмки."
+ },
+ "h0": {
+  "en": "The score stays below 0.80.",
+  "ru": "Оценка остаётся ниже 0.80."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Pieces of one tablet are photographed alike.",
+    "ru": "Куски одной таблички сняты одинаково."
+   },
+   "how": {
+    "en": "Photo conditions alone.",
+    "ru": "Одни условия съёмки."
+   },
+   "metric": "gain"
+  },
+  {
+   "what": {
+    "en": "The network sees clay, not writing.",
+    "ru": "Сеть видит глину, а не письмо."
+   },
+   "how": {
+    "en": "Cut-outs without signs: 0.600, so partly true.",
+    "ru": "Вырезки без знаков: 0.600, значит, отчасти так."
+   },
+   "metric": "blank"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "124 joins and 89 hard copies (55 groups).",
+   "ru": "124 стыка и 89 трудных копий (55 групп)."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "score",
+  "smallest_effect": 0.05,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.10 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.10 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "score",
+    "bound": "value",
+    "op": ">=",
+    "value": 0.8
+   },
+   {
+    "metric": "score",
+    "bound": "ci_low",
+    "op": ">=",
+    "value": 0.65
+   }
+  ],
+  "failure": [
+   {
+    "metric": "score",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.8
+   }
+  ],
+  "controls": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ]
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "score": {
+   "label": {
+    "en": "Writing and network: chance to rank a join above a hard copy",
+    "ru": "Почерк и сеть: шанс поставить стык выше трудной копии"
+   },
+   "value": 0.704,
+   "low": 0.63,
+   "high": 0.77,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "writing_and_network",
+    "positive": "join",
+    "negative": "hard copy"
+   }
+  },
+  "photo": {
+   "label": {
+    "en": "Photo conditions alone, before the scale fix",
+    "ru": "Одни условия съёмки, до исправления масштаба"
+   },
+   "value": 0.515,
+   "low": 0.422,
+   "high": 0.602,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "before_fix_photo_conditions",
+    "positive": "join",
+    "negative": "hard copy"
+   }
+  },
+  "gain": {
+   "label": {
+    "en": "Gain over photo conditions, before the fix",
+    "ru": "Прирост к условиям съёмки, до исправления"
+   },
+   "value": 0.189,
+   "low": 0.084,
+   "high": 0.307,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc_gain",
+    "column": "before_fix_writing_and_network",
+    "positive": "join",
+    "negative": "hard copy",
+    "over": "before_fix_photo_conditions"
+   }
+  },
+  "blank": {
+   "label": {
+    "en": "Cut-outs without signs",
+    "ru": "Вырезки без знаков"
+   },
+   "value": 0.6,
+   "low": 0.512,
+   "high": 0.684,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "network_on_cutouts_without_signs",
+    "positive": "join",
+    "negative": "hard copy"
+   }
+  },
+  "text": {
+   "label": {
+    "en": "Text alone",
+    "ru": "Один текст"
+   },
+   "value": 0.52,
+   "low": 0.436,
+   "high": 0.608,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "before_fix_text",
+    "positive": "join",
+    "negative": "hard copy"
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked. It was a condition of the whole project: 0.80, lower end 0.65.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. Это было условие всего проекта: 0.80, нижняя граница 0.65."
+ },
+ "conclusion": {
+  "en": "There is a signal, but it misses the level we asked for.",
+  "ru": "Сигнал есть, но до нужного уровня не дотягивает."
+ },
+ "weak": {
+  "en": "No independent check was made.",
+  "ru": "Независимой проверки не было."
+ },
+ "learned": {
+  "en": "\"Better than chance\" and \"good enough\" are two questions, and need two rules.",
+  "ru": "«Лучше случайного» и «достаточно хорошо»: два разных вопроса, и правил нужно два."
+ },
+ "look": {
+  "en": "The main number again (writing and network: chance to rank a join above a hard copy), and the same answer from the rule.",
+  "ru": "То же главное число (почерк и сеть: шанс поставить стык выше трудной копии) и тот же ответ правила."
+ },
+ "verdict_differs": {
+  "en": "The log says that a signal is there, which is true. The rule written in advance asked for 0.80, and that was missed.",
+  "ru": "В журнале сказано, что сигнал есть, и это верно. Но записанное заранее правило требовало 0.80, и это не выполнено."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "dist",
+  "column": "writing_and_network",
+  "kinds": "kind",
+  "classes": {
+   "join": {
+    "en": "same tablet",
+    "ru": "та же табличка"
+   },
+   "hard copy": {
+    "en": "hard copy",
+    "ru": "трудная копия"
+   }
+  },
+  "xlabel": {
+   "en": "difference between the two pieces, smaller is more alike",
+   "ru": "различие двух кусков, меньше значит похожее"
+  }
+ }
+}

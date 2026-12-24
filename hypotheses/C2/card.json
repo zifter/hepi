@@ -1,0 +1,200 @@
+{
+ "id": "C2",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "partial",
+ "verdict": "fails",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "+0.016 [−0.009; 0.041]",
+  "ru": "+0.016 [−0.009; 0.041]"
+ },
+ "observation": {
+  "en": "Inside, broken clay shows its grain and inclusions.",
+  "ru": "Внутри, на изломе, видны зерно и примеси глины."
+ },
+ "question": {
+  "en": "Does the material of the break help?",
+  "ru": "Помогает ли материал излома?"
+ },
+ "hypothesis": {
+  "en": "The material of the break adds to writing and handwriting.",
+  "ru": "Материал излома добавляет к письму и почерку."
+ },
+ "if_true": {
+  "en": "A gain when the break is added.",
+  "ru": "Прирост при добавлении излома."
+ },
+ "if_false": {
+  "en": "No gain, or the photo explains it.",
+  "ru": "Прироста нет, или его объясняет съёмка."
+ },
+ "h0": {
+  "en": "The break adds nothing.",
+  "ru": "Излом ничего не добавляет."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Pieces of one tablet have the same number of photo views.",
+    "ru": "У кусков одной таблички одинаковое число видов на фото."
+   },
+   "how": {
+    "en": "A score from the number of views alone, with no clay at all: 0.69.",
+    "ru": "Оценка по одному числу видов, совсем без глины: 0.69."
+   },
+   "metric": "views"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "64 joins and 51 hard copies with usable cut-outs of the break.",
+   "ru": "64 стыка и 51 трудная копия с пригодными вырезками излома."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain",
+  "smallest_effect": 0.05,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.04 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.04 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "gain": {
+   "label": {
+    "en": "What the break adds",
+    "ru": "Сколько добавляет излом"
+   },
+   "value": 0.016,
+   "low": -0.009,
+   "high": 0.041,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc_gain",
+    "column": "writing_network_break",
+    "positive": "join",
+    "negative": "hard copy",
+    "over": "writing_network"
+   }
+  },
+  "alone": {
+   "label": {
+    "en": "The break alone",
+    "ru": "Один излом"
+   },
+   "value": 0.7,
+   "low": 0.61,
+   "high": 0.79,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "break_material",
+    "positive": "join",
+    "negative": "hard copy"
+   },
+   "rounded": true
+  },
+  "views": {
+   "label": {
+    "en": "Number of views alone",
+    "ru": "Одно число видов"
+   },
+   "value": 0.69,
+   "low": 0.579,
+   "high": 0.785,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "number_of_views_differs",
+    "positive": "join",
+    "negative": "hard copy"
+   },
+   "rounded": true
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "It looks good alone and adds nothing.",
+  "ru": "Сам по себе выглядит хорошо, но ничего не добавляет."
+ },
+ "weak": {
+  "en": "Not counted again after the scale fix.",
+  "ru": "После исправления масштаба не пересчитано."
+ },
+ "learned": {
+  "en": "Even the number of views in a photo separates pairs. Each photo feature needs that control.",
+  "ru": "Пары различает даже число видов на фото. Этот контроль нужен каждому признаку с фото."
+ },
+ "look": {
+  "en": "The main number again (what the break adds), and the same answer from the rule.",
+  "ru": "То же главное число (сколько добавляет излом) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [
+  {
+   "reason": "trap",
+   "note": {
+    "en": "Counted before the error in the photo scale was fixed.",
+    "ru": "Посчитано до исправления ошибки в масштабе фото."
+   },
+   "link": "trap-scale"
+  }
+ ],
+ "picture": {
+  "type": "forest"
+ }
+}

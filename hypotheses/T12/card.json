@@ -1,0 +1,170 @@
+{
+ "id": "T12",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "not portable yet",
+ "verdict": "not proven",
+ "evidence": {
+  "en": "Case work",
+  "ru": "Разбор вручную"
+ },
+ "result": {
+  "en": "no proven join; third batch unfinished",
+  "ru": "доказанных стыков нет, третья порция не закончена"
+ },
+ "observation": {
+  "en": "New fragments often come from one museum box, so pieces of one tablet may have been published together.",
+  "ru": "Новые обломки часто из одного ящика, поэтому куски одной таблички могли издать вместе."
+ },
+ "question": {
+  "en": "Do newly published fragments join each other?",
+  "ru": "Стыкуются ли недавно изданные обломки между собой?"
+ },
+ "hypothesis": {
+  "en": "Some of the new fragments join each other, and the search finds them.",
+  "ru": "Часть новых обломков стыкуется между собой, и поиск это находит."
+ },
+ "if_true": {
+  "en": "A pair from the list is confirmed as a join.",
+  "ru": "Пара из списка подтверждается как стык."
+ },
+ "if_false": {
+  "en": "All pairs are rejected.",
+  "ru": "Все пары отклонены."
+ },
+ "h0": {
+  "en": "The lists hold no join.",
+  "ru": "Стыков в списках нет."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The search does not work on new against new.",
+    "ru": "Поиск новых среди новых не работает."
+   },
+   "how": {
+    "en": "Twelve joins known from other catalogues.",
+    "ru": "Двенадцать стыков, известных по другим каталогам."
+   },
+   "metric": "known_found"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "15,635 new fragments among themselves; three lists of pairs.",
+   "ru": "15 635 новых обломков между собой; три списка пар."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "proven",
+  "smallest_effect": 0.02,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance, and there is no interval to judge it by.",
+   "ru": "Заранее не считали, а интервала, по которому можно судить, нет."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "proven",
+    "bound": "value",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "proven",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.02
+   }
+  ],
+  "controls": [
+   {
+    "metric": "known_found",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ]
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "proven": {
+   "label": {
+    "en": "Proven joins",
+    "ru": "Доказанные стыки"
+   },
+   "value": 0,
+   "low": null,
+   "high": null,
+   "shown": "no proven join"
+  },
+  "known_found": {
+   "label": {
+    "en": "Known joins in the first ten, from the better side",
+    "ru": "Известные стыки в первой десятке, с лучшей стороны"
+   },
+   "value": 0.583,
+   "low": 0.277,
+   "high": 0.848,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "found_in_first_ten",
+    "interval": "exact"
+   },
+   "shown": "7 of 12"
+  }
+ },
+ "rule_note": {
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить."
+ },
+ "conclusion": {
+  "en": "No join is proven, and the third list is not finished.",
+  "ru": "Ни один стык не доказан, третий список не закончен."
+ },
+ "weak": {
+  "en": "The control is almost all from Nineveh, the third list mostly is not.",
+  "ru": "Контроль почти весь из Ниневии, а третий список в основном нет."
+ },
+ "learned": {
+  "en": "With twelve known joins we cannot say well how much the search misses.",
+  "ru": "По двенадцати известным стыкам трудно сказать, сколько поиск пропускает."
+ },
+ "look": {
+  "en": "Nothing to run here yet: the numbers are quoted from our notes.",
+  "ru": "Запускать здесь пока нечего: числа взяты из наших записей."
+ },
+ "needs": {
+  "tier": 2,
+  "download_gb": 2.3,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The lists are our own candidates, so they are not named.",
+   "ru": "Списки: наши кандидаты, поэтому они не названы."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": []
+}

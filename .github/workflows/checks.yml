@@ -20,6 +20,8 @@ jobs:
           fetch-depth: 0
       - name: No photos, large files or local paths; candidate files are complete
         run: python3 tools/check_repo.py
+      - name: Rules of new hypotheses were recorded before the result and have not changed
+        run: python3 tools/cards.py prereg
       - name: Links inside the repository
         run: python3 tools/check_links.py
       - name: Keys and passwords
@@ -41,3 +43,5 @@ jobs:
       - run: pip install -r requirements.txt
       - name: The whole search on made-up tablets
         run: python -m unittest discover -s tests -v
+      - name: Every saved table gives the published numbers
+        run: python verify.py --all

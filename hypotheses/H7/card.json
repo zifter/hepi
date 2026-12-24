@@ -1,0 +1,221 @@
+{
+ "id": "H7",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "partial",
+ "verdict": "not proven",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "0.820, rejected marks 0.717",
+  "ru": "0.820, забракованные отметины 0.717"
+ },
+ "observation": {
+  "en": "On modern clay, wedge shapes point to the series (H6).",
+  "ru": "На современной глине форма клиньев указывает на серию (H6)."
+ },
+ "question": {
+  "en": "Do wedge shapes identify an ancient tablet?",
+  "ru": "Узнаётся ли древняя табличка по клиньям?"
+ },
+ "hypothesis": {
+  "en": "Wedge shapes identify an ancient tablet.",
+  "ru": "По форме клиньев можно узнать древнюю табличку."
+ },
+ "if_true": {
+  "en": "Clear wedges do much better than marks that are no wedges.",
+  "ru": "Явные клинья намного лучше отметин, которые клиньями не являются."
+ },
+ "if_false": {
+  "en": "Chips and ruling lines do as well.",
+  "ru": "Сколы и линейки справляются не хуже."
+ },
+ "h0": {
+  "en": "Wedges are no better than rejected marks.",
+  "ru": "Клинья не лучше отбракованных отметин."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The general state of the surface gives it away.",
+    "ru": "Выдаёт общее состояние поверхности."
+   },
+   "how": {
+    "en": "The same measure on marks rejected as \"not wedges\".",
+    "ru": "Та же мера на отметинах, отбракованных как «не клинья»."
+   },
+   "metric": "gain"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "33 tablets of the Hilprecht Collection, left half against right half.",
+   "ru": "33 таблички коллекции Хильпрехта, левая половина против правой."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "score",
+  "smallest_effect": 0.05,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.11 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.11 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "score",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ],
+  "failure": [
+   {
+    "metric": "score",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.55
+   }
+  ],
+  "controls": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.05
+   }
+  ]
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "score": {
+   "label": {
+    "en": "Clear wedges, left and right halves",
+    "ru": "Явные клинья, левая и правая половины"
+   },
+   "value": 0.82,
+   "low": 0.74,
+   "high": 0.89,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "clear_wedges",
+    "where": {
+     "halves": "left/right"
+    }
+   }
+  },
+  "top_bottom": {
+   "label": {
+    "en": "Clear wedges, top and bottom",
+    "ru": "Явные клинья, верх и низ"
+   },
+   "value": 0.8,
+   "low": 0.72,
+   "high": 0.88,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "clear_wedges",
+    "where": {
+     "halves": "top/bottom"
+    }
+   }
+  },
+  "rejected": {
+   "label": {
+    "en": "Rejected marks, left and right",
+    "ru": "Отбракованные отметины, лево и право"
+   },
+   "value": 0.717,
+   "low": 0.629,
+   "high": 0.801,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "rejected_marks",
+    "where": {
+     "halves": "left/right"
+    }
+   }
+  },
+  "gain": {
+   "label": {
+    "en": "Wedges minus rejected marks",
+    "ru": "Клинья минус отбракованные отметины"
+   },
+   "value": 0.088,
+   "low": -0.011,
+   "high": 0.197,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "clear_wedges",
+    "over": "rejected_marks",
+    "where": {
+     "halves": "left/right"
+    }
+   },
+   "from_table": true
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "Much of the signal is the general state of the surface.",
+  "ru": "Большая часть сигнала: общее состояние поверхности."
+ },
+ "weak": {
+  "en": "Halves of one scan are easier than separated pieces, and nobody marked the wedges by hand.",
+  "ru": "Половины одного скана проще, чем разбросанные куски, и вручную клинья никто не размечал."
+ },
+ "learned": {
+  "en": "A control made of \"wrong\" marks shows how much a surface tells by itself.",
+  "ru": "Контроль из «не тех» отметин показывает, сколько поверхность выдаёт сама."
+ },
+ "look": {
+  "en": "The main number again (clear wedges, left and right halves), and the same answer from the rule.",
+  "ru": "То же главное число (явные клинья, левая и правая половины) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 4,
+  "download_gb": 35,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  },
+  {
+   "text": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, CC BY-SA 4.0",
+   "url": "https://doi.org/10.11588/data/IE8CCN"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "forest"
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "id": "P4",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "needs data",
+ "verdict": "not proven",
+ "evidence": {
+  "en": "Case work",
+  "ru": "Разбор вручную"
+ },
+ "result": {
+  "en": "21 candidates, none proven",
+  "ru": "21 кандидат, ни один не доказан"
+ },
+ "observation": {
+  "en": "After all filters, 21 pairs were left.",
+  "ru": "После всех отсевов осталась 21 пара."
+ },
+ "question": {
+  "en": "Are our own candidates joins?",
+  "ru": "Стыки ли наши собственные кандидаты?"
+ },
+ "hypothesis": {
+  "en": "At least one of our candidates is an unrecorded join.",
+  "ru": "Хотя бы один наш кандидат: незаписанный стык."
+ },
+ "if_true": {
+  "en": "A specialist confirms it, or the edges fit in 3D.",
+  "ru": "Это подтверждает специалист, или края сходятся в 3D."
+ },
+ "if_false": {
+  "en": "All are rejected.",
+  "ru": "Все отвергнуты."
+ },
+ "h0": {
+  "en": "None of the candidates is a join.",
+  "ru": "Ни один кандидат не стык."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "They are copies or already known.",
+    "ru": "Это копии или уже известные стыки."
+   },
+   "how": {
+    "en": "Joins, hard copies and strangers measured the same way.",
+    "ru": "Стыки, трудные копии и чужие пары измерены так же."
+   },
+   "metric": null
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "21 pairs, studied one by one.",
+   "ru": "21 пара, разобранная по одной."
+  },
+  "unit": {
+   "en": "pair",
+   "ru": "пара"
+  },
+  "measure": "proven",
+  "smallest_effect": 1,
+  "variants": null,
+  "power": {
+   "en": "Case work: a specialist, photos of the edges or a 3D scan decide.",
+   "ru": "Разбор случаев: решают специалист, фото краёв или 3D-скан."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "proven",
+    "bound": "value",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "open",
+    "bound": "value",
+    "op": "<=",
+    "value": 0
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "proven": {
+   "label": {
+    "en": "Proven joins",
+    "ru": "Доказанные стыки"
+   },
+   "value": 0,
+   "low": null,
+   "high": null,
+   "shown": "none is proven"
+  },
+  "open": {
+   "label": {
+    "en": "Candidates still open",
+    "ru": "Кандидаты, которые ещё открыты"
+   },
+   "value": 21,
+   "low": null,
+   "high": null,
+   "shown": "21"
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "None is proven, and several became weaker.",
+  "ru": "Не доказан ни один, несколько ослабли."
+ },
+ "weak": {
+  "en": "Nobody outside the project has reviewed them.",
+  "ru": "Вне проекта их никто не проверял."
+ },
+ "learned": {
+  "en": "A list of candidates is a request for help, not a result.",
+  "ru": "Список кандидатов: просьба о помощи, а не результат."
+ },
+ "look": {
+  "en": "Nothing to run here yet: the numbers are quoted from our notes.",
+  "ru": "Запускать здесь пока нечего: числа взяты из наших записей."
+ },
+ "needs": {
+  "tier": 3,
+  "download_gb": 14,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The pairs are withheld until specialists have looked at them.",
+   "ru": "Пары не называем, пока их не посмотрят специалисты."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": []
+}

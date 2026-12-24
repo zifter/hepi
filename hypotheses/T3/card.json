@@ -1,0 +1,265 @@
+{
+ "id": "T3",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-22",
+ "status": "partial",
+ "verdict": "not proven",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "top-50 0.582 → 0.717, on text with restorations",
+  "ru": "первые 50: 0.582 → 0.717, но на тексте с восстановлениями"
+ },
+ "observation": {
+  "en": "Each signal of the text sees something else: signs, words, neighbours, a trained encoder.",
+  "ru": "Каждый признак текста видит своё: знаки, слова, соседей, обученную сеть."
+ },
+ "question": {
+  "en": "Do combined text signals and a neural encoder improve search?",
+  "ru": "Улучшают ли поиск сводные признаки текста и нейросеть?"
+ },
+ "hypothesis": {
+  "en": "Adding a trained text encoder to the combined signals puts more partners into the first 50.",
+  "ru": "Если добавить к сводным признакам обученную сеть, в первые 50 попадёт больше партнёров."
+ },
+ "if_true": {
+  "en": "A gain of several points on the same queries.",
+  "ru": "Прирост в несколько пунктов на тех же запросах."
+ },
+ "if_false": {
+  "en": "No change.",
+  "ru": "Ничего не меняется."
+ },
+ "h0": {
+  "en": "The encoder adds nothing to the first 50.",
+  "ru": "Сеть ничего не добавляет к первым 50."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Restored signs, taken from the partner, make the texts alike.",
+    "ru": "Тексты похожи из-за восстановленных знаков, взятых у партнёра."
+   },
+   "how": {
+    "en": "Never checked for these numbers; T7 repeats the search without them.",
+    "ru": "Для этих чисел не проверено; T7 повторяет поиск без них."
+   },
+   "metric": "clean"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "237 queries of the tuning half, five parts by tablet group.",
+   "ru": "237 запросов из данных настройки, пять частей по группам табличек."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain_encoder",
+  "smallest_effect": 0.05,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.03 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.03 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain_encoder",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain_encoder",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": [
+   {
+    "metric": "clean",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ]
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "sign_search": {
+   "label": {
+    "en": "Sign search, first 50",
+    "ru": "Поиск по знакам, первые 50"
+   },
+   "value": 0.582,
+   "low": 0.496,
+   "high": 0.664,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_sign_search",
+    "top": 50
+   }
+  },
+  "combined": {
+   "label": {
+    "en": "Combined signals, first 50",
+    "ru": "Сводные признаки, первые 50"
+   },
+   "value": 0.696,
+   "low": 0.617,
+   "high": 0.772,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_combined",
+    "top": 50
+   }
+  },
+  "with_encoder": {
+   "label": {
+    "en": "Combined signals and encoder, first 50",
+    "ru": "Сводные признаки и сеть, первые 50"
+   },
+   "value": 0.717,
+   "low": 0.64,
+   "high": 0.788,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_combined_with_encoder",
+    "top": 50
+   }
+  },
+  "encoder": {
+   "label": {
+    "en": "Encoder alone, first 50",
+    "ru": "Одна сеть, первые 50"
+   },
+   "value": 0.392,
+   "low": 0.306,
+   "high": 0.481,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_encoder_alone",
+    "top": 50
+   }
+  },
+  "gain_encoder": {
+   "label": {
+    "en": "What the encoder adds, first 50",
+    "ru": "Сколько добавляет сеть, первые 50"
+   },
+   "value": 0.021,
+   "low": 0.0,
+   "high": 0.045,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_combined_with_encoder",
+    "over": "rank_combined",
+    "top": 50
+   },
+   "from_table": true
+  },
+  "clean": {
+   "label": {
+    "en": "The same gain on surviving signs only",
+    "ru": "Тот же прирост только на уцелевших знаках"
+   },
+   "value": null,
+   "low": null,
+   "high": null,
+   "not_measured": true
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "Combining signals helps; whether the encoder adds anything was not shown.",
+  "ru": "Сводка признаков помогает. Добавляет ли что-то сеть, не показано."
+ },
+ "weak": {
+  "en": "All these numbers used text that editors had restored.",
+  "ru": "Все эти числа получены на тексте с восстановлениями издателей."
+ },
+ "learned": {
+  "en": "A gain counts only if it survives without restored signs.",
+  "ru": "Прирост чего-то стоит, только если он остаётся без восстановленных знаков."
+ },
+ "look": {
+  "en": "The main number again (what the encoder adds, first 50), and the same answer from the rule.",
+  "ru": "То же главное число (сколько добавляет сеть, первые 50) и тот же ответ правила."
+ },
+ "verdict_differs": {
+  "en": "By the rule this is a \"fails\": the encoder adds 2 points, and the upper end stays below the 5 that matter to us. The log judges the whole set of signals, which was never tested without restored signs.",
+  "ru": "По правилу это «не работает»: сеть добавляет 2 пункта, а верхняя граница ниже важных для нас 5. Журнал судит о всём наборе признаков, а его без восстановленных знаков не проверяли."
+ },
+ "needs": {
+  "tier": 1,
+  "download_gb": 0,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [
+  {
+   "reason": "trap",
+   "note": {
+    "en": "Restored signs were counted as if they stood on the clay.",
+    "ru": "Восстановленные знаки считались так, будто они есть на глине."
+   },
+   "link": "trap-restored"
+  }
+ ],
+ "picture": {
+  "type": "curve",
+  "columns": {
+   "rank_combined_with_encoder": {
+    "en": "with encoder",
+    "ru": "с сетью"
+   },
+   "rank_combined": {
+    "en": "combined",
+    "ru": "сводные"
+   },
+   "rank_sign_search": {
+    "en": "sign search",
+    "ru": "по знакам"
+   },
+   "rank_encoder_alone": {
+    "en": "encoder alone",
+    "ru": "одна сеть"
+   }
+  }
+ }
+}

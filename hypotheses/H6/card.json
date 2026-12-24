@@ -1,0 +1,208 @@
+{
+ "id": "H6",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "partial",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "0.876 [0.82; 0.93]",
+  "ru": "0.876 [0.82; 0.93]"
+ },
+ "observation": {
+  "en": "A stylus leaves wedges of its own shape.",
+  "ru": "Палочка оставляет клинья своей формы."
+ },
+ "question": {
+  "en": "Do wedge shapes identify a tablet in modern clay?",
+  "ru": "Узнаётся ли табличка по клиньям в современной глине?"
+ },
+ "hypothesis": {
+  "en": "The shape of wedges tells which impressions belong to one series.",
+  "ru": "По форме клиньев видно, какие оттиски из одной серии."
+ },
+ "if_true": {
+  "en": "The own half is nearer than halves of other series.",
+  "ru": "Своя половина ближе, чем половины чужих серий."
+ },
+ "if_false": {
+  "en": "The own half is as far as any other.",
+  "ru": "Своя половина так же далека, как любая."
+ },
+ "h0": {
+  "en": "The own half is no nearer than chance.",
+  "ru": "Своя половина не ближе случайной."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Each series uses another typeface.",
+    "ru": "У каждой серии свой образец знаков."
+   },
+   "how": {
+    "en": "Only series with the same typeface compared.",
+    "ru": "Сравнение только внутри одного образца."
+   },
+   "metric": "same_typeface"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "35 series with 10 or more wedges, 3D scans of modern impressions.",
+   "ru": "35 серий, где не меньше 10 клиньев, 3D-сканы современных оттисков."
+  },
+  "unit": {
+   "en": "impression series",
+   "ru": "серия оттисков"
+  },
+  "measure": "score",
+  "smallest_effect": 0.05,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.08 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.08 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "score",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ],
+  "failure": [
+   {
+    "metric": "score",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.55
+   }
+  ],
+  "controls": [
+   {
+    "metric": "same_typeface",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ]
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "score": {
+   "label": {
+    "en": "Other halves that are farther than the own one",
+    "ru": "Доля чужих половин, которые дальше своей"
+   },
+   "value": 0.876,
+   "low": 0.82,
+   "high": 0.93,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "own_half_closer_than_share_of_others"
+   }
+  },
+  "first": {
+   "label": {
+    "en": "Own half ranked first of 35",
+    "ru": "Своя половина первая из 35"
+   },
+   "value": 0.37,
+   "low": 0.243,
+   "high": 0.5,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "own_half_ranked_first"
+   },
+   "shown": "37%"
+  },
+  "same_typeface": {
+   "label": {
+    "en": "Same typeface only",
+    "ru": "Только тот же образец знаков"
+   },
+   "value": 0.865,
+   "low": 0.8,
+   "high": 0.92,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "same_typeface_only"
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "Yes, for fresh impressions in modelling clay.",
+  "ru": "Да, для свежих оттисков в пластилине."
+ },
+ "weak": {
+  "en": "Both halves come from one scan. That the stylus makes the difference is not proven.",
+  "ru": "Обе половины с одного скана. Что различие именно от палочки, не доказано."
+ },
+ "learned": {
+  "en": "The measure works where the surface is clean. The next question is ancient clay (H7).",
+  "ru": "На чистой поверхности мера работает. Следующий вопрос: древняя глина (H7)."
+ },
+ "look": {
+  "en": "The main number again (other halves that are farther than the own one), and the same answer from the rule.",
+  "ru": "То же главное число (доля чужих половин, которые дальше своей) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 4,
+  "download_gb": 19.8,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  },
+  {
+   "text": "Modern wedge impressions in 3D, Zenodo 20608307, CC BY 4.0",
+   "url": "https://zenodo.org/records/20608307"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "dist",
+  "column": "own_half_closer_than_share_of_others",
+  "kinds": null,
+  "classes": {
+   "all": {
+    "en": "series",
+    "ru": "серии"
+   }
+  },
+  "xlabel": {
+   "en": "share of other halves that are farther than the own one",
+   "ru": "доля чужих половин, которые дальше своей"
+  },
+  "higher": true,
+  "line": 0.5
+ }
+}

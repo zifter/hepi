@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-25",
+ "by": "zifter",
+ "result": "partial",
+ "scope": "table",
+ "verdict": "holds",
+ "numbers": {
+  "score": [
+   0.715,
+   0.672,
+   0.755
+  ],
+  "noise": [
+   0.523,
+   0.483,
+   0.564
+  ],
+  "gain": [
+   0.191,
+   0.141,
+   0.246
+  ]
+ },
+ "commit": "dbc1880055e44d3b80f613d30b32b6ac1d53b5b9",
+ "data_md5": {
+  "C4/data.csv": "1c1f042e5380966671a93e3ee679ca07"
+ },
+ "data_sha256": "4dd03f383e8d357c",
+ "code_sha256": "e3b0c44298fc1c14",
+ "rule_sha256": "564db25faa54a17743e7afce169754fcfe7abb775daf6b3eb04ff60a664f9feb",
+ "same_code": true,
+ "new_data": false,
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "seconds": 0.0,
+ "note": ""
+}

@@ -1,0 +1,220 @@
+{
+ "id": "T11",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "not portable yet",
+ "verdict": "closed",
+ "evidence": {
+  "en": "Case work",
+  "ru": "Разбор вручную"
+ },
+ "result": {
+  "en": "17 pairs passed, 0 joins",
+  "ru": "прошли 17 пар, стыков 0"
+ },
+ "observation": {
+  "en": "15,635 fragments were published after the snapshot we trained on. Their partners may lie among the older ones.",
+  "ru": "После нашего снимка базы опубликовано 15 635 обломков. Их партнёры могут лежать среди старых."
+ },
+ "question": {
+  "en": "Do newly published fragments join older ones?",
+  "ru": "Стыкуются ли недавно изданные обломки со старыми?"
+ },
+ "hypothesis": {
+  "en": "Some of the new fragments join older ones, and the search finds them.",
+  "ru": "Часть новых обломков стыкуется со старыми, и поиск это находит."
+ },
+ "if_true": {
+  "en": "Pairs that pass the threshold turn out to be joins.",
+  "ru": "Пары выше порога оказываются стыками."
+ },
+ "if_false": {
+  "en": "Pairs pass, but none is a join.",
+  "ru": "Пары проходят, но стыков среди них нет."
+ },
+ "h0": {
+  "en": "No pair above the threshold is a join.",
+  "ru": "Ни одна пара выше порога не стык."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The search does not work on the new records.",
+    "ru": "На новых записях поиск не работает."
+   },
+   "how": {
+    "en": "Known partners of new pieces.",
+    "ru": "Известные партнёры новых кусков."
+   },
+   "metric": "known_found"
+  },
+  {
+   "what": {
+    "en": "The new records do not mark restored signs.",
+    "ru": "В новых записях восстановленные знаки не помечены."
+   },
+   "how": {
+    "en": "Older pieces searched in the new format.",
+    "ru": "Старые куски, найденные в новом формате."
+   },
+   "metric": "cost"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "15,635 new fragments against 23,288 older ones. 17 pairs passed.",
+   "ru": "15 635 новых обломков против 23 288 старых. Прошли 17 пар."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "joins_found",
+  "smallest_effect": 0.1,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.14 in four cases out of five. The smallest effect that matters to us is 0.1.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.14 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.1."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "joins_found",
+    "bound": "value",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "joins_found",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.1
+   }
+  ],
+  "controls": [
+   {
+    "metric": "known_found",
+    "bound": "value",
+    "op": ">",
+    "value": 0.5
+   }
+  ]
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "joins_found": {
+   "label": {
+    "en": "Joins among the 17 pairs",
+    "ru": "Стыков среди 17 пар"
+   },
+   "value": 0,
+   "low": 0,
+   "high": 0.195,
+   "shown": "none is a join"
+  },
+  "known_found": {
+   "label": {
+    "en": "Known partner in the first ten",
+    "ru": "Известный партнёр в первой десятке"
+   },
+   "value": 0.65,
+   "low": null,
+   "high": null,
+   "shown": "65"
+  },
+  "cost": {
+   "label": {
+    "en": "Loss from the new record format, first ten",
+    "ru": "Потеря из-за нового формата записи, первые 10"
+   },
+   "value": -0.084,
+   "low": -0.124,
+   "high": -0.046,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_new_record_format",
+    "over": "rank_own_markup",
+    "top": 10,
+    "where": {
+     "record_may_copy_partner": "0"
+    }
+   },
+   "shown": "0.084"
+  }
+ },
+ "rule_note": {
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить."
+ },
+ "conclusion": {
+  "en": "Nothing good was found, and the direction was closed.",
+  "ru": "Хороших пар не нашлось, направление закрыли."
+ },
+ "weak": {
+  "en": "55 of 150 full records were not downloaded at the last count.",
+  "ru": "По последнему счёту 55 из 150 полных записей не скачаны."
+ },
+ "learned": {
+  "en": "Unmarked restorations cost a third of the gain we had won.",
+  "ru": "Непомеченные восстановления съедают заметную часть выигранного."
+ },
+ "look": {
+  "en": "Nothing to run here yet: the numbers are quoted from our notes.",
+  "ru": "Запускать здесь пока нечего: числа взяты из наших записей."
+ },
+ "verdict_differs": {
+  "en": "Closed is our decision to stop here. By the rule the result is \"not proven\".",
+  "ru": "«Закрыто» значит, что мы решили остановиться. По правилу итог: «не доказано»."
+ },
+ "needs": {
+  "tier": 2,
+  "download_gb": 2.3,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The table shows only the control on older pieces. The 17 pairs are our own candidates, so they are not named.",
+   "ru": "В таблице только контроль на старых кусках. 17 пар: наши кандидаты, поэтому они не названы."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "curve",
+  "columns": {
+   "rank_own_markup": {
+    "en": "own record",
+    "ru": "своя запись"
+   },
+   "rank_surviving_only": {
+    "en": "surviving signs",
+    "ru": "уцелевшие знаки"
+   },
+   "rank_new_record_format": {
+    "en": "new record format",
+    "ru": "новый формат"
+   },
+   "rank_wrong_target": {
+    "en": "wrong target",
+    "ru": "чужая цель"
+   }
+  }
+ }
+}

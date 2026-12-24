@@ -1,0 +1,254 @@
+{
+ "id": "S2",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-24",
+ "status": "partial",
+ "verdict": "fails",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "error 0.36–0.40 mm, 0.2–0.3 needed",
+  "ru": "ошибка 0.36–0.40 мм, нужно 0.2–0.3"
+ },
+ "observation": {
+  "en": "A museum photo often shows six views of a piece.",
+  "ru": "На музейном фото часто шесть видов куска."
+ },
+ "question": {
+  "en": "Do six photo views give enough 3D shape?",
+  "ru": "Хватает ли шести видов на фото для 3D-формы?"
+ },
+ "hypothesis": {
+  "en": "Six views give a 3D shape precise enough to test a break.",
+  "ru": "Шесть видов дают форму, достаточно точную для проверки излома."
+ },
+ "if_true": {
+  "en": "An error of 0.3 mm or less.",
+  "ru": "Ошибка 0.3 мм или меньше."
+ },
+ "if_false": {
+  "en": "A larger error.",
+  "ru": "Ошибка больше."
+ },
+ "h0": {
+  "en": "The error is above 0.3 mm.",
+  "ru": "Ошибка больше 0.3 мм."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "A flat plate would do as well.",
+    "ru": "Плоская пластина не хуже."
+   },
+   "how": {
+    "en": "The error of a flat plane on the same scans.",
+    "ru": "Ошибка плоскости на тех же сканах."
+   },
+   "metric": "flat"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "42 real scans, rebuilt from six rendered views; 16 touching joins with photographed edges.",
+   "ru": "42 настоящих скана, восстановленных по шести видам; 16 касающихся стыков со снятыми краями."
+  },
+  "unit": {
+   "en": "scan",
+   "ru": "скан"
+  },
+  "measure": "error",
+  "smallest_effect": 0.1,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.07 in four cases out of five. The smallest effect that matters to us is 0.1.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.07 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.1."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "error",
+    "bound": "ci_high",
+    "op": "<=",
+    "value": 0.3
+   }
+  ],
+  "failure": [
+   {
+    "metric": "error",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.3
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "outline": {
+   "label": {
+    "en": "Error from outlines, mm",
+    "ru": "Ошибка по силуэтам, мм"
+   },
+   "value": 0.4,
+   "low": 0.361,
+   "high": 0.429,
+   "compute": {
+    "file": "data.csv",
+    "kind": "median",
+    "column": "error_from_outline_mm",
+    "where": {
+     "view": "edge"
+    }
+   },
+   "shown": "0.40",
+   "rounded": true
+  },
+  "error": {
+   "label": {
+    "en": "Error with a depth network, mm",
+    "ru": "Ошибка с сетью глубины, мм"
+   },
+   "value": 0.356,
+   "low": 0.3,
+   "high": 0.393,
+   "compute": {
+    "file": "data.csv",
+    "kind": "median",
+    "column": "error_from_depth_network_mm",
+    "where": {
+     "view": "edge"
+    }
+   },
+   "from_table": true
+  },
+  "flat": {
+   "label": {
+    "en": "Error of a flat plane, mm",
+    "ru": "Ошибка плоскости, мм"
+   },
+   "value": 1.08,
+   "low": 0.97,
+   "high": 1.297,
+   "compute": {
+    "file": "data.csv",
+    "kind": "median",
+    "column": "error_of_flat_plane_mm",
+    "where": {
+     "view": "edge"
+    }
+   },
+   "from_table": true
+  },
+  "thickness": {
+   "label": {
+    "en": "Thickness: chance to rank a join above a hard copy",
+    "ru": "Толщина: шанс поставить стык выше трудной копии"
+   },
+   "value": 0.637,
+   "low": 0.39,
+   "high": 0.92,
+   "compute": {
+    "file": "data-pairs.csv",
+    "kind": "auc",
+    "column": "thickness",
+    "positive": "touching join",
+    "negative": "hard copy"
+   },
+   "tolerance": 0.03
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "The shape is too coarse for a break.",
+  "ru": "Форма слишком груба для излома."
+ },
+ "weak": {
+  "en": "Only 16 suitable joins, so thickness is open. Not counted again after the scale fix.",
+  "ru": "Лишь 16 подходящих стыков, вопрос о толщине открыт. После исправления масштаба не пересчитано."
+ },
+ "learned": {
+  "en": "Opposite views share one outline: six views are really three.",
+  "ru": "У противоположных видов один контур: шесть видов на деле три."
+ },
+ "look": {
+  "en": "The main number again (error with a depth network, mm), and the same answer from the rule.",
+  "ru": "То же главное число (ошибка с сетью глубины, мм) и тот же ответ правила."
+ },
+ "verdict_differs": {
+  "en": "The lower end of the interval is 0.300 and the rule asks for more than 0.300, so by the rule this is \"not proven\", by a hair.",
+  "ru": "Нижняя граница интервала 0.300, а правило требует больше 0.300, поэтому по правилу это «не доказано», на самой границе."
+ },
+ "needs": {
+  "tier": 4,
+  "download_gb": 10.6,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  },
+  {
+   "text": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, CC BY-SA 4.0",
+   "url": "https://doi.org/10.11588/data/IE8CCN"
+  }
+ ],
+ "review": [
+  {
+   "reason": "weak test",
+   "note": {
+    "en": "The side question about thickness rests on 16 joins: 0.39 to 0.92.",
+    "ru": "Побочный вопрос о толщине держится на 16 стыках: от 0.39 до 0.92."
+   },
+   "link": ""
+  },
+  {
+   "reason": "trap",
+   "note": {
+    "en": "Counted before the error in the photo scale was fixed.",
+    "ru": "Посчитано до исправления ошибки в масштабе фото."
+   },
+   "link": "trap-scale"
+  }
+ ],
+ "picture": {
+  "type": "dist",
+  "column": "error_from_depth_network_mm",
+  "kinds": "view",
+  "classes": {
+   "face": {
+    "en": "face",
+    "ru": "лицо"
+   },
+   "edge": {
+    "en": "edge",
+    "ru": "край"
+   }
+  },
+  "xlabel": {
+   "en": "error of the rebuilt shape, mm; a break needs 0.3",
+   "ru": "ошибка формы, мм; для излома нужно 0.3"
+  },
+  "line": 0.3
+ }
+}

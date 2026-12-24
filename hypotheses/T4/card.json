@@ -1,0 +1,250 @@
+{
+ "id": "T4",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "partial",
+ "verdict": "fails",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "+0.055, then 0.000 without restorations",
+  "ru": "+0.055, затем 0.000 без восстановлений"
+ },
+ "observation": {
+  "en": "Two pieces side by side share lines: where one breaks off, the other goes on.",
+  "ru": "У двух соседних кусков общие строки: где один обрывается, другой продолжает."
+ },
+ "question": {
+  "en": "Does line layout help?",
+  "ru": "Помогает ли расположение строк?"
+ },
+ "hypothesis": {
+  "en": "Knowing how the lines are laid out puts the true partner first more often.",
+  "ru": "Если учитывать расположение строк, верный партнёр чаще окажется первым."
+ },
+ "if_true": {
+  "en": "The gain stays when restored signs are removed.",
+  "ru": "Прирост остаётся и без восстановленных знаков."
+ },
+ "if_false": {
+  "en": "The gain disappears without them.",
+  "ru": "Без них прирост исчезает."
+ },
+ "h0": {
+  "en": "Line layout adds nothing once restored signs are removed.",
+  "ru": "Без восстановленных знаков расположение строк ничего не даёт."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Editors restored line ends from the partner.",
+    "ru": "Издатели дописали концы строк по партнёру."
+   },
+   "how": {
+    "en": "The same layout features from surviving signs only.",
+    "ru": "Те же признаки, но только по уцелевшим знакам."
+   },
+   "metric": "gain_clean"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "237 queries of the tuning half.",
+   "ru": "237 запросов из данных настройки."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain_clean",
+  "smallest_effect": 0.05,
+  "variants": null,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.01 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.01 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain_clean",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain_clean",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "gain_all": {
+   "label": {
+    "en": "Gain with restored signs, first place",
+    "ru": "Прирост с восстановленными знаками, первое место"
+   },
+   "value": 0.055,
+   "low": 0.026,
+   "high": 0.086,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": [
+     "layout_all_text_1",
+     "layout_all_text_2",
+     "layout_all_text_3"
+    ],
+    "over": [
+     "base_1",
+     "base_2",
+     "base_3"
+    ],
+    "top": 1
+   },
+   "note": {
+    "en": "Counted again in a later run: 0.053.",
+    "ru": "В более позднем прогоне вышло 0.053."
+   }
+  },
+  "gain_clean": {
+   "label": {
+    "en": "Gain on surviving signs only, first place",
+    "ru": "Прирост только на уцелевших знаках, первое место"
+   },
+   "value": 0.0,
+   "low": -0.01,
+   "high": 0.011,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": [
+     "layout_surviving_1",
+     "layout_surviving_2",
+     "layout_surviving_3"
+    ],
+    "over": [
+     "base_1",
+     "base_2",
+     "base_3"
+    ],
+    "top": 1
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "The gain came from the restorations, not from the layout.",
+  "ru": "Прирост давали восстановления, а не расположение строк."
+ },
+ "weak": {
+  "en": "The corrected figure comes from one analysis and was not repeated by others.",
+  "ru": "Исправленное число получено в одном разборе и никем не повторено."
+ },
+ "learned": {
+  "en": "What an editor adds can carry the answer into the question.",
+  "ru": "То, что дописал издатель, может занести ответ в сам вопрос."
+ },
+ "look": {
+  "en": "The main number again (gain on surviving signs only, first place), and the same answer from the rule.",
+  "ru": "То же главное число (прирост только на уцелевших знаках, первое место) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 1,
+  "download_gb": 0,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "forest",
+  "example": {
+   "text": [
+    [
+     "K.17669",
+     [
+      [
+       "1",
+       "",
+       "a-ku-li {u₂}el-pi-tu₄ bal-ti u₂",
+       "-sal-li"
+      ],
+      [
+       "2",
+       "",
+       "ki-ma NUMUN ŠE.SA.A la ib-ba-nu-u₂",
+       " hab-bur-ru"
+      ],
+      [
+       "3",
+       "",
+       "u₃ {d}ku₃-bu la in-ni-qu GA AM",
+       "A-šu₂"
+      ]
+     ]
+    ],
+    [
+     "K.8511",
+     [
+      [
+       "1",
+       "a-ku-li ṣar-ba-tu₄ b",
+       "al-ti u₂-šal-li",
+       ""
+      ],
+      [
+       "2",
+       "ki-ma NUMUN ŠE.SA.A la ib-n",
+       "u-u hab-bur-ru",
+       ""
+      ],
+      [
+       "3",
+       "u₃ {d}ku-bu la in-ni-q",
+       "u GA AMA-šu₂",
+       ""
+      ]
+     ]
+    ]
+   ],
+   "source": {
+    "text": "K.17669 and K.8511, column 2, eBL snapshot of 2023, CC BY-NC-SA 4.0. A scholar's note there links the two as a direct or indirect join.",
+    "url": "https://zenodo.org/records/10018951"
+   },
+   "caption": {
+    "en": "Two pieces that a scholar noted as parts of one tablet. Grey text in brackets is restored, dark text survives. The start of line 2 is restored on the upper piece and survives on the lower one. Whoever compares grey with dark finds the partner, but only because an editor had already found it.",
+    "ru": "Два куска, которые учёный отметил как части одной таблички. Серый текст в скобках восстановлен, тёмный уцелел. Начало строки 2 на верхнем куске восстановлено, а на нижнем уцелело. Кто сравнит серое с тёмным, найдёт партнёра, но лишь потому, что издатель уже нашёл его раньше."
+   }
+  }
+ }
+}

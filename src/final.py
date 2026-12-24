@@ -7,7 +7,7 @@ Usage:
 
 The held-out half is SPENT: it was scored once under a rule written in advance. Run `heldout` to reproduce that number, not to pick a better model."""
 
-import json, pickle, sys, time
+import csv, json, pickle, sys, time
 import numpy as np
 import evalr as E
 from common import RESULTS, WORK
@@ -83,7 +83,19 @@ def ci(x, g, m, W):
     return [round(float(v), 3) for v in (x.mean(), *q)]
 
 
-def report(S, D, inside=None):
+def table(K, above, g, both, path):
+    """One row per query, without fragment numbers: tablets are renumbered at random and the rows are shuffled. verify.py counts from this file."""
+    rg = np.random.default_rng()
+    code = rg.permutation(g.max() + 1) + 1
+    name = {n: n.replace(" ", "_") for n in K}
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["group", "has_join_and_copy"] + [f"rank_{x}" for x in name.values()] + [f"copy_above_join_{x}" for x in name.values()])
+        for i in rg.permutation(len(g)):
+            w.writerow([code[g[i]], int(both[i])] + [K[n][i] for n in K] + [int(above[n][i]) if both[i] else "" for n in K])
+
+
+def report(S, D, inside=None, path=None):
     g = np.unique(D["wide"], return_inverse=True)[1]
     rows = D["rows"]
     W = E.boot(g)
@@ -97,14 +109,15 @@ def report(S, D, inside=None):
     }
     both = np.array([(r["y"] & r["in0"]).any() and r["dup"].any() for r in rows]) & m
     out["queries with a join and a copy"] = int(both.sum())
+    above = {n: np.array([s[q["dup"]].max() > s[q["y"]].max() if b else 0.0 for s, q, b in zip(S[n], rows, both)], float) for n in K}
+    if path:
+        table(K, above, g, both, path)
     for n, r in K.items():
         o = {f"top-{k}": ci((r <= k) * 1.0, g, m, W) for k in (1, 10, 50)}
         o["top-10 gain over baseline"] = ci((r <= 10) * 1.0 - (K["baseline"] <= 10), g, m, W)
         o["top-10 gain over reciprocal"] = ci((r <= 10) * 1.0 - (K["reciprocal"] <= 10), g, m, W)
         if both.any():
-            o["copy ranked above join"] = ci(
-                np.array([s[q["dup"]].max() > s[q["y"]].max() if b else 0.0 for s, q, b in zip(S[n], rows, both)], float), g, both, W
-            )
+            o["copy ranked above join"] = ci(above[n], g, both, W)
         out[n] = o
     print(out["queries"], "queries,", out["groups"], "tablet groups,", out["queries with a join and a copy"], "with both a join and a copy")
     for n in SETS:
@@ -127,7 +140,8 @@ if __name__ == "__main__":
             report(predict(train([r for r, k in zip(D["rows"], tr) if k]), D["rows"]), D, ~tr), open(RESULTS / "half.json", "w"), indent=1
         )
     elif mode == "heldout":
-        json.dump(report(predict(pickle.load(open(WORK / "model.pkl", "rb")), D["rows"]), D), open(RESULTS / "heldout.json", "w"), indent=1)
+        S = predict(pickle.load(open(WORK / "model.pkl", "rb")), D["rows"])
+        json.dump(report(S, D, path=RESULTS / "T7.csv"), open(RESULTS / "heldout.json", "w"), indent=1)
     else:
         sys.exit(__doc__)
     print(round(time.time() - t), "s")
