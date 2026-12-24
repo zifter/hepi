@@ -28,6 +28,10 @@ A cuneiform tablet often survives as several pieces with different museum number
 - **Code** links point to files in this repository. *Code not published* means the script still lives in our working copy: the numbers cannot be checked from here yet. Ask for a script in a [pull request](CONTRIBUTING.md) if you need it.
 - Later work sometimes corrected an earlier number. This page uses the later number and says so.
 
+## Check an entry
+
+Each entry has [a card](hypotheses/README.md) with its rule and, where possible, an anonymous table. `python verify.py <ID>` recounts the numbers and applies the rule. Seven verdicts below (T3, T6, H3, S1, S2, S4 and K4) differ from what the rule in the card gives; the cards explain why, and we changed neither. In T4 and H3 one side number comes out slightly different. "Closed" is a decision to stop, not an outcome of a rule.
+
 ## Summary
 
 | ID | Question | Evidence | Key result | Verdict |
@@ -465,7 +469,7 @@ A cuneiform tablet often survives as several pieces with different museum number
 - **Control:** pieces of equal size: 0.811.
 - **Verdict: holds, but only when the copies overlap.** Different tablets with different parts of one composition look like joins.
 - **Weak point:** the second case is the one that matters most for new finds.
-- **Code:** not published.
+- **Code:** [not_copy.py](src/not_copy.py).
 
 <a id="k3"></a>
 ### K3. Can "the lines continue each other" be automated?

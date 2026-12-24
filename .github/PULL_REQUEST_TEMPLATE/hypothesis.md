@@ -4,7 +4,7 @@
 
 **Question, in one sentence:**
 
-**Plan file:** `plans/...`
+**Plan file and card:** `plans/...`, `hypotheses/<ID>/card.json`
 
 **Closest earlier test, and what is new here:**
 
@@ -24,6 +24,8 @@
 
 **Verdict:** holds / fails / not proven / exploratory
 
+**Output of `python verify.py <ID>`:**
+
 **Weakest point:**
 
 **Agent or model used, and what a person checked:**
@@ -31,7 +33,9 @@
 **Sources used** (required; write "none" if there were none):
 
 - [ ] New articles and books are in LITERATURE.md, new data, code and models in SOURCES.md
-- [ ] The plan was committed before the result
+- [ ] The plan and the card were committed before the result, and the rule has not changed since
+- [ ] `python verify.py <ID>` gives my numbers and my verdict, and the card has a picture
+- [ ] I ran `python tools/build_site.py`
 - [ ] I split by tablet and did not tune on the test half
 - [ ] I added one file to log/
 - [ ] No photos, datasets, keys, personal data or paths from my computer

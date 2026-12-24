@@ -22,7 +22,7 @@ import cards as C
 try:
     import numpy as np
 except ImportError:
-    sys.exit("Install the packages first: pip install -r requirements.txt")
+    np = None  # --list and --stale work without packages
 
 DATA = Path(os.environ.get("JOINS_DATA") or ROOT / "data").expanduser()
 WORK = Path(os.environ.get("JOINS_WORK") or ROOT / "work").expanduser()
@@ -296,6 +296,8 @@ def main():
             print(f"{i:4} " + "\n     ".join(f"{r}: {n['en']}" for r, n, _ in s))
         print(f"\n{len(due)} of {len(cards)} are due. Taking one of them is a good first pull request.")
         return
+    if np is None:
+        sys.exit("Install the packages first: pip install -r requirements.txt")
     ids = list(cards) if a.all else [x.upper() for x in a.ids]
     if not ids:
         return print(__doc__)
@@ -330,7 +332,8 @@ def main():
             record(i, card, r, a.full, by)
         if not a.all and not a.record:
             print(f"  report: {os.path.relpath(out / (i + '.md'))}")
-        bad += r["result"] == "mismatch"
+        known = a.all and (C.checks(i) or [{}])[-1].get("result") == "mismatch"  # recorded, waiting for review
+        bad += r["result"] == "mismatch" and not known
     sys.exit(bool(bad))
 
 

@@ -1,0 +1,141 @@
+"""Cards: the verdict follows from the rule, changes are noticed, and the measures count correctly."""
+
+import copy, json, subprocess, sys, tempfile, unittest
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+import build_site, verify
+import cards as C
+
+
+def card(i="T7"):
+    return copy.deepcopy(C.load()[i])
+
+
+class Rules(unittest.TestCase):
+    def test_verdict(self):
+        c = card()
+        got = lambda **k: C.verdict(c, C.numbers(c) | k)
+        self.assertEqual(got(), "holds")
+        self.assertEqual(got(gain=[0.02, -0.01, 0.04]), "fails")
+        self.assertEqual(got(gain=[0.05, -0.02, 0.12]), "not proven")
+        self.assertEqual(got(gain_clean=[0.01, -0.02, 0.04]), "not proven")  # a control does not hold
+        self.assertEqual(got(gain_clean=[None] * 3), "not proven")  # never measured
+
+    def test_a_written_verdict_must_follow(self):
+        c = card()
+        c.update(id="T99", verdict="fails")
+        self.assertTrue(any("the rule gives 'holds'" in x for x in C.problems("T99", c)))
+        c["verdict_differs"] = {"en": "x", "ru": "x"}
+        self.assertTrue(C.problems("T99", c))  # only the first 44 may explain a difference
+
+    def test_rules_are_data(self):
+        for bad in ({"metric": "gain", "bound": "ci_low", "op": ">", "value": "__import__('os')"}, {"metric": "gain", "bound": "x", "op": ">", "value": 0}):
+            c = card()
+            c["rule"]["success"] = [bad]
+            self.assertTrue(C.problems("T7", c))
+        c = card()
+        c["full"]["steps"] = ["src/final.py; rm x"]
+        self.assertTrue(C.problems("T7", c))
+
+    def test_numbers_are_in_the_log(self):
+        text = (ROOT / "HYPOTHESES.md").read_text(encoding="utf8")
+        c = card()
+        c["metrics"]["gain"]["value"] = 0.15
+        self.assertTrue(any("not in the entry" in x for x in C.problems("T7", c, C.catalogue(text), text=text)))
+
+    def test_all_cards(self):
+        self.assertEqual(C.all_problems(), [])
+        self.assertEqual(build_site.OUT.read_text(encoding="utf8"), build_site.text())
+
+    def test_level(self):
+        c = card()
+        self.assertEqual(C.level(c, [])[0], "exploratory")
+        c["prereg"] = {"rule_sha256": C.rule_hash(c)}
+        c["plan"]["variants"] = 1
+        self.assertEqual(C.level(c, [])[0], "preregistered")
+        again = dict(result="match", by="someone", same_code=True, new_data=False)
+        self.assertEqual(C.level(c, [again])[0], "preregistered")
+        self.assertEqual(C.level(c, [again | {"same_code": False}])[0], "independently repeated")
+        c["plan"]["variants"] = 9
+        self.assertEqual(C.level(c, [])[0], "exploratory")
+        c["plan"]["variants"] = 1
+        c["rule"]["success"][0]["value"] = -0.1
+        self.assertEqual(C.level(c, [])[0], "exploratory")
+
+    def test_stale(self):
+        c = card()
+        data, code = C.files(c, "T7")
+        done = dict(date="2026-01-01", result="match", data_sha256=C.digest(data), code_sha256=C.digest(code), rule_sha256=C.rule_hash(c))
+        why = lambda d, day: [r[0] for r in C.stale(c, "T7", d, date.fromisoformat(day))]
+        self.assertEqual(why([done], "2026-02-01"), [])
+        self.assertEqual(why([done], "2026-12-01"), ["old"])
+        self.assertEqual(why([done | {"code_sha256": "x", "result": "mismatch"}], "2026-02-01"), ["changed", "mismatch"])
+        self.assertEqual(why([], "2026-02-01"), ["never"])
+
+
+class Recorded(unittest.TestCase):
+    def test_plan_before_result(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            run = lambda *a: subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x", *a], cwd=d, check=True, capture_output=True, text=True).stdout.strip()
+            run("init", "-q")
+            f = root / "hypotheses" / "T99" / "card.json"
+            f.parent.mkdir(parents=True)
+
+            def commit(c):
+                f.write_text(json.dumps(c))
+                run("add", ".")
+                run("commit", "-qm", "x")
+                return run("rev-parse", "HEAD")
+
+            done = card()
+            plan = copy.deepcopy(done)
+            for m in plan["metrics"].values():
+                m.update(value=None, low=None, high=None)
+            first = commit(plan)
+            done["prereg"] = {"draft_pr": "https://github.com/zifter/hepi/pull/1", "plan_commit": first, "rule_sha256": C.rule_hash(done)}
+            second = commit(done)
+            old, C.ROOT = C.ROOT, root
+            try:
+                self.assertIs(C.prereg("T99", done)[0], True)
+                moved = copy.deepcopy(done)
+                moved["rule"]["success"][0]["value"] = -1
+                self.assertIs(C.prereg("T99", moved)[0], False)
+                done["prereg"]["plan_commit"] = second  # it already had numbers
+                self.assertIs(C.prereg("T99", done)[0], False)
+                done["prereg"]["plan_commit"] = "0" * 40
+                self.assertIsNone(C.prereg("T99", done)[0])
+            finally:
+                C.ROOT = old
+
+
+class Counting(unittest.TestCase):
+    def count(self, text, **spec):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "t.csv"
+            p.write_text(text)
+            return verify.count(spec, p)
+
+    def test_measures(self):
+        t = "group,kind,a,b\n1,join,1,20\n1,join,2,3\n2,copy,30,4\n3,copy,40,50\n"
+        self.assertEqual(self.count(t, kind="top", column="a", top=10)[0], 0.5)
+        self.assertEqual(self.count(t, kind="top_gain", column="a", over="b", top=10)[0], 0)
+        self.assertEqual(self.count(t, kind="auc", column="a", positive="join", negative="copy")[0], 1)
+        self.assertEqual(self.count(t, kind="auc", column="a", positive="join", negative="copy", higher=True)[0], 0)
+        self.assertEqual(self.count(t, kind="mean", column="a", where={"kind": "copy"})[0], 35)
+        lo, hi = self.count(t, kind="above", column="a", limit=100, interval="exact")[1:]
+        self.assertEqual(lo, 0)
+        self.assertAlmostEqual(hi, 1 - 0.025 ** (1 / 4), 6)  # nothing seen in 4 does not mean nothing there
+
+    def test_every_table_gives_the_published_numbers(self):
+        for i, c in C.load().items():
+            r = verify.check(i, c)
+            if (C.checks(i) or [{}])[-1].get("result") != "mismatch":
+                self.assertNotEqual(r["result"], "mismatch", i)
+
+
+if __name__ == "__main__":
+    unittest.main()

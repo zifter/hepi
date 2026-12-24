@@ -26,9 +26,10 @@ They apply to the whole repository. For autonomous work, follow [the autoresearc
 ## Before you count
 
 1. Read [the page of your track](tracks/README.md), then the entries it links to in [HYPOTHESES.md](HYPOTHESES.md), [the traps](HYPOTHESES.md#traps-we-fell-into), the [log entries](log/README.md) and the open PRs. An open draft means the question is taken.
-2. **Write the rule first.** Copy [plans/TEMPLATE.md](plans/TEMPLATE.md) and open a draft PR with it. The plan names the question, the data, the one number that decides, the conditions for success and for failure, the controls, and what you have already seen.
+2. **Write the rule first.** Copy [plans/TEMPLATE.md](plans/TEMPLATE.md) and [the card](hypotheses/README.md#add-one), and open a draft PR with both. The steps and the reasons for them: [METHOD.md](METHOD.md). The plan names the question, the data, the one number that decides, the conditions for success and for failure, the controls, and what you have already seen.
 3. **Ask what the test can detect**, before you count. Give the chance of success at the gain you expect, at half of it and at a third: first estimates are usually too high. A miss in a test that could hardly succeed is *not proven*, not *fails*.
-4. Do not change the rule after you see the result. If you must, say so and call the result *exploratory*.
+4. Do not change the rule after you see the result. A script compares it with the recorded one, and any change makes the result *exploratory*.
+5. **The verdict is computed, not chosen.** It follows from the numbers and the rule in the card. If you disagree with it, say so in the text and leave both as they are.
 
 ## While you count
 
@@ -70,6 +71,7 @@ python tools/check_repo.py && python tools/check_links.py && python -m unittest 
 ## Every PR changes
 
 - [log/](log/README.md): one new file, always. Never edit someone else's entry.
+- [hypotheses/](hypotheses/README.md): a new test comes with a card, a table that `python verify.py <ID>` can recount, and a picture of how it works and where it fails. A repeat adds one file with `python verify.py <ID> --record`. Then run `python tools/build_site.py`; never edit `docs/cards.js` by hand. If you find a mistake that touches other entries, add a reason to `review` in their cards.
 - [The page of your track](tracks/README.md): only if an answer, a limit or the next test changed.
 - [HYPOTHESES.md](HYPOTHESES.md): only if a tested claim was added, corrected or withdrawn. Keep the old number and say what replaced it.
 - [SOURCES.md](SOURCES.md): if you used new data, code or a new model.

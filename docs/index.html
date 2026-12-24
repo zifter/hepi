@@ -147,19 +147,20 @@ svg text.m{fill:var(--muted)}svg text.a{fill:var(--accent);font-weight:700}
 
 /* hypotheses */
 .mach{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;margin-bottom:32px}
-.filters{display:flex;flex-wrap:wrap;gap:14px 20px;margin-bottom:16px}
+.filters{display:flex;flex-wrap:wrap;gap:14px 16px;margin-bottom:16px}
 .filters label{display:grid;gap:4px;font-size:var(--sm);color:var(--muted)}
-.filters select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:8px;min-height:44px;padding:0 10px;max-width:100%}
+.filters select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:8px;min-height:44px;padding:0 10px;width:14.5rem;max-width:100%}
 #cards{list-style:none}
 #cards>li{border-top:1px solid var(--line)}#cards>li:last-child{border-bottom:1px solid var(--line)}
 #cards h3{font-weight:400}
-.hhead,#cards h3 button{display:grid;grid-template-columns:3em minmax(0,1.25fr) minmax(0,1fr) 8.5em 13em;gap:4px 24px;text-align:left;width:100%;align-items:baseline}
+.hhead,#cards h3 button{display:grid;grid-template-columns:3rem minmax(0,1.25fr) minmax(0,1fr) 10rem 13.5rem;gap:4px 1.5rem;text-align:left;width:100%;align-items:baseline}
 .hhead{margin-top:20px;padding-bottom:8px}
 #cards h3 button{padding:14px 0;line-height:1.45}
 #cards h3 button:hover .q{color:var(--accent)}
 #cards .id,#cards .v{font-weight:700}#cards .q{font-weight:650}
 #cards [aria-expanded=true] .q,#cards [aria-expanded=true] .id{color:var(--accent)}
 .card{padding:20px 0 44px 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px clamp(28px,5vw,72px)}
+.card h4::first-letter{text-transform:uppercase}
 .card h4{font-size:var(--body);font-weight:700;margin:0 0 10px;line-height:1.35}
 .card section{padding:0;margin:0;max-width:none}.card .wide{grid-column:1/-1}
 .card p+p{margin-top:10px}
@@ -505,7 +506,7 @@ const RES={match:['matches','совпало'],mismatch:['does not match','не �
 const LV={exploratory:['Exploratory','Разведка'],preregistered:['Rule recorded in advance','Правило записано заранее'],'independently repeated':['Independently repeated','Независимо повторено']};
 const flt={topic:'',verdict:'',status:'',due:'',sort:'id'},opened=new Set();
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const te=p=>esc(t(p)),num=(v,d=3)=>v==null?'':(+v.toFixed(d)+'').replace('-','−');
+const te=p=>esc(t(p)),num=(v,d=3)=>v==null?'':(Number.isInteger(v)?v+'':v.toFixed(d)).replace('-','−');
 const days=d=>Math.max(0,Math.floor((Date.now()-Date.parse(d+'T00:00:00Z'))/864e5));
 const lastOf=h=>h.checks[h.checks.length-1];
 const due=h=>{const c=lastOf(h);return c&&days(c[0])>OLD_AFTER?[...h.due,['old',[`Last checked on ${c[0]}.`,`Последняя проверка ${c[0]}.`],'']]:h.due};
@@ -560,8 +561,8 @@ const sample=e=>`<h4>${t(['An example','Пример'])}</h4>${e.text.map(([n,l]
 function figure(h){const p=h.picture,d={curve,dist,words}[p&&p.type];
  return (p&&p.example?`<figure class="fig" style="margin-bottom:32px">${sample(p.example)}</figure>`:'')+(h.metrics.some(m=>m[2]!=null&&m[2]<=2)?`<figure class="fig">${d?d(h,p):forest(h)}</figure>`:'')}
 
-function cond(h,c){const m=h.metrics.find(x=>x[0]===c[0]),b={value:['',''],ci_low:['lower end of the interval, ','нижняя граница интервала, '],ci_high:['upper end of the interval, ','верхняя граница интервала, ']}[c[1]];
- return `${t(b)}${te(m[1])} ${esc({'>=':'≥','<=':'≤'}[c[2]]||c[2])} ${num(c[3])}: <strong>${t(c[4]==null?['not measured','не измерено']:c[4]?['yes','да']:['no','нет'])}</strong>`}
+function cond(h,c){const m=h.metrics.find(x=>x[0]===c[0]),b={value:['',''],ci_low:['lower end of the interval of ','нижняя граница интервала: '],ci_high:['upper end of the interval of ','верхняя граница интервала: ']}[c[1]];
+ return `${t(b)}${t(['“','«'])}${te(m[1])}${t(['”','»'])} ${esc({'>=':'≥','<=':'≤'}[c[2]]||c[2])} ${c[3]}: <strong>${t(c[4]==null?['not measured','не измерено']:c[4]?['yes','да']:['no','нет'])}</strong>`}
 function body(h){const n=h.needs,B={s:['script','программа'],p:['person','человек'],b:['script and person','программа и человек']};
  const need=[t([`data level ${n.tier}`,`уровень данных ${n.tier}`]),n.download_gb?t([`${n.download_gb<1?Math.round(n.download_gb*1000)+' MB':n.download_gb+' GB'} to download`,`скачать ${n.download_gb<1?Math.round(n.download_gb*1000)+' МБ':n.download_gb+' ГБ'}`]):'',h.status==='runs'?t([`${n.memory_gb} GB of memory, about ${n.minutes} min`,`${n.memory_gb} ГБ памяти, около ${n.minutes} мин`]):'',n.gpu?t(['a graphics card','видеокарта']):'',n.tokens?esc(t(n.tokens.split(' || '))):''].filter(Boolean).join(', ');
  const cmds=h.status==='runs'?[`python verify.py ${h.id}`,`python verify.py ${h.id} --full`]:h.metrics.some(m=>m[5]==='script')?[`python verify.py ${h.id}`]:[];

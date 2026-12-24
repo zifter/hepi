@@ -9,6 +9,8 @@ Tables of numbers only: no texts, no photos, no fragment numbers.
 | [plain-search.csv](plain-search.csv) | plain sign search, held-out half | Yes, all numbers are the same |
 | [t1-agent.csv](t1-agent.csv) | [T1](../HYPOTHESES.md#t1): the right piece in the first 1, 3 and 10 of 50, for 55 queries | In part. The two rivals were computed again. The agent was **not** asked again: we scored its stored answers |
 
+One row per query or pair, for 39 entries, is in [hypotheses/](../hypotheses/README.md).
+
 - **Rows of the T7 tables:** *baseline* is the plain search. *reciprocal* also asks whether the query is a good result for the candidate. *strict* is the method we stand by: it does not count restorations that a partner could have supplied. *all restorations* counts them all and is too good to be true. *no restorations* ignores them all.
 - **Intervals** come from resampling whole tablets, not single queries.
 - **"copy ranked above join"** is the share of queries where a known copy stands before the known join. Lower is better, and 0.5 is no better than a coin.
