@@ -183,6 +183,19 @@ These methods came into our code without a reference. We matched each one to its
 | <a id="lowe2004distinctive"></a>D. G. Lowe, "Distinctive Image Features from Scale-Invariant Keypoints", *International Journal of Computer Vision* 60(2), 2004 | [doi:10.1023/B:VISI.0000029664.99615.94](https://doi.org/10.1023/B:VISI.0000029664.99615.94) | finding the same surface on two photos, to spot glued pieces ([trap 1](HYPOTHESES.md#trap-glued)); code not published | not recorded | 2026-12-25, data from Crossref |
 | <a id="fischler1981random"></a>M. A. Fischler, R. C. Bolles, "Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography", *Communications of the ACM* 24(6), 1981 | [doi:10.1145/358669.358692](https://doi.org/10.1145/358669.358692) | the same check: dropping false matches between two photos; code not published | not recorded | 2026-12-25, data from Crossref |
 
+## How we reason
+
+Works behind [METHOD.md](METHOD.md).
+
+| Work | Link | What we took from it | Read | Link checked |
+| --- | --- | --- | --- | --- |
+| <a id="popper2005logic"></a>K. Popper, "The Logic of Scientific Discovery", 2005 | [doi:10.4324/9780203994627](https://doi.org/10.4324/9780203994627) | a claim must be open to refutation: [METHOD.md](METHOD.md#background) | not read: record only | 2026-12-25, data from Crossref |
+| <a id="wagenmakers2012agenda"></a>E. J. Wagenmakers, R. Wetzels, D. Borsboom, H. L. J. van der Maas, R. A. Kievit, "An Agenda for Purely Confirmatory Research", *Perspectives on Psychological Science* 7(6), 2012 | [doi:10.1177/1745691612463078](https://doi.org/10.1177/1745691612463078) | write the rule before counting: [METHOD.md](METHOD.md#background) | not read: record only | 2026-12-25, data from Crossref |
+| <a id="nosek2018preregistration"></a>B. A. Nosek, C. R. Ebersole, A. C. DeHaven, D. T. Mellor, "The preregistration revolution", *Proceedings of the National Academy of Sciences* 115(11), 2018 | [doi:10.1073/pnas.1708274114](https://doi.org/10.1073/pnas.1708274114) | write the rule before counting: [METHOD.md](METHOD.md#background) | not read: record only | 2026-12-25, data from Crossref |
+| <a id="button2013power"></a>K. S. Button, J. P. A. Ioannidis, C. Mokrysz, B. A. Nosek, J. Flint, E. S. J. Robinson, M. R. Munafò, "Power failure: why small sample size undermines the reliability of neuroscience", *Nature Reviews Neuroscience* 14(5), 2013 | [doi:10.1038/nrn3475](https://doi.org/10.1038/nrn3475) | small tests mislead in both directions: [METHOD.md](METHOD.md#background) | not read: record only | 2026-12-25, data from Crossref |
+| <a id="simmons2011false"></a>J. P. Simmons, L. D. Nelson, U. Simonsohn, "False-Positive Psychology", *Psychological Science* 22(11), 2011 | [doi:10.1177/0956797611417632](https://doi.org/10.1177/0956797611417632) | many tries produce false finds: [METHOD.md](METHOD.md#background) | not read: record only | 2026-12-25, data from Crossref |
+| <a id="benjamini1995controlling"></a>Y. Benjamini, Y. Hochberg, "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing", *Journal of the Royal Statistical Society Series B: Statistical Methodology* 57(1), 1995 | [doi:10.1111/j.2517-6161.1995.tb02031.x](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) | correcting for many comparisons: [METHOD.md](METHOD.md#background) | not read: record only | 2026-12-25, data from Crossref |
+
 ## The name of the project
 
 | Work | Link | What we took from it | Read | Link checked |

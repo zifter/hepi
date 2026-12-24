@@ -65,6 +65,14 @@ class Rules(unittest.TestCase):
         c["rule"]["success"][0]["value"] = -0.1
         self.assertEqual(C.level(c, [])[0], "exploratory")
 
+    def test_last_check_comes_last(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "X1" / "checks"
+            f.mkdir(parents=True)
+            for n, name in enumerate(("2026-12-24-b", "2026-12-25-a", "2026-12-25-a-2", "2026-12-25-a-10")):
+                (f / f"{name}.json").write_text(json.dumps({"date": name[:10], "n": n}))
+            self.assertEqual([c["n"] for c in C.checks("X1", Path(d))], [0, 1, 2, 3])
+
     def test_stale(self):
         c = card()
         data, code = C.files(c, "T7")

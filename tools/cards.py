@@ -45,7 +45,9 @@ def load(root=CARDS):
 
 def checks(i, root=CARDS):
     """Recorded reruns of one card, oldest first."""
-    return [json.loads(p.read_text(encoding="utf8")) for p in sorted((root / i / "checks").glob("*.json"))]
+    found = [(p.stem, json.loads(p.read_text(encoding="utf8"))) for p in (root / i / "checks").glob("*.json")]
+    # By name alone "zifter-2.json" would come before "zifter.json", and an old check would count as the last one.
+    return [c for _, c in sorted(found, key=lambda x: (x[1]["date"], x[1].get("at", ""), len(x[0]), x[0]))]
 
 
 # ---------- from numbers to a verdict ----------

@@ -11,7 +11,7 @@ A report is written to work/verify/<ID>.md; paste it into a pull request of the 
 Repeating a held-out number is fine. Using it to choose a method is not."""
 
 import argparse, csv, hashlib, json, os, platform, subprocess, sys, time
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -252,6 +252,7 @@ def record(i, card, r, full, by):
         data_md5=r["md5"],
         data_sha256=C.digest(data),
         code_sha256=C.digest(code),
+        at=datetime.now().strftime("%H:%M:%S"),
         rule_sha256=C.rule_hash(card),
         same_code=True,
         new_data=False,
