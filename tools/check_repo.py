@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX = 300_000  # bytes per file
-TEXT = {".md", ".py", ".c", ".csv", ".txt", ".toml", ".yml", ".yaml", ".json"}
+TEXT = {".md", ".py", ".c", ".csv", ".txt", ".toml", ".yml", ".yaml", ".json", ".bib"}
 NAMES = {"LICENSE", ".gitignore"}
 PAGE = {".html", ".css", ".js"}  # only in docs/, for GitHub Pages
 BAD = {

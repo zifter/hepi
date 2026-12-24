@@ -27,6 +27,7 @@ for k, v in summ.items():
 
 
 def mcnemar(x, y, t):
+    """Exact McNemar test (McNemar 1947): wins, losses, two-sided p."""
     b = sum(i <= t < j for i, j in zip(x, y))
     c = sum(j <= t < i for i, j in zip(x, y))
     m = b + c
