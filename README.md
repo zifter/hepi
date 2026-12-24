@@ -51,7 +51,8 @@ else unless your question needs it, and ask me first if it is over 1 GB.
 Do not contact the eBL website.
 
 Read the page of your track in tracks/ first. Then check HYPOTHESES.md, log/
-and all open pull requests, so that you do not repeat finished work or take a question someone is working on.
+and all open pull requests, so that you do not repeat finished work or take
+a question someone is working on.
 Pick one open question. Write the rule before you count. Then try to break
 your own result. A negative result is a good result.
 
