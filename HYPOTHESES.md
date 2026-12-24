@@ -111,7 +111,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 ### T3. Do combined text signals and a neural encoder improve search?
 
 - **Compared:** 237 queries. Sign search alone, a combination of signals, and the combination plus an encoder trained with a [contrastive goal](LITERATURE.md#oord2018representation).
-- **Result (tuning):** top-50 0.582, 0.696 and 0.717. The encoder alone was weaker than plain search (0.392). Counted later from the saved table: everything together over sign search +0.135 [0.086; 0.187], the encoder over the combination +0.021 [0.000; 0.045].
+- **Result (tuning):** top-50 0.582, 0.696 and 0.717. The encoder alone was weaker than plain search (0.392). Counted later from the saved table: everything together over sign search +0.135 [0.088; 0.184], the encoder over the combination +0.021 [0.000; 0.045].
 - **Control:** cross-validation by tablet group.
 - **Verdict: not proven.** The encoder adds 4.5 points at most. All these numbers used text that editors had restored, so [T7](#t7) replaces them.
 - **Weak point:** see [restored text](#trap-restored).
