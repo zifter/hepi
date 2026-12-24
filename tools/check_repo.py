@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.dont_write_bytecode = True
 import build_site, cards
 MAX = 300_000  # bytes per file
-TEXT = {".md", ".py", ".c", ".csv", ".txt", ".toml", ".yml", ".yaml", ".json"}
+TEXT = {".md", ".py", ".c", ".csv", ".txt", ".toml", ".yml", ".yaml", ".json", ".bib"}
 NAMES = {"LICENSE", ".gitignore"}
 PAGE = {".html", ".css", ".js"}  # only in docs/, for GitHub Pages
 BAD = {

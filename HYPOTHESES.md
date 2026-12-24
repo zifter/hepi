@@ -16,9 +16,9 @@ A cuneiform tablet often survives as several pieces with different museum number
 
 - **Join**: two pieces of one tablet, either touching (`+`) or with a gap between them (`(+)`). **Copy**: a different tablet with the same text. **Hard copy**: a different tablet of the same composition that shares no surviving text with the piece. **Stranger**: an unrelated tablet.
 - **Top-10**: the share of queries whose true partner is among the first ten results.
-- **Score** (0 to 1): how often a true join looks closer than a wrong pair. 0.5 is a coin toss, 1 is perfect.
+- **Score** (0 to 1): how often a true join looks closer than a wrong pair. 0.5 is a coin toss, 1 is perfect. It is the [area under the ROC curve](LITERATURE.md#hanley1982meaning).
 - **Triple**: three neighbouring signs. We use shared triples to measure shared text.
-- Square brackets are 95% intervals. Most are resampled by tablet.
+- Square brackets are 95% intervals. Most are resampled by tablet ([bootstrap](LITERATURE.md#efron1979bootstrap)).
 - **Evidence** says how much a number can be trusted:
   - **Held-out**: data set aside in advance and scored with a frozen method.
   - **Fresh check**: new queries with the rule written first, though some tablets or methods may have been seen before.
@@ -90,8 +90,8 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 <a id="t1"></a>
 ### T1. Can an agent pick the join from a list of 50 candidates?
 
-- **Compared:** 55 queries, one per tablet group, each with the true partner among 50 candidates. Agent (Opus) against a logistic regression trained on tuning data and plain sign search.
-- **Result (held-out):** first place 33, 16 and 11 of 55. Against the regression the agent won 21 and lost 4, p = 0.0009. Top-10: 53 against 47, p = 0.07, not proven.
+- **Compared:** 55 queries, one per tablet group, each with the true partner among 50 candidates. Agent (Opus) against a [logistic regression](LITERATURE.md#cox1958regression) trained on tuning data and plain sign search.
+- **Result (held-out):** first place 33, 16 and 11 of 55. Against the regression the agent won 21 and lost 4, p = 0.0009 ([McNemar's test](LITERATURE.md#mcnemar1947note), exact). Top-10: 53 against 47, p = 0.07, not proven.
 - **Control:** with editors' restorations removed, 34 of 55. Asked from memory, the model named the fragment's own number once in 55 and the partner once in 55.
 - **Verdict: holds**, for this narrow task.
 - **Weak point:** the true partner reaches the top 50 in only 49% of cases (243 queries). The agent was told a partner exists. Its confidence is too high: at a stated 0.8 or more, 23 of 34 were right.
@@ -110,7 +110,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 <a id="t3"></a>
 ### T3. Do combined text signals and a neural encoder improve search?
 
-- **Compared:** 237 queries. Sign search alone, a combination of signals, and the combination plus a trained encoder.
+- **Compared:** 237 queries. Sign search alone, a combination of signals, and the combination plus an encoder trained with a [contrastive goal](LITERATURE.md#oord2018representation).
 - **Result (tuning):** top-50 0.582, 0.696 and 0.717. The encoder alone was weaker than plain search (0.392). No interval was recorded.
 - **Control:** cross-validation by tablet group.
 - **Verdict: not proven.** The encoder's 2–3 points were never tested. All these numbers used text that editors had restored, so [T7](#t7) replaces them.
@@ -163,7 +163,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 
 - **Compared:** previous and retrained model on 328 queries from 136 tablets.
 - **Result (tuning, nested):** touching joins, top-10 0.482 → 0.527 [0.452; 0.597], +0.046 [0.009; 0.088]. Joins with a gap: +0.022 [−0.014; 0.061].
-- **Control:** separating the causes. New examples alone gave +0.003 [−0.022; 0.031]; the gain came from larger decision trees.
+- **Control:** separating the causes. New examples alone gave +0.003 [−0.022; 0.031]; the gain came from larger [boosted decision trees](LITERATURE.md#friedman2001greedy).
 - **Verdict: not proven.** The planned independent check could not run: of 109 downloaded pieces, 108 had no text and the last one leaked.
 - **Weak point:** cross-validation only.
 - **Code:** not published.
@@ -233,7 +233,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 <a id="r3"></a>
 ### R3. Does a more accurate reading improve search?
 
-- **Compared:** the site's reading against an open detector plus a language model; 193 queries, 95 tablets.
+- **Compared:** the site's reading against an [open detector](LITERATURE.md#che2026automated) plus a [language model](LITERATURE.md#witten1991zero); 193 queries, 95 tablets.
 - **Result (fresh check):** correct triples rose from 0.218 to 0.443, but top-10 went from 0.254 to 0.259, +0.005 [−0.052; 0.064].
 - **Control:** without any visible target (115 queries): −0.009 [−0.070; 0.062].
 - **Verdict: fails.**
@@ -243,7 +243,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 <a id="r4"></a>
 ### R4. Can a language model repair readings without the photo?
 
-- **Compared:** the site's reading before and after repair; 648 queries, 367 of them never tested with readings before.
+- **Compared:** the site's reading before and after repair by the [language model](LITERATURE.md#witten1991zero) of R3; 648 queries, 367 of them never tested with readings before.
 - **Result (fresh check):** +0.011 [−0.019; 0.040] on the 367, +0.011 [−0.010; 0.032] on all.
 - **Control:** without any visible target (239 queries): +0.008 [−0.022; 0.040].
 - **Verdict: fails.**
@@ -253,7 +253,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 <a id="r5"></a>
 ### R5. Are two readings better than one?
 
-- **Compared:** the site's reading against both readings merged.
+- **Compared:** the site's reading against both readings merged by [adding reciprocal ranks](LITERATURE.md#cormack2009reciprocal).
 - **Result:** exploratory, 193 queries: +0.062 [0.021; 0.107]. **Fresh check, 257 queries, 173 tablets: +0.004 [−0.031; 0.039].** Exact scoring: +0.012 [−0.022; 0.047].
 - **Control:** merging with another tablet's reading lowers the result by 0.086.
 - **Verdict: fails.** The first gain did not repeat.
@@ -264,7 +264,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 <a id="r6"></a>
 ### R6. Does a rare-sign classifier help find copies?
 
-- **Compared:** the new reading with and without the classifier; 217 pieces, 211 tablets, target is a known **copy**.
+- **Compared:** the new reading with and without the classifier ([DeiT III](LITERATURE.md#touvron2022deit)); 217 pieces, 211 tablets, target is a known **copy**.
 - **Result (tuning pieces, rule written first):** top-10 0.553 → 0.641. Top-10 plus mean reciprocal rank: +0.128 [0.066; 0.190].
 - **Control:** with all copies removed from the language model: +0.120 [0.059; 0.182].
 - **Verdict: holds, for copies only.**
@@ -318,7 +318,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 ### H3. Does handwriting separate joins from hard copies?
 
 - **Compared:** 124 joins and 89 hard copies (55 groups).
-- **Result (tuning):** writing + image network 0.704 [0.63; 0.77] after the scale fix (0.703 before). Text alone 0.520; adding writing and handwriting to text: +0.159 [0.073; 0.243], measured before the fix.
+- **Result (tuning):** writing + image network ([DINOv2](LITERATURE.md#oquab2023dinov2)) 0.704 [0.63; 0.77] after the scale fix (0.703 before). Text alone 0.520; adding writing and handwriting to text: +0.159 [0.073; 0.243], measured before the fix.
 - **Control:** photo conditions 0.515; the gain over them is +0.189 [0.084; 0.307]. For pairs photographed the same way: 0.684 [0.57; 0.79]. Cut-outs **without signs** still give 0.600, so part of the signal is clay or photography.
 - **Verdict: holds on tuning data, but the target was missed.** We required 0.80, so no held-out test was run.
 - **Weak point:** no independent check. See also [K4](#k4).
@@ -327,7 +327,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 <a id="h4"></a>
 ### H4. Can a network learn the scribe's hand?
 
-- **Compared:** a ready-made image network (DINOv2) against a layer trained on known tablets; hard copies.
+- **Compared:** a ready-made image network ([DINOv2](LITERATURE.md#oquab2023dinov2)) against a layer trained on known tablets; hard copies.
 - **Result (tuning):** ready-made 0.720 [0.65; 0.79], trained 0.732 [0.66; 0.80].
 - **Control:** the same training with shuffled tablet labels: 0.731 [0.66; 0.80].
 - **Verdict: fails.** Training did not learn the hand.
@@ -380,7 +380,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 <a id="c2"></a>
 ### C2. Does the material of the break help?
 
-- **Compared:** image features of the broken surface, joins against hard copies.
+- **Compared:** [image features](LITERATURE.md#oquab2023dinov2) of the broken surface, joins against hard copies.
 - **Result (tuning):** alone 0.70 [0.61; 0.79] (64 joins, 51 hard copies with usable cut-outs). Added to writing and handwriting: +0.016 [−0.009; 0.041].
 - **Control:** the **number of views in the photo**, with no clay at all, gives 0.69. The ordinary surface does as well as the break.
 - **Verdict: fails** to add anything.
@@ -423,7 +423,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 ### S2. Do six photo views give enough 3D shape?
 
 - **Compared:** shape rebuilt from photos against 42 real scans; then 16 touching joins with edges photographed on both pieces.
-- **Result (tuning):** error 0.40 mm from outlines, 0.36–0.39 mm from a depth network. A break needs about 0.2–0.3 mm. Thickness against hard copies: 0.637 [0.39; 0.92]; other features are near 0.5.
+- **Result (tuning):** error 0.40 mm from outlines, 0.36–0.39 mm from a [depth network](LITERATURE.md#yang2024depth). A break needs about 0.2–0.3 mm. Thickness against hard copies: 0.637 [0.39; 0.92]; other features are near 0.5.
 - **Control:** opposite views show the same outline, so six views are really three.
 - **Verdict: fails.**
 - **Weak point:** only 16 suitable joins. Not recalculated after the scale fix.
