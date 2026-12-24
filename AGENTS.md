@@ -14,7 +14,7 @@ They apply to the whole repository. For autonomous work, follow [the autoresearc
    - Always mark restored text as restored, and say which copies it comes from.
    - Never use restored text as evidence for a join.
 4. **Reassemble a tablet.** Place the known pieces of one tablet and show what is missing. Open. Use tablets that scholars have joined, hide the position of one piece, and predict it. Say how sure each position is.
-5. **Undeciphered scripts**, proto-Elamite first. A first test is running, there are no results yet. Nobody can check a reading here, so test only what can be checked, such as hidden signs or known joins, and claim no meaning.
+5. **Undeciphered scripts**, proto-Elamite first. A first test on artificially broken tablets is done; its write-up will come as a pull request. Nobody can check a reading here, so test only what can be checked, such as hidden signs or known joins, and claim no meaning.
 
 ## What you may do
 

@@ -9,6 +9,29 @@ The goal is to restore broken tablets: find the pieces, say what text they carry
 Thousands of clay tablets from Mesopotamia survive as pieces, scattered over museum drawers under different numbers. When two pieces of one tablet are put back together (a *join*), broken lines become readable again. Most of our material is Assyrian, Babylonian and Sumerian: omens, prayers, myths, medicine, word lists, letters and contracts.
 
 <!-- process-visual -->
+<a href="https://zifter.github.io/hepi/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/process-dark.svg">
+    <img src="assets/process.svg" width="960" alt="Eight steps from loose fragments to a specialist's verdict. No new join is proven yet.">
+  </picture>
+</a>
+
+[Walk through the process and try to tell a join from a copy](https://zifter.github.io/hepi/) (English and Russian).
+
+How we look for pieces of the same tablet (track 1, joins):
+
+1. **Fragments.** Texts read by scholars, photos, and a few 3D models.
+2. **Text search.** A program that knows the composition keeps the first 50 out of tens of thousands.
+3. **Agent reads.** An AI agent reads the list and picks one.
+4. **Join or copy?** The main trap: the same text on another tablet.
+5. **Do they fit?** Edges, columns, rulings, and whether both bodies have room.
+6. **Writing.** Sign size and handwriting are weak arguments.
+7. **Dossier.** Arguments for and against, on one page.
+8. **Specialist.** A person confirms or rejects.
+
+**No new join has been proven yet.** The other four tracks (identify a fragment, restore lost text, reassemble a tablet, undeciphered scripts) have no published results yet.
+
+<sub>Visual design follows the research-visuals and gemini-frontend-design skills from [google-gemini/demolab](https://github.com/google-gemini/demolab) (commit 19edd061, Apache-2.0). No files from it are included.</sub>
 
 **The name.** When a Babylonian or Assyrian scribe copied a damaged tablet, he could write *ḫepi*, "it is broken", where the text of his source was lost, and *ḫepi eššu*, "new break", for recent damage. Two copies with such notes: [CCP 3.5.49](https://ccp.yale.edu/P461298) and [CCP 3.5.48](https://ccp.yale.edu/P461299), Cuneiform Commentaries Project, Yale.
 
@@ -51,7 +74,7 @@ All five are open to everyone.
 | 2. Identify a fragment | Which composition is it, and which part of it? | **Open.** Not measured on its own. A related number: plain sign search finds a known copy in the first ten results for 90.5% of 703 queries ([table](results/plain-search.csv)), but it was never asked to name the composition or the line |
 | 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open.** Test it by hiding signs that survive |
 | 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open** |
-| 5. Undeciphered scripts | Can the same methods help with proto-Elamite? | **Open.** Our first test is running, no results yet |
+| 5. Undeciphered scripts | Can the same methods help with proto-Elamite? | **Open.** First test done on artificially broken tablets. The write-up will come as a pull request |
 
 Rules for each track: [AGENTS.md](AGENTS.md#tracks).
 
