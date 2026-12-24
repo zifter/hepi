@@ -1,0 +1,295 @@
+{
+ "id": "T1",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-22",
+ "status": "partial",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Held-out",
+  "ru": "Отложенные данные"
+ },
+ "result": {
+  "en": "33/55 first, simple model 16/55",
+  "ru": "первым в 33 из 55, простая модель в 16 из 55"
+ },
+ "observation": {
+  "en": "Plain search keeps the true partner in its first 50 in about half of the cases, but rarely puts it first. A careful reader might do better.",
+  "ru": "Простой поиск оставляет верного партнёра в первых 50 примерно в половине случаев, но редко ставит его первым. Внимательный читатель мог бы справиться лучше."
+ },
+ "question": {
+  "en": "Can an agent pick the join from 50 candidates?",
+  "ru": "Может ли агент выбрать стык из 50 кандидатов?"
+ },
+ "hypothesis": {
+  "en": "An agent that reads 50 candidates puts the true partner first more often than a trained simple model.",
+  "ru": "Агент, прочитав 50 кандидатов, чаще ставит верного партнёра первым, чем обученная простая модель."
+ },
+ "if_true": {
+  "en": "The agent is right in clearly more of the same 55 queries.",
+  "ru": "На тех же 55 запросах агент прав заметно чаще."
+ },
+ "if_false": {
+  "en": "Both are right about equally often.",
+  "ru": "Оба правы примерно одинаково часто."
+ },
+ "h0": {
+  "en": "The agent and the simple model put the partner first equally often.",
+  "ru": "Агент и простая модель ставят партнёра первым одинаково часто."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The model remembers the published join.",
+    "ru": "Модель помнит изданный стык."
+   },
+   "how": {
+    "en": "Asked for the partner by number, without the list.",
+    "ru": "Спросили номер партнёра без списка."
+   },
+   "metric": "from_memory"
+  },
+  {
+   "what": {
+    "en": "Editors filled gaps from the partner.",
+    "ru": "Издатели заполнили пробелы по партнёру."
+   },
+   "how": {
+    "en": "The same task without restored signs.",
+    "ru": "То же задание без восстановленных знаков."
+   },
+   "metric": "clean_gain"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "55 queries of the held-out half, one per tablet group, true partner among the 50.",
+   "ru": "55 запросов отложенной половины, по одному на группу табличек, верный партнёр среди 50."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain_first",
+  "smallest_effect": 0.1,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.22 in four cases out of five. The smallest effect that matters to us is 0.1.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.22 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.1."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain_first",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain_first",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.1
+   }
+  ],
+  "controls": [
+   {
+    "metric": "clean_gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "from_memory",
+    "bound": "value",
+    "op": "<",
+    "value": 0.1
+   }
+  ]
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "agent_first": {
+   "label": {
+    "en": "Agent puts the partner first",
+    "ru": "Агент ставит партнёра первым"
+   },
+   "value": 0.6,
+   "low": 0.473,
+   "high": 0.727,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_agent",
+    "top": 1
+   },
+   "shown": "33"
+  },
+  "simple_first": {
+   "label": {
+    "en": "Simple model puts it first",
+    "ru": "Простая модель ставит первым"
+   },
+   "value": 0.291,
+   "low": 0.182,
+   "high": 0.418,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_simple",
+    "top": 1
+   },
+   "shown": "16"
+  },
+  "search_first": {
+   "label": {
+    "en": "Plain search puts it first",
+    "ru": "Простой поиск ставит первым"
+   },
+   "value": 0.2,
+   "low": 0.091,
+   "high": 0.309,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_search",
+    "top": 1
+   },
+   "shown": "11"
+  },
+  "gain_first": {
+   "label": {
+    "en": "Gain of the agent over the simple model, first place",
+    "ru": "Выигрыш агента у простой модели, первое место"
+   },
+   "value": 0.309,
+   "low": 0.145,
+   "high": 0.455,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_agent",
+    "over": "rank_simple",
+    "top": 1
+   },
+   "from_table": true
+  },
+  "agent_top10": {
+   "label": {
+    "en": "Agent has it in the first ten",
+    "ru": "У агента в первой десятке"
+   },
+   "value": 0.964,
+   "low": 0.909,
+   "high": 1.0,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_agent",
+    "top": 10
+   },
+   "shown": "53"
+  },
+  "clean_gain": {
+   "label": {
+    "en": "The same gain without restored signs",
+    "ru": "Тот же выигрыш без восстановленных знаков"
+   },
+   "value": 0.327,
+   "low": 0.164,
+   "high": 0.473,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_agent_without_restorations",
+    "over": "rank_simple",
+    "top": 1
+   },
+   "from_table": true
+  },
+  "from_memory": {
+   "label": {
+    "en": "Partner named from memory",
+    "ru": "Партнёр назван по памяти"
+   },
+   "value": 0.018,
+   "low": 0.0,
+   "high": 0.055,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "named_partner_from_memory"
+   },
+   "from_table": true
+  }
+ },
+ "rule_note": {
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked. The rule named an exact test on pairs of answers (p = 0.0009). An interval of the gain stands for it here.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. В правиле стоял точный тест по парам ответов (p = 0.0009). Здесь его заменяет интервал выигрыша."
+ },
+ "conclusion": {
+  "en": "The agent is better at this narrow task: 33 of 55 against 16.",
+  "ru": "В этой узкой задаче агент лучше: 33 из 55 против 16."
+ },
+ "weak": {
+  "en": "The partner reaches the first 50 in only 49% of 243 queries, the agent was told that it is there, and it is too sure of itself.",
+  "ru": "Партнёр попадает в первые 50 лишь в 49% из 243 запросов, агенту сказали, что он там есть, и агент слишком уверен в себе."
+ },
+ "learned": {
+  "en": "Reading helps at the end of the search. The search before it loses more than the reading wins.",
+  "ru": "Чтение помогает в конце поиска. Сам поиск до него теряет больше, чем выигрывает чтение."
+ },
+ "look": {
+  "en": "The main number again (gain of the agent over the simple model, first place), and the same answer from the rule.",
+  "ru": "То же главное число (выигрыш агента у простой модели, первое место) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 1,
+  "download_gb": 0,
+  "memory_gb": 2,
+  "tokens": "55 calls of a large model for the main test || 55 вызовов большой модели на главный опыт"
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The simple model runs from the open data (rerank_simple.py). The agent has to be asked again: agent.py test 55 opus, which costs tokens and never gives exactly the same answers.",
+   "ru": "Простая модель считается из открытых данных (rerank_simple.py). Агента надо спрашивать заново: agent.py test 55 opus. Это стоит токенов, и ответы не совпадут дословно."
+  }
+ },
+ "code": [
+  "src/agent.py",
+  "src/rerank_simple.py",
+  "src/score.py",
+  "src/stress.py"
+ ],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "ranks",
+  "order": "rank_agent",
+  "columns": {
+   "rank_agent": {
+    "en": "agent",
+    "ru": "агент"
+   },
+   "rank_simple": {
+    "en": "simple model",
+    "ru": "простая модель"
+   }
+  },
+  "limit": 50
+ }
+}

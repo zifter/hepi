@@ -1,0 +1,245 @@
+{
+ "id": "K2",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "runs",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "0.858; 0.577 when nothing is shared",
+  "ru": "0.858, но 0.577, если общего нет"
+ },
+ "observation": {
+  "en": "Pieces of one tablet hold different places of the text. Two tablets can hold the same place.",
+  "ru": "Куски одной таблички хранят разные места текста. Две таблички могут хранить одно и то же место."
+ },
+ "question": {
+  "en": "Does shared surviving text reveal a copy?",
+  "ru": "Выдаёт ли копию общий уцелевший текст?"
+ },
+ "hypothesis": {
+  "en": "If two pieces share much surviving text, they are copies and not one tablet.",
+  "ru": "Если у двух кусков много общего уцелевшего текста, это копии, а не одна табличка."
+ },
+ "if_true": {
+  "en": "Copies share more text than joins do, also at equal size.",
+  "ru": "У копий общего текста больше, чем у стыков, и при равном размере тоже."
+ },
+ "if_false": {
+  "en": "Joins share as much.",
+  "ru": "У стыков общего столько же."
+ },
+ "h0": {
+  "en": "Shared text does not separate copies from joins.",
+  "ru": "Общий текст не отличает копии от стыков."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Larger pieces share more.",
+    "ru": "У крупных кусков общего больше."
+   },
+   "how": {
+    "en": "Only pieces of about equal size compared.",
+    "ru": "Сравнение только кусков примерно равного размера."
+   },
+   "metric": "equal_size"
+  },
+  {
+   "what": {
+    "en": "Copies that share nothing look like joins.",
+    "ru": "Копии без общего текста похожи на стыки."
+   },
+   "how": {
+    "en": "201 inferred copies that need not overlap: 0.577, so true.",
+    "ru": "201 выведенная копия, где общего может не быть: 0.577, то есть так и есть."
+   },
+   "metric": "inferred"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "396 known joins, 199 copies named in notes, 201 inferred copies.",
+   "ru": "396 известных стыков, 199 копий из заметок, 201 выведенная копия."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "named",
+  "smallest_effect": 0.1,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.06 in four cases out of five. The smallest effect that matters to us is 0.1.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.06 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.1."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "named",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ],
+  "failure": [
+   {
+    "metric": "named",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.6
+   }
+  ],
+  "controls": [
+   {
+    "metric": "equal_size",
+    "bound": "value",
+    "op": ">",
+    "value": 0.6
+   }
+  ]
+ },
+ "rule_written": "later",
+ "prereg": null,
+ "metrics": {
+  "named": {
+   "label": {
+    "en": "Joins against copies named in notes",
+    "ru": "Стыки против копий из заметок"
+   },
+   "value": 0.858,
+   "low": 0.81,
+   "high": 0.9,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "shared_text",
+    "positive": [
+     "join",
+     "join, no text of its own"
+    ],
+    "negative": "copy, named by scholars"
+   }
+  },
+  "equal_size": {
+   "label": {
+    "en": "The same at equal size",
+    "ru": "То же при равном размере"
+   },
+   "value": 0.811,
+   "low": null,
+   "high": null,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "shared_text",
+    "positive": [
+     "join",
+     "join, no text of its own"
+    ],
+    "negative": "copy, named by scholars",
+    "bins": "log_size"
+   }
+  },
+  "inferred": {
+   "label": {
+    "en": "Joins against inferred copies",
+    "ru": "Стыки против выведенных копий"
+   },
+   "value": 0.577,
+   "low": 0.52,
+   "high": 0.64,
+   "compute": {
+    "file": "data.csv",
+    "kind": "auc",
+    "column": "shared_text",
+    "positive": "join",
+    "negative": "copy, inferred"
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The rule was put into this form later, after the result was known.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+ },
+ "conclusion": {
+  "en": "Much shared text speaks for a copy. No shared text says nothing.",
+  "ru": "Много общего текста говорит о копии. Отсутствие общего ничего не значит."
+ },
+ "weak": {
+  "en": "The case without overlap matters most for new finds.",
+  "ru": "Для новых находок важнее всего случай без общего текста."
+ },
+ "learned": {
+  "en": "Overlap is a reason to say no, never a reason to say yes.",
+  "ru": "Общий текст повод сказать «нет», но не повод сказать «да»."
+ },
+ "look": {
+  "en": "The main number again (joins against copies named in notes), and the same answer from the rule.",
+  "ru": "То же главное число (стыки против копий из заметок) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 1,
+  "download_gb": 0.074,
+  "memory_gb": 2,
+  "minutes": 1.5
+ },
+ "full": {
+  "steps": [
+   "src/prepare.py",
+   "src/parse.py",
+   "src/labels.py",
+   "src/not_copy.py"
+  ],
+  "note": {
+   "en": "Counted from the 74 MB snapshot.",
+   "ru": "Считается из снимка в 74 МБ."
+  }
+ },
+ "code": [
+  "src/prepare.py",
+  "src/parse.py",
+  "src/labels.py",
+  "src/not_copy.py"
+ ],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "dist",
+  "column": "shared_text",
+  "kinds": "kind",
+  "classes": {
+   "join": {
+    "en": "same tablet",
+    "ru": "та же табличка"
+   },
+   "copy, named by scholars": {
+    "en": "copy from notes",
+    "ru": "копия из заметок"
+   },
+   "copy, inferred": {
+    "en": "inferred copy",
+    "ru": "выведенная копия"
+   }
+  },
+  "xlabel": {
+   "en": "share of surviving text found on both pieces",
+   "ru": "доля уцелевшего текста, которая есть на обоих кусках"
+  },
+  "example": "overlap"
+ }
+}

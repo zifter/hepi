@@ -1,0 +1,185 @@
+{
+ "id": "X1",
+ "track": "joins",
+ "author": "your-github-name",
+ "first_done": "2026-12-31",
+ "status": "planned",
+ "verdict": "not proven",
+ "evidence": {
+  "en": "",
+  "ru": ""
+ },
+ "result": {
+  "en": "",
+  "ru": ""
+ },
+ "observation": {
+  "en": "",
+  "ru": ""
+ },
+ "question": {
+  "en": "",
+  "ru": ""
+ },
+ "hypothesis": {
+  "en": "",
+  "ru": ""
+ },
+ "if_true": {
+  "en": "",
+  "ru": ""
+ },
+ "if_false": {
+  "en": "",
+  "ru": ""
+ },
+ "h0": {
+  "en": "",
+  "ru": ""
+ },
+ "h1": {
+  "en": "",
+  "ru": ""
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "",
+    "ru": ""
+   },
+   "how": {
+    "en": "",
+    "ru": ""
+   },
+   "metric": "control"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "",
+   "ru": ""
+  },
+  "unit": {
+   "en": "",
+   "ru": ""
+  },
+  "measure": "gain",
+  "smallest_effect": 0.05,
+  "variants": 1,
+  "correction": "",
+  "power": {
+   "en": "",
+   "ru": ""
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": [
+   {
+    "metric": "control",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ]
+ },
+ "rule_written": "before",
+ "rule_note": {
+  "en": "",
+  "ru": ""
+ },
+ "prereg": {
+  "draft_pr": "https://github.com/zifter/hepi/pull/NUMBER",
+  "plan_commit": "",
+  "rule_sha256": ""
+ },
+ "metrics": {
+  "gain": {
+   "label": {
+    "en": "",
+    "ru": ""
+   },
+   "value": null,
+   "low": null,
+   "high": null,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_new",
+    "over": "rank_old",
+    "top": 10
+   }
+  },
+  "control": {
+   "label": {
+    "en": "",
+    "ru": ""
+   },
+   "value": null,
+   "low": null,
+   "high": null,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_new_control",
+    "over": "rank_old",
+    "top": 10
+   }
+  }
+ },
+ "conclusion": {
+  "en": "",
+  "ru": ""
+ },
+ "weak": {
+  "en": "",
+  "ru": ""
+ },
+ "learned": {
+  "en": "",
+  "ru": ""
+ },
+ "look": {
+  "en": "",
+  "ru": ""
+ },
+ "needs": {
+  "tier": 1,
+  "download_gb": 0.074,
+  "memory_gb": 8,
+  "minutes": 5
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "",
+   "ru": ""
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "forest"
+ }
+}

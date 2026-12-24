@@ -1,0 +1,325 @@
+"""Hypothesis cards: one folder per question in hypotheses/, the single source for verify.py, the checks and the web page.
+
+What a machine can judge is here, in plain Python without packages: is every step filled in, does the written verdict follow from the numbers and the
+rule, was the rule changed after it was recorded, how strong is the evidence, is it time to look again. Rules are data, never code.
+
+Usage: cards.py          check all cards
+       cards.py prereg   also compare each recorded rule with its commit (needs git history)
+       cards.py hash X1  the checksum of the rule of X1, to write into "prereg"
+       cards.py log X1   the row for the summary table of HYPOTHESES.md"""
+
+import hashlib, json, re, subprocess, sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CARDS = ROOT / "hypotheses"
+OLD_AFTER = 180  # days after which a check counts as old; the only place where this is set
+TRACKS = ("joins", "identify", "restore", "reassemble", "undeciphered")
+STATUS = {
+    "runs": "counted from the open data, the whole way",
+    "partial": "the last step is recounted from a saved table",
+    "needs data": "needs photos, large downloads or withheld names",
+    "not portable yet": "the code or the table is not published yet",
+    "planned": "the rule is recorded, nothing is counted yet",
+}
+VERDICTS = ("holds", "fails", "not proven")
+LEVELS = ("exploratory", "preregistered", "independently repeated")
+BOUNDS = {"value": 0, "ci_low": 1, "ci_high": 2}
+OPS = {">": lambda a, b: a > b, ">=": lambda a, b: a >= b, "<": lambda a, b: a < b, "<=": lambda a, b: a <= b}
+REASONS = ("changed", "mismatch", "trap", "weak test", "new data", "never", "old")  # in this order of importance
+STEPS = ("observation", "question", "hypothesis", "if_true", "if_false", "h0", "h1", "conclusion", "weak", "learned", "look")
+HAND = ("mismatch", "trap", "weak test", "new data")  # reasons a person may write into "review"
+RUN = re.compile(r"src/[a-z0-9_]+\.py( [a-z0-9_]+)*")  # the only commands a card may name
+OLD_CARDS = set(  # written before cards existed: only these may disagree with their own rule, and only if the difference is explained
+    "T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 R1 R2 R3 R4 R5 R6 R7 R8 H1 H2 H3 H4 H5 H6 H7 C1 C2 C3 C4 S1 S2 S3 S4 K1 K2 K3 K4 K5 P1 P2 P3 P4".split()
+)
+
+
+def load(root=CARDS):
+    """{ID: card}, in the order of the catalogue."""
+    out = {p.parent.name: json.loads(p.read_text(encoding="utf8")) for p in root.glob("*/card.json")}
+    order = lambda i: ("TRHCSKP".find(i[0]) % 99, i[0], int(re.sub(r"\D", "", i) or 0), i)
+    return {k: out[k] for k in sorted(out, key=order)}
+
+
+def checks(i, root=CARDS):
+    """Recorded reruns of one card, oldest first."""
+    return [json.loads(p.read_text(encoding="utf8")) for p in sorted((root / i / "checks").glob("*.json"))]
+
+
+# ---------- from numbers to a verdict ----------
+def holds(cond, metrics):
+    """True, False, or None if the number was never measured."""
+    v = (metrics.get(cond["metric"]) or [None] * 3)[BOUNDS[cond["bound"]]]
+    return None if v is None else OPS[cond["op"]](v, cond["value"])
+
+
+def numbers(card):
+    return {k: [m.get("value"), m.get("low"), m.get("high")] for k, m in card["metrics"].items()}
+
+
+def verdict(card, metrics=None):
+    """holds: every condition for success and every control is met. fails: a condition for failure is met. Otherwise not proven."""
+    m, r = metrics or numbers(card), card["rule"]
+    if any(holds(c, m) for c in r["failure"]):
+        return "fails"
+    return "holds" if r["success"] and all(holds(c, m) for c in r["success"] + r["controls"]) else "not proven"
+
+
+def rule_hash(card):
+    """What must not change once it is recorded: the claim, the rule, how its numbers are counted, and the smallest effect that matters."""
+    used = {card["plan"]["measure"]} | {c["metric"] for part in card["rule"].values() for c in part}
+    frozen = dict(
+        hypothesis=card["hypothesis"]["en"],
+        h0=card["h0"]["en"],
+        rule=card["rule"],
+        plan={k: card["plan"][k] for k in ("measure", "unit", "smallest_effect", "variants_planned") if k in card["plan"]},
+        compute={k: m.get("compute") for k, m in card["metrics"].items() if k in used},
+    )
+    return hashlib.sha256(json.dumps(frozen, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def level(card, done):
+    """(level, why). Counted, never written by hand."""
+    p, n = card.get("prereg"), card["plan"].get("variants")
+    if not p:
+        return "exploratory", "no public record of the rule from before the result"
+    if p["rule_sha256"] != rule_hash(card):
+        return "exploratory", "the rule or the measure changed after it was recorded"
+    if not n:
+        return "exploratory", "the number of variants tried is not known"
+    if n > 1 and not card["plan"].get("correction"):
+        return "exploratory", f"{n} variants tried and no correction for that"
+    if any(c["result"] == "match" and (c.get("new_data") or c["by"] != card["author"] and not c.get("same_code", True)) for c in done):
+        return "independently repeated", "the result came out again with new data, or with someone else's own code"
+    return "preregistered", "the rule was recorded before the result and has not changed"
+
+
+def detectable(card):
+    """Smallest true effect that this test would find in 4 of 5 cases, from the width of its interval. None without an interval."""
+    m = card["metrics"].get(card["plan"]["measure"], {})
+    return None if m.get("low") is None or m.get("high") is None else 2.8 * (m["high"] - m["low"]) / 3.92
+
+
+# ---------- time to look again ----------
+def files(card, i):
+    """Files a result depends on: saved tables and code."""
+    t = {m["compute"]["file"] for m in card["metrics"].values() if m.get("compute")}
+    return sorted({f"hypotheses/{f if '/' in f else i + '/' + f}" for f in t}), sorted(card.get("code", []))
+
+
+def digest(paths, root=ROOT):
+    h = hashlib.sha256()
+    for p in paths:
+        h.update(p.encode() + b"\0" + (root / p).read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:16]
+
+
+def stale(card, i, done, today=None):
+    """[(reason, note, link)], the most important first. Age is only added if `today` is given: the page counts it in the browser."""
+    last, out = (done or [None])[-1], []
+    if last:
+        data, code = files(card, i)
+        for what, now in (("data_sha256", digest(data)), ("code_sha256", digest(code)), ("rule_sha256", rule_hash(card))):
+            if last.get(what) and last[what] != now:
+                w = {"data": ("data", "данные"), "code": ("code", "код"), "rule": ("rule", "правило")}[what[:4]]
+                out.append(("changed", {"en": f"The {w[0]} changed after the last check.", "ru": f"После последней проверки изменилось: {w[1]}."}, ""))
+        if last["result"] == "mismatch":
+            out.append(("mismatch", {"en": "The last check gave other numbers.", "ru": "Последняя проверка дала другие числа."}, ""))
+    out += [(r["reason"], r["note"], r.get("link", "")) for r in card.get("review", [])]
+    if not done:
+        out.append(("never", {"en": "Nobody has recounted it here.", "ru": "Здесь ещё никто не пересчитывал."}, ""))
+    elif today and (today - date.fromisoformat(last["date"])).days > OLD_AFTER:
+        out.append(("old", {"en": f"Last checked on {last['date']}.", "ru": f"Последняя проверка {last['date']}."}, ""))
+    return sorted(out, key=lambda r: REASONS.index(r[0]))
+
+
+# ---------- is the card complete ----------
+def pair(x):
+    return isinstance(x, dict) and all(isinstance(x.get(k), str) and x[k].strip() for k in ("en", "ru"))
+
+
+def catalogue(text):
+    """{ID: (question, evidence, key result, verdict)} from the summary table of HYPOTHESES.md."""
+    rx = r"^\| \[([A-Z]\d+)\]\(#\w+\) \| (.+?) \| (.+?) \| (.+?) \| ([\w ]+?) \|$"
+    return {m[1]: m.groups()[1:] for m in re.finditer(rx, text, re.M)}
+
+
+def entry(text, i):
+    """The full entry of one question in HYPOTHESES.md."""
+    m = re.search(rf"^### {i}\. .*?(?=^### |^## |\Z)", text, re.M | re.S)
+    return m[0] if m else ""
+
+
+def in_log(m, text):
+    """Is this number, in one of the usual spellings, in the entry?"""
+    v = m["value"]
+    a = abs(v)
+    forms = [m["shown"]] if m.get("shown") else [f"{a:g}", f"{a:.2f}", f"{a:.3f}", f"{100 * a:.0f}%", f"{100 * a:.1f}%"]
+    return any(re.search(rf"(?<![\d.]){re.escape(f)}(?!\d)", text) for f in forms)
+
+
+def problems(i, c, log=None, root=ROOT, text=None):
+    """Everything wrong with one card."""
+    out = []
+    try:
+        if c["id"] != i:
+            out.append("the id differs from the folder name")
+        out += [f"step missing in English or Russian: {s}" for s in STEPS if not pair(c.get(s))]
+        if c["track"] not in TRACKS:
+            out.append("unknown track")
+        if c["status"] not in STATUS:
+            out.append("unknown status")
+        for r in c["rivals"]:
+            if not pair(r["what"]) or not pair(r["how"]) or r.get("metric") and r["metric"] not in c["metrics"]:
+                out.append("a rival explanation needs 'what', 'how' it was checked, and a known metric or null")
+        if not c["rivals"]:
+            out.append("name at least one other explanation")
+        p, m = c["plan"], c["metrics"]
+        out += [f"plan: {k} missing" for k in ("data", "unit", "power") if not pair(p.get(k))]
+        if p["measure"] not in m:
+            out.append("plan: the measure is not among the metrics")
+        if not isinstance(p.get("smallest_effect"), (int, float)):
+            out.append("plan: smallest_effect must be a number")
+        if not (p.get("variants") is None or isinstance(p["variants"], int) and p["variants"] > 0):
+            out.append("plan: variants must be a count, or null if it was not written down")
+        for k, x in m.items():
+            v, lo, hi = (x.get(z) for z in ("value", "low", "high"))
+            if not pair(x.get("label")):
+                out.append(f"metric {k}: label missing")
+            if lo is not None and hi is not None and v is not None and not lo <= v <= hi:
+                out.append(f"metric {k}: the value is outside its interval")
+            if v is None and c["status"] == "runs" and not x.get("not_measured"):
+                out.append(f"metric {k}: no value")
+        for part in ("success", "failure", "controls"):
+            for r in c["rule"][part]:
+                if set(r) != {"metric", "bound", "op", "value"} or r["metric"] not in m or r["bound"] not in BOUNDS or r["op"] not in OPS:
+                    out.append(f"rule: bad condition in {part}")
+                elif not isinstance(r["value"], (int, float)) or isinstance(r["value"], bool):
+                    out.append(f"rule: {part} must compare with a number")
+        if not c["rule"]["success"] or not c["rule"]["failure"]:
+            out.append("rule: say what counts as success and what counts as failure")
+        if out:
+            return out
+        got = verdict(c)
+        if c["verdict"] != got and not (i in OLD_CARDS and pair(c.get("verdict_differs"))):
+            out.append(f"the verdict says '{c['verdict']}', the rule gives '{got}'")
+        if c["verdict"] == got and c.get("verdict_differs"):
+            out.append("verdict_differs is written, but the verdicts agree")
+        if c["verdict"] not in VERDICTS + ("closed",) or c["verdict"] == "closed" and i not in OLD_CARDS:
+            out.append("the verdict must be holds, fails or not proven")
+        if i in OLD_CARDS and c.get("prereg"):
+            out.append("an old entry cannot become preregistered afterwards")
+        data, code = files(c, i)
+        out += [f"file missing: {f}" for f in data + code if not (root / f).is_file()]
+        have = [k for k, x in m.items() if x.get("compute")]
+        if c["status"] in ("runs", "partial") and p["measure"] not in have:
+            out.append("status says it can be recounted, but the deciding number has no 'compute'")
+        if c["status"] == "runs" and not c["full"]["steps"]:
+            out.append("status 'runs' needs the steps from the open data")
+        out += [f"step not allowed: {s}" for s in c["full"]["steps"] if not RUN.fullmatch(s)]
+        for r in c.get("review", []):
+            if r["reason"] not in HAND or not pair(r["note"]):
+                out.append("review: unknown reason or no note")
+        date.fromisoformat(c["first_done"])
+        out += [f"source needs text and url: {s}" for s in c["sources"] if not s.get("text") or not str(s.get("url", "")).startswith("https://")]
+        if c["status"] == "planned" and any(v is not None for x in numbers(c).values() for v in x):
+            out.append("a planned test has no numbers yet")
+        if log is not None and c["status"] != "planned":
+            if i not in log:
+                out.append("no entry in HYPOTHESES.md")
+            else:
+                q, e, r, v = log[i]
+                if v != c["verdict"]:
+                    out.append(f"HYPOTHESES.md says '{v}', the card says '{c['verdict']}'")
+                if c["result"]["en"] != r:
+                    out.append("the key result differs from HYPOTHESES.md")
+                if c["evidence"]["en"] != e:
+                    out.append("the evidence differs from HYPOTHESES.md")
+                if c["question"]["en"] != q:
+                    out.append("the question differs from HYPOTHESES.md")
+        if text is not None and c["status"] != "planned":
+            for k, x in m.items():
+                if x.get("value") is not None and not x.get("from_table") and not in_log(x, entry(text, i)):
+                    out.append(f"metric {k}: {x.get('shown', x['value'])} is not in the entry of HYPOTHESES.md")
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
+        out.append(f"card is not complete: {type(e).__name__} {e}")
+    return out
+
+
+def check_problems(name, c, card):
+    """Problems of one recorded rerun."""
+    out = []
+    try:
+        if name != f"{c['date']}-{c['by'].lower()}.json" and not re.fullmatch(rf"{c['date']}-{re.escape(c['by'].lower())}-\d+\.json", name):
+            out.append("name it YYYY-MM-DD-account.json")
+        if date.fromisoformat(c["date"]) < date.fromisoformat(card["first_done"]):
+            out.append("older than the test itself")
+        if c["result"] not in ("match", "mismatch", "partial") or c["scope"] not in ("table", "full"):
+            out.append("result must be match, mismatch or partial; scope must be table or full")
+        out += [f"empty: {k}" for k in ("commit", "data_sha256", "code_sha256", "rule_sha256", "numbers") if k not in c]
+    except (KeyError, TypeError, ValueError) as e:
+        out.append(f"not complete: {type(e).__name__} {e}")
+    return out
+
+
+# ---------- was the rule there first ----------
+def git(*a):
+    r = subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def prereg(i, c):
+    """(ok, text). ok is None if this clone cannot tell."""
+    p = c["prereg"]
+    sha, n = p["plan_commit"], re.search(r"/pull/(\d+)", p["draft_pr"])
+    if not re.fullmatch(r"[0-9a-f]{40}", sha) or not n:
+        return False, "plan_commit must be a full commit id and draft_pr a link to the pull request"
+    head = "HEAD"
+    if git("cat-file", "-e", sha) is None or git("merge-base", "--is-ancestor", sha, "HEAD") is None:
+        # a squash merge drops the branch, but GitHub keeps the last state of every pull request under this name
+        if git("fetch", "-q", "origin", f"refs/pull/{n[1]}/head") is None or git("cat-file", "-e", sha) is None:
+            return None, "the plan commit is not in this clone and could not be fetched"
+        head = "FETCH_HEAD"
+    if git("merge-base", "--is-ancestor", sha, head) is None:
+        return False, "the plan commit does not come before the result"
+    old = git("show", f"{sha}:hypotheses/{i}/card.json")
+    if not old:
+        return False, "there is no card in the plan commit"
+    old = json.loads(old)
+    if any(v is not None for m in numbers(old).values() for v in m):
+        return False, "the card already had numbers when the plan was recorded"
+    if not rule_hash(old) == rule_hash(c) == p["rule_sha256"]:
+        return False, "the rule or the measure is not the one in the plan commit"
+    return True, "recorded before the result, unchanged since"
+
+
+def all_problems():
+    text = (ROOT / "HYPOTHESES.md").read_text(encoding="utf8")
+    log, cards, out = catalogue(text), load(), []
+    out += [f"HYPOTHESES.md: {i} has no card" for i in log if i not in cards]
+    for i, c in cards.items():
+        out += [f"hypotheses/{i}/card.json: {x}" for x in problems(i, c, log, text=text)]
+        for p in sorted((CARDS / i / "checks").glob("*.json")):
+            out += [f"{p.relative_to(ROOT)}: {x}" for x in check_problems(p.name, json.loads(p.read_text(encoding="utf8")), c)]
+    return out
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] in ("hash", "log"):
+        i = sys.argv[2]
+        c = load()[i]
+        print(rule_hash(c) if sys.argv[1] == "hash" else f"| [{i}](#{i.lower()}) | {c['question']['en']} | {c['evidence']['en']} | {c['result']['en']} | {c['verdict']} |")
+        sys.exit()
+    bad = all_problems()
+    print(*bad, sep="\n", end="\n" if bad else "")
+    if sys.argv[1:] == ["prereg"] and not bad:
+        for i, c in load().items():
+            if c.get("prereg"):
+                ok, why = prereg(i, c)
+                print(f"{i}: {why}")
+                if ok is False:
+                    bad.append(why)
+    print(len(load()), "cards,", len(bad), "problems")
+    sys.exit(bool(bad))

@@ -1,0 +1,338 @@
+"""Check a hypothesis on your own computer.
+
+  python verify.py T7            recount the numbers of T7 from its saved table and apply its rule (seconds, no download)
+  python verify.py T7 --full     do the whole test again from the open data (says first what is missing and how long it takes)
+  python verify.py T7 --record   also save the outcome in hypotheses/T7/checks/ for a pull request
+  python verify.py --list        all questions, and what can be checked where
+  python verify.py --stale       what is due for another look, and why
+  python verify.py --all         recount every saved table
+
+A report is written to work/verify/<ID>.md; paste it into a pull request of the kind "reproduction". Nothing is downloaded and no website is contacted.
+Repeating a held-out number is fine. Using it to choose a method is not."""
+
+import argparse, csv, hashlib, json, os, platform, subprocess, sys, time
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "tools"))
+sys.dont_write_bytecode = True
+import cards as C
+
+try:
+    import numpy as np
+except ImportError:
+    sys.exit("Install the packages first: pip install -r requirements.txt")
+
+DATA = Path(os.environ.get("JOINS_DATA") or ROOT / "data").expanduser()
+WORK = Path(os.environ.get("JOINS_WORK") or ROOT / "work").expanduser()
+SNAPSHOT = "fragments.json"
+DRAWS = 2000  # resamples for an interval
+SAY = dict(match="matches", mismatch="DOES NOT MATCH", partial="matches as far as it can be counted here", none="cannot be checked here")
+
+
+# ---------- counting: every measure a card can ask for ----------
+def table(path):
+    with open(path, encoding="utf8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    return {k: [r[k] for r in rows] for k in rows[0]}
+
+
+def col(t, name):
+    return np.array([float(x) if x not in ("", None) else np.nan for x in t[name]])
+
+
+def hits(t, cols, top):
+    """Share of the runs (columns) in which the right piece is among the first `top`."""
+    return np.mean([col(t, c) <= top for c in ([cols] if isinstance(cols, str) else cols)], 0)
+
+
+def weights(group, rng):
+    """How often each row is drawn when whole tablets are drawn with replacement."""
+    u, inv = np.unique(group, return_inverse=True)
+    return rng.multinomial(len(u), np.full(len(u), 1 / len(u)), DRAWS)[:, inv].astype(float)
+
+
+def auc(x, y, w=None, v=None):
+    """Chance that a random x is smaller than a random y (0.5 = no better than a coin). w, v: rows of weights."""
+    m = (x[:, None] < y[None]) + 0.5 * (x[:, None] == y[None])
+    if w is None:
+        return m.mean()
+    n = w.sum(1) * v.sum(1)
+    return np.einsum("bi,ij,bj->b", w, m, v, optimize=True)[n > 0] / n[n > 0]
+
+
+def interval(b):
+    return [float(q) for q in np.nanquantile(b, [0.025, 0.975])]
+
+
+def count(spec, path):
+    """[value, low, high] for one measure. The kinds are explained in hypotheses/README.md."""
+    t = table(path)
+    keep = np.ones(len(next(iter(t.values()))), bool)
+    for k, want in spec.get("where", {}).items():
+        keep &= np.isin(np.array(t[k], object), want if isinstance(want, list) else [want])
+    group = np.array(t["group"] if "group" in t else [str(i) for i in range(len(keep))])
+    rng = np.random.default_rng(0)
+    kind = spec["kind"]
+    if kind in ("auc", "auc_gain"):  # lower = more like a join
+        K = np.array(t["kind"], object)
+        a, b = (keep & np.isin(K, spec[z]) for z in ("positive", "negative"))
+        names = [spec["column"]] + ([spec["over"]] if kind == "auc_gain" else [])
+        X = [col(t, n) * (-1 if spec.get("higher") else 1) for n in names]
+        a, b = a & np.isfinite(X[0]), b & np.isfinite(X[0])  # a pair without a value cannot be judged
+        if "bins" in spec:  # compare only pieces of about the same size
+            s = col(t, spec["bins"])
+            edge = np.quantile(s[a | b], np.linspace(0, 1, 7))[1:-1]
+            parts = [(a & (np.digitize(s, edge) == k), b & (np.digitize(s, edge) == k)) for k in range(6)]
+            parts = [(p, q) for p, q in parts if min(p.sum(), q.sum()) > 4]
+            size = [min(p.sum(), q.sum()) for p, q in parts]
+            return [float(np.average([auc(X[0][p], X[0][q]) for p, q in parts], weights=size)), None, None]
+        w, v = weights(group[a], rng), weights(group[b], rng)
+        f = lambda x, *ww: auc(x[a & np.isfinite(x)], x[b & np.isfinite(x)], *(z[:, np.isfinite(x)[q]] for z, q in zip(ww, (a, b))))
+        val, boot = [f(x) for x in X], [f(x, w, v) for x in X]
+        if kind == "auc_gain":
+            return [float(val[0] - val[1]), *interval(boot[0] - boot[1])]
+        return [float(val[0]), *interval(boot[0])]
+    if kind == "top":  # the right piece is among the first N
+        x = hits(t, spec["column"], spec["top"])
+    elif kind == "top_gain":
+        x = hits(t, spec["column"], spec["top"]) - hits(t, spec["over"], spec["top"])
+    elif kind == "top_mrr_gain":  # first N plus one over the place
+        s = lambda c: hits(t, c, spec["top"]) + 1 / col(t, c)
+        x = s(spec["column"]) - s(spec["over"])
+    elif kind in ("mean", "median"):
+        x = col(t, spec["column"])
+    elif kind == "mean_gain":
+        x = col(t, spec["column"]) - col(t, spec["over"])
+    elif kind == "above":  # share of rows with a value above a limit
+        x = np.where(np.isfinite(col(t, spec["column"])), col(t, spec["column"]) > spec["limit"], np.nan)
+    elif kind == "is":  # share of rows with a certain word
+        x = np.isin(np.array(t[spec["column"]], object), spec["words"]).astype(float)
+    else:
+        raise ValueError(f"unknown measure {kind}")
+    keep &= np.isfinite(x)
+    x, group = x[keep], group[keep]
+    if kind == "median":
+        at = np.unique(group, return_inverse=True)[1]
+        lists = [x[at == k] for k in range(at.max() + 1)]
+        b = [np.median(np.concatenate([lists[k] for k in rng.integers(0, len(lists), len(lists))])) for _ in range(DRAWS)]
+        return [float(np.median(x)), *interval(b)]
+    if spec.get("interval") == "exact":  # independent yes or no answers: Clopper and Pearson
+        from scipy.stats import beta
+
+        n, k = len(x), int(round(x.sum()))
+        return [k / n, float(beta.ppf(0.025, k, n - k + 1)) if k else 0.0, float(beta.ppf(0.975, k + 1, n - k)) if k < n else 1.0]
+    w = weights(group, rng)
+    n = w.sum(1)
+    return [float(x.mean()), *interval((w @ x)[n > 0] / n[n > 0])]
+
+
+# ---------- one card ----------
+def where(i, file, full):
+    """The saved table, or the one that a full run has just written."""
+    owner, name = file.split("/") if "/" in file else (i, file)
+    return WORK / "results" / f"{owner}.csv" if full else C.CARDS / owner / name
+
+
+def compare(card, got):
+    """{metric: 'match' | 'mismatch' | 'quoted'}. Resampling is random, so the ends of an interval may differ by `tolerance`."""
+    out = {}
+    for k, m in card["metrics"].items():
+        if k not in got:
+            out[k] = "quoted"
+            continue
+        tol = m.get("tolerance", 0.015)
+        exact = 0.0055 if m.get("rounded") else 0.0011  # some old notes kept only two digits
+        near = [abs(a - b) <= t for a, b, t in zip(got[k], (m["value"], m.get("low"), m.get("high")), (exact, tol, tol)) if a is not None and b is not None]
+        out[k] = "match" if all(near) else "mismatch"
+    return out
+
+
+def missing(card):
+    """What a full run still needs, in words."""
+    out = []
+    if not (DATA / SNAPSHOT).is_file():
+        out.append("the eBL text snapshot (74 MB): python src/fetch.py")
+    try:
+        ram = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30
+        if ram < card["needs"]["memory_gb"]:
+            out.append(f"{card['needs']['memory_gb']} GB of memory (this computer has {ram:.0f})")
+    except (AttributeError, ValueError, OSError):
+        pass
+    return out
+
+
+DONE = set()  # steps shared by several cards run once
+
+
+def run_steps(card):
+    env = dict(os.environ, JOINS_DATA=str(DATA), JOINS_WORK=str(WORK))
+    for s in card["full"]["steps"]:
+        if s in DONE:
+            continue
+        DONE.add(s)
+        print("  running", s, flush=True)
+        if subprocess.run([sys.executable, *s.split()], cwd=ROOT, env=env).returncode:
+            sys.exit(f"{s} failed")
+
+
+def fmt(v):
+    if v is None or v[0] is None:
+        return "not measured"
+    return f"{v[0]:.3f}" + (f" [{v[1]:.3f}; {v[2]:.3f}]" if v[1] is not None else "")
+
+
+def rule_text(c, card, got):
+    m = card["metrics"][c["metric"]]["label"]["en"]
+    b = {"value": "", "ci_low": "lower end of ", "ci_high": "upper end of "}[c["bound"]]
+    return f"{ {True: 'yes', False: 'no', None: 'not measured'}[C.holds(c, got)]:12} {b}{m} {c['op']} {c['value']}"
+
+
+def check(i, card, full=False):
+    """Counts, compares, applies the rule. Returns a dict for the report."""
+    t = time.time()
+    if full:
+        run_steps(card)
+    got, md5 = {}, {}
+    for k, m in card["metrics"].items():
+        if m.get("compute"):
+            p = where(i, m["compute"]["file"], full)
+            if p.is_file():
+                got[k] = [None if v is None else round(v, 3) for v in count(m["compute"], p)]
+                md5[p.name if full else str(p.relative_to(C.CARDS))] = hashlib.md5(p.read_bytes()).hexdigest()
+    if full:
+        md5 = {SNAPSHOT: hashlib.md5((DATA / SNAPSHOT).read_bytes()).hexdigest()}
+    how = compare(card, got)
+    known = {k: got.get(k, v) for k, v in C.numbers(card).items()}
+    result = "none" if not got else "mismatch" if "mismatch" in how.values() else "partial" if "quoted" in how.values() else "match"
+    return dict(got=got, how=how, md5=md5, verdict=C.verdict(card, known), known=known, result=result, seconds=round(time.time() - t, 1))
+
+
+def report(i, card, r, full):
+    L = [f"{i}. {card['question']['en']}", f"  Hypothesis: {card['hypothesis']['en']}", ""]
+    for k, m in card["metrics"].items():
+        was = fmt(C.numbers(card)[k])
+        L.append(f"  {r['how'][k]:9} {m['label']['en']}: {fmt(r['got'][k]) + ', published ' + was if k in r['got'] else was + ', quoted, not counted here'}")
+    for part, name in (("success", "Success needs all of"), ("controls", "Controls that must hold"), ("failure", "Failure is any of")):
+        if card["rule"][part]:
+            L += [f"  {name}:"] + ["    " + rule_text(c, card, r["known"]) for c in card["rule"][part]]
+    L.append(f"  Verdict by the rule: {r['verdict']}. Written: {card['verdict']}." + (f" {card['verdict_differs']['en']}" if card.get("verdict_differs") else ""))
+    L.append(f"  Evidence: {C.level(card, C.checks(i))[0]}. {STATUS_NOTE(card, full)}")
+    L.append(f"  RESULT: {SAY[r['result']]}")
+    return "\n".join(L)
+
+
+def STATUS_NOTE(card, full):
+    return "Counted from the open data, the whole way." if full else "Counted from the saved table: this repeats the last step, not the whole test."
+
+
+def needs(card):
+    n = card["needs"]
+    return ", ".join(
+        [f"data level {n['tier']}", f"{n['download_gb']} GB to download", f"{n['memory_gb']} GB of memory"]
+        + ([f"about {n['minutes']} minutes"] if n.get("minutes") else [])
+        + (["a graphics card"] if n.get("gpu") else [])
+        + ([f"model calls: {n['tokens']}"] if n.get("tokens") else [])
+    )
+
+
+def record(i, card, r, full, by):
+    head = C.git("rev-parse", "HEAD")
+    dirty = C.git("status", "--porcelain", "--", "src", "verify.py", "tools/cards.py", f"hypotheses/{i}/card.json", f"hypotheses/{i}/data.csv")
+    data, code = C.files(card, i)
+    d = dict(
+        date=str(date.today()),
+        by=by,
+        result=r["result"],
+        scope="full" if full else "table",
+        verdict=r["verdict"],
+        numbers=r["got"],
+        commit=(head or "unknown").strip() + (" with local changes" if dirty else ""),
+        data_md5=r["md5"],
+        data_sha256=C.digest(data),
+        code_sha256=C.digest(code),
+        rule_sha256=C.rule_hash(card),
+        same_code=True,
+        new_data=False,
+        python=platform.python_version(),
+        numpy=np.__version__,
+        seconds=r["seconds"],
+        note="",
+    )
+    folder = C.CARDS / i / "checks"
+    folder.mkdir(exist_ok=True)
+    n, p = 1, folder / f"{d['date']}-{by.lower()}.json"
+    while p.exists():
+        n += 1
+        p = folder / f"{d['date']}-{by.lower()}-{n}.json"
+    p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
+    print("  saved", p.relative_to(ROOT), "(same_code: false if you wrote your own code, new_data: true if the pairs are new)")
+
+
+def account():
+    r = subprocess.run(["git", "config", "user.name"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return r if C.re.fullmatch(r"[A-Za-z0-9-]{1,39}", r) else None
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("ids", nargs="*", metavar="ID")
+    for f in ("list", "stale", "all", "full", "record"):
+        a.add_argument("--" + f, action="store_true")
+    a.add_argument("--by", help="your GitHub account, for --record")
+    a = a.parse_args()
+    cards = C.load()
+    if a.list:
+        for s, text in C.STATUS.items():
+            on = [i for i in cards if cards[i]["status"] == s]
+            print(f"\n{s}: {text} ({len(on)})")
+            for i in on:
+                print(f"  {i:4} {cards[i]['verdict']:10}  {cards[i]['question']['en']}")
+        return
+    if a.stale:
+        due = [(C.REASONS.index(s[0][0]), i, s) for i, c in cards.items() if (s := C.stale(c, i, C.checks(i), date.today()))]
+        for _, i, s in sorted(due, key=lambda x: x[0]):
+            print(f"{i:4} " + "\n     ".join(f"{r}: {n['en']}" for r, n, _ in s))
+        print(f"\n{len(due)} of {len(cards)} are due. Taking one of them is a good first pull request.")
+        return
+    ids = list(cards) if a.all else [x.upper() for x in a.ids]
+    if not ids:
+        return print(__doc__)
+    by = a.by or account()
+    if a.record and not by:
+        sys.exit("Add --by and your GitHub account name")
+    bad = 0
+    for i in ids:
+        if i not in cards:
+            sys.exit(f"No card {i}. See: python verify.py --list")
+        card = cards[i]
+        if a.full:
+            if card["status"] != "runs":
+                sys.exit(f"{i} cannot be repeated in full here ({C.STATUS[card['status']]}). It needs: {needs(card)}. {card['full']['note']['en']}")
+            print(f"{i} in full needs: {needs(card)}.")
+            if lack := missing(card):
+                sys.exit("Cannot be checked here yet. Missing:\n  " + "\n  ".join(lack))
+        r = check(i, card, a.full)
+        if r["result"] == "none":
+            print(f"{i}. {card['question']['en']}\n  RESULT: {SAY['none']} ({C.STATUS[card['status']]}).\n  It needs: {needs(card)}. {card['full']['note']['en']}\n")
+            continue
+        text = report(i, card, r, a.full)
+        if a.all:
+            print(f"{i:4} {r['result']:9} verdict by the rule: {r['verdict']:11} written: {card['verdict']}")
+        else:
+            print(text + "\n")
+        out = WORK / "verify"
+        out.mkdir(parents=True, exist_ok=True)
+        v = f"Python {platform.python_version()}, numpy {np.__version__}, {platform.system()} {platform.machine()}, {r['seconds']} s, commit {(C.git('rev-parse', '--short', 'HEAD') or '?').strip()}"
+        (out / f"{i}.md").write_text(f"```text\npython verify.py {i}{' --full' * a.full}\n\n{text}\n\n{v}\n" + "\n".join(f"md5 {m}  {f}" for f, m in r["md5"].items()) + "\n```\n", encoding="utf8")
+        if a.record:
+            record(i, card, r, a.full, by)
+        if not a.all and not a.record:
+            print(f"  report: {os.path.relpath(out / (i + '.md'))}")
+        bad += r["result"] == "mismatch"
+    sys.exit(bool(bad))
+
+
+if __name__ == "__main__":
+    main()

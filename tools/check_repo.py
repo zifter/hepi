@@ -1,4 +1,4 @@
-"""Checks what may be in the repository: no photos (drawings as assets/*.svg are fine), no large or binary files, no local paths or e-mail addresses, and well-formed candidate files and log entries.
+"""Checks what may be in the repository: no photos (drawings as assets/*.svg are fine), no large or binary files, no local paths or e-mail addresses, and well-formed candidate files, log entries and hypothesis cards.
 
 Usage: check_repo.py. Looks at every file git knows about or would add. Exit code 1 if something is wrong."""
 
@@ -6,6 +6,9 @@ import re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+sys.dont_write_bytecode = True
+import cards
 MAX = 300_000  # bytes per file
 TEXT = {".md", ".py", ".c", ".csv", ".txt", ".toml", ".yml", ".yaml", ".json"}
 NAMES = {"LICENSE", ".gitignore"}
@@ -95,5 +98,8 @@ if __name__ == "__main__":
         for x in problems(f, p.read_bytes()):
             print(f"{f}: {x}")
             bad += 1
+    for x in cards.all_problems():
+        print(x)
+        bad += 1
     print(n, "files checked,", bad, "problems")
     sys.exit(bool(bad))

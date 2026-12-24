@@ -1,0 +1,57 @@
+# Hypothesis cards
+
+One folder for each question. The card is the single source for the web page, for `verify.py` and for the automatic checks. [HYPOTHESES.md](../HYPOTHESES.md) tells the same story in prose. Why the card has these fields: [METHOD.md](../METHOD.md).
+
+| File | What |
+| --- | --- |
+| `<ID>/card.json` | question, hypothesis, rule, numbers, conclusion, in English and Russian |
+| `<ID>/data.csv` | one row per query or pair, without numbers of fragments. The numbers of the card are counted from it |
+| `<ID>/checks/<date>-<account>.json` | one file for each time somebody counted it again. Never edited, never deleted |
+
+The tables come from the eBL data and are published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+## Check one
+
+```bash
+python verify.py --list          # what can be checked, and how far
+python verify.py K2              # recount from the saved table, seconds
+python verify.py K2 --full       # from the open data, 2 minutes
+python verify.py K2 --record     # save your check, then open a pull request
+python verify.py --stale         # what is due for another look, and why
+```
+
+- **runs:** everything is counted from the open data.
+- **partial:** the last step is recounted from a saved table. This checks our arithmetic and the interval, not the whole test.
+- **needs data:** it needs museum photos, large downloads or names that we withhold.
+- **not portable yet:** the code or the deciding table is not published yet. A side table may be there.
+- **planned:** the rule is recorded, nothing is counted.
+
+## Add one
+
+1. Copy [template.json](template.json) to `<ID>/card.json`. Take the next free number after the letter of the group: T text, R reading photos, H handwriting, C clay, S shape, K copies, P pairs. For other tracks take I, G (gaps), A (assembly) or U.
+2. Fill in everything except the numbers, `result`, `conclusion`, `weak` and `learned`: write "not counted yet" there. If you do not write Russian, put the English text in both places and say so in the PR.
+3. Commit, open a **draft** PR, then write its address, the commit and `python tools/cards.py hash <ID>` into `prereg`.
+4. Count. Write `data.csv` and the numbers. Do not touch the hypothesis, `h0`, the measure or the rule.
+5. `verdict` is what the rule gives; `python verify.py <ID>` prints it. Add the entry to HYPOTHESES.md (`python tools/cards.py log <ID>` prints its row), then run `python tools/build_site.py`.
+
+## Conditions
+
+A condition is data, not code: `{"metric": "gain", "bound": "ci_low", "op": ">", "value": 0}`. The bound is `value`, `ci_low` or `ci_high`; the comparison is `>`, `>=`, `<` or `<=`. A number that was not measured meets no condition.
+
+## Measures
+
+`compute` says how a number comes out of the table. Intervals: 2000 resamples of whole groups (column `group`), or `"interval": "exact"` for independent yes-or-no answers.
+
+| kind | Counts | Fields |
+| --- | --- | --- |
+| `top` | share of rows with `column` at most `top` | `column`, `top` |
+| `top_gain` | the same minus the same for `over` | `column`, `over`, `top` |
+| `top_mrr_gain` | the same with one over the place added | `column`, `over`, `top` |
+| `auc` | chance that a `positive` pair has a smaller value than a `negative` one | `column`, `positive`, `negative`, `higher`, `bins` |
+| `auc_gain` | the same minus the same for `over` | and `over` |
+| `mean`, `median`, `mean_gain` | average, middle value, average difference | `column`, `over` |
+| `above` | share of rows above `limit` | `column`, `limit` |
+| `is` | share of rows with one of `words` | `column`, `words` |
+
+`where` keeps only some rows. Several columns in a list are averaged. A number without `compute` is quoted from our notes and marked so.
+`from_table` marks numbers that were first counted for the card and are not in HYPOTHESES.md.

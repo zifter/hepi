@@ -1,0 +1,256 @@
+{
+ "id": "T7",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-23",
+ "status": "runs",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Held-out",
+  "ru": "Отложенные данные"
+ },
+ "result": {
+  "en": "top-10 +0.135 [0.086; 0.184]",
+  "ru": "первые 10: +0.135 [0.086; 0.184]"
+ },
+ "observation": {
+  "en": "Two pieces of one tablet often share no text, but both stand close together in the same composition, known from other copies.",
+  "ru": "Два куска одной таблички часто не имеют общего текста, но стоят рядом в одном произведении, известном по другим копиям."
+ },
+ "question": {
+  "en": "Does search through the same composition beat the baseline?",
+  "ru": "Лучше ли базового поиск с учётом произведения?"
+ },
+ "hypothesis": {
+  "en": "Search that goes through other copies of the composition finds more true partners in the first ten than plain search.",
+  "ru": "Поиск через другие копии произведения чаще находит верного партнёра в первой десятке, чем простой поиск."
+ },
+ "if_true": {
+  "en": "A gain on tablets never seen before, and also with every restoration ignored.",
+  "ru": "Прирост на ни разу не виденных табличках, в том числе без всяких восстановлений."
+ },
+ "if_false": {
+  "en": "No gain, or a gain only when restorations are counted.",
+  "ru": "Прироста нет, или он есть только с восстановлениями."
+ },
+ "h0": {
+  "en": "The new search finds the partner as often as plain search.",
+  "ru": "Новый поиск находит партнёра так же часто, как простой."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Editors restored signs from the partner.",
+    "ru": "Издатели восстановили знаки по партнёру."
+   },
+   "how": {
+    "en": "The same search with all restorations ignored.",
+    "ru": "Тот же поиск совсем без восстановлений."
+   },
+   "metric": "gain_clean"
+  },
+  {
+   "what": {
+    "en": "It finds copies of the text, not the same tablet.",
+    "ru": "Он находит копии текста, а не ту же табличку."
+   },
+   "how": {
+    "en": "Not excluded: see K1.",
+    "ru": "Не исключено: см. K1."
+   },
+   "metric": null
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "347 queries from 136 tablet groups, the held-out half, opened once.",
+   "ru": "347 запросов из 136 групп табличек, отложенная половина, открыта один раз."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain",
+  "smallest_effect": 0.05,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.07 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.07 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": [
+   {
+    "metric": "gain_clean",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ]
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "gain": {
+   "label": {
+    "en": "Gain in the first ten",
+    "ru": "Прирост в первой десятке"
+   },
+   "value": 0.135,
+   "low": 0.086,
+   "high": 0.184,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_strict",
+    "over": "rank_baseline",
+    "top": 10
+   }
+  },
+  "strict": {
+   "label": {
+    "en": "New search, first ten",
+    "ru": "Новый поиск, первые 10"
+   },
+   "value": 0.473,
+   "low": 0.398,
+   "high": 0.544,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_strict",
+    "top": 10
+   }
+  },
+  "baseline": {
+   "label": {
+    "en": "Plain search, first ten",
+    "ru": "Простой поиск, первые 10"
+   },
+   "value": 0.337,
+   "low": 0.271,
+   "high": 0.404,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top",
+    "column": "rank_baseline",
+    "top": 10
+   }
+  },
+  "gain_clean": {
+   "label": {
+    "en": "Gain with no restorations at all",
+    "ru": "Прирост совсем без восстановлений"
+   },
+   "value": 0.081,
+   "low": 0.04,
+   "high": 0.12,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_no_restorations",
+    "over": "rank_baseline",
+    "top": 10
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked. The rule and the checksum of the model were saved before the held-out half was opened.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. Правило и контрольная сумма модели сохранены до того, как открыли отложенную половину."
+ },
+ "conclusion": {
+  "en": "The strongest result here: 47% against 34% of partners in the first ten.",
+  "ru": "Самый сильный результат: 47% партнёров в первой десятке против 34%."
+ },
+ "weak": {
+  "en": "It does not separate copies from joins. 347 queries were counted instead of the expected 349, and nobody knows why.",
+  "ru": "Он не отличает копии от стыков. Запросов вышло 347 вместо ожидаемых 349, почему, неизвестно."
+ },
+ "learned": {
+  "en": "The composition is a map: two pieces can be neighbours without sharing a word.",
+  "ru": "Произведение работает как карта: куски могут быть соседями без единого общего слова."
+ },
+ "look": {
+  "en": "The main number again (gain in the first ten), and the same answer from the rule.",
+  "ru": "То же главное число (прирост в первой десятке) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 1,
+  "download_gb": 0.074,
+  "memory_gb": 8,
+  "minutes": 13
+ },
+ "full": {
+  "steps": [
+   "src/prepare.py",
+   "src/parse.py",
+   "src/labels.py",
+   "src/edges.py 1 0",
+   "src/blocks.py 1",
+   "src/feats.py dev",
+   "src/final.py half",
+   "src/final.py train",
+   "src/feats.py test",
+   "src/final.py heldout"
+  ],
+  "note": {
+   "en": "Everything is counted from the 74 MB snapshot. A C compiler is needed.",
+   "ru": "Всё считается из снимка в 74 МБ. Нужен компилятор C."
+  }
+ },
+ "code": [
+  "src/prepare.py",
+  "src/parse.py",
+  "src/labels.py",
+  "src/edges.py",
+  "src/blocks.py",
+  "src/feats.py",
+  "src/strict.py",
+  "src/evalr.py",
+  "src/final.py"
+ ],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "curve",
+  "columns": {
+   "rank_strict": {
+    "en": "new search",
+    "ru": "новый поиск"
+   },
+   "rank_no_restorations": {
+    "en": "without restorations",
+    "ru": "без восстановлений"
+   },
+   "rank_baseline": {
+    "en": "plain search",
+    "ru": "простой поиск"
+   }
+  }
+ }
+}
