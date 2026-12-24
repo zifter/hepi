@@ -4,7 +4,7 @@
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
- "verdict": "fails",
+ "verdict": "not proven",
  "evidence": {
   "en": "Tuning",
   "ru": "Данные настройки"
@@ -137,6 +137,15 @@
     "over": "older_method_right"
    },
    "from_table": true
+  },
+  "physical": {
+   "label": {
+    "en": "Change in the first ten from the rules about impossible positions",
+    "ru": "Как правила о невозможных положениях изменили первую десятку"
+   },
+   "value": -0.008,
+   "low": null,
+   "high": null
   }
  },
  "rule_note": {
@@ -144,8 +153,8 @@
   "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
  },
  "conclusion": {
-  "en": "No gain was seen. With 40 joins, a real gain of ten points could have been missed.",
-  "ru": "Прироста не видно. Но на 40 стыках можно было не заметить и настоящий прирост в десять пунктов."
+  "en": "No gain was seen, but with 40 joins a real gain of ten points could have been missed. The rules about impossible positions were no help either: they lowered the first ten slightly.",
+  "ru": "Прироста не видно, но на 40 стыках можно было не заметить и настоящий прирост в десять пунктов. Правила о невозможных положениях тоже не помогли: первая десятка с ними стала чуть хуже."
  },
  "weak": {
   "en": "Few joins with a known shift.",
@@ -158,10 +167,6 @@
  "look": {
   "en": "The main number again (difference), and the same answer from the rule.",
   "ru": "То же главное число (разница) и тот же ответ правила."
- },
- "verdict_differs": {
-  "en": "By the rule this is not proven: the interval still allows a gain of ten points or more.",
-  "ru": "По правилу это «не доказано»: интервал допускает и прирост в десять пунктов и больше."
  },
  "needs": {
   "tier": 1,

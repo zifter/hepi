@@ -22,20 +22,20 @@
   "ru": "Улучшают ли поиск сводные признаки текста и нейросеть?"
  },
  "hypothesis": {
-  "en": "Adding a trained text encoder to the combined signals puts more partners into the first 50.",
-  "ru": "Если добавить к сводным признакам обученную сеть, в первые 50 попадёт больше партнёров."
+  "en": "Combined text signals together with a trained encoder put more partners into the first 50 than plain sign search.",
+  "ru": "Сводные признаки текста вместе с обученной сетью ставят в первые 50 больше партнёров, чем простой поиск по знакам."
  },
  "if_true": {
-  "en": "A gain of several points on the same queries.",
-  "ru": "Прирост в несколько пунктов на тех же запросах."
+  "en": "A gain of several points on the same queries, also without restored signs.",
+  "ru": "Прирост в несколько пунктов на тех же запросах, в том числе без восстановленных знаков."
  },
  "if_false": {
-  "en": "No change.",
-  "ru": "Ничего не меняется."
+  "en": "No gain, or one that comes from restored signs.",
+  "ru": "Прироста нет, или его дают восстановленные знаки."
  },
  "h0": {
-  "en": "The encoder adds nothing to the first 50.",
-  "ru": "Сеть ничего не добавляет к первым 50."
+  "en": "The combination finds as many partners as plain sign search.",
+  "ru": "Сводка находит столько же партнёров, сколько простой поиск."
  },
  "h1": {
   "en": "The opposite of H0, in the direction of the hypothesis.",
@@ -63,18 +63,18 @@
    "en": "tablet",
    "ru": "табличка"
   },
-  "measure": "gain_encoder",
+  "measure": "gain",
   "smallest_effect": 0.05,
   "variants": null,
   "power": {
-   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.03 in four cases out of five. The smallest effect that matters to us is 0.05.",
-   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.03 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.07 in four cases out of five. The smallest effect that matters to us is 0.05.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.07 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.05."
   }
  },
  "rule": {
   "success": [
    {
-    "metric": "gain_encoder",
+    "metric": "gain",
     "bound": "ci_low",
     "op": ">",
     "value": 0
@@ -82,7 +82,7 @@
   ],
   "failure": [
    {
-    "metric": "gain_encoder",
+    "metric": "gain",
     "bound": "ci_high",
     "op": "<",
     "value": 0.05
@@ -160,10 +160,44 @@
     "top": 50
    }
   },
+  "gain": {
+   "label": {
+    "en": "Gain of everything together over sign search, first 50",
+    "ru": "Прирост всего вместе к поиску по знакам, первые 50"
+   },
+   "value": 0.135,
+   "low": 0.088,
+   "high": 0.184,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_combined_with_encoder",
+    "over": "rank_sign_search",
+    "top": 50
+   },
+   "from_table": true
+  },
+  "gain_combined": {
+   "label": {
+    "en": "Gain of the combination alone, first 50",
+    "ru": "Прирост одной сводки, первые 50"
+   },
+   "value": 0.114,
+   "low": 0.066,
+   "high": 0.162,
+   "compute": {
+    "file": "data.csv",
+    "kind": "top_gain",
+    "column": "rank_combined",
+    "over": "rank_sign_search",
+    "top": 50
+   },
+   "from_table": true
+  },
   "gain_encoder": {
    "label": {
-    "en": "What the encoder adds, first 50",
-    "ru": "Сколько добавляет сеть, первые 50"
+    "en": "What the encoder adds to the combination, first 50",
+    "ru": "Сколько сеть добавляет к сводке, первые 50"
    },
    "value": 0.021,
    "low": 0.0,
@@ -179,8 +213,8 @@
   },
   "clean": {
    "label": {
-    "en": "The same gain on surviving signs only",
-    "ru": "Тот же прирост только на уцелевших знаках"
+    "en": "The gain on surviving signs only",
+    "ru": "Прирост только на уцелевших знаках"
    },
    "value": null,
    "low": null,
@@ -189,12 +223,12 @@
   }
  },
  "rule_note": {
-  "en": "The rule was put into this form later, after the result was known.",
-  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+  "en": "The rule was put into this form later, after the result was known. The first version of this card judged only the encoder, although the question names both parts; corrected on 2026-12-25.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен. Первая версия карточки судила только о сети, хотя вопрос называет обе части; исправлено 2026-12-25."
  },
  "conclusion": {
-  "en": "Combining signals helps; whether the encoder adds anything was not shown.",
-  "ru": "Сводка признаков помогает. Добавляет ли что-то сеть, не показано."
+  "en": "Together they find more, but all of it was counted on text with restored signs, so the gain is not proven. The encoder itself adds little: 2 points, and at most 4.5.",
+  "ru": "Вместе они находят больше, но всё посчитано на тексте с восстановленными знаками, поэтому прирост не доказан. Сама сеть добавляет мало: 2 пункта, самое большее 4,5."
  },
  "weak": {
   "en": "All these numbers used text that editors had restored.",
@@ -205,12 +239,8 @@
   "ru": "Прирост чего-то стоит, только если он остаётся без восстановленных знаков."
  },
  "look": {
-  "en": "The main number again (what the encoder adds, first 50), and the same answer from the rule.",
-  "ru": "То же главное число (сколько добавляет сеть, первые 50) и тот же ответ правила."
- },
- "verdict_differs": {
-  "en": "By the rule this is a \"fails\": the encoder adds 2 points, and the upper end stays below the 5 that matter to us. The log judges the whole set of signals, which was never tested without restored signs.",
-  "ru": "По правилу это «не работает»: сеть добавляет 2 пункта, а верхняя граница ниже важных для нас 5. Журнал судит о всём наборе признаков, а его без восстановленных знаков не проверяли."
+  "en": "The main number again (gain of everything together over sign search, first 50), and the same answer from the rule.",
+  "ru": "То же главное число (прирост всего вместе к поиску по знакам, первые 50) и тот же ответ правила."
  },
  "needs": {
   "tier": 1,

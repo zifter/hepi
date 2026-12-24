@@ -4,7 +4,7 @@
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
- "verdict": "fails",
+ "verdict": "not proven",
  "evidence": {
   "en": "Tuning",
   "ru": "Данные настройки"
@@ -148,10 +148,6 @@
  "look": {
   "en": "The main number again (chance to rank a join above a stranger), and the same answer from the rule.",
   "ru": "То же главное число (шанс поставить стык выше чужой пары) и тот же ответ правила."
- },
- "verdict_differs": {
-  "en": "By the rule this is not proven: the interval is so wide that a useful signal (0.60) still fits.",
-  "ru": "По правилу это «не доказано»: интервал так широк, что полезный сигнал (0.60) в него ещё помещается."
  },
  "needs": {
   "tier": 3,

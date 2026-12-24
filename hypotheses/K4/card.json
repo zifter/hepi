@@ -4,7 +4,7 @@
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
- "verdict": "fails",
+ "verdict": "not proven",
  "evidence": {
   "en": "Tuning",
   "ru": "Данные настройки"
@@ -169,10 +169,6 @@
  "look": {
   "en": "The main number again (tools minus size), and the same answer from the rule.",
   "ru": "То же главное число (средства минус размер) и тот же ответ правила."
- },
- "verdict_differs": {
-  "en": "By the rule this is not proven: with 42 pairs, a real advantage would still fit the interval.",
-  "ru": "По правилу это «не доказано»: при 42 парах в интервал ещё помещается настоящее преимущество."
  },
  "needs": {
   "tier": 3,
