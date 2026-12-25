@@ -6,6 +6,7 @@ rule, was the rule changed after it was recorded, how strong is the evidence, is
 Usage: cards.py          check all cards
        cards.py prereg   also compare each recorded rule with its commit (needs git history)
        cards.py hash X1  the checksum of the rule of X1, to write into "prereg"
+       cards.py saw X1   the checksums of the rule, the code and the table of X1, for "reviewers"
        cards.py log X1   the row for the summary table of HYPOTHESES.md"""
 
 import hashlib, json, re, subprocess, sys
@@ -38,6 +39,9 @@ RUN = re.compile(r"src/[a-z0-9_]+\.py( [a-z0-9_]+)*")  # the only commands a car
 OLD_CARDS = set(  # written before cards existed: only these may disagree with their own rule, and only if the difference is explained
     "T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 R1 R2 R3 R4 R5 R6 R7 R8 H1 H2 H3 H4 H5 H6 H7 C1 C2 C3 C4 S1 S2 S3 S4 K1 K2 K3 K4 K5 P1 P2 P3 P4".split()
 )
+
+NO_REVIEWERS = OLD_CARDS | {"G1", "I1", "K6", "S5", "T13"}  # written before REVIEWERS.md; a new entry cannot be added here
+REVIEWERS = ("critic", "code", "verifier")  # in this order
 
 
 def load(root=CARDS):
@@ -259,6 +263,54 @@ def made_with_problems(i, c):
     return out
 
 
+def saw(i, c, root=ROOT):
+    """Checksums of what each reviewer must have seen. A later change of it makes the review void."""
+    data, code = files(c, i)
+    return dict(critic=rule_hash(c), code=digest(code, root), verifier=digest(data, root))
+
+
+def reviewer_problems(i, c, root=ROOT):
+    """Three different reviewers, in order, each of whom saw the present state and said go. A planned test may still wait for them."""
+    r, out = c.get("reviewers") or {}, []
+    out += [f"reviewers: unknown role {k}" for k in r if k not in REVIEWERS]
+    if c["status"] != "planned":
+        out += [f"reviewers: the {k} is missing, see REVIEWERS.md" for k in REVIEWERS if not r.get(k)]
+        if not files(c, i)[1]:
+            out.append("reviewers: name the code of the test in 'code', or nobody can have reviewed it")
+    have = [k for k in REVIEWERS if r.get(k)]
+    now = saw(i, c, root) if have else {}
+    for k in have:
+        x = r[k]
+        out += [f"reviewers: {k}: {f} missing" for f in ("by", "date", "saw") if not x.get(f)]
+        if x.get("kind") not in ("person", "model"):
+            out.append(f"reviewers: {k}: kind must be person or model")
+        if x.get("kind") == "model":
+            out += [f"reviewers: {k}: {f} missing" for f in ("model", "effort", "program_version") if x.get(f) in (None, "", NOT_RECORDED)]
+        if x.get("decision") != "go" and c["status"] != "planned":
+            out.append(f"reviewers: the {k} did not say go")
+        if not isinstance(x.get("findings"), list) or not all(isinstance(f, dict) and f.get("what") and f.get("answer") for f in x["findings"]):
+            out.append(f"reviewers: {k}: findings must be a list, each with 'what' and 'answer'")
+        if x.get("saw") and x["saw"] != now[k]:
+            out.append(f"reviewers: the {dict(critic='rule', code='code', verifier='table')[k]} changed after the {k} saw it, review it again")
+        date.fromisoformat(x.get("date") or "")
+    names = [str(r[k].get("by")).strip().lower() for k in have]
+    if len(set(names)) < len(names) or c["author"].strip().lower() in names:
+        out.append("reviewers: three different reviewers are needed, none of them the author")
+    days = [r[k]["date"] for k in have]
+    if days != sorted(days) or r.get("critic") and c["status"] != "planned" and r["critic"]["date"] > c["first_done"]:
+        out.append("reviewers: the order is critic, count, verifier; the critic comes before the result")
+    if r.get("code") and not r["code"].get("ran"):
+        out.append("reviewers: code: say what was run")
+    if r.get("verifier"):
+        v, m = r["verifier"], c["plan"]["measure"]
+        mine, theirs = (v.get("numbers") or {}).get(m), c["metrics"][m]["value"]
+        if mine is None or theirs is None or abs(mine - theirs) > 0.001 * max(1, abs(theirs)):
+            out.append(f"reviewers: the verifier's own number for {m} is missing or differs from the card")
+        if v.get("verdict") != c["verdict"]:
+            out.append("reviewers: the verifier came to another verdict")
+    return out
+
+
 def problems(i, c, log=None, root=ROOT, text=None):
     """Everything wrong with one card."""
     out = []
@@ -321,6 +373,8 @@ def problems(i, c, log=None, root=ROOT, text=None):
             out.append("the verdict must be holds, fails or not proven")
         if i in OLD_CARDS and c.get("prereg"):
             out.append("an old entry cannot become preregistered afterwards")
+        if i not in NO_REVIEWERS:
+            out += reviewer_problems(i, c, root)
         data, code = files(c, i)
         out += [f"file missing: {f}" for f in data + code if not (root / f).is_file()]
         have = [k for k, x in m.items() if x.get("compute")]
@@ -403,6 +457,8 @@ def prereg(i, c):
     old = json.loads(old)
     if any(v is not None for m in numbers(old).values() for v in m):
         return False, "the card already had numbers when the plan was recorded"
+    if i not in NO_REVIEWERS and (old.get("reviewers", {}).get("critic") or {}).get("decision") != "go":
+        return False, "the critic had not said go when the plan was recorded"
     if not rule_hash(old) == rule_hash(c) == p["rule_sha256"]:
         return False, "the rule or the measure is not the one in the plan commit"
     return True, "recorded before the result, unchanged since"
@@ -430,6 +486,9 @@ if __name__ == "__main__":
         i = sys.argv[2]
         c = load()[i]
         print(rule_hash(c) if sys.argv[1] == "hash" else f"| [{i}](#{i.lower()}) | {c['question']['en']} | {c['evidence']['en']} | {c['result']['en']} | {c['verdict']} |")
+        sys.exit()
+    if len(sys.argv) == 3 and sys.argv[1] == "saw":
+        print(json.dumps(saw(sys.argv[2], load()[sys.argv[2]]), indent=1))
         sys.exit()
     bad = all_problems()
     print(*bad, sep="\n", end="\n" if bad else "")

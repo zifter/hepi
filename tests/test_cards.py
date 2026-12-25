@@ -150,6 +150,67 @@ class MadeWith(unittest.TestCase):
         self.assertEqual(C.check_problems("2026-12-31-x.json", done | {"llm": same}, c), [])
 
 
+class Reviewers(unittest.TestCase):
+    def reviewed(self):
+        c = card()
+        c["id"], now = "T7", C.saw("T7", c)
+        one = lambda k: dict(by=f"zifter, {k} session", kind="model", model="claude-opus-5-6", effort="max", program_version="1", date=c["first_done"], decision="go", saw=now[k], findings=[])
+        c["reviewers"] = {k: one(k) for k in C.REVIEWERS}
+        c["reviewers"]["code"]["ran"] = "a case worked out by hand"
+        c["reviewers"]["verifier"].update(numbers={"gain": c["metrics"]["gain"]["value"]}, verdict=c["verdict"])
+        return c
+
+    def says(self, c, words):
+        self.assertTrue(any(words in x for x in C.reviewer_problems("T7", c)), C.reviewer_problems("T7", c))
+
+    def test_all_three(self):
+        self.assertEqual(C.reviewer_problems("T7", self.reviewed()), [])
+        for k in C.REVIEWERS:
+            c = self.reviewed()
+            del c["reviewers"][k]
+            self.says(c, f"the {k} is missing")
+
+    def test_a_new_card_cannot_skip_them(self):
+        c = card()
+        c["id"] = "T99"
+        self.assertTrue(any("critic is missing" in x for x in C.problems("T99", c)))
+        self.assertEqual(len(C.NO_REVIEWERS), 49)
+        self.assertEqual(C.reviewer_problems("T7", c | {"status": "planned"}), [])  # a draft may wait for its critic
+
+    def test_nobody_reviews_twice_or_their_own_work(self):
+        c = self.reviewed()
+        c["reviewers"]["code"]["by"] = c["reviewers"]["critic"]["by"]
+        self.says(c, "three different")
+        c = self.reviewed()
+        c["reviewers"]["verifier"]["by"] = c["author"]
+        self.says(c, "three different")
+
+    def test_a_change_voids_the_review(self):
+        c = self.reviewed()
+        c["rule"]["success"][0]["value"] = -0.1
+        self.says(c, "the rule changed")
+        c = self.reviewed()
+        c["code"] = c["code"][:-1]
+        self.says(c, "the code changed")
+        c = self.reviewed()
+        c["reviewers"]["verifier"]["saw"] = "0"
+        self.says(c, "the table changed")
+
+    def test_the_answers_count(self):
+        c = self.reviewed()
+        c["reviewers"]["critic"]["decision"] = "stop"
+        self.says(c, "did not say go")
+        c = self.reviewed()
+        c["reviewers"]["critic"]["findings"] = [{"what": "two things differ", "answer": ""}]
+        self.says(c, "findings must be")
+        c = self.reviewed()
+        c["reviewers"]["verifier"]["numbers"]["gain"] += 0.02
+        self.says(c, "own number")
+        c = self.reviewed()
+        c["reviewers"]["critic"]["date"] = "2099-01-01"
+        self.says(c, "the order is")
+
+
 class Recorded(unittest.TestCase):
     def test_plan_before_result(self):
         with tempfile.TemporaryDirectory() as d:
@@ -169,6 +230,8 @@ class Recorded(unittest.TestCase):
             plan = copy.deepcopy(done)
             for m in plan["metrics"].values():
                 m.update(value=None, low=None, high=None)
+            alone = commit(plan)
+            plan["reviewers"] = {"critic": {"decision": "go"}}
             first = commit(plan)
             done["prereg"] = {"draft_pr": "https://github.com/zifter/hepi/pull/1", "plan_commit": first, "rule_sha256": C.rule_hash(done)}
             second = commit(done)
@@ -178,6 +241,8 @@ class Recorded(unittest.TestCase):
                 moved = copy.deepcopy(done)
                 moved["rule"]["success"][0]["value"] = -1
                 self.assertIs(C.prereg("T99", moved)[0], False)
+                done["prereg"]["plan_commit"] = alone  # no critic yet
+                self.assertIn("critic", C.prereg("T99", done)[1])
                 done["prereg"]["plan_commit"] = second  # it already had numbers
                 self.assertIs(C.prereg("T99", done)[0], False)
                 done["prereg"]["plan_commit"] = "0" * 40

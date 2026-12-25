@@ -13,6 +13,8 @@ The same rule goes into a card, where a script can check it: [how](../hypotheses
 - **Closest earlier test:** ID from HYPOTHESES.md, and what is different here.
 - **Data:** which tier, which half, how many queries and tablets you expect. What have you already seen of it?
 - **The number that decides:** one number, and what it is compared with.
+- **What differs:** everything that differs between the two sides of the comparison. If it is more than one thing, the hypothesis names them all, or each gets its own comparison.
+- **Sizes:** how many pieces are searched, and how many cases and tablets train the program, choose its settings and test it.
 - **Success if:** for example, the lower end of the 95% interval of the gain is above 0.
 - **Failure if:** what result would count against the idea. Anything between success and failure is *not proven*.
 - **Who counts:** every rule and constant that decides which queries qualify and how a case is scored. A reader with this plan and the data, without your code, should reach your counts.
@@ -25,9 +27,17 @@ The same rule goes into a card, where a script can check it: [how](../hypotheses
 
 Date, change, reason, and whether you had seen any result. Write "none" if there were none.
 
+## Reviewers
+
+The texts to give them: [REVIEWERS.md](../REVIEWERS.md). Three different ones, none of them the author.
+
+- **Critic**, before the count: who, date, go or stop, objections and answers.
+- **Code reviewer**, before the final run: who, date, what was run, go or stop, findings and answers.
+- **Verifier**, after the count: who, date, their own numbers and verdict, findings and answers.
+
 ## Result
 
-- Number, 95% interval by tablet, queries, tablets, removed queries.
+- Number, 95% interval by tablet, queries, tablets, removed queries. Beside every "per 100" the real counts, such as 160 of 347.
 - Controls.
 - Variants tried.
 - Verdict: holds | fails | not proven | exploratory. If the test could hardly have seen the effect, a miss is *not proven*, not *fails*.

@@ -53,6 +53,8 @@ One sentence is enough. "Already joined in ..." is as welcome as a new observati
 
 Automatic checks run on every PR: tests on made-up data, links, a ban on photos and large files, and a search for keys. They run without any secrets. For a first-time contributor a maintainer has to start them.
 
+**Every new hypothesis needs three reviewers** who took no part in the work: a critic before the count, a code reviewer before the final run, a verifier after it. [REVIEWERS.md](REVIEWERS.md) has the questions for each. By hand it works the same way: ask three people, or an agent in a fresh session.
+
 The checks also recompute every verdict from its numbers and rule, and compare the rule with the one in your draft. The reviewer runs `python verify.py <ID>` as well.
 
 A new card must say what it was made with (`made_with`): versions, data with md5, seed, and for a language model its exact name, effort, program version, prompt and number of calls. Write this down **while** the test runs. [Fields](hypotheses/README.md#made-with), [why](METHOD.md#what-it-was-made-with).
