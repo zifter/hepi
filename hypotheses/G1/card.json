@@ -59,8 +59,8 @@
     "ru": "Ответ взят с куска той же таблички или с её второй записи."
    },
    "how": {
-    "en": "Known pieces of one tablet and near-identical records are never used as copies. With a stricter filter 0.318 instead of 0.322. Unknown pieces of the same tablet may remain.",
-    "ru": "Известные куски одной таблички и почти одинаковые записи копиями не служат. С более строгим отсевом 0.318 вместо 0.322. Неизвестные куски той же таблички могли остаться."
+    "en": "Known pieces of one tablet and near-identical records are never used as copies. With a stricter filter 0.321 instead of 0.324. Unknown pieces of the same tablet may remain.",
+    "ru": "Известные куски одной таблички и почти одинаковые записи копиями не служат. С более строгим отсевом 0.321 вместо 0.324. Неизвестные куски той же таблички могли остаться."
    },
    "metric": "strict"
   },
