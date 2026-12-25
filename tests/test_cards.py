@@ -96,6 +96,17 @@ class Rules(unittest.TestCase):
         self.assertEqual(why([], "2026-02-01"), ["never"])
 
 
+class LogTables(unittest.TestCase):
+    def test_a_row_speaks_of_its_own_entry(self):
+        text = "Both.\n| T7 | gain | 1 |\n| T13 | gain | 2 |"
+        self.assertEqual(C.own_rows("T7", text), "Both.\n| T7 | gain | 1 |")
+        c = card("T7")
+        m = next(x for x in c["metrics"].values() if x.get("low") is not None)
+        row = f"| T7 | gain | {m['value']:.3f} [0.900; 0.990] |"
+        self.assertTrue(C.wrong_intervals(c, C.own_rows("T7", row), earlier=True))
+        self.assertFalse(C.wrong_intervals(c, C.own_rows("T7", row.replace("T7", "T6")), earlier=True))
+
+
 class Recorded(unittest.TestCase):
     def test_plan_before_result(self):
         with tempfile.TemporaryDirectory() as d:

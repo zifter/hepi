@@ -170,6 +170,11 @@ def in_log(m, text):
 INTERVAL = re.compile(r"([+−-]?\d*\.?\d+)(%?)(?: mm)? \[([+−-]?\d*\.?\d+); ([+−-]?\d*\.?\d+)\]")
 
 
+def own_rows(i, text):
+    """A log note without the table rows that begin with the name of another entry: `| T7 | ...` speaks of T7 only."""
+    return "\n".join(l for l in text.split("\n") if not (m := re.match(r"\| ([A-Z]\d+) \|", l)) or m[1] == i)
+
+
 def wrong_intervals(c, text, earlier=False):
     """Intervals in prose that belong to a number of this card but have other ends. One step in the last written digit is allowed for rounding.
     With `earlier`, numbers of an earlier count are right too: a log note keeps the numbers of its time."""
@@ -359,7 +364,7 @@ def all_problems():
         about = [(n, t) for n, t in notes if re.search(rf"\b{i}\b", t)]
         day = about[-1][0][:10] if about else ""  # older notes keep the numbers of their day; two notes of one day may tell a correction
         if day and all(isinstance(x, dict) for x in c["metrics"].values()):
-            out += [f"log/{day}: {i}: {x}" for x in wrong_intervals(c, "\n".join(t for n, t in about if n.startswith(day)), earlier=True)]
+            out += [f"log/{day}: {i}: {x}" for x in wrong_intervals(c, own_rows(i, "\n".join(t for n, t in about if n.startswith(day))), earlier=True)]
         for p in sorted((CARDS / i / "checks").glob("*.json")):
             out += [f"{p.relative_to(ROOT)}: {x}" for x in check_problems(p.name, json.loads(p.read_text(encoding="utf8")), c)]
     return out
