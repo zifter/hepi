@@ -505,7 +505,7 @@ const TOPIC={I:['naming the text','название текста'],G:['filling g
 const TRACK={joins:0,identify:1,restore:2,reassemble:3,undeciphered:4};
 const RES={match:['matches','совпало'],mismatch:['does not match','не совпало'],partial:['matches in part','совпало частично'],'other model':['another model, a new test','другая модель, новый опыт']};
 const LLM={2:['Used','Использована'],1:['Not recorded who read','Не записано, кто читал'],0:['Not used','Не использована']};
-const TAG={2:['Language model','Языковая модель'],1:['Language model: not recorded','Языковая модель: не записано'],0:['','']};
+const TAG={2:['Used a language model','Использована языковая модель'],1:['Language model: not recorded','Языковая модель: не записано'],0:['','']};
 const LV={exploratory:['Exploratory','Разведка'],preregistered:['Rule recorded in advance','Правило записано заранее'],'independently repeated':['Independently repeated','Независимо повторено']};
 const flt={topic:'',verdict:'',status:'',llm:'',due:'',sort:'id'},opened=new Set();
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
