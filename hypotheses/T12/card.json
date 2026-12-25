@@ -67,8 +67,8 @@
   "smallest_effect": 0.02,
   "variants": null,
   "power": {
-   "en": "Not worked out in advance, and there is no interval to judge it by.",
-   "ru": "Заранее не считали, а интервала, по которому можно судить, нет."
+   "en": "Not worked out in advance. If 1 pair in 200 were a join and we recognised every one, 619 pairs would show at least one in 95 cases out of 100. How many we fail to recognise is not known.",
+   "ru": "Заранее не считали. Будь стыком одна пара из 200 и узнавай мы каждый, среди 619 пар нашёлся бы хоть один в 95 случаях из 100. Сколько стыков мы не узнаём, неизвестно."
   }
  },
  "rule": {
