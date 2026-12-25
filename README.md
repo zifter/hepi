@@ -87,7 +87,7 @@ Results of track 1, except where the row says otherwise.
 | --- | --- | --- |
 | Works | **Search that knows the composition** puts a known partner in the first ten results for 46% of queries. A plain search does it for 34%. | [T7](HYPOTHESES.md#t7) |
 | Works | **An agent that reads the shortlist** puts the right piece first in 33 of 55 cases. A trained simple model does it in 16 of 55. | [T1](HYPOTHESES.md#t1) |
-| Works, track 3 | **Filling gaps from copies.** The program is sure about one gap in ten and right in 96.6% of those. In the other nine it should stay silent. | [G1](HYPOTHESES.md#g1) |
+| Works, track 3 | **Filling gaps from copies.** The program is sure about one gap in nine and right in 95.9% of those. In the other eight it should stay silent. | [G1](HYPOTHESES.md#g1) |
 | Works in part, track 2 | **Naming the text** of a small piece: 90% on literary pieces from CDLI. On eBL it is not proven. | [I1](HYPOTHESES.md#i1) |
 | Short of the target | **Handwriting on photos** separates joins from hard copies a little: 0.704, and we asked for 0.80. Good for one argument, not for a decision. | [H3](HYPOTHESES.md#h3), [K4](HYPOTHESES.md#k4) |
 | Does not work | **Telling a join from a copy.** Many tablets carry the same text. When a query has both a known join and a known copy, the copy ranks higher in about half of the cases. | [K1](HYPOTHESES.md#k1) |
