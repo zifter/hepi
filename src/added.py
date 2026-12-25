@@ -1,8 +1,10 @@
 """One old question counted again with added material. verify.py --add calls these steps; nobody needs to call them by hand.
 
   added.py labels MODE        answers for the new material -> work/labels.json, groups.json, plan.json   (after parse.py)
+  added.py before MODE        T7, K1: asks the old questions of the old collection again, if a new join names an old partner   (before search)
   added.py search MODE        T7, K1    (after feats.py)
   added.py copies MODE        K2
+  added.py ties MODE          I1, G1: hands all links between tablets to manuscripts.py   (before it)
   added.py texts MODE         I1, G1: the collection of lines with the new tablets behind the old ones   (after manuscripts.py)
   added.py plan-identify MODE | plan-gaps MODE       how many cases there are
   added.py identify MODE | gaps MODE                 I1 | G1
@@ -11,18 +13,24 @@ data. The programs of the test itself are imported and not changed. Three rules 
 
   1. Old answers are frozen: every old pair keeps its old label, and prepare.py is not run again (it would deal the halves anew).
   2. A tablet is all pieces tied by any join, old or new, sure or not. train: a tablet with a held-out piece never trains, not even its old cases.
-     test: only tablets without an old case count as new. test, search: an old case tied to a tuning tablet leaves the check, before and now.
+     Links of pairs and pieces that were thrown out count too. test: only tablets without an old case count as new. test, search: an old case tied to a tuning tablet leaves the check, before and now.
   3. test and search use the old model as it is. Only train fits a new one.
+
+  4. What the new material says about an old question holds on both sides: a piece that turns out to be a partner is no candidate, neither before nor now.
 
 Tables go to work/out/<part>/: old-before, old-now (same rows in the same order, same tablet codes) and new."""
 
-import collections, contextlib, copy, csv, io, json, os, pickle, sys
+import collections, contextlib, copy, csv, io, json, os, pickle, subprocess, sys
 from pathlib import Path
 import numpy as np
-from common import DATA, WORK, halves, load
+from common import DATA, ROOT, WORK, halves, load
+
+sys.path.append(str(ROOT / "tools"))
+from addition import LEAST, nearest, triples
 
 BASE = Path(os.environ.get("JOINS_BASE", "")).expanduser()
 OUT = WORK / "out"
+BEFORE = WORK / "before"  # the old collection, with what the new material says about old questions
 key = lambda a, b: (a, b) if a < b else (b, a)
 read = lambda p: json.loads(p.read_text(encoding="utf8"))
 save = lambda p, x: p.write_text(json.dumps(x, ensure_ascii=False, indent=0), encoding="utf8")
@@ -59,6 +67,15 @@ def tablets(F, claimed, UF, new=()):
     return W
 
 
+def links(F, info):
+    """Every claim of a join in what was thrown out: stated pairs, sure or not, and the remarks of dropped pieces. For the groups only, never a case."""
+    from claims import claims
+
+    gone = {f["_id"]: f for f in info["gone"]}
+    said = [c for c in claims(F | gone) if c["owner"] in gone and c["kind"] == "join"]
+    return [dict(kind="join", a=a, b=b) for a, b in info["ties"]] + said
+
+
 def labels(mode):
     F, info, K, base = load(), read(DATA / "added.json"), read(BASE / "pairs.json"), read(BASE / "labels.json")
     old = {key(p["a"], p["b"]): p for p in base}
@@ -84,7 +101,8 @@ def labels(mode):
     ]
     L.claims = lambda F: claims(F) + extra
     out, C = L.build(F, L.Text())
-    W = tablets(F, C, L.UF, new)
+    link = links(F, info)
+    W = tablets(F, C + link, L.UF, new)
     half = halves(F)
     was_joined = {x for p in base if p["kind"] == "join" for x in (p["a"], p["b"])}
     groups = collections.defaultdict(list)
@@ -113,6 +131,9 @@ def labels(mode):
         if o and (p["doubt"] or not o["doubt"] or p["kind"] != o["kind"]):
             continue  # the old label stays
         if p["kind"] == "copy":
+            if not p["doubt"] and g == W.f(p["b"]):
+                p["doubt"] = "possibly the same tablet (link in the added material)"
+                drop["copies that may be one tablet"] += 1
             if {p["a"], p["b"]} & new or any(key(q["a"], q["b"]) == k for q in said):
                 fresh_pairs[k] = p
             continue
@@ -152,9 +173,20 @@ def labels(mode):
                 entries.append(p | {"split": "not used", "doubt": p["doubt"] or "added material"})
     save(WORK / "labels.json", entries)
     save(WORK / "test-exclude.json", ex)
+    found = [p for k, p in fresh_pairs.items() if mode != "train" and p["kind"] == "join" and set(k) & set(checked) and not set(k) & new]
+    if found:
+        BEFORE.mkdir(exist_ok=True)
+        save(BEFORE / "labels.json", base + [p | {"split": "test", "doubt": "added material"} for p in found])
     root = {i: str(W.f(i)) for i in F}
-    save(WORK / "groups.json", dict(root=root, leave=sorted(leave), usable=sorted(map(str, usable))))
-    size = lambda q: dict(cases=len(q), tablets=len({root[x] for x in q}))
+    U = L.UF()  # to count tablets: two new pieces with nearly the same text may be one tablet recorded twice
+    for i in F:
+        U.u(i, W.f(i))
+    for a, b in info["twins"]:
+        U.u(a, b)
+    count = {i: str(U.f(i)) for i in F}
+    members = sorted({i for g in usable for i in groups[g]} | new)
+    save(WORK / "groups.json", dict(root=root, count=count, leave=sorted(leave), usable=sorted(map(str, usable)), members=members))
+    size = lambda q: dict(cases=len(q), tablets=len({count[x] for x in q}))
     added = queries(entries, "added")
     stay = [q for q in checked if q not in leave]
     # the check of a train run is the old one, on the old collection
@@ -163,7 +195,7 @@ def labels(mode):
     T7["train_before"] = dict(cases=len(trained), tablets=len(set(trained.values())))
     T7["train_now"] = size(set(trained) - set(leave) | set(added)) if mode == "train" else T7["train_before"]
     T7["new"] = size(added) if mode != "search" else None
-    judged = lambda P: dict(cases=len(P), tablets=len({root[p["a"]] for p in P}))
+    judged = lambda P: dict(cases=len(P), tablets=len({count[p["a"]] for p in P}))
     K2 = dict(unit="pairs", collection="pieces", searched=dict(before=len(F0), now=len(F)), left=0, train_before=None, train_now=None)
     K2["check_before"] = K2["check_now"] = judged(old_pairs(base, not_copy))
     fresh = new_pairs(entries, root, usable, not_copy)
@@ -174,17 +206,28 @@ def labels(mode):
 
 
 # ---------- T7, K1 ----------
+def before(mode):
+    if not (BEFORE / "labels.json").is_file():
+        return print("no old question changes")
+    for p in BASE.iterdir():
+        if p.is_file() and p.suffix != ".log" and not p.name.startswith("feat-") and not (BEFORE / p.name).exists():
+            (BEFORE / p.name).symlink_to(p.resolve())
+    old = os.environ | {"JOINS_DATA": os.environ["JOINS_OLD"], "JOINS_WORK": str(BEFORE)}
+    sys.exit(subprocess.run([sys.executable, "src/feats.py", "test"], cwd=ROOT, env=old).returncode)
+
+
 def search(mode):
     import final as M
 
-    G, D0, model = read(WORK / "groups.json"), pick(BASE / "feat-test.pkl"), pick(BASE / "model.pkl")
+    asked = BEFORE if (BEFORE / "feat-test.pkl").is_file() else BASE
+    G, D0, model = read(WORK / "groups.json"), pick(asked / "feat-test.pkl"), pick(BASE / "model.pkl")
     leave, held = set(G["leave"]), []
     M.table = lambda K, above, g, both, path: held.append((K, above, both))
 
     def ranks(m, D, skip=()):
         k = [r for r, q in enumerate(D["Q"]) if q not in skip]
         q = [list(D["Q"])[r] for r in k]
-        d = dict(rows=[D["rows"][r] for r in k], wide=[G["root"][x] for x in q])
+        d = dict(rows=[D["rows"][r] for r in k], wide=[G["count"][x] for x in q])
         with contextlib.redirect_stdout(io.StringIO()):
             M.report(M.predict(m, d["rows"]), d, path=True)
         return q, held.pop()
@@ -196,11 +239,11 @@ def search(mode):
             w = csv.writer(f, lineterminator="\n")
             w.writerow(["group", "has_join_and_copy"] + [f"rank_{x}" for x in cols] + [f"copy_above_join_{x}" for x in cols])
             for i in order:
-                w.writerow([code[G["root"][q[i]]], int(both[i])] + [K[n][i] for n in K] + [int(above[n][i]) if both[i] else "" for n in K])
+                w.writerow([code[G["count"][q[i]]], int(both[i])] + [K[n][i] for n in K] + [int(above[n][i]) if both[i] else "" for n in K])
 
     def codes(q):
         rg = np.random.default_rng()
-        u = sorted({G["root"][x] for x in q})
+        u = sorted({G["count"][x] for x in q})
         return dict(zip(u, (rg.permutation(len(u)) + 1).tolist())), rg.permutation(len(q))
 
     if mode == "train":
@@ -238,7 +281,7 @@ def copies(mode):
     before, now = (N.features(pick(p / "parse.pkl")) for p in (BASE, WORK))
     rg = np.random.default_rng()
     for P, runs in ((old_pairs(entries, N), (("old-before", before), ("old-now", now))), (new_pairs(entries, G["root"], set(G["usable"]), N), (("new", now),))):
-        u = sorted({G["root"][p["a"]] for p in P})
+        u = sorted({G["count"][p["a"]] for p in P})
         code, order = dict(zip(u, (rg.permutation(len(u)) + 1).tolist())), rg.permutation(len(P))
         for name, pair in runs:
             with open(part(name) / "K2.csv", "w", newline="") as f:
@@ -246,10 +289,18 @@ def copies(mode):
                 w.writerow(["group", "kind", "shared_text", "log_size"])
                 for i in order:
                     s, n = pair(P[i]["a"], P[i]["b"])
-                    w.writerow([code[G["root"][P[i]["a"]]], N.kind(P[i]), f"{s:.4g}", f"{n:.4g}"])
+                    w.writerow([code[G["count"][P[i]["a"]]], N.kind(P[i]), f"{s:.4g}", f"{n:.4g}"])
 
 
 # ---------- I1, G1 ----------
+def ties(mode):
+    """manuscripts.py reads pairs.json, but skips a link if the two were ever called copies. So every link goes through a number of its own."""
+    K = read(WORK / "pairs.json")
+    for n, c in enumerate(links(load(), read(DATA / "added.json"))):
+        K["all_known"] += [[c["a"], f"link {n}"], [f"link {n}", c["b"]]]
+    save(WORK / "pairs.json", K)
+
+
 def texts(mode):
     """Old records stay as they are, sign for sign; new ones go behind them, so an old question keeps its place."""
     from gaps import sha
@@ -260,6 +311,7 @@ def texts(mode):
     new = set(info["pieces"]) | set(info["cdli"])
     v = {c: D["voc"].setdefault(s, len(D["voc"])) for s, c in N["voc"].items()}
     b = {c: D["reads"].setdefault(s, len(D["reads"])) for s, c in N["reads"].items()}
+    turn = lambda a, d: np.array([d[x] if x >= 0 else x for x in a.tolist()], "i4")
     known = {r["id"]: r["tab"] for r in D["R"]}
     first = {}  # the halves of gaps.py, from the smallest number of each old tablet
     for i, t in known.items():
@@ -269,6 +321,24 @@ def texts(mode):
     for r in N["R"]:
         if r["id"] in known:
             tied[r["tab"]].add(known[r["id"]])
+    # the same text under another number: eBL and CDLI are written in the same signs here, so all four ways to repeat a tablet are seen
+    T = {r["id"]: triples(turn(l[0], v).tolist() for l in r["L"]) for r in N["R"] if r["id"] in new and r["id"] not in known}
+    at = {r["id"]: r["tab"] for r in N["R"]}
+    twice = {i: j for i, j in nearest({i: t for i, t in T.items() if not tied[at[i]]}, ((r["id"], triples(l[0].tolist() for l in r["L"])) for r in D["R"])).items()}
+    for i, j in twice.items():
+        tied[at[i]].add(known[j])  # the pieces joined to it lie on the old tablet too
+    pair = {}
+
+    def one(x):
+        while pair.get(x, x) != x:
+            x = pair[x]
+        return x
+
+    for i, j in nearest(T, T.items()).items():  # two new records with nearly the same text count as one tablet
+        a, c = sorted((one(at[i]), one(at[j])))
+        pair[c] = a
+    for t in list(tied):
+        tied[one(t)] |= tied[t]
     par = {}
 
     def find(x):
@@ -285,13 +355,16 @@ def texts(mode):
         half[code[t]].add(h)
     torn = {t for t, h in half.items() if len(h) == 2}  # new material ties a tuning tablet to a tablet of the check
     half = {t: "check" if "check" in h else "tune" for t, h in half.items()}
+    if any(code[t] != t for t in code) and mode != "train":  # old tablets that turn out to be one are one on both sides
+        BEFORE.mkdir(exist_ok=True)
+        with open(BEFORE / "manuscripts.pkl", "wb") as f:
+            pickle.dump(D | dict(R=[r | dict(tab=code[r["tab"]]) for r in D["R"]]), f, 4)
     for r in D["R"]:
         r["tab"] = code[r["tab"]]
     free = max(half0, default=-1) + 1
-    turn = lambda a, d: np.array([d[x] if x >= 0 else x for x in a.tolist()], "i4")
     for r in N["R"]:
-        if r["id"] in new and r["id"] not in known:
-            t = code[min(tied[r["tab"]])] if tied[r["tab"]] else free + r["tab"]
+        if r["id"] in new and r["id"] not in known and r["id"] not in twice:
+            t = code[min(tied[one(r["tab"])])] if tied[one(r["tab"])] else free + one(r["tab"])
             if t not in half:
                 half[t] = "not used" if mode == "search" else "added"
             D["R"].append(r | dict(tab=t, L=[(turn(s, v), turn(w, b), z) for s, w, z in r["L"]]))
@@ -299,19 +372,31 @@ def texts(mode):
         D["alt"].setdefault(v[a], {b[x] for x in y})
     D["genre"] = N["genre"] | D["genre"]
     pickle.dump(D, open(WORK / "manuscripts.pkl", "wb"), 4)
-    pickle.dump(dict(code=code, half=half, torn=torn), open(WORK / "tablets.pkl", "wb"))
+    fresh = {r["tab"] for r in D["R"] if half[r["tab"]] == "added"}
+    members = sorted({r["id"] for r in D["R"] if r["tab"] in fresh} | new)
+    why = {"records with nearly the text of an old one: recorded twice, or a very good copy": len(twice)} if twice else {}
+    short = sum(len(t) < LEAST for t in T.values())
+    pickle.dump(dict(code=code, half=half, torn=torn, dropped=why, members=members, short=short), open(WORK / "tablets.pkl", "wb"))
 
 
 def bases():
     """(old collection, collection with the new tablets, {old tablet: tablet now}, tablets that stood in both halves)"""
+    t = pick(WORK / "tablets.pkl")
+    B0, B = collection(BASE), collection(WORK)
+    B.half = t["half"]
+    return B0, B, t["code"], t["torn"]
+
+
+def collection(folder):
     import gaps as G
 
-    t, out = pick(WORK / "tablets.pkl"), []
-    for w in (BASE, WORK):
-        G.WORK = w
-        out.append(G.Base())
-    out[1].half = t["half"]
-    return *out, t["code"], t["torn"]
+    G.WORK = folder
+    return G.Base()
+
+
+def before_too():
+    """The old collection in which old tablets that turn out to be one are one, or None if there are none."""
+    return collection(BEFORE) if (BEFORE / "manuscripts.pkl").is_file() else None
 
 
 def plan_texts(card, mode, before, now, train_before, train_now, check, stay, new):
@@ -323,6 +408,8 @@ def plan_texts(card, mode, before, now, train_before, train_now, check, stay, ne
     d["searched"] = dict(before=len(before.bytab), now=len(last.bytab))
     d |= dict(train_before=size(train_before), train_now=size(train_now), check_before=size(check), check_now=size(stay), left=len(check) - len(stay))
     d["new"] = size(new) if mode != "search" else None
+    t = pick(WORK / "tablets.pkl")
+    d |= dict(dropped=t["dropped"], members=t["members"], short=t["short"])
     # what was dropped among the joins does not concern these cards: they take whole tablets, not pairs
     save(WORK / "plan.json", p | {card: d})
 
@@ -350,7 +437,7 @@ def identify(mode):
     import identify as I
 
     B0, B, code, torn = bases()
-    X0, X = ([I.Texts(b, 0), I.Texts(b, 1)] for b in (B0, B))
+    X0, X = ([I.Texts(b, 0), I.Texts(b, 1)] for b in (before_too() or B0, B))
     pieces, solve = I.pieces, I.solve
     if mode == "train":
         I.WORK, I.pieces = WORK, lambda b, src, split, whole: pieces(b, src, "tune", whole) + pieces(b, src, "added", whole)
@@ -370,11 +457,11 @@ def identify(mode):
         I.WORK, I.RESULTS = model, part(name)
         I.check(B, [None, None])
 
-    old = solved(X0, Q)
+    moved = Q if mode == "train" else [[q | dict(tab=code[q["tab"]]) for q in x] for x in Q]
+    old = solved(X0, moved)
     check(old, B0, BASE, "old-before")
     if mode == "train":
         return check(old, B0, WORK, "old-now")
-    moved = [[q | dict(tab=code[q["tab"]]) for q in x] for x in Q]
     check(solved(X, moved), B, BASE, "old-now")
     if mode == "test":
         check(solved(X, cut_added(pieces, B)), B, BASE, "new")
@@ -411,20 +498,25 @@ def gaps(mode):
         A.WORK, A.RESULTS = model, part(name)
         A.check(Q, B)
 
-    check(old, B0, BASE, "old-before")
+    asked = ("tab", "l", "i", "k", "side", "pos", "z")
+    was = old
+    if Bt := before_too():  # such a question is asked again, without the lines of the other half of its tablet
+        many = {t for t, n in collections.Counter(code.values()).items() if n > 1}
+        M0 = G.Language(Bt)
+        was = [G.solve(Bt, M0, {k: q[k] for k in asked}) if q["tab"] in many else q for q in old]
+    check(was, B0, BASE, "old-before")
     added = [G.solve(B, M, q) for q in new_gaps(B)]
     if mode == "train":
         A.WORK = WORK
         tune = [q | dict(tab=code[q["tab"]]) for q in pick(BASE / "gaps-tune.pkl")]
         A.tune([q for q in tune if q["tab"] not in torn] + added)
         return check(old, B0, WORK, "old-now")
-    asked = ("tab", "l", "i", "k", "side", "pos", "z")
     check([G.solve(B, M, {k: q[k] for k in asked}) for q in old], B, BASE, "old-now")
     if mode == "test":
         check(added, B, BASE, "new")
 
 
-STEPS = {"labels": labels, "search": search, "copies": copies, "texts": texts, "plan-identify": plan_identify, "plan-gaps": plan_gaps, "identify": identify, "gaps": gaps}
+STEPS = {"labels": labels, "before": before, "search": search, "copies": copies, "ties": ties, "texts": texts, "plan-identify": plan_identify, "plan-gaps": plan_gaps, "identify": identify, "gaps": gaps}
 
 if __name__ == "__main__":
     if len(sys.argv) != 3 or sys.argv[1] not in STEPS or sys.argv[2] not in ("train", "test", "search") or not (BASE / "labels.json").is_file():

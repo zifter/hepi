@@ -323,7 +323,7 @@ def record(i, card, r, full, by, llm=None):
 
 def account():
     r = subprocess.run(["git", "config", "user.name"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    return r if C.re.fullmatch(r"[A-Za-z0-9-]{1,39}", r) else None
+    return r if C.ACCOUNT.fullmatch(r) else None
 
 
 def additions():
@@ -366,6 +366,8 @@ def main():
         if not Path(a.answers).is_file():
             sys.exit(f"No file {a.answers}")
         llm = dict(model=a.model, effort=a.effort, program=name, program_version=version)
+    if a.by and not C.ACCOUNT.fullmatch(a.by):
+        sys.exit(f"--by: '{a.by}' is no GitHub account name (letters, digits and hyphens, at most 39)")
     cards = C.load()
     if a.list:
         for s, text in C.STATUS.items():

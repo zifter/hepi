@@ -130,7 +130,7 @@ class Parts(unittest.TestCase):
         self.assertEqual(lines, sorted(set(lines)))
         tuning = (SRC.parent / "splits/tuning-sha256.txt").read_text().split()
         self.assertEqual((len(tuning), set(tuning) & set(lines)), (11647, set()))
-        self.assertEqual(common.halves(["K.11414"])["K.11414"] in ("dev", "test"), True)
+        self.assertEqual(common.halves(["K.11414", "K.11317"]), {"K.11414": "dev", "K.11317": "test"})
         with self.assertRaises(ValueError):  # a piece that is in neither list belongs to no half
             common.halves(["K.900001"])
 

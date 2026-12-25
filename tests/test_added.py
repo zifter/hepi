@@ -1,6 +1,6 @@
 """Counting again with added material, on made-up tablets only: what may enter, what is thrown out, and that the old numbers do not move."""
 
-import contextlib, copy, csv, hashlib, io, json, os, pickle, subprocess, sys, tempfile, unittest
+import contextlib, copy, csv, hashlib, io, json, os, pickle, random, shutil, subprocess, sys, tempfile, unittest, unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,6 +34,14 @@ def folder(path, pieces=(), pairs="", **more):
     return path
 
 
+def twin(f, by):
+    """The same clay under another number, one sign read differently."""
+    g = renumber([f], by)[0]
+    was = g["signs"].split(None, 1)[0]
+    g["signs"], g["atf"] = g["signs"].replace(was, "ABZ251", 1), g["atf"].replace(f"s{was[3:]} ", "s251 ", 1)
+    return g
+
+
 class Format(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.TemporaryDirectory()
@@ -65,6 +73,44 @@ class Format(unittest.TestCase):
         for words in ("line 2: kind must be", "line 3: sure must be", "line 4: 3 cells"):
             self.says(words)
 
+    def test_bad_input_is_named_and_never_crashes(self):
+        def piece(change):
+            bad = world(1, 1)
+            change(bad[0])
+            folder(self.p, bad)
+
+        for words, change in {
+            "must be text": lambda f: f["externalNumbers"].update(cdliNumber=["P1"]),
+            "width.value must be": lambda f: f.update(width={"value": float("nan")}),
+            "length.value must be": lambda f: f.update(length={"value": float("inf")}),
+            "'museumNumber.suffix' is missing": lambda f: f["museumNumber"].pop("suffix"),
+            "of words": lambda f: f.update(genres=[{"category": [7]}]),
+            "must look like K.1234": lambda f: f.update(_id="K.../../../x"),
+            "name different pieces": lambda f: f.update(_id="K.5"),
+        }.items():
+            with self.subTest(words):
+                piece(change)
+                self.says(words)
+        folder(self.p, world(1, 1), url="javascript:alert(1)")
+        self.says("'url' must begin")
+        deep = "[" * 200000
+        (self.p / "fragments.json").write_text(deep)
+        (self.p / "addition.json").write_text(json.dumps(dict(json.loads((self.p / "addition.json").read_text()), files={"fragments.json": A.md5(self.p / "fragments.json")})))
+        self.says("fragments.json: cannot be read")
+        (self.p / "addition.json").write_text(deep)
+        self.says("not valid JSON")
+        folder(self.p, world(1, 1))
+        with unittest.mock.patch.dict(A.BIGGEST, {"fragments.json": 1000}):
+            self.says("fragments.json: larger than")
+
+    def test_a_bad_catalogue_is_named(self):
+        head = "genre,period,museum_no,accession_no,id_text\n"
+        for words, rows in (("row 1: not as many cells", "Literary\n"), ("row 1: not as many cells", "a,b,c,d,1,6\n"), ("row 1: id_text must be", "a,b,c,d,x\n"), ("row 2: id_text must be", "a,b,c,d,1\na,b,c,d,1\n")):
+            folder(self.p)
+            (self.p / "cdli.atf").write_text("&P000001 = x\n1. a\n")
+            (self.p / "cdli_cat.csv").write_text(head + rows)
+            self.says(words)
+
     def test_a_changed_file_is_noticed(self):
         folder(self.p, world(1, 1))
         (self.p / "fragments.json").write_text(json.dumps(world(2, 1)))
@@ -72,9 +118,9 @@ class Format(unittest.TestCase):
 
 
 class Merge(unittest.TestCase):
-    def merge(self, pieces, pairs=""):
+    def merge(self, pieces, pairs="", old=None, part=3):
         with tempfile.TemporaryDirectory() as d:
-            return A.merge(world(5, 2), A.Addition(folder(Path(d), pieces, pairs)))
+            return A.merge(old or world(5, 2), A.Addition(folder(Path(d), pieces, pairs)))[:part]
 
     def test_doubles_are_dropped_and_counted(self):
         old = world(5, 2)
@@ -88,6 +134,33 @@ class Merge(unittest.TestCase):
         self.assertEqual(drop["pieces listed twice"], 1)
         self.assertEqual(drop["pairs with a piece that has no text here"], 1)
         self.assertEqual((pairs[0]["a"], len(pairs)), (old[0]["_id"], 1))  # the pair is kept, under the old number
+
+    def test_an_old_tablet_under_a_new_number_is_caught(self):
+        old, new = world(5, 2), renumber(world(8, 1), 5000)
+        keep, _, drop = self.merge([twin(old[0], 6000), *new])
+        self.assertEqual([f["_id"] for f in keep], [f["_id"] for f in new])  # really new tablets stay
+        self.assertEqual({k[:32]: n for k, n in drop.items()}, {"pieces with nearly the text of a": 1})
+        old[0]["accession"] = "1932,1212.604"
+        short = record(700001, [[(1, False), (2, False)]])
+        for lot in ("1932,1212.604", "1932-12-12, 0604"):  # accession against accession, in any spelling
+            keep, _, drop = self.merge([short | dict(accession=lot)], old=old)
+            self.assertEqual((keep, drop), ([], {A.ANOTHER: 1}))
+
+    def test_cdli_numbers_are_compared_part_by_part(self):
+        head = "genre,period,museum_no,accession_no,id_text\n"
+        text = "&P999999 = x\n1. a ba ku\n"
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "cdli_cat.csv").write_text(head + "Literary,NA,BM 012345 + BM 033333,\"1932-12-12, 0604\",1\n")
+            (d / "cdliatf_unblocked.atf").write_text("&P000001 = x\n1. a ba ku\n")
+            for museum, lot, kept in (("BM 12345 + BM 33333", "", 0), ("BM 033333", "", 0), ("BM 5 (+) 33333", "", 0), ("BM 7", "1932,1212.604", 0), ("BM 45", "", 1), ("XX —", "", 1)):
+                add = type("X", (), dict(tablets={"P999999": (dict(id_text="999999", genre="Literary", period="NA", museum_no=museum, accession_no=lot), text)}))
+                self.assertEqual(len(A.merge_cdli(d, add, d / "out")[0]), kept, museum)
+
+    def test_strange_signs_are_dropped(self):
+        new = renumber(world(8, 1), 5000)[0]
+        new["signs"] = new["signs"].replace("ABZ", "KUR")
+        self.assertEqual(self.merge([new])[2], {"pieces with signs that the snapshot does not know": 1})
 
     def test_a_pair_cannot_be_both(self):
         _, pairs, drop = self.merge([], "K.900001,K.900004,join,gap,yes,x\nK.900004,K.900001,copy,,yes,y\n")
@@ -125,6 +198,25 @@ class Numbers(unittest.TestCase):
             self.assertEqual((rerun.number(s, p), rerun.change(s, p, p)), ([None] * 3, [None] * 3))
 
 
+    def test_only_common_questions_are_compared(self):
+        s = dict(kind="mean", column="x", where={"known": "1"})
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d, "a.csv"), Path(d, "b.csv")
+            a.write_text("group,known,x\n1,1,0\n2,0,0\n3,1,1\n4,1,\n")
+            b.write_text("group,known,x\n1,1,0\n2,1,1\n3,1,1\n4,1,1\n")  # more is known now: questions 2 and 4 count only now
+            now, before = rerun.shared(s, b, a, Path(d, "x"))
+            self.assertEqual((rerun.size(s, a), rerun.size(s, b), rerun.size(s, now), rerun.size(s, before)), ([2, 2], [4, 4], [2, 2], [2, 2]))
+            self.assertEqual((rerun.number(s, now)[0], rerun.number(s, before)[0]), (0.5, 0.5))
+            (sure0, sure1) = (Path(d, n) for n in ("p", "q"))
+            for p, sure in ((sure0, "1101"), (sure1, "0111")):  # answers.csv holds only the questions of which the program is sure
+                p.mkdir()
+                (p / "G1-sure.csv").write_text("group,sure\n" + "".join(f"{n},{x}\n" for n, x in enumerate(sure)))
+                (p / "G1-answers.csv").write_text("group,right\n" + "".join(f"{n},1\n" for n, x in enumerate(sure) if x == "1"))
+            now, before = rerun.shared(dict(kind="mean", column="right"), sure1 / "G1-answers.csv", sure0 / "G1-answers.csv", Path(d, "y"))
+            self.assertEqual(now.read_text(), before.read_text())
+            self.assertEqual([l.split(",")[0] for l in now.read_text().splitlines()], ["group", "1", "3"])
+
+
 class Records(unittest.TestCase):
     def one(self, **more):
         c = C.load()["T7"]
@@ -133,7 +225,8 @@ class Records(unittest.TestCase):
             kind=C.ADDED, date="2026-12-31", by="someone", result="done", to="test", base={"fragments.json": c["made_with"]["data"][0]["md5"]},
             addition=dict(name="x", version="1", source="s", licence="CC0", date="2026-12-30", files={"pairs.csv": "0"}), sizes={}, dropped={}, run=1,
             rule=c["rule"], rule_sha256=C.rule_hash(c), commit="0", code_sha256="0", programs={}, numbers=dict(old_before=now, old_now=now, new=now),
-            change={}, verdict="holds", independent=True, tested=["0"], tested_before=0, model_md5=dict(before="1", now="1"),
+            change={}, verdict="holds", independent=True, tested=dict(count=9, sha256="0" * 64), tested_before=0, tested_unknown=0,
+            sizes_of_numbers=dict(new={k: [80, C.FEWEST] for k in now}), model_md5=dict(before="1", now="1"),
         )  # fmt: skip
         return c, d | more
 
@@ -147,9 +240,44 @@ class Records(unittest.TestCase):
         self.says("the verdict does not follow", verdict="fails")
         self.says("name it", name="2026-12-31-someone.json")
         self.says("only new tablets", tested_before=3)  # tested once, used up
+        self.says("only new tablets", tested_unknown=1)
         self.says("not frozen", model_md5=dict(before="1", now="2"))
         self.says("stand apart", numbers=dict(old_now={}))
         self.says("not counted from the open data", base={"fragments.json": "0"})
+
+    def test_a_few_tablets_prove_nothing(self):
+        c, d = self.one()
+        c["prereg"], c["plan"]["variants"] = {"rule_sha256": C.rule_hash(c)}, 1
+        for tablets in (1, C.FEWEST - 1):
+            few = d | dict(sizes_of_numbers=dict(new={k: [2 * tablets, tablets] for k in c["metrics"]}))
+            self.assertEqual(C.rerun_verdict(c, few), ("not proven", False))
+            self.assertEqual(C.level(c, [], [few])[0], "preregistered")  # even if the file says independent
+            self.assertIn("proves nothing", rerun.lessons("T7", c, few | dict(change={"gain": [0, 0, 0]}))[0])
+            self.says("the number of tablets", sizes_of_numbers=few["sizes_of_numbers"])
+        self.assertEqual(C.rerun_verdict(c, d), ("holds", True))
+
+    def test_the_public_record_does_not_list_the_pieces(self):
+        self.says("not list them", tested=["0123456789"])
+
+    def test_the_name_of_the_account_is_checked_first(self):
+        for by in ("a/b", "../../x", "", "-x"):
+            with self.assertRaises(SystemExit) as e:
+                rerun.run("T7", C.load()["T7"], "/nowhere", "test", by)
+            self.assertIn("--by", str(e.exception))
+        r = subprocess.run([sys.executable, "verify.py", "T7", "--record", "--by", "a/b"], cwd=ROOT, capture_output=True, text=True)
+        self.assertIn("no GitHub account", r.stderr)
+
+    def test_a_space_does_not_make_a_trial(self):
+        raw = json.dumps(world(5, 1)).encode()
+        c, md5 = C.load()["T7"], hashlib.md5(raw).hexdigest()
+        c["made_with"]["data"][0]["md5"] = md5
+        with unittest.mock.patch.dict(rerun.CONTENT, {md5: rerun.content(raw)}):
+            for same in (raw, raw + b" ", json.dumps(json.loads(raw), indent=2).encode()):
+                self.assertEqual(rerun.open_data(c, same), ({"fragments.json": md5}, ""))
+            self.assertEqual(rerun.open_data(c, json.dumps(world(6, 1)).encode())[1], "made up")
+            real = world(6, 1)
+            real[0]["_id"] = "K.11414"  # one piece of the snapshot is enough
+            self.assertEqual(rerun.open_data(c, json.dumps(real).encode())[1], "real pieces")
 
     def test_only_new_tablets_are_a_repeat(self):
         c, d = self.one()
@@ -229,7 +357,7 @@ class Search(unittest.TestCase):
         runs = [p for p in (self.d / "work" / "reruns").glob(f"{name}-1-{to}-*")]
         if d:  # what the program writes passes the checks of cards.py, but for the made-up snapshot
             found = C.check_problems(f"{d['date']}-someone-added-{name}-{to}.json", json.loads(json.dumps(d)), C.load()[card])
-            self.assertEqual(found, ["it was not counted from the open data that the card names"])
+            self.assertEqual([x for x in found if not x.startswith("it was not counted from the open data")], [])
         return d, say.getvalue(), runs[0]
 
     def test_test_uses_a_frozen_program_and_keeps_old_and_new_apart(self):
@@ -239,12 +367,103 @@ class Search(unittest.TestCase):
         self.assertFalse((run / "model.pkl").exists())  # nothing was fitted
         self.assertEqual(d["model_md5"]["before"], d["model_md5"]["now"])
         self.assertEqual(set(d["numbers"]), {"old_before", "old_now", "new"})
-        self.assertEqual((d["sizes"]["new"], d["independent"]), (dict(cases=12, tablets=6), True))
+        self.assertEqual((d["sizes"]["new"], d["verdict"], d["independent"]), (dict(cases=12, tablets=6), "not proven", False))
+        self.assertIn("Too few new tablets", said)
         self.assertEqual(d["sizes_of_numbers"]["new"]["gain"], [12, 6])
         self.assertEqual(d["sizes_of_numbers"]["old_now"]["gain"], [len(self.held), len(self.held) // 2])
-        self.assertIn("independent check", said)
         again, _, _ = self.count("K1", "test", new)  # the same tables, without another run
         self.assertEqual(again["tables_md5"], d["tables_md5"])
+
+    def test_old_tablets_under_new_numbers_do_not_enter(self):
+        for half, to in (("dev", "test"), ("test", "train")):
+            old = [f for n, f in enumerate(self.old) if ("dev" if n // 5 % 2 else "test") == half and n % 5 < 2][:6]
+            d, said, run = self.count("T7", to, [twin(f, 100000) for f in old], name="twins")
+            self.assertIsNone(d)
+            self.assertIn("6 pieces with nearly the text of an old piece", said)
+        # one piece is caught by its text; the piece joined to it, too short to compare, lies on the old tablet all the same
+        first = twin(old[0], 100000)
+        rest = [record(int(first["museumNumber"]["number"]) + 1, [[(s, False) for s in range(k, k + 4)] for k in (1, 9)])]
+        d, said, run = self.count("T7", "test", [first, *rest, *renumber(world(77, 1), 50000)], name="half-caught")
+        G = json.loads((run / "groups.json").read_text())
+        self.assertEqual(G["root"][rest[0]["_id"]], G["root"][old[0]["_id"]])
+        self.assertEqual(d["sizes"]["new"]["tablets"], 1)
+
+    def test_a_dropped_pair_still_ties_two_tablets(self):
+        a, b = self.tuning[0], self.held[0]
+        blank = record(990002, [[(1, False)]], f"+ {a}\n+ {b}")
+        blank["signs"] = "X"
+        new = renumber(world(79, 2), 70000)
+        for name, pieces, pairs in (
+            ("no-sign", [blank | dict(notes=dict(text=""))], f"{a},K.990002,join,gap,yes,x\n{b},K.990002,join,gap,yes,x\n"),
+            ("remark-only", [blank], ""),
+            ("absent", [], f"{a},K.990003,join,gap,yes,x\n{b},K 0990003,join,gap,no,x\n"),
+            ("both", [], f"{a},{b},join,gap,yes,x\n{a},{b},copy,,yes,y\n"),
+        ):
+            with self.subTest(name), contextlib.redirect_stdout(io.StringIO()):
+                rerun.run("T7", C.load()["T7"], folder(self.d / "add" / name, pieces + new, pairs, name=name), "train", "someone", plan_only=True)
+                G = json.loads((next((self.d / "work" / "reruns").glob(f"{name}-1-*")) / "groups.json").read_text())
+                self.assertEqual(G["root"][a], G["root"][b])
+                self.assertIn(a, G["leave"])
+
+    def test_a_join_against_a_sure_copy_ties_too(self):
+        labels = json.loads((self.base() / "labels.json").read_text())
+        p = next(p for p in labels if p["kind"] == "copy")
+        with contextlib.redirect_stdout(io.StringIO()):
+            rerun.run("T7", C.load()["T7"], folder(self.d / "add" / "against", renumber(world(79, 2), 70000), f"{p['a']},{p['b']},join,gap,yes,x\n", name="against"), "test", "someone", plan_only=True)
+        run = next((self.d / "work" / "reruns").glob("against-1-*"))
+        sure = self.d / "base-with-a-sure-copy"  # the made-up copies are all in doubt, so one is made sure
+        shutil.copytree(self.base(), sure)
+        p["doubt"] = ""
+        (sure / "labels.json").write_text(json.dumps(labels))
+        env = os.environ | {"JOINS_DATA": str(run / "data"), "JOINS_WORK": str(run), "JOINS_BASE": str(sure)}
+        subprocess.run([sys.executable, "src/added.py", "labels", "test"], cwd=ROOT, env=env, check=True, capture_output=True)
+        G = json.loads((run / "groups.json").read_text())
+        self.assertEqual(G["root"][p["a"]], G["root"][p["b"]])
+        self.assertEqual(json.loads((run / "plan.json").read_text())["dropped"]["pairs that contradict a sure pair of the old data"], 1)
+
+    def test_tested_tablets_are_known_again_for_every_card(self):
+        new = renumber(world(77, 3), 50000)
+        cards = C.load()
+        with tempfile.TemporaryDirectory() as t, unittest.mock.patch.object(C, "CARDS", Path(t)), unittest.mock.patch.object(C, "FEWEST", 3, create=True):
+            for i in ("T7", "K1"):
+                (Path(t) / i).mkdir()
+                cards[i]["made_with"]["data"].append({"md5": signature(self.d / "data" / "fragments.json")})
+
+            def count(card, name, pieces, pairs="", plan=False):
+                with contextlib.redirect_stdout(io.StringIO()), unittest.mock.patch.object(rerun.os.path, "relpath", lambda p, r: str(p)):
+                    d = rerun.run(card, cards[card], folder(self.d / "add" / name, pieces, pairs, name=name), "test", "someone")
+                return d
+
+            d = count("T7", "used", new)
+            self.assertEqual((d["tested_before"], d["tested_unknown"], d["independent"]), (0, 0, True))
+            path = next((Path(t) / "T7" / "checks").glob("*.json"))
+            self.assertEqual(set(json.loads(path.read_text())["tested"]), {"count", "sha256"})  # no list in public
+            self.assertGreater(count("K1", "used", new)["tested_before"], 0)
+            rg = random.Random(3)
+            # other pieces of the same tablets; the tested pieces are only named in pairs that are dropped
+            more = [record(n + 300000 * k, [[(rg.randint(1, 250), False) for _ in range(9)] for _ in range(12)]) for n in range(100001, 100004) for k in (1, 2)]
+            pairs = "".join(f"{more[2 * n]['_id']},{more[2 * n + 1]['_id']},join,gap,yes,x\n{more[2 * n]['_id']},{new[5 * n]['_id']},join,gap,yes,x\n" for n in range(3))
+            d = count("T7", "later", more, pairs)
+            self.assertGreater(d["tested_before"], 0)
+            self.assertFalse(d["independent"])
+            shutil.rmtree(verify.WORK / "tested")  # on another computer the list is missing
+            d = count("T7", "fresh", renumber(world(99, 3), 55000))
+            self.assertEqual((d["tested_before"], d["independent"]), (0, False))
+            self.assertEqual(d["tested_unknown"], 3)
+
+    def test_an_old_partner_leaves_both_sides(self):
+        q = load(self.base() / "feat-test.pkl")
+        a = list(q["Q"])[0]
+        asked = lambda D: {D["ids"][c] for c in D["rows"][list(D["Q"]).index(a)]["c"]}
+        labels = json.loads((self.base() / "labels.json").read_text())
+        partners = {x for p in labels if a in (p["a"], p["b"]) for x in (p["a"], p["b"])}
+        b = next(x for x in sorted(asked(q)) if x not in partners and x not in self.tuning and x not in self.held)
+        d, said, run = self.count("T7", "search", renumber(world(80, 1), 80000), f"{a},{b},join,gap,yes,x\n", name="truth")
+        before, now = (load(p / "feat-test.pkl") for p in (run / "before", run))
+        if a not in json.loads((run / "groups.json").read_text())["leave"]:
+            self.assertNotIn(b, asked(before) | asked(now))
+        self.assertEqual(list(before["Q"]), list(q["Q"]))
+        self.assertEqual(signature(self.base() / "model.pkl"), self.model)
 
     def test_train_leaves_the_check_alone(self):
         d, said, run = self.count("T7", "train", renumber(world(78, 6), 60000))
@@ -323,8 +542,6 @@ SOUND = [a + b for a in ("ba", "di", "ku", "la", "mi", "nu", "pa", "ri") for b i
 
 def named_texts(seed, works, first, tablets=4):
     """(eBL records, CDLI catalogue rows, CDLI texts): every work on some tablets of both collections, each line with its place in the work."""
-    import random
-
     rg, pieces, cat, atf = random.Random(seed), [], [], []
     for w in range(works):
         text = [[rg.randrange(80) for _ in range(9)] for _ in range(14)]
@@ -332,7 +549,7 @@ def named_texts(seed, works, first, tablets=4):
             n = first + w * tablets + t
             a = rg.randrange(4)
             f = record(n, [[(0, False)]])
-            rows = [(k + 1, [x if rg.random() > 0.08 else (x + 1) % 80 for x in text[k]]) for k in range(a, a + 10)]
+            rows = [(k + 1, [x if rg.random() > 0.2 else (x + 1) % 80 for x in text[k]]) for k in range(a, a + 10)]
             f["atf"] = "@obverse\n" + "\n".join(f"{k}'. {' '.join(SOUND[x] for x in l)}\n// Epos {SOUND[(seed + w) % 80]}{SOUND[w % 80]} {k}" for k, l in rows)
             f["signs"] = "\n".join(" ".join(f"ABZ{x + 1}" for x in l) for _, l in rows)
             pieces.append(f)
@@ -384,16 +601,28 @@ class Texts(unittest.TestCase):
         new = named_texts(2, 4, 950000)
         d, said, run = self.count("I1", "test", new)
         self.assertFalse((run / "identify-model.pkl").exists())
-        self.assertEqual(d["sizes"]["new"], dict(cases=32, tablets=32))
+        self.assertEqual(d["sizes"]["new"], dict(cases=32, tablets=16))  # the same text in eBL and in CDLI: one tablet, not two
         self.assertEqual(d["sizes_of_numbers"]["new"]["gain"], [16, 16])  # the tablets of CDLI
-        self.assertTrue(d["independent"])
+        self.assertFalse(d["independent"])  # 16 tablets decide, too few
         d, said, run = self.count("I1", "train", new)
-        self.assertEqual(d["sizes"]["train_now"]["tablets"], d["sizes"]["train_before"]["tablets"] + 32)
+        self.assertEqual(d["sizes"]["train_now"]["tablets"], d["sizes"]["train_before"]["tablets"] + 16)
         self.assertEqual(d["change"]["gain"], [0, 0, 0])  # this number does not depend on training
         self.assertNotEqual(d["model_md5"]["before"], d["model_md5"]["now"])
         d, said, run = self.count("I1", "search", new)
-        self.assertEqual(d["sizes"]["searched"]["now"] - d["sizes"]["searched"]["before"], 32)
+        self.assertEqual(d["sizes"]["searched"]["now"] - d["sizes"]["searched"]["before"], 16)
         self.assertEqual(d["sizes_of_numbers"]["old_before"]["place"], d["sizes_of_numbers"]["old_now"]["place"])
+
+    def test_i1_does_not_test_on_old_texts_under_new_numbers(self):
+        _, cat, atf = named_texts(1, 30, 900000)
+        half = lambda i: int(hashlib.sha256(f"restore|{i}".encode()).hexdigest(), 16) % 2
+        k = [n for n, r in enumerate(cat) if half("P" + r["id_text"]) == 0][:6]
+        again = [], [cat[n] | dict(id_text=str(990000 + n), museum_no=f"YY {n}") for n in k], [atf[n].replace("&P" + cat[n]["id_text"], f"&P{990000 + n}") for n in k]
+        p = self.d / "add" / "doubles"
+        write_cdli(p, *again[1:], ("cdli.atf", "cdli_cat.csv"))
+        say = io.StringIO()
+        with contextlib.redirect_stdout(say):
+            self.assertIsNone(rerun.run("I1", C.load()["I1"], folder(p, name="doubles"), "test", "someone"))
+        self.assertIn("6 records with nearly the text of an old one", say.getvalue())
 
     def test_g1(self):
         new = named_texts(3, 4, 960000)
@@ -420,10 +649,31 @@ class Texts(unittest.TestCase):
         self.assertGreater(d["sizes"]["left"], 0)
         self.assertEqual(d["sizes_of_numbers"]["old_before"]["program"], d["sizes_of_numbers"]["old_now"]["program"])
 
+    def test_links_of_dropped_pairs_reach_the_texts(self):
+        half = lambda i: int(hashlib.sha256(f"restore|{i}".encode()).hexdigest(), 16) % 2
+        a, b = (next(f["_id"] for f in self.pieces if half(f["_id"]) == h) for h in (0, 1))  # tuning, check
+        pairs = f"{a},K.990003,join,gap,yes,x\n{b},K.990003,join,gap,no,x\n"  # a piece that nobody has
+        _, _, run = self.count("I1", "test", named_texts(4, 1, 970000), pairs, "absent")
+        self.assertEqual(len(load(run / "tablets.pkl")["torn"]), 1)
+
+    def test_two_old_tablets_that_are_one_are_one_on_both_sides(self):
+        """Two copies of one text in the check turn out to be one tablet: the lines of one no longer help the other, neither before nor now."""
+        half = lambda i: int(hashlib.sha256(f"restore|{i}".encode()).hexdigest(), 16) % 2
+        works = [[f["_id"] for f in self.pieces[n : n + 4] if half(f["_id"])] for n in range(0, len(self.pieces), 4)]
+        a, b = next(w for w in works if len(w) > 1)[:2]
+        for card in ("I1", "G1"):
+            d, _, run = self.count(card, "search", named_texts(6, 1, 975000), f"{a},{b},join,gap,yes,x\n", "one")
+            B0, B = (load(p / "manuscripts.pkl")["R"] for p in (run / "before", run))
+            tab = [{r["id"]: r["tab"] for r in R} for R in (B0, B)]
+            self.assertEqual([t[a] == t[b] for t in tab], [True, True])
+            n = d["sizes_of_numbers"]
+            self.assertEqual(n["old_before"]["program"], n["old_now"]["program"])
+            for k, c in n["common"].items():  # G1 may be sure of other answers now; only those it gave on both sides are compared
+                self.assertTrue(c is None or c[0] <= min(n["old_before"][k][0], n["old_now"][k][0]), k)
+            self.assertEqual(d["sizes"]["left"], 0)
+
     def test_nothing_learned_from_nothing(self):
         """If not one tablet enters, training gives the old program again, to the last digit."""
-        import shutil
-
         new = named_texts(5, 1, 980000)
         self.count("G1", "train", new, name="same")
         base, run = self.base(), next((self.d / "work" / "reruns").glob("same-1-train-G1-*"))

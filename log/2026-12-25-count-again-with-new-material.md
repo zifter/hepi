@@ -6,7 +6,7 @@
 - **Track:** all
 - **Result against comparison:** none; tried on made-up tablets and on a small sample of the snapshot
 - **Verdict:** none
-- **Next step:** the first real addition, after a code review
+- **Next step:** a person confirms the smallest number of new tablets (30 is proposed); then the first real addition
 
 `python verify.py ID --add FOLDER --to train|test|search` counts T7, K1, K2, I1 or G1 again. How it works and what it guards: [hypotheses/README.md](../hypotheses/README.md#new-material).
 
@@ -24,3 +24,5 @@
 | 0.90 | 80% | 6% | 0.7% |
 
 The doubles are eBL pieces with a CDLI number of their own, against the CDLI text of that number: two teams read the same clay. "Wrongly" counts every record that looks like a record of another tablet; some of these may be doubles that nobody has noticed. The rule was the highest threshold, in steps of 0.05, that still finds nine of ten doubles; the same 74 doubles chose it and measured it, so 9% is a little too good. The price is good copies: they are thrown out as well, and such additions make a new check easier or harder in a way we did not measure. A record with fewer than 10 rows of three signs cannot be compared (7,315 of 22,887 eBL records); the program says how many of the new pieces are so short.
+
+**What the first code review found, and what changed.** Old tablets passed as new under another number; a link between two tablets was lost when its pair was thrown out; one new tablet was enough for "holds" and "independently repeated"; a second test on other pieces of the same tablet, or for another card, passed as independent; one space in the snapshot turned a run into a trial without a record; "before" and "now" were counted on different questions; the list of tested pieces was public. Each of these has a test now. With the threshold above, all 16 planted made-up pieces (8 tablets) and all 6 planted CDLI texts are thrown out, and 14 of 16 real pieces (8 joins of the tuning half) under new numbers with one sign changed. The other two real pieces are too short to compare, but their partners are caught, so they count as pieces of the old tablets, and no planted tablet is taken for a new one. A tablet of which every piece is that short would still pass.

@@ -40,7 +40,7 @@ python verify.py T7 --add my-joins --to test --by your-account # say it, then co
 | `--to` | What the new material is for | What it can show |
 | --- | --- | --- |
 | `train` | more cases to learn from; the check stays the same, row for row | does more training help? No new proof, the check was used before |
-| `test` | new tablets to test on; program and settings are frozen | an **independent check**. New and old tablets are shown apart, never as one number |
+| `test` | new tablets to test on; program and settings are frozen | an **independent check**, if there are at least 30 new tablets. New and old tablets are shown apart, never as one number |
 | `search` | more pieces to search in; the program is frozen and both sides of the comparison are counted again | does the result hold in a larger collection? No new proof |
 
 The folder holds `addition.json` and at least one kind of data:
@@ -59,17 +59,26 @@ Keep the folder outside git, for example in `data/additions/my-joins`: there `py
 
 **What the program guards.**
 
-- A tablet never trains and tests. Pieces tied by any join, old or new, sure or not, are one tablet. If a new join ties a tuning tablet to a tablet of the check, the tuning tablet leaves the training (`train`), or the other one leaves the check, before and now (`test`, `search`).
-- A tablet counts as new only if no piece of it was in the tuning half or in the old check. Once tested, it is used up: the file keeps short checksums of the numbers, and a second test on the same pieces is not independent.
+- A tablet never trains and tests. Pieces tied by any join, old or new, sure or not, are one tablet. This also holds for a pair or a piece that is thrown out: it gives no case, but its link still counts. If a new join ties a tuning tablet to a tablet of the check, the tuning tablet leaves the training (`train`), or the other one leaves the check, before and now (`test`, `search`).
+- An old tablet under a new number is no new tablet. Museum numbers, accession numbers and CDLI numbers are compared part by part, without leading zeros. Then the texts are compared: with at least 0.55 of the rows of three signs in common, the new piece is thrown out. On the open snapshot this misses 7 of 74 known doubles and would throw out 9% of the comparable eBL pieces wrongly, mostly good copies ([how it was chosen](../log/2026-12-25-count-again-with-new-material.md)). A piece with fewer than 10 such rows cannot be compared; the program says how many there are.
+- A tablet counts as new only if no piece of it was in the tuning half or in the old check. Once tested, it is used up, for every card: a second test on any piece of it is not independent.
+- **Fewer than 30 new tablets give no verdict**, only "not proven", and no independent check. The 30 is a proposal of the code review (`FEWEST` in `tools/cards.py`); a person has not confirmed it yet.
+- "Before" and "now" are compared only on questions that count on both sides; the program shows the size of each side. If a new join names an old piece as the partner of an old question, that piece is no candidate on either side.
 - Old answers and old halves stay as they are. A piece that is in no half stops the program instead of slipping into the tuning half.
-- Doubles, pieces that the snapshot has already, and unclear pairs are dropped, and the program says how many and why. A record of the snapshot is never replaced.
+- Doubles, unclear pairs and pieces whose signs do not look like those of the snapshot are thrown out, and the program says how many and why. A record of the snapshot is never replaced.
 - The file in `checks/` is written before the numbers are known, and the program counts the runs. **Do not try several additions and keep the best:** the old check is used, so name them all.
+
+**What it cannot see.**
+
+- **A deleted record.** Whoever deletes a file in `checks/` before the pull request hides that run, and nothing notices.
+- **Which tablets others have tested.** The list of tested pieces stays on your computer, in `work/tested/`: with short checksums anybody could find the museum numbers by trying them all. The public file has only the length of the list and one checksum of all of it. So keep `work/tested/`, and ask the authors of earlier tests for their lists. If a list is missing, the program says so, and the new test is not called independent.
+- **An old tablet under a new number whose text is short** or was read very differently.
 
 The published result never changes. The new file keeps the data, the sizes, both sides, the difference with its interval, the rule and the verdict that follows from it; `python tools/cards.py` works the verdict out again. The table of single cases stays in `work/reruns/`.
 
 **Which cards can do it:** T7, K1, I1 and G1 in all three modes, K2 for `test` (it learns nothing and searches nothing). For every other card the program says what is missing. The deciding number of I1 speaks of CDLI literary texts: only CDLI tablets can change or test it, and more training does not touch it, only how sure the program is of its answers. Neither I1 nor G1 has been tried with new material at full size yet.
 
-With data other than those named in the card, such as a sample, the run is marked as a trial and stays in `work/`.
+With data other than those named in the card the run is a trial, and nothing follows from it. The content decides, not the md5: one space more changes nothing. A trial on made-up tablets stays in `work/`. A trial on a part of the open data, or on a changed copy, shows numbers of real tablets, so it is recorded like every other run and marked as a trial.
 
 ## Add one
 
