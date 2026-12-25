@@ -241,7 +241,7 @@ def test(Z):
         true = answer(Z, a, b)
         if true:
             rows.append((o["wide"], int(through_text(Z, models, D[a], D[b], Z.ban(a, b)) == true), int(old(a, b) == true)))
-    rg = np.random.default_rng()
+    rg = np.random.default_rng(3)
     u, code = np.unique([r[0] for r in rows], return_inverse=True)
     new = rg.permutation(len(u)) + 1
     with open(RESULTS / "T6.csv", "w", newline="") as f:

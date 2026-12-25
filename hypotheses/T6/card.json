@@ -99,8 +99,8 @@
     "ru": "Новый способ прав"
    },
    "value": 0.35,
-   "low": 0.19,
-   "high": 0.51,
+   "low": 0.189,
+   "high": 0.512,
    "compute": {
     "file": "data.csv",
     "kind": "mean",
@@ -114,8 +114,8 @@
     "ru": "Старый способ прав"
    },
    "value": 0.375,
-   "low": 0.189,
-   "high": 0.548,
+   "low": 0.209,
+   "high": 0.55,
    "compute": {
     "file": "data.csv",
     "kind": "mean",
@@ -130,8 +130,8 @@
     "ru": "Разница"
    },
    "value": -0.025,
-   "low": -0.178,
-   "high": 0.125,
+   "low": -0.171,
+   "high": 0.119,
    "compute": {
     "file": "data.csv",
     "kind": "mean_gain",
