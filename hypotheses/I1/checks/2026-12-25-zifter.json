@@ -1,0 +1,78 @@
+{
+ "date": "2026-12-25",
+ "by": "zifter",
+ "result": "match",
+ "scope": "table",
+ "verdict": "holds",
+ "numbers": {
+  "gain": [
+   0.075,
+   0.045,
+   0.109
+  ],
+  "place": [
+   0.896,
+   0.859,
+   0.934
+  ],
+  "known_right": [
+   0.991,
+   0.972,
+   1.0
+  ],
+  "false_known": [
+   0.003,
+   0.0,
+   0.008
+  ],
+  "program": [
+   0.903,
+   0.865,
+   0.936
+  ],
+  "measure": [
+   0.828,
+   0.783,
+   0.873
+  ],
+  "shuffled": [
+   0.065,
+   0.037,
+   0.092
+  ],
+  "ebl_program": [
+   0.468,
+   0.339,
+   0.597
+  ],
+  "ebl_measure": [
+   0.403,
+   0.29,
+   0.516
+  ],
+  "ebl_gain": [
+   0.065,
+   0.016,
+   0.129
+  ],
+  "ebl_place": [
+   0.571,
+   0.4,
+   0.743
+  ]
+ },
+ "commit": "ec5ef1b0e22da05d2f30cf2e703f19d7c45fc3a9 with local changes",
+ "data_md5": {
+  "I1/data.csv": "10ba6cfb60ea3038cd63a3efeddf2620"
+ },
+ "data_sha256": "5a1961b1058ac722",
+ "code_sha256": "e3b0c44298fc1c14",
+ "at": "02:01:28",
+ "rule_sha256": "578097d07f643e7387e828fe651c9d9047f3fc9b61e2cf76082f5abde04dbcc3",
+ "same_code": true,
+ "new_data": false,
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "seconds": 0.2,
+ "note": ""
+}

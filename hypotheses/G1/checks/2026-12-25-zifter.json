@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-25",
+ "by": "zifter",
+ "result": "partial",
+ "scope": "table",
+ "verdict": "holds",
+ "numbers": {
+  "gain_copies": [
+   0.068,
+   0.063,
+   0.072
+  ],
+  "gain_closest": [
+   0.106,
+   0.101,
+   0.112
+  ],
+  "sure_right": [
+   0.966,
+   0.958,
+   0.973
+  ],
+  "sure_gain": [
+   0.033,
+   0.03,
+   0.036
+  ],
+  "program": [
+   0.322,
+   0.314,
+   0.33
+  ],
+  "no_copies": [
+   0.254,
+   0.248,
+   0.261
+  ],
+  "closest": [
+   0.215,
+   0.208,
+   0.223
+  ],
+  "common": [
+   0.064,
+   0.061,
+   0.068
+  ],
+  "sure_share": [
+   0.104,
+   0.099,
+   0.109
+  ],
+  "one_copy": [
+   0.921,
+   0.873,
+   0.961
+  ]
+ },
+ "commit": "ec5ef1b0e22da05d2f30cf2e703f19d7c45fc3a9 with local changes",
+ "data_md5": {
+  "G1/data.csv": "b05be74be495f499340b7165b6c36458",
+  "G1/answers.csv": "5cd251fd48c6e1380ee55dc6fa03b4db",
+  "G1/sure.csv": "e35189e24a6dd8dbbddd8bcda5072568"
+ },
+ "data_sha256": "b0b25a798570d840",
+ "code_sha256": "e3b0c44298fc1c14",
+ "at": "02:01:28",
+ "rule_sha256": "5ccecaa60483d03db48f1cb54b11d1e7753ca31b18cf11d0754e8118786df8f7",
+ "same_code": true,
+ "new_data": false,
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "seconds": 4.2,
+ "note": ""
+}

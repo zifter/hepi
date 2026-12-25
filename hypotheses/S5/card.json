@@ -1,0 +1,392 @@
+{
+ "id": "S5",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-25",
+ "status": "partial",
+ "verdict": "fails",
+ "evidence": {
+  "en": "Held-out",
+  "ru": "Отложенные данные"
+ },
+ "result": {
+  "en": "left face 0.627, right face 0.619",
+  "ru": "левая грань 0.627, правая 0.619"
+ },
+ "observation": {
+  "en": "A stylus was cut from reed, and its fibres can leave fine grooves on one face of a wedge. Fiorillo and Surdi saw them on one tablet with a very fine scanner.",
+  "ru": "Палочку резали из тростника, и его волокна могут оставить тонкие бороздки на одной грани клина. Фьорилло и Сурди видели их на одной табличке очень точным сканером."
+ },
+ "question": {
+  "en": "Do reed fibres of the stylus show whose tablet it is, on the 3D scans we have?",
+  "ru": "Видны ли на наших 3D-сканах волокна палочки, по которым узнаётся табличка?"
+ },
+ "hypothesis": {
+  "en": "The left faces of wedges on the front and back of one tablet share a pattern of fibres.",
+  "ru": "У левых граней клиньев на лице и обороте одной таблички общий рисунок волокон."
+ },
+ "if_true": {
+  "en": "The left face finds its own tablet better than the right face, plain clay and the shape of the wedge do.",
+  "ru": "Левая грань находит свою табличку лучше, чем правая грань, чистая глина и форма клина."
+ },
+ "if_false": {
+  "en": "The left face does no better than some control.",
+  "ru": "Левая грань не лучше хотя бы одного контроля."
+ },
+ "h0": {
+  "en": "The left face finds its own tablet no better than the right face.",
+  "ru": "Левая грань находит свою табличку не лучше правой."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Any face of a wedge is alike within one tablet, fibres or not.",
+    "ru": "Любые грани клина похожи внутри одной таблички, есть волокна или нет."
+   },
+   "how": {
+    "en": "The right face, where fibres are not expected.",
+    "ru": "Правая грань, где волокон не ждём."
+   },
+   "metric": "right"
+  },
+  {
+   "what": {
+    "en": "The size and shape of the wedges give the tablet away.",
+    "ru": "Табличку выдают размер и форма клиньев."
+   },
+   "how": {
+    "en": "Shape alone.",
+    "ru": "Одна форма."
+   },
+   "metric": "shape"
+  },
+  {
+   "what": {
+    "en": "The scanner leaves stripes.",
+    "ru": "Полосы оставил сканер."
+   },
+   "how": {
+    "en": "Plain clay next to the wedge; and again without 50 scans that have stripes: still 0.008.",
+    "ru": "Чистая глина рядом с клином; и ещё раз без 50 сканов с полосами: снова 0.008."
+   },
+   "metric": "clay"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "300 scans of HeiCuBeDa; 226 have at least 6 good wedges on both sides. Two widths of the filter were tried on 49 other scans.",
+   "ru": "300 сканов HeiCuBeDa; у 226 не меньше 6 годных клиньев на каждой стороне. Две ширины фильтра испробованы на 49 других сканах."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain_right",
+  "smallest_effect": 0.1,
+  "variants": 2,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.07 in four cases out of five. The smallest effect that matters to us is 0.1; we set it when the card was written.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.07 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.1; он назначен при составлении карточки."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain_right",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain_shape",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain_clay",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain_mirror",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain_shift",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain_right",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.1
+   }
+  ],
+  "controls": [
+   {
+    "metric": "near",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ]
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "gain_right": {
+   "label": {
+    "en": "Left face minus right face",
+    "ru": "Левая грань минус правая"
+   },
+   "value": 0.008,
+   "low": -0.04,
+   "high": 0.054,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "left_face",
+    "over": "right_face"
+   }
+  },
+  "gain_shape": {
+   "label": {
+    "en": "Left face minus size and shape of the wedge",
+    "ru": "Левая грань минус размер и форма клина"
+   },
+   "value": -0.011,
+   "low": -0.06,
+   "high": 0.036,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "left_face",
+    "over": "wedge_shape"
+   }
+  },
+  "gain_clay": {
+   "label": {
+    "en": "Left face minus plain clay next to it",
+    "ru": "Левая грань минус чистая глина рядом"
+   },
+   "value": 0.11,
+   "low": 0.058,
+   "high": 0.162,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "left_face",
+    "over": "plain_clay"
+   },
+   "from_table": true
+  },
+  "gain_mirror": {
+   "label": {
+    "en": "Left face minus its mirror image",
+    "ru": "Левая грань минус её зеркало"
+   },
+   "value": 0.197,
+   "low": 0.14,
+   "high": 0.251,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "left_face",
+    "over": "left_mirrored"
+   },
+   "from_table": true
+  },
+  "gain_shift": {
+   "label": {
+    "en": "Left face minus itself shifted by 0.16 mm",
+    "ru": "Левая грань минус она же со сдвигом 0.16 мм"
+   },
+   "value": 0.23,
+   "low": 0.168,
+   "high": 0.29,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "left_face",
+    "over": "left_shifted"
+   },
+   "from_table": true
+  },
+  "left": {
+   "label": {
+    "en": "Left face, where fibres are expected",
+    "ru": "Левая грань, где ждём волокна"
+   },
+   "value": 0.627,
+   "low": 0.593,
+   "high": 0.661,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "left_face"
+   }
+  },
+  "right": {
+   "label": {
+    "en": "Right face",
+    "ru": "Правая грань"
+   },
+   "value": 0.619,
+   "low": 0.583,
+   "high": 0.654,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "right_face"
+   }
+  },
+  "clay": {
+   "label": {
+    "en": "Plain clay",
+    "ru": "Чистая глина"
+   },
+   "value": 0.517,
+   "low": 0.48,
+   "high": 0.557,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "plain_clay"
+   }
+  },
+  "shape": {
+   "label": {
+    "en": "Size and shape of the wedge alone",
+    "ru": "Только размер и форма клина"
+   },
+   "value": 0.638,
+   "low": 0.596,
+   "high": 0.681,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "wedge_shape"
+   }
+  },
+  "near": {
+   "label": {
+    "en": "Left minus right, only strangers with close numbers",
+    "ru": "Левая минус правая, чужие только с близкими номерами"
+   },
+   "value": -0.014,
+   "low": -0.067,
+   "high": 0.041,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "left_near_numbers",
+    "over": "right_near_numbers"
+   }
+  },
+  "drawn3": {
+   "label": {
+    "en": "Test of the test: grooves of 3 µm drawn in",
+    "ru": "Проверка проверки: врисованы бороздки 3 мкм"
+   },
+   "value": 0.671,
+   "low": 0.635,
+   "high": 0.704,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "drawn_3um"
+   }
+  },
+  "drawn10": {
+   "label": {
+    "en": "The same, 10 µm",
+    "ru": "То же, 10 мкм"
+   },
+   "value": 0.794,
+   "low": 0.763,
+   "high": 0.823,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "drawn_10um"
+   }
+  },
+  "drawn30": {
+   "label": {
+    "en": "The same, 30 µm",
+    "ru": "То же, 30 мкм"
+   },
+   "value": 0.944,
+   "low": 0.93,
+   "high": 0.956,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "drawn_30um"
+   }
+  }
+ },
+ "rule_note": {
+  "en": "The conditions for success were written before the count on held-out tablets, but in private notes: from outside this cannot be checked. The condition for failure was added with this card. The first script used the wider filter unless told otherwise: without that setting it gives 0.631 and 0.624. The numbers here use the filter that the plan names.",
+  "ru": "Условия успеха записаны до счёта на отложенных табличках, но в личных заметках: снаружи это не проверить. Условие провала добавлено вместе с карточкой. Первая программа без указания брала более широкий фильтр: тогда выходит 0.631 и 0.624. Здесь числа с тем фильтром, который назван в плане."
+ },
+ "conclusion": {
+  "en": "No sign of the stylus on these scans. The left face finds its tablet as well as the right face does, and the plain shape of the wedge does it too. Fibres may still be there: a finer scan could show them.",
+  "ru": "На этих сканах палочку не видно. Левая грань находит свою табличку не лучше правой, и то же умеет простая форма клина. Сами волокна могут там быть: их мог бы показать более точный скан."
+ },
+ "weak": {
+  "en": "Grooves of 3 µm, drawn in by us, lift the score only to 0.671, so fibres that shallow would be missed. The points of the scans are too far apart for this.",
+  "ru": "Бороздки в 3 мкм, которые мы врисовали сами, поднимают оценку лишь до 0.671: такие мелкие волокна мы бы пропустили. Для этого точки скана стоят слишком редко."
+ },
+ "learned": {
+  "en": "Left alone, 0.627 would have looked like a find. The right face shows that it is not. On modern test wedges some grooves are clearly visible, so the next step is a scan with points 10–20 µm apart.",
+  "ru": "Само по себе число 0.627 выглядело бы находкой. Правая грань показывает, что это не так. На современных пробных клиньях бороздки местами видны ясно, поэтому следующий шаг: скан с точками через 10–20 мкм."
+ },
+ "look": {
+  "en": "The main number again (left face minus right face), and the same answer from the rule.",
+  "ru": "То же главное число (левая грань минус правая) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 4,
+  "download_gb": 168,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, CC BY-SA 4.0",
+   "url": "https://doi.org/10.11588/data/IE8CCN"
+  },
+  {
+   "text": "Fiorillo and Surdi 2024, the idea",
+   "url": "https://doi.org/10.3280/oa-1180-c540"
+  },
+  {
+   "text": "W3Dge, modern test wedges, CC BY 4.0",
+   "url": "https://zenodo.org/records/20608307"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "forest"
+ }
+}

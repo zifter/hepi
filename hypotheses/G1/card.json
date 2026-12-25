@@ -1,0 +1,407 @@
+{
+ "id": "G1",
+ "track": "restore",
+ "author": "zifter",
+ "first_done": "2026-12-25",
+ "status": "partial",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Held-out",
+  "ru": "Отложенные данные"
+ },
+ "result": {
+  "en": "32.2% right; the sure tenth of the answers 96.6%",
+  "ru": "верно 32.2%; среди уверенной десятой части 96.6%"
+ },
+ "observation": {
+  "en": "Many texts were copied again and again. What is broken off on one tablet often survives on another.",
+  "ru": "Многие тексты переписывали снова и снова. Что отбито на одной табличке, часто уцелело на другой."
+ },
+ "question": {
+  "en": "Can copies of a text fill a gap, and can the program tell when it is right?",
+  "ru": "Можно ли заполнить пробел по копиям текста, и знает ли программа, когда она права?"
+ },
+ "hypothesis": {
+  "en": "Copies add to what a language model knows, and answers that are called sure can be trusted.",
+  "ru": "Копии добавляют к тому, что знает языковая модель, а ответам, названным уверенными, можно верить."
+ },
+ "if_true": {
+  "en": "More hidden signs come back right with copies than without, and at least 90% of the sure answers are right.",
+  "ru": "С копиями спрятанные знаки угадываются чаще, чем без них, и среди уверенных ответов верны не меньше 90%."
+ },
+ "if_false": {
+  "en": "The language model or the closest copy does as well, or sure answers are often wrong.",
+  "ru": "Языковая модель или ближайшая копия не хуже, либо уверенные ответы часто неверны."
+ },
+ "h0": {
+  "en": "Copies do not raise the share of right answers.",
+  "ru": "Копии не повышают долю верных ответов."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The signs are easy to guess from the neighbours alone.",
+    "ru": "Знаки легко угадать по одним соседям."
+   },
+   "how": {
+    "en": "The same language model without copies, and the commonest sign after this neighbour.",
+    "ru": "Та же языковая модель без копий и самый частый знак при таком соседе."
+   },
+   "metric": "no_copies"
+  },
+  {
+   "what": {
+    "en": "The answer comes from a piece of the same tablet, or from the same tablet entered twice.",
+    "ru": "Ответ взят с куска той же таблички или с её второй записи."
+   },
+   "how": {
+    "en": "Known pieces of one tablet and near-identical records are never used as copies. With a stricter filter 0.318 instead of 0.322. Unknown pieces of the same tablet may remain.",
+    "ru": "Известные куски одной таблички и почти одинаковые записи копиями не служат. С более строгим отсевом 0.318 вместо 0.322. Неизвестные куски той же таблички могли остаться."
+   },
+   "metric": "strict"
+  },
+  {
+   "what": {
+    "en": "Stock phrases carry the result.",
+    "ru": "Результат держится на стандартных оборотах."
+   },
+   "how": {
+    "en": "Partly true: three quarters of the sure answers rest on five or more tablets. Where only one tablet supports the answer, fewer are right.",
+    "ru": "Отчасти верно: три четверти уверенных ответов держатся на пяти и более табличках. Где опора одна табличка, верных меньше."
+   },
+   "metric": "one_copy"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "21,108 hidden gaps of 1 to 10 surviving signs on 5,500 tablets, inside a line or at a real break. Signs in [ ] are never used, neither as question nor as answer.",
+   "ru": "21 108 спрятанных мест по 1–10 уцелевших знаков на 5 500 табличках, внутри строки или у настоящего излома. Знаки в [ ] не используются нигде: ни в вопросе, ни в ответе."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain_copies",
+  "smallest_effect": 0.02,
+  "variants": 1,
+  "power": {
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.01 in four cases out of five. The smallest effect that matters to us is 0.02; we set it when the card was written.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.01 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.02; он назначен при составлении карточки."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain_copies",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain_closest",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "sure_right",
+    "bound": "ci_low",
+    "op": ">=",
+    "value": 0.9
+   },
+   {
+    "metric": "sure_gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "calibration",
+    "bound": "value",
+    "op": "<=",
+    "value": 0.03
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain_copies",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.02
+   },
+   {
+    "metric": "sure_right",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.9
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "metrics": {
+  "gain_copies": {
+   "label": {
+    "en": "Gain over the same language model without copies",
+    "ru": "Прибавка к той же языковой модели без копий"
+   },
+   "value": 0.068,
+   "low": 0.063,
+   "high": 0.072,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "program",
+    "over": "no_copies"
+   }
+  },
+  "gain_closest": {
+   "label": {
+    "en": "Gain over the closest copy",
+    "ru": "Прибавка к ближайшей копии"
+   },
+   "value": 0.106,
+   "low": 0.101,
+   "high": 0.112,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "program",
+    "over": "closest_copy"
+   }
+  },
+  "sure_right": {
+   "label": {
+    "en": "Right among sure answers (stated chance 0.9 or more)",
+    "ru": "Верно среди уверенных ответов (уверенность от 0.9)"
+   },
+   "value": 0.966,
+   "low": 0.958,
+   "high": 0.973,
+   "compute": {
+    "file": "answers.csv",
+    "kind": "mean",
+    "column": "right"
+   }
+  },
+  "sure_gain": {
+   "label": {
+    "en": "Share of sure answers, minus the same without copies",
+    "ru": "Доля уверенных ответов минус то же без копий"
+   },
+   "value": 0.033,
+   "low": 0.03,
+   "high": 0.036,
+   "compute": {
+    "file": "sure.csv",
+    "kind": "mean_gain",
+    "column": "sure",
+    "over": "sure_no_copies"
+   }
+  },
+  "calibration": {
+   "label": {
+    "en": "Average gap between the stated chance and the share right",
+    "ru": "Среднее расхождение обещанной и настоящей доли верных"
+   },
+   "value": 0.008,
+   "low": null,
+   "high": null
+  },
+  "program": {
+   "label": {
+    "en": "Every hidden sign right, with copies",
+    "ru": "Все спрятанные знаки верны, с копиями"
+   },
+   "value": 0.322,
+   "low": 0.314,
+   "high": 0.33,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "program"
+   }
+  },
+  "no_copies": {
+   "label": {
+    "en": "The same, language model alone",
+    "ru": "То же, одна языковая модель"
+   },
+   "value": 0.254,
+   "low": 0.248,
+   "high": 0.261,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "no_copies"
+   }
+  },
+  "closest": {
+   "label": {
+    "en": "The same, closest copy alone",
+    "ru": "То же, одна ближайшая копия"
+   },
+   "value": 0.215,
+   "low": 0.208,
+   "high": 0.223,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "closest_copy"
+   }
+  },
+  "common": {
+   "label": {
+    "en": "The same, the commonest sign after this neighbour",
+    "ru": "То же, самый частый знак при таком соседе"
+   },
+   "value": 0.064,
+   "low": 0.061,
+   "high": 0.068,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "common_sign"
+   }
+  },
+  "sure_share": {
+   "label": {
+    "en": "Share of gaps with a sure answer",
+    "ru": "Доля пробелов с уверенным ответом"
+   },
+   "value": 0.104,
+   "low": 0.099,
+   "high": 0.109,
+   "compute": {
+    "file": "sure.csv",
+    "kind": "mean",
+    "column": "sure"
+   },
+   "shown": "10.4%"
+  },
+  "one_copy": {
+   "label": {
+    "en": "Right among sure answers that rest on one tablet",
+    "ru": "Верно среди уверенных ответов, где опора одна табличка"
+   },
+   "value": 0.921,
+   "low": 0.873,
+   "high": 0.961,
+   "compute": {
+    "file": "answers.csv",
+    "kind": "mean",
+    "column": "right",
+    "where": {
+     "support": "1"
+    }
+   }
+  },
+  "strict": {
+   "label": {
+    "en": "Every sign right, near-duplicate tablets also removed",
+    "ru": "Все знаки верны, почти одинаковые таблички тоже убраны"
+   },
+   "value": 0.318,
+   "low": 0.311,
+   "high": 0.326
+  }
+ },
+ "rule_note": {
+  "en": "The conditions for success were written before the count on held-out tablets, but in private notes: from outside this cannot be checked. The conditions for failure were added with this card.",
+  "ru": "Условия успеха записаны до счёта на отложенных табличках, но в личных заметках: снаружи это не проверить. Условия провала добавлены вместе с карточкой."
+ },
+ "conclusion": {
+  "en": "Copies help, and the program knows when it knows: it is sure about one gap in ten and then right in 96.6%. For the other nine it should stay silent. The gain is modest, and long gaps stay hard: 4 to 10 signs inside a line come back whole in 12.7%.",
+  "ru": "Копии помогают, и программа знает, когда знает: она уверена в одном пробеле из десяти и тогда права в 96.6%. В остальных девяти ей лучше молчать. Прибавка скромная, а длинные пробелы трудны: 4–10 знаков внутри строки целиком угаданы в 12.7%."
+ },
+ "weak": {
+  "en": "Tested on signs that survive; real losses may be harder. The number of lost signs was given. Editors may have read worn signs with the copies in hand, which flatters the match.",
+  "ru": "Проверено на уцелевших знаках; настоящие утраты могут быть труднее. Число утраченных знаков было известно. Издатели могли читать стёртые знаки, глядя в копии, и это завышает совпадение."
+ },
+ "learned": {
+  "en": "Ask for a stated chance, not only for an answer. Where one tablet stands behind the answer, look at the copy yourself: copies do differ.",
+  "ru": "Нужна не только догадка, но и её вероятность. Где за ответом одна табличка, смотрите копию сами: копии расходятся."
+ },
+ "look": {
+  "en": "The main number again (gain over the same language model without copies), and the same answer from the rule.",
+  "ru": "То же главное число (прибавка к той же языковой модели без копий) и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 2,
+  "download_gb": 0.3,
+  "memory_gb": 1
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The code of this test is not published yet.",
+   "ru": "Код этой проверки ещё не выложен."
+  }
+ },
+ "code": [],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  },
+  {
+   "text": "CDLI catalogue and texts",
+   "url": "https://github.com/cdli-gh/data"
+  },
+  {
+   "text": "Lazar and others 2021, filling gaps with a language model",
+   "url": "https://doi.org/10.18653/v1/2021.emnlp-main.384"
+  }
+ ],
+ "review": [],
+ "picture": {
+  "type": "forest",
+  "gap": {
+   "items": [
+    {
+     "piece": "K.2764",
+     "line": "reverse 7′",
+     "before": "ša i-na LUGAL-MEŠ-ni a-lik mah-",
+     "hidden": "ri-ia",
+     "after": " […]",
+     "answer": "ri-ia",
+     "sure": 0.98,
+     "right": true,
+     "copy": "K.4918",
+     "copy_before": "ša ina LUGAL-MEŠ a-lik mah-",
+     "copy_mark": "ri-ia",
+     "copy_after": " mim-ma šip-ru šu-a-tu₂ la i-hu-zu",
+     "tablets": 51
+    },
+    {
+     "piece": "K.5246",
+     "line": "16",
+     "before": "šar-ri za-nin-šu₂ ki-niš ",
+     "hidden": "ip",
+     "after": "-pa-lis-ma",
+     "answer": "lip",
+     "sure": 0.92,
+     "right": false,
+     "copy": "K.2451",
+     "copy_before": "šar-ra za-nin-šu₂ ki-niš ",
+     "copy_mark": "lip",
+     "copy_after": "-pa-liš-ma",
+     "tablets": 1
+    }
+   ],
+   "source": {
+    "text": "K.2764, K.4918, K.5246 and K.2451, eBL snapshot of 2023, CC BY-NC-SA 4.0",
+    "url": "https://zenodo.org/records/10018951"
+   },
+   "caption": {
+    "en": "Both answers were called sure. The first is a stock phrase. The second is wrong because the only copy has another form of the verb. We picked these two for clarity from a random draw.",
+    "ru": "Оба ответа программа назвала уверенными. Первый: стандартный оборот. Второй неверен, потому что в единственной копии другая форма глагола. Эти два выбраны для наглядности из случайной выборки."
+   }
+  }
+ }
+}

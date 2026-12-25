@@ -167,6 +167,38 @@ def in_log(m, text):
     return any(re.search(rf"(?<![\d.]){re.escape(f)}(?!\d)", text) for f in forms)
 
 
+INTERVAL = re.compile(r"([+−-]?\d*\.?\d+)(%?)(?: mm)? \[([+−-]?\d*\.?\d+); ([+−-]?\d*\.?\d+)\]")
+
+
+def wrong_intervals(c, text):
+    """Intervals in prose that belong to a number of this card but have other ends. One step in the last written digit is allowed for rounding."""
+    seen, known = {}, [x for x in c["metrics"].values() if x.get("low") is not None and x.get("high") is not None]
+    for m in INTERVAL.finditer(text):
+        raw = [m[1], m[3], m[4]]
+        step = [10.0 ** -len(x.partition(".")[2]) for x in raw]
+        want = [float(x.replace("−", "-")) for x in raw]
+        ends = [
+            [abs(k * x[z] - w) <= s * r + 1e-9 for z, w, s, r in zip(("value", "low", "high"), want, step, (0.5, 1, 1))]
+            for x in known
+            for k in [100 if m[2] or max(map(abs, want)) > 1.5 and abs(x["value"]) <= 1 else 1]
+        ]
+        for j, e in enumerate(ends):
+            if e[0]:
+                seen.setdefault(j, []).append((all(e), m[0]))
+    # the same value may also stand there for another sample, so one right interval is enough
+    right = {t for found in seen.values() for ok, t in found if ok}
+    bad = {t for found in seen.values() if not any(ok for ok, _ in found) for _, t in found} - right
+    return [f"the interval {t} is not the one in the card" for t in sorted(bad)]
+
+
+def counts(text, cards):
+    """The line with the totals at the top of HYPOTHESES.md."""
+    n = lambda v: sum(c["verdict"] == v for c in cards.values() if c["status"] != "planned")
+    say = ", ".join(f"{n(v)} {v}" for v in VERDICTS + ("closed",))
+    line = f"**Counts:** {sum(c['status'] != 'planned' for c in cards.values())} entries: {say}."
+    return [] if line in text else [f"HYPOTHESES.md: write '{line}'"]
+
+
 def problems(i, c, log=None, root=ROOT, text=None):
     """Everything wrong with one card."""
     out = []
@@ -250,6 +282,7 @@ def problems(i, c, log=None, root=ROOT, text=None):
             for k, x in m.items():
                 if x.get("value") is not None and not x.get("from_table") and not in_log(x, entry(text, i)):
                     out.append(f"metric {k}: {x.get('shown', x['value'])} is not in the entry of HYPOTHESES.md")
+            out += ["HYPOTHESES.md: " + x for x in wrong_intervals(c, entry(text, i))]
     except (KeyError, TypeError, ValueError, AttributeError) as e:
         out.append(f"card is not complete: {type(e).__name__} {e}")
     return out
@@ -306,8 +339,14 @@ def all_problems():
     text = (ROOT / "HYPOTHESES.md").read_text(encoding="utf8")
     log, cards, out = catalogue(text), load(), []
     out += [f"HYPOTHESES.md: {i} has no card" for i in log if i not in cards]
+    out += counts(text, cards)
+    notes = [(p.name, p.read_text(encoding="utf8")) for p in sorted((ROOT / "log").glob("2*.md"))]
     for i, c in cards.items():
         out += [f"hypotheses/{i}/card.json: {x}" for x in problems(i, c, log, text=text)]
+        about = [(n, t) for n, t in notes if re.search(rf"\b{i}\b", t)]
+        for n, t in about:  # older notes keep the numbers of their day
+            if n[:10] == about[-1][0][:10] and all(isinstance(x, dict) for x in c["metrics"].values()):
+                out += [f"log/{n}: {i}: {x}" for x in wrong_intervals(c, t)]
         for p in sorted((CARDS / i / "checks").glob("*.json")):
             out += [f"{p.relative_to(ROOT)}: {x}" for x in check_problems(p.name, json.loads(p.read_text(encoding="utf8")), c)]
     return out
