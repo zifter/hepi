@@ -363,6 +363,7 @@ def ordered(ids, edges):
     out, left = [], list(ids)
     while ready := [i for i in left if not any(b == i and a in left for a, b in edges)]:
         out, left = out + ready, [i for i in left if i not in ready]
+    return out
 
 
 def saw(i, c, root=ROOT):
