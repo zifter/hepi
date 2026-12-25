@@ -44,6 +44,23 @@ def ngrams(f, ns=(1, 2, 3)):
 
 def halves(ids):
     """{fragment number: "dev" or "test"}. The halves were frozen before any result was seen: a seeded coin toss per group of possibly-one-tablet.
-    splits/heldout-sha256.txt lists the held-out fragments as the first 10 hex digits of the sha256 of their numbers."""
-    test = set((ROOT / "splits" / "heldout-sha256.txt").read_text().split())
-    return {i: "test" if hashlib.sha256(i.encode()).hexdigest()[:10] in test else "dev" for i in ids}
+    splits/ lists both halves as the first 10 hex digits of the sha256 of the numbers; the held-out list also has pieces that are not in the snapshot.
+    A piece in neither list has no half until JOINS_DATA/roles.json gives it one ({number: "dev" or "test"}): it never slips into the tuning half unseen."""
+    test, dev = (set((ROOT / "splits" / f"{n}-sha256.txt").read_text().split()) for n in ("heldout", "tuning"))
+    roles = json.loads((DATA / "roles.json").read_text(encoding="utf8")) if (DATA / "roles.json").is_file() else {}
+    out, lost = {}, []
+    for i in ids:
+        h = hashlib.sha256(i.encode()).hexdigest()[:10]
+        frozen = "test" if h in test else "dev" if h in dev else None
+        given = roles.get(i)
+        if given not in (None, "dev", "test") or frozen and given and given != frozen:
+            raise ValueError(f"roles.json gives {i} the half '{given}'" + (f", but it was frozen as '{frozen}'" if frozen else ""))
+        out[i] = frozen or given
+        if not out[i]:
+            lost.append(i)
+    if lost:
+        raise ValueError(
+            f"{len(lost)} pieces, such as {lost[0]}, are not in the snapshot of 2023 and belong to no half. "
+            "To add new material use: python verify.py ID --add FOLDER --to train|test|search"
+        )
+    return out

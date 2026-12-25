@@ -63,6 +63,7 @@ class Pipeline(unittest.TestCase):
             data, work = Path(d, "data"), Path(d, "work")
             data.mkdir()
             (data / "fragments.json").write_text(json.dumps(world()))
+            (data / "roles.json").write_text(json.dumps({f["_id"]: "dev" for f in world()}))
             env = os.environ | {"JOINS_DATA": str(data), "JOINS_WORK": str(work), "OMP_NUM_THREADS": "1", "JOINS_JOBS": "1"}
             for step in (
                 "prepare.py",
@@ -127,7 +128,11 @@ class Parts(unittest.TestCase):
         lines = (SRC.parent / "splits/heldout-sha256.txt").read_text().split()
         self.assertEqual(len(lines), 12735)
         self.assertEqual(lines, sorted(set(lines)))
-        self.assertEqual(common.halves(["K.900001"]), {"K.900001": "dev"})
+        tuning = (SRC.parent / "splits/tuning-sha256.txt").read_text().split()
+        self.assertEqual((len(tuning), set(tuning) & set(lines)), (11647, set()))
+        self.assertEqual(common.halves(["K.11414"])["K.11414"] in ("dev", "test"), True)
+        with self.assertRaises(ValueError):  # a piece that is in neither list belongs to no half
+            common.halves(["K.900001"])
 
 
 if __name__ == "__main__":

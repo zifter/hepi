@@ -7,6 +7,7 @@ One folder for each question. The card is the single source for the web page, fo
 | `<ID>/card.json` | question, hypothesis, rule, numbers, conclusion, in English and Russian |
 | `<ID>/data.csv` | one row per query or pair, without numbers of fragments. The numbers of the card are counted from it |
 | `<ID>/checks/<date>-<account>.json` | one file for each time somebody counted it again. Never edited, never deleted |
+| `<ID>/checks/<date>-<account>-added-<name>-<mode>.json` | one file for each count [with new material](#new-material) |
 
 The tables come from the eBL data and are published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The tables of T13 and K6 come from TLHdig (G. Müller, D. Prechel, E. Rieken, D. Schwemer) and are published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
@@ -25,6 +26,50 @@ python verify.py --stale         # what is due for another look, and why
 - **needs data:** it needs museum photos, large downloads or names that we withhold.
 - **not portable yet:** the code or the deciding table is not published yet. A side table may be there.
 - **planned:** the rule is recorded, nothing is counted.
+
+## New material
+
+Found new pieces, joins or copies? Put them into a folder and count an old question again:
+
+```bash
+python tools/addition.py my-joins                              # is the format right? prints the md5 of every file
+python verify.py T7 --add my-joins --to test --plan            # only say what would change
+python verify.py T7 --add my-joins --to test --by your-account # say it, then count
+```
+
+| `--to` | What the new material is for | What it can show |
+| --- | --- | --- |
+| `train` | more cases to learn from; the check stays the same, row for row | does more training help? No new proof, the check was used before |
+| `test` | new tablets to test on; program and settings are frozen | an **independent check**. New and old tablets are shown apart, never as one number |
+| `search` | more pieces to search in; the program is frozen and both sides of the comparison are counted again | does the result hold in a larger collection? No new proof |
+
+The folder holds `addition.json` and at least one kind of data:
+
+```json
+{"name": "my-joins", "version": "1", "date": "2027-01-31", "licence": "CC BY 4.0",
+ "source": "Who published it, where", "url": "https://example.org",
+ "files": {"fragments.json": "<md5>", "pairs.csv": "<md5>"}}
+```
+
+- `fragments.json`: a list of pieces, each written like a record of the eBL snapshot. Remarks such as "+ K.123" are read as joins, as in the snapshot.
+- `pairs.csv`: `a,b,kind,type,sure,source`. `kind` is `join` or `copy`; `type` of a join is `contact`, `gap` or `unknown`, of a copy empty; `sure` is `yes` or `no`; `source` says who stated it. Example: `K.123,K.456,join,gap,yes,Smith 2027 p. 5`.
+- `cdli.atf` and `cdli_cat.csv`: tablets in the format of CDLI. Only I1 and G1 read them, and those two do not read `pairs.csv` for cases, only to learn which pieces are one tablet.
+
+Keep the folder outside git, for example in `data/additions/my-joins`: there `python verify.py --stale` sees it and names the cards that were not counted with it yet. If you change a file, raise the version.
+
+**What the program guards.**
+
+- A tablet never trains and tests. Pieces tied by any join, old or new, sure or not, are one tablet. If a new join ties a tuning tablet to a tablet of the check, the tuning tablet leaves the training (`train`), or the other one leaves the check, before and now (`test`, `search`).
+- A tablet counts as new only if no piece of it was in the tuning half or in the old check. Once tested, it is used up: the file keeps short checksums of the numbers, and a second test on the same pieces is not independent.
+- Old answers and old halves stay as they are. A piece that is in no half stops the program instead of slipping into the tuning half.
+- Doubles, pieces that the snapshot has already, and unclear pairs are dropped, and the program says how many and why. A record of the snapshot is never replaced.
+- The file in `checks/` is written before the numbers are known, and the program counts the runs. **Do not try several additions and keep the best:** the old check is used, so name them all.
+
+The published result never changes. The new file keeps the data, the sizes, both sides, the difference with its interval, the rule and the verdict that follows from it; `python tools/cards.py` works the verdict out again. The table of single cases stays in `work/reruns/`.
+
+**Which cards can do it:** T7, K1, I1 and G1 in all three modes, K2 for `test` (it learns nothing and searches nothing). For every other card the program says what is missing. The deciding number of I1 speaks of CDLI literary texts: only CDLI tablets can change or test it, and more training does not touch it, only how sure the program is of its answers. Neither I1 nor G1 has been tried with new material at full size yet.
+
+With data other than those named in the card, such as a sample, the run is marked as a trial and stays in `work/`.
 
 ## Add one
 

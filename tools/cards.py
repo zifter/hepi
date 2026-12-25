@@ -13,6 +13,9 @@ import hashlib, json, re, subprocess, sys
 from datetime import date
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from addition import READS, SUPPORT
+
 ROOT = Path(__file__).resolve().parent.parent
 CARDS = ROOT / "hypotheses"
 MODELS = ROOT / "tools" / "models.json"  # the newest language models we know of, kept by hand
@@ -51,8 +54,20 @@ def load(root=CARDS):
     return {k: out[k] for k in sorted(out, key=order)}
 
 
+ADDED = "added material"  # the kind of a count with new data; it stands beside the ordinary checks and never replaces one
+
+
 def checks(i, root=CARDS):
-    """Recorded reruns of one card, oldest first."""
+    """Recorded reruns of one card on the old data, oldest first."""
+    return [c for c in recorded(i, root) if c.get("kind") != ADDED]
+
+
+def reruns(i, root=CARDS):
+    """Recorded counts with added material, oldest first."""
+    return [c for c in recorded(i, root) if c.get("kind") == ADDED]
+
+
+def recorded(i, root=CARDS):
     found = [(p.stem, json.loads(p.read_text(encoding="utf8"))) for p in (root / i / "checks").glob("*.json")]
     # By name alone "zifter-2.json" would come before "zifter.json", and an old check would count as the last one.
     return [c for _, c in sorted(found, key=lambda x: (x[1]["date"], x[1].get("at", ""), len(x[0]), x[0]))]
@@ -90,8 +105,8 @@ def rule_hash(card):
     return hashlib.sha256(json.dumps(frozen, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
-def level(card, done):
-    """(level, why). Counted, never written by hand."""
+def level(card, done, more=()):
+    """(level, why). Counted, never written by hand. more: counts with added material; only new tablets under a frozen program repeat a result."""
     p, n = card.get("prereg"), card["plan"].get("variants")
     if not p:
         return "exploratory", "no public record of the rule from before the result"
@@ -103,6 +118,8 @@ def level(card, done):
         return "exploratory", f"{n} variants tried and no correction for that"
     if any(c["result"] == "match" and (c.get("new_data") or c["by"] != card["author"] and not c.get("same_code", True)) for c in done):
         return "independently repeated", "the result came out again with new data, or with someone else's own code"
+    if any(c.get("independent") and c["verdict"] == verdict(card) == "holds" and c["rule_sha256"] == rule_hash(card) for c in more):
+        return "independently repeated", "the result came out again on new tablets, with the program frozen"
     return "preregistered", "the rule was recorded before the result and has not changed"
 
 
@@ -165,6 +182,17 @@ def stale(card, i, done, today=None):
     elif today and (today - date.fromisoformat(last["date"])).days > OLD_AFTER:
         out.append(("old", {"en": f"Last checked on {last['date']}.", "ru": f"Последняя проверка {last['date']}."}, ""))
     return sorted(out, key=lambda r: REASONS.index(r[0]))
+
+
+def newer_data(i, local=(), root=CARDS):
+    """[(reason, note, link)] for added material that this card could use and has not been counted with. local: additions found on this computer."""
+    if i not in SUPPORT:
+        return []
+    key = lambda a: (a["name"], json.dumps(a["files"], sort_keys=True))
+    used = {key(r["addition"]) for r in reruns(i, root) if r["result"] == "done"}
+    there = {key(a): a for a in [*local, *(r["addition"] for p in sorted(root.glob("*/checks")) for r in reruns(p.parent.name, root))]}
+    new = [a for k, a in sorted(there.items()) if k not in used and set(READS[i]) & set(a["files"])]
+    return [("new data", {"en": f"New material: {a['name']}, version {a['version']}, of {a['date']}.", "ru": f"Новые материалы: {a['name']}, версия {a['version']}, {a['date']}."}, a.get("url", "")) for a in new]
 
 
 # ---------- is the card complete ----------
@@ -413,8 +441,49 @@ def problems(i, c, log=None, root=ROOT, text=None):
     return out
 
 
+def rerun_problems(name, c, card):
+    """Problems of one count with added material. What follows from its numbers is worked out again here."""
+    out = []
+    try:
+        if not re.fullmatch(rf"{c['date']}-{re.escape(c['by'].lower())}-added-{re.escape(c['addition']['name'])}-{c['to']}(-\d+)?\.json", name):
+            out.append("name it YYYY-MM-DD-account-added-NAME-MODE.json")
+        if date.fromisoformat(c["date"]) < date.fromisoformat(card["first_done"]):
+            out.append("older than the test itself")
+        if c["to"] not in SUPPORT.get(card["id"], ()):
+            out.append(f"{card['id']} cannot be counted with added material for {c['to']}")
+        out += [f"addition: {k} missing" for k in ("name", "version", "source", "licence", "date", "files") if not c["addition"].get(k)]
+        out += [f"empty: {k}" for k in ("base", "sizes", "dropped", "run", "rule_sha256", "commit", "code_sha256", "programs") if k not in c]
+        if not set(c["base"].values()) <= {d["md5"] for d in card["made_with"]["data"]}:
+            out.append("it was not counted from the open data that the card names")
+        if c["to"] == "test" and not (c["tested"] and isinstance(c["tested_before"], int)):
+            out.append("a test on new tablets must name what it used up")
+        if c["result"] == "started":
+            return out + ["a run without a result holds no numbers"] * ("numbers" in c)
+        if c["result"] != "done":
+            return out + ["result must be started or done"]
+        for q, m in list(c["numbers"].items()) + [("change", c["change"])]:
+            out += [f"{q}: {k}: the value is outside its interval" for k, (v, lo, hi) in m.items() if None not in (v, lo, hi) and not lo - 0.0011 <= v <= hi + 0.0011]
+        if set(c["numbers"]) != {"old_before", "old_now"} | ({"new"} if c["to"] == "test" else set()):
+            out.append("numbers of old and new tablets must stand apart")
+            return out
+        got = c["numbers"]["new" if c["to"] == "test" else "old_now"]
+        if c["verdict"] != verdict(dict(card, rule=c["rule"]), {k: [None] * 3 for k in card["metrics"]} | got):
+            out.append("the verdict does not follow from the numbers and the rule")
+        if c["rule_sha256"] == rule_hash(card) and c["rule"] != card["rule"]:
+            out.append("the rule is not the one of the card")
+        if c["independent"] != (c["to"] == "test" and got[card["plan"]["measure"]][0] is not None and not c["tested_before"]):
+            out.append("only new tablets under a frozen program are an independent check")
+        if c["to"] != "train" and c["model_md5"] and c["model_md5"]["before"] != c["model_md5"]["now"]:
+            out.append("the program was not frozen")
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
+        out.append(f"not complete: {type(e).__name__} {e}")
+    return out
+
+
 def check_problems(name, c, card):
     """Problems of one recorded rerun."""
+    if c.get("kind") == ADDED:
+        return rerun_problems(name, c, card)
     out = []
     try:
         if name != f"{c['date']}-{c['by'].lower()}.json" and not re.fullmatch(rf"{c['date']}-{re.escape(c['by'].lower())}-\d+\.json", name):
