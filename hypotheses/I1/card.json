@@ -366,6 +366,35 @@
    "cdli/cdli_cat.csv": "the CDLI catalogue: python src/fetch.py text --only cdli"
   }
  },
+ "made_with": {
+  "programs": {
+   "Python": "3.13.18",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0"
+  },
+  "programs_from": "check",
+  "data": [
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   },
+   {
+    "name": "CDLI texts",
+    "version": "August 2022",
+    "md5": "ca59106f3e6626f478cb4e1ad6c23846"
+   },
+   {
+    "name": "CDLI catalogue",
+    "version": "August 2022",
+    "md5": "4e650930b429f9127780201632ddc5aa"
+   }
+  ],
+  "seed": "in the code",
+  "hardware": null,
+  "llm": []
+ },
  "full": {
   "steps": [
    "src/prepare.py",

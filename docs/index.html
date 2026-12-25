@@ -199,7 +199,7 @@ svg text.m{fill:var(--muted)}svg text.a{fill:var(--accent);font-weight:700}
 .piece{background:var(--tint);padding:14px 16px;margin-bottom:8px;overflow-wrap:anywhere;line-height:1.6}.piece small{display:block;font-size:var(--sm);color:var(--muted)}
 .gap p+small{margin-top:10px}.gap .slot{color:var(--accent)}
 .piece s{text-decoration:none;color:var(--muted)}.piece strong{font-weight:650}
-.hw{overflow-x:auto}.hist2{width:100%;border-collapse:collapse;font-size:var(--sm)}.hist2 th,.hist2 td{text-align:left;padding:8px 18px 8px 0;border-top:1px solid var(--line);vertical-align:top}.hist2 th{color:var(--muted);font-weight:600;border:0}
+.need th{white-space:nowrap}.need td{overflow-wrap:anywhere}.hw{overflow-x:auto}.hist2{width:100%;border-collapse:collapse;font-size:var(--sm)}.hist2 th,.hist2 td{text-align:left;padding:8px 18px 8px 0;border-top:1px solid var(--line);vertical-align:top}.hist2 th{color:var(--muted);font-weight:600;border:0}
 footer{margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line);padding:36px var(--pad) 56px}
 footer p+p{margin-top:12px}
 
@@ -500,12 +500,14 @@ function drawTracks(){$('#tracklist').innerHTML=TRACKS.map(k=>`<li class="${k.st
 /* ---------- hypotheses, from cards.js and cards/ ---------- */
 const V={holds:['Holds','Подтверждено'],fails:['Fails','Не подтвердилось'],'not proven':['Not proven','Не доказано'],closed:['Closed','Закрыто']};
 const S={runs:['Runs from open data','Считается из открытых данных'],partial:['Last step only','Только последний шаг'],'needs data':['Needs data we cannot share','Нужны данные, которые нельзя выложить'],'not portable yet':['Not published yet','Ещё не выложено'],planned:['Planned','Задумано']};
-const DUE={changed:['data, code or rule changed','изменились данные, код или правило'],mismatch:['last check did not match','последняя проверка не совпала'],'old text':['counted before an error was corrected','посчитано до исправления ошибки'],trap:['touched by a known trap','задета известной ловушкой'],'weak test':['test may be too weak','проверка могла быть слишком слабой'],'new data':['new data or method','новые данные или метод'],never:['never rechecked','не перепроверялась'],old:['checked long ago','давно не проверяли']};
+const DUE={changed:['data, code or rule changed','изменились данные, код или правило'],mismatch:['last check did not match','последняя проверка не совпала'],'old text':['counted before an error was corrected','посчитано до исправления ошибки'],trap:['touched by a known trap','задета известной ловушкой'],'weak test':['test may be too weak','проверка могла быть слишком слабой'],'new data':['new data or method','новые данные или метод'],'old model':['a newer language model exists','есть новее языковая модель'],'no version':['model version not recorded','версия модели не записана'],never:['never rechecked','не перепроверялась'],old:['checked long ago','давно не проверяли']};
 const TOPIC={I:['naming the text','название текста'],G:['filling gaps','заполнение пробелов'],T:['text','текст'],R:['reading photos','чтение фото'],H:['handwriting','почерк'],C:['clay','глина'],S:['shape and 3D','форма и 3D'],K:['copies','копии'],P:['checked pairs','проверенные пары']};
 const TRACK={joins:0,identify:1,restore:2,reassemble:3,undeciphered:4};
-const RES={match:['matches','совпало'],mismatch:['does not match','не совпало'],partial:['matches in part','совпало частично']};
+const RES={match:['matches','совпало'],mismatch:['does not match','не совпало'],partial:['matches in part','совпало частично'],'other model':['another model, a new test','другая модель, новый опыт']};
+const LLM={2:['Used','Использована'],1:['Not recorded who read','Не записано, кто читал'],0:['Not used','Не использована']};
+const TAG={2:['Language model','Языковая модель'],1:['Language model: not recorded','Языковая модель: не записано'],0:['','']};
 const LV={exploratory:['Exploratory','Разведка'],preregistered:['Rule recorded in advance','Правило записано заранее'],'independently repeated':['Independently repeated','Независимо повторено']};
-const flt={topic:'',verdict:'',status:'',due:'',sort:'id'},opened=new Set();
+const flt={topic:'',verdict:'',status:'',llm:'',due:'',sort:'id'},opened=new Set();
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const te=p=>esc(t(p)),num=(v,d=3)=>v==null?'':(Number.isInteger(v)?v+'':v.toFixed(d)).replace('-','−');
 const days=d=>Math.max(0,Math.floor((Date.now()-Date.parse(d+'T00:00:00Z'))/864e5));
@@ -521,18 +523,19 @@ function drawFilters(){const topics=[...new Set(HYP.map(h=>h.track+'.'+h.id[0]))
  ['topic',['Track and topic','Направление и тема'],[all,...topics.map(x=>{const [a,b]=x.split('.');return [x,`${t(TRACKS[TRACK[a]].n)}: ${t(TOPIC[b]||[b,b])}`]})]],
  ['verdict',['Verdict','Вывод'],[all,...count('verdict',V,(h,v)=>h.verdict===v)]],
  ['status',['Can you check it?','Можно ли проверить?'],[all,...count('status',S,(h,v)=>h.status===v)]],
+ ['llm',['Language model','Языковая модель'],[all,...count('llm',LLM,(h,v)=>h.llm===+v)]],
  ['due',['Time to look again','Пора пересмотреть'],[all,['any',`${t(['Any reason','Любая причина'])} (${HYP.filter(h=>due(h).length).length})`],...count('due',DUE,(h,v)=>due(h).some(d=>d[0]===v))]],
  ['sort',['Order','Порядок'],[['id',t(['By number','По номеру'])],['age',t(['Longest unchecked first','Сначала давно не проверенные'])],['due',t(['Most urgent to review first','Сначала самые срочные'])]]]
  ].map(([k,l,o])=>`<label>${t(l)}<select name="${k}">${opt(k,o)}</select></label>`).join('');
  $('#filters').onchange=e=>{flt[e.target.name]=e.target.value;drawHyp()};$('#filters').onsubmit=e=>e.preventDefault()}
 
-const shown=h=>(!flt.topic||flt.topic===h.track+'.'+h.id[0])&&(!flt.verdict||h.verdict===flt.verdict)&&(!flt.status||h.status===flt.status)&&(!flt.due||(flt.due==='any'?due(h).length:due(h).some(d=>d[0]===flt.due)));
+const shown=h=>(!flt.topic||flt.topic===h.track+'.'+h.id[0])&&(!flt.verdict||h.verdict===flt.verdict)&&(!flt.status||h.status===flt.status)&&(!flt.llm||h.llm===+flt.llm)&&(!flt.due||(flt.due==='any'?due(h).length:due(h).some(d=>d[0]===flt.due)));
 function drawHyp(){const on=HYP.filter(shown),rank=Object.keys(DUE),r=h=>{const d=due(h)[0];return d?rank.indexOf(d[0]):99};
  if(flt.sort==='age')on.sort((a,b)=>(lastOf(a)?Date.parse(lastOf(a)[0]):0)-(lastOf(b)?Date.parse(lastOf(b)[0]):0));
  if(flt.sort==='due')on.sort((a,b)=>r(a)-r(b));
  $('#hcount').textContent=t([`Showing ${on.length} of ${HYP.length}`,`Показано ${on.length} из ${HYP.length}`]);
  $('#cards').innerHTML=on.map(h=>{const c=lastOf(h),d=due(h)[0],o=opened.has(h.id);
-  return `<li id="${h.id}"><h3><button aria-expanded="${o}" aria-controls="b${h.id}" data-id="${h.id}"><span class="id">${h.id}</span><span class="q">${te(h.question)}</span><span>${te(h.result)}</span><span class="v">${t(V[h.verdict])}</span><span class="sm">${c?`${ago(c[0])}, ${t(RES[c[2]])}`:t(DUE.never)}${d&&d[0]!=='never'?`<br>${t(['Review','Пересмотреть'])}: ${t(DUE[d[0]])}`:''}</span></button></h3><div id="b${h.id}"${o?'':' hidden'}>${o&&FULL[h.id]?body(FULL[h.id]):''}</div></li>`}).join('')}
+  return `<li id="${h.id}"><h3><button aria-expanded="${o}" aria-controls="b${h.id}" data-id="${h.id}"><span class="id">${h.id}</span><span class="q">${te(h.question)}</span><span>${te(h.result)}</span><span class="v">${t(V[h.verdict])}</span><span class="sm">${c?`${ago(c[0])}, ${t(RES[c[2]])}`:t(DUE.never)}${d&&d[0]!=='never'?`<br>${t(['Review','Пересмотреть'])}: ${t(DUE[d[0]])}`:''}${h.llm?`<br>${t(TAG[h.llm])}`:''}</span></button></h3><div id="b${h.id}"${o?'':' hidden'}>${o&&FULL[h.id]?body(FULL[h.id]):''}</div></li>`}).join('')}
 const FULL={},asked={};
 function CARD(h){FULL[h.id]=h}
 const fetchCard=id=>asked[id]||(asked[id]=new Promise(ok=>{const s=document.createElement('script');s.src=`cards/${id}.js`;s.onload=ok;s.onerror=()=>{delete asked[id];s.remove();ok()};document.head.append(s)}));
@@ -547,7 +550,7 @@ $('#cards').addEventListener('click',e=>{const k=e.target.closest('[data-id]'),c
   const old=()=>{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove();c.focus();ok()};
   navigator.clipboard?navigator.clipboard.writeText(s).then(ok,old):old()}});
 function fromHash(){const id=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(!HYP.some(h=>h.id===id))return;
- if(!document.getElementById(id)){flt.topic=flt.verdict=flt.status=flt.due='';drawFilters();drawHyp()}
+ if(!document.getElementById(id)){flt.topic=flt.verdict=flt.status=flt.llm=flt.due='';drawFilters();drawHyp()}
  const ready=toggle(id,true),show=()=>ready.then(()=>{document.getElementById(id).scrollIntoView({block:'start'});document.querySelector(`[data-id="${id}"]`).focus({preventScroll:true})});
  document.readyState==='complete'?show():addEventListener('load',show,{once:true})}
 
@@ -571,8 +574,24 @@ function figure(h){const p=h.picture,d={curve,dist,words}[p&&p.type];
 
 function cond(h,c){const m=h.metrics.find(x=>x[0]===c[0]),b={value:['',''],ci_low:['lower end of the interval of ','нижняя граница интервала: '],ci_high:['upper end of the interval of ','верхняя граница интервала: ']}[c[1]];
  return `${t(b)}${t(['“','«'])}${te(m[1])}${t(['”','»'])} ${esc({'>=':'≥','<=':'≤'}[c[2]]||c[2])} ${c[3]}: <strong>${t(c[4]==null?['not measured','не измерено']:c[4]?['yes','да']:['no','нет'])}</strong>`}
-function body(h){const n=h.needs,B={s:['script','программа'],p:['person','человек'],b:['script and person','программа и человек']};
- const need=[t([`data level ${n.tier}`,`уровень данных ${n.tier}`]),n.download_gb?t([`${n.download_gb<1?Math.round(n.download_gb*1000)+' MB':n.download_gb+' GB'} to download`,`скачать ${n.download_gb<1?Math.round(n.download_gb*1000)+' МБ':n.download_gb+' ГБ'}`]):'',h.status==='runs'?t([`${n.memory_gb} GB of memory, about ${n.minutes} min`,`${n.memory_gb} ГБ памяти, около ${n.minutes} мин`]):'',n.gpu?t(['a graphics card','видеокарта']):'',n.tokens?esc(t(n.tokens.split(' || '))):''].filter(Boolean).join(', ');
+const rec=x=>x==='not recorded'?t(['not recorded','не записано']):x==='not published'?t(['not published','не выложено']):x==='none'||x==='no'?t(['none','нет']):x==='in the code'?t(['fixed in the code','задано в коде']):esc(x);
+/* what somebody needs who wants to count it again */
+function needed(h,cmds){const n=h.needs,w=h.made,gb=x=>x<1?`${Math.round(x*1000)} ${t(['MB','МБ'])}`:`${x} ${t(['GB','ГБ'])}`,row=(l,x)=>x?`<tr><th scope="row">${t(l)}</th><td>${x}</td></tr>`:'';
+ const runs=h.status==='runs',by={check:'','working copy':t(['Installed in our working copy at that time; not written down with the run.','Стояли тогда в нашей рабочей копии; вместе с опытом не записаны.']),'not recorded':''}[w.by];
+ const llm=w.llm.map(m=>{const f=[[['Model','Модель'],m.model+(m.asked_as!=='not recorded'&&m.asked_as!==m.model&&m.model==='not recorded'?'|'+m.asked_as:'')],[['Effort','Усилия'],m.effort],[['Program','Программа'],m.program==='not recorded'?m.program:m.program+'|v|'+m.program_version],[['Prompt','Задание'],m.prompt],[['Prompt sha256','Отпечаток задания'],m.prompt_sha256],[['Tools','Инструменты'],m.tools],[['Calls','Вызовов'],m.calls],[['Date','Дата'],m.date],[['Another model answered','Отвечала запасная модель'],m.fallback]];
+  const val=x=>{x=String(x);if(x.includes('|v|')){const [a,b]=x.split('|v|');return `${esc(a)}, ${b==='not recorded'?t(['version not recorded','версия не записана']):t(['version','версия'])+' '+esc(b)}`}if(x.includes('|'))return `${t(['not recorded, asked for as','не записана, запрошена как'])} ${esc(x.split('|')[1])}`;return rec(x)};
+  return `<p><b>${te(m.role).replace(/^./,c=>c.toUpperCase())}.</b> ${m.note?te(m.note):''}<br>${f.map(([l,x])=>`${t(l)}: ${val(x)}`).join('. ')}.</p>`}).join('');
+ return `<h4 style="margin-top:28px">${t(['What you need to count it again','Что нужно для пересчёта'])}</h4><div class="hw"><table class="hist2 need"><tbody>${
+  row(['Data','Данные'],w.data.map(d=>`${esc(d[0])}<br><span class="sm">${t(['version','версия'])}: ${rec(d[1])}; md5: ${rec(d[2])}</span>`).join('<br>'))
+ +row(['Size','Объём'],n.download_gb?`${gb(n.download_gb)}, ${t(['data level','уровень данных'])} ${n.tier}`:t(['nothing to download for the last step','для последнего шага скачивать нечего']))
+ +row(['Memory','Память'],runs?gb(n.memory_gb):t(['not measured for the whole test','для всего опыта не измерено']))
+ +row(['Time','Время'],runs?t([`about ${n.minutes} min`,`около ${n.minutes} мин`]):t(['not measured for the whole test','для всего опыта не измерено']))
+ +row(['Programs','Программы'],Object.entries(w.programs).map(([k,v])=>`${esc(k)} ${rec(v)}`).join(', ')+(by?`<br><span class="sm">${by}</span>`:''))
+ +row(['Hardware','Железо'],[n.gpu?t(['a graphics card','видеокарта']):'',w.hardware?te(w.hardware):''].filter(Boolean).join('. '))
+ +row(['Random seed','Зерно'],rec(w.seed))
+ +row(['Language model','Языковая модель'],llm||t(['none took part','не участвовала']))
+ +row(['Command','Команда'],cmds.length?`<code>${cmds[cmds.length-1]}</code>`:t(['none yet','пока нет']))}</tbody></table></div><p>${n.tokens?esc(t(n.tokens.split(' || ')))+'. ':''}${te(h.full_note)}</p>`}
+function body(h){const B={s:['script','программа'],p:['person','человек'],b:['script and person','программа и человек']};
  const cmds=h.status==='runs'?[`python verify.py ${h.id}`,`python verify.py ${h.id} --full`]:h.metrics.some(m=>m[5]==='script')?[`python verify.py ${h.id}`]:[];
  const rl=(k,l,r=h.rule)=>r[k].length?`<p><b>${t(l)}</b><br>${r[k].map(c=>cond(h,c)).join('<br>')}</p>`:'';
  const script=h.metrics.filter(m=>m[5]==='script').length;
@@ -592,12 +611,12 @@ function body(h){const n=h.needs,B={s:['script','программа'],p:['person
  return `<div class="card"><section>${figure(h)||`<h4>${t(['No picture','Без рисунка'])}</h4><p>${t(['The numbers of single pairs cannot be shown here.','Числа по отдельным парам показать нельзя.'])}</p>`}</section>
  <section><h4>${t(['Check it yourself','Проверить самому'])}</h4><p>${t(S[h.status])}. ${t(({runs:['Everything can be counted again on your computer.','Всё можно посчитать заново на своём компьютере.'],partial:['The saved table gives the numbers and intervals again. The way from the raw data to the table is not published yet.','Из сохранённой таблицы снова получаются числа и интервалы. Путь от исходных данных до таблицы ещё не выложен.']})[h.status]||'')}</p>
  ${cmds.length?`<div class="cmd">${cmds.map(c=>`<div><code>${c}</code><button type="button" data-copy="${c}">${t(['Copy','Копировать'])}</button></div>`).join('')}</div>${cmds[1]?`<p class="sm">${t(['The first command counts from the saved table in seconds. The second repeats the whole test.','Первая команда считает по сохранённой таблице за секунды. Вторая повторяет весь опыт.'])}</p>`:''}`:''}
- <p><b>${t(['Needed for the whole test:','Нужно для всего опыта:'])}</b> ${need}. ${te(h.full_note)}</p>
+ ${needed(h,cmds)}
  <p><b>${t(['What you should see:','Что должно получиться:'])}</b> ${te(h.look)}</p>
  <h4 style="margin-top:28px">${t(['Weak point','Слабое место'])}</h4><p>${te(h.weak)}</p>
  ${due(h).length?`<h4 style="margin-top:28px">${t(['Time to look again','Пора пересмотреть'])}</h4>${due(h).map(d=>`<p>${te(d[1])}${d[2]?` <a href="${d[2].startsWith('http')?d[2]:H+d[2]}">${t(['Details','Подробнее'])}</a>`:''}</p>`).join('')}`:''}</section>
  <section class="wide"><h4>${t(['The reasoning, step by step','Ход рассуждения по шагам'])}</h4><ol class="chain">${steps.map(([l,x,b])=>`<li><b>${t(l)}</b><div>${x}</div><span class="by${b==='s'?' s':''}">${t(B[b])}</span></li>`).join('')}</ol><p class="sm">${t(['On the right: who can check this step.','Справа: кто может проверить этот шаг.'])}</p></section>
- <section><h4>${t(['History of checks','История проверок'])}</h4><p>${t(['First done','Опыт сделан'])} ${h.first}.</p>${h.checks.length?`<div class="hw"><table class="hist2"><thead><tr><th>${t(['Date','Дата'])}</th><th>${t(['Who','Кто'])}</th><th>${t(['Outcome','Итог'])}</th><th>${t(['What','Что'])}</th></tr></thead><tbody>${[...h.checks].reverse().map(c=>`<tr><td>${c[0]}</td><td>${esc(c[1])}</td><td>${t(RES[c[2]])}</td><td>${t(c[3]==='full'?['whole test','весь опыт']:['saved table','сохранённая таблица'])}, ${t(c[5]?['new data','новые данные']:c[6]?['same code','тот же код']:['own code','свой код'])}</td></tr>`).join('')}</tbody></table></div>`:`<p>${t(['Not rechecked since then.','С тех пор не перепроверялась.'])}</p>`}</section>
+ <section><h4>${t(['History of checks','История проверок'])}</h4><p>${t(['First done','Опыт сделан'])} ${h.first}.</p>${h.checks.length?`<div class="hw"><table class="hist2"><thead><tr><th>${t(['Date','Дата'])}</th><th>${t(['Who','Кто'])}</th><th>${t(['Outcome','Итог'])}</th><th>${t(['What','Что'])}</th></tr></thead><tbody>${[...h.checks].reverse().map(c=>`<tr><td>${c[0]}</td><td>${esc(c[1])}</td><td>${t(RES[c[2]])}</td><td>${t(c[3]==='answers'?['new answers','новые ответы']:c[3]==='full'?['whole test','весь опыт']:['saved table','сохранённая таблица'])}, ${c[7]?esc(c[7])+', ':''}${t(c[5]?['new data','новые данные']:c[6]?['same code','тот же код']:['own code','свой код'])}</td></tr>`).join('')}</tbody></table></div>`:`<p>${t(['Not rechecked since then.','С тех пор не перепроверялась.'])}</p>`}</section>
  <section><h4>${t(['Sources','Источники'])}</h4>${h.sources.map(s=>`<p><a href="${s[1]}">${esc(s[0])}</a></p>`).join('')}<p><a href="${H+h.id.toLowerCase()}">${t(['Full entry in HYPOTHESES.md','Полная запись в HYPOTHESES.md'])}</a>${t([' ',' (на английском) '])}<br><a href="https://github.com/zifter/hepi/tree/main/hypotheses/${h.id}">${t(['Card, table and checks','Карточка, таблица и проверки'])}</a></p></section></div>`}
 
 /* ---------- start ---------- */

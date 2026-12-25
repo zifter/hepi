@@ -156,6 +156,55 @@
   "download_gb": 14,
   "memory_gb": 1
  },
+ "made_with": {
+  "programs": {
+   "Python": "3.13",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0",
+   "opencv": "5.1.0.95",
+   "pillow": "13.0.0",
+   "scikit-image": "0.26.0",
+   "timm": "1.0.32",
+   "torch": "2.16.0"
+  },
+  "programs_from": "working copy",
+  "data": [
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   },
+   {
+    "name": "Tablet photos from the eBL site",
+    "version": "not recorded",
+    "md5": "not recorded"
+   }
+  ],
+  "seed": "not recorded",
+  "hardware": null,
+  "llm": [
+   {
+    "role": "judge",
+    "used": "not recorded",
+    "model": "not recorded",
+    "asked_as": "not recorded",
+    "effort": "not recorded",
+    "program": "not recorded",
+    "program_version": "not recorded",
+    "prompt": "not recorded",
+    "prompt_sha256": "not recorded",
+    "tools": "not recorded",
+    "calls": "not recorded",
+    "date": "2026-12-24",
+    "fallback": "not recorded",
+    "note": {
+     "en": "Eight dossiers were summed up as for, against or undecided. The notes do not say who read them, a person or a model.",
+     "ru": "По восьми досье сделан вывод: за, против или не решает. Кто читал, человек или модель, в записях не сказано."
+    }
+   }
+  ]
+ },
  "full": {
   "steps": [],
   "note": {

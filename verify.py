@@ -3,6 +3,8 @@
   python verify.py T7            recount the numbers of T7 from its saved table and apply its rule (seconds, no download)
   python verify.py T7 --full     do the whole test again from the open data (says first what is missing and how long it takes)
   python verify.py T7 --record   also save the outcome in hypotheses/T7/checks/ for a pull request
+  python verify.py T1 --answers my.csv --model NAME --effort LEVEL --program "NAME VERSION"
+                                 count answers you got yourself from a language model, in a table like the saved one; add --record to save the outcome
   python verify.py --list        all questions, and what can be checked where
   python verify.py --stale       what is due for another look, and why
   python verify.py --all         recount every saved table
@@ -10,7 +12,7 @@
 A report is written to work/verify/<ID>.md; paste it into a pull request of the kind "reproduction". Nothing is downloaded and no website is contacted.
 Repeating a held-out number is fine. Using it to choose a method is not."""
 
-import argparse, csv, hashlib, importlib.util, json, os, platform, subprocess, sys, time
+import argparse, csv, hashlib, importlib.metadata, importlib.util, json, os, platform, subprocess, sys, time
 from datetime import date, datetime
 from pathlib import Path
 
@@ -28,7 +30,7 @@ DATA = Path(os.environ.get("JOINS_DATA") or ROOT / "data").expanduser()
 WORK = Path(os.environ.get("JOINS_WORK") or ROOT / "work").expanduser()
 SNAPSHOT = "fragments.json"
 DRAWS = 2000  # resamples for an interval
-SAY = dict(match="matches", mismatch="DOES NOT MATCH", partial="matches as far as it can be counted here", none="cannot be checked here")
+SAY = dict({"other model": "a new test with another model, not a repeat"}, match="matches", mismatch="DOES NOT MATCH", partial="matches as far as it can be counted here", none="cannot be checked here")
 
 
 # ---------- counting: every measure a card can ask for ----------
@@ -209,27 +211,35 @@ def rule_text(c, card, got):
     return f"{ {True: 'yes', False: 'no', None: 'not measured'}[C.holds(c, got)]:12} {b}{m} {c['op']} {c['value']}"
 
 
-def check(i, card, full=False):
-    """Counts, compares, applies the rule. Returns a dict for the report."""
+def same_model(card, llm):
+    """Is it the model, with the effort, that the card names? If the card does not know, nobody can tell: then it is a new test."""
+    return any(m["model"] == llm["model"] and m["effort"] == llm["effort"] for m in card["made_with"]["llm"])
+
+
+def check(i, card, full=False, answers=None, llm=None):
+    """Counts, compares, applies the rule. Returns a dict for the report. `answers` is a table that replaces data.csv."""
     t = time.time()
     if full:
         run_steps(card)
     got, md5 = {}, {}
     for k, m in card["metrics"].items():
         if m.get("compute"):
-            p = where(i, m["compute"]["file"], full)
+            own = answers and m["compute"]["file"] == "data.csv"
+            p = Path(answers) if own else where(i, m["compute"]["file"], full)
             if p.is_file():
                 got[k] = [None if v is None else round(v, 3) for v in count(m["compute"], p)]
-                md5[p.name if full else str(p.relative_to(C.CARDS))] = hashlib.md5(p.read_bytes()).hexdigest()
+                md5[p.name if full or own else str(p.relative_to(C.CARDS))] = hashlib.md5(p.read_bytes()).hexdigest()
     if full:
         md5 = {SNAPSHOT: hashlib.md5((DATA / SNAPSHOT).read_bytes()).hexdigest()}
     how = compare(card, got, full)
     known = {k: got.get(k, v) for k, v in C.numbers(card).items()}
     result = "none" if not got else "mismatch" if "mismatch" in how.values() else "partial" if "quoted" in how.values() else "match"
+    if llm and result != "none" and not same_model(card, llm):
+        result = "other model"
     return dict(got=got, how=how, md5=md5, verdict=C.verdict(card, known), known=known, result=result, seconds=round(time.time() - t, 1))
 
 
-def report(i, card, r, full):
+def report(i, card, r, full, answers=None):
     L = [f"{i}. {card['question']['en']}", f"  Hypothesis: {card['hypothesis']['en']}", ""]
     for k, m in card["metrics"].items():
         was = fmt(C.numbers(card)[k])
@@ -242,7 +252,7 @@ def report(i, card, r, full):
         s = card["second_rule"]
         L += ["", f"  A second rule. {s['note']['en']}"] + ["    " + rule_text(c, card, r["known"]) for part in ("success", "controls", "failure") for c in s[part]]
         L += [f"  Verdict by the second rule: {C.verdict(dict(card, rule=s), r['known'])}. It does not replace the first.", ""]
-    L.append(f"  Evidence: {C.level(card, C.checks(i))[0]}. {STATUS_NOTE(card, full)}")
+    L.append(f"  Evidence: {C.level(card, C.checks(i))[0]}. {STATUS_NOTE(card, full) if not answers else 'Counted from answers of your own.'}")
     L.append(f"  RESULT: {SAY[r['result']]}")
     return "\n".join(L)
 
@@ -261,7 +271,18 @@ def needs(card):
     )
 
 
-def record(i, card, r, full, by):
+def versions(card, full):
+    """The packages that counted: all that the card names for a full run, numpy for a table."""
+    out = {"Python": platform.python_version()}
+    for name in [k for k in card["made_with"]["programs"] if k != "Python"] if full else ["numpy"]:
+        try:
+            out[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            out[name] = "not installed under this name"
+    return out
+
+
+def record(i, card, r, full, by, llm=None):
     head = C.git("rev-parse", "HEAD")
     dirty = C.git("status", "--porcelain", "--", "src", "verify.py", "tools/cards.py", f"hypotheses/{i}/card.json", f"hypotheses/{i}/data.csv")
     data, code = C.files(card, i)
@@ -269,7 +290,7 @@ def record(i, card, r, full, by):
         date=str(date.today()),
         by=by,
         result=r["result"],
-        scope="full" if full else "table",
+        scope="answers" if llm else "full" if full else "table",
         verdict=r["verdict"],
         numbers=r["got"],
         commit=(head or "unknown").strip() + (" with local changes" if dirty else ""),
@@ -282,6 +303,8 @@ def record(i, card, r, full, by):
         new_data=False,
         python=platform.python_version(),
         numpy=np.__version__,
+        programs=versions(card, full),
+        **({"llm": llm} if llm else {}),
         seconds=r["seconds"],
         note="",
     )
@@ -306,7 +329,20 @@ def main():
     for f in ("list", "stale", "all", "full", "record"):
         a.add_argument("--" + f, action="store_true")
     a.add_argument("--by", help="your GitHub account, for --record")
+    a.add_argument("--answers", metavar="CSV", help="your own answers of a language model, a table with the columns of data.csv")
+    for f in ("model", "effort", "program"):
+        a.add_argument("--" + f, help="of the language model, with --answers")
     a = a.parse_args()
+    llm = None
+    if a.answers or a.model or a.effort or a.program:
+        if not (a.answers and a.model and a.effort and a.program) or len(a.ids) != 1 or a.full or a.all:
+            sys.exit("--answers, --model, --effort and --program go together, for one ID and without --full")
+        name, _, version = a.program.rpartition(" ")
+        if not name:
+            sys.exit('--program needs a name and a version, for example "Claude Code 1.2.3"')
+        if not Path(a.answers).is_file():
+            sys.exit(f"No file {a.answers}")
+        llm = dict(model=a.model, effort=a.effort, program=name, program_version=version)
     cards = C.load()
     if a.list:
         for s, text in C.STATUS.items():
@@ -340,11 +376,13 @@ def main():
             print(f"{i} in full needs: {needs(card)}.")
             if lack := missing(card):
                 sys.exit("Cannot be checked here yet. Missing:\n  " + "\n  ".join(lack))
-        r = check(i, card, a.full)
+        if llm and not card["made_with"]["llm"]:
+            sys.exit(f"No language model took part in {i}")
+        r = check(i, card, a.full, a.answers, llm)
         if r["result"] == "none":
             print(f"{i}. {card['question']['en']}\n  RESULT: {SAY['none']} ({C.STATUS[card['status']]}).\n  It needs: {needs(card)}. {card['full']['note']['en']}\n")
             continue
-        text = report(i, card, r, a.full)
+        text = report(i, card, r, a.full, a.answers)
         if a.all:
             print(f"{i:4} {r['result']:9} verdict by the rule: {r['verdict']:11} written: {card['verdict']}")
         else:
@@ -354,7 +392,7 @@ def main():
         v = f"Python {platform.python_version()}, numpy {np.__version__}, {platform.system()} {platform.machine()}, {r['seconds']} s, commit {(C.git('rev-parse', '--short', 'HEAD') or '?').strip()}"
         (out / f"{i}.md").write_text(f"```text\npython verify.py {i}{' --full' * a.full}\n\n{text}\n\n{v}\n" + "\n".join(f"md5 {m}  {f}" for f, m in r["md5"].items()) + "\n```\n", encoding="utf8")
         if a.record:
-            record(i, card, r, a.full, by)
+            record(i, card, r, a.full, by, llm)
         if not a.all and not a.record:
             print(f"  report: {os.path.relpath(out / (i + '.md'))}")
         known = a.all and (C.checks(i) or [{}])[-1].get("result") == "mismatch"  # recorded, waiting for review

@@ -1,8 +1,9 @@
 """T1: an agent reorders the same top 50. Numbers are hidden, order is shuffled, scholars' remarks are removed, no tools.
 
-Usage: agent.py <dev|test> <number of queries> <model>. Needs the `claude` command line tool; every query costs tokens."""
+Usage: agent.py <dev|test> <number of queries> <model> <effort>. Needs the `claude` command line tool; every query costs tokens.
+Every saved answer names the model that really answered, the effort, the version of the tool and the checksum of the prompt."""
 
-import json, random, re, subprocess, sys, tempfile, time
+import functools, hashlib, json, random, re, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from common import JOBS, RESULTS, WORK, clean_atf, load
 
@@ -51,8 +52,18 @@ def sample(split, n):
     return out[:n]
 
 
-def run(r, model):
-    path = RAW / f"{model}-{re.sub(r'[^A-Za-z0-9.-]', '_', r['q'])}.json"
+@functools.cache
+def cli():
+    return subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip()
+
+
+def made_with(model, effort, text):
+    """Without this nobody can tell later whether a test has to be repeated."""
+    return dict(asked_as=model, effort=effort, program_version=cli(), prompt_sha256=hashlib.sha256((SYSTEM + "\n" + text).encode()).hexdigest()[:16])
+
+
+def run(r, model, effort):
+    path = RAW / f"{model}-{effort}-{re.sub(r'[^A-Za-z0-9.-]', '_', r['q'])}.json"
     if path.exists():
         return json.load(open(path))
     order = r["cands"][:]
@@ -66,6 +77,8 @@ def run(r, model):
                 "-p",
                 "--model",
                 model,
+                "--effort",
+                effort,
                 "--restricted",
                 "--tools",
                 "",
@@ -98,16 +111,19 @@ def run(r, model):
         sec=round(time.time() - t0),
         usage=o.get("usage"),
         models=list(o.get("modelUsage", {})),
+        **made_with(model, effort, ASK),
     )
     json.dump(res, open(path, "w"), ensure_ascii=False)
     return res
 
 
 if __name__ == "__main__":
-    split, n, model = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+    if len(sys.argv) != 5:
+        sys.exit(__doc__)
+    split, n, model, effort = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
     rows = sample(split, n)
     with ThreadPoolExecutor(JOBS) as ex:
-        rs = list(ex.map(lambda r: run(r, model), rows))
+        rs = list(ex.map(lambda r: run(r, model, effort), rows))
     for r in rs:
         if "error" in r:
             print("ERROR", r)

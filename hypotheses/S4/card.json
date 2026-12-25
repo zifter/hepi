@@ -137,6 +137,32 @@
   "download_gb": 14,
   "memory_gb": 1
  },
+ "made_with": {
+  "programs": {
+   "Python": "3.13",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "opencv": "5.1.0.95",
+   "pillow": "13.0.0",
+   "scikit-image": "0.26.0"
+  },
+  "programs_from": "working copy",
+  "data": [
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   },
+   {
+    "name": "Tablet photos from the eBL site",
+    "version": "not recorded",
+    "md5": "not recorded"
+   }
+  ],
+  "seed": "not recorded",
+  "hardware": null,
+  "llm": []
+ },
  "full": {
   "steps": [],
   "note": {

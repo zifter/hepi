@@ -1,10 +1,14 @@
-"""T1 summary: search, simple model and agent on the same queries."""
+"""T1 summary: search, simple model and agent on the same queries.
+
+Usage: score.py <model> <effort>, as given to agent.py."""
 
 import json, math, sys
 from common import RESULTS
 import agent
 
-model = sys.argv[1]
+if len(sys.argv) != 3:
+    sys.exit(__doc__)
+model = "-".join(sys.argv[1:])
 rows = agent.sample("test", 55)
 C = {"search": [], "simple": [], "agent": []}
 det = []

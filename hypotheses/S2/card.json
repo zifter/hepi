@@ -248,6 +248,53 @@
   "download_gb": 10.6,
   "memory_gb": 1
  },
+ "made_with": {
+  "programs": {
+   "Python": "3.13",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0",
+   "opencv": "5.1.0.95",
+   "torch": "2.16.0",
+   "transformers": "5.27.1"
+  },
+  "programs_from": "working copy",
+  "data": [
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN",
+    "version": "2.0",
+    "md5": "not recorded"
+   }
+  ],
+  "seed": "not recorded",
+  "hardware": null,
+  "llm": [
+   {
+    "role": "reads photos",
+    "used": "yes",
+    "model": "not recorded",
+    "asked_as": "not recorded",
+    "effort": "not recorded",
+    "program": "not recorded",
+    "program_version": "not recorded",
+    "prompt": "not recorded",
+    "prompt_sha256": "not recorded",
+    "tools": "not recorded",
+    "calls": "not recorded",
+    "date": "2026-12-24",
+    "fallback": "not recorded",
+    "note": {
+     "en": "One agent judged by eye which scans are broken pieces.",
+     "ru": "Один агент на глаз решил, какие сканы сделаны с обломков."
+    }
+   }
+  ]
+ },
  "full": {
   "steps": [],
   "note": {

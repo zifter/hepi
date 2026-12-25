@@ -324,6 +324,29 @@
    "torch": "requirements-encoder.txt"
   }
  },
+ "made_with": {
+  "programs": {
+   "Python": "3.13.18",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0",
+   "torch": "2.16.0"
+  },
+  "programs_from": "check",
+  "data": [
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   }
+  ],
+  "seed": "in the code",
+  "hardware": {
+   "en": "The network was trained on an Apple M5 Max with its graphics processor. Another computer gives slightly different numbers.",
+   "ru": "Сеть обучалась на Apple M5 Max, на его графическом процессоре. На другом компьютере числа немного отличаются."
+  },
+  "llm": []
+ },
  "full": {
   "steps": [
    "src/prepare.py",

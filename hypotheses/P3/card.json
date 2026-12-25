@@ -144,6 +144,51 @@
   "download_gb": 14,
   "memory_gb": 1
  },
+ "made_with": {
+  "programs": {
+   "Python": "3.13",
+   "numpy": "2.5.5",
+   "opencv": "5.1.0.95",
+   "pillow": "13.0.0",
+   "torch": "2.16.0"
+  },
+  "programs_from": "working copy",
+  "data": [
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   },
+   {
+    "name": "Tablet photos from the eBL site",
+    "version": "not recorded",
+    "md5": "not recorded"
+   }
+  ],
+  "seed": "not recorded",
+  "hardware": null,
+  "llm": [
+   {
+    "role": "judge",
+    "used": "not recorded",
+    "model": "not recorded",
+    "asked_as": "not recorded",
+    "effort": "not recorded",
+    "program": "not recorded",
+    "program_version": "not recorded",
+    "prompt": "not recorded",
+    "prompt_sha256": "not recorded",
+    "tools": "not recorded",
+    "calls": "not recorded",
+    "date": "2026-12-24",
+    "fallback": "not recorded",
+    "note": {
+     "en": "Four pairs were judged from texts and photos. The notes do not say who read them, a person or a model.",
+     "ru": "Четыре пары разобраны по текстам и фото. Кто читал, человек или модель, в записях не сказано."
+    }
+   }
+  ]
+ },
  "full": {
   "steps": [],
   "note": {

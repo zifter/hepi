@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CARDS = ROOT / "hypotheses"
+MODELS = ROOT / "tools" / "models.json"  # the newest language models we know of, kept by hand
 OLD_AFTER = 180  # days after which a check counts as old; the only place where this is set
 TRACKS = ("joins", "identify", "restore", "reassemble", "undeciphered")
 STATUS = {
@@ -27,8 +28,11 @@ VERDICTS = ("holds", "fails", "not proven")
 LEVELS = ("exploratory", "preregistered", "independently repeated")
 BOUNDS = {"value": 0, "ci_low": 1, "ci_high": 2}
 OPS = {">": lambda a, b: a > b, ">=": lambda a, b: a >= b, "<": lambda a, b: a < b, "<=": lambda a, b: a <= b}
-REASONS = ("changed", "mismatch", "old text", "trap", "weak test", "new data", "never", "old")  # in this order of importance
+REASONS = ("changed", "mismatch", "old text", "trap", "weak test", "new data", "old model", "no version", "never", "old")  # in this order of importance
 STEPS = ("observation", "question", "hypothesis", "if_true", "if_false", "h0", "h1", "conclusion", "weak", "learned", "look")
+NOT_RECORDED = "not recorded"
+LLM = ("role", "used", "model", "asked_as", "effort", "program", "program_version", "prompt", "prompt_sha256", "tools", "calls", "date", "fallback", "note")
+ROLES = ("judge", "reads photos", "reads texts", "parses")
 HAND = ("mismatch", "old text", "trap", "weak test", "new data")  # reasons a person may write into "review"
 RUN = re.compile(r"src/[a-z0-9_]+\.py( [a-z0-9_]+)*")  # the only commands a card may name
 OLD_CARDS = set(  # written before cards existed: only these may disagree with their own rule, and only if the difference is explained
@@ -118,6 +122,22 @@ def digest(paths, root=ROOT):
     return h.hexdigest()[:16]
 
 
+def model_reasons(card, done, now=None):
+    """[(reason, note, link)] about the language models of a test. An old model does not cancel a verdict, it asks for another count."""
+    now = now or json.loads(MODELS.read_text(encoding="utf8"))["now"]
+    fresh = [c["llm"] for c in done if c.get("llm")]  # a later check with a named model answers for the first run
+    used = fresh[-1:] or card["made_with"]["llm"]
+    old = sorted({(m["model"], v) for m in used for k, v in now.items() if re.match(rf"{re.escape(k)}(-|$)", m["model"]) and m["model"] != v})
+    out = [("old model", {"en": f"Counted with {a}; the newer model is {b}.", "ru": f"Считалось моделью {a}, есть новее: {b}."}, "") for a, b in old]
+    lost = {k: [m.get(k, NOT_RECORDED) == NOT_RECORDED for m in used] for k in ("model", "effort", "program_version")}
+    if any(map(any, lost.values())):
+        ru = {"model": "модель", "effort": "усилия", "program_version": "версия программы"}
+        en = ", ".join(k.replace("_", " ") + " (in part)" * (not all(v)) for k, v in lost.items() if any(v))
+        ru = ", ".join(ru[k] + " (частично)" * (not all(v)) for k, v in lost.items() if any(v))
+        out.append(("no version", {"en": f"Not recorded for the language model: {en}.", "ru": f"О языковой модели не записано: {ru}."}, ""))
+    return out
+
+
 def stale(card, i, done, today=None):
     """[(reason, note, link)], the most important first. Age is only added if `today` is given: the page counts it in the browser."""
     last, out = (done or [None])[-1], []
@@ -135,6 +155,7 @@ def stale(card, i, done, today=None):
         en = f"The interval is wide: this test finds an effect of {d:.2f} in 4 cases of 5, and {card['plan']['smallest_effect']} would matter."
         ru = f"Интервал широк: такая проверка находит эффект {d:.2f} в 4 случаях из 5, а важен уже {card['plan']['smallest_effect']}."
         out.append(("weak test", {"en": en, "ru": ru}, ""))
+    out += model_reasons(card, done)
     if not done:
         out.append(("never", {"en": "Nobody has recounted it here.", "ru": "Здесь ещё никто не пересчитывал."}, ""))
     elif today and (today - date.fromisoformat(last["date"])).days > OLD_AFTER:
@@ -208,6 +229,36 @@ def counts(text, cards):
     return [] if line in text else [f"HYPOTHESES.md: write '{line}'"]
 
 
+def made_with_problems(i, c):
+    """What a repeat needs to know. "not recorded" is an honest answer for old entries, not for a new one."""
+    w, out = c.get("made_with"), []
+    if not isinstance(w, dict):
+        return ["made_with is missing: programs, data, seed, hardware and language models"]
+    if not w.get("programs") or not all(isinstance(v, str) and v for v in w["programs"].values()):
+        out.append("made_with: name the programs with their versions")
+    if w.get("programs_from") not in ("check", "working copy", NOT_RECORDED):
+        out.append("made_with: programs_from must be check, working copy or not recorded")
+    if not w.get("data") or not all(all(d.get(k) for k in ("name", "version", "md5")) for d in w["data"]):
+        out.append("made_with: every dataset needs name, version and md5")
+    if not w.get("seed") or "hardware" not in w or w["hardware"] is not None and not pair(w["hardware"]):
+        out.append("made_with: write the seed, and the hardware or null")
+    if not isinstance(w.get("llm"), list):
+        return out + ["made_with: llm must be a list, empty if no language model took part"]
+    if c["needs"].get("tokens") and not w["llm"]:
+        out.append("made_with: the card needs model calls but names no language model")
+    for m in w["llm"]:
+        out += [f"made_with: llm: {k} missing" for k in LLM if k not in m or m[k] == ""]
+        if m.get("role") not in ROLES or m.get("used") not in ("yes", NOT_RECORDED):
+            out.append(f"made_with: llm: role must be one of {', '.join(ROLES)}; used must be yes or not recorded")
+        if m.get("note") is not None and not pair(m["note"]):
+            out.append("made_with: llm: note in English and Russian, or null")
+        if i not in OLD_CARDS:
+            out += [f"made_with: llm: {k} must be recorded in a new entry" for k in LLM if m.get(k) == NOT_RECORDED]
+    if i not in OLD_CARDS and NOT_RECORDED in w["programs"].values():
+        out.append("made_with: the versions must be recorded in a new entry")
+    return out
+
+
 def problems(i, c, log=None, root=ROOT, text=None):
     """Everything wrong with one card."""
     out = []
@@ -227,6 +278,8 @@ def problems(i, c, log=None, root=ROOT, text=None):
                 out.append("a rival explanation needs 'what', 'how' it was checked, and a known metric or null")
         if not c["rivals"]:
             out.append("name at least one other explanation")
+        if c["status"] != "planned":
+            out += made_with_problems(i, c)
         p, m = c["plan"], c["metrics"]
         out += [f"plan: {k} missing" for k in ("data", "unit", "power") if not pair(p.get(k))]
         if p["measure"] not in m:
@@ -314,8 +367,10 @@ def check_problems(name, c, card):
             out.append("name it YYYY-MM-DD-account.json")
         if date.fromisoformat(c["date"]) < date.fromisoformat(card["first_done"]):
             out.append("older than the test itself")
-        if c["result"] not in ("match", "mismatch", "partial") or c["scope"] not in ("table", "full"):
-            out.append("result must be match, mismatch or partial; scope must be table or full")
+        if c["result"] not in ("match", "mismatch", "partial", "other model") or c["scope"] not in ("table", "full", "answers"):
+            out.append("result must be match, mismatch, partial or other model; scope must be table, full or answers")
+        if c["result"] == "other model" or c["scope"] == "answers":
+            out += [f"llm: {k} missing" for k in ("model", "effort", "program", "program_version") if (c.get("llm") or {}).get(k) in (None, "", NOT_RECORDED)]
         out += [f"empty: {k}" for k in ("commit", "data_sha256", "code_sha256", "rule_sha256", "numbers") if k not in c]
     except (KeyError, TypeError, ValueError) as e:
         out.append(f"not complete: {type(e).__name__} {e}")

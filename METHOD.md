@@ -51,7 +51,15 @@ The level is computed too.
 
 ## Time to look again
 
-`python verify.py --stale` lists entries in this order: the data, code or rule changed after the last check; the last check did not match; a known trap touches it; the test was too weak; there are new data or methods; nobody rechecked it; the last check is older than 180 days.
+`python verify.py --stale` lists entries in this order: the data, code or rule changed after the last check; the last check did not match; the entry rests on an error corrected since; a known trap touches it; the test was too weak; there are new data or methods; the language model has a newer version; its version was not recorded; nobody rechecked it; the last check is older than 180 days.
+
+## What it was made with
+
+Every card says what a repeat needs: programs with versions, datasets with version and md5, the random seed, and the hardware if it changes the numbers. If a language model judged pieces, read photos or took texts apart, the card names the exact model, the effort, the program and its version, the prompt and its checksum, the tools, the number of calls, the date, and whether another model answered in its place. A model that helped to write code is not part of the test and is not listed.
+
+What nobody wrote down at the time is given as "not recorded". We do not guess. New entries must record everything.
+
+The newest models we know of are in [tools/models.json](tools/models.json), a list kept by hand. An older model does not cancel a verdict; it asks for another count. A count with another model or another effort is a new test: it gets its own file in `checks/` and never counts as "does not match".
 
 ## What a script cannot tell
 

@@ -193,6 +193,25 @@
   "memory_gb": 2,
   "minutes": 1.5
  },
+ "made_with": {
+  "programs": {
+   "Python": "3.13.18",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0"
+  },
+  "programs_from": "check",
+  "data": [
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   }
+  ],
+  "seed": "in the code",
+  "hardware": null,
+  "llm": []
+ },
  "full": {
   "steps": [
    "src/prepare.py",
