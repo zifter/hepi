@@ -74,7 +74,7 @@ Keep the folder outside git, for example in `data/additions/my-joins`: there `py
 - **Which tablets others have tested.** The list of tested pieces and their texts stays on your computer, in `work/tested/`: with short checksums anybody could find the museum numbers by trying them all. The public file has only the length of the list and one checksum of all of it. So keep `work/tested/`, and ask the authors of earlier tests for their lists. If a list is missing, the program says so, and the new test is not called independent.
 - **Many old tablets under new numbers.** Of 97 tablets that eBL and CDLI both have, the text gives away 67 if only surviving signs are compared: 23 are too short, 7 read too differently. For new eBL pieces the program reads the field `signs`, which has restored signs too; there it is 58 of 97. The program says how many new pieces are too short to compare.
 - **A part of an old piece.** If the known doubles are cut to a quarter of their lines, 78% pass, if cut to half, 58%. These were read by two teams; a part copied sign for sign is caught if it has 20 rows.
-- **A text that was changed a lot,** by a new reading or on purpose.
+- **A changed text,** by a new reading or on purpose. Of 41 real tuning tablets under new numbers 3 pass if one sign in ten is changed, 25 if one in five, 39 if three in ten.
 - **Good copies thrown out by mistake:** 10% of the comparable eBL records of the snapshot would be, and 11% of eBL and CDLI together. [How all this was measured](../log/2026-12-25-count-again-with-new-material.md).
 - **Signs that do not fit the text.** `signs` and `atf` must have the same number of lines, but nobody checks that they say the same.
 
