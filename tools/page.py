@@ -113,11 +113,12 @@ def chart(card, page, size):
     left, right, edge = 14, size - 70, size - 14  # the numbers stand in their own column
     X = lambda v: left + (v - lo) / (hi - lo) * (right - left)
     chars = int((size - 90) / 7.4)
-    y, rows = 34, ""
+    y, rows, bands = 34, "", []
+    drawn = limit is not None and limit != zero
+    last = [k for k, _ in R if k in of_limit][-1] if drawn else None  # the word stands under this row
     for k, m in R:
         lines = max(len(wrap(m["label"][l], chars)) for l in ("en", "ru"))
         v, a, b = val(m, "value"), val(m, "low"), val(m, "high")
-        top = y
         main = " main" if k == card["plan"]["measure"] else ""
         rows += f'<g class="row{main}">' + tx(left, y, m["label"]["en"], m["label"]["ru"], "rl", mid=False, width=chars)
         rows += f'<g text-anchor="end">{tx(edge, y, *say(v, signed, 2 if f == 1 else 1), "rv", mid=False)}</g>'
@@ -126,19 +127,21 @@ def chart(card, page, size):
             rows += f'<path class="ci" d="M{n(X(a))} {y}H{n(X(b))}M{n(X(a))} {y - 6}v12M{n(X(b))} {y - 6}v12"/>'
         rows += f'<circle class="dot" cx="{n(X(v))}" cy="{y}" r="6.500"/></g>'
         if k in of_limit:
-            span.append((top - 14, y + 12))
-        y += 34
-    end = y - 12
+            span.append((y - 13, y + 13))
+        bands.append([y - 13, y + 13])
+        y += 50 if k == last else 34  # room for the word at the limit
+    end = bands[-1][1]
+    upright = lambda x: "".join(f"M{n(x)} {a}V{b}" for a, b in bands)  # only beside the bars, never through the words
     T = ticks(lo, hi, zero)
-    grid = "".join(f'<path class="grid" d="M{n(X(t))} 14V{end}"/>{tx(X(t), end + 17, *say(t, signed, 2 if f == 1 else 1), "m")}' for t in T)
-    lines = f'<path class="zero" d="M{n(X(zero))} 14V{end}"/>'
-    if limit is not None and limit != zero:
+    grid = "".join(f'<path class="grid" d="{upright(X(t))}"/>{tx(X(t), y - 12 + 17, *say(t, signed, 2 if f == 1 else 1), "m")}' for t in T)
+    lines = f'<path class="zero" d="{upright(X(zero))}"/>'
+    if drawn:
         side = X(limit) > size * 0.7
         lines += "".join(f'<path class="limit" d="M{n(X(limit))} {a}V{b}"/>' for a, b in span)
-        lines += f'<g text-anchor="{"end" if side else "start"}">{tx(X(limit) + (-5 if side else 5), span[-1][1] + 3, "limit", "порог", "lm", mid=False)}</g>'
-    axis = tx(size / 2, end + 38, c["axis"]["en"], c["axis"]["ru"], "ax", width=int(size / 7.2))
+        lines += f'<g text-anchor="{"end" if side else "start"}">{tx(X(limit), span[-1][1] + 13, "limit", "порог", "lm", mid=False)}</g>'
+    axis = tx(size / 2, y - 12 + 38, c["axis"]["en"], c["axis"]["ru"], "ax", width=int(size / 7.2))
     more = max(len(wrap(c["axis"][l], int(size / 7.2))) for l in ("en", "ru"))
-    return f'<svg class="chart {"wide" if size > 400 else "tall"}" viewBox="0 0 {size} {end + 32 + more * 16}" role="img" aria-labelledby="chart-cap">{grid}{lines}{rows}{axis}</svg>'
+    return f'<svg class="chart {"wide" if size > 400 else "tall"}" viewBox="0 0 {size} {y + 20 + more * 16}" role="img" aria-labelledby="chart-cap">{grid}{lines}{rows}{axis}</svg>'
 
 
 def chart_caption(card, page):
@@ -343,7 +346,7 @@ HEAD = """<!DOCTYPE html>
 
 def html(i, card, order, pic, last):
     """The whole page. `order`: all IDs, for the links to the neighbours."""
-    p, q = card["page"], card["question"]
+    p, q = card["page"], card["page"]["title"]
     a = lambda s: escape(s, quote=True)
     k = order.index(i)
     side = lambda j, w, rel: f'<a class="{w}" rel="{rel}" href="{order[j]}.html"><small>{u(w)}</small> <b>{order[j]}</b></a>' if 0 <= j < len(order) else "<span></span>"

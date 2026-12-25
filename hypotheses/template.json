@@ -197,10 +197,15 @@
   }
  ],
  "review": [],
+ "reviewers": {},
  "picture": {
   "type": "forest"
  },
  "page": {
+  "title": {
+   "en": "",
+   "ru": ""
+  },
   "answer": {
    "en": "",
    "ru": ""

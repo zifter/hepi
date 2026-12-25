@@ -47,10 +47,10 @@ class Pages(unittest.TestCase):
     def test_without_a_script(self):
         order = list(CARDS)
         for i, c in CARDS.items():
-            t = page.html(i, c, order, build_site.picture(i, c), None)
+            t = page.html(i, c, order, build_site.picture(i, c), None).replace("\u00a0", " ")
             for l in ("en", "ru"):
                 for k in ("answer", "claim", "doubt"):
                     self.assertIn(page.escape(c["page"][k][l]), t, i)
-            self.assertNotIn("not recorded", re.sub(r"<details>.*?</details>", "", t, flags=re.S), i)
+            self.assertNotRegex(t, r">\s*(not recorded|not measured|не записано|не измерено)\.?\s*<", i)  # no empty rows; a sentence may say it
             self.assertNotIn(c["made_with"]["data"][0]["md5"] if c["made_with"]["data"] and c["made_with"]["data"][0].get("md5") else "\0", t, i)
         self.assertNotIn('rel="prev"', page.html(order[0], CARDS[order[0]], order, None, None))

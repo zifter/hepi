@@ -2,7 +2,7 @@
 
 A drawing holds both languages; the style sheet shows one of them. Colours come from classes, so that one drawing works on a light and a dark page."""
 
-import math, zlib
+import math, re, zlib
 from html import escape
 
 LANG = ("en", "ru")
@@ -16,6 +16,7 @@ def both(p, tag="span", cls=""):
     """The same text in two languages, one of them hidden."""
     en, ru = (p["en"], p["ru"]) if isinstance(p, dict) else p
     c = f" {cls}" if cls else ""
+    ru = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", ru)  # a number such as 15 635 stays on one line
     return "".join(f'<{tag} class="{l}{c}" lang="{l}">{escape(x, quote=False)}</{tag}>' for l, x in zip(LANG, (en, ru)))
 
 
@@ -170,7 +171,7 @@ def icon(name, x=0, y=0, size=24):
 LANES = {
     "action": ("our way", "наш способ"),
     "baseline": ("compared with", "с чем сравниваем"),
-    "control": ("test against chance", "проверка на случайность"),
+    "control": ("control", "контроль"),
 }
 
 
@@ -220,8 +221,8 @@ def flow(f, tall):
     P, cols, rows = layers(f)
     N = {x["id"]: x for x in f["nodes"]}
     if tall:
-        W, gap = 340, 34
-        w, h = min(150, (W - 8 * (rows - 1)) / rows), 84
+        W, gap = 340, 48
+        w, h = min(150, (W - 4 - 8 * (rows - 1)) / rows), 84
         at = {i: ((W - rows * w - (rows - 1) * 8) / 2 + r * (w + 8), 24 + d * (h + gap)) for i, (d, _, r) in P.items()}
         H = 24 + cols * (h + gap) - gap + 4
     else:
@@ -258,9 +259,9 @@ def flow(f, tall):
     for i, (x, y) in at.items():
         role = N[i]["role"]
         out += box(role, x, y, w, h) + f'<g class="ng {role}">' + icon(N[i]["icon"], x + w / 2 - 10, y + 7, 20)
-        room = w - (26 if role == "control" else 8)
+        room = w - {"control": 30, "input": 22}.get(role, 14)  # the text does not touch the outline
         word = max(len(x) for l in LANG for x in N[i]["label"][l].split())
-        size = max(10, min(13, room / word / 0.6))  # a long word in a narrow box
+        size = max(9.5, min(13, room / word / 0.6))  # a long word in a narrow box
         chars = max(word, int(room / size / 0.56))
         lines = max(len(wrap(N[i]["label"][l], chars)) for l in LANG)
         out += f'<g style="--f:{n(size)}px">{tx(x + w / 2, y + (39 if lines > 3 else 42 if lines > 2 else 46), N[i]["label"]["en"], N[i]["label"]["ru"], "nl", width=chars, step=12 if lines > 3 else 14)}</g></g>'
@@ -270,10 +271,10 @@ def flow(f, tall):
             seen.add(l if l == "action" else (l, d))
             x, y = at[i]
             if tall:
-                out += f'<g class="lane {l}" style="--f:{n(min(13, w / 7.6))}px">{tx(x + 1, y - 6, *TALL[l], "ln", mid=False)}</g>'
+                out += f'<g class="lane {l}" style="--f:{n(min(13, (0.86 * w - 8) / 5.8))}px">{tx(x + 1, y - 6, *TALL[l], "ln", mid=False)}</g>'
             else:
-                out += f'<g class="lane {l}">{tx(max(0, min(x, W - 168)), y - 7, *LANES[l], "ln", mid=False)}</g>'
+                out += f'<g class="lane {l}">{tx(x, y - 7, *LANES[l], "ln", mid=False)}</g>'
     return f'<svg class="flow {"tall" if tall else "wide"}" viewBox="0 0 {W} {n(H)}" role="img" aria-labelledby="how-h">{out}</svg>'
 
 
-TALL = {"action": ("ours", "наш"), "baseline": ("compared", "сравнение"), "control": ("chance", "случайность")}
+TALL = {"action": ("ours", "наш"), "baseline": ("compared", "сравнение"), "control": ("control", "контроль")}

@@ -139,7 +139,7 @@ def one(i, c, done):
         status=c["status"],
         verdict=c["verdict"],
         llm=uses(c),
-        question=two(c["question"]),
+        title=two(c["page"]["title"]),
         answer=two(c["page"]["answer"]),
         checked=done[-1]["date"] if done else "",
         due=[r for r, *_ in C.stale(c, i, done)],

@@ -42,6 +42,7 @@ python verify.py --stale         # what is due for another look, and why
 | Field | What |
 | --- | --- |
 | `stage` (outside `page`) | the step of the work: `sources`, `reading`, `search`, `copies`, `eyes`, `museum`, or `text` for naming and restoring a text |
+| `title` | the heading of the page and of the list, at most 70 characters |
 | `answer`, `why`, `claim` | the answer in one sentence; the trouble behind the question; one statement that can be refuted |
 | `goal` | the measure to improve: `kind` (the list is `GOALS` in [tools/cards.py](../tools/cards.py)), `direction`, `label`, and `before`, `after`, `target`, each `{"value", "metric", "say"}` or `null` if there is no such number |
 | `steps`, `flow` | three to five steps of the test; the same as a diagram. The `role` of a node: `input`, `action`, `baseline`, `control`, `result` |
@@ -51,6 +52,10 @@ python verify.py --stale         # what is due for another look, and why
 | `result`, `chart` | the main number in plain words; which metrics to draw, the axis, the meaning of zero, the limit. `threshold_for` names the rows of the limit if the rule does not |
 | `meaning`, `doubt`, `lost` | what follows; why not to believe it; what was not kept, or `null` |
 | `elsewhere` | only if a number of the text is in neither place: `{number: where it comes from}` |
+
+## Reviewers
+
+A new card needs three reviewers: a critic before the count, a code reviewer before the final run, a verifier after it. Who may be one, what to give them and which fields to fill in: [REVIEWERS.md](../REVIEWERS.md). In `by`, name the session as well as the account, for example `zifter, critic session`. `python tools/cards.py saw <ID>` prints the checksums. Cards without all three do not pass the checks; only the first 49 are exempt.
 
 ## Made with
 

@@ -31,7 +31,7 @@ Otherwise choose a new question:
 
 ## 3. Write the rule
 
-Copy [plans/TEMPLATE.md](../../../plans/TEMPLATE.md) to `plans/<short-name>.md` and fill in the first part. Put the same rule into a card: [how](../../../hypotheses/README.md#add-one), and [why each step is there](../../../METHOD.md). Commit both **before you count**. If you may publish, open a draft PR now, with the `hypothesis.md` template.
+Copy [plans/TEMPLATE.md](../../../plans/TEMPLATE.md) to `plans/<short-name>.md` and fill in the first part. Put the same rule into a card: [how](../../../hypotheses/README.md#add-one), and [why each step is there](../../../METHOD.md). **Then give both to a critic** in a fresh session, with the text from [REVIEWERS.md](../../../REVIEWERS.md). Answer each objection, change the plan if needed, and go on only after "go". Commit both **before you count**. If you may publish, open a draft PR now, with the `hypothesis.md` template.
 
 Estimate first whether your data can show the effect at all. With 55 queries, a gain of a few percent is invisible. Give the chance of success at the gain you expect, at half of it and at a third. If it is low even at the full size, choose another question or find more data.
 
@@ -41,6 +41,8 @@ Estimate first whether your data can show the effect at all. With 55 queries, a 
 - Try the whole path on a small sample first: `python src/sample.py 1500 sample`, then set `JOINS_DATA=sample` and `JOINS_WORK=sample-work`. Scores on a sample mean nothing.
 - Write down what you count with while you count: package versions, md5 of the data, seed. If you ask a language model, save with every answer the model that really answered, the effort, the version of the program and the checksum of the prompt. These go into [`made_with`](../../../hypotheses/README.md#made-with).
 - Look at 20 cases with your own eyes before you trust a number.
+
+- Before the final run, give the plan and the code to a **code reviewer** in another fresh session: [REVIEWERS.md](../../../REVIEWERS.md). If you cannot start a fresh session, say so and stop here: a plan with checked code is a useful PR.
 
 ## 5. Try to disprove it
 
@@ -56,6 +58,8 @@ Go through this list and write down each answer:
 - How many variants did you try, and would the best of that many look good by chance?
 
 If the result dies here, that is your result.
+
+**Then a verifier**, a third fresh session, recounts the result from the saved table with their own code: [REVIEWERS.md](../../../REVIEWERS.md). Do not tell them what you expect. If your numbers differ, find out why before you go on.
 
 ## 6. Hand it over
 
