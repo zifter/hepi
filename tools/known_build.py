@@ -2,7 +2,8 @@
 
 Usage: known_build.py [--date YYYY-MM-DD]     the date on which the sources were read (default today)
 
-One rule for all: every join a source states goes in, in the order of the piece numbers. Nothing is left out by hand and nothing is marked. A line that the
+One rule for all: every join a source states goes in, in the order of the piece numbers. Nothing is left out by hand and nothing is marked: our own doubts stand beside the
+lists, in known-joins/contradicted.csv, which is written by hand and not touched either. A line that the
 parser does not fully understand goes to unresolved.csv with a reason, not into the list. known-joins/hepi/links.csv is written by hand and not touched."""
 
 import csv, html, io, os, re, sys, time, zipfile

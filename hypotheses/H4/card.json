@@ -4,7 +4,7 @@
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
- "verdict": "fails",
+ "verdict": "not proven",
  "evidence": {
   "en": "Tuning",
   "ru": "Данные настройки"
@@ -165,12 +165,12 @@
   "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
  },
  "conclusion": {
-  "en": "Training did not learn the hand.",
-  "ru": "Руку обучение не выучило."
+  "en": "Training did not learn the hand. Not proven either way until the copies are checked by eye.",
+  "ru": "Руку обучение не выучило. Пока копии не проверены глазами, вопрос не решён."
  },
  "weak": {
-  "en": "A small training set.",
-  "ru": "Мало данных для обучения."
+  "en": "A small training set. The hard copies were named by a rule, not looked at one by one.",
+  "ru": "Мало данных для обучения. Трудные копии назвало правило, поштучно их не смотрели."
  },
  "learned": {
   "en": "A better score after training proves nothing until the labels are shuffled.",
@@ -227,8 +227,52 @@
    "url": "https://zenodo.org/records/10018951"
   }
  ],
- "review": [],
+ "review": [
+  {
+   "reason": "weak test",
+   "note": {
+    "en": "All the hard copies here were named by a rule: if A copies B, and B belongs with C, then A copies C. Nobody looked at the pairs themselves. Without them this test has no negative examples.",
+    "ru": "Все трудные копии здесь назвало правило: если A копия B, а B относится к C, то A копия C. Сами пары никто не смотрел. Без них в этой проверке нет отрицательных примеров."
+   }
+  }
+ ],
  "picture": {
   "type": "forest"
- }
+ },
+ "verdict_differs": {
+  "en": "By the rule the result is \"fails\". But every hard copy here was named by a rule and not looked at, so we do not count this as a failure.",
+  "ru": "По правилу итог: «не работает». Но все трудные копии здесь назвало правило, их никто не смотрел, поэтому провалом мы это не считаем."
+ },
+ "before": [
+  {
+   "date": "2026-12-25",
+   "why": {
+    "en": "All the hard copies here were named by a rule: if A copies B, and B belongs with C, then A copies C. Nobody looked at the pairs themselves. Without them this test has no negative examples.",
+    "ru": "Все трудные копии здесь назвало правило: если A копия B, а B относится к C, то A копия C. Сами пары никто не смотрел. Без них в этой проверке нет отрицательных примеров."
+   },
+   "verdict": "fails",
+   "numbers": {
+    "ready": [
+     0.72,
+     0.65,
+     0.79
+    ],
+    "trained": [
+     0.732,
+     0.66,
+     0.8
+    ],
+    "shuffled": [
+     0.731,
+     0.66,
+     0.8
+    ],
+    "gain": [
+     0.0,
+     -0.039,
+     0.04
+    ]
+   }
+  }
+ ]
 }

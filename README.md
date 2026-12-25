@@ -99,10 +99,11 @@ Results of track 1, except where the row says otherwise.
 | Works in part, track 2 | **Naming the text** of a small piece: 90% on literary pieces from CDLI. On eBL it is not proven. | [I1](HYPOTHESES.md#i1) |
 | Short of the target | **Handwriting on photos** separates joins from hard copies a little: 0.704, and we asked for 0.80. Good for one argument, not for a decision. | [H3](HYPOTHESES.md#h3), [K4](HYPOTHESES.md#k4) |
 | Does not work | **Telling a join from a copy.** Many tablets carry the same text. When a query has both a known join and a known copy, the copy ranks higher in about half of the cases. | [K1](HYPOTHESES.md#k1) |
-| Does not work | **3D shape from photos** (too coarse for a break), fibres of the stylus on 3D scans, clay colour, and a network trained to know the scribe. | [S2](HYPOTHESES.md#s2), [S5](HYPOTHESES.md#s5), [C1](HYPOTHESES.md#c1), [H4](HYPOTHESES.md#h4) |
+| Does not work | **3D shape from photos** (too coarse for a break), fibres of the stylus on 3D scans, and clay colour. | [S2](HYPOTHESES.md#s2), [S5](HYPOTHESES.md#s5), [C1](HYPOTHESES.md#c1) |
 | Not shown | **Matching broken edges on photos.** We saw no signal, but the test was too small to rule one out. | [S1](HYPOTHESES.md#s1) |
+| Not shown | **A network trained to know the scribe**, and the material of the break. Neither helped, but the copies they were tested on had not been checked by eye. | [H4](HYPOTHESES.md#h4), [C2](HYPOTHESES.md#c2) |
 
-Of the 47 tests, 10 hold, 16 fail, 15 are not proven and 6 are closed. All of them, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or as [cards with pictures](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
+Of the 49 tests, 11 hold, 16 fail, 16 are not proven and 6 are closed. All of them, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or as [cards with pictures](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
 
 ## Check any of them yourself
 

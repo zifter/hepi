@@ -77,6 +77,20 @@ class Lookup(unittest.TestCase):
             self.assertEqual(self.R.pair(a, b)["verdict"], "suggested")
         self.assertNotIn(known.key("Rm-II.33"), self.R.tablet("K.6765"))
 
+    def test_a_doubted_link_is_shown_and_kept(self):
+        for a, b, direct in (("K.1289", "K.2351", True), ("K 08105", "K.12938", False), ("1879,0708.30", "79-7-8, 37", True)):
+            code, out = run(a, b)
+            self.assertEqual(code, 1)
+            self.assertIn("ALREADY KNOWN", out)  # the source said so, and its line stays
+            self.assertIn("DOUBTED BY US, text contradicts", out.split("\nPAIR")[1])
+            self.assertEqual(self.R.pair(a, b)["direct"], direct)
+        self.assertIn("source disagrees with itself", run("K.4639", "K.16958")[1])
+        self.assertNotIn("DOUBTED", run("K.6765", "K.8464")[1])
+
+    def test_a_mark_can_be_for_one_line_only(self):
+        self.assertEqual(len(self.R.doubts("K.2351", "K.1289", "K.1289 notes")), 2)
+        self.assertEqual([m["status"] for m in self.R.doubts("K.2351", "K.1289", "another record")], ["text contradicts"])
+
     def test_rejected(self):
         self.assertIn("rejected", {r["relation"] for r in self.R.pair("K.3426", "DT.71")["lines"]})
 
@@ -136,6 +150,14 @@ class Build(unittest.TestCase):
         self.assertEqual(f(T("KBo 1.1 + KBo 1.2") + "<AO:InvNr>1/a + 2/b</AO:InvNr>"), [("KBo 1.1", "KBo 1.2", "join")])
         self.assertEqual(f(T("KBo 1.1") + "+ <AO:InvNr>Bo 5</AO:InvNr>"), [("KBo 1.1", "Bo 5", "join")])
         self.assertEqual(f(T("KBo 1.1 KBo 1.2 + KBo 1.3")), [])
+
+    def test_marks(self):
+        head, good = ",".join(known.MARKS) + "\n", "K.1289,K.2351,text contradicts,K.1289 notes,known-joins/contradicted.md#the-surviving-text-contradicts-the-link,2026-12-25\n"
+        check = lambda t: check_repo.problems("known-joins/contradicted.csv", t.encode())
+        self.assertFalse(check(head + good))
+        self.assertTrue(check(head + good + good))
+        for a, b in (("K.2351", "K.2"), ("text contradicts", "wrong"), ("K.1289 notes", "K.7 notes"), ("#the-", "#no-"), ("2026-12-25", "today")):
+            self.assertTrue(check(head + good.replace(a, b, 1)), b)
 
     def test_format(self):
         head = ",".join(known.COLUMNS) + "\n"

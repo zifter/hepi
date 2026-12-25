@@ -55,6 +55,16 @@ In a chain `A + B + C` each piece is linked to the one before it, so the lines s
 
 The `&` of CDLI (mostly a tablet and its envelope) is not a join and is left out.
 
+## Links that we doubt
+
+`contradicted.csv` marks links that should not be taken for known joins without another look: `a, b, status, source_id, evidence, checked_on`. The lines of the sources stay unchanged beside it. An empty `source_id` means that the mark is for the pair, also when the pair is linked only through other pieces. Otherwise it is for that one line.
+
+- `text contradicts`: the same place of the same text survives on both pieces.
+- `source disagrees with itself`: the source also says the opposite.
+- `our reading in doubt`: our program read the link out of a list in a remark.
+
+The evidence for each: [contradicted.md](contradicted.md). Licence: CC BY-NC-SA 4.0. **No mark does not mean that a link was checked.** Only 843 linked pairs could be compared.
+
 ## Not for training, not for tuning
 
 Do not train on this list, do not choose settings with it, and do not use it to look up the answers of a test. It covers pieces from our held-out half as well: a search that has seen it can no longer be tested on them. The list follows one rule for every source and says nothing about which pairs we use for tests.
@@ -71,7 +81,7 @@ It says "the record is there and lists no join" or "NO RECORD of this piece", wh
 
 ## How well was it read?
 
-We compared random lines with the source records, one by one. TLHdig: 20 lines, no error. CDLI: 40 lines, no error. eBL remarks are free text and harder: in the first 20 lines we found three errors, corrected the program, and drew 40 new lines. No pair was wrong in those, and two were marked more carefully than the remark deserves (`suggested` instead of `join`). A sample of 40 without an error still allows an error rate of up to about 9%. An AI agent made this comparison, not a specialist. If a line matters to you, open its source.
+We compared random lines with the source records, one by one. TLHdig: 20 lines, no error. CDLI: 40 lines, no error. eBL remarks are free text and harder: in the first 20 lines we found three errors, corrected the program, and drew 40 new lines. No pair was wrong in those, and two were marked more carefully than the remark deserves (`suggested` instead of `join`). A sample of 40 without an error still allows an error rate of up to about 9%. That comparison asks only whether the line says what the remark says. A later one with the surviving text found remarks that were read too far: see [the links that we doubt](#links-that-we-doubt). An AI agent made both comparisons, not a specialist. If a line matters to you, open its source.
 
 ## Build it again
 
