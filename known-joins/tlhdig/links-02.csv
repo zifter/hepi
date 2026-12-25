@@ -1,0 +1,963 @@
+a,b,relation,source,source_id,url,stated_by,stated_date,checked_on
+KBo 45.189,KUB 10.76,join,tlhdig,CTH 404_XML_BESRIT/KUB 12.34+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 45.199,KUB 35.133,same tablet (gap),tlhdig,CTH 665_XML_HFR/KBo 45.199+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 45.249,KUB 51.61,join,tlhdig,CTH 500-001-300/KBo 45.249+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 45.250,KUB 4.19,join,tlhdig,CTH 705_XML_HFR/KBo 45.250+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 45.257,KUB 39.89,join,tlhdig,CTH 718_XML_TLH/KUB 39.89+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 45.259,KUB 20.56,join,tlhdig,CTH 626_XML_HFR/KBo 45.259+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 46.6,KBo 57.28,same tablet (gap),tlhdig,CTH 402_XML_BESRIT/KBo 55.41+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 46.12,KUB 34.74,same tablet (gap),tlhdig,CTH 424_XML_BESRIT/KUB 34.74+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 46.87,KBo 59.84,join,tlhdig,CTH 582_XML_HDivT/KBo 46.87+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 46.100,KBo 47.74,join,tlhdig,CTH 627_XML_HFR/KBo 46.100+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 46.102,KBo 64.339,join,tlhdig,CTH 615_XML_HFR/KBo 46.102+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 46.257,KBo 71.3,same tablet (gap),tlhdig,CTH 771_XML_HFR/KBo 29.204+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 47.35,KBo 47.73,join,tlhdig,CTH 646_XML_HFR/KBo 47.73+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 47.38a,KBo 47.38b,same tablet (gap),tlhdig,CTH 480_XML_HFR/KBo 47.38b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 47.53,KBo 47.304,join,tlhdig,CTH 664_XML_HFR/KBo 35.240+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 47.120,KBo 49.114,join,tlhdig,CTH 750_XML_HFR/KBo 49.114+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 47.223,KBo 47.227,same tablet (gap),tlhdig,CTH 579_XML_HDivT/KBo 47.235+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 47.223,KBo 47.235,same tablet (gap),tlhdig,CTH 579_XML_HDivT/KBo 47.235+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 47.226,KBo 63.59,same tablet (gap),tlhdig,CTH 573_XML_HDivT/KBo 63.59+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.36a,KBo 48.36b,same tablet (gap),tlhdig,CTH 628_XML_HFR/KBo 48.36a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.65,KBo 64.177,same tablet (gap),tlhdig,CTH 610_XML_HFR/KBo 48.65+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.89,KBo 58.14,join,tlhdig,CTH 446_XML_TLH/KBo 48.89+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.121,KBo 63.72,join,tlhdig,CTH 615_XML_HFR/KBo 48.121+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.131,UBT 78,join,tlhdig,CTH 626_XML_HFR/KBo 48.131+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.137,KBo 58.78,same tablet (gap),tlhdig,CTH 568_XML_HDivT/KBo 58.78+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.137,KUB 16.42,join,tlhdig,CTH 568_XML_HDivT/KBo 58.78+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.173,KBo 51.238,join,tlhdig,CTH 831_XML_TLH/KBo 48.173+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.175,KUB 58.109,join,tlhdig,CTH 780_XML_TLH/KBo 48.175+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.178,KBo 62.43,join,tlhdig,CTH 751_XML_HFR/KBo 53.301+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.213,KUB 26.37,join,tlhdig,CTH 42_XML_SVH/KBo 19.44+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.262b,KBo 48.262c,same tablet (gap),tlhdig,CTH 246_XML_PTAC/KBo 48.262a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.262c,KBo 48.262d,same tablet (gap),tlhdig,CTH 246_XML_PTAC/KBo 48.262a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.262d,KBo 48.262e,same tablet (gap),tlhdig,CTH 246_XML_PTAC/KBo 48.262a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 48.264a,KBo 48.264b,same tablet (gap),tlhdig,CTH 246_XML_PTAC/KBo 48.264a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 49.28,KUB 7.61,same tablet (gap),tlhdig,CTH 417_XML_BESRIT/KUB 7.61+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 49.89,KUB 11.22,join,tlhdig,CTH 611_XML_HFR/KBo 49.89+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 49.306,KBo 64.79,join,tlhdig,CTH 594_XML_HFR/KBo 64.79+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.5,KBo 52.148,join,tlhdig,CTH 12_XML_HAnn/KBo 53.291+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.10,KUB 19.11,join,tlhdig,CTH 40_XML_HAnn/KBo 22.12+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.11,KUB 21.10,join,tlhdig,CTH 40_XML_HAnn/KBo 50.11+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.13,KUB 19.13,join,tlhdig,CTH 40_XML_HAnn/KBo 50.13+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.13,KUB 19.14,join,tlhdig,CTH 40_XML_HAnn/KBo 50.13+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.14,KUB 19.10,join,tlhdig,CTH 40_XML_HAnn/KBo 50.14+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.17,KUB 23.50,same tablet (gap),tlhdig,CTH 52_XML_SVH/KBo 50.17+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.18,KUB 23.50,join,tlhdig,CTH 52_XML_SVH/KBo 50.17+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.24,KUB 19.15,join,tlhdig,CTH 72_XML_TLH/KUB 19.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.24,KUB 31.121,join,tlhdig,CTH 72_XML_TLH/KBo 50.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.25,KUB 14.5,same tablet (gap),tlhdig,CTH 62_XML_SVH/KUB 3.119+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.26,KUB 23.6,same tablet (gap),tlhdig,CTH 62_XML_SVH/KUB 21.49+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.27,VBoT 104,join,tlhdig,CTH 51_XML_SVH/KUB 3.1a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.30,KUB 14.17,join,tlhdig,CTH 61_XML_HAnn/KBo 50.30+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.35,KBo 50.36,join,tlhdig,CTH 69_XML_SVH/KUB 19.49+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.35,KBo 50.36,join,tlhdig,CTH 69_XML_TLH/KBo 19.71+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.35,KBo 66.80,join,tlhdig,CTH 69_XML_TLH/KBo 19.71+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.36,KUB 26.36,join,tlhdig,CTH 69_XML_SVH/KUB 19.49+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.36,KUB 26.36,join,tlhdig,CTH 69_XML_TLH/KBo 19.71+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.38,KBo 54.47,join,tlhdig,CTH 68_XML_TLH/KBo 50.38+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.41,KBo 50.212,join,tlhdig,CTH 76_XML_SVH/KBo 19.73a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.43,KBo 50.44,join,tlhdig,CTH 70_XML_TLH/KBo 50.43+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.45,KUB 19.41,join,tlhdig,CTH 63_XML_TLH/KBo 50.45+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.56,KUB 21.12,join,tlhdig,CTH 85_XML_HAnn/KBo 50.56+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.59a,KBo 50.59b,join,tlhdig,CTH 85_XML_HAnn/KBo 50.59b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.59a,KUB 21.15,join,tlhdig,CTH 85_XML_HAnn/KBo 50.59b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.59b,KBo 50.59c,join,tlhdig,CTH 85_XML_HAnn/KBo 50.59b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.60,KUB 40.69,join,tlhdig,CTH 106_XML_SVH/KBo 4.10+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.62,KBo 64.3,same tablet (gap),tlhdig,CTH 260_XML_TLH/KBo 50.151+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.63,KUB 31.33,same tablet (gap),tlhdig,CTH 140_XML_SVH/KUB 26.62+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.63,KUB 57.22,join,tlhdig,CTH 140_XML_SVH/KUB 26.62+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.64,KUB 19.17,join,tlhdig,CTH 140_XML_SVH/KUB 26.62+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.64,KUB 57.22,join,tlhdig,CTH 140_XML_SVH/KUB 26.62+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.66,KBo 50.216,join,tlhdig,CTH 146_XML_SVH/KUB 23.72+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.66,KBo 50.218,join,tlhdig,CTH 146_XML_SVH/KUB 23.72+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.66,KUB 40.10,join,tlhdig,CTH 146_XML_SVH/KUB 23.72+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.77,KUB 19.31,join,tlhdig,CTH 63_XML_TLH/KBo 50.77+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.79,KBo 50.148,join,tlhdig,CTH 187_XML_TLH/KBo 50.148+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.92a,KBo 50.92b,same tablet (gap),tlhdig,CTH 40_XML_HAnn/KBo 50.92a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.108,KUB 26.12,join,tlhdig,CTH 255_XML_TLH/KBo 50.108+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.124,KBo 50.212,join,tlhdig,CTH 76_XML_SVH/KBo 19.73a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.124,KBo 50.212,join,tlhdig,CTH 76_XML_SVH/KUB 19.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.124,KBo 50.212,join,tlhdig,CTH 76_XML_TLH/KUB 19.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.124,KBo 64.289,join,tlhdig,CTH 76_XML_SVH/KBo 19.73a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.134,KUB 57.18,join,tlhdig,CTH 212_XML_TLH/KBo 50.134+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.151,KBo 50.269,join,tlhdig,CTH 260_XML_TLH/KBo 50.151+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.171,KBo 50.219,same tablet (gap),tlhdig,CTH 140_XML_SVH/KUB 26.62+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.184,KBo 53.303,join,tlhdig,CTH 378_XML_GEBET/KUB 14.14+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.200,KUB 48.106,join,tlhdig,CTH 215_XML_HAnn/KBo 50.200+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.216,KUB 40.10,join,tlhdig,CTH 146_XML_SVH/KUB 23.72+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.218,KBo 57.238,join,tlhdig,CTH 146_XML_SVH/KUB 23.72+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.219,KUB 31.33,join,tlhdig,CTH 140_XML_SVH/KUB 26.62+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.256,KBo 50.257,same tablet (gap),tlhdig,CTH 251_XML_TLH/KBo 16.102+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.258,KUB 26.1a,same tablet (gap),tlhdig,CTH 255_XML_TLH/KBo 50.258+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.264,KUB 26.9,join,tlhdig,CTH 257_XML_TLH/KBo 50.264+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.265,KUB 31.107,join,tlhdig,CTH 259_XML_TLH/KBo 50.265+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.266a,KUB 26.24,same tablet (gap),tlhdig,CTH 260_XML_TLH/KBo 50.266b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.266a,KUB 31.70,join,tlhdig,CTH 260_XML_TLH/KBo 50.266b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.266b,KUB 40.15,join,tlhdig,CTH 260_XML_TLH/KBo 50.266b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.268,KUB 13.21,join,tlhdig,CTH 259_XML_TLH/KBo 50.268+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.269,KBo 64.3,same tablet (gap),tlhdig,CTH 260_XML_TLH/KBo 50.151+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.271,KBo 53.255,same tablet (gap),tlhdig,CTH 261_XML_TLH/KBo 53.255+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.272,KUB 31.86,join,tlhdig,CTH 261_XML_TLH/KBo 50.272+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.273,KUB 31.44,join,tlhdig,CTH 260_XML_TLH/KBo 51.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.276b,KUB 13.6,join,tlhdig,CTH 264_XML_TLH/KBo 50.276b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.277,KUB 31.108,join,tlhdig,CTH 261_XML_TLH/KBo 50.277+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.279,KUB 13.18,same tablet (gap),tlhdig,CTH 264_XML_TLH/KBo 50.279+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.280a,KUB 13.1,join,tlhdig,CTH 261_XML_TLH/KBo 50.280a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.280b,KBo 66.151,join,tlhdig,CTH 261_XML_TLH/KBo 50.280a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.280b,KUB 31.88,join,tlhdig,CTH 261_XML_TLH/KBo 50.280a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.283,KUB 31.92,join,tlhdig,CTH 264_XML_TLH/KBo 50.283+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 50.284,KUB 29.39,join,tlhdig,CTH 269_XML_TLH/KBo 50.284+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.1,KUB 21.29,same tablet (gap),tlhdig,CTH 89_XML_SVH/KUB 21.29+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.4,KUB 31.44,join,tlhdig,CTH 260_XML_TLH/KBo 51.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.10,KUB 33.114,join,tlhdig,CTH 343_XML_MYTH/KBo 51.10+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.16,KBo 52.14,join,tlhdig,CTH 375_XML_GEBET/KUB 17.21+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.16,KBo 55.32,join,tlhdig,CTH 375_XML_GEBET/KUB 17.21+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.18a,KBo 51.18b,join,tlhdig,CTH 376_XML_GEBET/KUB 24.3+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.18a,KUB 31.144,join,tlhdig,CTH 376_XML_GEBET/KUB 24.3+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.19,KBo 55.24,join,tlhdig,CTH 378_XML_GEBET/KBo 55.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.26,KUB 21.27,join,tlhdig,CTH 384_XML_GEBET/KUB 21.27+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.50,KUB 46.43,same tablet (gap),tlhdig,CTH 456_XML_BESRIT/KBo 51.50+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.54a,KBo 51.54b,same tablet (gap),tlhdig,CTH 458_XML_BESRIT/KBo 51.54a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.93,KUB 15.32,same tablet (gap),tlhdig,CTH 484_XML_BESRIT/KBo 51.93+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.101,KUB 45.28,join,tlhdig,CTH 492_XML_BESRIT/KBo 51.101+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.119,KUB 18.9,same tablet (gap),tlhdig,CTH 577_XML_HDivT/KBo 53.110+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.121,KUB 31.63,join,tlhdig,CTH 585_XML_HDivT/KBo 51.121+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.127,KUB 45.34,join,tlhdig,CTH 615_XML_HFR/KBo 51.127+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.130,UBT 104,join,tlhdig,CTH 626_XML_HFR/KBo 51.130+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.140,KBo 52.121,join,tlhdig,CTH 647_XML_HFR/KBo 51.140+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.160,KUB 20.68,join,tlhdig,CTH 597_XML_HFR/KBo 51.160+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.189,KBo 52.8,join,tlhdig,CTH 646_XML_HFR/KBo 52.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.189,KUB 43.56,join,tlhdig,CTH 646_XML_HFR/KBo 52.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.221,KUB 55.38,join,tlhdig,CTH 665_XML_HFR/KBo 51.221+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 51.228,KUB 8.60,same tablet (gap),tlhdig,CTH 341_XML_TLH/KBo 51.228+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.10,KUB 33.120,join,tlhdig,CTH 344_XML_MYTH/KBo 52.10+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.14,KUB 17.21,join,tlhdig,CTH 375_XML_GEBET/KUB 17.21+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.17,KUB 14.7,join,tlhdig,CTH 383_XML_GEBET/KUB 21.19+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.20,KBo 67.118,join,tlhdig,CTH 370_XML_TLH/KBo 52.20+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.26,KBo 57.28,same tablet (gap),tlhdig,CTH 402_XML_BESRIT/KBo 55.41+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.26,KBo 59.6,join,tlhdig,CTH 402_XML_BESRIT/KBo 55.41+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.27,KUB 41.2,join,tlhdig,CTH 402_XML_BESRIT/Bo 8752+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.37,KUB 16.83,join,tlhdig,CTH 567_XML_HDivT/KBo 52.37+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.82,KBo 58.57,same tablet (gap),tlhdig,CTH 483_XML_BESRIT/KBo 52.82+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.83,KBo 64.28,join,tlhdig,CTH 484_XML_BESRIT/KBo 51.93+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.83,KBo 66.38,join,tlhdig,CTH 484_XML_BESRIT/KBo 51.93+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.85,KUB 43.58,join,tlhdig,CTH 491_XML_BESRIT/KBo 52.85+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.101,KBo 54.99,join,tlhdig,CTH 569_XML_HDivT/KBo 54.99+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.101,KUB 16.32,join,tlhdig,CTH 569_XML_HDivT/KBo 54.99+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.107a,KBo 52.107b,same tablet (gap),tlhdig,CTH 585_XML_HDivT/KBo 52.107a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.111,KUB 56.52,join,tlhdig,CTH 634_XML_ARINNA/KBo 52.111+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.121,KUB 20.45,join,tlhdig,CTH 647_XML_HFR/KBo 51.140+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.128,KUB 55.54,same tablet (gap),tlhdig,CTH 652_XML_HFR/KBo 52.128+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.131,KUB 9.18,join,tlhdig,CTH 659_XML_HFR/KBo 52.131+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.148,KUB 31.64a,join,tlhdig,CTH 12_XML_HAnn/KBo 53.291+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.204,KUB 45.50,join,tlhdig,CTH 704_XML_HFR/KBo 52.204+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.209,KBo 58.58,same tablet (gap),tlhdig,CTH 484_XML_BESRIT/KBo 51.93+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.215,KUB 17.15,join,tlhdig,CTH 767_XML_TLH/KUB 17.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.223,KBo 53.44,join,tlhdig,CTH 470_XML_TLH/KBo 52.223+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.231,KUB 35.29,join,tlhdig,CTH 761_XML_luw/KUB 35.29+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 52.231,KUB 35.112,same tablet (gap),tlhdig,CTH 761_XML_luw/KUB 35.29+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.1,KBo 60.13,join,tlhdig,CTH 326_XML_MYTH/KUB 33.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.1,KUB 33.21,join,tlhdig,CTH 326_XML_MYTH/KUB 33.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.3,KUB 12.62,join,tlhdig,CTH 338_XML_TLH/KBo 53.3+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.4,KUB 36.38,join,tlhdig,CTH 342_XML_MYTH/KBo 53.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.18,KBo 57.25,join,tlhdig,CTH 389_XML_GEBET/KBo 53.18+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.23,NBC.3940,join,tlhdig,CTH 404_XML_BESRIT/KBo 53.23+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.27,VSNF 12.59,same tablet (gap),tlhdig,CTH 404_XML_BESRIT/VSNF 12.59+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.35,KBo 67.119,join,tlhdig,CTH 409_XML_BESRIT/KBo 53.35+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.42,KBo 60.28,join,tlhdig,CTH 450_XML_BESRIT/KBo 53.42+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.45,KBo 60.80,same tablet (gap),tlhdig,CTH 483_XML_BESRIT/KBo 60.80+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.45,KUB 15.33a,same tablet (gap),tlhdig,CTH 483_XML_BESRIT/KBo 60.80+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.103,KUB 18.54,join,tlhdig,CTH 570_XML_HDivT/KUB 5.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.107,KUB 50.72,join,tlhdig,CTH 575_XML_HDivT/KBo 53.107+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.110,KUB 18.9,join,tlhdig,CTH 577_XML_HDivT/KBo 53.110+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.118,KBo 64.350,join,tlhdig,CTH 592_XML_HFR/KBo 53.118+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.118,KBo 66.263,join,tlhdig,CTH 592_XML_HFR/KBo 53.118+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.120,KUB 53.32,join,tlhdig,CTH 627_XML_HFR/KBo 53.120+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.122,KBo 61.112,join,tlhdig,CTH 635_XML_HFR/KBo 53.122+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.160,KBo 66.93,join,tlhdig,CTH 483_XML_BESRIT/KBo 60.80+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.160,KBo 69.265,join,tlhdig,CTH 483_XML_BESRIT/KBo 60.80+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.162,KUB 58.58,join,tlhdig,CTH 530_XML_TLH/KBo 53.162+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.200,VBoT 127,join,tlhdig,CTH 670-1151-1175/KBo 53.200+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.212,KBo 64.163,same tablet (gap),tlhdig,CTH 678_XML_HFR/KBo 64.163+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.212,KUB 55.60,join,tlhdig,CTH 678_XML_HFR/KBo 64.163+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.222,KUB 35.149,join,tlhdig,CTH 409_XML_BESRIT/KBo 53.222+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.228,KBo 60.32,same tablet (gap),tlhdig,CTH 758_XML_luw/KBo 53.228+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.266,KUB 55.67,same tablet (gap),tlhdig,CTH 404_XML_BESRIT/KBo 53.266+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.291,KUB 31.64,join,tlhdig,CTH 12_XML_HAnn/KBo 53.291+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.303,KBo 54.6,join,tlhdig,CTH 378_XML_GEBET/KUB 14.14+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.308,KBo 55.199,join,tlhdig,CTH 574_XML_HDivT/KBo 52.102+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 53.309,KUB 19.24,join,tlhdig,CTH 42_XML_SVH/KBo 19.44+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.6,KBo 58.8,join,tlhdig,CTH 378_XML_GEBET/KUB 14.14+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.12,KUB 23.73,join,tlhdig,CTH 42_XML_SVH/KBo 19.44+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.47,KUB 40.53,join,tlhdig,CTH 68_XML_TLH/KBo 50.38+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.66,KUB 23.123,same tablet (gap),tlhdig,CTH 89_XML_SVH/KBo 54.66+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.69,KBo 58.55,join,tlhdig,CTH 483_XML_BESRIT/KBo 54.69+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.70,KBo 66.38,join,tlhdig,CTH 484_XML_BESRIT/KBo 51.93+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.70,KBo 71.10,join,tlhdig,CTH 484_XML_BESRIT/KBo 51.93+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.72,KUB 47.59,same tablet (gap),tlhdig,CTH 492_XML_BESRIT/KBo 51.101+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.96,KBo 58.74,same tablet (gap),tlhdig,CTH 824_XML_TLH/KBo 55.255+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.106,KBo 58.96,join,tlhdig,CTH 577_XML_HDivT/KBo 54.106+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.110,KBo 57.133,join,tlhdig,CTH 577_XML_HDivT/KBo 54.110+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.111,KUB 18.42,join,tlhdig,CTH 574_XML_HDivT/KBo 54.111+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.117,KUB 55.39,join,tlhdig,CTH 591_XML_HFR/KBo 54.117+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.122,KUB 53.12,join,tlhdig,CTH 638_XML_HFR/KBo 54.122+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.125,KBo 55.242,join,tlhdig,CTH 638_XML_HFR/KBo 54.125+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.126,KUB 9.3,join,tlhdig,CTH 638_XML_HFR/KBo 54.126+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.130,KBo 54.131b,join,tlhdig,CTH 647_XML_HFR/KBo 54.130+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.132b,KBo 66.223,same tablet (gap),tlhdig,CTH 647_XML_HFR/KBo 51.140+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.134,KUB 53.17,join,tlhdig,CTH 668_XML_HFR/KBo 54.134+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.219,KUB 45.3,join,tlhdig,CTH 701_XML_HFR/KBo 54.219+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 54.223,KUB 47.66,join,tlhdig,CTH 714_XML_HFR/KBo 54.223+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.8,KUB 17.10,join,tlhdig,CTH 324_XML_MYTH/KBo 55.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.15,KUB 54.1,join,tlhdig,CTH 389_XML_GEBET/KUB 54.1+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.25,KUB 14.11,join,tlhdig,CTH 378_XML_GEBET/KBo 55.25+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.31,KUB 43.52,join,tlhdig,CTH 390_XML_BESRIT/KUB 60.17+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.41,KBo 59.6,same tablet (gap),tlhdig,CTH 402_XML_BESRIT/KBo 55.41+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.47,KUB 55.45,join,tlhdig,CTH 409_XML_BESRIT/KBo 55.47+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.58,KBo 59.114,same tablet (gap),tlhdig,CTH 458_XML_BESRIT/KBo 59.114+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.160,KBo 66.93,join,tlhdig,CTH 483_XML_BESRIT/KBo 55.160+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.196,KUB 5.22,same tablet (gap),tlhdig,CTH 573_XML_HDivT/KBo 55.196+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.200,KUB 5.7,join,tlhdig,CTH 579_XML_HDivT/KBo 55.200+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.201,KUB 18.67,join,tlhdig,CTH 574_XML_HDivT/KBo 57.124+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.202,KUB 16.35,join,tlhdig,CTH 577_XML_HDivT/KBo 55.202+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.202,KUB 16.35,join,tlhdig,CTH 579_XML_HDivT/KBo 55.202+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.204,KUB 5.9,join,tlhdig,CTH 579_XML_HDivT/KBo 55.204+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.211,KBo 68.53,join,tlhdig,CTH 585_XML_HDivT/KBo 51.121+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.211,KUB 56.9,join,tlhdig,CTH 585_XML_HDivT/KBo 51.121+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.212,KUB 15.17,join,tlhdig,CTH 585_XML_HDivT/KBo 55.212+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.230,KBo 58.104,join,tlhdig,CTH 604_XML_HFR/KBo 55.230+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.242,KUB 51.1,join,tlhdig,CTH 638_XML_HFR/KBo 54.125+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.252,KUB 54.40,join,tlhdig,CTH 652_XML_HFR/KBo 55.252+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.255,KBo 58.74,join,tlhdig,CTH 824_XML_TLH/KBo 55.255+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.263,KUB 25.31,join,tlhdig,CTH 662_XML_HFR/KBo 55.263+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 55.271,KUB 26.64,same tablet (gap),tlhdig,CTH 585_XML_HDivT/KBo 55.271+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 56.18,KUB 57.122,same tablet (gap),tlhdig,CTH 391_XML_BESRIT/KBo 56.18+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 56.75,KUB 10.48,join,tlhdig,CTH 626_XML_HFR/KBo 39.63+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 56.77,KUB 2.3,join,tlhdig,CTH 627_XML_HFR/KBo 56.77+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 56.89,KBo 56.90,same tablet (gap),tlhdig,CTH 645_XML_HFR/KBo 13.216+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 56.227,VSNF 12.26,join,tlhdig,CTH 771_XML_HFR/KUB 17.33+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.1,KUB 14.25,join,tlhdig,CTH 61_XML_HAnn/KBo 57.1+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.10,KBo 64.4,join,tlhdig,CTH 261_XML_TLH/KBo 50.272+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.10,KUB 40.78,join,tlhdig,CTH 261_XML_TLH/KBo 50.272+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.12,KUB 23.19,join,tlhdig,CTH 275_XML_TLH/KBo 57.12+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.19,KUB 40.94,join,tlhdig,CTH 383_XML_GEBET/KUB 21.19a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.24,KBo 57.240,join,tlhdig,CTH 72_XML_TLH/KBo 50.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.24,KUB 31.121,join,tlhdig,CTH 72_XML_TLH/KBo 50.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.49,KUB 33.106,join,tlhdig,CTH 345_XML_MYTH/KBo 26.65+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.123,KUB 6.29,join,tlhdig,CTH 574_XML_HDivT/KBo 57.123+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.124,KUB 18.67,join,tlhdig,CTH 574_XML_HDivT/KBo 57.124+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.125,KUB 18.11,join,tlhdig,CTH 576_XML_HDivT/KBo 57.125+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.127b,KUB 16.30,join,tlhdig,CTH 572_XML_HDivT/KBo 57.127b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.130,KUB 5.24,join,tlhdig,CTH 577_XML_HDivT/KBo 57.130+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.133,KBo 58.85,join,tlhdig,CTH 577_XML_HDivT/KBo 54.110+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.202,KUB 25.32,join,tlhdig,CTH 681_XML_HFR/KBo 39.154+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.209,KUB 47.64,join,tlhdig,CTH 712_XML_HFR/KBo 57.209+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.214,KUB 28.104,same tablet (gap),tlhdig,CTH 744_XML_HFR/KBo 57.214+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.215,KUB 41.19,same tablet (gap),tlhdig,CTH 780_XML_TLH/KBo 57.215+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.228,KBo 65.129,join,tlhdig,CTH 345_XML_MYTH/KBo 26.61+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.228,KUB 33.104,same tablet (gap),tlhdig,CTH 345_XML_MYTH/KBo 26.61+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.238,KUB 23.72,join,tlhdig,CTH 146_XML_SVH/KUB 23.72+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 57.240,KUB 31.121a,join,tlhdig,CTH 72_XML_TLH/KBo 50.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.8,KUB 19.2,join,tlhdig,CTH 378_XML_GEBET/KUB 14.14+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.10,KUB 24.1,join,tlhdig,CTH 377_XML_GEBET/KUB 24.1+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.14,KUB 41.8,join,tlhdig,CTH 446_XML_TLH/KBo 48.89+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.57,KBo 59.53,same tablet (gap),tlhdig,CTH 483_XML_BESRIT/KBo 52.82+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.58,KBo 71.10,same tablet (gap),tlhdig,CTH 484_XML_BESRIT/KBo 51.93+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.69,KBo 58.70,join,tlhdig,CTH 530_XML_KULTINV/KBo 58.70+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.82,KUB 22.3,join,tlhdig,CTH 573_XML_HDivT/KBo 58.82+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.83,KUB 18.30,join,tlhdig,CTH 573_XML_HDivT/KBo 58.82+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.83,KUB 22.3,same tablet (gap),tlhdig,CTH 573_XML_HDivT/KBo 58.82+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.85,KUB 5.13,join,tlhdig,CTH 577_XML_HDivT/KBo 54.110+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.86,KUB 49.2,join,tlhdig,CTH 575_XML_HDivT/KBo 58.86+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.88,KUB 5.20,join,tlhdig,CTH 577_XML_HDivT/KBo 58.88+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.89,KUB 22.7,join,tlhdig,CTH 577_XML_HDivT/KBo 58.89+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.90,KUB 16.27,join,tlhdig,CTH 574_XML_HDivT/KBo 58.90+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.96,KUB 22.29,join,tlhdig,CTH 577_XML_HDivT/KBo 54.106+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.124,KUB 59.8,join,tlhdig,CTH 634_XML_ARINNA/KBo 58.124+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.125,KBo 65.14,join,tlhdig,CTH 750_XML_HFR/KBo 58.125+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.128,KUB 59.21,join,tlhdig,CTH 744_XML_HFR/KBo 58.128+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.129a,KBo 58.129b,same tablet (gap),tlhdig,CTH 638_XML_HFR/KBo 58.129b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.185,KBo 58.186,join,tlhdig,CTH 627_XML_HFR/KBo 58.185+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.212,KUB 55.55,join,tlhdig,CTH 704_XML_HFR/KBo 58.212+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.220,KUB 41.39,join,tlhdig,CTH 610_XML_HFR/KBo 58.220+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.222,KBo 59.175,same tablet (gap),tlhdig,CTH 610_XML_HFR/KBo 58.222+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 58.227,KBo 60.81,join,tlhdig,CTH 490_XML_TLH/KBo 27.159+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 59.16,KBo 59.17,same tablet (gap),tlhdig,CTH 458_XML_BESRIT/KBo 59.16+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 59.41,KBo 67.150,join,tlhdig,CTH 500-351-400/KBo 59.41+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 59.53,KUB 13.29,same tablet (gap),tlhdig,CTH 483_XML_BESRIT/KBo 52.82+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 59.58,KUB 45.79,join,tlhdig,CTH 500-001-300/KBo 59.58+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 59.64,KUB 38.3,join,tlhdig,CTH 527_XML_KULTINV/KUB 38.3+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 59.81,KBo 63.61,join,tlhdig,CTH 575_XML_HDivT/KBo 63.61+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 59.81,KBo 63.68,same tablet (gap),tlhdig,CTH 575_XML_HDivT/KBo 63.61+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 59.133,KBo 59.157,join,tlhdig,CTH 598_XML_HFR/KBo 59.133+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 59.171,KBo 67.270,join,tlhdig,CTH 610_XML_HFR/KBo 59.171+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 59.172,KBo 64.178,join,tlhdig,CTH 626_XML_HFR/KBo 59.172+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 59.175,VSNF 12.19,same tablet (gap),tlhdig,CTH 610_XML_HFR/KBo 58.222+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 59.177,KBo 64.178,join,tlhdig,CTH 626_XML_HFR/KBo 59.172+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 59.183,KUB 43.63,join,tlhdig,CTH 458_XML_BESRIT/KBo 59.183+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 60.2,KUB 2.11,join,tlhdig,CTH 81_XML_TLH/KUB 19.56+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 60.3,KUB 21.11,same tablet (gap),tlhdig,CTH 90_XML_TLH/KBo 22.73+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 60.12,KUB 33.28,join,tlhdig,CTH 325_XML_MYTH/KBo 26.124+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 60.64,KUB 47.90,join,tlhdig,CTH 485_XML_TLH/KBo 60.64+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 60.81,KUB 45.26,join,tlhdig,CTH 490_XML_TLH/KBo 27.159+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 60.95,KUB 50.64,join,tlhdig,CTH 574_XML_HDivT/KBo 60.95+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 60.99,KUB 15.11,join,tlhdig,CTH 584_XML_HDivT/KBo 60.99+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 60.226,KBo 60.227,join,tlhdig,CTH 791_XML_TLH/KBo 60.227+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 60.241,KUB 31.52,join,tlhdig,CTH 585_XML_HDivT/566_v+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 60.303,KUB 11.10,join,tlhdig,CTH 661_XML_HFR/KBo 60.303+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 61.99,KUB 18.41,join,tlhdig,CTH 577_XML_HDivT/KBo 61.99+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 61.108,KBo 65.212,join,tlhdig,CTH 604_XML_HFR/KBo 65.212+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 61.241,KUB 25.47,join,tlhdig,CTH 701_XML_HFR/KBo 33.110+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 61.243,KUB 47.112,join,tlhdig,CTH 361_XML_TLH/KBo 27.219+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 61.265,KUB 7.39,same tablet (gap),tlhdig,CTH 477_XML_TLH/KBo 61.265+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 61.297,KUB 31.88,join,tlhdig,CTH 261_XML_TLH/KBo 50.280a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 61.297,KUB 40.55,join,tlhdig,CTH 261_XML_TLH/KBo 50.280a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 63.6,KBo 67.58,join,tlhdig,CTH 250_XML_PTAC/KBo 18.165+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 63.16,KBo 63.17,join,tlhdig,CTH 458_XML_BESRIT/KBo 43.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 63.17,KBo 63.18,join,tlhdig,CTH 458_XML_BESRIT/KBo 43.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 63.18,KBo 63.19,join,tlhdig,CTH 458_XML_BESRIT/KBo 43.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 63.19,KBo 63.20,join,tlhdig,CTH 458_XML_BESRIT/KBo 43.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 63.20,KBo 63.21,join,tlhdig,CTH 458_XML_BESRIT/KBo 43.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 63.63,KUB 16.34,join,tlhdig,CTH 579_XML_HDivT/KBo 63.63+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 64.4,KUB 48.104,join,tlhdig,CTH 261_XML_TLH/KBo 50.272+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 64.9,KUB 24.15,same tablet (gap),tlhdig,CTH 397_XML_BESRIT/KUB 24.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 64.14,KUB 41.17,join,tlhdig,CTH 410_XML_BESRIT/KBo 64.14+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 64.14,KUB 41.17,join,tlhdig,CTH 999_XML_BESRIT/KBo 64.14+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 64.15,KUB 7.38,join,tlhdig,CTH 433_XML_BESRIT/KBo 64.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 64.28,KBo 65.365,join,tlhdig,CTH 484_XML_BESRIT/KBo 51.93+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 64.271,VBoT 97,join,tlhdig,CTH 408_XML_BESRIT/VBoT 97+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 64.294,KUB 26.50,join,tlhdig,CTH 225_XML_TLH/KBo 22.55+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 64.307,KUB 48.25,join,tlhdig,CTH 744_XML_HFR/KBo 64.307+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 65.129,KUB 33.102,join,tlhdig,CTH 345_XML_MYTH/KBo 26.61+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 65.161,KUB 31.70,join,tlhdig,CTH 260_XML_TLH/KBo 50.266b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 65.206,KUB 60.155,join,tlhdig,CTH 670-1926-1950/KUB 60.155+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 66.70,KUB 18.5,join,tlhdig,CTH 573_XML_HDivT/KBo 66.70+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 66.80,KBo 69.234,join,tlhdig,CTH 69_XML_TLH/KBo 19.71+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 66.110,KUB 10.27,join,tlhdig,CTH 714_XML_HFR/KBo 66.110+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 66.124,KUB 5.7,join,tlhdig,CTH 579_XML_HDivT/KBo 55.200+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 66.140,KBo 66.234,join,tlhdig,CTH 634_XML_ARINNA/KBo 66.140+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 66.151,KUB 40.56,join,tlhdig,CTH 261_XML_TLH/KBo 50.280a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 66.256,KUB 19.15,join,tlhdig,CTH 72_XML_TLH/KBo 50.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 66.256,KUB 31.121a,join,tlhdig,CTH 72_XML_TLH/KBo 50.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 66.258,KUB 16.35,join,tlhdig,CTH 577_XML_HDivT/KBo 55.202+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 66.258,KUB 16.35,join,tlhdig,CTH 579_XML_HDivT/KBo 55.202+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 66.258,KUB 22.21,same tablet (gap),tlhdig,CTH 577_XML_HDivT/KBo 55.202+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 66.258,KUB 22.21,same tablet (gap),tlhdig,CTH 579_XML_HDivT/KBo 55.202+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 67.115,KUB 56.4,same tablet (gap),tlhdig,CTH 585_XML_HDivT/KBo 55.212+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 67.144,KUB 4.64,join,tlhdig,CTH 532_XML_HDivT/KUB 4.64+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 67.308,KUB 13.18,same tablet (gap),tlhdig,CTH 264_XML_TLH/KBo 50.279+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 67.308,KUB 31.93,same tablet (gap),tlhdig,CTH 264_XML_TLH/KBo 50.279+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 68.59,KUB 60.22,join,tlhdig,CTH 651_XML_HFR/KBo 68.59+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 68.145,KUB 47.9,same tablet (gap),tlhdig,CTH 341_XML_TLH/KBo 51.228+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 69.98,KUB 52.106,join,tlhdig,CTH 712_XML_HFR/KBo 57.209+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 69.159,KUB 13.24,same tablet (gap),tlhdig,CTH 261_XML_TLH/KUB 31.89+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 69.170,KUB 40.60,join,tlhdig,CTH 261_XML_TLH/KBo 22.44+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 69.285,KUB 14.16,join,tlhdig,CTH 61_XML_HAnn/KBo 69.285+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 70.110,KUB 38.26,join,tlhdig,CTH 526_XML_KULTINV/KUB 38.26+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 70.110,KUB 38.27,same tablet (gap),tlhdig,CTH 526_XML_KULTINV/KUB 38.26+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 71.94,KUB 35.78,same tablet (gap),tlhdig,CTH 759_XML_luw/KUB 35.81+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 71.94,KUB 35.81,same tablet (gap),tlhdig,CTH 759_XML_luw/KUB 35.81+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 71.122,KBo 71.123,same tablet (gap),tlhdig,CTH 613_XML_HFR/KBo 71.122+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 71.175,KUB 3.85,join,tlhdig,CTH 19_XML_HAnn/KBo 71.215+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 71.181,KUB 7.1,join,tlhdig,CTH 999_XML_BESRIT/KBo 3.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 71.215,KUB 3.85,join,tlhdig,CTH 19_XML_HAnn/KBo 71.215+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 71.225,KUB 8.3,join,tlhdig,CTH 532_XML_HDivT/KUB 8.3+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KBo 71.227,KUB 51.87,join,tlhdig,CTH 635_XML_HFR/KUB 20.19+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 1.1,KUB 19.62,join,tlhdig,CTH 81_XML_TLH/KUB 1.1+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 1.1b,KUB 23.127,join,tlhdig,CTH 85_XML_HAnn/KBo 50.56+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 1.2,KUB 19.58,join,tlhdig,CTH 81_XML_TLH/KUB 1.2+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 1.3,KUB 19.72,join,tlhdig,CTH 81_XML_TLH/KUB 19.67+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 1.3,UBT 68,join,tlhdig,CTH 81_XML_TLH/KUB 19.67+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 1.4,KUB 19.70,join,tlhdig,CTH 81_XML_TLH/KBo 3.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 1.5,KUB 19.56,join,tlhdig,CTH 81_XML_TLH/KUB 19.56+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 1.7,KUB 19.70,join,tlhdig,CTH 81_XML_TLH/KBo 3.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 1.11,KUB 29.57,join,tlhdig,CTH 284_XML_TLH/KUB 29.57+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 1.13,KUB 2.12c,join,tlhdig,CTH 284_XML_TLH/KUB 1.13+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 1.16,KUB 40.65,join,tlhdig,CTH 6_XML_TLH/KUB 40.65+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 2.2,KUB 48.1,join,tlhdig,CTH 413_XML_TLH/KUB 2.2+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 2.2,KUB 48.1,join,tlhdig,CTH 999_XML_TLH/KUB 2.2+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 2.4,KUB 51.24,same tablet (gap),tlhdig,CTH 610_XML_HFR/KUB 2.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 2.11,KUB 21.28,join,tlhdig,CTH 81_XML_TLH/KUB 19.56+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 2.14,VSNF 12.12,same tablet (gap),tlhdig,CTH 612_XML_HFR/VSNF 12.13+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 2.14,VSNF 12.13,join,tlhdig,CTH 612_XML_HFR/VSNF 12.13+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 3.1c,KUB 3.1d,join,tlhdig,CTH 51_XML_SVH/KUB 3.1a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 3.7,KUB 4.94,join,tlhdig,CTH 49_XML_SVH/KUB 3.7+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 3.11,KUB 48.73,join,tlhdig,CTH 91_XML_TLH/KUB 48.73+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 3.11,VBoT 6,join,tlhdig,CTH 91_XML_TLH/KUB 48.73+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 3.23,KUB 3.84,join,tlhdig,CTH 166_XML_TLH/KBo 1.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 3.24,KUB 3.59,join,tlhdig,CTH 160_XML_TLH/KUB 3.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 3.66,Winckler 24,join,tlhdig,CTH 164_XML_TLH/KUB 3.66+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 3.119,KUB 14.5,same tablet (gap),tlhdig,CTH 62_XML_SVH/KUB 3.119+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 3.122,KUB 4.94,join,tlhdig,CTH 49_XML_SVH/KUB 3.7+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 4.33,KUB 56.10,join,tlhdig,CTH 585_XML_HDivT/KUB 56.10+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 4.46,KUB 43.1,same tablet (gap),tlhdig,CTH 546_XML_HDivT/KUB 4.46+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 5.1,KUB 52.65,join,tlhdig,CTH 561_XML_HDivT/KUB 5.1+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 5.3,KUB 18.52,join,tlhdig,CTH 563_XML_HDivT/KUB 5.3+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 5.4,KUB 18.53,join,tlhdig,CTH 563_XML_HDivT/KUB 5.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 5.6,KUB 18.54,join,tlhdig,CTH 570_XML_HDivT/KUB 5.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 5.10,KUB 16.33,join,tlhdig,CTH 567_XML_HDivT/KBo 52.37+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 5.10,KUB 16.83,join,tlhdig,CTH 567_XML_HDivT/KBo 52.37+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 5.13,KUB 22.9,same tablet (gap),tlhdig,CTH 577_XML_HDivT/KBo 54.110+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 5.20,KUB 18.56,join,tlhdig,CTH 577_XML_HDivT/KBo 58.88+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 5.23,KUB 16.68,join,tlhdig,CTH 577_XML_HDivT/KUB 16.68+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 5.24,KUB 18.57,join,tlhdig,CTH 577_XML_HDivT/KBo 57.130+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.4,KUB 49.71,join,tlhdig,CTH 570_XML_HDivT/KUB 6.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.6,KUB 50.94,join,tlhdig,CTH 578_XML_HDivT/KUB 6.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.7,KUB 18.58,join,tlhdig,CTH 572_XML_HDivT/KUB 6.7+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.9,KUB 18.59,join,tlhdig,CTH 578_XML_HDivT/KBo 44.204+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.11,KUB 16.14,join,tlhdig,CTH 578_XML_HDivT/KUB 6.11+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.12,KUB 16.19,join,tlhdig,CTH 577_XML_HDivT/KBo 41.230+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.13,KUB 18.62,join,tlhdig,CTH 578_XML_HDivT/KUB 6.13+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.16,KUB 18.64,same tablet (gap),tlhdig,CTH 578_XML_HDivT/KUB 6.16+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.19,KUB 52.63,join,tlhdig,CTH 576_XML_HDivT/KUB 6.19+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.29,KUB 18.63,join,tlhdig,CTH 574_XML_HDivT/KBo 57.123+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.41,UBT 158,same tablet (gap),tlhdig,CTH 68_XML_TLH/KBo 19.69+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.42,KUB 6.43,same tablet (gap),tlhdig,CTH 68_XML_TLH/KUB 6.44+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.42,KUB 19.53,join,tlhdig,CTH 68_XML_TLH/KUB 6.44+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.43,KUB 6.44,join,tlhdig,CTH 68_XML_TLH/KUB 6.44+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 6.47,KUB 21.44,join,tlhdig,CTH 214_XML_HAnn/KUB 6.47+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 7.5,KUB 9.27,same tablet (gap),tlhdig,CTH 406_XML_BESRIT/KUB 7.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 7.8,KUB 9.27,join,tlhdig,CTH 406_XML_BESRIT/KUB 7.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 7.24,KUB 58.29,join,tlhdig,CTH 526_XML_KULTINV/KUB 7.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 7.28,KUB 57.62,same tablet (gap),tlhdig,CTH 750_XML_HFR/KUB 57.62+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 7.53,KUB 12.58,join,tlhdig,CTH 409_XML_BESRIT/KUB 7.53+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 7.57,KUB 35.148,join,tlhdig,CTH 412_XML_TLH/KUB 35.148+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 7.59,KUB 40.16,join,tlhdig,CTH 427_XML_TLH/342_u+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 8.9,KUB 43.19,join,tlhdig,CTH 532_XML_HDivT/KUB 8.9+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 8.16,KUB 8.24,join,tlhdig,CTH 535_XML_HDivT/KBo 9.68+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 8.16,KUB 43.2,join,tlhdig,CTH 535_XML_HDivT/KBo 9.68+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 8.22,VBoT 70,join,tlhdig,CTH 535_XML_HDivT/KUB 8.22+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 8.25,KUB 8.26,same tablet (gap),tlhdig,CTH 535_XML_HDivT/KUB 8.26+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 8.34,KUB 43.13,join,tlhdig,CTH 549_XML_HDivT/KUB 8.34+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 8.38,KUB 44.63,same tablet (gap),tlhdig,CTH 461_XML_BESRIT/KUB 44.63+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 8.60,KUB 47.9,same tablet (gap),tlhdig,CTH 341_XML_TLH/KBo 51.228+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 8.74,KUB 58.96,join,tlhdig,CTH 277_XML_TLH/KUB 58.96+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 8.75,KUB 42.7,join,tlhdig,CTH 239_XML_TLH/KBo 19.14+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 8.78,KUB 42.6,join,tlhdig,CTH 239_XML_TLH/KBo 19.21+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 9.3,KUB 58.30,join,tlhdig,CTH 638_XML_HFR/KBo 54.126+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 9.4,KUB 55.20,join,tlhdig,CTH 409_XML_BESRIT/KUB 55.20+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 9.6,KUB 35.39,join,tlhdig,CTH 759_XML_luw/KUB 9.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 9.11,KUB 28.63,join,tlhdig,CTH 732_XML_TLH/KUB 28.82+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 9.13,KUB 24.5,join,tlhdig,CTH 419_XML_BESRIT/KUB 24.5+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 9.15,KUB 39.52,join,tlhdig,CTH 456_XML_BESRIT/KUB 39.52+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 9.15,KUB 39.52,join,tlhdig,CTH 456_XML_BESRIT/KUB 9.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 9.24,KUB 25.25,join,tlhdig,CTH 678_XML_HFR/KBo 64.163+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 9.25,KUB 27.67,join,tlhdig,CTH 391_XML_BESRIT/KUB 9.25+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 9.39,KUB 43.59,join,tlhdig,CTH 453_XML_BESRIT/KUB 43.59+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 10.11,KUB 51.13,same tablet (gap),tlhdig,CTH 613_XML_HFR/KBo 24.89+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 10.20,KUB 44.47,join,tlhdig,CTH 706_XML_HFR/KUB 44.47+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 10.26,KUB 20.85,same tablet (gap),tlhdig,CTH 593_XML_HFR/KUB 20.48+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 10.34,KUB 10.64,join,tlhdig,CTH 610_XML_HFR/KBo 13.217+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 10.37,Montserrat 1,join,tlhdig,CTH 634_XML_ARINNA/KUB 10.37+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 10.54,KUB 11.16,join,tlhdig,CTH 626_XML_HFR/KUB 10.54+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 10.64,VSNF 12.21,join,tlhdig,CTH 610_XML_HFR/KBo 13.217+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 10.76,KUB 12.34,join,tlhdig,CTH 404_XML_BESRIT/KUB 12.34+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 10.78,KUB 20.25,join,tlhdig,CTH 599_XML_HFR/KBo 30.155+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 10.98,KUB 20.53,same tablet (gap),tlhdig,CTH 626_XML_HFR/KUB 20.53+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 10.100,KUB 44.25,join,tlhdig,CTH 627_XML_HFR/KUB 10.100+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 11.4,KUB 11.11,join,tlhdig,CTH 661_XML_HFR/KUB 11.11+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 11.7,KUB 36.122,join,tlhdig,CTH 661_XML_HFR/KBo 13.42+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 11.8,KUB 11.9,join,tlhdig,CTH 661_XML_HFR/KUB 11.9+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 11.18,KUB 20.63,join,tlhdig,CTH 611_XML_HFR/KUB 11.18+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 11.29,KUB 41.52,join,tlhdig,CTH 612_XML_HFR/KBo 13.222+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 11.30,KUB 44.14,join,tlhdig,CTH 626_XML_HFR/KUB 11.30+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 11.32,KUB 20.17,join,tlhdig,CTH 738_XML_HFR/KBo 37.51+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 11.32,KUB 25.51,join,tlhdig,CTH 738_XML_HFR/KBo 37.51+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.2,KUB 59.14,same tablet (gap),tlhdig,CTH 526_XML_KULTINV/KUB 12.2+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.8,KUB 20.87,join,tlhdig,CTH 739_XML_HFR/KUB 12.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.23,KUB 29.5,join,tlhdig,CTH 481_XML_HFR/KUB 12.23+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.31,KUB 43.51,join,tlhdig,CTH 486_XML_BESRIT/IBoT 2.112+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.31,KUB 43.51,join,tlhdig,CTH 486_XML_BESRIT/KUB 43.51+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.31,KUB 48.100,join,tlhdig,CTH 486_XML_BESRIT/IBoT 2.112+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.34,KUB 41.12,join,tlhdig,CTH 404_XML_BESRIT/KUB 12.34+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.36,KUB 60.9,join,tlhdig,CTH 530_XML_KULTINV/KUB 12.36+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.42,KUB 17.33,same tablet (gap),tlhdig,CTH 771_XML_HFR/KUB 17.33+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.42,VSNF 12.26,same tablet (gap),tlhdig,CTH 771_XML_HFR/KUB 17.33+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.45,KUB 53.22,join,tlhdig,CTH 528_XML_KULTINV/KUB 12.45+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.50,KUB 17.27,join,tlhdig,CTH 780_XML_TLH/KUB 17.27+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.50,KUB 40.67,join,tlhdig,CTH 780_XML_TLH/KUB 17.27+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.53,KUB 52.107,join,tlhdig,CTH 780_XML_TLH/KUB 58.107+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.53,KUB 58.107,join,tlhdig,CTH 780_XML_TLH/KUB 58.107+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.55,KUB 12.57,join,tlhdig,CTH 453_XML_BESRIT/KUB 12.57+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.59,KUB 15.39,join,tlhdig,CTH 404_XML_BESRIT/KUB 12.34+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 12.63,KUB 36.70,join,tlhdig,CTH 412_XML_TLH/KUB 12.63+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.1,KUB 31.87,join,tlhdig,CTH 261_XML_TLH/KBo 50.280a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.2,KUB 31.84,join,tlhdig,CTH 261_XML_TLH/KBo 22.44+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.5,KUB 31.92,same tablet (gap),tlhdig,CTH 264_XML_TLH/KBo 50.283+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.5,KUB 31.95,same tablet (gap),tlhdig,CTH 264_XML_TLH/KBo 50.283+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.6,KUB 13.17,join,tlhdig,CTH 264_XML_TLH/KBo 50.276b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.11,KUB 40.32,same tablet (gap),tlhdig,CTH 291_XML_TLH/KUB 29.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.12,KUB 13.13,same tablet (gap),tlhdig,CTH 291_XML_TLH/KUB 13.13+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.14,KUB 13.16,join,tlhdig,CTH 292_XML_TLH/KUB 29.33+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.17,KUB 31.120,join,tlhdig,CTH 264_XML_TLH/KBo 50.276b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.19,KUB 31.120,join,tlhdig,CTH 264_XML_TLH/KBo 50.276b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.27,KUB 23.77,join,tlhdig,CTH 138_XML_SVH/KUB 23.77a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.27,KUB 23.77a,join,tlhdig,CTH 138_XML_SVH/KUB 23.77a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.28,KUB 40.61,join,tlhdig,CTH 267_XML_TLH/KUB 13.28+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.34,KUB 40.84,join,tlhdig,CTH 295_XML_TLH/KUB 13.34+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 13.35,KUB 23.80,join,tlhdig,CTH 293_XML_TLH/KUB 13.35+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 14.7,KUB 21.19,join,tlhdig,CTH 383_XML_GEBET/KUB 21.19+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 14.13,KUB 23.124,join,tlhdig,CTH 378_XML_GEBET/KUB 14.13+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 14.14,KUB 19.1,join,tlhdig,CTH 378_XML_GEBET/KUB 14.14+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 14.20,KUB 19.39,same tablet (gap),tlhdig,CTH 61_XML_HAnn/KBo 19.76+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 14.21,KUB 19.38,same tablet (gap),tlhdig,CTH 61_XML_HAnn/KUB 14.21+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 14.26,KUB 26.59,join,tlhdig,CTH 69_XML_SVH/KUB 19.50+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 14.26,KUB 48.74,join,tlhdig,CTH 69_XML_SVH/KUB 19.50+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 14.28,KUB 14.29,same tablet (gap),tlhdig,CTH 61_XML_HAnn/KUB 14.29+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 14.29,KUB 19.3,join,tlhdig,CTH 61_XML_HAnn/KUB 14.29+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 15.5,KUB 48.122,join,tlhdig,CTH 583_XML_HDivT/KBo 43.66+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 15.17,KUB 31.61,join,tlhdig,CTH 585_XML_HDivT/KBo 55.212+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 15.33a,KUB 60.151,same tablet (gap),tlhdig,CTH 483_XML_BESRIT/KBo 60.80+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 15.33b,KUB 58.76,join,tlhdig,CTH 483_XML_BESRIT/KBo 60.80+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 15.33b,KUB 60.151,same tablet (gap),tlhdig,CTH 483_XML_BESRIT/KBo 60.80+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 15.36,KUB 43.50,join,tlhdig,CTH 486_XML_BESRIT/KUB 43.50+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 15.38,KUB 58.76,join,tlhdig,CTH 483_XML_BESRIT/KBo 60.80+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.8,KUB 52.79,same tablet (gap),tlhdig,CTH 577_XML_HDivT/KUB 16.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.10,KUB 49.80,join,tlhdig,CTH 582_XML_HDivT/KUB 16.10+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.15,KUB 16.79,join,tlhdig,CTH 576_XML_HDivT/KUB 16.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.18,KUB 50.30,join,tlhdig,CTH 572_XML_HDivT/KUB 16.18+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.19,KUB 18.10,join,tlhdig,CTH 577_XML_HDivT/KBo 41.230+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.21,KUB 16.80,same tablet (gap),tlhdig,CTH 572_XML_HDivT/KUB 16.21+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.27,KUB 16.39,same tablet (gap),tlhdig,CTH 574_XML_HDivT/KBo 58.90+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.29,KUB 16.81,join,tlhdig,CTH 578_XML_HDivT/KUB 16.29+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.30,KUB 16.82,join,tlhdig,CTH 572_XML_HDivT/KBo 57.127b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.31,KUB 18.57,join,tlhdig,CTH 577_XML_HDivT/KBo 57.130+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.32,KUB 16.41,join,tlhdig,CTH 569_XML_HDivT/KBo 54.99+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.39,KUB 22.11,join,tlhdig,CTH 574_XML_HDivT/KBo 58.90+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.41,KUB 50.6,join,tlhdig,CTH 569_XML_HDivT/KBo 54.99+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.44,KUB 49.64,join,tlhdig,CTH 577_XML_HDivT/KUB 16.44+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.45,KUB 16.51,join,tlhdig,CTH 577_XML_HDivT/KUB 16.45+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.48,KUB 16.50,join,tlhdig,CTH 577_XML_HDivT/KUB 16.48+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.56,KUB 49.11,join,tlhdig,CTH 577_XML_HDivT/KUB 16.56+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.63,VBoT 96,join,tlhdig,CTH 580_XML_HDivT/KUB 16.63+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 16.71,KUB 49.10,join,tlhdig,CTH 582_XML_HDivT/KUB 16.71+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 17.7,KUB 33.93,join,tlhdig,CTH 345_XML_MYTH/KBo 26.58+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 17.7,KUB 33.96,join,tlhdig,CTH 345_XML_MYTH/KBo 26.58+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 18.5,KUB 49.13,join,tlhdig,CTH 573_XML_HDivT/KBo 66.70+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 18.6,KUB 49.2,same tablet (gap),tlhdig,CTH 575_XML_HDivT/KBo 58.86+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 18.8,KUB 22.6,join,tlhdig,CTH 580_XML_HDivT/KUB 18.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 18.12,KUB 22.15,join,tlhdig,CTH 564_XML_HDivT/KUB 18.12+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 18.15,KUB 22.23,same tablet (gap),tlhdig,CTH 573_XML_HDivT/KUB 18.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 18.18,KUB 50.66,join,tlhdig,CTH 574_XML_HDivT/KUB 18.18+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 18.18,KUB 50.66,join,tlhdig,CTH 579_XML_HDivT/KUB 18.18+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 18.19,KUB 50.107,join,tlhdig,CTH 574_XML_HDivT/KUB 18.19+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 18.19,KUB 50.107,join,tlhdig,CTH 579_XML_HDivT/KUB 18.19+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 18.28,KUB 22.1,same tablet (gap),tlhdig,CTH 578_XML_HDivT/KUB 18.28+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 18.29,KUB 50.49,join,tlhdig,CTH 577_XML_HDivT/KUB 18.29+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 18.51,KUB 50.5,join,tlhdig,CTH 569_XML_HDivT/KBo 2.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 18.60,KUB 18.61,join,tlhdig,CTH 578_XML_HDivT/KUB 18.60+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.1,KUB 19.2,join,tlhdig,CTH 378_XML_GEBET/KUB 14.14+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.6,KUB 21.1,join,tlhdig,CTH 76_XML_SVH/KBo 19.73a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.6,KUB 21.1,join,tlhdig,CTH 76_XML_SVH/KUB 19.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.6,KUB 21.1,join,tlhdig,CTH 76_XML_TLH/KUB 19.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.15,KUB 48.111,same tablet (gap),tlhdig,CTH 72_XML_TLH/KBo 50.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.17,KUB 26.62,join,tlhdig,CTH 140_XML_SVH/KUB 26.62+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.25,KUB 19.26,same tablet (gap),tlhdig,CTH 44_XML_SVH/KUB 19.25+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.31,KUB 31.21,join,tlhdig,CTH 63_XML_TLH/KBo 50.77+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.34,KUB 19.35,same tablet (gap),tlhdig,CTH 61_XML_HAnn/KUB 23.81+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.34,KUB 23.81,join,tlhdig,CTH 61_XML_HAnn/KUB 23.81+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.41,KUB 31.12,join,tlhdig,CTH 63_XML_TLH/KBo 50.45+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.42,KUB 40.9,join,tlhdig,CTH 63_XML_TLH/KUB 40.9+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.48,KUB 21.49,same tablet (gap),tlhdig,CTH 62_XML_SVH/KUB 21.49+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.48,KUB 23.6,same tablet (gap),tlhdig,CTH 62_XML_SVH/KUB 21.49+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.49,KUB 23.25,join,tlhdig,CTH 69_XML_SVH/KUB 19.49+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.50,KUB 40.39,join,tlhdig,CTH 69_XML_SVH/KUB 19.50+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.52,KUB 40.53,join,tlhdig,CTH 68_XML_TLH/KBo 50.38+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.55,KUB 48.90,join,tlhdig,CTH 182_XML_TLH/KBo 18.117+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.57,KUB 21.28,join,tlhdig,CTH 81_XML_TLH/KUB 19.56+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.58,KUB 19.59,join,tlhdig,CTH 81_XML_TLH/KUB 1.2+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.61,KUB 19.62,join,tlhdig,CTH 81_XML_TLH/KUB 1.1+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.63,KUB 26.46,join,tlhdig,CTH 81_XML_TLH/KUB 1.1+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.65,KUB 19.68,join,tlhdig,CTH 81_XML_TLH/KUB 1.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.65,KUB 31.13,join,tlhdig,CTH 81_XML_TLH/KUB 1.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.66,KUB 26.44,join,tlhdig,CTH 81_XML_TLH/KUB 1.1+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 19.66,KUB 26.46,join,tlhdig,CTH 81_XML_TLH/KUB 1.1+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 20.2,VSNF 12.7,same tablet (gap),tlhdig,CTH 627_XML_HFR/KUB 51.74+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 20.16,KUB 54.28,join,tlhdig,CTH 694_XML_HFR/KUB 20.16+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 20.19,KUB 51.87,join,tlhdig,CTH 635_XML_HFR/KUB 20.19+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 20.20,KUB 20.23,same tablet (gap),tlhdig,CTH 628_XML_HFR/KUB 20.23+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 20.29,KUB 41.26,join,tlhdig,CTH 750_XML_HFR/KUB 41.26+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 20.48,KUB 20.85,same tablet (gap),tlhdig,CTH 593_XML_HFR/KUB 20.48+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 20.50,KUB 25.19,join,tlhdig,CTH 626_XML_HFR/KUB 25.19+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 20.59,KUB 44.2,join,tlhdig,CTH 616_XML_HFR/KUB 44.2+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 20.59,KUB 60.40,join,tlhdig,CTH 616_XML_HFR/KUB 44.2+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 20.76,KUB 46.6,join,tlhdig,CTH 634_XML_ARINNA/KUB 20.76+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 20.86,KUB 60.164,join,tlhdig,CTH 500-301-350/KUB 20.86+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 20.93,KUB 54.77,join,tlhdig,CTH 704_XML_HFR/KUB 20.93+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 21.2,KUB 48.95,join,tlhdig,CTH 76_XML_SVH/KUB 21.2+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 21.6,KUB 21.6a,same tablet (gap),tlhdig,CTH 82_XML_HAnn/KUB 21.6a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 21.6a,KUB 31.19,same tablet (gap),tlhdig,CTH 82_XML_HAnn/KUB 21.6a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 21.12,KUB 23.127,join,tlhdig,CTH 85_XML_HAnn/KBo 50.56+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 21.18,KUB 26.34,same tablet (gap),tlhdig,CTH 51_XML_SVH/KUB 21.18+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 21.19a,KUB 40.94,join,tlhdig,CTH 383_XML_GEBET/KUB 21.19a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 21.42,KUB 26.12,join,tlhdig,CTH 255_XML_TLH/KBo 50.108+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 21.43,KUB 26.13,join,tlhdig,CTH 255_XML_TLH/KUB 26.13+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 21.47,KUB 23.82,join,tlhdig,CTH 268_XML_TLH/KBo 19.58+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 22.1,KUB 52.30,join,tlhdig,CTH 578_XML_HDivT/KUB 18.28+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 22.20,KUB 22.21,join,tlhdig,CTH 577_XML_HDivT/KBo 55.202+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 22.20,KUB 22.21,join,tlhdig,CTH 579_XML_HDivT/KBo 55.202+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 22.25,KUB 50.55,join,tlhdig,CTH 562_XML_HDivT/KUB 22.25+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 22.30,KUB 49.19,same tablet (gap),tlhdig,CTH 573_XML_HDivT/KUB 22.30+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.1,KUB 31.43,join,tlhdig,CTH 105_XML_SVH/93_w+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.4,KUB 26.52,join,tlhdig,CTH 212_XML_TLH/KUB 26.52+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.17,KUB 31.117,join,tlhdig,CTH 375_XML_GEBET/KUB 23.17+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.20,KUB 23.33,same tablet (gap),tlhdig,CTH 4_XML_HAnn/KUB 23.20+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.28,KUB 40.5,join,tlhdig,CTH 14_XML_HAnn/KBo 22.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.33,KUB 40.6,join,tlhdig,CTH 4_XML_HAnn/KUB 23.20+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.36,KUB 31.35,join,tlhdig,CTH 61_XML_HAnn/KUB 23.36+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.37,KUB 31.43,same tablet (gap),tlhdig,CTH 105_XML_SVH/93_w+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.44,KUB 26.32,join,tlhdig,CTH 124_XML_TLH/KUB 26.32+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.44,KUB 31.106,join,tlhdig,CTH 124_XML_TLH/KUB 26.32+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.53,KUB 31.110,join,tlhdig,CTH 12_XML_HAnn/KUB 31.110+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.61,KUB 26.78,join,tlhdig,CTH 214_XML_HAnn/KUB 23.61+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.68,KUB 26.41,same tablet (gap),tlhdig,CTH 133_XML_SVH/KUB 26.41+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.73,KUB 26.37,join,tlhdig,CTH 42_XML_SVH/KBo 19.44+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.77,KUB 26.40,join,tlhdig,CTH 138_XML_SVH/KUB 23.77a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.78b,KUB 26.6,join,tlhdig,CTH 139_XML_SVH/KUB 40.36+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.109,VSNF 12.130,same tablet (gap),tlhdig,CTH 209_XML_TLH/KUB 23.109+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.112,KUB 26.1,join,tlhdig,CTH 255_XML_TLH/KUB 26.1+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.115,KUB 31.117,join,tlhdig,CTH 375_XML_GEBET/KUB 23.17+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.126,KUB 31.21,join,tlhdig,CTH 63_XML_TLH/KBo 50.77+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 23.126,KUB 40.29,join,tlhdig,CTH 63_XML_TLH/KBo 50.77+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 24.3,KUB 31.144,join,tlhdig,CTH 376_XML_GEBET/KUB 24.3+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 24.4,KUB 30.12,join,tlhdig,CTH 376_XML_GEBET/KUB 24.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 24.8,KUB 36.60,join,tlhdig,CTH 360_XML_MYTH/KUB 24.8.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 25.2,KUB 25.6,join,tlhdig,CTH 592_XML_HFR/KUB 25.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 25.20,KUB 46.23,join,tlhdig,CTH 618_XML_HFR/KUB 57.99+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 25.25,KUB 55.60,join,tlhdig,CTH 678_XML_HFR/KBo 64.163+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 25.26,KUB 42.86,same tablet (gap),tlhdig,CTH 529_XML_KULTINV/KUB 56.39.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 25.37,KUB 35.132,join,tlhdig,CTH 771_XML_HFR/KUB 35.132+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 25.37,KUB 51.9,join,tlhdig,CTH 771_XML_HFR/KUB 35.132+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 25.48,KUB 44.49,join,tlhdig,CTH 628_XML_HFR/KUB 44.49+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 25.48,VSNF 12.24,join,tlhdig,CTH 628_XML_HFR/KUB 44.49+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 26.5,KUB 31.51,join,tlhdig,CTH 585_XML_HDivT/KUB 31.51+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 26.5,KUB 56.8,join,tlhdig,CTH 585_XML_HDivT/KUB 31.51+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 26.6,KUB 40.36,join,tlhdig,CTH 139_XML_SVH/KUB 40.36+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 26.24,KUB 40.15,join,tlhdig,CTH 260_XML_TLH/KBo 50.266b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 26.29,KUB 31.55,join,tlhdig,CTH 144_XML_SVH/KUB 26.29+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 26.29,KUB 31.55,join,tlhdig,CTH 144_XML_SVH/KUB 31.55+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 26.59,KUB 40.39,join,tlhdig,CTH 69_XML_SVH/KUB 19.50+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 26.61,KUB 31.61,join,tlhdig,CTH 585_XML_HDivT/KBo 55.212+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 26.61,KUB 56.4,same tablet (gap),tlhdig,CTH 585_XML_HDivT/KBo 55.212+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 26.63,KUB 31.73,join,tlhdig,CTH 585_XML_HDivT/KBo 51.121+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 26.63,KUB 56.9,join,tlhdig,CTH 585_XML_HDivT/KBo 51.121+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 27.24,KUB 47.32,join,tlhdig,CTH 777_XML_TLH/KBo 27.93+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 27.29,VBoT 120,join,tlhdig,CTH 780_XML_TLH/KBo 12.85+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 27.30,KUB 54.80,join,tlhdig,CTH 705_XML_HFR/KUB 54.80+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 27.40,KUB 36.61,join,tlhdig,CTH 361_XML_TLH/KUB 27.40+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 27.48,KUB 40.97,join,tlhdig,CTH 628_XML_HFR/IBoT 2.85+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 27.59,KUB 54.2,join,tlhdig,CTH 691_XML_HFR/KBo 45.168+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 27.61,KUB 54.21,join,tlhdig,CTH 692_XML_HFR/KUB 27.61+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 27.64,KUB 27.66,same tablet (gap),tlhdig,CTH 692_XML_HFR/KUB 27.64+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 27.68,KUB 42.100,join,tlhdig,CTH 526_XML_KULTINV/KBo 26.181+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 27.68,KUB 42.100,join,tlhdig,CTH 526_XML_KULTINV/KUB 42.100+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.3,KUB 48.61,join,tlhdig,CTH 727_XML_TLH/KUB 28.3+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.5,VBoT 73,same tablet (gap),tlhdig,CTH 727_XML_TLH/KUB 28.5+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.9,KUB 44.60,join,tlhdig,CTH 731_XML_TLH/KUB 44.60+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.16,KUB 28.58,same tablet (gap),tlhdig,CTH 746_XML_HFR/KUB 28.16+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.53,KUB 48.4,same tablet (gap),tlhdig,CTH 735_XML_HFR/KUB 28.53+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.58,KUB 48.35,join,tlhdig,CTH 746_XML_HFR/KUB 28.16+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.76,KUB 48.12,join,tlhdig,CTH 733_XML_HFR/KBo 63.126+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.77,KUB 48.12,join,tlhdig,CTH 733_XML_HFR/KBo 63.126+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.86,KUB 48.23,join,tlhdig,CTH 734_XML_TLH/KUB 28.86.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.88,KUB 40.85,join,tlhdig,CTH 295_XML_TLH/KUB 40.85+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.88,KUB 40.85,join,tlhdig,CTH 734_XML_TLH/KUB 40.85+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.89,KUB 48.20,join,tlhdig,CTH 678_XML_HFR/KUB 28.89+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.91,KUB 58.6,join,tlhdig,CTH 744_XML_HFR/KUB 28.91+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.102,KUB 41.7,join,tlhdig,CTH 732_XML_TLH/KUB 41.7+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 28.107,KUB 28.110,same tablet (gap),tlhdig,CTH 743_XML_HFR/KUB 28.107+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.18,KUB 29.20,same tablet (gap),tlhdig,CTH 291_XML_TLH/KUB 29.20+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.21,KUB 29.22,join,tlhdig,CTH 292_XML_TLH/KUB 29.23+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.22,KUB 29.23,join,tlhdig,CTH 292_XML_TLH/KUB 29.23+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.25,KUB 29.28,same tablet (gap),tlhdig,CTH 292_XML_TLH/KBo 25.85+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.25,KUB 29.36,join,tlhdig,CTH 292_XML_TLH/KBo 25.85+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.26,KUB 29.27,same tablet (gap),tlhdig,CTH 292_XML_TLH/KUB 29.26+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.28,KUB 29.29,join,tlhdig,CTH 292_XML_TLH/KBo 25.85+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.29,KUB 29.30,join,tlhdig,CTH 292_XML_TLH/KBo 25.85+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.34,KUB 29.37,join,tlhdig,CTH 292_XML_TLH/KUB 29.34+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.36,KUB 29.38,same tablet (gap),tlhdig,CTH 292_XML_TLH/KBo 25.85+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.42,KUB 29.46,same tablet (gap),tlhdig,CTH 286_XML_TLH/ABoT 2.13+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.43,KUB 29.45,same tablet (gap),tlhdig,CTH 286_XML_TLH/KUB 29.45+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.46,KUB 29.53,join,tlhdig,CTH 286_XML_TLH/ABoT 2.13+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.58,KUB 29.59,join,tlhdig,CTH 811_XML_TLH/KUB 37.84+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 29.58,KUB 37.84,join,tlhdig,CTH 811_XML_TLH/KUB 37.84+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.9,KUB 37.157,join,tlhdig,CTH 534_XML_HDivT/KUB 30.9+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.15,KUB 32.111,join,tlhdig,CTH 450_XML_BESRIT/KUB 30.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.16,KUB 39.1,join,tlhdig,CTH 450_XML_BESRIT/KUB 30.16+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.18,KUB 39.3,join,tlhdig,CTH 450_XML_BESRIT/KUB 30.16+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.19,KUB 30.22,same tablet (gap),tlhdig,CTH 450_XML_BESRIT/KUB 30.21+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.19,KUB 39.7,join,tlhdig,CTH 450_XML_BESRIT/KUB 30.21+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.20,KUB 30.22,join,tlhdig,CTH 450_XML_BESRIT/KUB 30.21+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.20,KUB 34.66,join,tlhdig,CTH 450_XML_BESRIT/KUB 30.21+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.21,KUB 39.7,join,tlhdig,CTH 450_XML_BESRIT/KUB 30.21+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.23,KUB 39.16,same tablet (gap),tlhdig,CTH 450_XML_BESRIT/KUB 30.16+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.24a,KUB 34.65,join,tlhdig,CTH 450_XML_BESRIT/KUB 30.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.24a,KUB 39.35,join,tlhdig,CTH 450_XML_BESRIT/KUB 30.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.25,KUB 34.68,join,tlhdig,CTH 450_XML_BESRIT/KUB 39.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.25,KUB 39.4,join,tlhdig,CTH 450_XML_BESRIT/KUB 39.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.28,KUB 39.23,join,tlhdig,CTH 488_XML_BESRIT/KUB 30.28+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.28,KUB 39.23,join,tlhdig,CTH 488_XML_HFR/KUB 30.28+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.34,KUB 60.75,join,tlhdig,CTH 400_XML_BESRIT/KUB 30.34+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.40,KUB 34.125,same tablet (gap),tlhdig,CTH 628_XML_HFR/KUB 30.40+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.44,KUB 30.58,join,tlhdig,CTH 277_XML_TLH/KBo 14.68+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.45,KUB 30.51,same tablet (gap),tlhdig,CTH 277_XML_TLH/KUB 30.51+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.49,KUB 30.50,join,tlhdig,CTH 277_XML_TLH/KUB 30.53+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.52,KUB 30.68,same tablet (gap),tlhdig,CTH 278_XML_TLH/KBo 31.1+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 30.57,KUB 30.59,join,tlhdig,CTH 276_XML_TLH/KUB 30.57+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.2,KUB 31.17,join,tlhdig,CTH 19_XML_HAnn/KBo 3.67+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.26,KUB 31.27,same tablet (gap),tlhdig,CTH 86_XML_TLH/Bo 4333+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.36,KUB 40.29,join,tlhdig,CTH 63_XML_TLH/KBo 50.77+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.58,KUB 31.75,same tablet (gap),tlhdig,CTH 585_XML_HDivT/KUB 31.58+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.63,KUB 31.73,join,tlhdig,CTH 585_XML_HDivT/KBo 51.121+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.65,KUB 31.65a,join,tlhdig,CTH 240_XML_PTAC/KUB 31.65+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.65a,KUB 31.65b,join,tlhdig,CTH 240_XML_PTAC/KUB 31.65+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.71,KUB 60.97,join,tlhdig,CTH 584_XML_HDivT/KUB 31.71+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.72,KUB 48.107,join,tlhdig,CTH 375_XML_GEBET/KUB 48.107+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.84,KUB 40.60,join,tlhdig,CTH 261_XML_TLH/KBo 22.44+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.85,KUB 31.91,same tablet (gap),tlhdig,CTH 261_XML_TLH/KBo 50.277+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.85,KUB 40.57,join,tlhdig,CTH 261_XML_TLH/KBo 50.277+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.86,KUB 40.58,join,tlhdig,CTH 261_XML_TLH/KBo 50.272+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.90,KUB 31.91,join,tlhdig,CTH 261_XML_TLH/KBo 50.277+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.107,UBT 69,same tablet (gap),tlhdig,CTH 259_XML_TLH/KBo 50.265+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.108,KUB 40.57,join,tlhdig,CTH 261_XML_TLH/KBo 50.277+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.121,KUB 31.121a,join,tlhdig,CTH 72_XML_TLH/KUB 31.121+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.121a,KUB 48.111,join,tlhdig,CTH 72_XML_TLH/KUB 31.121+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.124,KUB 48.28,join,tlhdig,CTH 375_XML_GEBET/KUB 31.124+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.131,KUB 31.132,join,tlhdig,CTH 372_XML_GEBET/KUB 31.127+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.132,KUB 36.79,join,tlhdig,CTH 372_XML_GEBET/KUB 31.127+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.143,KUB 31.143a,same tablet (gap),tlhdig,CTH 733_XML_HFR/KUB 31.143+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 31.143a,VBoT 124,join,tlhdig,CTH 733_XML_HFR/KUB 31.143+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.5,KUB 32.8,same tablet (gap),tlhdig,CTH 759_XML_luw/KUB 32.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.9,KUB 32.11,same tablet (gap),tlhdig,CTH 761_XML_luw/KUB 32.9+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.10,KUB 32.81,join,tlhdig,CTH 761_XML_luw/KUB 32.81+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.10,KUB 35.19,join,tlhdig,CTH 761_XML_luw/KUB 32.81+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.12,KUB 35.20,same tablet (gap),tlhdig,CTH 761_XML_luw/KUB 35.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.12,KUB 35.22,same tablet (gap),tlhdig,CTH 761_XML_luw/KUB 35.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.14,KUB 34.62,join,tlhdig,CTH 761_XML_luw/KUB 34.62+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.16,KUB 32.117,join,tlhdig,CTH 752_XML_HFR/KUB 32.117+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.16,KUB 35.93,join,tlhdig,CTH 752_XML_HFR/KUB 32.117+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.18,KUB 35.164,join,tlhdig,CTH 752_XML_HFR/KBo 25.139+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.24,KUB 32.40,join,tlhdig,CTH 777_XML_TLH/KUB 32.40+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.28,KUB 32.46,join,tlhdig,CTH 701_XML_HFR/KUB 32.38+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.32,KUB 47.26,join,tlhdig,CTH 778_XML_TLH/KBo 23.32+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.38,KUB 32.46,join,tlhdig,CTH 701_XML_HFR/KUB 32.38+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.42,KUB 32.43,join,tlhdig,CTH 701_XML_HFR/KUB 32.42+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.47,KUB 32.74,join,tlhdig,CTH 701_XML_HFR/KBo 40.314+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.49a,KUB 32.49b,join,tlhdig,CTH 701_XML_HFR/KBo 24.66+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.61,KUB 32.65,join,tlhdig,CTH 628_XML_HFR/KBo 33.191+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.72,KUB 32.97,join,tlhdig,CTH 704_XML_HFR/KUB 32.97+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.99,KUB 32.128,join,tlhdig,CTH 628_XML_HFR/KUB 32.128+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 32.111,KUB 39.11,join,tlhdig,CTH 450_XML_BESRIT/KUB 30.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.1,KUB 33.3,join,tlhdig,CTH 324_XML_MYTH/KBo 34.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.2,KUB 33.3,same tablet (gap),tlhdig,CTH 324_XML_MYTH/KBo 34.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.6,KUB 33.7,same tablet (gap),tlhdig,CTH 324_XML_MYTH/KUB 33.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.15,KUB 33.21,same tablet (gap),tlhdig,CTH 326_XML_MYTH/KUB 33.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.17,KUB 33.65,same tablet (gap),tlhdig,CTH 330_XML_HFR/KUB 33.17+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.22,KUB 33.23,join,tlhdig,CTH 325_XML_MYTH/KUB 33.22+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.24,KUB 33.28,same tablet (gap),tlhdig,CTH 325_XML_MYTH/KBo 26.124+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.25,KUB 36.71,join,tlhdig,CTH 325_XML_MYTH/KUB 33.27+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.26,KUB 33.27,join,tlhdig,CTH 325_XML_MYTH/KUB 33.27+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.29,KUB 33.30,join,tlhdig,CTH 325_XML_MYTH/KUB 33.27+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.47,KUB 33.54,join,tlhdig,CTH 334_XML_MYTH/KUB 33.54+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.87,KUB 36.12,join,tlhdig,CTH 345_XML_MYTH/KBo 26.64+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.93,KUB 36.7a,join,tlhdig,CTH 345_XML_MYTH/KBo 26.58+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.95,KUB 36.7a,join,tlhdig,CTH 345_XML_MYTH/KBo 26.58+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.95,KUB 36.7b,join,tlhdig,CTH 345_XML_MYTH/KBo 26.58+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.98,KUB 36.8,join,tlhdig,CTH 345_XML_MYTH/KUB 33.98+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.104,KUB 36.9,join,tlhdig,CTH 345_XML_MYTH/KBo 26.61+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.112,KUB 36.2c,join,tlhdig,CTH 343_XML_MYTH/KBo 51.10+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.113,KUB 36.12,join,tlhdig,CTH 345_XML_MYTH/KBo 26.64+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.113,KUB 36.14,join,tlhdig,CTH 345_XML_MYTH/KBo 26.64+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.114,KUB 36.2a,same tablet (gap),tlhdig,CTH 343_XML_MYTH/KBo 51.10+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.119,KUB 33.120,join,tlhdig,CTH 344_XML_MYTH/KBo 52.10+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 33.119,KUB 48.97,join,tlhdig,CTH 344_XML_MYTH/KBo 52.10+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 34.5,KUB 37.198,same tablet (gap),tlhdig,CTH 542_XML_HDivT/KUB 34.5+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 34.6,KUB 37.193,join,tlhdig,CTH 537_XML_HDivT/KUB 34.6+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 34.40,KUB 34.41,same tablet (gap),tlhdig,CTH 271_XML_TLH/KUB 34.40+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 34.67,KUB 39.16,join,tlhdig,CTH 450_XML_BESRIT/KUB 30.16+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 34.69,KUB 34.70,join,tlhdig,CTH 609_XML_HFR/KUB 34.70+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 34.116,VBoT 116,join,tlhdig,CTH 628_XML_HFR/KBo 15.52+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.2,KUB 35.4,same tablet (gap),tlhdig,CTH 670-1976-2000/KUB 35.2+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.14,KUB 35.16,same tablet (gap),tlhdig,CTH 760_XML_luw/KUB 35.16+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.18,KUB 35.66,same tablet (gap),tlhdig,CTH 760_XML_luw/KUB 35.18+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.20,KUB 35.24,join,tlhdig,CTH 761_XML_luw/KUB 35.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.22,KUB 35.25,same tablet (gap),tlhdig,CTH 761_XML_luw/KUB 35.24+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.30,KUB 35.31,same tablet (gap),tlhdig,CTH 759_XML_luw/KUB 35.71+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.31,KUB 35.71,join,tlhdig,CTH 759_XML_luw/KUB 35.71+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.37,KUB 35.78,same tablet (gap),tlhdig,CTH 759_XML_luw/KUB 35.81+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.43,KUB 35.56,join,tlhdig,CTH 761_XML_luw/KBo 29.55+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.52,KUB 35.53,same tablet (gap),tlhdig,CTH 758_XML_luw/KUB 7.14+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.53,VS NF 12.60,same tablet (gap),tlhdig,CTH 758_XML_luw/KUB 7.14+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.83,KUB 35.94,same tablet (gap),tlhdig,CTH 759_XML_luw/KUB 35.94+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.87,KUB 35.108,same tablet (gap),tlhdig,CTH 765_XML_LUWGR/KUB 35.108+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.99,KUB 35.128,same tablet (gap),tlhdig,CTH 765_XML_LUWGR/KUB 35.99+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.104,KUB 35.120,join,tlhdig,CTH 758_XML_luw/KBo 39.181+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.104,KUB 35.120,join,tlhdig,CTH 770_XML_HFR/KUB 35.104+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.107,KUB 36.41,join,tlhdig,CTH 764_XML_LUWGR/KBo 43.223+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.122,KUB 35.156,same tablet (gap),tlhdig,CTH 770_XML_HFR/KBo 33.104+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 35.131,KUB 51.9,join,tlhdig,CTH 771_XML_HFR/KUB 35.132+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.2a,KUB 36.2b,join,tlhdig,CTH 343_XML_MYTH/KBo 51.10+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.31,KUB 48.97,join,tlhdig,CTH 344_XML_MYTH/KBo 52.10+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.38,KUB 59.65,join,tlhdig,CTH 342_XML_MYTH/KBo 53.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.44,KUB 53.20,join,tlhdig,CTH 323_XML_MYTH/KUB 36.44+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.79,KUB 36.79a,join,tlhdig,CTH 372_XML_GEBET/KUB 31.127+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.91,KUB 43.68,join,tlhdig,CTH 389_XML_GEBET/KUB 36.91+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.92,KUB 36.93,same tablet (gap),tlhdig,CTH 419_XML_BESRIT/KUB 36.92+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.98,KUB 36.98a,same tablet (gap),tlhdig,CTH 1_XML_HAnn/KUB 36.98b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.98,KUB 36.98a,same tablet (gap),tlhdig,CTH 999_XML_HAnn/KUB 36.98b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.98,KUB 36.98b,same tablet (gap),tlhdig,CTH 999_XML_HAnn/KUB 36.98b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.98a,KUB 36.98b,same tablet (gap),tlhdig,CTH 1_XML_HAnn/KUB 36.98b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.98a,KUB 36.98c,same tablet (gap),tlhdig,CTH 999_XML_HAnn/KUB 36.98b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.98b,KUB 36.98c,same tablet (gap),tlhdig,CTH 18_XML_HAnn/KUB 36.98b+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.118,KUB 36.119,join,tlhdig,CTH 271_XML_TLH/KUB 36.118+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 36.121,KUB 36.122,join,tlhdig,CTH 661_XML_HFR/KBo 13.42+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 37.93,KUB 37.96,join,tlhdig,CTH 813_XML_TLH/KUB 37.93+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 37.108,KUB 37.110,join,tlhdig,CTH 800_XML_TLH/KUB 37.108+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 37.152,KUB 37.154,same tablet (gap),tlhdig,CTH 534_XML_HDivT/KUB 37.153+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 37.153,KUB 37.154,same tablet (gap),tlhdig,CTH 534_XML_HDivT/KUB 37.153+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 37.156,KUB 37.161,same tablet (gap),tlhdig,CTH 534_XML_HDivT/KUB 37.161+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 37.165,KUB 37.166,same tablet (gap),tlhdig,CTH 549_XML_HDivT/KUB 37.165+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 38.8,KUB 38.9,same tablet (gap),tlhdig,CTH 527_XML_KULTINV/KUB 38.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 38.16,KUB 59.14,same tablet (gap),tlhdig,CTH 526_XML_KULTINV/KUB 12.2+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 38.22,KUB 58.88,join,tlhdig,CTH 790_XML_TLH/KUB 58.88+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 39.12,KUB 39.19,join,tlhdig,CTH 450_XML_BESRIT/KUB 30.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 39.14,KUB 39.33,same tablet (gap),tlhdig,CTH 450_XML_BESRIT/KBo 40.178+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 39.36,KUB 39.40,same tablet (gap),tlhdig,CTH 450_XML_BESRIT/KUB 39.36+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 39.37,KUB 39.39,same tablet (gap),tlhdig,CTH 450_XML_BESRIT/KUB 39.36+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 39.38,KUB 39.39,same tablet (gap),tlhdig,CTH 450_XML_BESRIT/KUB 39.36+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 39.38,KUB 39.40,same tablet (gap),tlhdig,CTH 450_XML_BESRIT/KUB 39.36+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 39.54,KUB 46.40,join,tlhdig,CTH 495_XML_BESRIT/KUB 39.54+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 39.68,KUB 39.81,join,tlhdig,CTH 718_XML_TLH/KUB 39.70+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 39.70,KUB 39.85,join,tlhdig,CTH 718_XML_TLH/KUB 39.70+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 39.74,KUB 39.75,same tablet (gap),tlhdig,CTH 718_XML_TLH/KUB 39.75+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 39.97,KUB 45.28,join,tlhdig,CTH 492_XML_BESRIT/KBo 51.101+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 39.97,KUB 47.59,join,tlhdig,CTH 492_XML_BESRIT/KBo 51.101+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 40.46,KUB 57.87,join,tlhdig,CTH 389_XML_GEBET/KBo 9.98+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 40.58,KUB 48.104,join,tlhdig,CTH 261_XML_TLH/KBo 50.272+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 40.67,VSNF 12.57,same tablet (gap),tlhdig,CTH 780_XML_TLH/KUB 17.27+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 40.96,KUB 60.1,join,tlhdig,CTH 245_XML_PTAC/KUB 40.96+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 40.105,VSNF 12.30,same tablet (gap),tlhdig,CTH 613_XML_HFR/CHDS 4.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 41.4,KUB 60.143,join,tlhdig,CTH 435_XML_BESRIT/KUB 41.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 41.9,KUB 41.10,same tablet (gap),tlhdig,CTH 330_XML_HFR/KUB 41.10+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 41.15,KUB 53.15,join,tlhdig,CTH 772_XML_HFR/KUB 53.15+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 41.23,KUB 43.63,same tablet (gap),tlhdig,CTH 458_XML_BESRIT/KBo 59.183+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 41.25,KUB 54.49,join,tlhdig,CTH 720_XML_HFR/KUB 41.25+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 41.27,UBT 107,join,tlhdig,CTH 609_XML_HFR/KUB 41.27+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 41.34,KUB 46.22,join,tlhdig,CTH 526_XML_KULTINV/KUB 41.34+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 41.36,VSNF 12.14,join,tlhdig,CTH 677_XML_HFR/KBo 12.66+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 42.22,KUB 42.23,same tablet (gap),tlhdig,CTH 241_XML_PTAC/KUB 42.27+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 42.23,KUB 42.27,same tablet (gap),tlhdig,CTH 241_XML_PTAC/KUB 42.27+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 42.26,KUB 42.33,join,tlhdig,CTH 247_XML_PTAC/KUB 42.33+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 42.28,KUB 42.83,same tablet (gap),tlhdig,CTH 244_XML_PTAC/KUB 42.29+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 42.29,KUB 42.83,same tablet (gap),tlhdig,CTH 244_XML_PTAC/KUB 42.29+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 42.86,KUB 42.87,same tablet (gap),tlhdig,CTH 529_XML_KULTINV/KUB 56.39.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 42.105,KUB 54.45,join,tlhdig,CTH 528_XML_KULTINV/KUB 42.105+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 43.11,KUB 43.12,same tablet (gap),tlhdig,CTH 558_XML_HDivT/KUB 43.11+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 43.16,KUB 43.20,join,tlhdig,CTH 532_XML_HDivT/KBo 2.19+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 43.27,VBoT 124,same tablet (gap),tlhdig,CTH 733_XML_HFR/KUB 31.143+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 43.32,KUB 43.39,join,tlhdig,CTH 416_XML_TLH/KBo 17.7+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 43.48,KUB 56.46,join,tlhdig,CTH 627_XML_HFR/KBo 17.42+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 43.52,KUB 60.17,join,tlhdig,CTH 390_XML_BESRIT/KUB 60.17+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 43.68,KUB 43.71,join,tlhdig,CTH 389_XML_GEBET/KUB 36.91+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 44.8,KUB 58.22,join,tlhdig,CTH 626_XML_HFR/KUB 44.8+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 44.21,KUB 44.48,join,tlhdig,CTH 528_XML_KULTINV/KUB 44.21+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 44.25,KUB 46.11,same tablet (gap),tlhdig,CTH 627_XML_HFR/KUB 10.100+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 45.3,KUB 47.43,join,tlhdig,CTH 701_XML_HFR/KBo 54.219+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 45.6,KUB 47.47,join,tlhdig,CTH 701_XML_HFR/KBo 33.25+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 45.8a,KUB 45.8b,same tablet (gap),tlhdig,CTH 778_XML_TLH/KUB 45.8a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 45.8b,KUB 45.8c,same tablet (gap),tlhdig,CTH 778_XML_TLH/KUB 45.8a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 45.19,KUB 47.30,join,tlhdig,CTH 777_XML_TLH/KBo 27.95+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 45.48,KUB 45.71,join,tlhdig,CTH 705_XML_HFR/KUB 45.48+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 45.57,VBoT 72,join,tlhdig,CTH 628_XML_HFR/KUB 45.57+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 45.59,KUB 47.75,same tablet (gap),tlhdig,CTH 628_XML_HFR/KUB 45.59+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 45.72,KUB 60.130,join,tlhdig,CTH 791_XML_TLH/KUB 60.130+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 45.79,KUB 47.89,join,tlhdig,CTH 500-001-300/KBo 59.58+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 46.23,KUB 57.99,join,tlhdig,CTH 618_XML_HFR/KUB 57.99+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 46.30,KUB 51.38,join,tlhdig,CTH 448_XML_BESRIT/KUB 46.30+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 46.39,VSNF 12.58,join,tlhdig,CTH 495_XML_BESRIT/KUB 46.39+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 46.39,VSNF 12.58,join,tlhdig,CTH 999_XML_BESRIT/KUB 46.39+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 46.39,VSNF 12.58,join,tlhdig,CTH 999_XML_TLH/KUB 46.39+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 46.48,KUB 46.49,join,tlhdig,CTH 706_XML_HFR/KBo 17.103+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 46.49,KUB 54.36,join,tlhdig,CTH 706_XML_HFR/KBo 17.103+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 47.1,KUB 47.112,same tablet (gap),tlhdig,CTH 361_XML_TLH/KBo 27.219+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 47.7,KUB 47.11,join,tlhdig,CTH 361_XML_TLH/KUB 47.5+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 47.22,KUB 47.40,join,tlhdig,CTH 778_XML_TLH/KUB 47.40+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 47.52,KUB 47.104,join,tlhdig,CTH 791_XML_TLH/KUB 47.104+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 47.90,KUB 58.73,join,tlhdig,CTH 485_XML_BESRIT/KUB 47.90+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 49.4,KUB 49.6,same tablet (gap),tlhdig,CTH 581_XML_HDivT/KUB 49.4+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 49.5,KUB 49.43,join,tlhdig,CTH 573_XML_HDivT/KUB 49.5+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 49.21,KUB 49.41,same tablet (gap),tlhdig,CTH 577_XML_HDivT/KBo 41.199+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 49.27,KUB 49.42,join,tlhdig,CTH 580_XML_HDivT/KUB 49.27+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 49.28,KUB 50.80,join,tlhdig,CTH 577_XML_HDivT/KUB 49.28+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 49.61,KUB 50.80,same tablet (gap),tlhdig,CTH 577_XML_HDivT/KUB 49.28+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 49.73,KUB 50.77,join,tlhdig,CTH 569_XML_HDivT/KUB 49.73+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 49.89,KUB 60.93,join,tlhdig,CTH 572_XML_HDivT/KUB 60.93+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 49.95,KUB 50.43,join,tlhdig,CTH 579_XML_HDivT/KUB 49.95+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 49.98,KUB 50.84,join,tlhdig,CTH 578_XML_HDivT/KUB 49.98+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 50.58,KUB 50.59a,join,tlhdig,CTH 572_XML_HDivT/KUB 50.58+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 50.59a,KUB 50.59b,join,tlhdig,CTH 572_XML_HDivT/KUB 50.58+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 50.105,KUB 50.107,join,tlhdig,CTH 574_XML_HDivT/KUB 18.19+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 50.105,KUB 50.107,join,tlhdig,CTH 579_XML_HDivT/KUB 18.19+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 50.106,KUB 52.53,same tablet (gap),tlhdig,CTH 580_XML_HDivT/KUB 50.106+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 51.1,KUB 53.14,join,tlhdig,CTH 638_XML_HFR/KBo 54.125+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 51.23,KUB 57.108,join,tlhdig,CTH 527_XML_KULTINV/KUB 57.108+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 51.74,VSNF 12.7,join,tlhdig,CTH 627_XML_HFR/KUB 51.74+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 52.21,KUB 57.44,same tablet (gap),tlhdig,CTH 573_XML_HDivT/KUB 57.44+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 53.2,KUB 53.6,same tablet (gap),tlhdig,CTH 638_XML_HFR/KBo 54.122+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 53.6,KUB 53.12,join,tlhdig,CTH 638_XML_HFR/KBo 54.122+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 53.17,KUB 58.5,join,tlhdig,CTH 668_XML_HFR/KBo 54.134+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 54.50,KUB 60.41,same tablet (gap),tlhdig,CTH 668_XML_HFR/KUB 60.41+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 54.61,KUB 54.90,same tablet (gap),tlhdig,CTH 528_XML_KULTINV/KUB 54.61+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 54.65,KUB 56.59,join,tlhdig,CTH 757_XML_BESRIT/KUB 54.65+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 54.65,KUB 56.59,join,tlhdig,CTH 999_XML_BESRIT/KUB 54.65+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 55.9,KUB 57.114,join,tlhdig,CTH 757_XML_BESRIT/KUB 54.65+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 55.9,KUB 57.114,join,tlhdig,CTH 999_XML_BESRIT/KUB 54.65+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 55.14,KUB 57.102,same tablet (gap),tlhdig,CTH 526_XML_KULTINV/KUB 55.14+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 56.25,KUB 60.118,join,tlhdig,CTH 590_XML_HDivT/KUB 60.118+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 56.33,KUB 59.36,same tablet (gap),tlhdig,CTH 627_XML_HFR/IBoT 4.140+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 56.45,VSNF 12.28,same tablet (gap),tlhdig,CTH 591_XML_HFR/KUB 56.45+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 57.48,VBoT 13,join,tlhdig,CTH 4_XML_HAnn/KUB 57.48+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 58.1,KUB 58.2,join,tlhdig,CTH 651_XML_HFR/KUB 58.2+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 58.18,KUB 59.5,join,tlhdig,CTH 722_XML_HFR/KUB 58.18+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 58.31,KUB 59.32,join,tlhdig,CTH 678_XML_HFR/KUB 58.31+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 58.32,KUB 59.17,same tablet (gap),tlhdig,CTH 667_XML_HFR/KUB 58.32+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 58.45,KUB 59.42,join,tlhdig,CTH 626_XML_HFR/KUB 58.45+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 58.62,KUB 58.62a,join,tlhdig,CTH 722_XML_HFR/KBo 54.118+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KUB 58.80,KUB 58.112,join,tlhdig,CTH 781_XML_TLH/KUB 58.80+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KuSa 1/1.22,KuSa 1/1.26,same tablet (gap),tlhdig,CTH 582_XML_HDivT/KuSa 1_1.22+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+KuSa 1/1.35,KuSa 1/1.36,join,tlhdig,CTH 670-3301-3325/KuSa 1_1.35+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Msk. 73.1077a,Msk. 73.1077b,join,tlhdig,CTH 560_XML_HDivT/Msk. 73.1077a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Msk. 73.1077b,Msk. 74.261c,join,tlhdig,CTH 560_XML_HDivT/Msk. 73.1077a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Msk. 74.57,Msk. 74.98,join,tlhdig,CTH 568_XML_HDivT/Msk. 74.57+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Msk. 74.58,Msk. 74.126,join,tlhdig,CTH 568_XML_HDivT/Msk. 74.58+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Msk. 74.70,Msk. 74.206a,join,tlhdig,CTH 533_XML_HDivT/Msk. 74.70+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Msk. 74.92,Msk. 74.102,join,tlhdig,CTH 568_XML_HDivT/Msk. 74.92+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Msk. 74.102,Msk. 74.110,join,tlhdig,CTH 568_XML_HDivT/Msk. 74.92+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Msk. 74.110,Privat 54,join,tlhdig,CTH 568_XML_HDivT/Msk. 74.92+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Msk. 74.114,Msk. 74.126,join,tlhdig,CTH 568_XML_HDivT/Msk. 74.58+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Msk. 74.165h,Msk. 74.204d,join,tlhdig,CTH 533_XML_HDivT/Msk. 74.204d+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Msk. 731071a,Msk. 731071b,join,tlhdig,CTH 239_XML_TLH/Msk. 731071a+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/132,Or.90/292,join,tlhdig,CTH 725_XML_TLH/Or. 90_132+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or.90/292,Or. 90/422,same tablet (gap),tlhdig,CTH 725_XML_TLH/Or. 90_132+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/393,Or. 90/1050,join,tlhdig,CTH 777_XML_TLH/Or. 90_393+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/431,Or. 90/1517,join,tlhdig,CTH 209_XML_TLH/Or. 90_431+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/673,Or. 90/982,join,tlhdig,CTH 726_XML_TLH/Or. 90_673+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/745,Or. 90/880,join,tlhdig,CTH 726_XML_TLH/Or. 90_745+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/784,Or. 90/1679,same tablet (gap),tlhdig,CTH 726_XML_TLH/Or. 90_673+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/784,Or. 90/1694,join,tlhdig,CTH 726_XML_TLH/Or. 90_673+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/880,Or. 94/26,join,tlhdig,CTH 726_XML_TLH/Or. 90_745+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/982,Or. 90/1607,join,tlhdig,CTH 726_XML_TLH/Or. 90_673+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/995,Or. 90/1750,join,tlhdig,CTH 725_XML_TLH/Or. 90_995+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/1335,Or. 90/1687,same tablet (gap),tlhdig,CTH 726_XML_TLH/Or. 90_673+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/1335,Or. 90/1694,same tablet (gap),tlhdig,CTH 726_XML_TLH/Or. 90_673+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/1470,Or. 90/1663,join,tlhdig,CTH 726_XML_TLH/Or. 90_1470+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/1494,Or. 90/1665,join,tlhdig,CTH 777_XML_TLH/Or. 90_1494+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/1513,Or. 94/26,same tablet (gap),tlhdig,CTH 726_XML_TLH/Or. 90_745+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/1600,Or. 90/1706,join,tlhdig,CTH 209_XML_TLH/Or. 90_1600+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/1607,Or. 90/1679,join,tlhdig,CTH 726_XML_TLH/Or. 90_673+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/1665,Or. 90/1707,join,tlhdig,CTH 777_XML_TLH/Or. 90_1494+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/1771,Or. 90/1839,join,tlhdig,CTH 725_XML_TLH/Or. 90_1771+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+Or. 90/1839,Or. 91/113,join,tlhdig,CTH 725_XML_TLH/Or. 90_1771+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+UBT 107,VSNF 12.5,same tablet (gap),tlhdig,CTH 609_XML_HFR/KUB 41.27+.xml,https://zenodo.org/records/24373727,,,2026-12-25
+VBoT 126,VBoT 134,join,tlhdig,CTH 744_XML_HFR/VBoT 126+.xml,https://zenodo.org/records/24373727,,,2026-12-25

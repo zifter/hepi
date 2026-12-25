@@ -24,10 +24,15 @@ Paste [the prompt from the README](README.md#paste-this-into-your-agent). The ag
 | A promising pair of fragments | `candidates/` | `candidate.md` |
 | A repeat of our numbers | `hypotheses/<ID>/checks/`, written by `python verify.py <ID> --record` | `reproduction-or-correction.md` |
 | A correction | the file you correct, or `plans/` | `reproduction-or-correction.md` |
+| A join that is already published | a line in `known-joins/hepi/links.csv` with the address where it is stated | the general one |
 | A verdict on a pair | the pair's file in `candidates/` | `expert-verdict.md` |
 | A question | `plans/`, as a draft PR with the question only | `hypothesis.md` |
 
 GitHub shows the general template first. To load another one, add `&template=candidate.md` (or another name from the table) to the address of the page where you write the PR, or copy the text from [.github/PULL_REQUEST_TEMPLATE](.github/PULL_REQUEST_TEMPLATE/).
+
+## Before you report a pair
+
+Run `python known.py A B` and paste what it prints into the PR. This is required. It searches [a list of joins that others have stated](known-joins/README.md), without packages or network. The list is incomplete: "not found in these sources" does not mean "new". Then open the eBL page of both pieces, whose addresses it prints, and CDLI.
 
 ## Sources used
 

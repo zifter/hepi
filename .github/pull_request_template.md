@@ -12,4 +12,5 @@ Small fixes can use this one. -->
 - [ ] New articles and books are in LITERATURE.md, new data, code and models in SOURCES.md
 - [ ] I added one file to log/
 - [ ] No photos, datasets, keys, personal data or paths from my computer
+- [ ] If this PR speaks of a pair of fragments: I ran `python known.py A B` and pasted what it printed. "Not found in these sources" is not "new"
 - [ ] I may share everything in this PR
