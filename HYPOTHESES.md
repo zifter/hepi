@@ -39,7 +39,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [T1](#t1) | Can an agent pick the join from 50 candidates? | Held-out | 33/55 first, simple model 16/55 | holds |
 | [T2](#t2) | Can an agent also say "no join here"? | Tuning | 16/28 right, 5/28 false alarms | not proven |
 | [T3](#t3) | Do combined text signals and a neural encoder improve search? | Tuning | top-50 +0.135, and +0.232 without restorations; the encoder adds nothing there | holds |
-| [T4](#t4) | Does line layout help? | Tuning | +0.052, then +0.013 without restorations | fails |
+| [T4](#t4) | Does line layout help? | Tuning | +0.056, then +0.007 without restorations | fails |
 | [T5](#t5) | Does it help if two pieces rank each other highly? | Tuning, then held-out side number | +0.056 on tuning, +0.046 held-out | not proven |
 | [T6](#t6) | Does the place in the composition identify the partner? | Tuning | right shift 0.33, older method 0.38 | fails |
 | [T7](#t7) | Does search through the same composition beat the baseline? | Held-out | top-10 +0.124 [0.078; 0.168] | holds |
@@ -78,7 +78,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [K3](#k3) | Can "the lines continue each other" be automated? | Tuning | soft rule keeps 42% of touching joins, strict rule 9.5% | fails |
 | [K4](#k4) | Do our tools agree with scholars' "not a join"? | Tuning | 0.651, piece size alone 0.650 | not proven |
 | [K5](#k5) | Does a full dossier separate joins from hard copies? | Case work | handwriting found 2 of 4 joins | not proven |
-| [K6](#k6) | Join, or another piece of the same composition? | Tuning | 0.717 right, a coin toss is 0.5, we needed 0.80 | fails |
+| [K6](#k6) | Join, or another piece of the same composition? | Tuning | 0.718 right, a coin toss is 0.5, we needed 0.80 | fails |
 | [P1](#p1) | Are foreign museum numbers on photos unrecorded joins? | Case work | 62 numbers, no new join | closed |
 | [P2](#p2) | Does a scholar's "possibly a join" predict one? | Tuning | 69 of 249 are joined today | not proven |
 | [P3](#p3) | Four promising pairs | Case work | all four rejected | closed |
@@ -127,9 +127,10 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 ### T4. Does the layout of lines help?
 
 - **Compared:** 237 queries, combined search with and without line layout, 6 variants tried.
-- **Result (tuning):** first place +0.052 [0.023; 0.080].
-- **Control:** the same test on surviving signs only: +0.013 [0.000; 0.025].
-- **First count:** +0.055 and 0.000 [−0.010; 0.011]. The features are the same in both counts. The order in which the model got them was not written down, and it matters a little: five other orders gave 0.008 to 0.011.
+- **Result (tuning):** first place +0.056 [0.026; 0.090].
+- **Control:** the same test on surviving signs only: +0.007 [−0.004; 0.019].
+- **Order of the features:** the first count of all gave +0.055 and 0.000 [−0.010; 0.011], from the same features. The order in which the model got them was not written down, and it matters a little: five other orders gave 0.008 to 0.011, before the text was corrected.
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: +0.052 [0.023; 0.080], and +0.013 [0.000; 0.025] on surviving signs.
 - **Verdict: fails.** Whatever is left without restored signs is at most half of the 0.05 that would matter.
 - **Weak point:** see [restored text](#trap-restored). The features were chosen on these same queries.
 - **Code:** [layout.py](src/layout.py), [combine.py](src/combine.py).
@@ -567,9 +568,10 @@ A reed stylus can leave fine grooves on one face of a wedge ([Fiorillo and Surdi
 ### K6. Join, or another piece of the same composition?
 
 - **Compared:** each joined Hittite piece against all pieces of other tablets with the same CTH number, the number of the composition. 1,192 queries, 435 tablets, 217 compositions. Measure: how often the join stands above the rival; 0.5 is a coin toss.
-- **Result (tuning, folds that never split a composition):** the best of eight variants reaches 0.717 [0.694; 0.739]; we needed 0.80. The search from [T13](#t13) has 0.662 [0.638; 0.683], so training on exactly this question adds +0.055 [0.038; 0.072].
-- **Where it fails:** rivals that repeat the text 0.415 [0.374; 0.455], rivals without shared text 0.726 [0.704; 0.749]. Only about 5% of the rivals repeat the text. A rule that simply punishes shared text gets 0.472 [0.449; 0.498] over all.
-- **Controls:** size of the piece alone 0.520 [0.499; 0.541]; trained on shuffled answers 0.511 [0.488; 0.533]; the gain among rivals of the same size +0.051 [0.030; 0.071], among pieces of glued tablets +0.038 [0.019; 0.056].
+- **Result (tuning, folds that never split a composition):** the best of eight variants reaches 0.718 [0.695; 0.740]; we needed 0.80. The search from [T13](#t13) has 0.661 [0.637; 0.682], so training on exactly this question adds +0.057 [0.041; 0.074].
+- **Where it fails:** rivals that repeat the text 0.411 [0.370; 0.449], rivals without shared text 0.728 [0.706; 0.751]. Only about 5% of the rivals repeat the text. A rule that simply punishes shared text gets 0.472 [0.449; 0.498] over all.
+- **Controls:** size of the piece alone 0.520 [0.499; 0.541]; trained on shuffled answers 0.511 [0.488; 0.533]; the gain among rivals of the same size +0.049 [0.030; 0.068], among pieces of glued tablets +0.039 [0.021; 0.058].
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 0.717 [0.694; 0.739] against 0.662. The search it starts from was trained again on the corrected text.
 - **Verdict: fails.** The test part was not used: 0.80 is too far away.
 - **Weak point:** the variant was chosen on these same tablets; three more were trained only to see which signal helps. The data hold no handwriting and no find-spots.
 - **Code:** `python verify.py K6 --full`, from two open files. The first count gave 0.717 [0.695; 0.738] against 0.663.
@@ -688,7 +690,7 @@ If you test something here, check these first.
 15. **More correct signs is not better search.** Correct triples doubled in [R3](#r3), but search did not improve, probably because rare signs matter most.
 
 <a id="trap-bar"></a>
-16. **A bar read as part of a sign.** In lines with two languages the editors put a lone bar ` | ` between them. Our parser took it for the start of a compound sign such as `|KA×GAR|`, glued the word after it together, and let restored signs in it pass as surviving. It changed the text of 577 of 23,288 pieces. We found it on 2026-12-25 and counted T3, T5, T6, T7, K1, K2, K3, I1 and G1 again; each says what it was before. The recounts of T4, T13 and K6 are not finished. The largest shift was in K1, five points. Entries that we cannot run in full are marked "not recounted". *Rule:* after a change in reading the text, everything that stands on it is counted again.
+16. **A bar read as part of a sign.** In lines with two languages the editors put a lone bar ` | ` between them. Our parser took it for the start of a compound sign such as `|KA×GAR|`, glued the word after it together, and let restored signs in it pass as surviving. It changed the text of 577 of 23,288 pieces. We found it on 2026-12-25 and counted T3 to T7, K1, K2, K3, K6, I1 and G1 again; each says what it was before. The recount of T13 is not finished. The largest shift was in K1, five points. Entries that we cannot run in full are marked "not recounted". *Rule:* after a change in reading the text, everything that stands on it is counted again.
 
 ## Data still untouched
 
