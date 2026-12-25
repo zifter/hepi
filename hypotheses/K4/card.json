@@ -1,6 +1,7 @@
 {
  "id": "K4",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -101,8 +102,8 @@
  "metrics": {
   "score": {
    "label": {
-    "en": "Text, writing and network",
-    "ru": "Текст, почерк и сеть"
+    "en": "All our tools together",
+    "ru": "Все наши средства вместе"
    },
    "value": 0.651,
    "low": 0.54,
@@ -117,8 +118,8 @@
   },
   "size": {
    "label": {
-    "en": "Piece size alone",
-    "ru": "Один размер куска"
+    "en": "Difference in size of the two pieces alone",
+    "ru": "Одна разница в размере двух кусков"
    },
    "value": 0.65,
    "low": 0.55,
@@ -133,8 +134,8 @@
   },
   "gain": {
    "label": {
-    "en": "Tools minus size",
-    "ru": "Средства минус размер"
+    "en": "Tools minus difference in size",
+    "ru": "Средства минус разница в размере"
    },
    "value": 0.002,
    "low": -0.135,
@@ -234,5 +235,276 @@
  ],
  "picture": {
   "type": "forest"
+ },
+ "page": {
+  "title": {
+   "en": "Can our tools recognise pairs that scholars rejected?",
+   "ru": "Узнают ли наши средства пары, которые учёные отвергли?"
+  },
+  "answer": {
+   "en": "So far no better than a plain difference in size of the two pieces: 65.1 comparisons of 100 against 65.0 (124 joins, 42 rejected pairs).",
+   "ru": "Пока не лучше, чем простая разница в размере двух кусков: 65,1 сравнения из 100 против 65,0 (124 стыка, 42 отвергнутые пары)."
+  },
+  "why": {
+   "en": "A join is two pieces of one tablet. Some pairs look convincing, yet a scholar studied them and said “not a join”. These are the hardest cases, and they show whether a program can be trusted.",
+   "ru": "Стык — это два куска одной таблички. Бывают пары, которые выглядят убедительно, но учёный разобрал их и написал «не стык». Это самые трудные случаи, и на них видно, можно ли доверять программе."
+  },
+  "claim": {
+   "en": "All our tools together (shared text, sign size, line spacing, letter shapes, the look of the inscribed surface and a ready-made neural network) tell joins from pairs that scholars rejected better than the plain difference in size of the two pieces does.",
+   "ru": "Все наши средства вместе (общий текст, размер знаков, шаг строк, начертание, вид исписанной поверхности и готовая нейросеть) отличают стыки от пар, отвергнутых учёными, лучше, чем простая разница в размере двух кусков."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "take one join and one rejected pair at random: how often out of 100 the join scores higher",
+    "ru": "берём наугад стык и отвергнутую пару: в скольких случаях из 100 оценка стыка выше"
+   },
+   "before": {
+    "value": 0.65,
+    "metric": "size",
+    "say": {
+     "en": "65.0 by the difference in size alone",
+     "ru": "65,0 по одной разнице в размере"
+    }
+   },
+   "after": {
+    "value": 0.651,
+    "metric": "score",
+    "say": {
+     "en": "65.1 with all tools",
+     "ru": "65,1 всеми средствами"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Joins and refusals",
+     "ru": "Стыки и отказы"
+    },
+    "text": {
+     "en": "We took 124 known joins and 42 pairs that scholars had rejected: those of 60 whose photos can be measured.",
+     "ru": "Взяли 124 известных стыка и 42 пары, отвергнутые учёными: те из 60, у которых по фото можно всё измерить."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Score each pair",
+     "ru": "Оценка пары"
+    },
+    "text": {
+     "en": "The program added up shared text, sign size, line spacing, letter shapes, the look of the inscribed surface and a ready-made network’s comparison of the photos. It learned from joins and copies; each pair was scored by a model that had not seen its tablet. The rejected pairs took no part in training.",
+     "ru": "Программа сложила общий текст, размер знаков, шаг строк, начертание, вид исписанной поверхности и сравнение фото готовой нейросетью. Училась она на стыках и копиях; каждую пару оценивала модель, не видевшая её табличку. Отвергнутые пары в обучении не участвовали."
+    },
+    "icon": "train"
+   },
+   {
+    "title": {
+     "en": "Difference in size",
+     "ru": "Разница в размере"
+    },
+    "text": {
+     "en": "For comparison we took one plain number, without training: how much the two pieces differ in area on the photos. The tools were tried instead of it, not together with it.",
+     "ru": "Для сравнения взяли одно простое число, без обучения: насколько различаются площади двух кусков на фото. Средства испытали вместо него, а не вместе с ним."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Margin and chance",
+     "ru": "Погрешность и случай"
+    },
+    "text": {
+     "en": "The margin of the difference was worked out over tablets. On shuffled answers the tools fall to guessing, so their own score is no accident. The difference from size was not tested this way.",
+     "ru": "Погрешность разницы оценили по табличкам. На перемешанных ответах средства падают до угадывания, то есть сама их оценка не случайна. Разницу с размером так не проверяли."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "pieces",
+     "label": {
+      "en": "124 joins",
+      "ru": "124 стыка"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "judge",
+     "label": {
+      "en": "42 rejected pairs",
+      "ru": "42 отвергнутые пары"
+     },
+     "role": "input"
+    },
+    {
+     "id": "c",
+     "icon": "train",
+     "label": {
+      "en": "Text, writing, network",
+      "ru": "Текст, письмо, нейросеть"
+     },
+     "role": "action"
+    },
+    {
+     "id": "d",
+     "icon": "measure",
+     "label": {
+      "en": "Difference in size",
+      "ru": "Разница в размере"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "e",
+     "icon": "shuffle",
+     "label": {
+      "en": "Shuffled answers",
+      "ru": "Перемешанные ответы"
+     },
+     "role": "control"
+    },
+    {
+     "id": "f",
+     "icon": "compare",
+     "label": {
+      "en": "65.1 against 65.0",
+      "ru": "65,1 против 65,0"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "c"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "a",
+     "d"
+    ],
+    [
+     "b",
+     "d"
+    ],
+    [
+     "a",
+     "e"
+    ],
+    [
+     "b",
+     "e"
+    ],
+    [
+     "c",
+     "f"
+    ],
+    [
+     "d",
+     "f"
+    ],
+    [
+     "e",
+     "f"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A clever program and a plain ruler judge the same pairs.",
+    "ru": "Умная программа и простая линейка судят одни и те же пары."
+   }
+  },
+  "yes_if": {
+   "en": "The gain over the difference in size is reliably above 0, and the tools’ own score is reliably above 50.",
+   "ru": "Прибавка к разнице в размере надёжно больше 0, а сама оценка средств надёжно выше 50."
+  },
+  "no_if": {
+   "en": "Even the upper end of the gain is below 5 cases of 100.",
+   "ru": "Даже верхняя граница прибавки меньше 5 случаев из 100."
+  },
+  "rule_timing": {
+   "en": "The threshold was put into this form after the count, when the result was known.",
+   "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
+  },
+  "result": {
+   "en": "The tools put the join higher in 65.1 comparisons of 100, the difference in size alone in 65.0 (124 joins against 42 rejected pairs, 5,208 comparisons). The gain before rounding is 0.2, with a margin from 13.5 fewer to 14.1 more: both harm and a real benefit remain possible.",
+   "ru": "Средства поставили стык выше в 65,1 сравнения из 100, одна разница в размере в 65,0 (124 стыка против 42 отвергнутых пар, 5208 сравнений). Прибавка до округления 0,2, погрешность от минус 13,5 до плюс 14,1: возможны и вред, и заметная польза."
+  },
+  "chart": {
+   "metrics": [
+    "score",
+    "size"
+   ],
+   "axis": {
+    "en": "in how many comparisons of 100 the join scores above the rejected pair",
+    "ru": "в скольких сравнениях из 100 стык оценён выше отвергнутой пары"
+   },
+   "zero": {
+    "en": "guessing gives 50 of 100",
+    "ru": "угадывание — это 50 из 100"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "For now a program’s score cannot overrule a scholar’s “no”. Any new tool has to be compared with the plain difference in size.",
+   "ru": "Пока оценка программы не может спорить с «нет» учёного. Любое новое средство надо сравнивать с простой разницей в размере."
+  },
+  "doubt": {
+   "en": "There are only 42 rejected pairs, too few to notice a small gain; for that reason the earlier verdict “fails” was softened. That size is the thing to beat was decided only after this count.",
+   "ru": "Отвергнутых пар всего 42: небольшую пользу так не заметить, поэтому прежний вывод «не работает» смягчён. То, что сравнивать надо именно с размером, решили уже после этого счёта."
+  },
+  "lost": {
+   "en": "The code is not published, and the version of the photos was not recorded.",
+   "ru": "Код не выложен, версия фотографий не записана."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "124 known joins (102 tablets) and 60 pairs that scholars rejected; 42 of them have usable photos.",
+     "ru": "124 известных стыка (102 таблички) и 60 пар, отвергнутых учёными; пригодные фото есть у 42."
+    },
+    "source": "рабочие заметки, не опубликованы: data/scholar/report.txt, «не стык» 42 из 60, групп 102/31"
+   },
+   "train": {
+    "text": {
+     "en": "The tools: 124 joins against 187 copies, in five parts by tablet. The difference in size was not trained.",
+     "ru": "Средства: 124 стыка против 187 копий, пятью частями по табличкам. Разницу в размере не обучали."
+    },
+    "source": "рабочие заметки, не опубликованы: src/hand/ev3.py, src/photo2/ev.py, src/scholar/noeval.py (98 обычных и 89 трудных копий)"
+   },
+   "tune": {
+    "text": {
+     "en": "The version of the network was chosen inside the same five parts.",
+     "ru": "Вариант нейросети выбирали внутри тех же пяти частей."
+    },
+    "source": "рабочие заметки, не опубликованы: src/photo2/ev.py; data/scholar/report.txt, «сеть (выбор)»"
+   },
+   "test": {
+    "text": {
+     "en": "The same 124 joins, each scored without its own part, and 42 rejected pairs (31 groups) that took no part in training. No separate test half was used.",
+     "ru": "Те же 124 стыка, каждый без своей части, и 42 отвергнутые пары (31 группа), которых в обучении не было. Отдельной проверочной половины не брали."
+    },
+    "source": "рабочие заметки, не опубликованы: src/scholar/noeval.py, report.py"
+   },
+   "counts": {
+    "text": {
+     "en": "The join is ahead in 3,393 of 5,208 comparisons with the tools and in 3,384 with the difference in size.",
+     "ru": "Стык впереди в 3393 сравнениях из 5208 у наших средств и в 3384 у разницы в размере."
+    },
+    "source": "рабочие заметки, не опубликованы: пересчёт data/scholar/noeval.pkl, M[«текст+письмо+сеть»] и base[«К: размер куска»]"
+   }
+  }
  }
 }

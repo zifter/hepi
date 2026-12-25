@@ -8,7 +8,7 @@ A cuneiform tablet often survives as several pieces with different museum number
 
 ## What works best
 
-1. **Text search that knows the composition** ([T7](#t7)). On a held-out half, a known join is in the first ten results for 46.1% of queries, against 33.7% for the baseline: +0.124 [0.078; 0.168]. The first count, on the half nobody had opened, gave +0.135; this is the second, after [a correction](#trap-bar). It finds candidates. It does not tell a join from a copy.
+1. **Text search with seven more groups of clues** ([T7](#t7)). On a held-out half, a known join is in the first ten results for 46.1% of queries, against 33.7% for the baseline: +0.124 [0.078; 0.168]. The first count gave +0.135; this is the second, after [a correction](#trap-bar). The half was not untouched: T1 had used it a day before the first count. It finds candidates. It does not tell a join from a copy.
 2. **An agent that reads the shortlist** ([T1](#t1)). When the right piece is already among 50 candidates, an agent puts it first in 33 of 55 cases, against 16 of 55 for a trained simple model (p = 0.0009). About half of all queries never get that far.
 3. **Handwriting measured on photos** ([H3](#h3)). For different tablets of the same composition with no shared text, text alone is a coin toss (0.520). Adding writing and handwriting gives +0.159 [0.073; 0.243]. This is tuning data only, it missed our own target of 0.80, and it did not help on pairs that scholars had rejected ([K4](#k4)).
 
@@ -42,7 +42,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [T4](#t4) | Does line layout help? | Tuning | +0.056, then +0.007 without restorations | fails |
 | [T5](#t5) | Does it help if two pieces rank each other highly? | Tuning, then held-out side number | +0.056 on tuning, +0.046 held-out | not proven |
 | [T6](#t6) | Does the place in the composition identify the partner? | Tuning | right shift 0.33, older method 0.38 | fails |
-| [T7](#t7) | Does search through the same composition beat the baseline? | Held-out | top-10 +0.124 [0.078; 0.168] | holds |
+| [T7](#t7) | Do seven more groups of clues beat the earlier search program? | Held-out | top-10 +0.124 [0.078; 0.168] | holds |
 | [T8](#t8) | Does retraining on more known joins help? | Tuning | +0.046 [0.009; 0.088] | not proven |
 | [T9](#t9) | Does a whole-database search find new joins? | Fresh check | 3 confirmed, all already known | not proven |
 | [T10](#t10) | Is any of four other ways to pick pairs better? | Fresh check | 1 confirmed of 159, already known | fails |
@@ -160,12 +160,12 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Code:** [shift.py](src/shift.py), [place.py](src/place.py).
 
 <a id="t7"></a>
-### T7. Does search through the same composition beat the baseline?
+### T7. Do seven more groups of clues beat the earlier search program?
 
 - **Compared:** 347 queries from 136 groups. The "strict" model counts a restored sign only if it survives in at least two unrelated pieces.
 - **Result (held-out):** top-10 0.337 → 0.461 [0.392; 0.532], +0.124 [0.078; 0.168]. Using no restorations at all: +0.075 [0.036; 0.117].
 - **Control:** rule and model checksum were committed before the half was opened. The tuning result was similar (0.465).
-- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 0.473 [0.398; 0.544], a gain of +0.135 [0.086; 0.184], in the one run on a half that nobody had opened. Now the model is trained again on the corrected text and that half is counted a second time. Nothing else was changed or chosen, but only the first run was a fresh test.
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 0.473 [0.398; 0.544], a gain of +0.135 [0.086; 0.184], in the first T7 run on that half. T1 had already used the same half on 2026-12-22, a day earlier, so we were wrong to say here that nobody had opened it. Now the model is trained again on the corrected text and that half is counted a second time. Nothing else was changed or chosen. A fresh confirmation needs new joins.
 - **Verdict: holds.** This is our strongest result.
 - **Correction:** 19 of 617 earlier pairs turned out to have the partner's text in the record. Without them, top-10 is 0.458 and the gain is +0.142 [0.095; 0.190], counted before the error below was corrected.
 - **Weak point:** it does not separate copies ([K1](#k1)). We expected 349 queries and got 347; the difference was never explained. The queries of T1 came from the same half. That half is now spent.

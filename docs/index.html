@@ -10,13 +10,13 @@
 <style>
 :root{
   --bg:#fff; --ink:#111; --muted:#575b5f; --line:#d8dce0; --accent:#1f45c4; --on-accent:#fff;
-  --clay:#e3e7eb; --clay2:#bcc4cc; --edge:#7b838b; --wedge:#444b53; --tint:#f5f5f7;
+  --clay:#e3e7eb; --clay2:#bcc4cc; --edge:#7b838b; --wedge:#444b53; --tint:#f5f5f7; --good:#1b7a3d; --bad:#b3261e; --wait:#8a5a00;
   --heading:clamp(1.65rem,3.2vw,2.35rem); --body:1.0625rem; --sm:.875rem;
   --ease:cubic-bezier(.22,1,.36,1); --pad:clamp(20px,5vw,72px);
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0b0d11; --ink:#f1f3f5; --muted:#a7afb8; --line:#2c323a; --accent:#8fb0ff; --on-accent:#0b0d11;
-  --clay:#272d35; --clay2:#46505c; --edge:#77818d; --wedge:#bcc5cf; --tint:#14181e;
+  --clay:#272d35; --clay2:#46505c; --edge:#77818d; --wedge:#bcc5cf; --tint:#14181e; --good:#6fce8d; --bad:#ff9a90; --wait:#e8b45a;
 }}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
@@ -146,64 +146,35 @@ svg text.m{fill:var(--muted)}svg text.a{fill:var(--accent);font-weight:700}
 .tracks .st{font-weight:700}.tracks .has .st,.tracks .running .st{color:var(--accent)}
 
 /* hypotheses */
-.mach{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;margin-bottom:32px}
+.sub{font-size:1.375rem;letter-spacing:-.01em;margin:36px 0 6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;font-size:var(--sm);margin:14px 0 20px}
+.stages{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px;counter-reset:st}
+.stages>li{position:relative;border:2px solid var(--edge);border-radius:12px;padding:14px 14px 16px;counter-increment:st;display:flex;flex-direction:column}
+.stages>li+li::before{content:"";position:absolute;left:-25px;top:26px;width:20px;height:12px;background:var(--edge);clip-path:polygon(0 42%,62% 42%,62% 0,100% 50%,62% 100%,62% 58%,0 58%)}
+.stages h4,.aside h4{margin:0;font-size:var(--body);line-height:1.3}.stages h4::before{content:counter(st) ". "}
+.stages p{font-size:var(--sm);line-height:1.45;color:var(--muted);margin:6px 0 12px}.stages .tally{margin:auto 0 0;padding-top:12px;color:var(--ink);font-weight:650}
+.stages .stop{border-color:var(--wait);background:var(--tint)}.stages .stop .tally{color:var(--wait)}
+.chips{display:flex;flex-wrap:wrap;gap:8px 6px;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1.5px solid currentColor;border-radius:7px;padding:4px 7px;min-height:32px;font-size:var(--sm);font-weight:700;text-decoration:none;line-height:1.2}
+.chip:hover{background:var(--clay)}.key .chip{min-height:0;padding:2px 6px;margin-right:6px}
+.v-holds{color:var(--good)}.v-fails{color:var(--bad)}.v-notproven{color:var(--wait)}.v-closed{color:var(--muted)}
+.aside{border:2px dashed var(--edge);border-radius:12px;padding:14px;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.aside p{font-size:var(--sm);color:var(--muted)}
 .filters{display:flex;flex-wrap:wrap;gap:14px 16px;margin-bottom:16px}
 .filters label{display:grid;gap:4px;font-size:var(--sm);color:var(--muted)}
 .filters select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:8px;min-height:44px;padding:0 10px;width:14.5rem;max-width:100%}
 #cards{list-style:none}
 #cards>li{border-top:1px solid var(--line)}#cards>li:last-child{border-bottom:1px solid var(--line)}
-#cards h3{font-weight:400}
-.hhead,#cards h3 button{display:grid;grid-template-columns:3rem minmax(0,1.25fr) minmax(0,1fr) 10rem 13.5rem;gap:4px 1.5rem;text-align:left;width:100%;align-items:baseline}
+.hhead,#cards a{display:grid;grid-template-columns:3rem minmax(0,1.1fr) minmax(0,1.2fr) 11.5rem;gap:4px 1.5rem;align-items:baseline}
 .hhead{margin-top:20px;padding-bottom:8px}
-#cards h3 button{padding:14px 0;line-height:1.45}
-#cards h3 button:hover .q{color:var(--accent)}
-#cards .id,#cards .v{font-weight:700}#cards .q{font-weight:650}
-#cards [aria-expanded=true] .q,#cards [aria-expanded=true] .id{color:var(--accent)}
-.card{padding:20px 0 44px 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px clamp(28px,5vw,72px)}
-.card h4::first-letter{text-transform:uppercase}
-.card h4{font-size:var(--body);font-weight:700;margin:0 0 10px;line-height:1.35}
-.card section{padding:0;margin:0;max-width:none}.card .wide{grid-column:1/-1}
-.card p+p{margin-top:10px}
-.cmd{display:grid;gap:8px;margin:12px 0}
-.cmd div{display:flex;align-items:stretch;border:1px solid var(--edge);border-radius:8px;overflow:hidden}
-.cmd code{flex:1;min-width:0;padding:11px 14px;font:var(--sm)/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap}
-.cmd button{padding:0 16px;font-size:var(--sm);font-weight:650;border-left:1px solid var(--line);min-width:8em}.cmd button:hover{color:var(--accent)}
-.chain{list-style:none}
-.chain li{display:grid;grid-template-columns:12em minmax(0,1fr) 9em;gap:4px 24px;padding:12px 0;border-top:1px solid var(--line)}
-.chain b{font-weight:700}.chain .by{font-size:var(--sm);color:var(--muted);text-align:right}.chain .by.s{color:var(--accent);font-weight:650}
-.chain p+p{margin-top:6px}
-.fig{margin:0}.fig figcaption{margin-top:14px}
-.key{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;font-size:var(--sm);margin-bottom:12px}
-.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
-.c0{background:var(--accent)}.c1{background:var(--edge)}.c2{background:var(--clay2)}.c3{background:var(--clay)}
-.frow{padding:9px 0}.frow .t{display:flex;justify-content:space-between;gap:16px;font-size:var(--sm);line-height:1.4}.frow .t span:last-child{white-space:nowrap}
-.frow.main .t{font-weight:700}
-.axis{position:relative;height:18px;margin-top:3px}
-.axis::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:1px solid var(--line)}
-.axis i{position:absolute;top:7px;height:5px;background:var(--clay2)}.main .axis i{background:var(--accent);opacity:.45}
-.axis u{position:absolute;top:0;height:18px;border-left:2px solid var(--ink)}
-.axis b{position:absolute;top:4px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--edge)}.main .axis b{background:var(--accent)}
-.hist{padding:6px 0 10px}.hist .bars{display:flex;align-items:flex-end;gap:2px;height:64px;border-bottom:1px solid var(--edge);position:relative}
-.hist .bars i{flex:1}.hist .bars u{position:absolute;top:0;bottom:0;border-left:2px dashed var(--ink)}
-.ends{display:flex;justify-content:space-between;gap:12px;font-size:var(--sm);color:var(--muted)}
-.stack{padding:7px 0;font-size:var(--sm)}.stack div{display:flex;height:22px;gap:2px;margin-top:3px}.stack i{min-width:2px}
-.curve{display:block;width:100%;height:220px;overflow:visible}.curve path{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke}
-.curve line{stroke:var(--line);vector-effect:non-scaling-stroke}
-.s0{stroke:var(--accent)}.s1{stroke:var(--edge)}.s2{stroke:var(--edge);stroke-dasharray:7 5}.s3{stroke:var(--clay2)}
-.key svg{width:26px;height:10px;margin-right:7px}.key path{fill:none;stroke-width:3}
-.plotbox{display:grid;grid-template-columns:2.8em minmax(0,1fr);gap:4px 6px;font-size:var(--sm);color:var(--muted)}
-.plotbox .yy{display:flex;flex-direction:column;justify-content:space-between;text-align:right;line-height:1;height:220px}
-.plotbox .xx{grid-column:2;position:relative;height:1.5em}.plotbox .xx span{position:absolute;transform:translateX(-50%)}
-.ten{margin-top:22px;font-size:var(--sm)}.ten table{border-collapse:collapse;margin-top:8px}.ten th,.ten td{text-align:left;padding:4px 22px 4px 0;font-weight:400}
-.ten th{color:var(--muted)}.ten span{display:inline-flex;gap:2px;vertical-align:middle}.ten span i{width:9px;height:14px;background:var(--clay)}.ten span i.k{background:var(--accent)}
-.piece{background:var(--tint);padding:14px 16px;margin-bottom:8px;overflow-wrap:anywhere;line-height:1.6}.piece small{display:block;font-size:var(--sm);color:var(--muted)}
-.gap p+small{margin-top:10px}.gap .slot{color:var(--accent)}
-.piece s{text-decoration:none;color:var(--muted)}.piece strong{font-weight:650}
-.need th{white-space:nowrap}.need td{overflow-wrap:anywhere}.hw{overflow-x:auto}.hist2{width:100%;border-collapse:collapse;font-size:var(--sm)}.hist2 th,.hist2 td{text-align:left;padding:8px 18px 8px 0;border-top:1px solid var(--line);vertical-align:top}.hist2 th{color:var(--muted);font-weight:600;border:0}
+#cards a{padding:14px 0;line-height:1.45;color:var(--ink);text-decoration:none}
+#cards a:hover .q{color:var(--accent);text-decoration:underline}
+#cards .id,#cards .v{font-weight:700}#cards .id{color:var(--accent)}#cards .q{font-weight:650}
 footer{margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line);padding:36px var(--pad) 56px}
 footer p+p{margin-top:12px}
 
 @media (max-width:1100px){.map{--lh:84px}.node i{white-space:normal;width:max-content;max-width:92px;text-align:center}}
+@media (max-width:1240px){.stages{grid-template-columns:repeat(3,minmax(0,1fr))}.stages>li:nth-child(4)::before{display:none}}
 @media (max-width:1040px){nav{display:none}header .seg{margin-left:auto}}
 @media (max-width:820px){
   .back svg{display:none}.seg label{display:grid}
@@ -216,11 +187,10 @@ footer p+p{margin-top:12px}
   .loop{grid-template-columns:1fr}.loop li{padding:0 0 26px 38px}
   .loop li::before{left:8px;right:auto;top:4px;bottom:-4px;border-top:0;border-left:3px solid var(--accent)}
   .loop li:last-child::before{display:none}
-  .mach,.card{grid-template-columns:minmax(0,1fr)}
   .filters{display:grid;grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.filters select{width:100%}
   .hhead{display:none}
-  #cards h3 button{grid-template-columns:2.6em minmax(0,1fr)}#cards h3 button span:nth-child(n+3){grid-column:2}
-  .chain li{grid-template-columns:minmax(0,1fr) auto}.chain li>div{grid-column:1/-1;grid-row:2}
+  .stages{grid-template-columns:minmax(0,1fr)}.stages>li:nth-child(n+2)::before{display:block;left:22px;top:-22px;transform:rotate(90deg)}
+  #cards a{grid-template-columns:2.6em minmax(0,1fr)}#cards a span:nth-child(n+3){grid-column:2}
 }
 .find{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:28px 0 10px}
 .find label{width:100%;font-weight:700}
@@ -245,7 +215,7 @@ footer p+p{margin-top:12px}
   <p><strong data-t="none"></strong> <span data-t="lead"></span></p>
   <svg class="band" id="band" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 </div>
-<noscript><p style="padding:24px">This page needs JavaScript. The same facts in plain text: <a href="https://github.com/zifter/hepi/blob/main/HYPOTHESES.md">HYPOTHESES.md</a>.</p></noscript>
+<noscript><p style="padding:24px">This page needs JavaScript. Each hypothesis has a page that works without it, for example <a href="h/T7.html">T7</a>. The same facts in plain text: <a href="https://github.com/zifter/hepi/blob/main/HYPOTHESES.md">HYPOTHESES.md</a>.</p></noscript>
 <main>
 <section id="tracks">
   <h2 data-t="th"></h2><p class="intro" data-t="ti"></p>
@@ -274,10 +244,14 @@ footer p+p{margin-top:12px}
 </section>
 <section id="hypotheses">
   <h2 data-t="hh"></h2><p class="intro" data-t="hi"></p>
-  <div class="mach"><p data-t="hm"></p><p data-t="hp"></p></div>
+  <h3 class="sub" data-t="mh"></h3><p data-t="mi"></p>
+  <ul class="key" id="vkey"></ul>
+  <ol class="stages" id="stages"></ol>
+  <div class="aside" id="aside"></div>
+  <h3 class="sub" data-t="lh"></h3>
   <form class="filters" id="filters" data-label="hl"></form>
   <p class="sm" id="hcount" aria-live="polite"></p>
-  <div class="hhead sm" aria-hidden="true"><span></span><span data-t="c1"></span><span data-t="c2"></span><span data-t="c4"></span><span data-t="c3"></span></div>
+  <div class="hhead sm" aria-hidden="true"><span></span><span data-t="c1"></span><span data-t="c2"></span><span data-t="c4"></span></div>
   <ol id="cards"></ol>
 </section>
 <section id="known">
@@ -296,16 +270,16 @@ footer p+p{margin-top:12px}
 <script>
 "use strict";
 const REPO='https://github.com/zifter/hepi/blob/main/',H=REPO+'HYPOTHESES.md#';
-const ref=(id,txt)=>`<a href="#${id.toUpperCase()}">${txt||id.toUpperCase()}</a>`;
+const page=id=>`h/${id}.html${L?'?lang=ru':''}`,ref=(id,txt)=>`<a href="${page(id.toUpperCase())}">${txt||id.toUpperCase()}</a>`;
 let L=0; const t=p=>Array.isArray(p)?p[L]:p; const $=s=>document.querySelector(s);
 /* ==================== DATA: everything the page says ====================
    Texts are pairs: [English, Russian]. Numbers come from HYPOTHESES.md.
    To change the status of a track, edit "status" in TRACKS:
    has = has results, running = first test done, not published, open = open.
-   HYP, the list of hypotheses, comes from cards.js; cards/<ID>.js holds one card and is loaded when the card is opened. tools/build_site.py writes both. */
+   HYP, the list of hypotheses, comes from cards.js; h/<ID>.html is the page of one hypothesis. tools/build_site.py writes both. */
 const STATUS={has:['In progress, has results','В работе, есть результаты'],running:['First test done, write-up to come as a pull request','Первая проверка сделана, описание придёт отдельным PR'],open:['Open','Открыто']};
 const TRACKS=[
-{status:'has',n:['Joins','Стыки'],q:['Which fragments belong to the same tablet? 45 entries in the catalogue, no new join proven. The process below shows this track.','Какие обломки от одной таблички? В каталоге 45 записей, новых доказанных стыков нет. Процесс ниже показывает это направление.']},
+{status:'has',n:['Joins','Стыки'],q:['Which fragments belong to the same tablet? 47 entries in the catalogue, no new join proven. The process below shows this track.','Какие обломки от одной таблички? В каталоге 47 записей, новых доказанных стыков нет. Процесс ниже показывает это направление.']},
 {status:'has',n:['Identify a fragment','Узнать обломок'],q:['Which composition is it, and which part of it? A first test works on literary pieces from CDLI; on eBL it is not proven.','Из какого он произведения и из какого места? Первая проверка удалась на литературных обломках из CDLI, на eBL не доказано.'],test:['allow the answer "unknown composition" and measure it.','разрешить ответ «произведение неизвестно» и измерить его.']},
 {status:'has',n:['Restore lost text','Восстановить утраченный текст'],q:['What stood in the gap, judging by copies of the same text? In a first test the program was sure about one gap in nine, and right in 95.9% of those.','Что стояло в пробеле, если судить по копиям того же текста? В первой проверке программа была уверена в одном пробеле из девяти и там права в 95.9%.'],test:['hide signs that survive and ask for them back.','спрятать уцелевшие знаки и попросить их вернуть.']},
 {status:'open',n:['Reassemble a tablet','Собрать табличку'],q:['Where does each known piece go, and what is still missing?','Где место каждого известного куска и чего ещё не хватает?'],test:['hide the position of one joined piece and predict it.','скрыть место одного из соединённых кусков и предсказать его.']},
@@ -334,11 +308,12 @@ ri:['The process above is built from tests like these. Choose a real one and fol
 rl:['Example','Пример'],
 rb:['The next hypothesis starts from what failed','Следующая гипотеза растёт из того, что не вышло'],
 hh:['Every question we tested, including the failures','Все проверенные вопросы, включая неудачи'],
-hi:['"Holds" does not mean ready to find joins: most of these hold only within limits. Open a question to see how the method works, where it goes wrong, and how to count it again yourself. Square brackets are 95% intervals.','«Подтверждено» не значит «готово искать стыки»: большинство таких выводов верны лишь в известных границах. Откройте вопрос, чтобы увидеть, как метод работает, где ошибается и как пересчитать всё самому. В квадратных скобках 95% интервалы.'],
-hm:['<strong>What a script checks.</strong> Every step is filled in, the numbers come out of the table again, the verdict follows from the rule, and, for new tests, the rule was public before the result.','<strong>Что проверяет программа.</strong> Все шаги заполнены, числа снова получаются из таблицы, вывод следует из правила, а у новых проверок правило было открыто до результата.'],
-hp:['<strong>What only a person can judge.</strong> Whether the data are right, whether this is the right measure, and whether another explanation was forgotten.','<strong>Что может оценить только человек.</strong> Верны ли данные, та ли это мера и не забыто ли другое объяснение.'],
+hi:['"Holds" does not mean ready to find joins: most of these hold only within limits. Every question has its own page: why it matters, the hypothesis, a drawing, how it was tested, on how much data, and why to doubt the result.','«Подтвердилось» не значит «готово искать стыки»: большинство таких выводов верны лишь в известных границах. У каждого вопроса своя страница: зачем он, что утверждали, рисунок, как проверяли, на скольких данных и почему результату можно не верить.'],
+mh:['Where in the work each question stands','К какому шагу работы относится вопрос'],
+mi:['Read it along the arrows. Each mark is one question and leads to its page.','Читайте по стрелкам. Каждая метка означает один вопрос и ведёт на его страницу.'],
+lh:['All questions','Все вопросы'],
 hl:['Filter the questions','Отбор вопросов'],
-c1:['Question','Вопрос'],c2:['Key result','Главный результат'],c3:['Last check','Последняя проверка'],c4:['Verdict','Вывод'],
+c1:['Question','Вопрос'],c2:['Answer','Ответ'],c4:['Verdict','Вывод'],
 f1:[`Numbers come from <a href="${H.slice(0,-1)}">HYPOTHESES.md</a>, where each has its controls and weak points. All drawings are illustrative.`,`Числа взяты из <a href="${H.slice(0,-1)}">HYPOTHESES.md</a>: там у каждого указаны контроли и слабые места (на английском). Все рисунки условные.`],
 f2:['The texts were read and edited by the scholars of the <a href="https://www.ebl.lmu.de/">electronic Babylonian Library</a> and many others. They have not reviewed this project and are not responsible for our mistakes.','Тексты прочитали и издали учёные <a href="https://www.ebl.lmu.de/">electronic Babylonian Library</a> и многие другие. Они не проверяли этот проект и не отвечают за наши ошибки.'],
 f3:['Designed with the research-visuals and gemini-frontend-design skills from <a href="https://github.com/google-gemini/demolab">google-gemini/demolab</a> (commit 19edd061, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>). No files from it are included. This page loads nothing from other sites and does not track you.','Дизайн сделан по навыкам research-visuals и gemini-frontend-design из <a href="https://github.com/google-gemini/demolab">google-gemini/demolab</a> (коммит 19edd061, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>). Файлы оттуда не включены. Страница ничего не загружает с других сайтов и не следит за вами.']
@@ -512,127 +487,55 @@ function drawLoop(){const c=cases[cs];$('#loop').innerHTML=stages.map((s,i)=>`<l
 /* ---------- tracks ---------- */
 function drawTracks(){$('#tracklist').innerHTML=TRACKS.map(k=>`<li class="${k.status}"><h3>${t(k.n)}</h3><p>${t(k.q)}${k.test?` <span style="color:var(--muted)">${t(T.tcheck)}: ${t(k.test)}</span>`:''}</p><p class="st">${t(STATUS[k.status])}</p></li>`).join('')}
 
-/* ---------- hypotheses, from cards.js and cards/ ---------- */
-const V={holds:['Holds','Подтверждено'],fails:['Fails','Не подтвердилось'],'not proven':['Not proven','Не доказано'],closed:['Closed','Закрыто']};
+/* ---------- hypotheses, from cards.js; each has its own page in h/ ---------- */
+const V={holds:['Holds','Подтвердилось'],fails:['Fails','Не подтвердилось'],'not proven':['Not proven','Не доказано'],closed:['Closed','Закрыто']};
+const MARK={holds:'✓',fails:'✕','not proven':'?',closed:'–'};
 const S={runs:['Runs from open data','Считается из открытых данных'],partial:['Last step only','Только последний шаг'],'needs data':['Needs data we cannot share','Нужны данные, которые нельзя выложить'],'not portable yet':['Not published yet','Ещё не выложено'],planned:['Planned','Задумано']};
 const DUE={changed:['data, code or rule changed','изменились данные, код или правило'],mismatch:['last check did not match','последняя проверка не совпала'],'old text':['counted before an error was corrected','посчитано до исправления ошибки'],trap:['touched by a known trap','задета известной ловушкой'],'weak test':['test may be too weak','проверка могла быть слишком слабой'],'new data':['new data or method','новые данные или метод'],'old model':['a newer language model exists','есть новее языковая модель'],'no version':['model version not recorded','версия модели не записана'],never:['never rechecked','не перепроверялась'],old:['checked long ago','давно не проверяли']};
-const TOPIC={I:['naming the text','название текста'],G:['filling gaps','заполнение пробелов'],T:['text','текст'],R:['reading photos','чтение фото'],H:['handwriting','почерк'],C:['clay','глина'],S:['shape and 3D','форма и 3D'],K:['copies','копии'],P:['checked pairs','проверенные пары']};
-const TRACK={joins:0,identify:1,restore:2,reassemble:3,undeciphered:4};
-const RES={match:['matches','совпало'],mismatch:['does not match','не совпало'],partial:['matches in part','совпало частично'],'other model':['another model, a new test','другая модель, новый опыт']};
 const LLM={2:['Used','Использована'],1:['Not recorded who read','Не записано, кто читал'],0:['Not used','Не использована']};
-const TAG={2:['Used a language model','Использована языковая модель'],1:['Language model: not recorded','Языковая модель: не записано'],0:['','']};
-const LV={exploratory:['Exploratory','Разведка'],preregistered:['Rule recorded in advance','Правило записано заранее'],'independently repeated':['Independently repeated','Независимо повторено']};
-const flt={topic:'',verdict:'',status:'',llm:'',due:'',sort:'id'},opened=new Set();
+const STAGES=[
+['sources',['Photos and texts','Фото и тексты'],['What exists at all, and what is missing from the lists.','Что вообще есть и чего нет в списках.']],
+['reading',['Reading','Чтение'],['A program reads signs from photos.','Программа читает знаки по фото.']],
+['search',['Search','Поиск'],['Which pieces may belong to one tablet.','Какие куски могли быть одной табличкой.']],
+['copies',['Sorting out copies','Отсев копий'],['The same text on another tablet is not a join.','Тот же текст на другой табличке стыком не считается.']],
+['eyes',['Looking and refuting','Проверка глазами и опровержение'],['Handwriting, clay and shape: is there a reason to reject the pair?','Почерк, глина, форма: нет ли повода отвергнуть пару.']],
+['museum',['Museum','Музей'],['A specialist puts the originals together.','Специалист прикладывает подлинники друг к другу.']]];
+const ASIDE=['text',['Beside the joins: naming and restoring a text','Отдельно от стыков: узнать и восстановить текст'],['These questions do not need the neighbour.','Для этих вопросов сосед не нужен.']];
+const flt={goal:'',stage:'',verdict:'',status:'',llm:'',due:'',sort:'id'};
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const te=p=>esc(t(p)),num=(v,d=3)=>v==null?'':(Number.isInteger(v)?v+'':v.toFixed(d)).replace('-','−');
-const days=d=>Math.max(0,Math.floor((Date.now()-Date.parse(d+'T00:00:00Z'))/864e5));
-const lastOf=h=>h.checks[h.checks.length-1];
-const due=h=>{const c=lastOf(h);return c&&days(c[0])>OLD_AFTER?[...h.due,['old',[`Last checked on ${c[0]}.`,`Последняя проверка ${c[0]}.`],'']]:h.due};
-const ago=d=>{const n=days(d);return n===0?t(['today','сегодня']):t([n===1?'1 day ago':`${n} days ago`,`${n} дн. назад`])};
-const ci=(v,l,h)=>v==null?t(['not measured','не измерено']):num(v)+(l!=null&&h!=null?` [${num(l)}; ${num(h)}]`:'');
+const te=p=>esc(t(p)),vc=v=>'v-'+v.replace(' ','');
+const due=h=>h.checked&&Date.now()-Date.parse(h.checked+'T00:00:00Z')>OLD_AFTER*864e5?[...h.due,'old']:h.due;
 
-function drawFilters(){const topics=[...new Set(HYP.map(h=>h.track+'.'+h.id[0]))];
+const chips=k=>`<ul class="chips">${HYP.filter(h=>h.stage===k).map(h=>`<li><a class="chip ${vc(h.verdict)}" href="${page(h.id)}" title="${te(h.title)}" aria-label="${h.id}. ${te(h.title)} ${t(V[h.verdict])}"><span aria-hidden="true">${MARK[h.verdict]}</span>${h.id}</a></li>`).join('')}</ul>`;
+function drawStages(){
+ $('#vkey').innerHTML=Object.keys(V).filter(v=>HYP.some(h=>h.verdict===v)).map(v=>`<li><span class="chip ${vc(v)}"><span aria-hidden="true">${MARK[v]}</span></span>${t(V[v])}</li>`).join('');
+ $('#stages').innerHTML=STAGES.map(([k,n,x])=>{const a=HYP.filter(h=>h.stage===k),g=a.filter(h=>h.verdict==='holds').length,stop=k==='museum';
+  return `<li${stop?' class="stop"':''}><h4>${t(n)}</h4><p>${t(x)}</p>${chips(k)}<p class="tally">${stop?t(['We are stuck here: no new join has been proven yet.','Здесь мы стоим: ни один новый стык пока не доказан.']):t([`Holds: ${g}\u00a0of\u00a0${a.length}`,`Подтвердилось: ${g}\u00a0из\u00a0${a.length}`])}</p></li>`}).join('');
+ $('#aside').innerHTML=`<div><h4>${t(ASIDE[1])}</h4><p>${t(ASIDE[2])}</p></div>${chips(ASIDE[0])}`}
+
+function drawFilters(){
  const opt=(k,items)=>items.map(([v,p])=>`<option value="${v}"${flt[k]===v?' selected':''}>${p}</option>`).join('');
  const all=['',t(['All','Все'])],count=(k,o,g)=>Object.keys(o).map(v=>[v,HYP.filter(h=>g(h,v)).length,o[v]]).filter(x=>x[1]).map(([v,n,p])=>[v,`${t(p)} (${n})`]);
+ const ST=Object.fromEntries([...STAGES,ASIDE].map(x=>[x[0],x[1]]));
  $('#filters').innerHTML=[
- ['topic',['Track and topic','Направление и тема'],[all,...topics.map(x=>{const [a,b]=x.split('.');return [x,`${t(TRACKS[TRACK[a]].n)}: ${t(TOPIC[b]||[b,b])}`]})]],
+ ['goal',['What we want to improve','Что хотим улучшить'],[all,...count('goal',GOAL,(h,v)=>h.goal===v)]],
+ ['stage',['Step of the work','Шаг работы'],[all,...count('stage',ST,(h,v)=>h.stage===v)]],
  ['verdict',['Verdict','Вывод'],[all,...count('verdict',V,(h,v)=>h.verdict===v)]],
  ['status',['Can you check it?','Можно ли проверить?'],[all,...count('status',S,(h,v)=>h.status===v)]],
  ['llm',['Language model','Языковая модель'],[all,...count('llm',LLM,(h,v)=>h.llm===+v)]],
- ['due',['Time to look again','Пора пересмотреть'],[all,['any',`${t(['Any reason','Любая причина'])} (${HYP.filter(h=>due(h).length).length})`],...count('due',DUE,(h,v)=>due(h).some(d=>d[0]===v))]],
+ ['due',['Time to look again','Пора пересмотреть'],[all,['any',`${t(['Any reason','Любая причина'])} (${HYP.filter(h=>due(h).length).length})`],...count('due',DUE,(h,v)=>due(h).includes(v))]],
  ['sort',['Order','Порядок'],[['id',t(['By number','По номеру'])],['age',t(['Longest unchecked first','Сначала давно не проверенные'])],['due',t(['Most urgent to review first','Сначала самые срочные'])]]]
  ].map(([k,l,o])=>`<label>${t(l)}<select name="${k}">${opt(k,o)}</select></label>`).join('');
  $('#filters').onchange=e=>{flt[e.target.name]=e.target.value;drawHyp()};$('#filters').onsubmit=e=>e.preventDefault()}
 
-const shown=h=>(!flt.topic||flt.topic===h.track+'.'+h.id[0])&&(!flt.verdict||h.verdict===flt.verdict)&&(!flt.status||h.status===flt.status)&&(!flt.llm||h.llm===+flt.llm)&&(!flt.due||(flt.due==='any'?due(h).length:due(h).some(d=>d[0]===flt.due)));
-function drawHyp(){const on=HYP.filter(shown),rank=Object.keys(DUE),r=h=>{const d=due(h)[0];return d?rank.indexOf(d[0]):99};
- if(flt.sort==='age')on.sort((a,b)=>(lastOf(a)?Date.parse(lastOf(a)[0]):0)-(lastOf(b)?Date.parse(lastOf(b)[0]):0));
+const shown=h=>(!flt.goal||h.goal===flt.goal)&&(!flt.stage||h.stage===flt.stage)&&(!flt.verdict||h.verdict===flt.verdict)&&(!flt.status||h.status===flt.status)&&(!flt.llm||h.llm===+flt.llm)&&(!flt.due||(flt.due==='any'?due(h).length:due(h).includes(flt.due)));
+function drawHyp(){const on=HYP.filter(shown),rank=Object.keys(DUE),r=h=>{const d=due(h)[0];return d?rank.indexOf(d):99};
+ if(flt.sort==='age')on.sort((a,b)=>a.checked<b.checked?-1:a.checked>b.checked?1:0);
  if(flt.sort==='due')on.sort((a,b)=>r(a)-r(b));
  $('#hcount').textContent=t([`Showing ${on.length} of ${HYP.length}`,`Показано ${on.length} из ${HYP.length}`]);
- $('#cards').innerHTML=on.map(h=>{const c=lastOf(h),d=due(h)[0],o=opened.has(h.id);
-  return `<li id="${h.id}"><h3><button aria-expanded="${o}" aria-controls="b${h.id}" data-id="${h.id}"><span class="id">${h.id}</span><span class="q">${te(h.question)}</span><span>${te(h.result)}</span><span class="v">${t(V[h.verdict])}</span><span class="sm">${c?`${ago(c[0])}, ${t(RES[c[2]])}`:t(DUE.never)}${d&&d[0]!=='never'?`<br>${t(['Review','Пересмотреть'])}: ${t(DUE[d[0]])}`:''}${h.llm?`<br>${t(TAG[h.llm])}`:''}</span></button></h3><div id="b${h.id}"${o?'':' hidden'}>${o&&FULL[h.id]?body(FULL[h.id]):''}</div></li>`}).join('')}
-const FULL={},asked={};
-function CARD(h){FULL[h.id]=h}
-const fetchCard=id=>asked[id]||(asked[id]=new Promise(ok=>{const s=document.createElement('script');s.src=`cards/${id}.js`;s.onload=ok;s.onerror=()=>{delete asked[id];s.remove();ok()};document.head.append(s)}));
-/* resolves when the card is on the page */
-async function toggle(id,on){const b=$('#b'+id),k=document.querySelector(`[data-id="${id}"]`);if(!b)return;
- on?opened.add(id):opened.delete(id);k.setAttribute('aria-expanded',on);b.hidden=!on;b.innerHTML=on&&FULL[id]?body(FULL[id]):'';
- if(!on||FULL[id])return;
- await fetchCard(id);const now=$('#b'+id);if(now&&opened.has(id))now.innerHTML=FULL[id]?body(FULL[id]):`<p>${t(['This card could not be loaded.','Карточка не загрузилась.'])} <a href="${H+id.toLowerCase()}">${t(['Read the entry in HYPOTHESES.md','Прочитать запись в HYPOTHESES.md'])}</a></p>`}
-$('#cards').addEventListener('click',e=>{const k=e.target.closest('[data-id]'),c=e.target.closest('[data-copy]');
- if(k){const on=!opened.has(k.dataset.id);toggle(k.dataset.id,on);try{history.replaceState(null,'',on?'#'+k.dataset.id:location.pathname+location.search)}catch(e){}}
- if(c){const s=c.dataset.copy,ok=()=>{c.textContent=t(['Copied','Скопировано']);setTimeout(()=>c.textContent=t(['Copy','Копировать']),1600)};
-  const old=()=>{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove();c.focus();ok()};
-  navigator.clipboard?navigator.clipboard.writeText(s).then(ok,old):old()}});
-function fromHash(){const id=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(!HYP.some(h=>h.id===id))return;
- if(!document.getElementById(id)){flt.topic=flt.verdict=flt.status=flt.llm=flt.due='';drawFilters();drawHyp()}
- const ready=toggle(id,true),show=()=>ready.then(()=>{document.getElementById(id).scrollIntoView({block:'start'});document.querySelector(`[data-id="${id}"]`).focus({preventScroll:true})});
- document.readyState==='complete'?show():addEventListener('load',show,{once:true})}
-
-/* pictures: every number comes from the tables in hypotheses/ */
-const key=(names,line)=>`<ul class="key">${names.map((n,i)=>`<li>${line?`<svg viewBox="0 0 26 10" aria-hidden="true"><path class="s${i}" d="M0 5H26"/></svg>`:`<i class="c${i}"></i>`}${te(n)}</li>`).join('')}</ul>`;
-function forest(h){const m=h.metrics.filter(x=>x[2]!=null&&x[2]<=2),all=m.flatMap(x=>[x[2],x[3]??x[2],x[4]??x[2]]),lo=Math.min(0,...all),hi=Math.max(...all,.1),X=v=>((v-lo)/(hi-lo)*100).toFixed(1);
- const lim=Object.fromEntries([...h.rule.controls,...h.rule.success].map(c=>[c[0],c[3]]));
- return `<h4>${t(['The numbers with their intervals','Числа с интервалами'])}</h4>${m.map(x=>`<div class="frow${x[0]===h.measure?' main':''}"><div class="t"><span>${te(x[1])}</span><span>${ci(x[2],x[3],x[4])}</span></div><div class="axis" aria-hidden="true">${x[3]!=null&&x[4]!=null?`<i style="left:${X(x[3])}%;width:${(X(x[4])-X(x[3])).toFixed(1)}%"></i>`:''}${x[0] in lim&&lim[x[0]]>=lo&&lim[x[0]]<=hi?`<u style="left:${X(lim[x[0]])}%"></u>`:''}<b style="left:${X(x[2])}%"></b></div></div>`).join('')}
- <figcaption class="sm">${t(['The dot is the result, the bar its 95% interval. The number that decides is in colour. The upright line is the mark from the rule.','Точка: результат, полоса: его 95% интервал. Решающее число выделено цветом. Вертикальная черта: граница из правила.'])}</figcaption>`}
-function curve(h,p){const n=p.x.length-1,top=Math.min(1,Math.ceil(Math.max(...p.y.flat())*10+.3)/10),X=i=>(Math.log(p.x[i])/Math.log(p.x[n])*100),Y=v=>(100-v/top*100).toFixed(1);
- return `<h4>${t(['How often the right piece is among the first N','Как часто нужный кусок среди первых N'])}</h4>${key(p.names,1)}<div class="plotbox"><div class="yy" aria-hidden="true"><span>${Math.round(top*100)}%</span><span>${Math.round(top*50)}%</span><span>0</span></div><svg class="curve" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="${t(['Share of queries by length of the list','Доля запросов по длине списка'])}"><line x1="0" x2="100" y1="0" y2="0"/><line x1="0" x2="100" y1="50" y2="50"/><line x1="0" x2="100" y1="100" y2="100"/>${p.y.map((y,i)=>`<path class="s${i}" d="M${y.map((v,j)=>X(j).toFixed(1)+' '+Y(v)).join('L')}"/>`).reverse().join('')}</svg><div class="xx" aria-hidden="true">${[1,10,50,1000].filter(v=>p.x.includes(v)&&(v!==50||p.x[n]===50)).map(v=>`<span style="left:${X(p.x.indexOf(v))}%">${v}</span>`).join('')}</div></div>
- <div class="ten"><p>${t(['Eight of the queries. Ten places each; the coloured one holds the right piece.','Восемь запросов из таблицы. У каждого десять мест, цветное занимает нужный кусок.'])}</p><table><thead><tr>${p.names.slice(0,2).map(x=>`<th>${te(x)}</th>`).join('')}</tr></thead><tbody>${p.ten.map(r=>`<tr>${r.map(v=>`<td><span aria-hidden="true">${Array.from({length:10},(_,k)=>`<i${k+1===v?' class="k"':''}></i>`).join('')}</span> ${v||t(['no','нет'])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
-function dist(h,p){const m=Math.max(...p.bars.flat()),X=v=>((v-p.lo)/(p.hi-p.lo)*100).toFixed(1);
- return `<h4>${te(p.xlabel)}</h4>${p.bars.map((b,i)=>`<div class="hist"><div class="ends"><span style="color:var(--ink)">${te(p.names[i])}, ${p.n[i]}</span><span>${t(['middle','середина'])} ${num(p.mid[i],2)}</span></div><div class="bars" aria-hidden="true">${b.map(v=>`<i class="c${i}" style="height:${(v/m*100).toFixed(0)}%"></i>`).join('')}${p.line!=null?`<u style="left:${X(p.line)}%"></u>`:''}</div></div>`).join('')}<div class="ends"><span>${num(p.lo,2)}</span><span>${num(p.hi,2)}</span></div>
- <figcaption class="sm">${t(['Each group is drawn to its own size. Where the groups overlap, the method cannot tell them apart.','Каждая группа приведена к своему размеру. Где группы перекрываются, метод их не различает.'])}</figcaption>`}
-function words(h,p){return `<h4>${t(['What became of each group','Что вышло в каждой группе'])}</h4>${key(p.labels)}${p.groups.map(([g,n])=>{const s=n.reduce((a,b)=>a+b,0);return `<div class="stack"><span>${te(g)}: ${n.map((v,i)=>`${v} ${te(p.labels[i])}`).join(', ')}</span><div aria-hidden="true">${n.map((v,i)=>v?`<i class="c${i}" style="flex:${v/s}"></i>`:'').join('')}</div></div>`}).join('')}`}
-const sample=e=>`<h4>${t(['An example','Пример'])}</h4>${e.text.map(([n,l])=>`<div class="piece" lang="akk"><small>${n}</small>${l.map(([k,a,b,c])=>`<div>${k}. <strong>${esc(a)}</strong><s>[${esc(b)}]</s><strong>${esc(c)}</strong></div>`).join('')}</div>`).join('')}<figcaption class="sm">${te(e.caption)} <a href="${e.source.url}">${esc(e.source.text)}</a></figcaption>`;
-const gap=e=>`<h4>${t(['Two answers of the program','Два ответа программы'])}</h4>${e.items.map(x=>`<div class="piece gap"><small>${x.piece}, ${x.line}. ${t(['We hid the signs in brackets','Мы спрятали знаки в скобках'])}</small><p lang="akk">${esc(x.before)}<b class="slot">[${esc(x.hidden)}]</b>${esc(x.after)}</p><small>${t(['The program answers','Ответ программы'])}</small><p><b lang="akk">${esc(x.answer)}</b>, ${t(['stated chance','уверенность'])} ${num(x.sure,2)}. <strong>${t(x.right?['Right','Верно']:['Wrong','Неверно'])}</strong></p><small>${t([`Because of ${x.copy}. ${x.tablets===1?'No other tablet':x.tablets+' tablets'} ${x.tablets===1?'has':'have'} this reading`,`Опора: ${x.copy}. ${x.tablets===1?'Других табличек с таким чтением нет':'Табличек с таким чтением: '+x.tablets}`])}</small><p lang="akk">${esc(x.copy_before)}<b>${esc(x.copy_mark)}</b>${esc(x.copy_after)}</p></div>`).join('')}<figcaption class="sm">${te(e.caption)} <a href="${e.source.url}">${esc(e.source.text)}</a></figcaption>`;
-function figure(h){const p=h.picture,d={curve,dist,words}[p&&p.type];
- return (p&&p.gap?`<figure class="fig" style="margin-bottom:32px">${gap(p.gap)}</figure>`:'')+(p&&p.example?`<figure class="fig" style="margin-bottom:32px">${sample(p.example)}</figure>`:'')+(h.metrics.some(m=>m[2]!=null&&m[2]<=2)?`<figure class="fig">${d?d(h,p):forest(h)}</figure>`:'')}
-
-function cond(h,c){const m=h.metrics.find(x=>x[0]===c[0]),b={value:['',''],ci_low:['lower end of the interval of ','нижняя граница интервала: '],ci_high:['upper end of the interval of ','верхняя граница интервала: ']}[c[1]];
- return `${t(b)}${t(['“','«'])}${te(m[1])}${t(['”','»'])} ${esc({'>=':'≥','<=':'≤'}[c[2]]||c[2])} ${c[3]}: <strong>${t(c[4]==null?['not measured','не измерено']:c[4]?['yes','да']:['no','нет'])}</strong>`}
-const rec=x=>x==='not recorded'?t(['not recorded','не записано']):x==='not published'?t(['not published','не выложено']):x==='none'||x==='no'?t(['none','нет']):x==='in the code'?t(['fixed in the code','задано в коде']):esc(x);
-/* what somebody needs who wants to count it again */
-function needed(h,cmds){const n=h.needs,w=h.made,gb=x=>x<1?`${Math.round(x*1000)} ${t(['MB','МБ'])}`:`${x} ${t(['GB','ГБ'])}`,row=(l,x)=>x?`<tr><th scope="row">${t(l)}</th><td>${x}</td></tr>`:'';
- const runs=h.status==='runs',by={check:'','working copy':t(['Installed in our working copy at that time; not written down with the run.','Стояли тогда в нашей рабочей копии; вместе с опытом не записаны.']),'not recorded':''}[w.by];
- const llm=w.llm.map(m=>{const f=[[['Model','Модель'],m.model+(m.asked_as!=='not recorded'&&m.asked_as!==m.model&&m.model==='not recorded'?'|'+m.asked_as:'')],[['Effort','Усилия'],m.effort],[['Program','Программа'],m.program==='not recorded'?m.program:m.program+'|v|'+m.program_version],[['Prompt','Задание'],m.prompt],[['Prompt sha256','Отпечаток задания'],m.prompt_sha256],[['Tools','Инструменты'],m.tools],[['Calls','Вызовов'],m.calls],[['Date','Дата'],m.date],[['Another model answered','Отвечала запасная модель'],m.fallback]];
-  const val=x=>{x=String(x);if(x.includes('|v|')){const [a,b]=x.split('|v|');return `${esc(a)}, ${b==='not recorded'?t(['version not recorded','версия не записана']):t(['version','версия'])+' '+esc(b)}`}if(x.includes('|'))return `${t(['not recorded, asked for as','не записана, запрошена как'])} ${esc(x.split('|')[1])}`;return rec(x)};
-  return `<p><b>${te(m.role).replace(/^./,c=>c.toUpperCase())}.</b> ${m.note?te(m.note):''}<br>${f.map(([l,x])=>`${t(l)}: ${val(x)}`).join('. ')}.</p>`}).join('');
- return `<h4 style="margin-top:28px">${t(['What you need to count it again','Что нужно для пересчёта'])}</h4><div class="hw"><table class="hist2 need"><tbody>${
-  row(['Data','Данные'],w.data.map(d=>`${esc(d[0])}<br><span class="sm">${t(['version','версия'])}: ${rec(d[1])}; md5: ${rec(d[2])}</span>`).join('<br>'))
- +row(['Size','Объём'],n.download_gb?`${gb(n.download_gb)}, ${t(['data level','уровень данных'])} ${n.tier}`:t(['nothing to download for the last step','для последнего шага скачивать нечего']))
- +row(['Memory','Память'],runs?gb(n.memory_gb):t(['not measured for the whole test','для всего опыта не измерено']))
- +row(['Time','Время'],runs?t([`about ${n.minutes} min`,`около ${n.minutes} мин`]):t(['not measured for the whole test','для всего опыта не измерено']))
- +row(['Programs','Программы'],Object.entries(w.programs).map(([k,v])=>`${esc(k)} ${rec(v)}`).join(', ')+(by?`<br><span class="sm">${by}</span>`:''))
- +row(['Hardware','Железо'],[n.gpu?t(['a graphics card','видеокарта']):'',w.hardware?te(w.hardware):''].filter(Boolean).join('. '))
- +row(['Random seed','Зерно'],rec(w.seed))
- +row(['Language model','Языковая модель'],llm||t(['none took part','не участвовала']))
- +row(['Command','Команда'],cmds.length?`<code>${cmds[cmds.length-1]}</code>${runs?'':`<br><span class="sm">${t(['Counts the last step only, from the saved table. The rest is described below.','Считает только последний шаг, по сохранённой таблице. Об остальном сказано ниже.'])}</span>`}`:t(['none yet','пока нет']))}</tbody></table></div><p>${n.tokens?esc(t(n.tokens.split(' || ')))+'. ':''}${te(h.full_note)}</p>`}
-function body(h){const B={s:['script','программа'],p:['person','человек'],b:['script and person','программа и человек']};
- const cmds=h.status==='runs'?[`python verify.py ${h.id}`,`python verify.py ${h.id} --full`]:h.metrics.some(m=>m[5]==='script')?[`python verify.py ${h.id}`]:[];
- const rl=(k,l,r=h.rule)=>r[k].length?`<p><b>${t(l)}</b><br>${r[k].map(c=>cond(h,c)).join('<br>')}</p>`:'';
- const script=h.metrics.filter(m=>m[5]==='script').length;
- const steps=[
- [['Observation','Наблюдение'],`<p>${te(h.observation)}</p>`,'p'],
- [['Hypothesis','Гипотеза'],`<p>${te(h.hypothesis)}</p>`,'p'],
- [['Prediction','Предсказание'],`<p>${t(['If true:','Если верна:'])} ${te(h.if_true)}</p><p>${t(['If not:','Если нет:'])} ${te(h.if_false)}</p>`,'p'],
- [['Null hypothesis','Нулевая гипотеза'],`<p>H0: ${te(h.h0)}</p>`,'p'],
- [['Other explanations','Другие объяснения'],h.rivals.map(r=>`<p>${te(r[0])} <span style="color:var(--muted)">${te(r[1])}</span></p>`).join(''),h.rivals.some(r=>r[2])?'b':'p'],
- [['Plan','План'],`<p>${te(h.data)} ${t(['Counted as independent:','Независимая единица:'])} ${te(h.unit)}.</p><p>${te(h.power)}</p><p>${h.variants?t([`Variants tried: ${h.variants}.`,`Испробовано вариантов: ${h.variants}.`]):t(['The number of variants was not written down.','Число вариантов не записано.'])}</p>`,'b'],
- [['Rule','Правило'],rl('success',['Success needs all of','Успех, если всё это верно'])+rl('controls',['Controls that must hold','Контроли, которые должны сойтись'])+rl('failure',['Failure is any of','Провал, если верно хоть одно'])+`<p class="sm">${te(h.rule_note)}</p>`+(h.second?`<p style="margin-top:20px"><b>${t(['A second rule','Второе правило'])}</b><br>${te(h.second.note)}</p>`+rl('success',['Success needs all of','Успех, если всё это верно'],h.second.rule)+rl('controls',['Controls that must hold','Контроли, которые должны сойтись'],h.second.rule):''),'s'],
- [['Result','Результат'],h.metrics.map(m=>`<p>${te(m[1])}: <strong>${ci(m[2],m[3],m[4])}</strong>${m[5]==='quoted'?` <span class="sm">${t(['quoted from our notes','из наших записей'])}</span>`:''}</p>`).join(''),script===h.metrics.length?'s':script?'b':'p'],
- [['Verdict','Вывод'],`<p>${t(['By the rule:','По правилу:'])} <strong>${t(V[h.rule_verdict])}</strong>${h.verdict!==h.rule_verdict?`. ${t(['In the log:','В журнале:'])} <strong>${t(V[h.verdict])}</strong>`:''}</p>${h.differs?`<p>${te(h.differs)}</p>`:''}${h.second?`<p>${t(['By the second rule, written after the first numbers:','По второму правилу, записанному после первых цифр:'])} <strong>${t(V[h.second.verdict])}</strong></p>`:''}<p>${te(h.conclusion)}</p>`,'b'],
- ...(h.before||[]).map(b=>[['Was and now','Было и стало'],`<p>${te(b.why)} ${t(['Counted again on','Пересчитано'])} ${b.date}.</p><div class="hw"><table class="hist2"><thead><tr><th></th><th>${t(['Was','Было'])}</th><th>${t(['Now','Стало'])}</th></tr></thead><tbody>${b.numbers.map(n=>`<tr><td>${te(n[0])}</td><td>${ci(n[1],n[2],n[3])}</td><td>${ci(n[4],n[5],n[6])}</td></tr>`).join('')}<tr><td>${t(['Verdict','Вывод'])}</td><td>${t(V[b.verdict])}</td><td><strong>${t(V[h.rule_verdict])}</strong></td></tr></tbody></table></div>`+(b.numbers.length?'':`<p class="sm">${t(['Only the ends of some intervals moved.','Сдвинулись только концы интервалов.'])}</p>`),'s']),
- [['Strength of evidence','Сила доказательства'],`<p>${t(LV[h.level])}${h.level==='exploratory'?t([': no public record shows the rule from before the result.',': нет открытой записи правила, сделанной до результата.']):''}${h.prereg?` <a href="${h.prereg}">${t(['Recorded plan','Записанный план'])}</a>`:''}</p>`,'s'],
- [['What changed','Что изменилось'],`<p>${te(h.learned)}</p>`,'p']];
- return `<div class="card"><section>${figure(h)||`<h4>${t(['No picture','Без рисунка'])}</h4><p>${t(['The numbers of single pairs cannot be shown here.','Числа по отдельным парам показать нельзя.'])}</p>`}</section>
- <section><h4>${t(['Check it yourself','Проверить самому'])}</h4><p>${t(S[h.status])}. ${t(({runs:['Everything can be counted again on your computer.','Всё можно посчитать заново на своём компьютере.'],partial:['The saved table gives the numbers and intervals again. The way from the raw data to the table is not published yet.','Из сохранённой таблицы снова получаются числа и интервалы. Путь от исходных данных до таблицы ещё не выложен.']})[h.status]||'')}</p>
- ${cmds.length?`<div class="cmd">${cmds.map(c=>`<div><code>${c}</code><button type="button" data-copy="${c}">${t(['Copy','Копировать'])}</button></div>`).join('')}</div>${cmds[1]?`<p class="sm">${t(['The first command counts from the saved table in seconds. The second repeats the whole test.','Первая команда считает по сохранённой таблице за секунды. Вторая повторяет весь опыт.'])}</p>`:''}`:''}
- ${needed(h,cmds)}
- <p><b>${t(['What you should see:','Что должно получиться:'])}</b> ${te(h.look)}</p>
- <h4 style="margin-top:28px">${t(['Weak point','Слабое место'])}</h4><p>${te(h.weak)}</p>
- ${due(h).length?`<h4 style="margin-top:28px">${t(['Time to look again','Пора пересмотреть'])}</h4>${due(h).map(d=>`<p>${te(d[1])}${d[2]?` <a href="${d[2].startsWith('http')?d[2]:H+d[2]}">${t(['Details','Подробнее'])}</a>`:''}</p>`).join('')}`:''}</section>
- <section class="wide"><h4>${t(['The reasoning, step by step','Ход рассуждения по шагам'])}</h4><ol class="chain">${steps.map(([l,x,b])=>`<li><b>${t(l)}</b><div>${x}</div><span class="by${b==='s'?' s':''}">${t(B[b])}</span></li>`).join('')}</ol><p class="sm">${t(['On the right: who can check this step.','Справа: кто может проверить этот шаг.'])}</p></section>
- <section><h4>${t(['History of checks','История проверок'])}</h4><p>${t(['First done','Опыт сделан'])} ${h.first}.</p>${h.checks.length?`<div class="hw"><table class="hist2"><thead><tr><th>${t(['Date','Дата'])}</th><th>${t(['Who','Кто'])}</th><th>${t(['Outcome','Итог'])}</th><th>${t(['What','Что'])}</th></tr></thead><tbody>${[...h.checks].reverse().map(c=>`<tr><td>${c[0]}</td><td>${esc(c[1])}</td><td>${t(RES[c[2]])}</td><td>${t(c[3]==='answers'?['new answers','новые ответы']:c[3]==='full'?['whole test','весь опыт']:['saved table','сохранённая таблица'])}, ${c[7]?esc(c[7])+', ':''}${t(c[5]?['new data','новые данные']:c[6]?['same code','тот же код']:['own code','свой код'])}</td></tr>`).join('')}</tbody></table></div>`:`<p>${t(['Not rechecked since then.','С тех пор не перепроверялась.'])}</p>`}</section>
- <section><h4>${t(['Sources','Источники'])}</h4>${h.sources.map(s=>`<p><a href="${s[1]}">${esc(s[0])}</a></p>`).join('')}<p><a href="${H+h.id.toLowerCase()}">${t(['Full entry in HYPOTHESES.md','Полная запись в HYPOTHESES.md'])}</a>${t([' ',' (на английском) '])}<br><a href="https://github.com/zifter/hepi/tree/main/hypotheses/${h.id}">${t(['Card, table and checks','Карточка, таблица и проверки'])}</a></p></section></div>`}
+ $('#cards').innerHTML=on.map(h=>`<li><a href="${page(h.id)}"><span class="id">${h.id}</span><span class="q">${te(h.title)}</span><span>${te(h.answer)}</span><span class="v ${vc(h.verdict)}"><span aria-hidden="true">${MARK[h.verdict]}</span> ${t(V[h.verdict])}</span></a></li>`).join('')}
+/* an address of the time before the pages, such as #R5 */
+function fromHash(){const id=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(HYP.some(h=>h.id===id))location.replace(page(id))}
 
 /* ---------- known joins, from known/<source>-<part>.js. tidyNo, keyNo and partOf do the same as tidy, key in known.py and part in tools/build_site.py ---------- */
 const PARTS={tlhdig:8,cdli:32,'ebl-2023':8,hepi:1},KN={},askedK={};
@@ -675,7 +578,7 @@ function setLang(l){L=l==='ru'?1:0;document.documentElement.lang=L?'ru':'en';doc
  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t(T[e.dataset.t]));document.querySelectorAll('[data-label]').forEach(e=>e.setAttribute('aria-label',t(T[e.dataset.label])));
  document.querySelector(`input[name=lang][value=${L?'ru':'en'}]`).checked=true;
  drawTracks();drawMap();go(cur);drawGame();seg($('#cases'),'case',cases.map((c,i)=>[i,t(c.n)]),cs,v=>{cs=+v;drawLoop()});drawLoop();
- drawFilters();drawHyp();if(lastK)find(lastK)}
+ drawStages();drawFilters();drawHyp();if(lastK)find(lastK)}
 document.querySelectorAll('input[name=lang]').forEach(i=>i.onchange=()=>{setLang(i.value);try{const u=new URL(location);i.value==='ru'?u.searchParams.set('lang','ru'):u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}});
 (()=>{const o={txt:41,y:12,lh:42,sw:46,nr:5},A=frag({...o,tl:[-20,8],tr:[742,8],br:[690,222],bl:[-20,222],s:{r:[7,16]},x:-10,nc:17}),B=frag({...o,tl:[742,8],tr:[1460,8],br:[1460,222],bl:[690,222],s:{l:[7,16]},x:-10,nc:32});
  $('#band').innerHTML=`<g class="L"><g transform="translate(-26 0)">${A.svg}</g></g><g class="R"><g transform="translate(26 0)">${B.svg}</g></g>`})();

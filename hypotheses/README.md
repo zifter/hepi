@@ -91,6 +91,25 @@ With data other than those named in the card the run is a trial, and nothing fol
 3. Commit, open a **draft** PR, then write its address, the commit and `python tools/cards.py hash <ID>` into `prereg`.
 4. Count. Write `data.csv` and the numbers. Do not touch the hypothesis, `h0`, the measure or the rule.
 5. `verdict` is what the rule gives; `python verify.py <ID>` prints it. Add the entry to HYPOTHESES.md (`python tools/cards.py log <ID>` prints its row), then run `python tools/build_site.py`.
+6. Fill in `page` and `stage`, and draw the idea in [tools/scenes.py](../tools/scenes.py): one picture if the hypothesis is true, one if it is false.
+
+## The page of a hypothesis
+
+`tools/build_site.py` writes `docs/h/<ID>.html` from the card. Write `page` for a reader who does not know the field: explain a term where it stands, say what a number means. `python tools/cards.py` refuses a card without these fields, and any number on the page that is neither in the card nor in HYPOTHESES.md nor given with a source in `sizes`.
+
+| Field | What |
+| --- | --- |
+| `stage` (outside `page`) | the step of the work: `sources`, `reading`, `search`, `copies`, `eyes`, `museum`, or `text` for naming and restoring a text |
+| `title` | the heading of the page and of the list, at most 70 characters |
+| `answer`, `why`, `claim` | the answer in one sentence; the trouble behind the question; one statement that can be refuted |
+| `goal` | the measure to improve: `kind` (the list is `GOALS` in [tools/cards.py](../tools/cards.py)), `direction`, `label`, and `before`, `after`, `target`, each `{"value", "metric", "say"}` or `null` if there is no such number |
+| `steps`, `flow` | three to five steps of the test; the same as a diagram. The `role` of a node: `input`, `action`, `baseline`, `control`, `result` |
+| `sizes` | how much data: `base` (searched among), `train`, `tune`, `test`, `counts` (the result in whole numbers). Each has a `text` and a `source`: where the number comes from. The source is not shown |
+| `scene` | `idea`: what the drawing shows |
+| `yes_if`, `no_if`, `rule_timing` | the rule in words, and whether it was written before the count |
+| `result`, `chart` | the main number in plain words; which metrics to draw, the axis, the meaning of zero, the limit. `threshold_for` names the rows of the limit if the rule does not |
+| `meaning`, `doubt`, `lost` | what follows; why not to believe it; what was not kept, or `null` |
+| `elsewhere` | only if a number of the text is in neither place: `{number: where it comes from}` |
 
 ## Reviewers
 

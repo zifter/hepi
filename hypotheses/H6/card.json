@@ -1,6 +1,7 @@
 {
  "id": "H6",
  "track": "joins",
+ "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
@@ -226,5 +227,265 @@
   },
   "higher": true,
   "line": 0.5
+ },
+ "page": {
+  "title": {
+   "en": "Can half of a modern plate be recognised by its wedges?",
+   "ru": "Узнаётся ли половина современной плитки по клиньям?"
+  },
+  "answer": {
+   "en": "On clean modern modelling clay the halves of one plate recognise each other by their wedges; this says nothing yet about ancient tablets.",
+   "ru": "На чистом современном пластилине половины одной плитки узнают друг друга по клиньям; о древних табличках это ещё ничего не говорит."
+  },
+  "why": {
+   "en": "A scribe pressed a stylus into clay, and it left wedges of a shape and size of its own. If they are recognisable, they could help match pieces of one tablet. Before turning to ancient, damaged clay, we tried clean modern impressions.",
+   "ru": "Писец вдавливал в глину палочку, и она оставляла клинья своей формы и размера. Если они узнаваемы, по ним можно подбирать куски одной таблички. Прежде чем браться за древнюю, повреждённую глину, проверили на чистых современных оттисках."
+  },
+  "claim": {
+   "en": "By the angles, tilt, depth and width of its wedges, half of a modern plate is closer to the other half of the same plate than to halves of other plates.",
+   "ru": "По углам, наклону, глубине и ширине клиньев половина современной плитки ближе ко второй половине той же плитки, чем к половинам чужих."
+  },
+  "goal": {
+   "kind": "check",
+   "direction": "up",
+   "label": {
+    "en": "how many other halves out of 100 are farther than the own one",
+    "ru": "сколько чужих половин из 100 дальше, чем своя"
+   },
+   "before": null,
+   "after": {
+    "value": 0.876,
+    "metric": "score",
+    "say": {
+     "en": "88, where 50 is guessing",
+     "ru": "88, где 50 — угадывание"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took 3D scans",
+     "ru": "Взяли 3D-сканы"
+    },
+    "text": {
+     "en": "35 plates of modelling clay, inscribed in our time with a wooden stylus: one scan from each series, with at least 10 wedges. The authors of the scans marked the wedges.",
+     "ru": "35 пластилиновых плиток, исписанных в наше время деревянной палочкой: по одному скану из каждой серии, на каждом не меньше 10 клиньев. Клинья разметили авторы сканов."
+    },
+    "icon": "scan3d"
+   },
+   {
+    "title": {
+     "en": "Measured the wedges",
+     "ru": "Измерили клинья"
+    },
+    "text": {
+     "en": "For each wedge, took the angles between its faces, their tilt, the depth and the width.",
+     "ru": "У каждого клина взяли углы между гранями, их наклон, глубину и ширину."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Split in half",
+     "ru": "Разделили пополам"
+    },
+    "text": {
+     "en": "Each plate was split by position: into left and right, then into top and bottom. A half was compared with the other half of its plate and with halves of the 34 other plates.",
+     "ru": "Каждую плитку делили по месту: на левую и правую половины, потом на верх и низ. Половину сравнивали со второй половиной своей плитки и с половинами 34 чужих."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Ruled out the typeface",
+     "ru": "Исключили шрифт"
+    },
+    "text": {
+     "en": "The comparison was repeated only among plates with the same model of signs. The spread was counted by plate.",
+     "ru": "Повторили сравнение только среди плиток с тем же образцом знаков. Разброс считали по плиткам."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "scan",
+     "icon": "scan3d",
+     "label": {
+      "en": "Modern clay, 35 plates",
+      "ru": "Современный пластилин, 35 плиток"
+     },
+     "role": "input"
+    },
+    {
+     "id": "wedge",
+     "icon": "measure",
+     "label": {
+      "en": "Angles, depth, width",
+      "ru": "Углы, глубина, ширина"
+     },
+     "role": "action"
+    },
+    {
+     "id": "own",
+     "icon": "pieces",
+     "label": {
+      "en": "Its own other half",
+      "ru": "Своя вторая половина"
+     },
+     "role": "action"
+    },
+    {
+     "id": "other",
+     "icon": "pieces",
+     "label": {
+      "en": "Halves of other plates",
+      "ru": "Половины чужих плиток"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "font",
+     "icon": "shuffle",
+     "label": {
+      "en": "Same model of signs",
+      "ru": "Тот же образец знаков"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "judge",
+     "label": {
+      "en": "Closer: 88 of 100",
+      "ru": "Ближе: 88 из 100"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "scan",
+     "wedge"
+    ],
+    [
+     "wedge",
+     "own"
+    ],
+    [
+     "wedge",
+     "other"
+    ],
+    [
+     "wedge",
+     "font"
+    ],
+    [
+     "own",
+     "res"
+    ],
+    [
+     "other",
+     "res"
+    ],
+    [
+     "font",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A modern slab of modelling clay split in two: the wedges in both halves are alike.",
+    "ru": "Современная пластилиновая плитка разделена пополам: клинья в половинах похожи."
+   }
+  },
+  "yes_if": {
+   "en": "The own half is closer more often than by guessing, even at the lower bound, also among plates with the same model of signs.",
+   "ru": "Своя половина ближе чаще, чем при угадывании, даже по нижней границе, в том числе среди плиток с тем же образцом знаков."
+  },
+  "no_if": {
+   "en": "Even the upper bound is below 55 in 100.",
+   "ru": "Даже верхняя граница ниже 55 из 100."
+  },
+  "rule_timing": {
+   "en": "The rule was put into this form when the result was already known.",
+   "ru": "Правило приведено к этому виду, когда результат уже знали."
+  },
+  "result": {
+   "en": "The own half was closer than another one in 2,085 of 2,380 comparisons (35 plates, 34 others for each, two ways of splitting): 88 in 100; allowing for chance, 82 to 93. Among 30 plates with the same model of signs, 87 in 100. It was the closest of all 35 in 26 cases of 70, or 37%; by chance that would be 2.",
+   "ru": "Своя половина оказалась ближе чужой в 2085 сравнениях из 2380 (35 плиток, у каждой 34 чужие, два способа деления), это 88 на 100; с учётом случайности от 82 до 93. Среди 30 плиток с тем же образцом знаков 87 на 100. Самой близкой из 35 она была в 26 случаях из 70, это 37%; наугад вышло бы 2."
+  },
+  "chart": {
+   "metrics": [
+    "score",
+    "same_typeface"
+   ],
+   "axis": {
+    "en": "other halves out of 100 that are farther than the own one",
+    "ru": "сколько чужих половин из 100 дальше, чем своя"
+   },
+   "zero": {
+    "en": "50 is guessing",
+    "ru": "50 — угадывание"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "The measure works on a clean surface. It has not been shown to recognise ancient tablets: that is a separate test, H7.",
+   "ru": "Мера работает на чистой поверхности. Древние таблички она пока узнавать не доказала: это отдельная проверка, H7."
+  },
+  "doubt": {
+   "en": "Both halves come from one scan, which is easier than two separate pieces; another plate of the same series was not tried. Shape and size help alike: angles and tilt alone give 84, depth and width alone 85. That it is the stylus that differs is not proven. “The closest of all” was counted with the length of the wedge as well.",
+   "ru": "Обе половины взяты с одного скана, а это проще, чем два отдельных куска; другую плитку той же серии не пробовали. Форма и размер помогают одинаково: одни углы и наклон дают 84, одни глубина и ширина 85. Что различается именно палочка, не доказано. «Самую близкую» считали ещё и с длиной клина."
+  },
+  "lost": {
+   "en": "The code is not published; the version of the scan set was not recorded.",
+   "ru": "Код не выложен; версия набора сканов не записана."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "Each half was compared with 35 halves: its own and 34 others.",
+     "ru": "Каждую половину сравнивали с 35 половинами: одна своя и 34 чужие."
+    },
+    "source": "tablet-joins src/wedge_control.py:10-25"
+   },
+   "train": {
+    "text": {
+     "en": "Nothing was trained.",
+     "ru": "Не обучали."
+    },
+    "source": "tablet-joins src/wedge_half.py, src/wedge_control.py"
+   },
+   "tune": {
+    "text": {
+     "en": "No separate set: the measures were chosen on the same plates, first on 15 of them, then on all 35.",
+     "ru": "Отдельного набора нет: меры выбирали на этих же плитках, сначала на 15, потом на всех 35."
+    },
+    "source": "tablet-joins docs/next.md:75-90"
+   },
+   "test": {
+    "text": {
+     "en": "35 scans of 40 (five had fewer than 10 wedges), 2,871 wedges, 10 to 380 on a scan. For 30 plates there were others with the same model of signs. Nothing was set aside.",
+     "ru": "35 сканов из 40 (на пяти меньше 10 клиньев), 2871 клин, от 10 до 380 на скане. Для 30 плиток нашлись другие с тем же образцом знаков. Ничего не откладывали."
+    },
+    "source": "hepi hypotheses/H6/data.csv; число клиньев посчитано по таблице клиньев"
+   },
+   "counts": {
+    "text": {
+     "en": "Own half closer than another: 2,085 of 2,380 comparisons. Closest of all 35: 26 cases of 70.",
+     "ru": "Своя половина ближе чужой: 2085 сравнений из 2380. Ближе всех 35: 26 случаев из 70."
+    },
+    "source": "пересчёт из hepi hypotheses/H6/data.csv"
+   }
+  },
+  "elsewhere": {
+   "0.842": "tablet-joins docs/next.md:87 (углы и наклон: 0,842 [0,78; 0,89])",
+   "0.847": "tablet-joins docs/next.md:87 (глубина и ширина: 0,847 [0,79; 0,89])"
+  }
  }
 }

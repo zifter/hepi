@@ -1,6 +1,7 @@
 {
  "id": "G1",
  "track": "restore",
+ "stage": "text",
  "author": "zifter",
  "first_done": "2026-12-25",
  "status": "runs",
@@ -528,5 +529,306 @@
     ]
    }
   }
- ]
+ ],
+ "page": {
+  "title": {
+   "en": "Do copies help restore lost signs, and is a sure answer right?",
+   "ru": "Помогают ли копии восстановить знаки и верны ли уверенные ответы?"
+  },
+  "answer": {
+   "en": "With copies the program restored 6,921 of 21,271 hidden places correctly, without them 5,433. It was sure of only 2,388, one in nine, and was right in 2,291 of these.",
+   "ru": "С копиями программа верно восстановила 6 921 из 21 271 спрятанного места, без них 5 433. Уверена она была только в 2 388, то есть в одном из девяти, и из них права в 2 291."
+  },
+  "why": {
+   "en": "On a broken tablet some signs are lost. Many texts were written out again and again, and what is broken off here often survives on another tablet, a copy. Looking for it by hand takes long, and a wrong guess is worse than a gap.",
+   "ru": "На разбитой табличке часть знаков утрачена. Многие тексты переписывали снова и снова, и отбитое здесь нередко уцелело на другой табличке, в копии. Искать вручную долго, а неверная догадка хуже пробела."
+  },
+  "claim": {
+   "en": "With copies the program restores more places correctly than without them and than the closest copy alone, and at least 90 out of 100 answers it calls sure are right.",
+   "ru": "С копиями программа верно восстанавливает больше мест, чем без них и чем одна ближайшая копия, а из 100 ответов, которые она назвала уверенными, верны не меньше 90."
+  },
+  "goal": {
+   "kind": "text_restored",
+   "direction": "up",
+   "label": {
+    "en": "how many hidden places out of 100 are restored without a single mistake",
+    "ru": "сколько спрятанных мест из 100 восстановлено без единой ошибки"
+   },
+   "before": {
+    "value": 0.255,
+    "metric": "no_copies",
+    "say": {
+     "en": "25.5 without copies",
+     "ru": "25,5 без копий"
+    }
+   },
+   "after": {
+    "value": 0.325,
+    "metric": "program",
+    "say": {
+     "en": "32.5 with copies",
+     "ru": "32,5 с копиями"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Hid surviving signs",
+     "ru": "Спрятали уцелевшее"
+    },
+    "text": {
+     "en": "21,271 places of 1 to 10 signs on 5,494 tablets set aside. What was there is known.",
+     "ru": "21 271 место по 1–10 знаков на 5 494 отложенных табличках. Что там стояло, известно."
+    },
+    "icon": "lock"
+   },
+   {
+    "title": {
+     "en": "Asked the copies",
+     "ru": "Спросили копии"
+    },
+    "text": {
+     "en": "The program takes up to 60 similar lines from other tablets and a guess from the neighbouring signs. Trained on the other half of the tablets, it picks one answer and states its chance of being right.",
+     "ru": "Программа берёт до 60 похожих строк с других табличек и догадку по соседним знакам. Обучившись на другой половине табличек, она выбирает один ответ и называет его вероятность."
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "Against three rivals",
+     "ru": "Три соперника"
+    },
+    "text": {
+     "en": "The guess from the neighbouring signs alone, the closest copy alone, and simply the commonest sign after this neighbour. The training by itself gains nothing: without copies, on the other half of the tablets, it was no better than the plain guess.",
+     "ru": "Одна догадка по соседним знакам, одна ближайшая копия и просто самый частый знак при таком соседе. Само обучение ничего не даёт: без копий, на другой половине табличек, оно было не лучше простой догадки."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Closed the loopholes",
+     "ru": "Закрыли лазейки"
+    },
+    "text": {
+     "en": "Known pieces of the same tablet and near-identical records do not count as copies. Signs filled in by editors are never used. With a stricter filter against twin records 6,848 places are still right.",
+     "ru": "Известные куски той же таблички и почти одинаковые записи копиями не считаются. Дописанное издателями не используется нигде. С более строгим отсевом двойников верных мест всё ещё 6 848."
+    },
+    "icon": "judge"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "lock",
+     "label": {
+      "en": "21,271 hidden places",
+      "ru": "21 271 спрятанное место"
+     },
+     "role": "input"
+    },
+    {
+     "id": "ours",
+     "icon": "text",
+     "label": {
+      "en": "Guess with copies",
+      "ru": "Догадка с копиями"
+     },
+     "role": "action"
+    },
+    {
+     "id": "base",
+     "icon": "search",
+     "label": {
+      "en": "Guess without copies",
+      "ru": "Догадка без копий"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "one",
+     "icon": "pieces",
+     "label": {
+      "en": "Closest copy alone",
+      "ru": "Одна ближайшая копия"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "ctl",
+     "icon": "list",
+     "label": {
+      "en": "Commonest sign",
+      "ru": "Самый частый знак"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "twin",
+     "icon": "judge",
+     "label": {
+      "en": "Twin records removed",
+      "ru": "Без записей-двойников"
+     },
+     "role": "control"
+    },
+    {
+     "id": "cmp",
+     "icon": "compare",
+     "label": {
+      "en": "All signs right?",
+      "ru": "Все знаки верны?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "6,921 against 5,433",
+      "ru": "6 921 против 5 433"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "ours"
+    ],
+    [
+     "in",
+     "base"
+    ],
+    [
+     "in",
+     "one"
+    ],
+    [
+     "in",
+     "ctl"
+    ],
+    [
+     "in",
+     "twin"
+    ],
+    [
+     "ours",
+     "cmp"
+    ],
+    [
+     "base",
+     "cmp"
+    ],
+    [
+     "one",
+     "cmp"
+    ],
+    [
+     "ctl",
+     "cmp"
+    ],
+    [
+     "twin",
+     "cmp"
+    ],
+    [
+     "cmp",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A gap in one tablet is filled from the same line of another.",
+    "ru": "Пробел на одной табличке заполняется по той же строке на другой."
+   }
+  },
+  "yes_if": {
+   "en": "Copies beat both the guess without them and the closest copy; sure answers are right in at least 90 of 100 even at the low end, and there are more of them than without copies; the stated chance is off by at most 3 points.",
+   "ru": "Копии обгоняют и догадку без них, и ближайшую копию; уверенные ответы верны хотя бы в 90 из 100 даже по нижней границе, и их больше, чем без копий; обещанная вероятность расходится с настоящей не больше чем на 3 пункта."
+  },
+  "no_if": {
+   "en": "Even the high end of the gain is below 2 per 100, or of the sure answers below 90 of 100.",
+   "ru": "Даже верхняя граница прибавки меньше 2 на 100 или верных среди уверенных меньше 90 из 100."
+  },
+  "rule_timing": {
+   "en": "“Yes” was written before counting, in private notes; “no” was added with the card.",
+   "ru": "«Да» записано до счёта, в личных заметках; «нет» добавлено вместе с карточкой."
+  },
+  "result": {
+   "en": "Of 21,271 places 6,921 came out right with copies and 5,433 without: 7 more per 100, and the interval is narrow, 6.5 to 7.5. The program called 2,388 answers sure, 11.2 per 100, and 2,291 of them are right, 95.9 per 100.",
+   "ru": "Из 21 271 места с копиями верно восстановлено 6 921, без них 5 433: на 7 больше на каждые 100, разброс узкий, от 6,5 до 7,5. Уверенными программа назвала 2 388 ответов, 11,2 на 100, и верны из них 2 291, то есть 95,9 на 100."
+  },
+  "chart": {
+   "metrics": [
+    "program",
+    "no_copies",
+    "closest",
+    "sure_right"
+   ],
+   "axis": {
+    "en": "share of correct answers; the limit applies to sure answers only",
+    "ru": "доля верных ответов; порог относится только к уверенным"
+   },
+   "zero": {
+    "en": "not one right",
+    "ru": "ни одного верного"
+   },
+   "threshold": 0.9
+  },
+  "meaning": {
+   "en": "Sure answers can be offered to a scholar as a draft. In the other eight cases out of nine the program had better stay silent.",
+   "ru": "Уверенные ответы можно давать учёному как черновик. В остальных восьми случаях из девяти программе лучше молчать."
+  },
+  "doubt": {
+   "en": "We hid signs that survive; real losses may be harder, and the program was told how many signs are missing. Editors may have read worn signs with the copies in hand, and that flatters the match. Three quarters of the sure answers, 1,813 of 2,388, are phrases found on five or more tablets.",
+   "ru": "Прятали уцелевшие знаки, а настоящие утраты могут быть труднее, и программе говорили, сколько знаков пропало. Издатели могли читать стёртые знаки, глядя в копии, и это завышает совпадение. Три четверти уверенных ответов, 1 813 из 2 388, это обороты, которые есть на пяти и более табличках."
+  },
+  "lost": null,
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "515,938 lines from 29,206 records of 27,573 tablets, in two open collections of texts, eBL and CDLI.",
+     "ru": "515 938 строк из 29 206 записей о 27 573 табличках, в двух открытых собраниях текстов, eBL и CDLI."
+    },
+    "source": "pf-G1b.log:18,20"
+   },
+   "train": {
+    "text": {
+     "en": "21,198 hidden places on the other half of the tablets.",
+     "ru": "21 198 спрятанных мест на другой половине табличек."
+    },
+    "source": "pf-G1b.log:20,32; src/gaps.py (tune)"
+   },
+   "tune": {
+    "text": {
+     "en": "The same places, in five parts divided by tablet. Only one version was made ready for the test.",
+     "ru": "Те же места, пять частей с делением по табличкам. К проверке готовили только один вариант."
+    },
+    "source": "src/fill.py:3,66-69; card.json: plan.variants = 1"
+   },
+   "test": {
+    "text": {
+     "en": "21,271 places on 5,494 tablets. This half was counted three times with the same rule: again with the published code, and again after an error in the texts was corrected.",
+     "ru": "21 271 место на 5 494 табличках. Эту половину считали трижды по одному правилу: ещё раз опубликованным кодом и ещё раз после исправления ошибки в текстах."
+    },
+    "source": "pf-G1b.log:47; HYPOTHESES.md#g1 («Repeated», «Recounted»: 21 108, затем 21 239, затем 21 271 место)"
+   },
+   "counts": {
+    "text": {
+     "en": "Right: 6,921 of 21,271 with copies, 5,433 without, 4,716 by the closest copy alone. Of 2,388 sure answers 2,291 are right; without copies 1,579 would be sure.",
+     "ru": "Верных 6 921 из 21 271 с копиями, 5 433 без них, 4 716 по одной ближайшей копии. Из 2 388 уверенных ответов верны 2 291; без копий уверенных было бы 1 579."
+    },
+    "source": "hypotheses/G1/data.csv; пересчёт audit-work/recount_g1.py"
+   }
+  },
+  "elsewhere": {
+   "60": "src/gaps.py:12 (TOP = 60 похожих строк)",
+   "6848": "hypotheses/G1/data.csv: верные при строгом отсеве двойников (strict, 0.322)",
+   "1813": "hypotheses/G1/data.csv: уверенные ответы с опорой «5 or more»"
+  }
+ }
 }

@@ -1,6 +1,7 @@
 {
  "id": "R1",
  "track": "joins",
+ "stage": "reading",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -300,6 +301,298 @@
     "en": "wrong reading",
     "ru": "чужое чтение"
    }
+  }
+ },
+ "page": {
+  "title": {
+   "en": "Can a machine reading of a photo lead to the neighbouring piece?",
+   "ru": "Помогает ли машинное чтение фото найти соседний кусок таблички?"
+  },
+  "answer": {
+   "en": "It helps, but weakly: with the reading of its own photo the neighbour came into the first ten in 32 of 219 searches, with another tablet's reading in 2, and with scholars' text in 118.",
+   "ru": "Помогает, но слабо: по чтению своего фото сосед попал в первую десятку в 32 поисках из 219, по чужому чтению — в 2, а по тексту учёных — в 118."
+  },
+  "why": {
+   "en": "For 68,937 fragments there is a photo but no text typed by scholars, and our search compares texts. The eBL site, an open cuneiform database, reads signs from photos by machine, but poorly: only 22% of triples of adjacent signs are right.",
+   "ru": "У 68 937 обломков есть фото, но нет текста, набранного учёными, а поиск сравнивает тексты. Сайт eBL, открытая база клинописи, читает знаки с фото программой, но плохо: верны лишь 22% троек соседних знаков."
+  },
+  "claim": {
+   "en": "Given the machine reading of a piece's own photo, the program puts its neighbour among the first ten answers more often than when given the reading of another tablet. A neighbour is another piece of the same tablet; such a pair is called a join.",
+   "ru": "По машинному чтению своего фото программа чаще ставит соседа в первую десятку ответов, чем по чтению чужой таблички. Сосед — другой кусок той же таблички; такая пара называется стыком."
+  },
+  "goal": {
+   "kind": "found_in_ten",
+   "direction": "up",
+   "label": {
+    "en": "how many of 100 pieces found their neighbour in the first ten",
+    "ru": "сколько из 100 кусков нашли соседа в первой десятке"
+   },
+   "before": {
+    "value": 0.009,
+    "metric": null,
+    "say": {
+     "en": "2 of 219 (0.9 of 100) with another tablet's reading",
+     "ru": "2 из 219 (0,9 из 100) по чужому чтению"
+    }
+   },
+   "after": {
+    "value": 0.146,
+    "metric": "right_strict",
+    "say": {
+     "en": "32 of 219 (14.6 of 100) with its own reading",
+     "ru": "32 из 219 (14,6 из 100) по своему чтению"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took known pairs",
+     "ru": "Взяли известные пары"
+    },
+    "text": {
+     "en": "282 pieces from 245 tablets. The neighbour is known, and there is both scholars' text and the eBL site's machine reading of the photo.",
+     "ru": "282 куска с 245 табличек. Сосед известен, есть и текст учёных, и машинное чтение фото с сайта eBL."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Swapped the text",
+     "ru": "Подменили текст"
+    },
+    "text": {
+     "en": "Instead of the text the program got the photo reading and looked for the neighbour among 23,288 pieces by their texts. Catalogue data about the piece (collection, period, size) stayed.",
+     "ru": "Вместо текста программе дали чтение фото, и она искала соседа среди 23 288 кусков по их текстам. Данные каталога о куске (собрание, период, размеры) остались."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Checked for chance",
+     "ru": "Проверили на случайность"
+    },
+    "text": {
+     "en": "The search was repeated with another tablet's reading of similar length. Nothing else was changed.",
+     "ru": "Повторили поиск с чтением чужой таблички похожей длины. Больше ничего не меняли."
+    },
+    "icon": "shuffle"
+   },
+   {
+    "title": {
+     "en": "Compared with real text",
+     "ru": "Сравнили с текстом учёных"
+    },
+    "text": {
+     "en": "For reference we also searched with scholars' text. It has more going for it: words and restored signs, not only what the photo shows.",
+     "ru": "Для ориентира искали и по тексту учёных. У него больше преимуществ: в нём есть слова и восстановленные знаки, а не только то, что видно на фото."
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "Removed hints",
+     "ru": "Убрали подсказки"
+    },
+    "text": {
+     "en": "A piece may have been photographed already glued to its neighbour. We removed searches whose reading shares even one sign triple with the neighbour's text; 219 were left.",
+     "ru": "Кусок могли снять уже склеенным с соседом. Убрали поиски, где в чтении есть хоть одна тройка знаков из текста соседа; осталось 219."
+    },
+    "icon": "lock"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "p",
+     "icon": "pieces",
+     "label": {
+      "en": "282 pieces",
+      "ru": "282 куска"
+     },
+     "role": "input"
+    },
+    {
+     "id": "own",
+     "icon": "photo",
+     "label": {
+      "en": "Reading of own photo",
+      "ru": "Чтение своего фото"
+     },
+     "role": "action"
+    },
+    {
+     "id": "al",
+     "icon": "shuffle",
+     "label": {
+      "en": "Another tablet's reading",
+      "ru": "Чтение чужой таблички"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "txt",
+     "icon": "text",
+     "label": {
+      "en": "Scholars' text, for reference",
+      "ru": "Текст учёных, для ориентира"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "s",
+     "icon": "search",
+     "label": {
+      "en": "Search for neighbour",
+      "ru": "Поиск соседа"
+     },
+     "role": "action"
+    },
+    {
+     "id": "f",
+     "icon": "lock",
+     "label": {
+      "en": "219 without hints",
+      "ru": "219 без подсказок"
+     },
+     "role": "control"
+    },
+    {
+     "id": "r",
+     "icon": "count",
+     "label": {
+      "en": "Neighbour in ten?",
+      "ru": "Сосед в десятке?"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "p",
+     "own"
+    ],
+    [
+     "p",
+     "txt"
+    ],
+    [
+     "p",
+     "al"
+    ],
+    [
+     "own",
+     "s"
+    ],
+    [
+     "txt",
+     "s"
+    ],
+    [
+     "al",
+     "s"
+    ],
+    [
+     "s",
+     "f"
+    ],
+    [
+     "f",
+     "r"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "The program looks for the neighbouring piece using a patchy machine reading of a photo.",
+    "ru": "Программа ищет соседний кусок по неразборчивому машинному чтению фото."
+   }
+  },
+  "yes_if": {
+   "en": "The lower end of the interval for \"own reading minus another's\" is above zero, and another tablet's reading finds fewer than 5 neighbours per 100 searches.",
+   "ru": "Нижний край интервала разницы «своё чтение минус чужое» выше нуля, а чужое чтение находит меньше 5 соседей на 100 поисков."
+  },
+  "no_if": {
+   "en": "The upper end of that interval is below 5 per 100.",
+   "ru": "Верхний край интервала этой разницы ниже 5 на 100."
+  },
+  "rule_timing": {
+   "en": "The main comparison, own reading against another tablet's, was written down before counting, in private notes. The limits and the removal of hints were added later, when the result was known.",
+   "ru": "Главное сравнение, своё чтение против чужого, записали до счёта в личных заметках. Пороги и отсев подсказок добавили позже, когда результат был известен."
+  },
+  "result": {
+   "en": "Without hints 219 searches were left. With its own reading the neighbour came into the first ten in 32 of the 219, with another tablet's in 2: 13.7 more per 100 searches. The likely range is 8.8 to 19.0, hard to explain by chance. With scholars' text it was 118 of 219. With the hints left in, out of 282 searches: 57, 2 and 165.",
+   "ru": "Без подсказок осталось 219 поисков. По своему чтению сосед попал в первую десятку в 32 из них, по чужому — в 2: на 13,7 больше на каждые 100 поисков. Вероятный интервал — от 8,8 до 19,0, случайностью это объяснить трудно. По тексту учёных — 118 из 219. Если подсказки оставить, из 282 поисков: 57, 2 и 165."
+  },
+  "chart": {
+   "metrics": [
+    "wrong",
+    "right_strict",
+    "right",
+    "text"
+   ],
+   "axis": {
+    "en": "Searches out of 100 with the neighbour in the first ten (282 in all, 219 without hints)",
+    "ru": "Сколько поисков из 100 поставили соседа в первую десятку (всего 282, без подсказок 219)"
+   },
+   "zero": {
+    "en": "0 means no neighbour was found",
+    "ru": "0 — ни один сосед не найден"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "Fragments without typed text are not hopeless: the photo already gives a weak lead. But most neighbours cannot be found this way.",
+   "ru": "Обломки без набранного текста не безнадёжны: их фото уже даёт слабую зацепку. Но большинство соседей так не найти."
+  },
+  "doubt": {
+   "en": "Our own mark for usefulness, half the result with text, was missed: it needed 83 hits of 282, there were 57. Hints were removed only after the first count. All the tested pieces also have scholars' text; how similar the fragments without text are was not measured.",
+   "ru": "Нашу мерку пользы, половину результата по тексту, не выполнили: нужно было 83 удачи из 282, вышло 57. Подсказки убрали уже после первого счёта. У всех проверенных кусков есть и текст учёных; насколько на них похожи обломки без текста, не мерили."
+  },
+  "lost": {
+   "en": "The code is not published; the versions of the photos and readings were not recorded.",
+   "ru": "Код не выложен; версии фото и чтений не записаны."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "23,288 pieces, by their texts. For each search a quick count picks 1,094–1,771 of them for detailed comparison; a neighbour left out is a miss.",
+     "ru": "23 288 кусков, по их текстам. На каждый поиск быстрый счёт отбирает из них 1 094–1 771 для подробного сравнения; сосед вне отбора — промах."
+    },
+    "source": "рабочие заметки, не опубликованы: src/rank5/plan6.md:4; число кандидатов посчитано по data/rank5/ocr-feat-*.pkl"
+   },
+   "train": {
+    "text": {
+     "en": "Five versions of the search program, each on scholars' texts, not on photo readings: 574–624 searches from 223–234 tablets, never the tested one.",
+     "ru": "Пять версий программы поиска, каждая на текстах учёных, не на чтениях фото: 574–624 поиска с 223–234 табличек, без проверяемой."
+    },
+    "source": "рабочие заметки, не опубликованы: data/rank5/feat-v2.pkl и src/rank5/train5.py:36-40 (пять частей по табличкам, часть судит программа, обученная на остальных четырёх)"
+   },
+   "tune": {
+    "text": {
+     "en": "Not on photo readings. The form of the program had been chosen earlier, 1 of 7, on 861 searches by text, these pieces included.",
+     "ru": "Не на чтениях фото. Вид программы выбрали раньше, 1 из 7, на 861 поиске по текстам, включая эти куски."
+    },
+    "source": "рабочие заметки, не опубликованы: src/rank5/train5.py:7, src/rank5/plan.md:1-10, data/rank5/cv.log"
+   },
+   "test": {
+    "text": {
+     "en": "282 searches from 245 tablets; without hints 219 from 192. First count on photo readings. Of 795 pieces with a known neighbour, 480 had no reading, 30 too short a one, and in 3 it showed the neighbour.",
+     "ru": "282 поиска с 245 табличек; без подсказок 219 со 192. По чтениям фото считали впервые. Всего кусков с известным соседом было 795: у 480 нет чтения, у 30 оно слишком короткое, у 3 в чтении виден сосед."
+    },
+    "source": "hypotheses/R1/data.csv; рабочие заметки, не опубликованы: src/rank5/plan6.md:21"
+   },
+   "counts": {
+    "text": {
+     "en": "Without hints, 219 searches: own reading 32, another tablet's 2, scholars' text 118. All 282: 57, 2 and 165; half the result with text would be 83.",
+     "ru": "Без подсказок, 219 поисков: своё чтение 32, чужое 2, текст учёных 118. Все 282: 57, 2 и 165; половина результата по тексту — это 83."
+    },
+    "source": "пересчёт hypotheses/R1/data.csv: место соседа не ниже 10"
+   }
+  },
+  "elsewhere": {
+   "23288": "pieces in the eBL snapshot of 2023, see T11"
   }
  }
 }

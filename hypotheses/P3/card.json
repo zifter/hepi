@@ -1,6 +1,7 @@
 {
  "id": "P3",
  "track": "joins",
+ "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "needs data",
@@ -212,5 +213,265 @@
    },
    "link": "trap-bar"
   }
- ]
+ ],
+ "page": {
+  "title": {
+   "en": "Why were four pairs that looked like joins rejected?",
+   "ru": "Почему отвергли четыре пары, похожие на стык?"
+  },
+  "answer": {
+   "en": "Each of the four had a firm contradiction. But they were put together after they had been rejected, so they say nothing about the share of joins in our lists.",
+   "ru": "В каждой из четырёх нашлось твёрдое противоречие. Но собрали их вместе уже после отказов, поэтому о доле стыков в наших списках они не говорят."
+  },
+  "why": {
+   "en": "A join is two pieces of one tablet. Our programs return long lists, and some pairs in them look convincing. Before calling such a pair a find, we have to look for something that rules it out.",
+   "ru": "Стык — это два куска одной таблички. Программы выдают длинные списки, и некоторые пары в них выглядят убедительно. Прежде чем назвать пару находкой, надо поискать то, что её исключает."
+  },
+  "claim": {
+   "en": "At least one of four pairs that looked like joins is a join.",
+   "ru": "Хотя бы одна из четырёх пар, похожих на стык, и правда стык."
+  },
+  "goal": {
+   "kind": "new_joins",
+   "direction": "up",
+   "label": {
+    "en": "how many of the four pairs are joins",
+    "ru": "сколько из четырёх пар оказались стыками"
+   },
+   "before": null,
+   "after": {
+    "value": 0,
+    "metric": "joins",
+    "say": {
+     "en": "0 of 4",
+     "ru": "0 из 4"
+    }
+   },
+   "target": {
+    "value": 1,
+    "metric": null,
+    "say": {
+     "en": "at least one",
+     "ru": "хотя бы одна"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Four pairs",
+     "ru": "Четыре пары"
+    },
+    "text": {
+     "en": "Four pairs from different searches of ours. Each had looked good because of the text, the line spacing or the handwriting. They were gathered into one entry after they had been rejected.",
+     "ru": "Четыре пары из разных наших поисков. Каждая привлекла текстом, шагом строк или почерком. В одну запись их собрали уже после отказа."
+    },
+    "icon": "list"
+   },
+   {
+    "title": {
+     "en": "Line by line",
+     "ru": "Построчно"
+    },
+    "text": {
+     "en": "The texts were compared: were these copies, that is, different tablets with the same text?",
+     "ru": "Сравнили тексты: не копии ли это, то есть разные таблички с одним текстом?"
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "Clay and edges",
+     "ru": "Глина и края"
+    },
+    "text": {
+     "en": "From photos it was checked whether the bodies overlap and whether edges and columns agree.",
+     "ru": "По фото проверили, не заходят ли тела кусков друг на друга и сходятся ли края и колонки."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "One contradiction",
+     "ru": "Одно противоречие"
+    },
+    "text": {
+     "en": "One firm contradiction was enough to reject a pair. AI agents judged. How many true joins such a check would throw out was not measured.",
+     "ru": "Для отказа хватало одного твёрдого противоречия. Судили ИИ-агенты. Сколько настоящих стыков отсеяла бы такая проверка, не измеряли."
+    },
+    "icon": "judge"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "list",
+     "label": {
+      "en": "4 rejected pairs",
+      "ru": "4 отвергнутые пары"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "text",
+     "label": {
+      "en": "Texts: copies?",
+      "ru": "Тексты: не копии?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "c",
+     "icon": "measure",
+     "label": {
+      "en": "Do the bodies fit?",
+      "ru": "Тела помещаются?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "d",
+     "icon": "compare",
+     "label": {
+      "en": "Edges and columns agree?",
+      "ru": "Края и колонки сходятся?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "e",
+     "icon": "judge",
+     "label": {
+      "en": "One contradiction rejects",
+      "ru": "Одно противоречие — отказ"
+     },
+     "role": "action"
+    },
+    {
+     "id": "f",
+     "icon": "count",
+     "label": {
+      "en": "Joins: 0 of 4",
+      "ru": "Стыков: 0 из 4"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "a",
+     "d"
+    ],
+    [
+     "b",
+     "e"
+    ],
+    [
+     "c",
+     "e"
+    ],
+    [
+     "d",
+     "e"
+    ],
+    [
+     "e",
+     "f"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "At first a pair looks like a join, then a contradiction turns up.",
+    "ru": "Сначала пара похожа на стык, потом находится противоречие."
+   }
+  },
+  "yes_if": {
+   "en": "At least one pair passes every check.",
+   "ru": "Хотя бы одна пара выдержала все проверки."
+  },
+  "no_if": {
+   "en": "None does.",
+   "ru": "Не выдержала ни одна."
+  },
+  "rule_timing": {
+   "en": "The rule was written down after all four pairs had been rejected, when the result was known.",
+   "ru": "Правило записали после того, как все четыре пары отвергли: результат уже знали."
+  },
+  "result": {
+   "en": "0 of 4. The first pair turned out to be copies. In the second, one body would fill a place where the other has intact clay. In the third the columns disagree. In the fourth a column would have to be about 53 cm tall.",
+   "ru": "0 из 4. Первая пара оказалась копиями. Во второй один кусок занял бы место, где у другого целая глина. В третьей не сходятся колонки. В четвёртой колонка была бы высотой около 53 см."
+  },
+  "chart": {
+   "metrics": [],
+   "axis": {
+    "en": "joins among the four pairs",
+    "ru": "стыков среди четырёх пар"
+   },
+   "zero": {
+    "en": "zero: all rejected",
+    "ru": "ноль: все отвергнуты"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "In three pairs of the four it was not the text but the shape that spoke against a join: bodies, edges, columns. It pays to check them early.",
+   "ru": "В трёх парах из четырёх против стыка говорил не текст, а форма: тела кусков, края, колонки. Их стоит проверять в начале."
+  },
+  "doubt": {
+   "en": "A refusal can be wrong too: for the second pair the overlap was computed only once, and no specialist has checked the judgements.",
+   "ru": "Ошибочным может быть и отказ: для второй пары наложение считали один раз, и ни один специалист эти решения не проверял."
+  },
+  "lost": {
+   "en": "Which model judged, and with what instructions, was not recorded; the pairs are not named.",
+   "ru": "Не записано, какая модель судила и по какой инструкции; пары не названы."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "Lists from different searches: one held 17 pairs above the limit, another 407. How many pairs looked convincing in all is not recorded.",
+     "ru": "Списки разных поисков: в одном порог прошли 17 пар, в другом было 407. Сколько пар выглядели убедительно всего, не записано."
+    },
+    "source": "рабочие заметки, не опубликованы: docs/next.md:426 и раздел о третьем списке"
+   },
+   "train": {
+    "text": {
+     "en": "Not trained.",
+     "ru": "Не обучали."
+    },
+    "source": "разбор вручную, без программы с обучением"
+   },
+   "tune": {
+    "text": {
+     "en": "Nothing was tuned.",
+     "ru": "Ничего не настраивали."
+    },
+    "source": "разбор вручную"
+   },
+   "test": {
+    "text": {
+     "en": "4 pairs, chosen after they had been rejected.",
+     "ru": "4 пары, выбранные уже после отказа."
+    },
+    "source": "HYPOTHESES.md#p3, первая версия записи (74248ce): «Four pairs we rejected»"
+   },
+   "counts": {
+    "text": {
+     "en": "0 joins of 4 pairs: one pair are copies, three do not fit by body, columns or height.",
+     "ru": "0 стыков из 4 пар: одна пара — копии, три не сходятся по телу, колонкам или высоте."
+    },
+    "source": "HYPOTHESES.md#p3, таблица причин"
+   }
+  }
+ }
 }

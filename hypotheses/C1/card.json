@@ -1,6 +1,7 @@
 {
  "id": "C1",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
@@ -230,5 +231,270 @@
  ],
  "picture": {
   "type": "forest"
+ },
+ "page": {
+  "title": {
+   "en": "Does the tint of the clay help tell a tablet’s own piece from a copy?",
+   "ru": "Помогает ли оттенок глины отличить кусок той же таблички от копии?"
+  },
+  "answer": {
+   "en": "The tint of the clay did not help: with it the program ranked a join (pieces of one tablet) above a copy (another tablet with the same text) in 8,603 comparisons of 12,152, without it in 8,654.",
+   "ru": "Оттенок глины не помог: с ним программа поставила стык (куски одной таблички) выше копии (другой таблички с тем же текстом) в 8 603 сравнениях из 12 152, без него в 8 654."
+  },
+  "why": {
+   "en": "A program that looks for a join (pieces of one tablet) often brings up a copy instead: a piece of another tablet with the same text. The words cannot separate them, so we need a sign in the clay itself. Colour is visible on an ordinary photo.",
+   "ru": "Программа ищет стык, то есть куски одной таблички, а часто находит копию: кусок другой таблички с тем же текстом. Слова тут не помогут, нужна примета самой глины. Цвет виден на обычном фото."
+  },
+  "claim": {
+   "en": "If the difference in clay tint is added to photo conditions, size and spacing of the writing, handwriting and the look of the written surface, the program will rank a join above a copy more often.",
+   "ru": "Если к условиям съёмки, размеру и шагу письма, почерку и виду исписанной поверхности добавить разницу в оттенке глины, программа будет чаще ставить стык выше копии."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "how many more comparisons of 100 the program gets right than by photo conditions alone (those give 61)",
+    "ru": "на сколько сравнений из 100 программа права чаще, чем по одним условиям съёмки (те дают 61)"
+   },
+   "before": {
+    "value": 0.1,
+    "metric": "without",
+    "say": {
+     "en": "+10 with writing and surface, no tint",
+     "ru": "+10 с письмом и поверхностью, без оттенка"
+    }
+   },
+   "after": {
+    "value": 0.096,
+    "metric": "with_colour",
+    "say": {
+     "en": "+9.6 with the tint as well",
+     "ru": "+9,6, если добавить и оттенок"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Known pairs",
+     "ru": "Известные пары"
+    },
+    "text": {
+     "en": "Museum photos of real pieces: 124 joins and 98 copies. Each join was compared with each copy.",
+     "ru": "Музейные фото настоящих кусков: 124 стыка и 98 копий. Каждый стык сравнили с каждой копией."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Measured the tint",
+     "ru": "Измерили оттенок"
+    },
+    "text": {
+     "en": "We took the typical tint of the clay, without its lightness. Brightness of the photo was evened out by the white square of the colour chart; the tint itself was not corrected.",
+     "ru": "Взяли типичный оттенок глины, без светлоты. Яркость фото выровняли по белому квадрату цветовой шкалы, сам оттенок не поправляли."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "With the tint and without",
+     "ru": "С оттенком и без"
+    },
+    "text": {
+     "en": "One program saw photo conditions, size and spacing of the writing, handwriting and the look of the surface. The other saw the same and the difference in tint.",
+     "ru": "Одна программа видела условия съёмки, размер и шаг письма, почерк и вид поверхности. Другая то же и ещё разницу в оттенке."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Photo conditions alone",
+     "ru": "Одни условия съёмки"
+    },
+    "text": {
+     "en": "The same pairs were also told apart by the photo only: colour chart, scale, ruler, software version, days between the shots.",
+     "ru": "Те же пары различали и по одной съёмке: цветовая шкала, масштаб, линейка, версия программы, дни между снимками."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Unseen tablets",
+     "ru": "Незнакомые таблички"
+    },
+    "text": {
+     "en": "Each pair was scored by a program that had not seen its tablets. The interval comes from redrawing tablets at random many times.",
+     "ru": "Каждую пару оценивала программа, не видевшая её табличек. Интервал получили, много раз перевыбирая таблички наугад."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "photo",
+     "label": {
+      "en": "124 joins, 98 copies",
+      "ru": "124 стыка, 98 копий"
+     },
+     "role": "input"
+    },
+    {
+     "id": "ctl",
+     "icon": "photo",
+     "label": {
+      "en": "Only photo conditions",
+      "ru": "Только условия съёмки"
+     },
+     "role": "control"
+    },
+    {
+     "id": "base",
+     "icon": "compare",
+     "label": {
+      "en": "Photo, writing, surface",
+      "ru": "Съёмка, письмо, поверхность"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "our",
+     "icon": "measure",
+     "label": {
+      "en": "The same plus tint",
+      "ru": "То же и оттенок"
+     },
+     "role": "action"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "Tint added nothing",
+      "ru": "Оттенок ничего не добавил"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "ctl"
+    ],
+    [
+     "in",
+     "base"
+    ],
+    [
+     "in",
+     "our"
+    ],
+    [
+     "ctl",
+     "res"
+    ],
+    [
+     "base",
+     "res"
+    ],
+    [
+     "our",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Neighbouring pieces of one tablet can differ in colour, perhaps because they lay in different soil.",
+    "ru": "Соседние куски одной таблички бывают разного цвета: возможно, они лежали в разной земле."
+   }
+  },
+  "yes_if": {
+   "en": "The whole interval for the gain from the tint lies above zero.",
+   "ru": "Весь интервал прибавки от оттенка лежит выше нуля."
+  },
+  "no_if": {
+   "en": "Even the upper end of the interval is below 5 comparisons of 100.",
+   "ru": "Даже верхний край интервала ниже 5 сравнений из 100."
+  },
+  "rule_timing": {
+   "en": "Put into this form later, when the result was already known.",
+   "ru": "Приведено к этому виду позже, когда результат уже знали."
+  },
+  "result": {
+   "en": "With the tint the program was right in 8,603 comparisons of 12,152 (71 of 100), without it in 8,654: 0.4 of 100 fewer. The interval runs from −0.9 to +0.1, so a useful gain of 5 is excluded. Photo conditions alone were right in 7,433 (61 of 100).",
+   "ru": "С оттенком программа была права в 8 603 сравнениях из 12 152 (71 из 100), без него в 8 654: на 0,4 из 100 реже. Интервал от −0,9 до +0,1, полезная прибавка в 5 исключена. Одни условия съёмки были правы в 7 433 (61 из 100)."
+  },
+  "chart": {
+   "metrics": [
+    "gain"
+   ],
+   "axis": {
+    "en": "change in the chance to rank a join above a copy",
+    "ru": "насколько изменился шанс поставить стык выше копии"
+   },
+   "zero": {
+    "en": "the tint changes nothing",
+    "ru": "оттенок ничего не меняет"
+   },
+   "threshold": 0.05
+  },
+  "meaning": {
+   "en": "We do not use the tint in the search. A different colour is no reason to reject a pair either: on two published tablets the neighbouring pieces are black, grey and reddish.",
+   "ru": "В поиске оттенок не используем. Но и отвергать пару из-за разного цвета нельзя: у двух изданных табличек соседние куски чёрные, серые и рыжеватые."
+  },
+  "doubt": {
+   "en": "Nearly all the pieces come from one collection, Kuyunjik. The scale of some photos was wrong, and scale is part of this comparison.",
+   "ru": "Почти все куски из одного собрания, Куюнджик. Масштаб части фото был ошибочным, а он входит в это сравнение."
+  },
+  "lost": {
+   "en": "The code is not published; which version of the photos was used is not recorded.",
+   "ru": "Код не выложен; какая версия фотографий взята, не записано."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "Not a search: known pairs, 140 joins and 111 copies; usable photos for 125 and 98, one join dropped: both photos show the same surface",
+     "ru": "Не поиск, а известные пары: 140 стыков и 111 копий; годные фото у 125 и 98, один стык отбросили: на обоих фото одна поверхность"
+    },
+    "source": "tablet-joins data/photo2/pairs2.json (длина списков); data/photo2/eval.txt:1"
+   },
+   "train": {
+    "text": {
+     "en": "190–205 pairs of 222, each time without the tablets of the pair being scored",
+     "ru": "190–205 пар из 222, каждый раз без табличек той пары, которую оценивали"
+    },
+    "source": "tablet-joins src/photo2/ev.py:81–89 (десять частей, пять раз); размеры пересчитаны по тем же частям"
+   },
+   "tune": {
+    "text": {
+     "en": "No separate set; how many variants were tried is not recorded",
+     "ru": "Отдельной выборки не было; сколько вариантов пробовали, не записано"
+    },
+    "source": "card.json C1: plan.variants = null; src/photo2/ev.py"
+   },
+   "test": {
+    "text": {
+     "en": "124 joins and 98 copies, 363 pieces; the half set aside was not opened",
+     "ru": "124 стыка и 98 копий, 363 куска; отложенную половину не открывали"
+    },
+    "source": "data.csv C1 (222 строки); tablet-joins data/photo2/eval.txt:1"
+   },
+   "counts": {
+    "text": {
+     "en": "8,603 right comparisons of 12,152 with the tint, 8,654 without it",
+     "ru": "8 603 верных сравнения из 12 152 с оттенком, 8 654 без него"
+    },
+    "source": "пересчёт из data.csv C1: 124 × 98 сравнений"
+   }
+  },
+  "elsewhere": {
+   "61": "пересчёт из data.csv C1: условия съёмки 0,6117; tablet-joins data/photo2/eval.txt:33",
+   "71": "пересчёт из data.csv C1: 0,7080 с оттенком и 0,7121 без него",
+   "7433": "пересчёт из data.csv C1: столбец photo_conditions, 7433 из 12152"
+  }
  }
 }
