@@ -78,8 +78,8 @@
   "ru": "Отложенные данные"
  },
  "result": {
-  "en": "top-10 0.385 against 0.303; a control fails by the first rule",
-  "ru": "первые 10: 0.385 против 0.303; по первому правилу контроль не пройден"
+  "en": "top-10 0.374 against 0.303; a control fails by the first rule",
+  "ru": "первые 10: 0.374 против 0.303; по первому правилу контроль не пройден"
  },
  "observation": {
   "en": "The search trained on Babylonian joins sees only places in lists and how rare a run of signs is. It never sees the words.",
@@ -272,9 +272,9 @@
     "en": "Gain of the Babylonian model over simple search, first 10",
     "ru": "Прирост вавилонской модели к простому поиску, первые 10"
    },
-   "value": 0.082,
-   "low": 0.046,
-   "high": 0.116,
+   "value": 0.07,
+   "low": 0.035,
+   "high": 0.104,
    "compute": {
     "file": "data.csv",
     "per": "group",
@@ -292,9 +292,9 @@
     "en": "The same gain over shared triples of signs",
     "ru": "Тот же прирост к поиску по общим тройкам знаков"
    },
-   "value": 0.105,
-   "low": 0.067,
-   "high": 0.142,
+   "value": 0.093,
+   "low": 0.055,
+   "high": 0.129,
    "compute": {
     "file": "data.csv",
     "per": "group",
@@ -312,9 +312,9 @@
     "en": "Trained on Babylonian joins, first 10",
     "ru": "Обучен на вавилонских стыках, первые 10"
    },
-   "value": 0.385,
-   "low": 0.334,
-   "high": 0.434,
+   "value": 0.374,
+   "low": 0.323,
+   "high": 0.423,
    "compute": {
     "file": "data.csv",
     "per": "group",
@@ -369,9 +369,9 @@
     "en": "Gain from learning on Hittite instead",
     "ru": "Прирост, если учить на хеттских"
    },
-   "value": -0.001,
-   "low": -0.028,
-   "high": 0.028,
+   "value": 0.011,
+   "low": -0.017,
+   "high": 0.041,
    "compute": {
     "file": "data.csv",
     "per": "group",
@@ -389,9 +389,9 @@
     "en": "First control: signs of the queries shuffled, first 10",
     "ru": "Первый контроль: перемешаны знаки запросов, первые 10"
    },
-   "value": 0.171,
-   "low": 0.133,
-   "high": 0.211,
+   "value": 0.169,
+   "low": 0.132,
+   "high": 0.209,
    "compute": {
     "file": "data.csv",
     "per": "group",
@@ -408,9 +408,9 @@
     "en": "Second control: signs of all pieces shuffled, first 10",
     "ru": "Второй контроль: перемешаны знаки всех кусков, первые 10"
    },
-   "value": 0.068,
+   "value": 0.067,
    "low": 0.045,
-   "high": 0.094,
+   "high": 0.093,
    "compute": {
     "file": "data.csv",
     "per": "group",
@@ -445,9 +445,9 @@
     "en": "Real joins minus artificial cuts, first 10",
     "ru": "Настоящие стыки минус искусственные разрезы, первые 10"
    },
-   "value": 0.065,
-   "low": 0.0,
-   "high": 0.128,
+   "value": 0.05,
+   "low": -0.014,
+   "high": 0.113,
    "compute": {
     "file": "data.csv",
     "per": "group",
@@ -468,8 +468,8 @@
   "ru": "Оба правила записаны в личных заметках: снаружи это не проверить. Первое записано до счёта, и вывод карточки по-прежнему даёт оно."
  },
  "conclusion": {
-  "en": "The gain is there, but the control failed as it was first written, so this counts as an exploration. Learning on Hittite joins instead gives the same result.",
-  "ru": "Прибавка есть, но контроль в первоначальном виде не пройден, поэтому это только разведка. Обучение на хеттских стыках даёт то же самое."
+  "en": "The gain is there, but the control failed as it was first written, so this counts as an exploration. Learning on Hittite joins instead is not clearly better.",
+  "ru": "Прибавка есть, но контроль в первоначальном виде не пройден, поэтому это только разведка. Обучение на хеттских стыках заметно лучше не делает."
  },
  "weak": {
   "en": "These pieces were edited after they had been joined. A cut tablet has the same leak, so the comparison with cuts cannot rule it out. Only 15 tablets were edited in pieces before the join.",
@@ -508,5 +508,67 @@
     "ru": "перемешано всё"
    }
   }
- }
+ },
+ "before": [
+  {
+   "date": "2026-12-25",
+   "why": {
+    "en": "A lone bar between two languages was read as part of a sign, so some restored signs counted as surviving. The text of 577 of 23,288 pieces changed.",
+    "ru": "Одиночная черта между двумя языками читалась как часть знака, и часть восстановленных знаков считалась уцелевшими. Изменился текст 577 кусков из 23 288."
+   },
+   "verdict": "not proven",
+   "numbers": {
+    "gain": [
+     0.082,
+     0.046,
+     0.116
+    ],
+    "gain_triples": [
+     0.105,
+     0.067,
+     0.142
+    ],
+    "babylonian": [
+     0.385,
+     0.334,
+     0.434
+    ],
+    "simple": [
+     0.303,
+     0.257,
+     0.35
+    ],
+    "hittite": [
+     0.384,
+     0.332,
+     0.434
+    ],
+    "gain_hittite": [
+     -0.001,
+     -0.028,
+     0.028
+    ],
+    "only_queries": [
+     0.171,
+     0.133,
+     0.211
+    ],
+    "all_shuffled": [
+     0.068,
+     0.045,
+     0.094
+    ],
+    "foreign": [
+     0.002,
+     0.0,
+     0.006
+    ],
+    "cuts": [
+     0.065,
+     0.0,
+     0.128
+    ]
+   }
+  }
+ ]
 }

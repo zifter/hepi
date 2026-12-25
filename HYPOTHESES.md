@@ -48,7 +48,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [T10](#t10) | Is any of four other ways to pick pairs better? | Fresh check | 1 confirmed of 159, already known | fails |
 | [T11](#t11) | Do newly published fragments join older ones? | Case work | 17 pairs passed, 0 joins | closed |
 | [T12](#t12) | Do newly published fragments join each other? | Case work | 619 pairs in three lists, 0 confirmed joins | fails |
-| [T13](#t13) | Does a search trained on Babylonian joins find joins in another language? | Held-out | top-10 0.385 against 0.303; a control fails by the first rule | not proven |
+| [T13](#t13) | Does a search trained on Babylonian joins find joins in another language? | Held-out | top-10 0.374 against 0.303; a control fails by the first rule | not proven |
 | [R1](#r1) | Can we search with automatic sign readings from photos? | Tuning | top-10 0.146, wrong reading 0.009 | holds |
 | [R2](#r2) | Does training on automatic readings help? | Tuning | +0.021 [−0.011; 0.054] | fails |
 | [R3](#r3) | Does a more accurate reading improve search? | Fresh check | +0.005 [−0.052; 0.064] | fails |
@@ -230,10 +230,11 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 ### T13. Does a search trained on Babylonian joins find joins in another language?
 
 - **Compared:** 748 queries from 283 joined Hittite tablets among 21,141 pieces (TLHdig 0.4). The search of [T7](#t7) sees places in lists and how rare a run of signs is, never the words. Signs in `[ ]` and lines that run over two pieces were left out. The rule was written before counting, in private notes.
-- **Result (held-out), top-10, every tablet counted once:** trained on Babylonian joins 0.385 [0.334; 0.434], simple search 0.303 [0.257; 0.350], shared triples @triples@. Gain +0.082 [0.046; 0.116] over simple search, +0.105 [0.067; 0.142] over triples. Trained on Hittite joins: 0.384 [0.332; 0.434], no better (−0.001 [−0.028; 0.028]).
-- **Control that failed:** with the signs of the queries shuffled, the search should stay below 0.10. It reached 0.171 [0.133; 0.211].
-- **The same control, corrected:** only the queries had been shuffled, and among whole texts they found each other. With every piece shuffled: 0.068 [0.045; 0.094], under the same limit. This version was written after the first numbers and before this count.
-- **Other controls:** partner of another tablet 0.002 [0.000; 0.006]. Real joins minus whole tablets cut by the computer: +0.065 [0.000; 0.128].
+- **Result (held-out), top-10, every tablet counted once:** trained on Babylonian joins 0.374 [0.323; 0.423], simple search 0.303 [0.257; 0.350], shared triples 0.280 [0.236; 0.326]. Gain +0.070 [0.035; 0.104] over simple search, +0.093 [0.055; 0.129] over triples. Trained on Hittite joins: 0.384 [0.332; 0.434], not clearly better (+0.011 [−0.017; 0.041]).
+- **Control that failed:** with the signs of the queries shuffled, the search should stay below 0.10. It reached 0.169 [0.132; 0.209].
+- **The same control, corrected:** only the queries had been shuffled, and among whole texts they found each other. With every piece shuffled: 0.067 [0.045; 0.093], under the same limit. This version was written after the first numbers and before this count.
+- **Other controls:** partner of another tablet 0.002 [0.000; 0.006]. Real joins minus whole tablets cut by the computer: +0.050 [−0.014; 0.113].
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 0.385 [0.334; 0.434], a gain of +0.082 [0.046; 0.116]. The Hittite texts are read by other code and did not change; the search was trained again on the corrected Babylonian text. This is a second count on the held-out part, with nothing else changed or chosen. Both verdicts stay.
 - **Verdict by the first rule: not proven.** By the corrected rule, which does not replace the first: holds. Exploratory either way.
 - **Weak point:** the pieces were edited after they had been joined. A cut tablet has the same leak, so the cuts cannot rule it out. Only 15 tablets were edited in pieces before the join.
 - **Not used:** 257 more joined tablets are set aside for one later test.
@@ -690,7 +691,7 @@ If you test something here, check these first.
 15. **More correct signs is not better search.** Correct triples doubled in [R3](#r3), but search did not improve, probably because rare signs matter most.
 
 <a id="trap-bar"></a>
-16. **A bar read as part of a sign.** In lines with two languages the editors put a lone bar ` | ` between them. Our parser took it for the start of a compound sign such as `|KA×GAR|`, glued the word after it together, and let restored signs in it pass as surviving. It changed the text of 577 of 23,288 pieces. We found it on 2026-12-25 and counted T3 to T7, K1, K2, K3, K6, I1 and G1 again; each says what it was before. The recount of T13 is not finished. The largest shift was in K1, five points. Entries that we cannot run in full are marked "not recounted". *Rule:* after a change in reading the text, everything that stands on it is counted again.
+16. **A bar read as part of a sign.** In lines with two languages the editors put a lone bar ` | ` between them. Our parser took it for the start of a compound sign such as `|KA×GAR|`, glued the word after it together, and let restored signs in it pass as surviving. It changed the text of 577 of 23,288 pieces. We found it on 2026-12-25 and counted T3 to T7, T13, K1, K2, K3, K6, I1 and G1 again; each says what it was before. The largest shift was in K1, five points. Entries that we cannot run in full are marked "not recounted". *Rule:* after a change in reading the text, everything that stands on it is counted again.
 
 ## Data still untouched
 
