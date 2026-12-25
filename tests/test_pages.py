@@ -52,5 +52,7 @@ class Pages(unittest.TestCase):
                 for k in ("answer", "claim", "doubt"):
                     self.assertIn(page.escape(c["page"][k][l], quote=False).replace("\u00a0", " "), t, i)
             self.assertNotRegex(t, r">\s*(not recorded|not measured|не записано|не измерено)\.?\s*<", i)  # no empty rows; a sentence may say it
-            self.assertNotIn(c["made_with"]["data"][0]["md5"] if c["made_with"]["data"] and c["made_with"]["data"][0].get("md5") else "\0", t, i)
+            for x in c["made_with"]["data"] or []:
+                if re.fullmatch(r"[0-9a-f]{32}", x.get("md5") or ""):
+                    self.assertNotIn(x["md5"], t, i)
         self.assertNotIn('rel="prev"', page.html(order[0], CARDS[order[0]], order, None, None))
