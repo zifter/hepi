@@ -31,6 +31,9 @@ They apply to the whole repository. For autonomous work, follow [the autoresearc
 4. Do not change the rule after you see the result. A script compares it with the recorded one, and any change makes the result *exploratory*.
 5. **The verdict is computed, not chosen.** It follows from the numbers and the rule in the card. If you disagree with it, say so in the text and leave both as they are.
 
+6. **Let a critic attack the plan** before you count, a code reviewer read the code before the final run, and a verifier recount the result before you report it. Three different reviewers in fresh sessions, none of them you: [REVIEWERS.md](REVIEWERS.md) has the order and the text to give them. A card without them does not pass the checks.
+7. **Claim only what differs.** If the two sides of a comparison differ in several things, the hypothesis names them all, or each gets its own comparison.
+
 ## While you count
 
 - **Split by tablet, never by fragment.** All pieces that may belong to one tablet stay in one half. Our halves are fixed: `halves()` in [common.py](src/common.py), with groups from the `wide` field that [labels.py](src/labels.py) writes.

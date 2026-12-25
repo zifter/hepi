@@ -39,6 +39,10 @@ Written as data, the rule is `{"metric": "gain_clean", "bound": "ci_low", "op": 
 
 **This proves** that the rule stood in a public pull request before the numbers did, and did not change. **It does not prove** that nobody had counted in private before. Dates inside commits can be forged; the time at which GitHub shows the draft as opened is better evidence. If the pull request is gone, the check says that it cannot tell.
 
+## Three reviewers
+
+Before the count a **critic** attacks the hypothesis and the method. Before the final run a **code reviewer** checks that the code does what the plan says. After it a **verifier** recounts the result with their own code and compares the text with what was measured. None of them took part in the work: [REVIEWERS.md](REVIEWERS.md). The commit that you record in `prereg` already holds the critic's "go".
+
 ## How strong is it
 
 The level is computed too.
@@ -63,7 +67,7 @@ The newest models we know of are in [tools/models.json](tools/models.json), a li
 
 ## What a script cannot tell
 
-It checks the order, the arithmetic and that nothing is left out. It cannot tell whether the data are right, whether this is the right measure, or whether an explanation was forgotten. That is what reviewers are for.
+It checks the order, the arithmetic and that nothing is left out. It cannot tell whether the data are right, whether this is the right measure, or whether an explanation was forgotten. That is what [the three reviewers](REVIEWERS.md) are for.
 
 ## Is the pair already known?
 

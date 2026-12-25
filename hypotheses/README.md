@@ -34,6 +34,10 @@ python verify.py --stale         # what is due for another look, and why
 4. Count. Write `data.csv` and the numbers. Do not touch the hypothesis, `h0`, the measure or the rule.
 5. `verdict` is what the rule gives; `python verify.py <ID>` prints it. Add the entry to HYPOTHESES.md (`python tools/cards.py log <ID>` prints its row), then run `python tools/build_site.py`.
 
+## Reviewers
+
+A new card needs three reviewers: a critic before the count, a code reviewer before the final run, a verifier after it. Who may be one, what to give them and which fields to fill in: [REVIEWERS.md](../REVIEWERS.md). In `by`, name the session as well as the account, for example `zifter, critic session`. `python tools/cards.py saw <ID>` prints the checksums. Cards without all three do not pass the checks; only the first 49 are exempt.
+
 ## Made with
 
 | Field | What |
