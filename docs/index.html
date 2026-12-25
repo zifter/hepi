@@ -291,7 +291,7 @@ let L=0; const t=p=>Array.isArray(p)?p[L]:p; const $=s=>document.querySelector(s
    Texts are pairs: [English, Russian]. Numbers come from HYPOTHESES.md.
    To change the status of a track, edit "status" in TRACKS:
    has = has results, running = first test done, not published, open = open.
-   HYP, the hypotheses, comes from cards.js, which tools/build_site.py writes. */
+   HYP, the list of hypotheses, comes from cards.js; cards/<ID>.js holds one card and is loaded when the card is opened. tools/build_site.py writes both. */
 const STATUS={has:['In progress, has results','В работе, есть результаты'],running:['First test done, write-up to come as a pull request','Первая проверка сделана, описание придёт отдельным PR'],open:['Open','Открыто']};
 const TRACKS=[
 {status:'has',n:['Joins','Стыки'],q:['Which fragments belong to the same tablet? 45 entries in the catalogue, no new join proven. The process below shows this track.','Какие обломки от одной таблички? В каталоге 45 записей, новых доказанных стыков нет. Процесс ниже показывает это направление.']},
@@ -497,7 +497,7 @@ function drawLoop(){const c=cases[cs];$('#loop').innerHTML=stages.map((s,i)=>`<l
 /* ---------- tracks ---------- */
 function drawTracks(){$('#tracklist').innerHTML=TRACKS.map(k=>`<li class="${k.status}"><h3>${t(k.n)}</h3><p>${t(k.q)}${k.test?` <span style="color:var(--muted)">${t(T.tcheck)}: ${t(k.test)}</span>`:''}</p><p class="st">${t(STATUS[k.status])}</p></li>`).join('')}
 
-/* ---------- hypotheses, from cards.js ---------- */
+/* ---------- hypotheses, from cards.js and cards/ ---------- */
 const V={holds:['Holds','Подтверждено'],fails:['Fails','Не подтвердилось'],'not proven':['Not proven','Не доказано'],closed:['Closed','Закрыто']};
 const S={runs:['Runs from open data','Считается из открытых данных'],partial:['Last step only','Только последний шаг'],'needs data':['Needs data we cannot share','Нужны данные, которые нельзя выложить'],'not portable yet':['Not published yet','Ещё не выложено'],planned:['Planned','Задумано']};
 const DUE={changed:['data, code or rule changed','изменились данные, код или правило'],mismatch:['last check did not match','последняя проверка не совпала'],trap:['touched by a known trap','задета известной ловушкой'],'weak test':['test may be too weak','проверка могла быть слишком слабой'],'new data':['new data or method','новые данные или метод'],never:['never rechecked','не перепроверялась'],old:['checked long ago','давно не проверяли']};
@@ -532,9 +532,15 @@ function drawHyp(){const on=HYP.filter(shown),rank=Object.keys(DUE),r=h=>{const 
  if(flt.sort==='due')on.sort((a,b)=>r(a)-r(b));
  $('#hcount').textContent=t([`Showing ${on.length} of ${HYP.length}`,`Показано ${on.length} из ${HYP.length}`]);
  $('#cards').innerHTML=on.map(h=>{const c=lastOf(h),d=due(h)[0],o=opened.has(h.id);
-  return `<li id="${h.id}"><h3><button aria-expanded="${o}" aria-controls="b${h.id}" data-id="${h.id}"><span class="id">${h.id}</span><span class="q">${te(h.question)}</span><span>${te(h.result)}</span><span class="v">${t(V[h.verdict])}</span><span class="sm">${c?`${ago(c[0])}, ${t(RES[c[2]])}`:t(DUE.never)}${d&&d[0]!=='never'?`<br>${t(['Review','Пересмотреть'])}: ${t(DUE[d[0]])}`:''}</span></button></h3><div id="b${h.id}"${o?'':' hidden'}>${o?body(h):''}</div></li>`}).join('')}
-function toggle(id,on){const h=HYP.find(x=>x.id===id),b=$('#b'+id),k=document.querySelector(`[data-id="${id}"]`);if(!b)return;
- on?opened.add(id):opened.delete(id);k.setAttribute('aria-expanded',on);b.hidden=!on;b.innerHTML=on?body(h):''}
+  return `<li id="${h.id}"><h3><button aria-expanded="${o}" aria-controls="b${h.id}" data-id="${h.id}"><span class="id">${h.id}</span><span class="q">${te(h.question)}</span><span>${te(h.result)}</span><span class="v">${t(V[h.verdict])}</span><span class="sm">${c?`${ago(c[0])}, ${t(RES[c[2]])}`:t(DUE.never)}${d&&d[0]!=='never'?`<br>${t(['Review','Пересмотреть'])}: ${t(DUE[d[0]])}`:''}</span></button></h3><div id="b${h.id}"${o?'':' hidden'}>${o&&FULL[h.id]?body(FULL[h.id]):''}</div></li>`}).join('')}
+const FULL={},asked={};
+function CARD(h){FULL[h.id]=h}
+const fetchCard=id=>asked[id]||(asked[id]=new Promise(ok=>{const s=document.createElement('script');s.src=`cards/${id}.js`;s.onload=ok;s.onerror=()=>{delete asked[id];s.remove();ok()};document.head.append(s)}));
+/* resolves when the card is on the page */
+async function toggle(id,on){const b=$('#b'+id),k=document.querySelector(`[data-id="${id}"]`);if(!b)return;
+ on?opened.add(id):opened.delete(id);k.setAttribute('aria-expanded',on);b.hidden=!on;b.innerHTML=on&&FULL[id]?body(FULL[id]):'';
+ if(!on||FULL[id])return;
+ await fetchCard(id);const now=$('#b'+id);if(now&&opened.has(id))now.innerHTML=FULL[id]?body(FULL[id]):`<p>${t(['This card could not be loaded.','Карточка не загрузилась.'])} <a href="${H+id.toLowerCase()}">${t(['Read the entry in HYPOTHESES.md','Прочитать запись в HYPOTHESES.md'])}</a></p>`}
 $('#cards').addEventListener('click',e=>{const k=e.target.closest('[data-id]'),c=e.target.closest('[data-copy]');
  if(k){const on=!opened.has(k.dataset.id);toggle(k.dataset.id,on);try{history.replaceState(null,'',on?'#'+k.dataset.id:location.pathname+location.search)}catch(e){}}
  if(c){const s=c.dataset.copy,ok=()=>{c.textContent=t(['Copied','Скопировано']);setTimeout(()=>c.textContent=t(['Copy','Копировать']),1600)};
@@ -542,7 +548,7 @@ $('#cards').addEventListener('click',e=>{const k=e.target.closest('[data-id]'),c
   navigator.clipboard?navigator.clipboard.writeText(s).then(ok,old):old()}});
 function fromHash(){const id=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(!HYP.some(h=>h.id===id))return;
  if(!document.getElementById(id)){flt.topic=flt.verdict=flt.status=flt.due='';drawFilters();drawHyp()}
- toggle(id,true);const show=()=>setTimeout(()=>{document.getElementById(id).scrollIntoView({block:'start'});document.querySelector(`[data-id="${id}"]`).focus({preventScroll:true})},30);
+ const ready=toggle(id,true),show=()=>ready.then(()=>{document.getElementById(id).scrollIntoView({block:'start'});document.querySelector(`[data-id="${id}"]`).focus({preventScroll:true})});
  document.readyState==='complete'?show():addEventListener('load',show,{once:true})}
 
 /* pictures: every number comes from the tables in hypotheses/ */

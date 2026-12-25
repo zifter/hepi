@@ -54,7 +54,7 @@ class Rules(unittest.TestCase):
 
     def test_all_cards(self):
         self.assertEqual(C.all_problems(), [])
-        self.assertEqual(build_site.OUT.read_text(encoding="utf8"), build_site.text())
+        self.assertEqual(build_site.old(build_site.pages()), [])
 
     def test_level(self):
         c = card()
