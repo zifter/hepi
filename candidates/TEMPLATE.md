@@ -5,7 +5,7 @@ Status: unverified
 - **Pieces:** both museum numbers, with links to their pages at eBL, CDLI or the museum
 - **Composition and place:** what the text is, which part each piece has
 - **How it was found:** method, rank, and how many pairs you looked through
-- **Known already?** where you looked, and on what date
+- **Known already?** what `python known.py A B` printed, where else you looked, and on what date
 
 ## For
 

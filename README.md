@@ -65,6 +65,14 @@ candidate template.
 
 Delete the paragraph that starts with "I authorize" if you want to look at the work before anything is sent.
 
+## Is this join already known?
+
+```bash
+python known.py K.6765 K.8464
+```
+
+It searches [a list of joins that others have stated](known-joins/README.md), each with its source, and needs no packages and no network. You can also [search it on the web page](https://zifter.github.io/hepi/#known). The list is incomplete: "not found" does not mean "new".
+
 ## Tracks
 
 All five are open to everyone.

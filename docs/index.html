@@ -222,6 +222,11 @@ footer p+p{margin-top:12px}
   #cards h3 button{grid-template-columns:2.6em minmax(0,1fr)}#cards h3 button span:nth-child(n+3){grid-column:2}
   .chain li{grid-template-columns:minmax(0,1fr) auto}.chain li>div{grid-column:1/-1;grid-row:2}
 }
+.find{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:28px 0 10px}
+.find label{width:100%;font-weight:700}
+.find input{flex:0 1 20rem;min-width:0;min-height:44px;padding:0 14px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--edge);border-radius:4px}
+.find button{min-height:44px;padding:0 20px;font:inherit;font-weight:700;color:var(--on-accent);background:var(--accent);border:0;border-radius:4px;cursor:pointer}
+#found{margin-top:24px;overflow-wrap:anywhere}#found>*+*{margin-top:14px}#found ul{list-style:none;border-top:1px solid var(--line)}#found li{padding:10px 0;border-bottom:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -229,7 +234,7 @@ footer p+p{margin-top:12px}
 <a class="skip" href="#process" data-t="skip"></a>
 <header>
   <a class="brand" href="#top">hepi</a>
-  <nav data-label="navl"><a href="#tracks" data-t="n0"></a><a href="#process" data-t="n1"></a><a href="#game" data-t="n2"></a><a href="#research" data-t="n3"></a><a href="#hypotheses" data-t="n4"></a><a href="https://github.com/zifter/hepi">GitHub</a></nav>
+  <nav data-label="navl"><a href="#tracks" data-t="n0"></a><a href="#process" data-t="n1"></a><a href="#game" data-t="n2"></a><a href="#research" data-t="n3"></a><a href="#hypotheses" data-t="n4"></a><a href="#known" data-t="n5"></a><a href="https://github.com/zifter/hepi">GitHub</a></nav>
   <div class="seg" role="radiogroup" aria-label="Language / Язык">
     <label><input type="radio" name="lang" value="en"><span lang="en">English</span></label>
     <label><input type="radio" name="lang" value="ru"><span lang="ru">Русский</span></label>
@@ -275,6 +280,12 @@ footer p+p{margin-top:12px}
   <div class="hhead sm" aria-hidden="true"><span></span><span data-t="c1"></span><span data-t="c2"></span><span data-t="c4"></span><span data-t="c3"></span></div>
   <ol id="cards"></ol>
 </section>
+<section id="known">
+  <h2 data-t="kh"></h2><p class="intro" data-t="ki"></p>
+  <form class="find" id="find" role="search"><label for="num" data-t="kl"></label><input id="num" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="K.6765"><button type="submit" data-t="kb"></button></form>
+  <p class="sm" data-t="ke"></p>
+  <div id="found" aria-live="polite"></div>
+</section>
 </main>
 <footer>
   <p data-t="f1"></p>
@@ -301,7 +312,11 @@ const TRACKS=[
 {status:'running',n:['Undeciphered scripts','Непрочитанные письменности'],q:['Can the same methods help with proto-Elamite? Nobody can check a reading here, so we claim no meaning.','Помогут ли те же способы с протоэламской? Проверить чтение здесь некому, поэтому о смысле мы ничего не утверждаем.']}];
 const T={
 skip:['Skip to the process','К процессу'],navl:['Sections','Разделы'],
-n0:['Tracks','Направления'],n1:['Process','Процесс'],n2:['Join or copy?','Стык или копия?'],n3:['Research loop','Цикл исследования'],n4:['Hypotheses','Гипотезы'],
+n0:['Tracks','Направления'],n1:['Process','Процесс'],n2:['Join or copy?','Стык или копия?'],n3:['Research loop','Цикл исследования'],n4:['Hypotheses','Гипотезы'],n5:['Known joins','Известные стыки'],
+kh:['Known joins','Известные стыки'],
+ki:['Is a piece already joined, and who says so? This list holds joins stated in TLHdig, in the CDLI catalogue and in remarks of the eBL snapshot of 2023, each with a link. <strong>It is incomplete:</strong> eBL knows more joins than we may show here. “Not found” never means “new”.','Соединён ли уже кусок и кто это говорит? Здесь собраны стыки, названные в TLHdig, в каталоге CDLI и в пометках снимка eBL 2023 года, каждый со ссылкой. <strong>Список неполон:</strong> eBL знает больше стыков, чем мы вправе показать. «Не нашли» никогда не значит «новый».'],
+kl:['Number of a piece','Номер куска'],kb:['Search','Найти'],
+ke:['Spellings such as K 06765, Rm 2, 33 or KBo 17.42 also work. The list exists so that nobody reports an old join as new. Please do not train or tune a search on it. <a href="https://github.com/zifter/hepi/blob/main/known-joins/README.md">Sources, licences and gaps</a>','Подойдут и записи вида K 06765, Rm 2, 33 или KBo 17.42. Список нужен, чтобы не выдать старый стык за новый. Не обучайте и не настраивайте на нём поиск. <a href="https://github.com/zifter/hepi/blob/main/known-joins/README.md">Источники, лицензии и пробелы</a> (на английском)'],
 h1:['Finding and restoring broken cuneiform tablets','Поиск и восстановление разбитых табличек'],
 none:['No new join has been proven yet.','Новых доказанных стыков пока нет.'],
 lead:['A join is two pieces of one tablet. See how AI agents, programs and people look for them, and where each step has fooled us.','Стык: два куска одной таблички. Как их ищут ИИ-агенты, программы и люди и на чём каждый шаг нас обманывал.'],
@@ -619,12 +634,46 @@ function body(h){const B={s:['script','программа'],p:['person','чел�
  <section><h4>${t(['History of checks','История проверок'])}</h4><p>${t(['First done','Опыт сделан'])} ${h.first}.</p>${h.checks.length?`<div class="hw"><table class="hist2"><thead><tr><th>${t(['Date','Дата'])}</th><th>${t(['Who','Кто'])}</th><th>${t(['Outcome','Итог'])}</th><th>${t(['What','Что'])}</th></tr></thead><tbody>${[...h.checks].reverse().map(c=>`<tr><td>${c[0]}</td><td>${esc(c[1])}</td><td>${t(RES[c[2]])}</td><td>${t(c[3]==='answers'?['new answers','новые ответы']:c[3]==='full'?['whole test','весь опыт']:['saved table','сохранённая таблица'])}, ${c[7]?esc(c[7])+', ':''}${t(c[5]?['new data','новые данные']:c[6]?['same code','тот же код']:['own code','свой код'])}</td></tr>`).join('')}</tbody></table></div>`:`<p>${t(['Not rechecked since then.','С тех пор не перепроверялась.'])}</p>`}</section>
  <section><h4>${t(['Sources','Источники'])}</h4>${h.sources.map(s=>`<p><a href="${s[1]}">${esc(s[0])}</a></p>`).join('')}<p><a href="${H+h.id.toLowerCase()}">${t(['Full entry in HYPOTHESES.md','Полная запись в HYPOTHESES.md'])}</a>${t([' ',' (на английском) '])}<br><a href="https://github.com/zifter/hepi/tree/main/hypotheses/${h.id}">${t(['Card, table and checks','Карточка, таблица и проверки'])}</a></p></section></div>`}
 
+/* ---------- known joins, from known/<source>-<part>.js. tidyNo, keyNo and partOf do the same as tidy, key in known.py and part in tools/build_site.py ---------- */
+const PARTS={tlhdig:8,cdli:32,'ebl-2023':8,hepi:1},KN={},askedK={};
+const REL=[['join','стык'],['same tablet, with a gap','одна табличка, с промежутком'],['same tablet, contact not stated','одна табличка, касание не указано'],['only suggested','только предположение'],['rejected','отвергнут']];
+const SRC={tlhdig:['TLHdig 0.4','TLHdig 0.4'],cdli:['CDLI catalogue, 2022','каталог CDLI, 2022'],'ebl-2023':['remark in the eBL snapshot, 2023','пометка в снимке eBL, 2023'],hepi:['entry in this repository','запись в этом репозитории']};
+const LINK={tlhdig:()=>'https://zenodo.org/records/24373727',cdli:i=>'https://cdli.earth/'+i.split(' ')[0],'ebl-2023':i=>'https://www.ebl.lmu.de/library/'+encodeURIComponent(i.split(' ')[0]),hepi:i=>REPO+i};
+function KNOWN(s,i,d){KN[s+'-'+i]=d}
+function tidyNo(s){s=s.replace(/\s+/g,' ').replace(/^[ ;:+]+|[ ;:+]+$/g,'').replace(/^(?:Bu|Th|Ki)\.? ?(?=(?:1[89])?\d\d-)/i,'');
+ const m=s.match(/^((?:1[89])?\d\d)-(\d{1,2})-(\d{1,2})(?: ?(Bu|Th|Ki|AH|A)\b\.?)? ?[,.] ?0*(\d+ ?[A-Za-z]?)$/i);
+ if(m&&+m[2]>=1&&+m[2]<=12&&+m[3]>=1&&+m[3]<=31){const c=(m[4]||'').toUpperCase();return `${m[1].length===4?m[1]:'18'+m[1]},${m[2].padStart(2,'0')}${m[3].padStart(2,'0')}${c==='AH'||c==='A'?'.'+c:''}.${m[5]}`}
+ if(/^\d{4},\d{4}\./.test(s))return s.replace(/\.0+(?=\d)/g,'.');
+ s=s.replace(/^(Rm|Sp)[ .-]*(IV|III|II|[234])(?:[.,] ?| )0*(\d+)/i,(_,a,b,c)=>`${a}-${({2:'II',3:'III',4:'IV'})[b]||b}.${c}`);
+ return s.replace(/(^|\D)0+(?=\d)/g,'$1')}
+const keyNo=s=>tidyNo(s).toLowerCase().replace(/^([a-z]+)(?=\d)/,'$1.').replace(/[\s.,/_-]+/g,'.').replace(/^\.+|\.+$/g,'').replace(/(\d)\.([a-z])$/,'$1$2');
+const partOf=(k,n)=>{let h=0;for(const c of k)h=(h*31+c.codePointAt(0))%1000003;return h%n};
+const loadK=(s,i)=>{const f=s+'-'+i;return KN[f]?1:askedK[f]||(askedK[f]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=`known/${f}.js`;e.onload=ok;e.onerror=()=>{delete askedK[f];e.remove();no(Error(f))};document.head.append(e)}))};
+/* everything stated about one piece: [[source, other piece, relation, record]] */
+async function said(k){const S=Object.entries(PARTS).map(([s,n])=>[s,partOf(k,n)]);await Promise.all(S.map(([s,i])=>loadK(s,i)));
+ let name='';const out=[];for(const [s,i] of S){const d=KN[s+'-'+i],r=d&&Object.hasOwn(d,k)&&d[k];if(r){name=name||r[0];r.slice(1).forEach(x=>out.push([s,...x]))}}return {name,out}}
+let lastK='',askK=0;
+async function find(q){lastK=q;const my=++askK,k=keyNo(q),F=$('#found');if(!/\d/.test(k)){F.innerHTML=q?`<p>${t(['Please type a museum number, such as K.6765.','Введите музейный номер, например K.6765.'])}</p>`:'';return}
+ F.innerHTML=`<p>${t(['Searching…','Ищем…'])}</p>`;
+ let me,seen=new Map([[k,'']]),cut=false;
+ try{me=await said(k);let wave=[[k,me]];
+  while(wave.length){const next=[];for(const [,p] of wave)for(const [,b,r] of p.out){const j=keyNo(b);if(r<3&&!seen.has(j)){if(seen.size>=60){cut=true;continue}seen.set(j,b);next.push(j)}}
+   wave=await Promise.all(next.map(async j=>[j,await said(j)]))}
+ }catch(e){if(my===askK)F.innerHTML=`<p>${t(['The list could not be loaded. Please try again.','Список не загрузился. Попробуйте ещё раз.'])}</p>`;return}
+ if(my!==askK)return;
+ const near=new Set(me.out.filter(x=>x[2]<3).map(x=>keyNo(x[1]))),far=[...seen].filter(([j])=>j!==k&&!near.has(j)).map(x=>x[1]),nm=me.name||q.trim();
+ const go=b=>`<a href="#known" data-num="${esc(b)}">${esc(b)}</a>`;
+ F.innerHTML=me.out.length?`<h3>${esc(nm)}</h3><ul>${me.out.map(([s,b,r,i])=>`<li>${go(b)}: <strong>${t(REL[r])}</strong><br><span class="sm"><a href="${esc(LINK[s](i))}">${t(SRC[s])}</a>, ${esc(i)}</span></li>`).join('')}</ul>${far.length?`<p>${t(['On the same tablet through these pieces','На той же табличке через эти куски'])}: ${far.map(go).join(', ')}${cut?' …':''}</p>`:''}<p class="sm">${t(['Other sources may know more. Open the','Другие источники могут знать больше. Откройте'])} <a href="https://www.ebl.lmu.de/library/${encodeURIComponent(nm)}">${t(['eBL page','страницу eBL'])}</a>.</p>`
+ :`<h3>${esc(nm)}</h3><p>${t(['Not found in these sources. That does not mean that the piece has no join: the list is incomplete. Look at its page in','В этих источниках не нашли. Это не значит, что стыка нет: список неполон. Посмотрите страницу в'])} <a href="https://www.ebl.lmu.de/library/${encodeURIComponent(nm)}">eBL</a> ${t(['and in','и в'])} <a href="https://cdli.earth/">CDLI</a>.</p>`}
+$('#find').addEventListener('submit',e=>{e.preventDefault();find($('#num').value)});
+$('#found').addEventListener('click',e=>{const a=e.target.closest('[data-num]');if(!a)return;e.preventDefault();$('#num').value=a.dataset.num;find(a.dataset.num)});
+
 /* ---------- start ---------- */
 function setLang(l){L=l==='ru'?1:0;document.documentElement.lang=L?'ru':'en';document.title=t(['hepi: finding and restoring broken cuneiform tablets','hepi: поиск и восстановление разбитых табличек']);
  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t(T[e.dataset.t]));document.querySelectorAll('[data-label]').forEach(e=>e.setAttribute('aria-label',t(T[e.dataset.label])));
  document.querySelector(`input[name=lang][value=${L?'ru':'en'}]`).checked=true;
  drawTracks();drawMap();go(cur);drawGame();seg($('#cases'),'case',cases.map((c,i)=>[i,t(c.n)]),cs,v=>{cs=+v;drawLoop()});drawLoop();
- drawFilters();drawHyp()}
+ drawFilters();drawHyp();if(lastK)find(lastK)}
 document.querySelectorAll('input[name=lang]').forEach(i=>i.onchange=()=>{setLang(i.value);try{const u=new URL(location);i.value==='ru'?u.searchParams.set('lang','ru'):u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}});
 (()=>{const o={txt:41,y:12,lh:42,sw:46,nr:5},A=frag({...o,tl:[-20,8],tr:[742,8],br:[690,222],bl:[-20,222],s:{r:[7,16]},x:-10,nc:17}),B=frag({...o,tl:[742,8],tr:[1460,8],br:[1460,222],bl:[690,222],s:{l:[7,16]},x:-10,nc:32});
  $('#band').innerHTML=`<g class="L"><g transform="translate(-26 0)">${A.svg}</g></g><g class="R"><g transform="translate(26 0)">${B.svg}</g></g>`})();
