@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-25",
+ "by": "zifter",
+ "result": "match",
+ "scope": "table",
+ "verdict": "not proven",
+ "numbers": {
+  "gain_dev": [
+   0.056,
+   0.025,
+   0.088
+  ],
+  "gain_new": [
+   0.021,
+   -0.006,
+   0.051
+  ],
+  "gain_heldout": [
+   0.046,
+   0.009,
+   0.082
+  ]
+ },
+ "commit": "3bbba6e6709dd39698f10618b73579b00d5c9b5f",
+ "data_md5": {
+  "T5/data.csv": "697e7a5b93c1d8a4f6947f1a4ffa0f6b",
+  "T7/data.csv": "31a907dca5f11df7f731e281d4f04d02"
+ },
+ "data_sha256": "82454ef439cea89c",
+ "code_sha256": "67dd0b671b975c6c",
+ "at": "11:28:33",
+ "rule_sha256": "74b9c59153b579d123f51f615dfca5250d7f712b13c93fea3d5a6628edca201b",
+ "same_code": true,
+ "new_data": false,
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "seconds": 0.0,
+ "note": "The table comes from a full run with the corrected parser on the same day, made before this commit."
+}
