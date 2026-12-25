@@ -22,6 +22,10 @@ PIECE = {  # what the programs read; a point leads into an inner record
     "accession": str, "externalNumbers": dict, "collection": str,
 }  # fmt: skip
 SAME_TEXT = 10  # two records with the same signs, at least this many of them readable, are one piece recorded twice
+# Nearly the same signs: one tablet recorded twice under two numbers, or a very good copy; nobody can tell from the text. src/near.py measures both
+# errors on the open snapshot; log/2026-12-25-count-again-with-new-material.md has them. Chosen before any trial with planted doubles.
+NEAR = 0.55  # twice the common rows of three signs, divided by the sum of both
+LEAST = 10  # with fewer rows of three signs the text says nothing; such a piece is known by its numbers only
 MODES = ("train", "test", "search")
 SUPPORT = {"T7": MODES, "K1": MODES, "K2": ("test",), "I1": MODES, "G1": MODES}
 READS = {i: ("fragments.json", "cdli.atf") if i in ("I1", "G1") else ("fragments.json", "pairs.csv") for i in SUPPORT}  # one of these must be there
@@ -40,6 +44,28 @@ NOT_HERE = {  # of the cards that run in full, why these cannot take new data ye
 md5 = lambda p: hashlib.md5(Path(p).read_bytes()).hexdigest()
 readable = lambda f: [s for s in f["signs"].split() if s != "X"]
 LINE = re.compile(r"^\S+\.\s.*$")
+
+
+def triples(lines):
+    """Rows of three signs that follow each other and can be read. A sign is a name or a number; X and numbers below 0 are lost ones."""
+    lost = lambda x: x == "X" or not isinstance(x, str) and x < 0
+    return {tuple(l[k : k + 3]) for l in lines for k in range(len(l) - 2) if not any(map(lost, l[k : k + 3]))}
+
+
+def nearest(new, old):
+    """{new: old} for texts so alike that they may be one tablet. new: {name: triples}, old: pairs (name, triples)."""
+    at, best = collections.defaultdict(list), {}
+    for i, s in new.items():
+        if len(s) >= LEAST:
+            for t in s:
+                at[t].append(i)
+    for j, s in old:
+        if len(s) >= LEAST:
+            for i, n in collections.Counter(i for t in s if t in at for i in at[t]).items():
+                x = 2 * n / (len(s) + len(new[i]))
+                if i != j and x >= NEAR and x > best.get(i, (0,))[0]:
+                    best[i] = x, j
+    return {i: j for i, (_, j) in best.items()}
 
 
 def get(d, path):
