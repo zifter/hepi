@@ -19,23 +19,23 @@
   "ru": "Два куска одной таблички часто не имеют общего текста, но стоят рядом в одном произведении, известном по другим копиям."
  },
  "question": {
-  "en": "Does search through the same composition beat the baseline?",
-  "ru": "Лучше ли базового поиск с учётом произведения?"
+  "en": "Do seven more groups of clues beat the earlier search program?",
+  "ru": "Помогают ли поиску семь новых групп подсказок?"
  },
  "hypothesis": {
-  "en": "Search that goes through other copies of the composition finds more true partners in the first ten than plain search.",
-  "ru": "Поиск через другие копии произведения чаще находит верного партнёра в первой десятке, чем простой поиск."
+  "en": "The new search program puts the true partner in the first ten more often than the earlier one.",
+  "ru": "Новая программа поиска чаще прежней ставит верного партнёра в первую десятку."
  },
  "if_true": {
-  "en": "A gain on tablets never seen before, and also with every restoration ignored.",
-  "ru": "Прирост на ни разу не виденных табличках, в том числе без всяких восстановлений."
+  "en": "A gain on held-out tablets, and also with every restoration ignored.",
+  "ru": "Прирост на отложенных табличках, в том числе без всяких восстановлений."
  },
  "if_false": {
   "en": "No gain, or a gain only when restorations are counted.",
   "ru": "Прироста нет, или он есть только с восстановлениями."
  },
  "h0": {
-  "en": "The new search finds the partner as often as plain search.",
+  "en": "The new search finds the partner as often as the earlier program.",
   "ru": "Новый поиск находит партнёра так же часто, как простой."
  },
  "h1": {
@@ -68,8 +68,8 @@
  ],
  "plan": {
   "data": {
-   "en": "347 queries from 136 tablet groups, the held-out half, opened once.",
-   "ru": "347 запросов из 136 групп табличек, отложенная половина, открыта один раз."
+   "en": "347 queries from 136 tablet groups, the held-out half. T1 had used it a day before the first count; this is the second count for T7.",
+   "ru": "347 запросов из 136 групп табличек, отложенная половина. За день до первого счёта её использовали для T1; для T7 это второй счёт."
   },
   "unit": {
    "en": "tablet",
@@ -188,8 +188,8 @@
   "ru": "Он не отличает копии от стыков. Запросов вышло 347 вместо ожидаемых 349, почему, неизвестно. Это второй счёт на отложенной половине, после исправления разбора текста; свежей проверкой был только первый, +0.135."
  },
  "learned": {
-  "en": "The composition is a map: two pieces can be neighbours without sharing a word.",
-  "ru": "Произведение работает как карта: куски могут быть соседями без единого общего слова."
+  "en": "All seven groups together help. This check does not show which of them did.",
+  "ru": "Все семь групп вместе помогают. Какая именно помогла, эта проверка не показывает."
  },
  "look": {
   "en": "The main number again (gain in the first ten), and the same answer from the rule.",
@@ -264,8 +264,8 @@
     "ru": "новый поиск"
    },
    "rank_baseline": {
-    "en": "plain search",
-    "ru": "простой поиск"
+    "en": "earlier program",
+    "ru": "прежняя программа"
    },
    "rank_no_restorations": {
     "en": "new, without restorations",

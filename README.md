@@ -21,7 +21,7 @@ Thousands of clay tablets from Mesopotamia survive as pieces, scattered over mus
 How we look for pieces of the same tablet (track 1, joins):
 
 1. **Fragments.** Texts read by scholars, photos, and a few 3D models.
-2. **Text search.** A program that knows the composition keeps the first 50 out of tens of thousands.
+2. **Text search.** A trained program keeps the first 50 out of tens of thousands.
 3. **Agent reads.** An AI agent reads the list and picks one.
 4. **Join or copy?** The main trap: the same text on another tablet.
 5. **Do they fit?** Edges, columns, rulings, and whether both bodies have room.
@@ -93,7 +93,7 @@ Results of track 1, except where the row says otherwise.
 
 | | Result | Details |
 | --- | --- | --- |
-| Works | **Search that knows the composition** puts a known partner in the first ten results for 46% of queries. A plain search does it for 34%. | [T7](HYPOTHESES.md#t7) |
+| Works | **Search with seven more groups of clues** puts a known partner in the first ten results for 46% of queries (160 of 347). Our earlier trained program does it for 34% (117 of 347). | [T7](HYPOTHESES.md#t7) |
 | Works | **An agent that reads the shortlist** puts the right piece first in 33 of 55 cases. A trained simple model does it in 16 of 55. | [T1](HYPOTHESES.md#t1) |
 | Works, track 3 | **Filling gaps from copies.** The program is sure about one gap in nine and right in 95.9% of those. In the other eight it should stay silent. | [G1](HYPOTHESES.md#g1) |
 | Works in part, track 2 | **Naming the text** of a small piece: 90% on literary pieces from CDLI. On eBL it is not proven. | [I1](HYPOTHESES.md#i1) |
