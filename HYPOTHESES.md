@@ -584,7 +584,7 @@ Earlier work: [Simonjetz and others 2024](LITERATURE.md#simonjetz2024reconstruct
 - **Result (held-out), CDLI literary pieces with a line on another tablet (267):** right text in first place 0.903 [0.865; 0.936] against 0.828, gain +0.075 [0.045; 0.109]. The line is right to within 2 in 0.896 [0.855; 0.934] of the named pieces.
 - **"I know this text":** right in 0.990 of the cases, but said for only a third of the known texts. With the text removed from the collection, it is said in 0.003.
 - **Control:** signs shuffled: 0.061.
-- **On eBL: not proven.** 0.468 [0.339; 0.581] against 0.403, gain +0.065 [0.016; 0.129], 62 pieces. The line is right in 0.571, and we asked for 0.85.
+- **On eBL: not proven.** 0.468 [0.354; 0.597] against 0.403, gain +0.065 [0.016; 0.129], 62 pieces. The line is right in 0.571, and we asked for 0.85.
 - **Repeated:** the published code, run from the two open files, finds the same share of texts and lines as the first count.
 - **Verdict: holds**, for literary pieces in CDLI only.
 - **Weak point:** pieces cut by a computer are cleaner than real ones, and every text here could already be identified by somebody. eBL has 6,285 labelled lines, CDLI 85,328.
@@ -598,7 +598,7 @@ Earlier work: [Simonjetz and others 2024](LITERATURE.md#simonjetz2024reconstruct
 - **Compared:** 21,239 hidden places of 1 to 10 surviving signs on 5,493 tablets. The program sees lines like this one on other tablets and a language model. Rivals: the same model without copies, and the closest copy alone. Restored signs are never used.
 - **Result (held-out):** every hidden sign right in 0.324 [0.316; 0.332]. Without copies 0.255, closest copy 0.221, commonest sign after this neighbour 0.065. Gain +0.069 [0.064; 0.074] over the model and +0.103 [0.098; 0.108] over the closest copy.
 - **Sure answers (stated chance 0.9 or more):** 10.2% of the places, right in **0.968** [0.960; 0.975]. That is +0.033 [0.029; 0.036] more places than without copies. The stated chance is off by 0.008 on average.
-- **Control:** known pieces of the same tablet and near-identical records are never used as copies. With a stricter filter: 0.321 [0.312; 0.329].
+- **Control:** known pieces of the same tablet and near-identical records are never used as copies. With a stricter filter: 0.321 [0.313; 0.329].
 - **Repeated:** the numbers come from the published code and two open files. The first count (21,108 places, 0.322, sure answers 0.966) also knew joins from the eBL website and texts from ORACC. Without them some tablets are divided differently between the halves.
 - **Verdict: holds** for the sure tenth. The other nine tenths need a person.
 - **Weak point:** tested on signs that survive, with their number given. Real losses may be harder. Three quarters of the sure answers are phrases found on five or more tablets; with a single tablet behind the answer 0.922 are right. Editors may have read worn signs with the copies in hand.

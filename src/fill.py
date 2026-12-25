@@ -98,7 +98,7 @@ def check(Q, B):
     real = lambda q: [v for v in q["copy"] if not (v[6] >= TWIN[0] and v[7] >= TWIN[1])]
     closest = [max(real(q), key=lambda v: v[1] + v[2], default=(None,))[0] for q in Q]
     y, again, tab = right(both), right(strict), np.array([q["tab"] for q in Q])
-    rg = np.random.default_rng()
+    rg = np.random.default_rng(3)
     code = np.unique(tab, return_inverse=True)[1]
     code, order = (rg.permutation(code.max() + 1) + 1)[code], rg.permutation(len(Q))
 

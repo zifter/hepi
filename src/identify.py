@@ -179,7 +179,7 @@ def check(B, X):
             place = ("", "") if e is None else (f"{e:g}", int(e <= 2))
             yes = [int(q[k]) for k in ("covered", "known", "right", "ebl", "shuffled")]
             rows.append([q["tab"], c, *yes, *place, a, r if a else "", sure(q["removed"])])
-    rg = np.random.default_rng()
+    rg = np.random.default_rng(3)
     u = np.unique([r[0] for r in rows])
     code = dict(zip(u, rg.permutation(len(u)) + 1))
     head = "group collection line_on_another_tablet text_known program ebl_measure shuffled_signs line_error line_within_2 says_known right_when_known false_when_text_removed"
