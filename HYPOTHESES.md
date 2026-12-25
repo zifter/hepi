@@ -691,7 +691,7 @@ If you test something here, check these first.
 15. **More correct signs is not better search.** Correct triples doubled in [R3](#r3), but search did not improve, probably because rare signs matter most.
 
 <a id="trap-bar"></a>
-16. **A bar read as part of a sign.** In lines with two languages the editors put a lone bar ` | ` between them. Our parser took it for the start of a compound sign such as `|KA×GAR|`, glued the word after it together, and let restored signs in it pass as surviving. It changed the text of 577 of 23,288 pieces. We found it on 2026-12-25 and counted T3 to T7, T13, K1, K2, K3, K6, I1 and G1 again; each says what it was before. The largest shift was in K1, five points. Entries that we cannot run in full are marked "not recounted". *Rule:* after a change in reading the text, everything that stands on it is counted again.
+16. **A bar read as part of a sign.** In lines with two languages the editors put a lone bar ` | ` between them. Our parser took it for the start of a compound sign such as `|KA×GAR|`, glued the word after it together, and let restored signs in it pass as surviving. It changed the text of 736 of 23,288 pieces. We found it on 2026-12-25 and counted T3 to T7, T13, K1, K2, K3, K6, I1 and G1 again; each says what it was before. The largest shift was in K1, five points. Entries that we cannot run in full are marked "not recounted". *Rule:* after a change in reading the text, everything that stands on it is counted again.
 
 ## Data still untouched
 
