@@ -1,0 +1,512 @@
+{
+ "id": "T13",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-25",
+ "status": "runs",
+ "rule_written": "private",
+ "prereg": null,
+ "review": [],
+ "needs": {
+  "tier": 2,
+  "download_gb": 0.153,
+  "memory_gb": 12,
+  "minutes": 40,
+  "files": {
+   "tlhdig/TLHbasisONLINE25_1_ZENODO_Beta_04.zip": "the Hittite texts, TLHdig 0.4 (79 MB): python src/fetch.py text --only tlhdig"
+  }
+ },
+ "full": {
+  "steps": [
+   "src/prepare.py",
+   "src/parse.py",
+   "src/labels.py",
+   "src/edges.py 1 0",
+   "src/blocks.py 1",
+   "src/feats.py dev",
+   "src/hit_read.py",
+   "src/hit_pieces.py",
+   "src/hit_tasks.py",
+   "src/hit_simple.py test",
+   "src/hit_strong.py feats dev",
+   "src/hit_strong.py feats test",
+   "src/hit_strong.py babylonian",
+   "src/hit_strong.py train",
+   "src/hit_strong.py score test",
+   "src/hit_shuffle.py queries",
+   "src/hit_shuffle.py all",
+   "src/hit_table.py"
+  ],
+  "note": {
+   "en": "Two open files: the eBL snapshot (74 MB) and TLHdig (79 MB). A C compiler is needed.",
+   "ru": "Два открытых файла: снимок eBL (74 МБ) и TLHdig (79 МБ). Нужен компилятор C."
+  }
+ },
+ "code": [
+  "src/blocks.py",
+  "src/edges.py",
+  "src/evalr.py",
+  "src/feats.py",
+  "src/grams.py",
+  "src/hit_pieces.py",
+  "src/hit_read.py",
+  "src/hit_shuffle.py",
+  "src/hit_simple.py",
+  "src/hit_strong.py",
+  "src/hit_table.py",
+  "src/hit_tasks.py",
+  "src/labels.py",
+  "src/lines.py",
+  "src/meta.py",
+  "src/parse.py",
+  "src/prepare.py",
+  "src/sw.c"
+ ],
+ "sources": [
+  {
+   "text": "TLHdig 0.4 (Müller, Prechel, Rieken, Schwemer), Zenodo 24373727, CC BY-SA 4.0",
+   "url": "https://zenodo.org/records/24373727"
+  },
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "verdict": "not proven",
+ "evidence": {
+  "en": "Held-out",
+  "ru": "Отложенные данные"
+ },
+ "result": {
+  "en": "top-10 0.385 against 0.303; a control fails by the first rule",
+  "ru": "первые 10: 0.385 против 0.303; по первому правилу контроль не пройден"
+ },
+ "observation": {
+  "en": "The search trained on Babylonian joins sees only places in lists and how rare a run of signs is. It never sees the words.",
+  "ru": "Поиск, обученный на вавилонских стыках, видит только места в списках и редкость цепочек знаков. Самих слов он не видит."
+ },
+ "question": {
+  "en": "Does a search trained on Babylonian joins find joins in another language?",
+  "ru": "Находит ли стыки на другом языке поиск, обученный на вавилонских?"
+ },
+ "hypothesis": {
+  "en": "The search trained on Babylonian joins also beats simple search on Hittite tablets.",
+  "ru": "Поиск, обученный на вавилонских стыках, лучше простого и на хеттских табличках."
+ },
+ "if_true": {
+  "en": "Five to ten more partners in a hundred reach the first ten.",
+  "ru": "В первую десятку попадает на 5–10 напарников из ста больше."
+ },
+ "if_false": {
+  "en": "It finds as many as simple search, or fewer.",
+  "ru": "Он находит столько же, сколько простой поиск, или меньше."
+ },
+ "h0": {
+  "en": "No difference between the trained search and simple search.",
+  "ru": "Разницы между обученным и простым поиском нет."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The edition gives the answer away: joined pieces were edited together.",
+    "ru": "Ответ выдаёт издание: склеенные куски издавали вместе."
+   },
+   "how": {
+    "en": "Whole tablets of the same corpus, cut by the computer to the same sizes.",
+    "ru": "Целые таблички того же корпуса, разрезанные программой на куски тех же размеров."
+   },
+   "metric": "cuts"
+  },
+  {
+   "what": {
+    "en": "The set of signs is enough, their order adds nothing.",
+    "ru": "Хватает набора знаков, порядок ничего не даёт."
+   },
+   "how": {
+    "en": "Signs shuffled, everything counted again.",
+    "ru": "Знаки перемешаны, всё посчитано заново."
+   },
+   "metric": "only_queries"
+  },
+  {
+   "what": {
+    "en": "Chance.",
+    "ru": "Случай."
+   },
+   "how": {
+    "en": "The partner of another tablet.",
+    "ru": "Напарник другой таблички."
+   },
+   "metric": "foreign"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "748 queries from 283 joined tablets among 21,141 Hittite pieces, and as many artificial cuts. Signs in [ ] and lines that run over two pieces are not used.",
+   "ru": "748 запросов с 283 склеенных табличек среди 21 141 хеттского куска и столько же искусственных разрезов. Знаки в [ ] и строки, идущие через два куска, не используются."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain",
+  "smallest_effect": 0.05,
+  "variants": null,
+  "power": {
+   "en": "Worked out on the tuning part: 283 tablets show a gain of 0.047 in four cases out of five.",
+   "ru": "Посчитано на части для настройки: на 283 табличках прибавка 0.047 видна в четырёх случаях из пяти."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain_triples",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain",
+    "bound": "value",
+    "op": ">=",
+    "value": 0.05
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": [
+   {
+    "metric": "foreign",
+    "bound": "value",
+    "op": "<=",
+    "value": 0.02
+   },
+   {
+    "metric": "only_queries",
+    "bound": "value",
+    "op": "<=",
+    "value": 0.1
+   },
+   {
+    "metric": "cuts",
+    "bound": "value",
+    "op": "<",
+    "value": 0.1
+   }
+  ]
+ },
+ "second_rule": {
+  "note": {
+   "en": "Written after the first numbers, before this control was counted on these tablets. In the first control only the queries were shuffled, so shuffled texts recognised each other among whole ones: they filled 45% of the first tens instead of 3.5%. Here every piece is shuffled. The limit stays at 0.10.",
+   "ru": "Записано после первых цифр, но до счёта этого контроля на этих табличках. В первом контроле перемешаны были только запросы, и на фоне целых текстов они узнавали друг друга: занимали 45% мест в первых десятках вместо 3.5%. Здесь перемешан каждый кусок. Порог прежний, 0.10."
+  },
+  "success": [
+   {
+    "metric": "gain_triples",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain",
+    "bound": "value",
+    "op": ">=",
+    "value": 0.05
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": [
+   {
+    "metric": "foreign",
+    "bound": "value",
+    "op": "<=",
+    "value": 0.02
+   },
+   {
+    "metric": "all_shuffled",
+    "bound": "value",
+    "op": "<=",
+    "value": 0.1
+   },
+   {
+    "metric": "cuts",
+    "bound": "value",
+    "op": "<",
+    "value": 0.1
+   }
+  ],
+  "verdict": "holds"
+ },
+ "metrics": {
+  "gain": {
+   "label": {
+    "en": "Gain of the Babylonian model over simple search, first 10",
+    "ru": "Прирост вавилонской модели к простому поиску, первые 10"
+   },
+   "value": 0.082,
+   "low": 0.046,
+   "high": 0.116,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "top_gain",
+    "column": "babylonian",
+    "over": "simple",
+    "top": 10,
+    "where": {
+     "set": "join"
+    }
+   }
+  },
+  "gain_triples": {
+   "label": {
+    "en": "The same gain over shared triples of signs",
+    "ru": "Тот же прирост к поиску по общим тройкам знаков"
+   },
+   "value": 0.105,
+   "low": 0.067,
+   "high": 0.142,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "top_gain",
+    "column": "babylonian",
+    "over": "triples",
+    "top": 10,
+    "where": {
+     "set": "join"
+    }
+   }
+  },
+  "babylonian": {
+   "label": {
+    "en": "Trained on Babylonian joins, first 10",
+    "ru": "Обучен на вавилонских стыках, первые 10"
+   },
+   "value": 0.385,
+   "low": 0.334,
+   "high": 0.434,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "top",
+    "column": "babylonian",
+    "top": 10,
+    "where": {
+     "set": "join"
+    }
+   }
+  },
+  "simple": {
+   "label": {
+    "en": "Simple search, first 10",
+    "ru": "Простой поиск, первые 10"
+   },
+   "value": 0.303,
+   "low": 0.257,
+   "high": 0.35,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "top",
+    "column": "simple",
+    "top": 10,
+    "where": {
+     "set": "join"
+    }
+   }
+  },
+  "hittite": {
+   "label": {
+    "en": "Trained on Hittite joins, first 10",
+    "ru": "Обучен на хеттских стыках, первые 10"
+   },
+   "value": 0.384,
+   "low": 0.332,
+   "high": 0.434,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "top",
+    "column": "hittite",
+    "top": 10,
+    "where": {
+     "set": "join"
+    }
+   }
+  },
+  "gain_hittite": {
+   "label": {
+    "en": "Gain from learning on Hittite instead",
+    "ru": "Прирост, если учить на хеттских"
+   },
+   "value": -0.001,
+   "low": -0.028,
+   "high": 0.028,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "top_gain",
+    "column": "hittite",
+    "over": "babylonian",
+    "top": 10,
+    "where": {
+     "set": "join"
+    }
+   }
+  },
+  "only_queries": {
+   "label": {
+    "en": "First control: signs of the queries shuffled, first 10",
+    "ru": "Первый контроль: перемешаны знаки запросов, первые 10"
+   },
+   "value": 0.171,
+   "low": 0.133,
+   "high": 0.211,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "top",
+    "column": "only_queries",
+    "top": 10,
+    "where": {
+     "set": "join"
+    }
+   }
+  },
+  "all_shuffled": {
+   "label": {
+    "en": "Second control: signs of all pieces shuffled, first 10",
+    "ru": "Второй контроль: перемешаны знаки всех кусков, первые 10"
+   },
+   "value": 0.068,
+   "low": 0.045,
+   "high": 0.094,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "top",
+    "column": "all_shuffled",
+    "top": 10,
+    "where": {
+     "set": "join"
+    }
+   }
+  },
+  "foreign": {
+   "label": {
+    "en": "Partner of another tablet, first 10",
+    "ru": "Напарник другой таблички, первые 10"
+   },
+   "value": 0.002,
+   "low": 0.0,
+   "high": 0.006,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "mean",
+    "column": "foreign",
+    "where": {
+     "set": "join"
+    }
+   }
+  },
+  "cuts": {
+   "label": {
+    "en": "Real joins minus artificial cuts, first 10",
+    "ru": "Настоящие стыки минус искусственные разрезы, первые 10"
+   },
+   "value": 0.065,
+   "low": 0.0,
+   "high": 0.128,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "top",
+    "column": "babylonian",
+    "top": 10,
+    "where": {
+     "set": "join"
+    },
+    "against": {
+     "set": "cut"
+    }
+   }
+  }
+ },
+ "rule_note": {
+  "en": "Both rules were written in private notes: from outside this cannot be checked. The first was written before counting and still decides the verdict.",
+  "ru": "Оба правила записаны в личных заметках: снаружи это не проверить. Первое записано до счёта, и вывод карточки по-прежнему даёт оно."
+ },
+ "conclusion": {
+  "en": "The gain is there, but the control failed as it was first written, so this counts as an exploration. Learning on Hittite joins instead gives the same result.",
+  "ru": "Прибавка есть, но контроль в первоначальном виде не пройден, поэтому это только разведка. Обучение на хеттских стыках даёт то же самое."
+ },
+ "weak": {
+  "en": "These pieces were edited after they had been joined. A cut tablet has the same leak, so the comparison with cuts cannot rule it out. Only 15 tablets were edited in pieces before the join.",
+  "ru": "Эти куски издавали уже после склейки. У разрезанной таблички та же утечка, поэтому сравнение с разрезами её не исключает. По частям до склейки изданы только 15 табличек."
+ },
+ "learned": {
+  "en": "A control can be built badly too: shuffled texts stand out among whole ones and find each other.",
+  "ru": "Плохо устроенным может быть и контроль: перемешанные тексты выделяются среди целых и находят друг друга."
+ },
+ "look": {
+  "en": "The same gain, and two answers: \"not proven\" by the first rule, \"holds\" by the second.",
+  "ru": "Та же прибавка и два ответа: «не доказано» по первому правилу и «подтверждено» по второму."
+ },
+ "picture": {
+  "type": "curve",
+  "per": "group",
+  "where": {
+   "set": "join"
+  },
+  "limit": 100,
+  "columns": {
+   "babylonian": {
+    "en": "Babylonian model",
+    "ru": "вавилонская модель"
+   },
+   "simple": {
+    "en": "simple search",
+    "ru": "простой поиск"
+   },
+   "only_queries": {
+    "en": "queries shuffled",
+    "ru": "перемешаны запросы"
+   },
+   "all_shuffled": {
+    "en": "all shuffled",
+    "ru": "перемешано всё"
+   }
+  }
+ }
+}

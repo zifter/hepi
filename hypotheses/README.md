@@ -8,7 +8,7 @@ One folder for each question. The card is the single source for the web page, fo
 | `<ID>/data.csv` | one row per query or pair, without numbers of fragments. The numbers of the card are counted from it |
 | `<ID>/checks/<date>-<account>.json` | one file for each time somebody counted it again. Never edited, never deleted |
 
-The tables come from the eBL data and are published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+The tables come from the eBL data and are published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The tables of T13 and K6 come from TLHdig (G. Müller, D. Prechel, E. Rieken, D. Schwemer) and are published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Check one
 
@@ -38,6 +38,8 @@ python verify.py --stale         # what is due for another look, and why
 
 A condition is data, not code: `{"metric": "gain", "bound": "ci_low", "op": ">", "value": 0}`. The bound is `value`, `ci_low` or `ci_high`; the comparison is `>`, `>=`, `<` or `<=`. A number that was not measured meets no condition.
 
+If a rule had to be changed after a result, the old one stays in `rule` and decides the verdict. The new one goes into `second_rule`, with a note that says when it was written, and its verdict is shown separately.
+
 ## Measures
 
 `compute` says how a number comes out of the table. Intervals: 2000 resamples of whole groups (column `group`), or `"interval": "exact"` for independent yes-or-no answers.
@@ -54,6 +56,6 @@ A condition is data, not code: `{"metric": "gain", "bound": "ci_low", "op": ">",
 | `above` | share of rows above `limit` | `column`, `limit` |
 | `is` | share of rows with one of `words` | `column`, `words` |
 
-`where` keeps only some rows. Several columns in a list are averaged. A number without `compute` is quoted from our notes and marked so.
+`where` keeps only some rows. `"per": "group"` averages inside each tablet first, so that every tablet counts once; `against` then subtracts other rows of the same tablet. Several columns in a list are averaged. A number without `compute` is quoted from our notes and marked so.
 `tolerance` is the allowed difference at the ends of an interval (0.015 if not given: resampling is random). `varies` is the allowed difference of a number in a full run, for tests that train a network. It is never used for a saved table.
 `from_table` marks numbers that were first counted for the card and are not in HYPOTHESES.md.

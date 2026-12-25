@@ -71,7 +71,7 @@ All five are open to everyone.
 
 | Track | Question | Status |
 | --- | --- | --- |
-| 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 45 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
+| 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 47 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
 | 2. Identify a fragment | Which composition is it, and which part of it? | **Open, first test done.** Works on literary pieces from CDLI, not proven on eBL: [I1](HYPOTHESES.md#i1) |
 | 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open, first test done.** Copies help, and one gap in ten is filled reliably: [G1](HYPOTHESES.md#g1) |
 | 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open** |
@@ -105,7 +105,7 @@ python verify.py H1          # recount the numbers of H1 and apply its rule, sec
 python verify.py --stale     # what is due for another look, and why
 ```
 
-Ten entries run from the open data ([T3](HYPOTHESES.md#t3) to [T7](HYPOTHESES.md#t7), [K1](HYPOTHESES.md#k1) to [K3](HYPOTHESES.md#k3), [G1](HYPOTHESES.md#g1), [I1](HYPOTHESES.md#i1)), 29 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
+Twelve entries run from the open data ([T3](HYPOTHESES.md#t3) to [T7](HYPOTHESES.md#t7), [T13](HYPOTHESES.md#t13), [K1](HYPOTHESES.md#k1) to [K3](HYPOTHESES.md#k3), [K6](HYPOTHESES.md#k6), [G1](HYPOTHESES.md#g1), [I1](HYPOTHESES.md#i1)), 29 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
 
 ## Open questions
 

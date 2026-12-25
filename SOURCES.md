@@ -9,7 +9,7 @@ What the data is, who made it, what you may do with it, and how much you must do
 | Tier | Download | Needed for | Command |
 | --- | --- | --- | --- |
 | 1 **start** | 74 MB | all text work: T1 to T10, K1 to K3, most open questions | `fetch.py` |
-| 2 **text** | about 2.3 GB | more texts, and checking whether a pair is already known: P1, T11, T12 | `fetch.py text` |
+| 2 **text** | about 2.4 GB | more texts (G1, I1), Hittite tablets (T13, K6), and checking whether a pair is already known: P1, T11, T12 | `fetch.py text` |
 | 3 **photos** | about 14 GB | reading signs from photos: R1 to R8 | `fetch.py photos` |
 | 4 **3d** | 0.04 to 35 GB per item, more than 340 GB in all | wedges, relief, breaks: H6, H7, C4, S2, S3 | `fetch.py 3d --only ...` or `--parts ...` |
 
@@ -35,6 +35,7 @@ Two later collections were used for R1, T5 to T12 and P2: the signs of 40,259 fr
 | `cdli` [catalogue and texts](https://github.com/cdli-gh/data), last update August 2022 | Cuneiform Digital Library Initiative | 242 MB | No licence file in the repository. The [CDLI terms](https://cdli.earth/terms-of-use) allow copying and reuse of texts "according to common and fair academic practice" and ask for a mention of CDLI. They do not mention the catalogue. Images: non-commercial only | sha256 from Git LFS |
 | `oracc` [project archives](https://oracc.museum.upenn.edu/) | the authors of each ORACC project | 1.8 GB, 144 projects | **Not verified page by page.** The default is reported to be CC BY-SA 3.0; single projects differ. Check the project you use. On 2026-12-25 some programs refused the certificate of the site | none given |
 | `cuneiml` [Zenodo 10806319](https://zenodo.org/records/10806319), v1.2 | D. Chen, A. Agarwal, T. Berg-Kirkpatrick, J. Myerston | 205 MB | CC BY 4.0 | md5 `fb11e8d06d9f03030f4b19def7621034` |
+| `tlhdig` *Thesaurus Linguarum Hethaeorum digitalis (TLHdig) Beta Version 0.4*, [Zenodo 24373727](https://zenodo.org/records/24373727), used in T13 and K6 | G. Müller, D. Prechel, E. Rieken, D. Schwemer | 79 MB | **The two sources disagree:** the record says CC BY 4.0, the website CC BY-SA 4.0. We follow the stricter one: credit the authors, same licence for derived data | md5 `a31a1ac9808ac77432466a910ed85969` |
 | `evacun` [Zenodo 17220688](https://zenodo.org/records/17220688), v0.1 | A. Anderson | 15 MB | CC0 | md5 per file, in the record |
 
 ## Tier 3: photos

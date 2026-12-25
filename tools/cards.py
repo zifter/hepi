@@ -237,6 +237,12 @@ def problems(i, c, log=None, root=ROOT, text=None):
                     out.append(f"rule: bad condition in {part}")
                 elif not isinstance(r["value"], (int, float)) or isinstance(r["value"], bool):
                     out.append(f"rule: {part} must compare with a number")
+        s = c.get("second_rule")
+        if s:  # a rule changed after a result is shown beside the first one, it never replaces it
+            if not pair(s.get("note")) or any(r["metric"] not in m or r["bound"] not in BOUNDS or r["op"] not in OPS for k in ("success", "controls", "failure") for r in s[k]):
+                out.append("second_rule needs a note and conditions like those of the rule")
+            elif s["verdict"] != verdict(dict(c, rule=s)):
+                out.append(f"the second rule gives '{verdict(dict(c, rule=s))}', not '{s['verdict']}'")
         if not c["rule"]["success"] or not c["rule"]["failure"]:
             out.append("rule: say what counts as success and what counts as failure")
         if out:

@@ -5,6 +5,7 @@ Usage: build_site.py          write them
        build_site.py --check  exit code 1 if they are out of date"""
 
 import csv, json, sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,10 +29,15 @@ def two(x):
     return [x["en"], x["ru"]]
 
 
+def place(r, c):
+    """An empty cell means that the right piece was not found."""
+    return float(r[c] or "inf")
+
+
 def ten(R, cols):
     """Eight queries spread over the table: where the right piece stands in each list (0 = below the first ten)."""
     pick = [R[(k * len(R)) // 8 + len(R) // 16] for k in range(8)]
-    return [[(int(float(r[c])) if float(r[c]) <= 10 else 0) for c in cols] for r in pick]
+    return [[(int(place(r, c)) if place(r, c) <= 10 else 0) for c in cols] for r in pick]
 
 
 def picture(i, card):
@@ -48,12 +54,14 @@ def picture(i, card):
         return out
     R = [r for r in rows(i, p.get("file", "data.csv")) if all(r[k] == v for k, v in (p.get("where") or {}).items())]
     if p["type"] in ("curve", "ranks"):
+        size = Counter(r["group"] for r in R) if p.get("per") == "group" else {}  # every group counts once
+        W = [1 / size[r["group"]] if size else 1 for r in R]
         cols = list(p["columns"])
         x = [n for n in FIRST if n <= p.get("limit", 1000)]
         out.update(
             names=[two(v) for v in p["columns"].values()],
             x=x,
-            y=[[round(sum(float(r[c]) <= n for r in R) / len(R), 3) for n in x] for c in cols],
+            y=[[round(sum(w * (place(r, c) <= n) for r, w in zip(R, W)) / sum(W), 3) for n in x] for c in cols],
             ten=ten(R, cols[:2]),
             n=len(R),
             type="curve",
@@ -148,6 +156,9 @@ def one(i, c):
         d[k] = two(c[k])
     for k in ("data", "unit", "power"):
         d[k] = two(c["plan"][k])
+    if c.get("second_rule"):
+        s = c["second_rule"]
+        d["second"] = dict(note=two(s["note"]), verdict=s["verdict"], rule={k: [cond(r) for r in s[k]] for k in ("success", "controls", "failure")})
     if c.get("verdict_differs"):
         d["differs"] = two(c["verdict_differs"])
     return d

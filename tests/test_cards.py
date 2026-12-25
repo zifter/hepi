@@ -56,6 +56,12 @@ class Rules(unittest.TestCase):
         self.assertEqual(C.all_problems(), [])
         self.assertEqual(build_site.old(build_site.pages()), [])
 
+    def test_a_second_rule_does_not_replace_the_first(self):
+        c = card("T13")
+        self.assertEqual((C.verdict(c), C.problems("T13", c)), ("not proven", []))
+        c["second_rule"]["verdict"] = "fails"
+        self.assertTrue(any("second rule gives 'holds'" in x for x in C.problems("T13", c)))
+
     def test_level(self):
         c = card()
         self.assertEqual(C.level(c, [])[0], "exploratory")
@@ -143,6 +149,15 @@ class Counting(unittest.TestCase):
         lo, hi = self.count(t, kind="above", column="a", limit=100, interval="exact")[1:]
         self.assertEqual(lo, 0)
         self.assertAlmostEqual(hi, 1 - 0.025 ** (1 / 4), 6)  # nothing seen in 4 does not mean nothing there
+
+    def test_every_group_counts_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "t.csv"
+            p.write_text("group,set,rank\n1,join,1\n1,join,1\n1,join,1\n2,join,99\n2,join,\n1,cut,99\n2,cut,99\n")
+            s = dict(kind="top", column="rank", top=10, where={"set": "join"})
+            self.assertAlmostEqual(verify.count(s, p)[0], 0.6)
+            self.assertAlmostEqual(verify.count(s | {"per": "group"}, p)[0], 0.5)
+            self.assertAlmostEqual(verify.count(s | {"per": "group", "against": {"set": "cut"}}, p)[0], 0.5)
 
     def test_every_table_gives_the_published_numbers(self):
         for i, c in C.load().items():

@@ -114,6 +114,15 @@ def count(spec, path):
         x = np.isin(np.array(t[spec["column"]], object), spec["words"]).astype(float)
     else:
         raise ValueError(f"unknown measure {kind}")
+    if spec.get("per") == "group":  # every group counts once, however many rows it has
+        def means(rows):
+            rows = rows & np.isfinite(x)
+            return {g: x[rows & (group == g)].mean() for g in np.unique(group[rows])}
+        m = means(keep)
+        if "against" in spec:  # other rows of the same groups
+            o = means(np.all([np.array(t[k], object) == v for k, v in spec["against"].items()], 0))
+            m = {g: v - o[g] for g, v in m.items() if g in o}
+        x, group, keep = np.array(list(m.values())), np.array(list(m)), np.ones(len(m), bool)
     keep &= np.isfinite(x)
     x, group = x[keep], group[keep]
     if kind == "median":
@@ -229,6 +238,10 @@ def report(i, card, r, full):
         if card["rule"][part]:
             L += [f"  {name}:"] + ["    " + rule_text(c, card, r["known"]) for c in card["rule"][part]]
     L.append(f"  Verdict by the rule: {r['verdict']}. Written: {card['verdict']}." + (f" {card['verdict_differs']['en']}" if card.get("verdict_differs") else ""))
+    if card.get("second_rule"):
+        s = card["second_rule"]
+        L += ["", f"  A second rule. {s['note']['en']}"] + ["    " + rule_text(c, card, r["known"]) for part in ("success", "controls", "failure") for c in s[part]]
+        L += [f"  Verdict by the second rule: {C.verdict(dict(card, rule=s), r['known'])}. It does not replace the first.", ""]
     L.append(f"  Evidence: {C.level(card, C.checks(i))[0]}. {STATUS_NOTE(card, full)}")
     L.append(f"  RESULT: {SAY[r['result']]}")
     return "\n".join(L)

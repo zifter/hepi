@@ -4,7 +4,7 @@ A catalogue of every question this project has tested, including the ones that f
 
 A cuneiform tablet often survives as several pieces with different museum numbers. We look for pieces of **the same tablet** (a *join*) among tens of thousands of fragments. **We have not proven a single new join.** Pairs our search found that turned out to be real were already known to scholars.
 
-**Counts:** 47 entries: 11 holds, 16 fails, 14 not proven, 6 closed.
+**Counts:** 49 entries: 11 holds, 18 fails, 14 not proven, 6 closed.
 
 ## What works best
 
@@ -47,7 +47,8 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [T9](#t9) | Does a whole-database search find new joins? | Fresh check | 3 confirmed, all already known | not proven |
 | [T10](#t10) | Is any of four other ways to pick pairs better? | Fresh check | 1 confirmed of 159, already known | fails |
 | [T11](#t11) | Do newly published fragments join older ones? | Case work | 17 pairs passed, 0 joins | closed |
-| [T12](#t12) | Do newly published fragments join each other? | Case work | no proven join; third batch unfinished | not proven |
+| [T12](#t12) | Do newly published fragments join each other? | Case work | 619 pairs in three lists, 0 confirmed joins | fails |
+| [T13](#t13) | Does a search trained on Babylonian joins find joins in another language? | Held-out | top-10 0.385 against 0.303; a control fails by the first rule | not proven |
 | [R1](#r1) | Can we search with automatic sign readings from photos? | Tuning | top-10 0.146, wrong reading 0.009 | holds |
 | [R2](#r2) | Does training on automatic readings help? | Tuning | +0.021 [−0.011; 0.054] | fails |
 | [R3](#r3) | Does a more accurate reading improve search? | Fresh check | +0.005 [−0.052; 0.064] | fails |
@@ -77,6 +78,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [K3](#k3) | Can "the lines continue each other" be automated? | Tuning | soft rule keeps 42% of touching joins, strict rule 9.5% | fails |
 | [K4](#k4) | Do our tools agree with scholars' "not a join"? | Tuning | 0.651, piece size alone 0.650 | not proven |
 | [K5](#k5) | Does a full dossier separate joins from hard copies? | Case work | handwriting found 2 of 4 joins | not proven |
+| [K6](#k6) | Join, or another piece of the same composition? | Tuning | 0.717 right, a coin toss is 0.5, we needed 0.80 | fails |
 | [P1](#p1) | Are foreign museum numbers on photos unrecorded joins? | Case work | 62 numbers, no new join | closed |
 | [P2](#p2) | Does a scholar's "possibly a join" predict one? | Tuning | 69 of 249 are joined today | not proven |
 | [P3](#p3) | Four promising pairs | Case work | all four rejected | closed |
@@ -207,12 +209,25 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 <a id="t12"></a>
 ### T12. Do newly published fragments join each other?
 
-- **Compared:** the same 15,635 fragments among themselves. The second batch had 158 pairs. A third batch of 386 was approved.
-- **Result (case work):** no proven join. The first batch gave 4 candidates (counted in [P4](#p4)), the second gave none ready for a dossier.
+- **Compared:** the same 15,635 fragments among themselves, in three lists of 60, 158 and 407 pairs. In the third, six pairs could not be counted because a record was not available, and 93 were read by eye.
+- **Result (case work):** 0 confirmed joins in 619 pairs, at most 0.006 at the upper end. One pair of the third list reached the photos and was rejected there. Four candidates of the first list are counted in [P4](#p4).
 - **Control:** 7 of 12 known new–new joins reached the top 10. For 596 older pieces in the same format: 78% [73; 82].
-- **Verdict: not proven, still open.** Work on the third batch has no final result yet.
-- **Weak point:** the control is almost all from Kuyunjik (Nineveh), while the third batch is mostly archival documents from elsewhere. The first-batch numbers were not recounted independently.
+- **Verdict: fails.** **Verdict changed on 2026-12-25**, was "not proven", when the third list was finished. The rule asks whether at least 2 pairs in 100 are joins. This speaks about the lists, not about the fragments.
+- **Weak point:** the soft rule that chose literary pairs for reading loses about 40% of touching joins, and nobody has measured it on archival documents. The control is almost all from Kuyunjik (Nineveh), the third list mostly is not. The first-batch numbers were not recounted independently.
 - **Code:** not published.
+
+<a id="t13"></a>
+### T13. Does a search trained on Babylonian joins find joins in another language?
+
+- **Compared:** 748 queries from 283 joined Hittite tablets among 21,141 pieces (TLHdig 0.4). The search of [T7](#t7) sees places in lists and how rare a run of signs is, never the words. Signs in `[ ]` and lines that run over two pieces were left out. The rule was written before counting, in private notes.
+- **Result (held-out), top-10, every tablet counted once:** trained on Babylonian joins 0.385 [0.334; 0.434], simple search 0.303 [0.257; 0.350], shared triples @triples@. Gain +0.082 [0.046; 0.116] over simple search, +0.105 [0.067; 0.142] over triples. Trained on Hittite joins: 0.384 [0.332; 0.434], no better (−0.001 [−0.028; 0.028]).
+- **Control that failed:** with the signs of the queries shuffled, the search should stay below 0.10. It reached 0.171 [0.133; 0.211].
+- **The same control, corrected:** only the queries had been shuffled, and among whole texts they found each other. With every piece shuffled: 0.068 [0.045; 0.094], under the same limit. This version was written after the first numbers and before this count.
+- **Other controls:** partner of another tablet 0.002 [0.000; 0.006]. Real joins minus whole tablets cut by the computer: +0.065 [0.000; 0.128].
+- **Verdict by the first rule: not proven.** By the corrected rule, which does not replace the first: holds. Exploratory either way.
+- **Weak point:** the pieces were edited after they had been joined. A cut tablet has the same leak, so the cuts cannot rule it out. Only 15 tablets were edited in pieces before the join.
+- **Not used:** 257 more joined tablets are set aside for one later test.
+- **Code:** `python verify.py T13 --full`, from two open files. The first count, with joins that we cannot pass on in the training set, gave 0.387 against 0.303, and 0.167 for the failed control.
 
 ## Reading from photos
 
@@ -522,6 +537,18 @@ A reed stylus can leave fine grooves on one face of a wedge ([Fiorillo and Surdi
 - **Verdict: not proven.** The test was not blind: the answers were visible in the notes.
 - **Weak point:** eight pairs. Our two write-ups of the handwriting part do not agree.
 - **Code:** not published.
+
+<a id="k6"></a>
+### K6. Join, or another piece of the same composition?
+
+- **Compared:** each joined Hittite piece against all pieces of other tablets with the same CTH number, the number of the composition. 1,192 queries, 435 tablets, 217 compositions. Measure: how often the join stands above the rival; 0.5 is a coin toss.
+- **Result (tuning, folds that never split a composition):** the best of eight variants reaches 0.717 [0.694; 0.739]; we needed 0.80. The search from [T13](#t13) has 0.662 [0.638; 0.683], so training on exactly this question adds +0.055 [0.038; 0.072].
+- **Where it fails:** rivals that repeat the text 0.415 [0.374; 0.455], rivals without shared text 0.726 [0.704; 0.749]. Only about 5% of the rivals repeat the text. A rule that simply punishes shared text gets 0.472 [0.449; 0.498] over all.
+- **Controls:** size of the piece alone 0.520 [0.499; 0.541]; trained on shuffled answers 0.511 [0.488; 0.533]; the gain among rivals of the same size +0.051 [0.030; 0.071], among pieces of glued tablets +0.038 [0.019; 0.056].
+- **Verdict: fails.** The test part was not used: 0.80 is too far away.
+- **Weak point:** the variant was chosen on these same tablets; three more were trained only to see which signal helps. The data hold no handwriting and no find-spots.
+- **Code:** `python verify.py K6 --full`, from two open files. The first count gave 0.717 [0.695; 0.738] against 0.663.
+
 
 ## Checked pairs
 

@@ -3,15 +3,15 @@
  "track": "joins",
  "author": "zifter",
  "first_done": "2026-12-24",
- "status": "not portable yet",
- "verdict": "not proven",
+ "status": "partial",
+ "verdict": "fails",
  "evidence": {
   "en": "Case work",
   "ru": "Разбор вручную"
  },
  "result": {
-  "en": "no proven join; third batch unfinished",
-  "ru": "доказанных стыков нет, третья порция не закончена"
+  "en": "619 pairs in three lists, 0 confirmed joins",
+  "ru": "619 пар в трёх списках, подтверждённых стыков 0"
  },
  "observation": {
   "en": "New fragments often come from one museum box, so pieces of one tablet may have been published together.",
@@ -56,8 +56,8 @@
  ],
  "plan": {
   "data": {
-   "en": "15,635 new fragments among themselves; three lists of pairs.",
-   "ru": "15 635 новых обломков между собой; три списка пар."
+   "en": "15,635 new fragments among themselves; three lists of 60, 158 and 407 pairs. Six records of the third could not be opened, 93 of its pairs were read by eye.",
+   "ru": "15 635 новых обломков между собой; три списка по 60, 158 и 407 пар. Шесть записей третьего недоступны, 93 его пары прочитаны глазами."
   },
   "unit": {
    "en": "tablet",
@@ -102,13 +102,19 @@
  "metrics": {
   "proven": {
    "label": {
-    "en": "Proven joins",
-    "ru": "Доказанные стыки"
+    "en": "Pairs confirmed as joins",
+    "ru": "Пары, подтверждённые как стыки"
    },
-   "value": 0,
-   "low": null,
-   "high": null,
-   "shown": "no proven join"
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.006,
+   "shown": "0 confirmed",
+   "compute": {
+    "file": "pairs.csv",
+    "kind": "mean",
+    "column": "confirmed_join",
+    "interval": "exact"
+   }
   },
   "known_found": {
    "label": {
@@ -128,24 +134,24 @@
   }
  },
  "rule_note": {
-  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked.",
-  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить."
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked. The third list was finished on 2026-12-25, and the rule stayed the same.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. Третий список закончен 2026-12-25, правило то же."
  },
  "conclusion": {
-  "en": "No join is proven, and the third list is not finished.",
-  "ru": "Ни один стык не доказан, третий список не закончен."
+  "en": "The lists hold few joins or none: fewer than 1 pair in 100 at the upper end. This speaks about the lists, not about the fragments. The search missed 5 of 12 known joins, so others may exist.",
+  "ru": "В списках стыков мало или нет совсем: по верхней границе меньше 1 пары из 100. Это сказано о списках, а не об обломках. Из 12 известных стыков поиск пропустил 5, так что другие могут существовать."
  },
  "weak": {
-  "en": "The control is almost all from Nineveh, the third list mostly is not.",
-  "ru": "Контроль почти весь из Ниневии, а третий список в основном нет."
+  "en": "The soft rule that chose pairs of literary texts for reading loses about 40% of touching joins. For archival documents nobody has measured it. A pair without a confirmed join is not proven to be wrong: candidates from the first list are still open (P4).",
+  "ru": "Мягкое правило, по которому литературные пары отбирались для чтения, теряет около 40% касающихся стыков. На архивных документах его точность неизвестна. Неподтверждённая пара ещё не опровергнута: кандидаты из первого списка открыты (P4)."
  },
  "learned": {
-  "en": "With twelve known joins we cannot say well how much the search misses.",
-  "ru": "По двенадцати известным стыкам трудно сказать, сколько поиск пропускает."
+  "en": "The score finds the same text, not the same tablet. We stop here; the other 1,100 pairs have lower scores.",
+  "ru": "Балл находит тот же текст, а не ту же табличку. На этом остановились: у остальных 1100 пар балл ниже."
  },
  "look": {
-  "en": "Nothing to run here yet: the numbers are quoted from our notes.",
-  "ru": "Запускать здесь пока нечего: числа взяты из наших записей."
+  "en": "0 of 619 and 7 of 12, and \"fails\" from the rule. The table holds only our outcome for each pair.",
+  "ru": "0 из 619 и 7 из 12, по правилу «не подтверждено». В таблице только наш итог по каждой паре."
  },
  "needs": {
   "tier": 2,
