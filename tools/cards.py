@@ -347,7 +347,7 @@ def page_problems(c, text):
             out.append(f"page: {where}: English and Russian give different numbers: {sorted(a ^ b)}")
     x = m[c["plan"]["measure"]]
     v = x["value"]
-    parts = [int(a) / int(b) for a, b in re.findall(r"(\d+) of (?:the )?([1-9]\d*)", p["result"]["en"])]
+    parts = [int(a) / int(b) for a, b in re.findall(r"(\d+) (?:[a-z]+ )?of (?:the )?([1-9]\d*)", p["result"]["en"])]
     if v and not any(abs(v - q) < 0.006 for q in parts) and not in_log(x, p["result"]["en"]) and not any(same(x, v) for x in figures(p["result"]["en"] + " " + p["answer"]["en"])):
         out.append("page: result does not give the deciding number")
     return out
