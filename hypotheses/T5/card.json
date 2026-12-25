@@ -3,7 +3,7 @@
  "track": "joins",
  "author": "zifter",
  "first_done": "2026-12-23",
- "status": "partial",
+ "status": "runs",
  "verdict": "not proven",
  "evidence": {
   "en": "Tuning, then held-out side number",
@@ -106,8 +106,8 @@
     "ru": "Прирост на данных настройки, первые 10"
    },
    "value": 0.05,
-   "low": 0.018,
-   "high": 0.083,
+   "low": 0.019,
+   "high": 0.082,
    "compute": {
     "file": "data.csv",
     "kind": "top_gain",
@@ -129,9 +129,9 @@
     "en": "Gain, new queries only",
     "ru": "Прирост только на новых запросах"
    },
-   "value": 0.021,
+   "value": 0.019,
    "low": -0.009,
-   "high": 0.056,
+   "high": 0.05,
    "compute": {
     "file": "data.csv",
     "kind": "top_gain",
@@ -190,18 +190,42 @@
  },
  "needs": {
   "tier": 1,
-  "download_gb": 0,
-  "memory_gb": 1
+  "download_gb": 0.074,
+  "memory_gb": 8,
+  "minutes": 15
  },
  "full": {
-  "steps": [],
+  "steps": [
+   "src/prepare.py",
+   "src/parse.py",
+   "src/labels.py",
+   "src/edges.py 1 0",
+   "src/blocks.py 1",
+   "src/feats.py dev",
+   "src/final.py half",
+   "src/final.py train",
+   "src/feats.py test",
+   "src/final.py heldout",
+   "src/reciprocal.py"
+  ],
   "note": {
-   "en": "The held-out part comes out of the full run of T7. The tuning part needs an older script that is not published.",
-   "ru": "Отложенная часть получается при полном прогоне T7. Для части на данных настройки нужен старый скрипт, он не выложен."
+   "en": "The same run as T7 and one more step of a minute. A C compiler is needed.",
+   "ru": "Тот же прогон, что в T7, и ещё один шаг на минуту. Нужен компилятор C."
   }
  },
  "code": [
-  "src/final.py"
+  "src/prepare.py",
+  "src/parse.py",
+  "src/labels.py",
+  "src/edges.py",
+  "src/blocks.py",
+  "src/feats.py",
+  "src/strict.py",
+  "src/evalr.py",
+  "src/final.py",
+  "src/combine.py",
+  "src/retrieve.py",
+  "src/reciprocal.py"
  ],
  "sources": [
   {

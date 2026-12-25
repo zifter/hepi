@@ -113,7 +113,7 @@ Track 4 is open as a whole: a fair first test with a simple baseline would be a 
 
 1. **Join or copy?** Find any signal in the text that ranks a join above a copy when the two pieces share no surviving text ([K2](HYPOTHESES.md#k2)). This is the main obstacle.
 2. **"No partner here."** Agents are told that a partner exists. Can one learn to say no, with a threshold checked on tablets it was not chosen on ([T2](HYPOTHESES.md#t2))?
-3. **Do the lines continue each other?** Our strict rule loses about 85% of real joins ([K3](HYPOTHESES.md#k3)). Is there a better one?
+3. **Do the lines continue each other?** Our strict rule loses about 90% of touching joins, a softer one more than half ([K3](HYPOTHESES.md#k3)). Is there a better one?
 4. **A new, clean test set.** Our held-out half is used up. How can one build another from joins that neither the models nor we have seen ([data still untouched](HYPOTHESES.md#data-still-untouched))?
 5. **Repeat our numbers.** An independent rerun of [T7](HYPOTHESES.md#t7) or [T1](HYPOTHESES.md#t1), or a mistake found in them, is as useful as a new idea.
 6. **Real broken edges in 3D** (large download). Precise scans looked promising in a simulation only ([S3](HYPOTHESES.md#s3)).

@@ -3,15 +3,15 @@
  "track": "joins",
  "author": "zifter",
  "first_done": "2026-12-23",
- "status": "partial",
+ "status": "runs",
  "verdict": "fails",
  "evidence": {
   "en": "Tuning",
   "ru": "Данные настройки"
  },
  "result": {
-  "en": "strict rule keeps 12.5% of touching joins",
-  "ru": "строгое правило сохраняет 12.5% касающихся стыков"
+  "en": "soft rule keeps 42% of touching joins, strict rule 9.5%",
+  "ru": "мягкое правило сохраняет 42% касающихся стыков, строгое 9.5%"
  },
  "observation": {
   "en": "Editors are convinced when broken lines run on from one piece to the other.",
@@ -56,8 +56,8 @@
  ],
  "plan": {
   "data": {
-   "en": "450 pairs of each kind; the half not used to choose the rule.",
-   "ru": "По 450 пар каждого вида; половина, по которой правило не выбирали."
+   "en": "254 touching joins, 281 joins with a gap and 450 copies, as the notes in the open snapshot name them; counted on the half not used to choose the rule.",
+   "ru": "254 касающихся стыка, 281 стык с промежутком и 450 копий по пометкам в открытом снимке; счёт на половине, по которой правило не выбирали."
   },
   "unit": {
    "en": "tablet",
@@ -67,8 +67,8 @@
   "smallest_effect": 0.1,
   "variants": null,
   "power": {
-   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.10 in four cases out of five. The smallest effect that matters to us is 0.1.",
-   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.10 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.1."
+   "en": "Not worked out in advance. Judging by the interval, this test finds a true effect of about 0.15 in four cases out of five. The smallest effect that matters to us is 0.1.",
+   "ru": "Заранее не считали. Судя по интервалу, такая проверка находит настоящий эффект около 0.15 в четырёх случаях из пяти. Наименьший важный для нас эффект: 0.1."
   }
  },
  "rule": {
@@ -105,9 +105,9 @@
     "en": "Touching joins kept, soft rule",
     "ru": "Касающихся стыков осталось, мягкое правило"
    },
-   "value": 0.61,
-   "low": 0.542,
-   "high": 0.682,
+   "value": 0.421,
+   "low": 0.315,
+   "high": 0.531,
    "compute": {
     "file": "data.csv",
     "kind": "mean",
@@ -117,17 +117,16 @@
      "half": "1"
     }
    },
-   "shown": "61%",
-   "rounded": true
+   "shown": "42%"
   },
   "gap": {
    "label": {
     "en": "Joins with a gap kept",
     "ru": "Стыков с промежутком осталось"
    },
-   "value": 0.57,
-   "low": 0.491,
-   "high": 0.639,
+   "value": 0.496,
+   "low": 0.404,
+   "high": 0.588,
    "compute": {
     "file": "data.csv",
     "kind": "mean",
@@ -137,17 +136,16 @@
      "half": "1"
     }
    },
-   "shown": "57%",
-   "rounded": true
+   "shown": "50%"
   },
   "copies": {
    "label": {
     "en": "Copies that pass",
     "ru": "Копий прошло"
    },
-   "value": 0.11,
-   "low": 0.074,
-   "high": 0.158,
+   "value": 0.093,
+   "low": 0.052,
+   "high": 0.133,
    "compute": {
     "file": "data.csv",
     "kind": "mean",
@@ -157,31 +155,58 @@
      "half": "1"
     }
    },
-   "shown": "11%",
-   "rounded": true
+   "shown": "9%"
   },
   "strict": {
    "label": {
     "en": "Touching joins kept, strict rule",
     "ru": "Касающихся стыков осталось, строгое правило"
    },
-   "value": 0.125,
-   "low": null,
-   "high": null,
-   "shown": "12.5%"
+   "value": 0.095,
+   "low": 0.046,
+   "high": 0.151,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "strict_rule_passes",
+    "where": {
+     "kind": "touching join",
+     "half": "1"
+    }
+   },
+   "shown": "9.5%"
+  },
+  "strict_copies": {
+   "label": {
+    "en": "Copies that pass, strict rule",
+    "ru": "Копий прошло, строгое правило"
+   },
+   "value": 0.02,
+   "low": 0.005,
+   "high": 0.039,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "strict_rule_passes",
+    "where": {
+     "kind": "copy",
+     "half": "1"
+    }
+   },
+   "shown": "2%"
   }
  },
  "rule_note": {
-  "en": "The rule was put into this form later, after the result was known.",
-  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+  "en": "The rule was put into this form later, after the result was known. On 2026-12-25 the test was counted again on other pairs, and the rule stayed the same. The first count took touching and gap from the eBL website, which we cannot pass on: 61% of touching joins, 57% with a gap, 11% of copies.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен. 2026-12-25 проверка посчитана заново на других парах, правило то же. В первом счёте «касается» и «промежуток» брались с сайта eBL, их нельзя передать дальше: 61% касающихся стыков, 57% с промежутком, 11% копий."
  },
  "conclusion": {
   "en": "Useful as one argument, not as a filter.",
   "ru": "Полезно как один из доводов, но не как фильтр."
  },
  "weak": {
-  "en": "In archival documents stock phrases look like copies, and no known archival joins were at hand.",
-  "ru": "В архивных документах шаблонные фразы похожи на копии, а известных архивных стыков под рукой не было."
+  "en": "The number depends on where the joins come from: 42% for joins named in the notes, 61% for joins listed on the eBL website. In archival documents stock phrases look like copies, and no known archival joins were at hand.",
+  "ru": "Число зависит от того, откуда взяты стыки: 42% для названных в пометках, 61% для перечисленных на сайте eBL. В архивных документах шаблонные фразы похожи на копии, а известных архивных стыков под рукой не было."
  },
  "learned": {
   "en": "What convinces a person is rare: most true joins do not show it.",
@@ -193,17 +218,28 @@
  },
  "needs": {
   "tier": 1,
-  "download_gb": 0,
-  "memory_gb": 1
+  "download_gb": 0.074,
+  "memory_gb": 8,
+  "minutes": 6
  },
  "full": {
-  "steps": [],
+  "steps": [
+   "src/prepare.py",
+   "src/parse.py",
+   "src/labels.py",
+   "src/continues.py"
+  ],
   "note": {
-   "en": "The code of this test is not published yet.",
-   "ru": "Код этой проверки ещё не выложен."
+   "en": "Everything is counted from the 74 MB snapshot.",
+   "ru": "Всё считается из снимка в 74 МБ."
   }
  },
- "code": [],
+ "code": [
+  "src/prepare.py",
+  "src/parse.py",
+  "src/labels.py",
+  "src/continues.py"
+ ],
  "sources": [
   {
    "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",

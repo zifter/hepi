@@ -74,7 +74,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [S5](#s5) | Do reed fibres of the stylus show whose tablet it is, on the 3D scans we have? | Held-out | left face 0.627, right face 0.619 | fails |
 | [K1](#k1) | Does text search rank joins above copies? | Held-out | copy ranked higher in 48–58% | fails |
 | [K2](#k2) | Does shared surviving text reveal a copy? | Tuning | 0.858; 0.577 when nothing is shared | holds |
-| [K3](#k3) | Can "the lines continue each other" be automated? | Tuning | strict rule keeps 12.5% of touching joins | fails |
+| [K3](#k3) | Can "the lines continue each other" be automated? | Tuning | soft rule keeps 42% of touching joins, strict rule 9.5% | fails |
 | [K4](#k4) | Do our tools agree with scholars' "not a join"? | Tuning | 0.651, piece size alone 0.650 | not proven |
 | [K5](#k5) | Does a full dossier separate joins from hard copies? | Case work | handwriting found 2 of 4 joins | not proven |
 | [P1](#p1) | Are foreign museum numbers on photos unrecorded joins? | Case work | 62 numbers, no new join | closed |
@@ -134,11 +134,12 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 ### T5. Does it help if two pieces rank each other highly?
 
 - **Compared:** baseline against baseline plus reciprocity, with copies left among the candidates.
-- **Result:** tuning, 324 queries: top-10 +0.050 [0.018; 0.083], but on newly added queries only +0.021 [−0.009; 0.056]. Held-out, 347 queries: 0.337 → 0.383, +0.046 [0.011; 0.082].
+- **Result:** tuning, 324 queries: top-10 +0.050 [0.019; 0.082], but on newly added queries only +0.019 [−0.009; 0.050]. Held-out, 347 queries: 0.337 → 0.383, +0.046 [0.011; 0.082].
+- **Repeated:** the tuning numbers come from the published code. The first script gave the same gain, and +0.021 on the new queries.
 - **Control:** old and new queries reported separately. An earlier +0.085 was inflated by choosing the feature on the same data.
 - **Verdict: not proven** as a claim of its own. The held-out number is encouraging, but the written rule named it a side number.
 - **Weak point:** in the held-out half the gain comes from touching joins, not from joins with a gap.
-- **Code:** reciprocity is the `reciprocal` set in [final.py](src/final.py).
+- **Code:** [reciprocal.py](src/reciprocal.py) for the tuning half; the `reciprocal` set in [final.py](src/final.py) for the held-out half.
 
 <a id="t6"></a>
 ### T6. Does the place in the composition identify the partner?
@@ -147,8 +148,9 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Result (tuning):** right shift 0.35 [0.19; 0.51], against 0.38 for the older method. The physical rules scored 0.696 and lowered top-10 by 0.008.
 - **Control:** random shifts scored 0.603 on the physical rules.
 - **Verdict: not proven.** **Verdict changed on 2026-12-25**, was "fails": the difference is −0.025 [−0.178; 0.125], so 40 joins cannot rule out a gain of ten points.
+- **Repeated:** rewritten for this repository and run from the open data, both methods are right on the same number of joins, 14 and 15 of 40. The physical rules are not part of that code.
 - **Weak point:** few joins with a known shift.
-- **Code:** not published.
+- **Code:** [shift.py](src/shift.py), [place.py](src/place.py).
 
 <a id="t7"></a>
 ### T7. Does search through the same composition beat the baseline?
@@ -492,12 +494,13 @@ A reed stylus can leave fine grooves on one face of a wedge ([Fiorillo and Surdi
 <a id="k3"></a>
 ### K3. Can "the lines continue each other" be automated?
 
-- **Compared:** the rule on known joins and copies (450 pairs of each kind for the soft version, split in half).
-- **Result (tuning; soft rule measured on the half not used to choose it):** the strict rule keeps 12.5% of touching joins and 1.5% of copies. The soft rule keeps 61% of touching joins, 57% of joins with a gap and 11% of copies.
+- **Compared:** the rule on joins and copies known from the notes in the open snapshot: 254 touching joins, 281 joins with a gap, 450 copies. The rule was chosen on one half, the numbers are from the other.
+- **Result (tuning):** the soft rule keeps 42% [32; 53] of touching joins, 50% [40; 59] of joins with a gap and 9% [5; 13] of copies. The strict rule keeps 9.5% [4.6; 15.1] of touching joins and 2% of copies.
 - **Control:** known copies.
-- **Verdict: fails** as an automatic filter. The strict rule loses about 85% of real joins.
-- **Weak point:** the soft rule breaks on archival documents, where stock phrases look like copies. No known archival joins were available to measure it.
-- **Code:** not published.
+- **First count:** 61% of touching joins, 57% with a gap and 11% of copies for the soft rule, 12.5% and 1.5% for the strict one. It took *touching* and *gap* from the eBL website, which we cannot pass on. The program is the same, the joins are not: among the first pairs, the 47 that the notes call touching also passed less often, 40%.
+- **Verdict: fails** as an automatic filter. Either way most real joins, or a large part of them, are lost.
+- **Weak point:** the answer depends on where the known joins come from. The soft rule breaks on archival documents, where stock phrases look like copies, and no known archival joins were available to measure it.
+- **Code:** [continues.py](src/continues.py).
 
 <a id="k4"></a>
 ### K4. Do our tools agree with scholars' "not a join"?
