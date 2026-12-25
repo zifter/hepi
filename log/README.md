@@ -14,4 +14,4 @@ One small file for every pull request, so that two pull requests never edit the 
 - **Next step:** what would settle the question
 ```
 
-Change only your own file. When a later pull request corrects your result, it adds its own entry with a link to yours. Read them all with `cat log/*.md`. The first version of the project is in [LOG.md](../LOG.md).
+Change only your own file. When a later pull request corrects your result, it adds its own entry with a link to yours. Read them all with `cat log/*.md`. The first version, of 2026-12-25, collected 44 earlier tests in [HYPOTHESES.md](../HYPOTHESES.md): 9 hold, 18 fail, 11 not proven, 6 closed.
