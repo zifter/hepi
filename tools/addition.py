@@ -26,8 +26,10 @@ PIECE = {  # what the programs read; a point leads into an inner record
 }  # fmt: skip
 SAME_TEXT = 10  # two records with the same signs, at least this many of them readable, are one piece recorded twice
 # Nearly the same signs: one tablet recorded twice under two numbers, or a very good copy; nobody can tell from the text. src/near.py measures both
-# errors on the open snapshot; log/2026-12-25-count-again-with-new-material.md has them. Chosen before any trial with planted doubles.
+# errors on the open snapshot; log/2026-12-25-count-again-with-new-material.md has them and the rules by which these numbers were chosen.
 NEAR = 0.55  # twice the common rows of three signs, divided by the sum of both
+INSIDE = 0.9  # or this share of the rows of a new text lies in one old text: a part of an old piece ...
+ROWS = 20  # ... if both have at least so many rows
 LEAST = 10  # with fewer rows of three signs the text says nothing; such a piece is known by its numbers only
 BIGGEST = {"addition.json": 10**6, "fragments.json": 3 * 10**8, "pairs.csv": 10**8, "cdli.atf": 3 * 10**8, "cdli_cat.csv": 3 * 10**8}  # bytes
 MODES = ("train", "test", "search")
@@ -57,7 +59,8 @@ def triples(lines):
 
 
 def nearest(new, old):
-    """{new: old} for texts so alike that they may be one tablet. new: {name: triples}, old: pairs (name, triples)."""
+    """{new: old} for texts so alike that they may be one tablet, or that the new one may be a part of the old one.
+    new: {name: triples}, old: pairs (name, triples)."""
     at, best = collections.defaultdict(list), {}
     for i, s in new.items():
         if len(s) >= LEAST:
@@ -67,7 +70,8 @@ def nearest(new, old):
         if len(s) >= LEAST:
             for i, n in collections.Counter(i for t in s if t in at for i in at[t]).items():
                 x = 2 * n / (len(s) + len(new[i]))
-                if i != j and x >= NEAR and x > best.get(i, (0,))[0]:
+                part = min(len(s), len(new[i])) >= ROWS and n >= INSIDE * len(new[i])
+                if i != j and (x >= NEAR or part) and x > best.get(i, (0,))[0]:
                     best[i] = x, j
     return {i: j for i, (_, j) in best.items()}
 
@@ -78,10 +82,20 @@ def get(d, path):
     return d
 
 
+def writable(x):
+    """JSON may hold half of a character, which no file can keep."""
+    try:
+        return bool(json.dumps(x, ensure_ascii=False).encode("utf8"))
+    except UnicodeEncodeError:
+        return False
+
+
 def piece_problems(f, n):
     if not isinstance(f, dict):
         return [f"fragments.json: piece {n}: not a record"]
     who = f"fragments.json: piece {n} ({f.get('_id', 'no _id')})"
+    if not writable(f):
+        return [f"fragments.json: piece {n}: holds half of a character (a lone surrogate such as \\ud800)"]
     out = [f"{who}: '{k}' is missing or is not a {t.__name__}" for k, t in PIECE.items() if not isinstance(get(f, k), t)]
     if isinstance(f.get("_id"), str):
         if not re.fullmatch(r"[\w ,?-]+(\.[\w ,?-]+)+", f["_id"]) or not re.search(r"\d", f["_id"]) or len(f["_id"]) > 60:
@@ -119,6 +133,10 @@ class Addition:
             return
         if not isinstance(s.meta, dict):
             s.meta = {}
+        if not writable(s.meta):
+            s.meta = {}
+            s.problems.append("addition.json: holds half of a character (a lone surrogate such as \\ud800)")
+            return
         s.describe()
         for name, read in (("fragments.json", s.read_pieces), ("pairs.csv", s.read_pairs), ("cdli.atf", s.read_cdli)):
             if (s.folder / name).is_file():
@@ -279,7 +297,7 @@ def merge(old, add):
         elif same := text.get(f["signs"]):
             why = "pieces with exactly the text of another piece"
         elif n in near:
-            why, same = "pieces with nearly the text of an old piece: recorded twice, or a very good copy", near[n]
+            why, same = "pieces with nearly the text of an old piece, or a part of it: recorded twice, or a very good copy", near[n]
         else:
             keep.append(f)
             short += len(T[n]) < LEAST
@@ -324,7 +342,8 @@ def merge(old, add):
 
 
 def merge_cdli(old, add, out):
-    """Writes the CDLI files with the new tablets into the folder out. Returns (new numbers, {reason: number dropped}).
+    """Writes the CDLI files with the new tablets into the folder out. Returns (new numbers, {reason: number dropped}, links): a cell
+    with several museum numbers says that they are one tablet, also in a row that is thrown out; links are pairs (new number, old number or key).
     The texts themselves are compared later, in added.py texts: only there CDLI and eBL are written in the same signs."""
     drop, keep, museum = collections.Counter(), {}, lambda r: numbers(r["museum_no"]) | numbers(r["accession_no"])
     csv.field_size_limit(10**8)
@@ -335,7 +354,10 @@ def merge_cdli(old, add, out):
     if not add.tablets:
         for n in names:
             (out / n).symlink_to((old / n).resolve())
-        return [], {}
+        return [], {}, []
+    asked = {i: museum(r) for i, (r, _) in add.tablets.items()}
+    asked, who = {i: k for i, k in asked.items() if len(k) <= 12}, collections.defaultdict(set)  # manuscripts.py reads no longer lists either
+    named = set().union(*asked.values())
     ids, taken = set(), set()
     with open(old / names[1], encoding="utf8", errors="replace", newline="") as f:
         r = csv.DictReader(f)
@@ -343,6 +365,8 @@ def merge_cdli(old, add, out):
         for x in r:
             ids.add("P" + x["id_text"].zfill(6))
             taken |= museum(x)
+            for k in museum(x) & named:
+                who[k].add("P" + x["id_text"].zfill(6))
     for i, (row, t) in add.tablets.items():
         if i in ids:
             drop["CDLI tablets already in the catalogue"] += 1
@@ -360,7 +384,7 @@ def merge_cdli(old, add, out):
     with open(out / names[1], "a", encoding="utf8", newline="") as f:
         w = csv.DictWriter(f, head, extrasaction="ignore", restval="", lineterminator="\n")
         w.writerows(r for r, _ in keep.values())
-    return sorted(keep), dict(drop)
+    return sorted(keep), dict(drop), sorted([i, x] for i, ks in asked.items() for k in ks for x in {k} | who[k])
 
 
 if __name__ == "__main__":

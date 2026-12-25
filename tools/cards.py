@@ -97,11 +97,11 @@ def verdict(card, metrics=None):
 
 
 def enough(card, c):
-    """Do all numbers that decide a test on new tablets stand on enough tablets? c: a record of a count with added material."""
+    """Do all numbers that decide a test on new tablets stand on enough tablets, and if they compare two kinds of pairs, on enough of each kind?
+    c: a record of a count with added material; its sizes are [rows, tablets, tablets of each kind if there are two], or null for a table of bins."""
     size, r = (c.get("sizes_of_numbers") or {}).get("new") or {}, c.get("rule") or card["rule"]
     decides = {card["plan"]["measure"]} | {x["metric"] for part in r.values() for x in part}
-    sizes = [size[k] for k in decides if k in size]
-    return bool(sizes) and all(x is None or x[1] >= FEWEST for x in sizes) and bool(size.get(card["plan"]["measure"]))
+    return all(k in size and (size[k] is None or min(size[k][1:]) >= FEWEST) for k in decides) and bool(size.get(card["plan"]["measure"]))
 
 
 def rerun_verdict(card, c):

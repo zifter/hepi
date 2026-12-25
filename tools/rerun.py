@@ -3,7 +3,7 @@
 Says first what changes, then counts, then applies the rule of the card. The published result stays; every count is written to hypotheses/<ID>/checks/
 before its numbers are known, so that a run cannot be left out because of its outcome. The counting itself is in src/added.py."""
 
-import csv, hashlib, importlib.metadata, json, os, platform, shutil, subprocess, sys, time
+import csv, hashlib, importlib.metadata, json, os, pickle, platform, shutil, subprocess, sys, time
 from datetime import date, datetime
 from pathlib import Path
 import numpy as np
@@ -111,7 +111,9 @@ def prepare(folder, add, to, snapshot):
     frozen = {f["_id"]: half for f in pieces for half, ids in lists.items() if sha(f["_id"])[:10] in ids}
     folder.mkdir(parents=True, exist_ok=True)
     cdli = V.DATA / "cdli"
-    ids, lost = A.merge_cdli(cdli, add, folder / "cdli") if (cdli / "cdli_cat.csv").is_file() else ([], {})
+    ids, lost, links = A.merge_cdli(cdli, add, folder / "cdli") if (cdli / "cdli_cat.csv").is_file() else ([], {}, [])
+    name = {k: f["_id"] for f in old + pieces for k in A.numbers(f["accession"]) | {A.known.key(f["_id"])}}
+    rest["ties"] += [[i, name.get(k, k)] for i, k in links]
     rest["names"] += sorted(set().union(*(A.numbers(r["museum_no"]) | A.numbers(r["accession_no"]) | {A.known.key(i)} for i in ids for r in [add.tablets[i][0]])))
     roles = json.loads((V.DATA / "roles.json").read_text(encoding="utf8")) if (V.DATA / "roles.json").is_file() else {}
     roles |= {f["_id"]: frozen.get(f["_id"], "dev" if to == "train" else "test") for f in pieces}
@@ -192,12 +194,22 @@ PLAIN = ("calibration",)  # a table of bins: no tablets in it, so no interval
 
 
 def size(spec, path):
-    """[rows, tablets] behind one number."""
+    """[rows, tablets] behind one number. If it compares two kinds of pairs also the tablets of each kind: one tablet on one side is one case, however
+    many stand on the other. group_b: the tablet of the second piece; thirty copies of one tablet are one case too."""
     if spec["kind"] in PLAIN:
         return None
-    c = cases(spec, path)
-    c = (np.concatenate([c[0][0], c[1][0]]), np.concatenate([c[0][1], c[1][1]])) if spec["kind"] == "auc" else c
-    return [len(c[0]), len(set(c[1]))]
+    if spec["kind"] != "auc":
+        c = cases(spec, path)
+        return [len(c[0]), len(set(c[1]))]
+    rows = cases(spec, path, True)
+    if not rows:
+        return [0] * 4
+    t = V.table(path)
+    out = [len(rows), len({t["group"][r] for r in rows})]
+    for z in ("positive", "negative"):
+        side = [r for r in rows if t["kind"][r] in ([spec[z]] if isinstance(spec[z], str) else spec[z])]
+        out.append(min(len({t[g][r] for r in side}) for g in ("group", "group_b") if g in t))
+    return out
 
 
 def number(spec, path):
@@ -282,7 +294,7 @@ def nothing_new(to, p):
 def show_result(i, card, d):
     L, last = [], "new" if d["to"] == "test" else "old_now"
     label = lambda k: card["metrics"][k]["label"]["en"]
-    on = lambda q, k: "{:,} on {:,}".format(*d["sizes_of_numbers"][q][k])
+    on = lambda q, k: ("{:,} on {:,}" + ", of the two kinds on {:,} and {:,}" * (len(d["sizes_of_numbers"][q][k]) > 2)).format(*d["sizes_of_numbers"][q][k])
 
     def n(q, k):
         if not d["sizes_of_numbers"][q].get(k):
@@ -340,27 +352,43 @@ def cannot(i, card, to):
 
 
 def used_up(work, plan):
-    """What a test on new tablets uses up, as checksums of the numbers: every piece of the tested tablets, all numbers of the new pieces, and the numbers in
-    the stated pairs, dropped or not. Old pieces outside the tested tablets are left out."""
+    """What a test on new tablets uses up: {numbers, texts}. numbers: checksums of the numbers of every piece of the tested tablets, of all new pieces and of
+    the stated pairs, dropped or not; old pieces outside the tested tablets are left out. texts: their rows of three signs, to know them under other numbers."""
     a, G = (json.loads(p.read_text(encoding="utf8")) for p in (work / "data" / "added.json", work / "groups.json"))
     old = {A.known.key(i) for i in G["root"]} - {A.known.key(i) for i in a["pieces"]}
-    return sorted({sha(k) for k in set(a["names"]) - old | {A.known.key(i) for i in [*G["members"], *plan.get("members", ())]}})
+    members, texts = {*G["members"], *plan.get("members", ())}, {}
+    for f in json.loads((work / "data" / V.SNAPSHOT).read_text(encoding="utf8")):
+        if f["_id"] in members:
+            texts[sha(A.known.key(f["_id"]))] = A.triples(l.split() for l in f["signs"].split("\n"))
+    if plan.get("members"):  # I1, G1: also the tablets of CDLI, and of eBL what survives
+        with open(work / "manuscripts.pkl", "rb") as f:
+            D = pickle.load(f)
+        name = {n: x for x, n in D["voc"].items()}
+        for r in D["R"]:
+            if r["id"] in members:
+                texts[sha(A.known.key(r["id"])) + "-surviving"] = A.triples([name.get(x, "X") for x in l[0].tolist()] for l in r["L"])
+    numbers = {sha(k) for k in set(a["names"]) - old | set(map(A.known.key, members))}
+    return dict(numbers=sorted(numbers), texts={k: sorted(map(list, t)) for k, t in sorted(texts.items()) if len(t) >= A.LEAST})
 
 
 def tested_before(mine):
-    """(how many of these numbers were in an earlier test of ANY card, how many earlier tests cannot be compared because their list is not here)"""
-    hits, unknown = set(), 0
+    """(how many of these pieces and numbers were in an earlier test of ANY card, by number or by text, how many earlier tests cannot be compared because
+    their list is not here)"""
+    hits, texts, unknown = set(), [], 0
     for i in sorted(p.parent.name for p in C.CARDS.glob("*/checks")):
         for stem, r in C.recorded(i, C.CARDS, names=True):
             if r.get("kind") == C.ADDED and r["to"] == "test":
                 p = V.WORK / "tested" / f"{i}-{stem}.json"
-                was = json.loads(p.read_text()) if p.is_file() else []
+                was = json.loads(p.read_text(encoding="utf8")) if p.is_file() else dict(numbers=[], texts={})
                 unknown += summary(was) != r["tested"]
-                hits |= set(was) & set(mine)
-    return len(hits), unknown
+                hits |= set(was["numbers"]) & set(mine["numbers"])
+                texts += [("before " + k, set(map(tuple, t))) for k, t in was["texts"].items()]
+    alike = A.nearest({k: set(map(tuple, t)) for k, t in mine["texts"].items()}, texts)
+    return len(hits | {k.removesuffix("-surviving") for k in alike}), unknown
 
 
-summary = lambda x: dict(count=len(x), sha256=sha("\n".join(x)))  # all that a public record says about them
+# all that a public record says about them; the checksum covers the texts too, so a list without them is noticed
+summary = lambda x: dict(count=len(x["numbers"]), sha256=sha(json.dumps(x, sort_keys=True, ensure_ascii=False)))
 
 
 def write(path, d):
@@ -420,7 +448,7 @@ def run(i, card, folder, to, by, plan_only=False):
         d["tested"] = summary(mine)
         d["tested_before"], d["tested_unknown"] = (0, 0) if trial == "made up" else tested_before(mine)
         if d["tested_before"]:
-            print(f"  {d['tested_before']} of these numbers were tested before, for this card or another: this is no second independent check. Put only the newer tablets into a folder of their own.")
+            print(f"  {d['tested_before']} of these pieces were tested before, for this card or another, under these numbers or with nearly these texts: this is no second independent check. Put only the newer tablets into a folder of their own.")
         if d["tested_unknown"]:
             print(f"  {d['tested_unknown']} earlier tests are recorded without their list of pieces in {V.WORK.name}/tested/. Ask for the lists; without them this is no independent check.")
     if trial == "made up":
@@ -432,7 +460,7 @@ def run(i, card, folder, to, by, plan_only=False):
             n += 1
         if to == "test":  # stays on this computer: with a short checksum anybody could find the museum numbers by trying them all
             (V.WORK / "tested").mkdir(parents=True, exist_ok=True)
-            (V.WORK / "tested" / f"{i}-{path.stem}.json").write_text(json.dumps(mine), encoding="utf8")
+            (V.WORK / "tested" / f"{i}-{path.stem}.json").write_text(json.dumps(mine, ensure_ascii=False), encoding="utf8")
     write(path, d)
     print(f"  This run is recorded in {os.path.relpath(path, C.ROOT)}, whatever comes out.", flush=True)
     steps(COUNT[family](to), work / "data", work, base)

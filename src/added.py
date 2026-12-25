@@ -26,7 +26,7 @@ import numpy as np
 from common import DATA, ROOT, WORK, halves, load
 
 sys.path.append(str(ROOT / "tools"))
-from addition import LEAST, nearest, triples
+from addition import LEAST, known, nearest, triples
 
 BASE = Path(os.environ.get("JOINS_BASE", "")).expanduser()
 OUT = WORK / "out"
@@ -68,12 +68,18 @@ def tablets(F, claimed, UF, new=()):
 
 
 def links(F, info):
-    """Every claim of a join in what was thrown out: stated pairs, sure or not, and the remarks of dropped pieces. For the groups only, never a case."""
+    """Every claim of a join in what was thrown out: stated pairs, sure or not, the remarks of dropped pieces, and their CDLI numbers, which stand for whole
+    tablets. For the groups only, never a case."""
     from claims import claims
 
     gone = {f["_id"]: f for f in info["gone"]}
     said = [c for c in claims(F | gone) if c["owner"] in gone and c["kind"] == "join"]
-    return [dict(kind="join", a=a, b=b) for a, b in info["ties"]] + said
+    number = lambda f: known.key(f["externalNumbers"].get("cdliNumber") or "")
+    of = collections.defaultdict(list)
+    for i, f in [*F.items(), *gone.items()]:
+        of[number(f)].append(i)
+    lots = [(i, j) for i, f in gone.items() if number(f) for j in of[number(f)] if i != j]
+    return [dict(kind="join", a=a, b=b) for a, b in [*info["ties"], *lots]] + said
 
 
 def labels(mode):
@@ -281,15 +287,15 @@ def copies(mode):
     before, now = (N.features(pick(p / "parse.pkl")) for p in (BASE, WORK))
     rg = np.random.default_rng()
     for P, runs in ((old_pairs(entries, N), (("old-before", before), ("old-now", now))), (new_pairs(entries, G["root"], set(G["usable"]), N), (("new", now),))):
-        u = sorted({G["count"][p["a"]] for p in P})
+        u = sorted({G["count"][p[x]] for p in P for x in "ab"})
         code, order = dict(zip(u, (rg.permutation(len(u)) + 1).tolist())), rg.permutation(len(P))
         for name, pair in runs:
             with open(part(name) / "K2.csv", "w", newline="") as f:
                 w = csv.writer(f, lineterminator="\n")
-                w.writerow(["group", "kind", "shared_text", "log_size"])
+                w.writerow(["group", "kind", "shared_text", "log_size", "group_b"])
                 for i in order:
                     s, n = pair(P[i]["a"], P[i]["b"])
-                    w.writerow([code[G["count"][P[i]["a"]]], N.kind(P[i]), f"{s:.4g}", f"{n:.4g}"])
+                    w.writerow([code[G["count"][P[i]["a"]]], N.kind(P[i]), f"{s:.4g}", f"{n:.4g}", code[G["count"][P[i]["b"]]]])
 
 
 # ---------- I1, G1 ----------
@@ -374,7 +380,7 @@ def texts(mode):
     pickle.dump(D, open(WORK / "manuscripts.pkl", "wb"), 4)
     fresh = {r["tab"] for r in D["R"] if half[r["tab"]] == "added"}
     members = sorted({r["id"] for r in D["R"] if r["tab"] in fresh} | new)
-    why = {"records with nearly the text of an old one: recorded twice, or a very good copy": len(twice)} if twice else {}
+    why = {"records with nearly the text of an old one, or a part of it: recorded twice, or a very good copy": len(twice)} if twice else {}
     short = sum(len(t) < LEAST for t in T.values())
     pickle.dump(dict(code=code, half=half, torn=torn, dropped=why, members=members, short=short), open(WORK / "tablets.pkl", "wb"))
 

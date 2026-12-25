@@ -91,6 +91,11 @@ class Format(unittest.TestCase):
             with self.subTest(words):
                 piece(change)
                 self.says(words)
+        for more, words in ((dict(url="https://example.org/\ud800"), "addition.json: holds half of a character"), ({}, "piece 1: holds half of a character")):
+            bad = world(1, 1)
+            bad[0]["description"] = "\ud800" * (not more)
+            folder(self.p, bad, **more)
+            self.says(words)
         folder(self.p, world(1, 1), url="javascript:alert(1)")
         self.says("'url' must begin")
         deep = "[" * 200000
@@ -145,6 +150,26 @@ class Merge(unittest.TestCase):
         for lot in ("1932,1212.604", "1932-12-12, 0604"):  # accession against accession, in any spelling
             keep, _, drop = self.merge([short | dict(accession=lot)], old=old)
             self.assertEqual((keep, drop), ([], {A.ANOTHER: 1}))
+
+    def test_a_part_of_an_old_piece_is_caught(self):
+        old = world(5, 2)
+        cut = renumber([old[3]], 6000)[0]  # the first four of fourteen lines
+        cut["atf"], cut["signs"] = "\n".join(cut["atf"].split("\n")[:5]), "\n".join(cut["signs"].split("\n")[:4])
+        self.assertEqual(self.merge([cut])[0], [])
+        new = renumber(world(8, 1), 5000)[3]
+        whole = old[3]["signs"].split("\n")[:2] + new["signs"].split("\n")[2:]  # two old lines in a new text are no part of the old piece
+        self.assertEqual(len(self.merge([new | dict(signs="\n".join(whole))])[0]), 1)
+
+    def test_a_dropped_cdli_row_still_names_one_tablet(self):
+        head = "genre,period,museum_no,accession_no,id_text\n"
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "cdli_cat.csv").write_text(head + "Literary,NA,BM 012345,,1\n")
+            (d / "cdliatf_unblocked.atf").write_text("&P000001 = x\n1. a ba ku\n")
+            row = dict(id_text="999999", genre="Literary", period="NA", museum_no="BM 12345 + BM 7", accession_no="")
+            add = type("X", (), dict(tablets={"P999999": (row, "&P999999 = x\n1. a\n")}))
+            kept, _, links = A.merge_cdli(d, add, d / "out")
+        self.assertEqual((kept, links), ([], [["P999999", "P000001"], ["P999999", "bm.12345"], ["P999999", "bm.7"]]))
 
     def test_cdli_numbers_are_compared_part_by_part(self):
         head = "genre,period,museum_no,accession_no,id_text\n"
@@ -256,6 +281,21 @@ class Records(unittest.TestCase):
             self.says("the number of tablets", sizes_of_numbers=few["sizes_of_numbers"])
         self.assertEqual(C.rerun_verdict(c, d), ("holds", True))
 
+    def test_each_kind_of_pairs_needs_enough_tablets(self):
+        c = C.load()["K2"]
+        copy_ = "copy, named by scholars"
+        many = lambda n: [(g, g) for g in range(1, n + 1)] * 3
+        other = lambda n: [(g, g + 1000) for g in range(101, n + 101)] * 3
+        with tempfile.TemporaryDirectory() as t:
+            for joins, copies, good in (([(1, 1)] * 66, other(40), False), (many(40), other(29), False), (many(40), [(g, 999) for g in range(101, 141)] * 3, False), (many(30), other(30), True)):
+                p = Path(t, "k.csv")
+                rows = [(a, "join", 0.001, k % 7, b) for k, (a, b) in enumerate(joins)] + [(a, copy_, 0.4, k % 7, b) for k, (a, b) in enumerate(copies)]
+                with open(p, "w", newline="") as f:
+                    csv.writer(f).writerows([("group", "kind", "shared_text", "log_size", "group_b"), *rows])
+                get = lambda f: {"new": {k: f(m["compute"], p) for k, m in c["metrics"].items()}}
+                d = dict(to="test", rule=c["rule"], numbers=get(rerun.number), sizes_of_numbers=get(rerun.size), tested_before=0, tested_unknown=0)
+                self.assertEqual(C.rerun_verdict(c, d), ("holds", True) if good else ("not proven", False))
+
     def test_the_public_record_does_not_list_the_pieces(self):
         self.says("not list them", tested=["0123456789"])
 
@@ -332,6 +372,7 @@ class Search(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.d = Path(cls.tmp.name)
         cls.old = world(5, 60)
+        cls.old[5]["externalNumbers"] = {"cdliNumber": "P123456"}  # a piece of the tuning half
         roles = {f["_id"]: "dev" if n // 5 % 2 else "test" for n, f in enumerate(cls.old)}
         snapshot(cls.d, cls.old, roles)
         verify.DATA, verify.WORK, cls.was = cls.d / "data", cls.d / "work", (verify.DATA, verify.WORK)
@@ -396,6 +437,7 @@ class Search(unittest.TestCase):
         for name, pieces, pairs in (
             ("no-sign", [blank | dict(notes=dict(text=""))], f"{a},K.990002,join,gap,yes,x\n{b},K.990002,join,gap,yes,x\n"),
             ("remark-only", [blank], ""),
+            ("cdli-number", [blank | dict(notes=dict(text=""), externalNumbers=dict(cdliNumber="P123456"))], f"{b},K.990002,join,gap,yes,x\n"),
             ("absent", [], f"{a},K.990003,join,gap,yes,x\n{b},K 0990003,join,gap,no,x\n"),
             ("both", [], f"{a},{b},join,gap,yes,x\n{a},{b},copy,,yes,y\n"),
         ):
@@ -438,7 +480,10 @@ class Search(unittest.TestCase):
             self.assertEqual((d["tested_before"], d["tested_unknown"], d["independent"]), (0, 0, True))
             path = next((Path(t) / "T7" / "checks").glob("*.json"))
             self.assertEqual(set(json.loads(path.read_text())["tested"]), {"count", "sha256"})  # no list in public
+            self.assertNotIn("texts", path.read_text())
             self.assertGreater(count("K1", "used", new)["tested_before"], 0)
+            d = count("T7", "again", renumber(new, 200000))  # the same clay, sign for sign, under numbers that nobody has seen
+            self.assertEqual((d["tested_before"], d["independent"]), (15, False))
             rg = random.Random(3)
             # other pieces of the same tablets; the tested pieces are only named in pairs that are dropped
             more = [record(n + 300000 * k, [[(rg.randint(1, 250), False) for _ in range(9)] for _ in range(12)]) for n in range(100001, 100004) for k in (1, 2)]
@@ -449,7 +494,7 @@ class Search(unittest.TestCase):
             shutil.rmtree(verify.WORK / "tested")  # on another computer the list is missing
             d = count("T7", "fresh", renumber(world(99, 3), 55000))
             self.assertEqual((d["tested_before"], d["independent"]), (0, False))
-            self.assertEqual(d["tested_unknown"], 3)
+            self.assertEqual(d["tested_unknown"], 4)
 
     def test_an_old_partner_leaves_both_sides(self):
         q = load(self.base() / "feat-test.pkl")
