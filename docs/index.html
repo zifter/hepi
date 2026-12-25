@@ -590,7 +590,7 @@ function needed(h,cmds){const n=h.needs,w=h.made,gb=x=>x<1?`${Math.round(x*1000)
  +row(['Hardware','Железо'],[n.gpu?t(['a graphics card','видеокарта']):'',w.hardware?te(w.hardware):''].filter(Boolean).join('. '))
  +row(['Random seed','Зерно'],rec(w.seed))
  +row(['Language model','Языковая модель'],llm||t(['none took part','не участвовала']))
- +row(['Command','Команда'],cmds.length?`<code>${cmds[cmds.length-1]}</code>`:t(['none yet','пока нет']))}</tbody></table></div><p>${n.tokens?esc(t(n.tokens.split(' || ')))+'. ':''}${te(h.full_note)}</p>`}
+ +row(['Command','Команда'],cmds.length?`<code>${cmds[cmds.length-1]}</code>${runs?'':`<br><span class="sm">${t(['Counts the last step only, from the saved table. The rest is described below.','Считает только последний шаг, по сохранённой таблице. Об остальном сказано ниже.'])}</span>`}`:t(['none yet','пока нет']))}</tbody></table></div><p>${n.tokens?esc(t(n.tokens.split(' || ')))+'. ':''}${te(h.full_note)}</p>`}
 function body(h){const B={s:['script','программа'],p:['person','человек'],b:['script and person','программа и человек']};
  const cmds=h.status==='runs'?[`python verify.py ${h.id}`,`python verify.py ${h.id} --full`]:h.metrics.some(m=>m[5]==='script')?[`python verify.py ${h.id}`]:[];
  const rl=(k,l,r=h.rule)=>r[k].length?`<p><b>${t(l)}</b><br>${r[k].map(c=>cond(h,c)).join('<br>')}</p>`:'';
