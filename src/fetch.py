@@ -2,7 +2,7 @@
 
   fetch.py                     tier 1, start
   fetch.py --list              all tiers and items with sizes; downloads nothing
-  fetch.py text                tier 2, about 2.3 GB
+  fetch.py text                tier 2, about 2.4 GB
   fetch.py photos              tier 3, about 14 GB
   fetch.py photos --only ID    one item of a tier
   fetch.py 3d --only ID        tier 4: always name the items you need
@@ -23,6 +23,7 @@ ITEMS = {
     "cdli": ("text", "cdli", None, "cdli", 0.242, "CDLI catalogue and transliterations, 2022 dump"),
     "oracc": ("text", "oracc", None, "oracc", 1.8, "ORACC projects as JSON, one archive per project"),
     "cuneiml": ("text", "zenodo", (10806319, ""), "cuneiml", 0.205, "CuneiML"),
+    "tlhdig": ("text", "zenodo", (24373727, r"TLHbasis.*\.zip$"), "tlhdig", 0.079, "TLHdig 0.4: Hittite tablets, transliterated"),
     "evacun": ("text", "zenodo", (17220688, ""), "evacun", 0.015, "EvaCun Akkadian-English corpus"),
     "readings": ("photos", "zenodo", (14009952, ""), "readings", 0.22, "automatic sign readings of eBL photos, 2024"),
     "readings-filtered": ("photos", "zenodo", (17871055, ""), "readings-filtered", 0.008, "filtered automatic readings"),

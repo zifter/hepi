@@ -101,8 +101,8 @@ if __name__ == "__main__":
     for x in cards.all_problems():
         print(x)
         bad += 1
-    if not build_site.OUT.is_file() or build_site.OUT.read_text(encoding="utf8") != build_site.text():
-        print("docs/cards.js is out of date: run python tools/build_site.py")
+    if build_site.old(build_site.pages()):
+        print("the page is out of date: run python tools/build_site.py")
         bad += 1
     print(n, "files checked,", bad, "problems")
     sys.exit(bool(bad))

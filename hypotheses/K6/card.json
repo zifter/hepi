@@ -1,0 +1,376 @@
+{
+ "id": "K6",
+ "track": "joins",
+ "author": "zifter",
+ "first_done": "2026-12-25",
+ "status": "runs",
+ "rule_written": "private",
+ "prereg": null,
+ "review": [],
+ "needs": {
+  "tier": 2,
+  "download_gb": 0.153,
+  "memory_gb": 12,
+  "minutes": 25,
+  "files": {
+   "tlhdig/TLHbasisONLINE25_1_ZENODO_Beta_04.zip": "the Hittite texts, TLHdig 0.4 (79 MB): python src/fetch.py text --only tlhdig"
+  }
+ },
+ "full": {
+  "steps": [
+   "src/prepare.py",
+   "src/parse.py",
+   "src/labels.py",
+   "src/edges.py 1 0",
+   "src/blocks.py 1",
+   "src/feats.py dev",
+   "src/hit_read.py",
+   "src/hit_pieces.py",
+   "src/hit_tasks.py",
+   "src/hit_strong.py feats dev",
+   "src/hit_strong.py babylonian",
+   "src/hit_pairs.py feats",
+   "src/hit_pairs.py compare"
+  ],
+  "note": {
+   "en": "Two open files: the eBL snapshot (74 MB) and TLHdig (79 MB). A C compiler is needed.",
+   "ru": "Два открытых файла: снимок eBL (74 МБ) и TLHdig (79 МБ). Нужен компилятор C."
+  }
+ },
+ "code": [
+  "src/blocks.py",
+  "src/edges.py",
+  "src/evalr.py",
+  "src/feats.py",
+  "src/grams.py",
+  "src/hit_pairs.py",
+  "src/hit_pieces.py",
+  "src/hit_read.py",
+  "src/hit_strong.py",
+  "src/hit_tasks.py",
+  "src/labels.py",
+  "src/lines.py",
+  "src/meta.py",
+  "src/parse.py",
+  "src/prepare.py",
+  "src/sw.c"
+ ],
+ "sources": [
+  {
+   "text": "TLHdig 0.4 (Müller, Prechel, Rieken, Schwemer), Zenodo 24373727, CC BY-SA 4.0",
+   "url": "https://zenodo.org/records/24373727"
+  },
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "verdict": "fails",
+ "evidence": {
+  "en": "Tuning",
+  "ru": "Данные настройки"
+ },
+ "result": {
+  "en": "0.717 right, a coin toss is 0.5, we needed 0.80",
+  "ru": "верно 0.717, монетка даёт 0.5, нужно было 0.80"
+ },
+ "observation": {
+  "en": "Search rewards shared text, so a copy with the same passage beats the join in most comparisons.",
+  "ru": "Поиск награждает общий текст, поэтому копия с тем же отрывком чаще всего обходит стык."
+ },
+ "question": {
+  "en": "Join, or another piece of the same composition?",
+  "ru": "Стык или кусок другой таблички с тем же сочинением?"
+ },
+ "hypothesis": {
+  "en": "A program trained on exactly this question puts the join above other tablets of the same composition.",
+  "ru": "Программа, обученная именно этому вопросу, ставит стык выше других табличек с тем же сочинением."
+ },
+ "if_true": {
+  "en": "The join wins at least 80 of 100 comparisons.",
+  "ru": "Стык выигрывает не меньше 80 сравнений из 100."
+ },
+ "if_false": {
+  "en": "It wins fewer; 50 of 100 is a coin toss.",
+  "ru": "Он выигрывает реже; 50 из 100 даёт монетка."
+ },
+ "h0": {
+  "en": "Training on this question adds nothing to the search from T13.",
+  "ru": "Обучение на этом вопросе ничего не добавляет к поиску из T13."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "It learns the size of a piece.",
+    "ru": "Программа выучивает размер куска."
+   },
+   "how": {
+    "en": "Only rivals of the same size.",
+    "ru": "Только соперники того же размера."
+   },
+   "metric": "gain_size"
+  },
+  {
+   "what": {
+    "en": "It learns to spot pieces of glued tablets.",
+    "ru": "Программа узнаёт куски склеенных табличек."
+   },
+   "how": {
+    "en": "Only rivals that also come from glued tablets.",
+    "ru": "Только соперники, которые тоже взяты из склеенных табличек."
+   },
+   "metric": "gain_joined"
+  },
+  {
+   "what": {
+    "en": "It memorises the answers.",
+    "ru": "Программа запоминает ответы."
+   },
+   "how": {
+    "en": "Trained on shuffled answers.",
+    "ru": "Обучение на перемешанных ответах."
+   },
+   "metric": "shuffled"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "Joined Hittite tablets of the tuning part against all other tablets with the same CTH number (the number of the composition). Five folds; a composition is never split.",
+   "ru": "Склеенные хеттские таблички из части для настройки против всех других табличек с тем же номером CTH (номер сочинения). Пять частей, сочинение никогда не делится."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "best",
+  "smallest_effect": 0.05,
+  "variants": 8,
+  "power": {
+   "en": "Worked out in advance for the test part, which was not used: 261 tablets would show 0.04 in four cases out of five.",
+   "ru": "Посчитано заранее для проверочной части, которую не тратили: 261 табличка показала бы 0.04 в четырёх случаях из пяти."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "best",
+    "bound": "value",
+    "op": ">=",
+    "value": 0.8
+   },
+   {
+    "metric": "best",
+    "bound": "ci_low",
+    "op": ">=",
+    "value": 0.65
+   }
+  ],
+  "failure": [
+   {
+    "metric": "best",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.8
+   }
+  ],
+  "controls": [
+   {
+    "metric": "shuffled",
+    "bound": "value",
+    "op": "<=",
+    "value": 0.55
+   },
+   {
+    "metric": "gain_size",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain_joined",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ]
+ },
+ "metrics": {
+  "best": {
+   "label": {
+    "en": "Join placed above the rival, best of eight variants",
+    "ru": "Стык выше соперника, лучший из восьми вариантов"
+   },
+   "value": 0.717,
+   "low": 0.694,
+   "high": 0.739,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "mean",
+    "column": "v8"
+   }
+  },
+  "before": {
+   "label": {
+    "en": "The same with the search from T13",
+    "ru": "То же с поиском из T13"
+   },
+   "value": 0.662,
+   "low": 0.638,
+   "high": 0.683,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "mean",
+    "column": "b"
+   }
+  },
+  "gain": {
+   "label": {
+    "en": "Gain over the search from T13",
+    "ru": "Прирост к поиску из T13"
+   },
+   "value": 0.055,
+   "low": 0.038,
+   "high": 0.072,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "mean_gain",
+    "column": "v8",
+    "over": "b"
+   }
+  },
+  "gain_size": {
+   "label": {
+    "en": "The same gain, rivals of the same size",
+    "ru": "Тот же прирост, соперники того же размера"
+   },
+   "value": 0.051,
+   "low": 0.03,
+   "high": 0.071,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "mean_gain",
+    "column": "v8_same_size",
+    "over": "b_same_size"
+   }
+  },
+  "gain_joined": {
+   "label": {
+    "en": "The same gain, rivals from glued tablets",
+    "ru": "Тот же прирост, соперники из склеенных табличек"
+   },
+   "value": 0.038,
+   "low": 0.019,
+   "high": 0.056,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "mean_gain",
+    "column": "v8_from_joined",
+    "over": "b_from_joined"
+   }
+  },
+  "same_text": {
+   "label": {
+    "en": "Rivals that repeat the text",
+    "ru": "Соперники, повторяющие текст"
+   },
+   "value": 0.415,
+   "low": 0.374,
+   "high": 0.455,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "mean",
+    "column": "v8_same_text"
+   }
+  },
+  "other_text": {
+   "label": {
+    "en": "Rivals that share no text",
+    "ru": "Соперники без общего текста"
+   },
+   "value": 0.726,
+   "low": 0.704,
+   "high": 0.749,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "mean",
+    "column": "v8_other_text"
+   }
+  },
+  "by_hand": {
+   "label": {
+    "en": "A rule by hand that punishes shared text",
+    "ru": "Правило без обучения, штраф за общий текст"
+   },
+   "value": 0.472,
+   "low": 0.449,
+   "high": 0.498,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "mean",
+    "column": "v1"
+   }
+  },
+  "size": {
+   "label": {
+    "en": "Size of the piece alone",
+    "ru": "Один размер куска"
+   },
+   "value": 0.52,
+   "low": 0.499,
+   "high": 0.541,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "mean",
+    "column": "size"
+   }
+  },
+  "shuffled": {
+   "label": {
+    "en": "Trained on shuffled answers",
+    "ru": "Обучено на перемешанных ответах"
+   },
+   "value": 0.511,
+   "low": 0.488,
+   "high": 0.533,
+   "compute": {
+    "file": "data.csv",
+    "per": "group",
+    "kind": "mean",
+    "column": "shuffled"
+   }
+  }
+ },
+ "rule_note": {
+  "en": "Success and controls were written before counting, but in private notes. The condition for failure was added with this card. The test part was not used: the result is too far from 0.80.",
+  "ru": "Условие успеха и контроли записаны до счёта, но в личных заметках. Условие провала добавлено вместе с карточкой. Проверочную часть не тратили: до 0.80 слишком далеко."
+ },
+ "conclusion": {
+  "en": "Training helps a little, and the answer still cannot be trusted. Most rivals are other parts of the same composition with no text in common, and there the texts give little to go on.",
+  "ru": "Обучение немного помогает, но полагаться на ответ нельзя. Большинство соперников: другие места того же сочинения без общего текста, и там тексты почти ничего не подсказывают."
+ },
+ "weak": {
+  "en": "Tuning data: the best of eight variants was chosen on these same tablets. The data hold no handwriting and no find-spots.",
+  "ru": "Данные настройки: лучший из восьми вариантов выбран на этих же табличках. В данных нет ни почерка, ни места находки."
+ },
+ "learned": {
+  "en": "Copies with the same text are only about 5% of the rivals. The hard part is another passage of the same work.",
+  "ru": "Копии с тем же текстом составляют лишь около 5% соперников. Трудны другие места того же сочинения."
+ },
+ "look": {
+  "en": "About 0.72 for the best variant, and \"fails\" from the rule.",
+  "ru": "Около 0.72 у лучшего варианта и «не подтверждено» по правилу."
+ }
+}

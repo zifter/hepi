@@ -291,12 +291,12 @@ let L=0; const t=p=>Array.isArray(p)?p[L]:p; const $=s=>document.querySelector(s
    Texts are pairs: [English, Russian]. Numbers come from HYPOTHESES.md.
    To change the status of a track, edit "status" in TRACKS:
    has = has results, running = first test done, not published, open = open.
-   HYP, the hypotheses, comes from cards.js, which tools/build_site.py writes. */
+   HYP, the list of hypotheses, comes from cards.js; cards/<ID>.js holds one card and is loaded when the card is opened. tools/build_site.py writes both. */
 const STATUS={has:['In progress, has results','В работе, есть результаты'],running:['First test done, write-up to come as a pull request','Первая проверка сделана, описание придёт отдельным PR'],open:['Open','Открыто']};
 const TRACKS=[
 {status:'has',n:['Joins','Стыки'],q:['Which fragments belong to the same tablet? 45 entries in the catalogue, no new join proven. The process below shows this track.','Какие обломки от одной таблички? В каталоге 45 записей, новых доказанных стыков нет. Процесс ниже показывает это направление.']},
 {status:'has',n:['Identify a fragment','Узнать обломок'],q:['Which composition is it, and which part of it? A first test works on literary pieces from CDLI; on eBL it is not proven.','Из какого он произведения и из какого места? Первая проверка удалась на литературных обломках из CDLI, на eBL не доказано.'],test:['allow the answer "unknown composition" and measure it.','разрешить ответ «произведение неизвестно» и измерить его.']},
-{status:'has',n:['Restore lost text','Восстановить утраченный текст'],q:['What stood in the gap, judging by copies of the same text? In a first test the program was sure about one gap in ten, and right in 96.6% of those.','Что стояло в пробеле, если судить по копиям того же текста? В первой проверке программа была уверена в одном пробеле из десяти и там права в 96.6%.'],test:['hide signs that survive and ask for them back.','спрятать уцелевшие знаки и попросить их вернуть.']},
+{status:'has',n:['Restore lost text','Восстановить утраченный текст'],q:['What stood in the gap, judging by copies of the same text? In a first test the program was sure about one gap in ten, and right in 96.8% of those.','Что стояло в пробеле, если судить по копиям того же текста? В первой проверке программа была уверена в одном пробеле из десяти и там права в 96.8%.'],test:['hide signs that survive and ask for them back.','спрятать уцелевшие знаки и попросить их вернуть.']},
 {status:'open',n:['Reassemble a tablet','Собрать табличку'],q:['Where does each known piece go, and what is still missing?','Где место каждого известного куска и чего ещё не хватает?'],test:['hide the position of one joined piece and predict it.','скрыть место одного из соединённых кусков и предсказать его.']},
 {status:'running',n:['Undeciphered scripts','Непрочитанные письменности'],q:['Can the same methods help with proto-Elamite? Nobody can check a reading here, so we claim no meaning.','Помогут ли те же способы с протоэламской? Проверить чтение здесь некому, поэтому о смысле мы ничего не утверждаем.']}];
 const T={
@@ -443,7 +443,7 @@ const mini=(seed,x,y,w,h,kind,dk)=>{const r=rng(seed),s={t:[seed+1,3],r:[seed+2,
  let mesh='';if(kind===2){const p=[];for(let i=0;i<=5;i++)for(let j=0;j<=5;j++)p.push([x+w*i/5+(r()-.5)*8,y+h*j/5+(r()-.5)*8]);for(let i=0;i<5;i++)for(let j=0;j<5;j++){const a=p[i*6+j],b=p[i*6+j+1],c=p[i*6+j+6],e=p[i*6+j+7];mesh+=`M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}L${f(c[0])} ${f(c[1])}ZM${f(b[0])} ${f(b[1])}L${f(e[0])} ${f(e[1])}L${f(c[0])} ${f(c[1])}`}mesh=`<path class="hair" style="stroke-width:1" d="${mesh}"/>`}
  return frag({tl:[x,y],tr:[x+w,y],br:[x+w,y+h],bl:[x,y+h],s,txt:kind===0?seed:0,x:x+2,y:y+5,nc:Math.ceil(w/20),nr:Math.ceil(h/18),lh:18,sw:20,dk,extra:mesh}).svg};
 const scenes=[
-()=>{let b='';[[20,24,88,70,0],[128,12,70,84,1],[222,30,92,60,0],[336,14,72,78,0,1],[432,26,84,62,1],[540,16,76,80,0],[60,116,74,62,1,1],[164,112,96,64,0],[290,108,70,72,0],[388,116,92,58,1],[510,114,80,66,0,1]].forEach((q,i)=>b+=mini(100+i*9,...q));
+()=>{let b='';[[20,24,88,70,0],[128,12,70,84,1],[222,30,92,60,0],[336,14,72,78,0,1],[432,26,84,62,1],[540,16,76,80,0],[60,116,74,62,1,1],[164,112,96.84,0],[290,108,70,72,0],[388,116,92,58,1],[510,114,80,66,0,1]].forEach((q,i)=>b+=mini(100+i*9,...q));
  [[40,0,['Read by scholars','Прочитан учёными']],[250,1,['Photo only','Только фото']],[460,2,['3D model','Модель 3D']]].forEach(([x,k,p],i)=>{b+=`<g class="pop" style="animation-delay:${.1+i*.09}s">`+mini(300+i*17,x,212,140,104,k);if(k===1)b+=`<path class="acc" d="M${x-10} 222V202H${x+10}M${x+130} 202H${x+150}V222M${x+150} 306V326H${x+130}M${x+10} 326H${x-10}V306"/>`;b+=tx(x+70,362,p,'halo','middle')+'</g>'});
  return svg(376,b,t(['Drawn fragments: some with text, some with a photo only, one as a 3D model','Условные обломки: с текстом, только с фото, один в 3D']))},
 ()=>{let a='',k='';const pick=new Set(),r=rng(9);while(pick.size<50)pick.add(Math.floor(r()*612));for(let i=0;i<612;i++){const x=250+(i%34)*11.3,y=30+Math.floor(i/34)*15.4,s=`<circle class="dot${pick.has(i)?' k':''}" cx="${f(x)}" cy="${f(y)}" r="${pick.has(i)?4.6:3}"/>`;pick.has(i)?k+=s:a+=s}
@@ -497,7 +497,7 @@ function drawLoop(){const c=cases[cs];$('#loop').innerHTML=stages.map((s,i)=>`<l
 /* ---------- tracks ---------- */
 function drawTracks(){$('#tracklist').innerHTML=TRACKS.map(k=>`<li class="${k.status}"><h3>${t(k.n)}</h3><p>${t(k.q)}${k.test?` <span style="color:var(--muted)">${t(T.tcheck)}: ${t(k.test)}</span>`:''}</p><p class="st">${t(STATUS[k.status])}</p></li>`).join('')}
 
-/* ---------- hypotheses, from cards.js ---------- */
+/* ---------- hypotheses, from cards.js and cards/ ---------- */
 const V={holds:['Holds','Подтверждено'],fails:['Fails','Не подтвердилось'],'not proven':['Not proven','Не доказано'],closed:['Closed','Закрыто']};
 const S={runs:['Runs from open data','Считается из открытых данных'],partial:['Last step only','Только последний шаг'],'needs data':['Needs data we cannot share','Нужны данные, которые нельзя выложить'],'not portable yet':['Not published yet','Ещё не выложено'],planned:['Planned','Задумано']};
 const DUE={changed:['data, code or rule changed','изменились данные, код или правило'],mismatch:['last check did not match','последняя проверка не совпала'],trap:['touched by a known trap','задета известной ловушкой'],'weak test':['test may be too weak','проверка могла быть слишком слабой'],'new data':['new data or method','новые данные или метод'],never:['never rechecked','не перепроверялась'],old:['checked long ago','давно не проверяли']};
@@ -532,9 +532,15 @@ function drawHyp(){const on=HYP.filter(shown),rank=Object.keys(DUE),r=h=>{const 
  if(flt.sort==='due')on.sort((a,b)=>r(a)-r(b));
  $('#hcount').textContent=t([`Showing ${on.length} of ${HYP.length}`,`Показано ${on.length} из ${HYP.length}`]);
  $('#cards').innerHTML=on.map(h=>{const c=lastOf(h),d=due(h)[0],o=opened.has(h.id);
-  return `<li id="${h.id}"><h3><button aria-expanded="${o}" aria-controls="b${h.id}" data-id="${h.id}"><span class="id">${h.id}</span><span class="q">${te(h.question)}</span><span>${te(h.result)}</span><span class="v">${t(V[h.verdict])}</span><span class="sm">${c?`${ago(c[0])}, ${t(RES[c[2]])}`:t(DUE.never)}${d&&d[0]!=='never'?`<br>${t(['Review','Пересмотреть'])}: ${t(DUE[d[0]])}`:''}</span></button></h3><div id="b${h.id}"${o?'':' hidden'}>${o?body(h):''}</div></li>`}).join('')}
-function toggle(id,on){const h=HYP.find(x=>x.id===id),b=$('#b'+id),k=document.querySelector(`[data-id="${id}"]`);if(!b)return;
- on?opened.add(id):opened.delete(id);k.setAttribute('aria-expanded',on);b.hidden=!on;b.innerHTML=on?body(h):''}
+  return `<li id="${h.id}"><h3><button aria-expanded="${o}" aria-controls="b${h.id}" data-id="${h.id}"><span class="id">${h.id}</span><span class="q">${te(h.question)}</span><span>${te(h.result)}</span><span class="v">${t(V[h.verdict])}</span><span class="sm">${c?`${ago(c[0])}, ${t(RES[c[2]])}`:t(DUE.never)}${d&&d[0]!=='never'?`<br>${t(['Review','Пересмотреть'])}: ${t(DUE[d[0]])}`:''}</span></button></h3><div id="b${h.id}"${o?'':' hidden'}>${o&&FULL[h.id]?body(FULL[h.id]):''}</div></li>`}).join('')}
+const FULL={},asked={};
+function CARD(h){FULL[h.id]=h}
+const fetchCard=id=>asked[id]||(asked[id]=new Promise(ok=>{const s=document.createElement('script');s.src=`cards/${id}.js`;s.onload=ok;s.onerror=()=>{delete asked[id];s.remove();ok()};document.head.append(s)}));
+/* resolves when the card is on the page */
+async function toggle(id,on){const b=$('#b'+id),k=document.querySelector(`[data-id="${id}"]`);if(!b)return;
+ on?opened.add(id):opened.delete(id);k.setAttribute('aria-expanded',on);b.hidden=!on;b.innerHTML=on&&FULL[id]?body(FULL[id]):'';
+ if(!on||FULL[id])return;
+ await fetchCard(id);const now=$('#b'+id);if(now&&opened.has(id))now.innerHTML=FULL[id]?body(FULL[id]):`<p>${t(['This card could not be loaded.','Карточка не загрузилась.'])} <a href="${H+id.toLowerCase()}">${t(['Read the entry in HYPOTHESES.md','Прочитать запись в HYPOTHESES.md'])}</a></p>`}
 $('#cards').addEventListener('click',e=>{const k=e.target.closest('[data-id]'),c=e.target.closest('[data-copy]');
  if(k){const on=!opened.has(k.dataset.id);toggle(k.dataset.id,on);try{history.replaceState(null,'',on?'#'+k.dataset.id:location.pathname+location.search)}catch(e){}}
  if(c){const s=c.dataset.copy,ok=()=>{c.textContent=t(['Copied','Скопировано']);setTimeout(()=>c.textContent=t(['Copy','Копировать']),1600)};
@@ -542,7 +548,7 @@ $('#cards').addEventListener('click',e=>{const k=e.target.closest('[data-id]'),c
   navigator.clipboard?navigator.clipboard.writeText(s).then(ok,old):old()}});
 function fromHash(){const id=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(!HYP.some(h=>h.id===id))return;
  if(!document.getElementById(id)){flt.topic=flt.verdict=flt.status=flt.due='';drawFilters();drawHyp()}
- toggle(id,true);const show=()=>setTimeout(()=>{document.getElementById(id).scrollIntoView({block:'start'});document.querySelector(`[data-id="${id}"]`).focus({preventScroll:true})},30);
+ const ready=toggle(id,true),show=()=>ready.then(()=>{document.getElementById(id).scrollIntoView({block:'start'});document.querySelector(`[data-id="${id}"]`).focus({preventScroll:true})});
  document.readyState==='complete'?show():addEventListener('load',show,{once:true})}
 
 /* pictures: every number comes from the tables in hypotheses/ */
@@ -568,7 +574,7 @@ function cond(h,c){const m=h.metrics.find(x=>x[0]===c[0]),b={value:['',''],ci_lo
 function body(h){const n=h.needs,B={s:['script','программа'],p:['person','человек'],b:['script and person','программа и человек']};
  const need=[t([`data level ${n.tier}`,`уровень данных ${n.tier}`]),n.download_gb?t([`${n.download_gb<1?Math.round(n.download_gb*1000)+' MB':n.download_gb+' GB'} to download`,`скачать ${n.download_gb<1?Math.round(n.download_gb*1000)+' МБ':n.download_gb+' ГБ'}`]):'',h.status==='runs'?t([`${n.memory_gb} GB of memory, about ${n.minutes} min`,`${n.memory_gb} ГБ памяти, около ${n.minutes} мин`]):'',n.gpu?t(['a graphics card','видеокарта']):'',n.tokens?esc(t(n.tokens.split(' || '))):''].filter(Boolean).join(', ');
  const cmds=h.status==='runs'?[`python verify.py ${h.id}`,`python verify.py ${h.id} --full`]:h.metrics.some(m=>m[5]==='script')?[`python verify.py ${h.id}`]:[];
- const rl=(k,l)=>h.rule[k].length?`<p><b>${t(l)}</b><br>${h.rule[k].map(c=>cond(h,c)).join('<br>')}</p>`:'';
+ const rl=(k,l,r=h.rule)=>r[k].length?`<p><b>${t(l)}</b><br>${r[k].map(c=>cond(h,c)).join('<br>')}</p>`:'';
  const script=h.metrics.filter(m=>m[5]==='script').length;
  const steps=[
  [['Observation','Наблюдение'],`<p>${te(h.observation)}</p>`,'p'],
@@ -577,9 +583,9 @@ function body(h){const n=h.needs,B={s:['script','программа'],p:['person
  [['Null hypothesis','Нулевая гипотеза'],`<p>H0: ${te(h.h0)}</p>`,'p'],
  [['Other explanations','Другие объяснения'],h.rivals.map(r=>`<p>${te(r[0])} <span style="color:var(--muted)">${te(r[1])}</span></p>`).join(''),h.rivals.some(r=>r[2])?'b':'p'],
  [['Plan','План'],`<p>${te(h.data)} ${t(['Counted as independent:','Независимая единица:'])} ${te(h.unit)}.</p><p>${te(h.power)}</p><p>${h.variants?t([`Variants tried: ${h.variants}.`,`Испробовано вариантов: ${h.variants}.`]):t(['The number of variants was not written down.','Число вариантов не записано.'])}</p>`,'b'],
- [['Rule','Правило'],rl('success',['Success needs all of','Успех, если всё это верно'])+rl('controls',['Controls that must hold','Контроли, которые должны сойтись'])+rl('failure',['Failure is any of','Провал, если верно хоть одно'])+`<p class="sm">${te(h.rule_note)}</p>`,'s'],
+ [['Rule','Правило'],rl('success',['Success needs all of','Успех, если всё это верно'])+rl('controls',['Controls that must hold','Контроли, которые должны сойтись'])+rl('failure',['Failure is any of','Провал, если верно хоть одно'])+`<p class="sm">${te(h.rule_note)}</p>`+(h.second?`<p style="margin-top:20px"><b>${t(['A second rule','Второе правило'])}</b><br>${te(h.second.note)}</p>`+rl('success',['Success needs all of','Успех, если всё это верно'],h.second.rule)+rl('controls',['Controls that must hold','Контроли, которые должны сойтись'],h.second.rule):''),'s'],
  [['Result','Результат'],h.metrics.map(m=>`<p>${te(m[1])}: <strong>${ci(m[2],m[3],m[4])}</strong>${m[5]==='quoted'?` <span class="sm">${t(['quoted from our notes','из наших записей'])}</span>`:''}</p>`).join(''),script===h.metrics.length?'s':script?'b':'p'],
- [['Verdict','Вывод'],`<p>${t(['By the rule:','По правилу:'])} <strong>${t(V[h.rule_verdict])}</strong>${h.verdict!==h.rule_verdict?`. ${t(['In the log:','В журнале:'])} <strong>${t(V[h.verdict])}</strong>`:''}</p>${h.differs?`<p>${te(h.differs)}</p>`:''}<p>${te(h.conclusion)}</p>`,'b'],
+ [['Verdict','Вывод'],`<p>${t(['By the rule:','По правилу:'])} <strong>${t(V[h.rule_verdict])}</strong>${h.verdict!==h.rule_verdict?`. ${t(['In the log:','В журнале:'])} <strong>${t(V[h.verdict])}</strong>`:''}</p>${h.differs?`<p>${te(h.differs)}</p>`:''}${h.second?`<p>${t(['By the second rule, written after the first numbers:','По второму правилу, записанному после первых цифр:'])} <strong>${t(V[h.second.verdict])}</strong></p>`:''}<p>${te(h.conclusion)}</p>`,'b'],
  [['Strength of evidence','Сила доказательства'],`<p>${t(LV[h.level])}${h.level==='exploratory'?t([': no public record shows the rule from before the result.',': нет открытой записи правила, сделанной до результата.']):''}${h.prereg?` <a href="${h.prereg}">${t(['Recorded plan','Записанный план'])}</a>`:''}</p>`,'s'],
  [['What changed','Что изменилось'],`<p>${te(h.learned)}</p>`,'p']];
  return `<div class="card"><section>${figure(h)||`<h4>${t(['No picture','Без рисунка'])}</h4><p>${t(['The numbers of single pairs cannot be shown here.','Числа по отдельным парам показать нельзя.'])}</p>`}</section>

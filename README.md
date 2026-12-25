@@ -71,7 +71,7 @@ All five are open to everyone.
 
 | Track | Question | Status |
 | --- | --- | --- |
-| 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 45 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
+| 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 47 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
 | 2. Identify a fragment | Which composition is it, and which part of it? | **Open, first test done.** Works on literary pieces from CDLI, not proven on eBL: [I1](HYPOTHESES.md#i1) |
 | 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open, first test done.** Copies help, and one gap in ten is filled reliably: [G1](HYPOTHESES.md#g1) |
 | 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open** |
@@ -105,7 +105,7 @@ python verify.py H1          # recount the numbers of H1 and apply its rule, sec
 python verify.py --stale     # what is due for another look, and why
 ```
 
-Three entries run from the open data ([T7](HYPOTHESES.md#t7), [K1](HYPOTHESES.md#k1), [K2](HYPOTHESES.md#k2)), 36 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
+Twelve entries run from the open data ([T3](HYPOTHESES.md#t3) to [T7](HYPOTHESES.md#t7), [T13](HYPOTHESES.md#t13), [K1](HYPOTHESES.md#k1) to [K3](HYPOTHESES.md#k3), [K6](HYPOTHESES.md#k6), [G1](HYPOTHESES.md#g1), [I1](HYPOTHESES.md#i1)), 29 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
 
 ## Open questions
 
@@ -113,7 +113,7 @@ Track 4 is open as a whole: a fair first test with a simple baseline would be a 
 
 1. **Join or copy?** Find any signal in the text that ranks a join above a copy when the two pieces share no surviving text ([K2](HYPOTHESES.md#k2)). This is the main obstacle.
 2. **"No partner here."** Agents are told that a partner exists. Can one learn to say no, with a threshold checked on tablets it was not chosen on ([T2](HYPOTHESES.md#t2))?
-3. **Do the lines continue each other?** Our strict rule loses about 85% of real joins ([K3](HYPOTHESES.md#k3)). Is there a better one?
+3. **Do the lines continue each other?** Our strict rule loses about 90% of touching joins, a softer one more than half ([K3](HYPOTHESES.md#k3)). Is there a better one?
 4. **A new, clean test set.** Our held-out half is used up. How can one build another from joins that neither the models nor we have seen ([data still untouched](HYPOTHESES.md#data-still-untouched))?
 5. **Repeat our numbers.** An independent rerun of [T7](HYPOTHESES.md#t7) or [T1](HYPOTHESES.md#t1), or a mistake found in them, is as useful as a new idea.
 6. **Real broken edges in 3D** (large download). Precise scans looked promising in a simulation only ([S3](HYPOTHESES.md#s3)).

@@ -1,0 +1,2 @@
+# Only for src/encoder.py (T3, T4). About 100 MB on a Mac, much more on Linux with NVIDIA libraries.
+torch==2.16.0

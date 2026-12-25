@@ -10,7 +10,7 @@
 A report is written to work/verify/<ID>.md; paste it into a pull request of the kind "reproduction". Nothing is downloaded and no website is contacted.
 Repeating a held-out number is fine. Using it to choose a method is not."""
 
-import argparse, csv, hashlib, json, os, platform, subprocess, sys, time
+import argparse, csv, hashlib, importlib.util, json, os, platform, subprocess, sys, time
 from datetime import date, datetime
 from pathlib import Path
 
@@ -105,12 +105,24 @@ def count(spec, path):
         x = col(t, spec["column"])
     elif kind == "mean_gain":
         x = col(t, spec["column"]) - col(t, spec["over"])
+    elif kind == "calibration":  # rows are bins: stated chance, share right, number of answers
+        n = col(t, spec["weight"])
+        return [float(np.average(np.abs(col(t, spec["column"]) - col(t, spec["over"])), weights=n)), None, None]
     elif kind == "above":  # share of rows with a value above a limit
         x = np.where(np.isfinite(col(t, spec["column"])), col(t, spec["column"]) > spec["limit"], np.nan)
     elif kind == "is":  # share of rows with a certain word
         x = np.isin(np.array(t[spec["column"]], object), spec["words"]).astype(float)
     else:
         raise ValueError(f"unknown measure {kind}")
+    if spec.get("per") == "group":  # every group counts once, however many rows it has
+        def means(rows):
+            rows = rows & np.isfinite(x)
+            return {g: x[rows & (group == g)].mean() for g in np.unique(group[rows])}
+        m = means(keep)
+        if "against" in spec:  # other rows of the same groups
+            o = means(np.all([np.array(t[k], object) == v for k, v in spec["against"].items()], 0))
+            m = {g: v - o[g] for g, v in m.items() if g in o}
+        x, group, keep = np.array(list(m.values())), np.array(list(m)), np.ones(len(m), bool)
     keep &= np.isfinite(x)
     x, group = x[keep], group[keep]
     if kind == "median":
@@ -132,11 +144,13 @@ def count(spec, path):
 def where(i, file, full):
     """The saved table, or the one that a full run has just written."""
     owner, name = file.split("/") if "/" in file else (i, file)
-    return WORK / "results" / f"{owner}.csv" if full else C.CARDS / owner / name
+    run = f"{owner}.csv" if name == "data.csv" else f"{owner}-{name}"  # data.csv of G1 is G1.csv, sure.csv is G1-sure.csv
+    return WORK / "results" / run if full else C.CARDS / owner / name
 
 
-def compare(card, got):
-    """{metric: 'match' | 'mismatch' | 'quoted'}. Resampling is random, so the ends of an interval may differ by `tolerance`."""
+def compare(card, got, full=False):
+    """{metric: 'match' | 'mismatch' | 'quoted'}. Resampling is random, so the ends of an interval may differ by `tolerance`.
+    A network does not learn exactly the same on every computer: in a full run its numbers may differ by `varies`."""
     out = {}
     for k, m in card["metrics"].items():
         if k not in got:
@@ -144,6 +158,8 @@ def compare(card, got):
             continue
         tol = m.get("tolerance", 0.015)
         exact = 0.0055 if m.get("rounded") else 0.0011  # some old notes kept only two digits
+        if full and "varies" in m:
+            exact, tol = max(exact, m["varies"]), tol + m["varies"]
         near = [abs(a - b) <= t for a, b, t in zip(got[k], (m["value"], m.get("low"), m.get("high")), (exact, tol, tol)) if a is not None and b is not None]
         out[k] = "match" if all(near) else "mismatch"
     return out
@@ -154,6 +170,10 @@ def missing(card):
     out = []
     if not (DATA / SNAPSHOT).is_file():
         out.append("the eBL text snapshot (74 MB): python src/fetch.py")
+    out += [how for f, how in card["needs"].get("files", {}).items() if not (DATA / f).is_file()]
+    for name, file in card["needs"].get("packages", {}).items():
+        if importlib.util.find_spec(name) is None:
+            out.append(f"the package {name}: pip install -r {file}")
     try:
         ram = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30
         if ram < card["needs"]["memory_gb"]:
@@ -203,7 +223,7 @@ def check(i, card, full=False):
                 md5[p.name if full else str(p.relative_to(C.CARDS))] = hashlib.md5(p.read_bytes()).hexdigest()
     if full:
         md5 = {SNAPSHOT: hashlib.md5((DATA / SNAPSHOT).read_bytes()).hexdigest()}
-    how = compare(card, got)
+    how = compare(card, got, full)
     known = {k: got.get(k, v) for k, v in C.numbers(card).items()}
     result = "none" if not got else "mismatch" if "mismatch" in how.values() else "partial" if "quoted" in how.values() else "match"
     return dict(got=got, how=how, md5=md5, verdict=C.verdict(card, known), known=known, result=result, seconds=round(time.time() - t, 1))
@@ -218,6 +238,10 @@ def report(i, card, r, full):
         if card["rule"][part]:
             L += [f"  {name}:"] + ["    " + rule_text(c, card, r["known"]) for c in card["rule"][part]]
     L.append(f"  Verdict by the rule: {r['verdict']}. Written: {card['verdict']}." + (f" {card['verdict_differs']['en']}" if card.get("verdict_differs") else ""))
+    if card.get("second_rule"):
+        s = card["second_rule"]
+        L += ["", f"  A second rule. {s['note']['en']}"] + ["    " + rule_text(c, card, r["known"]) for part in ("success", "controls", "failure") for c in s[part]]
+        L += [f"  Verdict by the second rule: {C.verdict(dict(card, rule=s), r['known'])}. It does not replace the first.", ""]
     L.append(f"  Evidence: {C.level(card, C.checks(i))[0]}. {STATUS_NOTE(card, full)}")
     L.append(f"  RESULT: {SAY[r['result']]}")
     return "\n".join(L)

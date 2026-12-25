@@ -26,8 +26,8 @@ Every question goes through the same steps, and each has a field in its [card](h
 - **H0.** Once restored signs are removed, layout adds nothing.
 - **Other explanation.** Editors restored the line ends *from the partner*. Control: use surviving signs only.
 - **Rule.** Success: the lower end of the gain on surviving signs is above 0. Failure: its upper end is below 0.05.
-- **Result.** With restored signs +0.055 [0.026; 0.086], which looks like a success. On surviving signs 0.000 [−0.010; 0.011].
-- **Verdict.** The upper end, 0.011, is below 0.05: *fails*. The other explanation was the right one.
+- **Result.** With restored signs +0.052 [0.023; 0.080], which looks like a success. On surviving signs +0.013 [0.000; 0.025].
+- **Verdict.** The upper end, 0.025, is below 0.05: *fails*. Most of the gain came from the restorations.
 
 Written as data, the rule is `{"metric": "gain_clean", "bound": "ci_low", "op": ">", "value": 0}`.
 
@@ -47,7 +47,7 @@ The level is computed too.
 - **Preregistered:** recorded first, unchanged, variants counted.
 - **Independently repeated:** also came out with new data, or with someone else's own code. Running our code again checks our arithmetic, not the claim.
 
-**All 47 entries so far are exploratory.** Some of their rules were written before counting, but in private notes, so nobody outside can check that. For the others the rule was put into this form afterwards; the card says which. We applied one common rule to these and did not adjust it to the old verdicts. Where the two disagree, the card shows both.
+**All 49 entries so far are exploratory.** Some of their rules were written before counting, but in private notes, so nobody outside can check that. For the others the rule was put into this form afterwards; the card says which. We applied one common rule to these and did not adjust it to the old verdicts. Where the two disagree, the card shows both.
 
 ## Time to look again
 

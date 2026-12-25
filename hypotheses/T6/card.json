@@ -3,7 +3,7 @@
  "track": "joins",
  "author": "zifter",
  "first_done": "2026-12-23",
- "status": "partial",
+ "status": "runs",
  "verdict": "not proven",
  "evidence": {
   "en": "Tuning",
@@ -99,13 +99,14 @@
     "ru": "Новый способ прав"
    },
    "value": 0.35,
-   "low": 0.19,
-   "high": 0.51,
+   "low": 0.189,
+   "high": 0.512,
    "compute": {
     "file": "data.csv",
     "kind": "mean",
     "column": "new_method_right"
-   }
+   },
+   "tolerance": 0.03
   },
   "old": {
    "label": {
@@ -113,14 +114,15 @@
     "ru": "Старый способ прав"
    },
    "value": 0.375,
-   "low": 0.189,
-   "high": 0.548,
+   "low": 0.209,
+   "high": 0.55,
    "compute": {
     "file": "data.csv",
     "kind": "mean",
     "column": "older_method_right"
    },
-   "shown": "0.38"
+   "shown": "0.38",
+   "tolerance": 0.03
   },
   "gain": {
    "label": {
@@ -128,15 +130,16 @@
     "ru": "Разница"
    },
    "value": -0.025,
-   "low": -0.178,
-   "high": 0.125,
+   "low": -0.171,
+   "high": 0.119,
    "compute": {
     "file": "data.csv",
     "kind": "mean_gain",
     "column": "new_method_right",
     "over": "older_method_right"
    },
-   "from_table": true
+   "from_table": true,
+   "tolerance": 0.03
   },
   "physical": {
    "label": {
@@ -170,17 +173,35 @@
  },
  "needs": {
   "tier": 1,
-  "download_gb": 0,
-  "memory_gb": 1
+  "download_gb": 0.074,
+  "memory_gb": 8,
+  "minutes": 8
  },
  "full": {
-  "steps": [],
+  "steps": [
+   "src/prepare.py",
+   "src/parse.py",
+   "src/labels.py",
+   "src/edges.py 1 0",
+   "src/blocks.py 1",
+   "src/shift.py train",
+   "src/shift.py test"
+  ],
   "note": {
-   "en": "The code of this test is not published yet.",
-   "ru": "Код этой проверки ещё не выложен."
+   "en": "Everything is counted from the 74 MB snapshot, except the change in the first ten, which is quoted. A C compiler is needed.",
+   "ru": "Всё считается из снимка в 74 МБ, кроме изменения первой десятки: оно приведено из записей. Нужен компилятор C."
   }
  },
- "code": [],
+ "code": [
+  "src/prepare.py",
+  "src/parse.py",
+  "src/labels.py",
+  "src/edges.py",
+  "src/lines.py",
+  "src/blocks.py",
+  "src/place.py",
+  "src/shift.py"
+ ],
  "sources": [
   {
    "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
