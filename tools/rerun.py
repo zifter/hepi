@@ -29,7 +29,7 @@ SAME_RUN = {"K1": "T7"}
 MODEL = {"T7": "model.pkl", "I1": "identify-model.pkl", "G1": "fill-model.pkl"}
 SAY = {
     "train": "New cases only to learn from. The check is the old one, and it was used before: this shows what more training does, it is not a new proof.",
-    "test": "The program and its settings are frozen. Enough new tablets are an independent check; the old ones are shown apart and never mixed in.",
+    "test": "The program and its settings are frozen. Enough new tablets count as an independent check if no match with old or tested ones is found; the old ones are shown apart and never mixed in.",
     "search": "Only the collection grows; the program is frozen, and both sides of the comparison are counted again. The check is the old one, used before.",
 }
 CONTENT = {  # md5 of an open file -> checksum of what it says, so that a space more or less does not make it another file
@@ -325,7 +325,7 @@ def lessons(i, card, d):
             return ["The new tablets have no case for the deciding number, so they say nothing about the verdict."]
         if not C.enough(card, d):
             return [f"This proves nothing: a verdict needs at least {C.FEWEST} new tablets."]
-        out.append("This was no whole run on the open data, so it is no independent check." if d.get("trial") else "Some of these tablets were tested before, so this is no independent check." if d["tested_before"] else "Nobody can tell here whether these tablets were tested before, so this is no independent check." if d.get("tested_unknown") else "This is an independent check: no new tablet was used to learn or to choose settings here.")
+        out.append("This was no whole run on the open data, so it is no independent check." if d.get("trial") else "Some of these tablets were tested before, so this is no independent check." if d["tested_before"] else "Nobody can tell here whether these tablets were tested before, so this is no independent check." if d.get("tested_unknown") else "No match with old or tested tablets was found, by number or by text; this is what 'independent' means here. Short, changed or cut texts can be missed, so a person should check where the tablets come from.")
         if lo is not None and 2.8 * (hi - lo) / 3.92 > card["plan"]["smallest_effect"]:
             out.append(f"It is a small one: it finds a true effect of {2.8 * (hi - lo) / 3.92:.2f} in 4 cases of 5, and {card['plan']['smallest_effect']} would matter.")
         return out

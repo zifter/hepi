@@ -40,7 +40,7 @@ python verify.py T7 --add my-joins --to test --by your-account # say it, then co
 | `--to` | What the new material is for | What it can show |
 | --- | --- | --- |
 | `train` | more cases to learn from; the check stays the same, row for row | does more training help? No new proof, the check was used before |
-| `test` | new tablets to test on; program and settings are frozen | an **independent check**, if there are at least 30 new tablets. New and old tablets are shown apart, never as one number |
+| `test` | new tablets to test on; program and settings are frozen | an **independent check**, if there are at least 30 new tablets. Independent means that no match with old or tested tablets was found, by number or by text; short, changed or cut texts can be missed. New and old tablets are shown apart, never as one number |
 | `search` | more pieces to search in; the program is frozen and both sides of the comparison are counted again | does the result hold in a larger collection? No new proof |
 
 The folder holds `addition.json` and at least one kind of data:
