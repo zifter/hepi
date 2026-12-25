@@ -4,7 +4,7 @@ A catalogue of every question this project has tested, including the ones that f
 
 A cuneiform tablet often survives as several pieces with different museum numbers. We look for pieces of **the same tablet** (a *join*) among tens of thousands of fragments. **We have not proven a single new join.** Pairs our search found that turned out to be real were already known to scholars.
 
-**Counts:** 47 entries: 10 holds, 16 fails, 15 not proven, 6 closed.
+**Counts:** 47 entries: 11 holds, 16 fails, 14 not proven, 6 closed.
 
 ## What works best
 
@@ -30,7 +30,7 @@ A cuneiform tablet often survives as several pieces with different museum number
 
 ## Check an entry
 
-Each entry has [a card](hypotheses/README.md) with its rule and, where possible, an anonymous table. `python verify.py <ID>` recounts the numbers and applies the rule. On 2026-12-25 we compared every verdict with its rule and changed five: T6, S1, S4 and K4 to *not proven*, H3 to *fails*; the entries say why. In T4 and H3 one side number comes out slightly different. "Closed" is a decision to stop, not an outcome of a rule.
+Each entry has [a card](hypotheses/README.md) with its rule and, where possible, an anonymous table. `python verify.py <ID>` recounts the numbers and applies the rule. On 2026-12-25 we compared every verdict with its rule and changed five: T6, S1, S4 and K4 to *not proven*, H3 to *fails*; the entries say why. T3 changed to *holds* the same day, when its missing control was counted. In H3 one side number comes out slightly different. "Closed" is a decision to stop, not an outcome of a rule.
 
 ## Summary
 
@@ -38,8 +38,8 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | --- | --- | --- | --- | --- |
 | [T1](#t1) | Can an agent pick the join from 50 candidates? | Held-out | 33/55 first, simple model 16/55 | holds |
 | [T2](#t2) | Can an agent also say "no join here"? | Tuning | 16/28 right, 5/28 false alarms | not proven |
-| [T3](#t3) | Do combined text signals and a neural encoder improve search? | Tuning | top-50 0.582 → 0.717, on text with restorations | not proven |
-| [T4](#t4) | Does line layout help? | Tuning | +0.055, then 0.000 without restorations | fails |
+| [T3](#t3) | Do combined text signals and a neural encoder improve search? | Tuning | top-50 +0.135, and +0.215 without restorations; the encoder adds nothing there | holds |
+| [T4](#t4) | Does line layout help? | Tuning | +0.052, then +0.013 without restorations | fails |
 | [T5](#t5) | Does it help if two pieces rank each other highly? | Tuning, then held-out side number | +0.050 on tuning, +0.046 held-out | not proven |
 | [T6](#t6) | Does the place in the composition identify the partner? | Tuning | right shift 0.35, older method 0.38 | not proven |
 | [T7](#t7) | Does search through the same composition beat the baseline? | Held-out | top-10 +0.135 [0.086; 0.184] | holds |
@@ -114,21 +114,22 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 ### T3. Do combined text signals and a neural encoder improve search?
 
 - **Compared:** 237 queries. Sign search alone, a combination of signals, and the combination plus an encoder trained with a [contrastive goal](LITERATURE.md#oord2018representation).
-- **Result (tuning):** top-50 0.582, 0.696 and 0.717. The encoder alone was weaker than plain search (0.392). Counted later from the saved table: everything together over sign search +0.135 [0.088; 0.184], the encoder over the combination +0.021 [0.000; 0.045].
-- **Control:** cross-validation by tablet group.
-- **Verdict: not proven.** The encoder adds 4.5 points at most. All these numbers used text that editors had restored, so [T7](#t7) replaces them.
-- **Weak point:** see [restored text](#trap-restored).
-- **Code:** not published.
+- **Result (tuning):** top-50 0.582, 0.696 and 0.717. Everything together over sign search +0.135 [0.086; 0.186], the combination alone +0.114 [0.062; 0.165]. The encoder alone was weaker than plain search (0.392) and adds +0.021 [0.000; 0.044] to the combination.
+- **Control:** the same on surviving signs only, with an encoder trained without restored signs. Sign search falls to 0.350, everything together to 0.565: **+0.215** [0.146; 0.285]. The combination alone gives +0.211 [0.143; 0.278], the encoder adds +0.004 [−0.022; 0.028]. All cross-validated by tablet group.
+- **Verdict: holds.** **Verdict changed on 2026-12-25**, was "not proven": the control had never been run. The rule was fixed before the control was counted, but after the main number was known. It judges everything together: the gain belongs to the combined signals. We see no use for the encoder.
+- **Weak point:** the signals were chosen on these same queries. [T7](#t7) is the test on held-out tablets.
+- **Code:** [combine.py](src/combine.py), [encoder.py](src/encoder.py).
 
 <a id="t4"></a>
 ### T4. Does the layout of lines help?
 
 - **Compared:** 237 queries, combined search with and without line layout, 6 variants tried.
-- **Result (tuning):** first place +0.055 [0.026; 0.086].
-- **Control:** the same test without restored signs: 0.000 [−0.010; 0.011].
-- **Verdict: fails.** The later entry cancels the earlier gain.
-- **Weak point:** the corrected figure comes from one agent's analysis.
-- **Code:** not published.
+- **Result (tuning):** first place +0.052 [0.023; 0.080].
+- **Control:** the same test on surviving signs only: +0.013 [0.000; 0.025].
+- **First count:** +0.055 and 0.000 [−0.010; 0.011]. The features are the same in both counts. The order in which the model got them was not written down, and it matters a little: five other orders gave 0.008 to 0.011.
+- **Verdict: fails.** Whatever is left without restored signs is at most half of the 0.05 that would matter.
+- **Weak point:** see [restored text](#trap-restored). The features were chosen on these same queries.
+- **Code:** [layout.py](src/layout.py), [combine.py](src/combine.py).
 
 <a id="t5"></a>
 ### T5. Does it help if two pieces rank each other highly?

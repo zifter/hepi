@@ -10,7 +10,7 @@
 A report is written to work/verify/<ID>.md; paste it into a pull request of the kind "reproduction". Nothing is downloaded and no website is contacted.
 Repeating a held-out number is fine. Using it to choose a method is not."""
 
-import argparse, csv, hashlib, json, os, platform, subprocess, sys, time
+import argparse, csv, hashlib, importlib.util, json, os, platform, subprocess, sys, time
 from datetime import date, datetime
 from pathlib import Path
 
@@ -135,8 +135,9 @@ def where(i, file, full):
     return WORK / "results" / f"{owner}.csv" if full else C.CARDS / owner / name
 
 
-def compare(card, got):
-    """{metric: 'match' | 'mismatch' | 'quoted'}. Resampling is random, so the ends of an interval may differ by `tolerance`."""
+def compare(card, got, full=False):
+    """{metric: 'match' | 'mismatch' | 'quoted'}. Resampling is random, so the ends of an interval may differ by `tolerance`.
+    A network does not learn exactly the same on every computer: in a full run its numbers may differ by `varies`."""
     out = {}
     for k, m in card["metrics"].items():
         if k not in got:
@@ -144,6 +145,8 @@ def compare(card, got):
             continue
         tol = m.get("tolerance", 0.015)
         exact = 0.0055 if m.get("rounded") else 0.0011  # some old notes kept only two digits
+        if full and "varies" in m:
+            exact, tol = max(exact, m["varies"]), tol + m["varies"]
         near = [abs(a - b) <= t for a, b, t in zip(got[k], (m["value"], m.get("low"), m.get("high")), (exact, tol, tol)) if a is not None and b is not None]
         out[k] = "match" if all(near) else "mismatch"
     return out
@@ -154,6 +157,9 @@ def missing(card):
     out = []
     if not (DATA / SNAPSHOT).is_file():
         out.append("the eBL text snapshot (74 MB): python src/fetch.py")
+    for name, file in card["needs"].get("packages", {}).items():
+        if importlib.util.find_spec(name) is None:
+            out.append(f"the package {name}: pip install -r {file}")
     try:
         ram = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30
         if ram < card["needs"]["memory_gb"]:
@@ -203,7 +209,7 @@ def check(i, card, full=False):
                 md5[p.name if full else str(p.relative_to(C.CARDS))] = hashlib.md5(p.read_bytes()).hexdigest()
     if full:
         md5 = {SNAPSHOT: hashlib.md5((DATA / SNAPSHOT).read_bytes()).hexdigest()}
-    how = compare(card, got)
+    how = compare(card, got, full)
     known = {k: got.get(k, v) for k, v in C.numbers(card).items()}
     result = "none" if not got else "mismatch" if "mismatch" in how.values() else "partial" if "quoted" in how.values() else "match"
     return dict(got=got, how=how, md5=md5, verdict=C.verdict(card, known), known=known, result=result, seconds=round(time.time() - t, 1))

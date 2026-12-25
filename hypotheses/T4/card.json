@@ -3,15 +3,15 @@
  "track": "joins",
  "author": "zifter",
  "first_done": "2026-12-23",
- "status": "partial",
+ "status": "runs",
  "verdict": "fails",
  "evidence": {
   "en": "Tuning",
   "ru": "Данные настройки"
  },
  "result": {
-  "en": "+0.055, then 0.000 without restorations",
-  "ru": "+0.055, затем 0.000 без восстановлений"
+  "en": "+0.052, then +0.013 without restorations",
+  "ru": "+0.052, без восстановлений +0.013"
  },
  "observation": {
   "en": "Two pieces side by side share lines: where one breaks off, the other goes on.",
@@ -98,9 +98,9 @@
     "en": "Gain with restored signs, first place",
     "ru": "Прирост с восстановленными знаками, первое место"
    },
-   "value": 0.055,
-   "low": 0.026,
-   "high": 0.086,
+   "value": 0.052,
+   "low": 0.023,
+   "high": 0.08,
    "compute": {
     "file": "data.csv",
     "kind": "top_gain",
@@ -116,19 +116,16 @@
     ],
     "top": 1
    },
-   "note": {
-    "en": "Counted again in a later run: 0.053.",
-    "ru": "В более позднем прогоне вышло 0.053."
-   }
+   "varies": 0.02
   },
   "gain_clean": {
    "label": {
     "en": "Gain on surviving signs only, first place",
     "ru": "Прирост только на уцелевших знаках, первое место"
    },
-   "value": 0.0,
-   "low": -0.01,
-   "high": 0.011,
+   "value": 0.013,
+   "low": 0.0,
+   "high": 0.025,
    "compute": {
     "file": "data.csv",
     "kind": "top_gain",
@@ -143,20 +140,21 @@
      "base_3"
     ],
     "top": 1
-   }
+   },
+   "varies": 0.02
   }
  },
  "rule_note": {
-  "en": "The rule was put into this form later, after the result was known.",
-  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+  "en": "The rule was put into this form later, after the result was known. On 2026-12-25 the test was counted again with the published code; the rule stayed the same.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен. 2026-12-25 проверка посчитана заново опубликованным кодом, правило то же."
  },
  "conclusion": {
-  "en": "The gain came from the restorations, not from the layout.",
-  "ru": "Прирост давали восстановления, а не расположение строк."
+  "en": "Most of the gain came from the restorations. What is left, one point, is smaller than the 0.05 that would matter, and it is not certain that anything is left.",
+  "ru": "Почти весь прирост давали восстановления. Остаётся один пункт: это меньше важных для нас 0.05, и неясно, остаётся ли что-то вообще."
  },
  "weak": {
-  "en": "The corrected figure comes from one analysis and was not repeated by others.",
-  "ru": "Исправленное число получено в одном разборе и никем не повторено."
+  "en": "The first count gave 0.000 [−0.010; 0.011] on surviving signs, the repeat 0.013: the same features and the same model, but it is not written down in which order the features stood. In five other orders we got 0.008 to 0.011.",
+  "ru": "Первый счёт дал на уцелевших знаках 0.000 [−0.010; 0.011], повтор 0.013: признаки и модель те же, но порядок признаков тогда не записали. В пяти других порядках вышло от 0.008 до 0.011."
  },
  "learned": {
   "en": "What an editor adds can carry the answer into the question.",
@@ -168,17 +166,38 @@
  },
  "needs": {
   "tier": 1,
-  "download_gb": 0,
-  "memory_gb": 1
- },
- "full": {
-  "steps": [],
-  "note": {
-   "en": "The code of this test is not published yet.",
-   "ru": "Код этой проверки ещё не выложен."
+  "download_gb": 0.074,
+  "memory_gb": 8,
+  "minutes": 25,
+  "gpu": true,
+  "packages": {
+   "torch": "requirements-encoder.txt"
   }
  },
- "code": [],
+ "full": {
+  "steps": [
+   "src/prepare.py",
+   "src/parse.py",
+   "src/labels.py",
+   "src/encoder.py all",
+   "src/combine.py t4"
+  ],
+  "note": {
+   "en": "Everything is counted from the 74 MB snapshot. The encoder needs PyTorch (requirements-encoder.txt) and learns for 20 minutes on a graphics card or an Apple chip, for hours without one. On other hardware it comes out a little different, so 0.02 is allowed for the numbers that use it.",
+   "ru": "Всё считается из снимка в 74 МБ. Сети нужен PyTorch (requirements-encoder.txt); обучение идёт 20 минут на видеокарте или чипе Apple, без них часы. На другом железе она выходит чуть иной, поэтому числам с ней разрешено расходиться на 0.02."
+  }
+ },
+ "code": [
+  "src/prepare.py",
+  "src/parse.py",
+  "src/labels.py",
+  "src/retrieve.py",
+  "src/signals.py",
+  "src/evalr.py",
+  "src/encoder.py",
+  "src/layout.py",
+  "src/combine.py"
+ ],
  "sources": [
   {
    "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",

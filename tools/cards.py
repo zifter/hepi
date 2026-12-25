@@ -344,9 +344,9 @@ def all_problems():
     for i, c in cards.items():
         out += [f"hypotheses/{i}/card.json: {x}" for x in problems(i, c, log, text=text)]
         about = [(n, t) for n, t in notes if re.search(rf"\b{i}\b", t)]
-        for n, t in about:  # older notes keep the numbers of their day
-            if n[:10] == about[-1][0][:10] and all(isinstance(x, dict) for x in c["metrics"].values()):
-                out += [f"log/{n}: {i}: {x}" for x in wrong_intervals(c, t)]
+        day = about[-1][0][:10] if about else ""  # older notes keep the numbers of their day; two notes of one day may tell a correction
+        if day and all(isinstance(x, dict) for x in c["metrics"].values()):
+            out += [f"log/{day}: {i}: {x}" for x in wrong_intervals(c, "\n".join(t for n, t in about if n.startswith(day)))]
         for p in sorted((CARDS / i / "checks").glob("*.json")):
             out += [f"{p.relative_to(ROOT)}: {x}" for x in check_problems(p.name, json.loads(p.read_text(encoding="utf8")), c)]
     return out

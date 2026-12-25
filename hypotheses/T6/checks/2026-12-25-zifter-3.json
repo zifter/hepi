@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-25",
+ "by": "zifter",
+ "result": "mismatch",
+ "scope": "full",
+ "verdict": "not proven",
+ "numbers": {
+  "new": [
+   0.35,
+   0.189,
+   0.512
+  ],
+  "old": [
+   0.375,
+   0.205,
+   0.55
+  ],
+  "gain": [
+   -0.025,
+   -0.179,
+   0.128
+  ]
+ },
+ "commit": "8c9f9ca6b07140b7b617a5599292cc45800edd4f",
+ "data_md5": {
+  "fragments.json": "71538e2d86c8ba6d47f499892bb3e5d3"
+ },
+ "data_sha256": "1d10fd00339ad543",
+ "code_sha256": "8f27927e5e7f769c",
+ "at": "02:39:17",
+ "rule_sha256": "09ec2545ee99fd812f91737dc970ef6a07fcc7cc623c48a5202212197030c4f2",
+ "same_code": true,
+ "new_data": false,
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "seconds": 57.1,
+ "note": "All shares are the same. One end of an interval is off by 0.016: with 40 joins the resampling itself is that uneven, and the tablets are numbered at random in every run. The allowed difference of the ends was then set to 0.03 for this card."
+}

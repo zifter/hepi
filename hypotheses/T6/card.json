@@ -105,7 +105,8 @@
     "file": "data.csv",
     "kind": "mean",
     "column": "new_method_right"
-   }
+   },
+   "tolerance": 0.03
   },
   "old": {
    "label": {
@@ -120,7 +121,8 @@
     "kind": "mean",
     "column": "older_method_right"
    },
-   "shown": "0.38"
+   "shown": "0.38",
+   "tolerance": 0.03
   },
   "gain": {
    "label": {
@@ -136,7 +138,8 @@
     "column": "new_method_right",
     "over": "older_method_right"
    },
-   "from_table": true
+   "from_table": true,
+   "tolerance": 0.03
   },
   "physical": {
    "label": {

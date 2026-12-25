@@ -1,6 +1,6 @@
 """T3 and T4 on the tuning half: several signals together, ranked by the model of evalr.py, cross-validated by tablet group.
 
-Usage: combine.py T3 | T4  ->  work/results/<ID>.csv. First: encoder.py all, and for T3 also encoder.py surviving."""
+Usage: combine.py t3 | t4  ->  work/results/<ID>.csv. First: encoder.py all, and for t3 also encoder.py surviving."""
 
 import csv, pickle, sys, time
 import numpy as np
@@ -94,7 +94,7 @@ if __name__ == "__main__":
     Q = R.queries("dev")
     g = groups(Q)
     alone = lambda m: np.array([R.rank_of(m[r], q, t) for r, (q, t) in enumerate(Q.items())])
-    if sys.argv[1] == "T3":
+    if sys.argv[1] == "t3":
         cols = {}
         for which, pre in (("all", "rank_"), ("surviving", "surviving_")):
             sc, n, ll = signals(Q, which)
@@ -102,7 +102,7 @@ if __name__ == "__main__":
             for name, use in (("combined", [x for x in sc if x != "encoder"]), ("combined_with_encoder", list(sc))):
                 cols[pre + name] = crossval([(X, y) for _, X, y in build(Q, {x: sc[x] for x in use}, n, ll)], g)
         write("T3", g, cols)
-    elif sys.argv[1] == "T4":
+    elif sys.argv[1] == "t4":
         from layout import Layout
 
         rows, F, cols = build(Q, *signals(Q, "all")), load(), {}

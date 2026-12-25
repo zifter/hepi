@@ -54,4 +54,5 @@ A condition is data, not code: `{"metric": "gain", "bound": "ci_low", "op": ">",
 | `is` | share of rows with one of `words` | `column`, `words` |
 
 `where` keeps only some rows. Several columns in a list are averaged. A number without `compute` is quoted from our notes and marked so.
+`tolerance` is the allowed difference at the ends of an interval (0.015 if not given: resampling is random). `varies` is the allowed difference of a number in a full run, for tests that train a network. It is never used for a saved table.
 `from_table` marks numbers that were first counted for the card and are not in HYPOTHESES.md.
