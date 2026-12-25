@@ -184,8 +184,14 @@ if __name__ == "__main__":
     for x in cards.all_problems():
         print(x)
         bad += 1
-    if build_site.old(build_site.pages()):
-        print("the page is out of date: run python tools/build_site.py")
+    try:
+        stale = build_site.old(build_site.pages())
+    except (KeyError, TypeError) as e:  # a card without a field that the page needs; still an error
+        print(f"the page cannot be built from the cards: {type(e).__name__} {e}")
         bad += 1
+    else:
+        if stale:
+            print("the page is out of date: run python tools/build_site.py")
+            bad += 1
     print(n, "files checked,", bad, "problems")
     sys.exit(bool(bad))

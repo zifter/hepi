@@ -1,6 +1,7 @@
 {
  "id": "R8",
  "track": "joins",
+ "stage": "reading",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "not portable yet",
@@ -239,5 +240,299 @@
    "ru": "уверенность в первом ответе"
   },
   "higher": true
+ },
+ "page": {
+  "title": {
+   "en": "Would half of the most confident answers of a mass search be right?",
+   "ru": "Будет ли верна половина самых уверенных ответов массового поиска?"
+  },
+  "answer": {
+   "en": "Far from it for now: by our estimate, made on 154 pieces with a known neighbour and 286 without one, about 7 of the 100 most confident answers would be right.",
+   "ru": "Пока далеко до этого: по расчёту на 154 кусках с известным соседом и 286 без него верны были бы около 7 из 100 самых уверенных ответов."
+  },
+  "why": {
+   "en": "For 68,937 fragments there is a photo but no text typed by scholars. We would like to search for the neighbours of all at once. But a person has to check every pair, and false ones waste their time.",
+   "ru": "У 68 937 обломков есть фото, но нет текста, набранного учёными. Хотелось бы искать соседей сразу всем. Но каждую пару проверяет человек, и ложные отнимут время впустую."
+  },
+  "claim": {
+   "en": "If we search neighbours for all fragments without scholars' text, at least half of the 1% most confident answers of the program will be right. A right answer is a join: a second piece of the same tablet.",
+   "ru": "Если искать соседей всем обломкам без текста учёных, среди 1% самых уверенных ответов программы верна будет хотя бы половина. Верный ответ — стык: второй кусок той же таблички."
+  },
+  "goal": {
+   "kind": "pairs_right",
+   "direction": "up",
+   "label": {
+    "en": "how many of the 100 most confident answers are right",
+    "ru": "сколько верных среди 100 самых уверенных ответов"
+   },
+   "before": {
+    "value": 0,
+    "metric": "precision_site",
+    "say": {
+     "en": "0 of 100 with the eBL site's reading, by estimate",
+     "ru": "0 из 100 по чтению сайта eBL, по расчёту"
+    }
+   },
+   "after": {
+    "value": 0.07,
+    "metric": "precision",
+    "say": {
+     "en": "about 7 of 100 with the new reading, by estimate",
+     "ru": "около 7 из 100 по новому чтению, по расчёту"
+    }
+   },
+   "target": {
+    "value": 0.5,
+    "metric": null,
+    "say": {
+     "en": "at least 50 of 100",
+     "ru": "не меньше 50 из 100"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took two groups",
+     "ru": "Взяли две группы"
+    },
+    "text": {
+     "en": "154 pieces from R7 with a known neighbour, hardly visible in the reading, and 314 pieces without a known one. The 68,937 fragments themselves were not run.",
+     "ru": "154 куска из R7, где сосед известен, но в чтении почти не виден, и 314 кусков без известного соседа. Сами 68 937 обломков не прогоняли."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Asked for the best answer",
+     "ru": "Спросили лучший ответ"
+    },
+    "text": {
+     "en": "From the photo reading the program named for each piece one neighbour out of 23,288, with its confidence.",
+     "ru": "По чтению фото программа назвала каждому куску одного соседа из 23 288 и свою уверенность."
+    },
+    "icon": "search"
+   },
+   {
+    "title": {
+     "en": "Set the limit",
+     "ru": "Нашли порог"
+    },
+    "text": {
+     "en": "We assumed, without measuring, that 3.5% of fragments have a neighbour in the database. Then we found the confidence above which 1% of all answers would stay.",
+     "ru": "Приняли без замера, что сосед в базе есть у 3,5% обломков. Затем нашли уверенность, выше которой остался бы 1% всех ответов."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Counted right and false",
+     "ru": "Посчитали верные и ложные"
+    },
+    "text": {
+     "en": "Pieces with a neighbour show how often an answer above the limit is right, pieces without one how often the program is sure for nothing. Readings of other tablets were not tried here.",
+     "ru": "Куски с соседом показывают, часто ли ответ выше порога верен, куски без него — как часто программа уверена зря. Чужие чтения здесь не подставляли."
+    },
+    "icon": "count"
+   },
+   {
+    "title": {
+     "en": "Compared two readings",
+     "ru": "Сравнили два чтения"
+    },
+    "text": {
+     "en": "The same was done with the reading of the eBL site, an open cuneiform database.",
+     "ru": "То же сделали по чтению сайта eBL, открытой базы клинописи."
+    },
+    "icon": "compare"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "pieces",
+     "label": {
+      "en": "154 with a neighbour",
+      "ru": "154 с соседом"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "pieces",
+     "label": {
+      "en": "314 without known neighbour",
+      "ru": "314 без известного соседа"
+     },
+     "role": "input"
+    },
+    {
+     "id": "new",
+     "icon": "photo",
+     "label": {
+      "en": "New photo reading",
+      "ru": "Новое чтение фото"
+     },
+     "role": "action"
+    },
+    {
+     "id": "old",
+     "icon": "text",
+     "label": {
+      "en": "The site's reading",
+      "ru": "Чтение сайта"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "s",
+     "icon": "list",
+     "label": {
+      "en": "Answers by confidence",
+      "ru": "Ответы по уверенности"
+     },
+     "role": "action"
+    },
+    {
+     "id": "m",
+     "icon": "measure",
+     "label": {
+      "en": "Assumed: 3.5% have one",
+      "ru": "Принято: сосед у 3,5%"
+     },
+     "role": "action"
+    },
+    {
+     "id": "r",
+     "icon": "count",
+     "label": {
+      "en": "How many right?",
+      "ru": "Сколько верных?"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "new"
+    ],
+    [
+     "b",
+     "new"
+    ],
+    [
+     "a",
+     "old"
+    ],
+    [
+     "b",
+     "old"
+    ],
+    [
+     "new",
+     "s"
+    ],
+    [
+     "old",
+     "s"
+    ],
+    [
+     "s",
+     "m"
+    ],
+    [
+     "m",
+     "r"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "From a huge heap of fragments the program picks its most confident answers, and almost all are false.",
+    "ru": "Из огромной кучи обломков программа отбирает самые уверенные ответы, и почти все они ложные."
+   }
+  },
+  "yes_if": {
+   "en": "The lower end of the interval for the share of right answers is above 50 of 100.",
+   "ru": "Нижний край интервала для доли верных ответов выше 50 из 100."
+  },
+  "no_if": {
+   "en": "The upper end of that interval is below 50 of 100.",
+   "ru": "Верхний край этого интервала ниже 50 из 100."
+  },
+  "rule_timing": {
+   "en": "The rule was put into this form later, when the result was known.",
+   "ru": "Правило приведено к этому виду позже, когда результат был известен."
+  },
+  "result": {
+   "en": "The confidence limit was passed by 13 of 154 pieces with a neighbour, and only 4 of these answers are right; of 286 pieces without a known neighbour 3 passed. Scaled to the whole database, about 7 of the 100 most confident answers would be right. The likely range is 0 to 18, far from half. With the site's reading it is 0 (0 to 7).",
+   "ru": "Порог уверенности прошли 13 из 154 кусков с соседом, и верны только 4 этих ответа; из 286 кусков без известного соседа прошли 3. В пересчёте на всю базу верны были бы около 7 из 100 самых уверенных ответов. Вероятный интервал — от 0 до 18: до половины далеко. По чтению сайта — 0 (от 0 до 7)."
+  },
+  "chart": {
+   "metrics": [
+    "precision",
+    "precision_site"
+   ],
+   "axis": {
+    "en": "Right answers among the 100 most confident (an estimate from 154 and 286 pieces)",
+    "ru": "Сколько верных среди 100 самых уверенных ответов (расчёт по 154 и 286 кускам)"
+   },
+   "zero": {
+    "en": "0 means all answers are false",
+    "ru": "0 — все ответы ложные"
+   },
+   "threshold": 0.5
+  },
+  "meaning": {
+   "en": "The mass search among fragments without text is on hold until photos are read far more accurately.",
+   "ru": "Массовый поиск по обломкам без текста отложили, пока программы не научатся читать фото намного точнее."
+  },
+  "doubt": {
+   "en": "The estimate is rough: it rests on 4 right answers above the limit and on a share of 3.5% that nobody measured. The 314 pieces are not a random sample of these fragments: they do have scholars' text. If one of their answers is a join that nobody knows yet, it counted as false. The strict removal of photos already showing the neighbour was not repeated here.",
+   "ru": "Оценка грубая: она держится на 4 верных ответах выше порога и на доле 3,5%, которую никто не мерил. 314 кусков — не случайная выборка из этих обломков: у них как раз есть текст учёных. Если среди их ответов был ещё никому не известный стык, он засчитан как ошибка. Строгий отсев фото, где сосед уже виден, здесь не повторяли."
+  },
+  "lost": {
+   "en": "The code and the interval calculation are not published; the versions of the photos and readings were not recorded.",
+   "ru": "Код и расчёт интервала не выложены; версии фото и чтений не записаны."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "23,288 pieces with text: the answer was chosen from them. The 68,937 fragments without text were not run.",
+     "ru": "23 288 кусков с текстом: ответ выбирали из них. Сами 68 937 обломков без текста не прогоняли."
+    },
+    "source": "рабочие заметки, не опубликованы: src/rank5/plan6.md:4; src/ocr9/yield9.py; src/ocr9/plan.md, «Куски без текста»"
+   },
+   "train": {
+    "text": {
+     "en": "The estimate itself was not trained. The reading and the search come from R7: 134,832 pictures of signs, 624 searches from 234 tablets.",
+     "ru": "Саму оценку ничему не обучали. Чтение и поиск взяты из R7: 134 832 картинки знаков, 624 поиска с 234 табличек."
+    },
+    "source": "рабочие заметки, не опубликованы: data/ocr9/clf9.log:2; src/ocr9/indep9.py:26-36; data/rank5/feat-v2.pkl, часть 0"
+   },
+   "tune": {
+    "text": {
+     "en": "Nothing was tuned. The share of fragments with a neighbour, 3.5%, was assumed, not measured.",
+     "ru": "Ничего не настраивали. Долю обломков с соседом, 3,5%, приняли, а не измерили."
+    },
+    "source": "рабочие заметки, не опубликованы: src/ocr9/yield9.py:1, 8; src/fresh7/pick.py:19-22 («принята»)"
+   },
+   "test": {
+    "text": {
+     "en": "154 pieces from 110 tablets of R7, where the reading shows no more than 10% of the neighbour's text; their results were already known. 314 working pieces without a known neighbour: for 234 a copy is known (another tablet with the same text), and 286 could be read the new way.",
+     "ru": "154 куска со 110 табличек из R7, где в чтении не больше 10% текста соседа; их результат уже знали. 314 рабочих кусков без известного соседа: у 234 известна копия (другая табличка с тем же текстом), новое чтение удалось у 286."
+    },
+    "source": "hypotheses/R8/data.csv; рабочие заметки, не опубликованы: src/ocr9/yield9.py:4-5, src/ocr9/indep9.py:26-36, data/ocr9/neg.json"
+   },
+   "counts": {
+    "text": {
+     "en": "Passed the limit: 13 of 154 pieces with a neighbour, 4 of them with the right answer, and 3 of 286 without a known one. With the site's reading: 7 of 154, none right, and 3 of 295. Without a limit the first answer is right for 11 of 154.",
+     "ru": "Порог прошли 13 из 154 кусков с соседом, у 4 из них ответ верен, и 3 из 286 без известного соседа. По чтению сайта: 7 из 154, верных нет, и 3 из 295. Без порога первый ответ верен у 11 из 154."
+    },
+    "source": "пересчёт hypotheses/R8/data.csv формулой из рабочих заметок (src/ocr9/yield9.py)"
+   }
+  }
  }
 }

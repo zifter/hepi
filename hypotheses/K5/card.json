@@ -1,6 +1,7 @@
 {
  "id": "K5",
  "track": "joins",
+ "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "needs data",
@@ -228,5 +229,277 @@
    },
    "link": "trap-bar"
   }
- ]
+ ],
+ "page": {
+  "title": {
+   "en": "Does a dossier recognise the joins among eight known pairs?",
+   "ru": "Узнаёт ли досье стыки среди восьми пар с известным ответом?"
+  },
+  "answer": {
+   "en": "Handwriting recognised 2 joins of 4 and the text all 4, but eight pairs are too few, and whoever compared the texts could see the answers.",
+   "ru": "Почерк узнал 2 стыка из 4, текст все 4, но восьми пар слишком мало, а тот, кто сравнивал тексты, мог видеть ответы."
+  },
+  "why": {
+   "en": "To accept a join (two pieces of one tablet), specialists weigh the text, the handwriting, the clay and the shape together. We collect the same in a “dossier”, but first it has to be tried on pairs with a known answer. Hardest of all is a “hard copy”: another tablet of the same work that shares no text with our piece.",
+   "ru": "Чтобы признать стык (два куска одной таблички), специалисты смотрят вместе на текст, почерк, глину и форму. Мы собираем то же в «досье», но сначала его надо испытать на парах с известным ответом. Труднее всего «трудная копия»: другая табличка того же сочинения, у которой с нашим куском нет общего текста."
+  },
+  "claim": {
+   "en": "A dossier tells a join from a hard copy: by handwriting alone it recognises more than half of the joins.",
+   "ru": "Досье отличает стык от трудной копии: уже по одному почерку оно узнаёт больше половины стыков."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "what share of joins handwriting recognises",
+    "ru": "какую долю стыков узнаёт почерк"
+   },
+   "before": null,
+   "after": {
+    "value": 0.5,
+    "metric": "hand",
+    "say": {
+     "en": "2 of 4",
+     "ru": "2 из 4"
+    }
+   },
+   "target": {
+    "value": 0.5,
+    "metric": null,
+    "say": {
+     "en": "reliably more than half",
+     "ru": "надёжно больше половины"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Draw the pairs",
+     "ru": "Жребий"
+    },
+    "text": {
+     "en": "Before any measuring we drew 4 touching joins and 4 hard copies by lot. The copies had been inferred by a rule, and nobody had looked at them.",
+     "ru": "До замеров жребием выбрали 4 касающихся стыка и 4 трудные копии. Копии выведены по правилу, глазами их никто не смотрел."
+    },
+    "icon": "shuffle"
+   },
+   {
+    "title": {
+     "en": "Build dossiers",
+     "ru": "Собрать досье"
+    },
+    "text": {
+     "en": "For each pair programs measured the writing, the clay and the shape, and an AI agent compared the texts line by line. Each measurement was placed among those of known pairs: up to 120 joins, 85 hard copies and 1,500 unrelated pairs.",
+     "ru": "По каждой паре программы измерили письмо, глину и форму, а ИИ-агент сравнил тексты построчно. Каждый замер поставили рядом с замерами известных пар: до 120 стыков, 85 трудных копий и 1500 посторонних."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "For or against",
+     "ru": "За или против"
+    },
+    "text": {
+     "en": "The marks “for”, “against” and “undecided” were set by rules written in advance, not by a judge.",
+     "ru": "Метки «за», «против» и «не решает» ставили заранее записанные правила, а не судья."
+    },
+    "icon": "judge"
+   },
+   {
+    "title": {
+     "en": "Joins against copies",
+     "ru": "Стыки против копий"
+    },
+    "text": {
+     "en": "We compared the marks of joins and copies. The test was not blind: the agent could see scholars’ remarks that name the answer. Chance was not tested.",
+     "ru": "Сравнили метки у стыков и у копий. Проверка не слепая: агент мог видеть пометки учёных, где назван ответ. На случайность не проверяли."
+    },
+    "icon": "compare"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "shuffle",
+     "label": {
+      "en": "Random draw",
+      "ru": "Жребий"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "pieces",
+     "label": {
+      "en": "4 joins",
+      "ru": "4 стыка"
+     },
+     "role": "input"
+    },
+    {
+     "id": "c",
+     "icon": "pieces",
+     "label": {
+      "en": "4 hard copies",
+      "ru": "4 трудные копии"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "d",
+     "icon": "measure",
+     "label": {
+      "en": "Dossier",
+      "ru": "Досье"
+     },
+     "role": "action"
+    },
+    {
+     "id": "e",
+     "icon": "judge",
+     "label": {
+      "en": "Written rules: for, against",
+      "ru": "Правила: за, против"
+     },
+     "role": "action"
+    },
+    {
+     "id": "f",
+     "icon": "count",
+     "label": {
+      "en": "Writing: 2 of 4",
+      "ru": "Почерк: 2 из 4"
+     },
+     "role": "result"
+    },
+    {
+     "id": "g",
+     "icon": "count",
+     "label": {
+      "en": "Text: 4 of 4",
+      "ru": "Текст: 4 из 4"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "b",
+     "d"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "d",
+     "e"
+    ],
+    [
+     "e",
+     "f"
+    ],
+    [
+     "e",
+     "g"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A folder of evidence for each of eight pairs: does it speak for joins and against copies?",
+    "ru": "По папке доводов на каждую из восьми пар: говорят ли они за стыки и против копий?"
+   }
+  },
+  "yes_if": {
+   "en": "Handwriting reliably recognises more than half of the joins, and the same is seen in a blind test, with the answers hidden.",
+   "ru": "Почерк надёжно узнаёт больше половины стыков, и то же видно в слепой проверке, где ответы скрыты."
+  },
+  "no_if": {
+   "en": "Reliably fewer than half.",
+   "ru": "Надёжно меньше половины."
+  },
+  "rule_timing": {
+   "en": "The rules for “for” and “against” were written before the answers were opened. The limit “more than half” was added after the count, when the result was known.",
+   "ru": "Правила для «за» и «против» записали до того, как открыли ответы. Порог «больше половины» добавили после счёта, когда результат уже знали."
+  },
+  "result": {
+   "en": "Handwriting recognised 2 joins of 4 and never said “for” about the 4 copies. With so few pairs the true share of recognised joins could be anywhere from 6.8 to 93.2 of 100. The text spoke for all 4 joins and against 3 of the 4 copies. Clay and shape decided nothing for any pair.",
+   "ru": "Почерк узнал 2 стыка из 4 и ни разу не сказал «за» о 4 копиях. При таком числе пар настоящая доля узнанных стыков может быть любой от 6,8 до 93,2 из 100. Текст высказался за все 4 стыка и против 3 копий из 4. Глина и форма не решили ничего ни для одной пары."
+  },
+  "chart": {
+   "metrics": [
+    "hand",
+    "text"
+   ],
+   "axis": {
+    "en": "how many joins of 100 are recognised (there were four in all)",
+    "ru": "сколько стыков из 100 узнано (всего их было четыре)"
+   },
+   "zero": {
+    "en": "half of the joins is 50 of 100",
+    "ru": "половина стыков — это 50 из 100"
+   },
+   "threshold": 0.5
+  },
+  "meaning": {
+   "en": "A dossier helps to show arguments, but does not yet decide. It needs a larger test with the answers hidden.",
+   "ru": "Досье помогает показать доводы, но пока ничего не решает. Нужна проверка больше и со скрытыми ответами."
+  },
+  "doubt": {
+   "en": "The limit speaks only of joins. How often handwriting errs on copies cannot be told from four of them: the neural network alone, without the other measures of the writing, did say “for” about one copy.",
+   "ru": "Порог говорит только о стыках. Как часто почерк ошибается на копиях, по четырём не узнать: одна нейросеть по фото, без остальных мер письма, один раз сказала «за» о копии."
+  },
+  "lost": {
+   "en": "Which model compared the texts was not recorded; the code is not published.",
+   "ru": "Не записано, какая модель сравнивала тексты; код не выложен."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "8 known pairs drawn by lot from the working half: 4 touching joins and 4 hard copies. How many there were to draw from is not recorded.",
+     "ru": "8 известных пар, вытянутых жребием из рабочей половины: 4 касающихся стыка и 4 трудные копии. Из скольких тянули, не записано."
+    },
+    "source": "рабочие заметки, не опубликованы: docs/dossier.md:12 (зерно 20261224), data/dossier/controls.json"
+   },
+   "train": {
+    "text": {
+     "en": "The handwriting score: 124 joins against 187 copies, without the tablet being judged. The marks come from rules, not from training.",
+     "ru": "Оценка почерка: 124 стыка против 187 копий, без самой проверяемой таблички. Метки ставят правила, их не обучали."
+    },
+    "source": "рабочие заметки, не опубликованы: src/hand/ev3.py, src/photo2/ev.py, src/dossier/measure/make.py (verdict)"
+   },
+   "tune": {
+    "text": {
+     "en": "The limits for the marks were fixed before the answers were opened. For handwriting they are counted against 120 joins, 85 hard copies and 1,500 unrelated pairs.",
+     "ru": "Пороги для меток задали до открытия ответов. Для почерка их отсчитывают от 120 стыков, 85 трудных копий и 1500 посторонних пар."
+    },
+    "source": "рабочие заметки, не опубликованы: src/dossier/measure/make.py:1 и 72, src/dossier/text/build.py (rule)"
+   },
+   "test": {
+    "text": {
+     "en": "The same 8 pairs, not blind: scholars’ remarks with the answers were visible.",
+     "ru": "Те же 8 пар, не вслепую: пометки учёных с ответами были видны."
+    },
+    "source": "HYPOTHESES.md#k5; рабочие заметки, не опубликованы: src/dossier/text/args.py:48"
+   },
+   "counts": {
+    "text": {
+     "en": "Handwriting said “for” about 2 of 4 joins and none of the 4 copies, the text about all 4 joins and none of the 4 copies.",
+     "ru": "Почерк сказал «за» о 2 стыках из 4 и ни об одной из 4 копий, текст о всех 4 стыках и ни об одной из 4 копий."
+    },
+    "source": "рабочие заметки, не опубликованы: пересчёт восьми досье, measure.json и text.json против controls.json"
+   }
+  }
+ }
 }

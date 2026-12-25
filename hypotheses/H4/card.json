@@ -1,6 +1,7 @@
 {
  "id": "H4",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
@@ -274,5 +275,273 @@
     ]
    }
   }
- ]
+ ],
+ "page": {
+  "title": {
+   "en": "Does it help a neural network to know which signs share a tablet?",
+   "ru": "Помогает ли нейросети знать, какие знаки с одной таблички?"
+  },
+  "answer": {
+   "en": "The network told truly which signs share a tablet does no better than the one told at random.",
+   "ru": "Сеть, которой верно сказали, какие знаки с одной таблички, справляется не лучше той, которой сказали наугад."
+  },
+  "why": {
+   "en": "A ready-made neural network has seen ordinary pictures, not cuneiform. If it could be taught to know a scribe's hand, it would better tell a join (pieces of one tablet) from a hard copy (another tablet of the same composition with no text in common).",
+   "ru": "Готовая нейросеть видела обычные картинки, а не клинопись. Если научить её узнавать руку писца, она лучше отличала бы стык (куски одной таблички) от трудной копии (другая табличка того же сочинения без общего текста)."
+  },
+  "claim": {
+   "en": "A ready-made network with one added layer tells joins from hard copies better if the layer was trained on true labels (which cut-outs of signs share a tablet) than if it was trained on shuffled ones.",
+   "ru": "Готовая сеть с одним добавленным слоем лучше отличает стыки от трудных копий, если слой учили на верных подписях (какие вырезки знаков с одной таблички), чем если на перепутанных."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "in how many cases out of 100 a join ranks above a hard copy",
+    "ru": "в скольких случаях из 100 стык встаёт выше трудной копии"
+   },
+   "before": {
+    "value": 0.731,
+    "metric": "shuffled",
+    "say": {
+     "en": "73 after shuffled labels",
+     "ru": "73 после перепутанных подписей"
+    }
+   },
+   "after": {
+    "value": 0.732,
+    "metric": "trained",
+    "say": {
+     "en": "73 after true labels",
+     "ru": "73 после верных подписей"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took the pairs",
+     "ru": "Взяли пары"
+    },
+    "text": {
+     "en": "124 known joins and 89 hard copies. The copies were named by a rule, nobody checked them by eye.",
+     "ru": "124 известных стыка и 89 трудных копий. Копии назначило правило, глазами их не проверяли."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Trained the network",
+     "ru": "Обучили сеть"
+    },
+    "text": {
+     "en": "A layer was added to a ready-made network. It learned to bring cut-outs of one sign from one tablet together and to push those from different tablets apart. Pieces of known joins counted as one tablet.",
+     "ru": "К готовой сети добавили слой. Его учили сближать вырезки одного знака с одной таблички и отдалять вырезки с разных. Куски известных стыков считали одной табличкой."
+    },
+    "icon": "train"
+   },
+   {
+    "title": {
+     "en": "Shuffled the labels",
+     "ru": "Перемешали подписи"
+    },
+    "text": {
+     "en": "The same training was repeated with the cut-outs of each sign handed out to pieces at random. Such labels hold nothing of the scribe's hand.",
+     "ru": "То же обучение повторили, раздав вырезки каждого знака кускам наугад. Руки писца в таких подписях нет."
+    },
+    "icon": "shuffle"
+   },
+   {
+    "title": {
+     "en": "Compared the networks",
+     "ru": "Сравнили сети"
+    },
+    "text": {
+     "en": "Each scored only tablets that it had not seen in training. Pairs with too few signs in common got no score. The spread was counted by tablet.",
+     "ru": "Каждая оценивала только таблички, которых не видела при обучении. Парам, где мало общих знаков, оценки не дали. Разброс считали по табличкам."
+    },
+    "icon": "compare"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "crops",
+     "icon": "photo",
+     "label": {
+      "en": "Cut-outs of signs",
+      "ru": "Вырезки знаков"
+     },
+     "role": "input"
+    },
+    {
+     "id": "ready",
+     "icon": "search",
+     "label": {
+      "en": "Ready-made network",
+      "ru": "Готовая сеть"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "true",
+     "icon": "train",
+     "label": {
+      "en": "Training: true labels",
+      "ru": "Обучение: верные подписи"
+     },
+     "role": "action"
+    },
+    {
+     "id": "shuf",
+     "icon": "shuffle",
+     "label": {
+      "en": "Training: shuffled labels",
+      "ru": "Обучение: перепутанные подписи"
+     },
+     "role": "control"
+    },
+    {
+     "id": "cmp",
+     "icon": "compare",
+     "label": {
+      "en": "Join above copy?",
+      "ru": "Стык выше копии?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "res",
+     "icon": "judge",
+     "label": {
+      "en": "Equal: 73 and 73",
+      "ru": "Поровну: 73 и 73"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "crops",
+     "ready"
+    ],
+    [
+     "crops",
+     "true"
+    ],
+    [
+     "crops",
+     "shuf"
+    ],
+    [
+     "ready",
+     "cmp"
+    ],
+    [
+     "true",
+     "cmp"
+    ],
+    [
+     "shuf",
+     "cmp"
+    ],
+    [
+     "cmp",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Two identical networks: one got correct labels for the signs, the other mixed-up ones.",
+    "ru": "Две одинаковые сети: одной дали верные подписи к знакам, другой перепутанные."
+   }
+  },
+  "yes_if": {
+   "en": "The advantage of true labels over shuffled ones is above zero even at its lower bound.",
+   "ru": "Преимущество верных подписей над перепутанными больше нуля даже по нижней границе."
+  },
+  "no_if": {
+   "en": "Even the upper bound of the advantage is below 5 cases in 100.",
+   "ru": "Даже верхняя граница преимущества меньше 5 случаев из 100."
+  },
+  "rule_timing": {
+   "en": "The rule was put into this form when the result was already known.",
+   "ru": "Правило приведено к этому виду, когда результат уже знали."
+  },
+  "result": {
+   "en": "The network trained on true labels ranked the join higher in 7,161 of 9,794 comparisons, the one trained on shuffled labels in 7,155 (118 joins, 83 hard copies). Both make 73 in 100. The difference is zero; allowing for chance, −3.9 to +4.0. The network without training gives 7,044, or 72 in 100.",
+   "ru": "Сеть, обученная на верных подписях, поставила стык выше в 7161 сравнении из 9794, обученная на перепутанных — в 7155 (118 стыков, 83 трудные копии). И там и там 73 на 100. Разница ноль, с учётом случайности от −3,9 до +4,0. Сеть без обучения даёт 7044, это 72 на 100."
+  },
+  "chart": {
+   "metrics": [
+    "gain"
+   ],
+   "axis": {
+    "en": "how many more comparisons in 100 come out right after true labels than after shuffled ones",
+    "ru": "на сколько больше верных сравнений из 100 после верных подписей, чем после перепутанных"
+   },
+   "zero": {
+    "en": "0 means true labels are no better than shuffled ones",
+    "ru": "0 — верные подписи не лучше перепутанных"
+   },
+   "threshold": 0.05
+  },
+  "meaning": {
+   "en": "For now we use the ready-made network. A rise after training means nothing until it is compared with training on shuffled labels.",
+   "ru": "Пока берём готовую сеть. Рост после обучения ничего не значит, если не сравнить его с обучением на перепутанных подписях."
+  },
+  "doubt": {
+   "en": "Nobody checked the hard copies by eye. That is why on 2026-12-25 the verdict was changed from “fails” to “not proven”; the numbers are the same. Against ordinary copies true labels gave 70 and shuffled ones 67, a difference between −1.1 and 7.5: neither yes nor no. With shuffled labels the network had a third fewer cut-outs to learn from. Five versions of training were tried; the best one is shown.",
+   "ru": "Трудные копии глазами никто не проверял. Поэтому 25.12.2026 вывод сменили с «не работает» на «не доказано»; числа прежние. Против обычных копий верные подписи дали 70, перепутанные 67, разница от −1,1 до 7,5: ни да, ни нет. С перепутанными подписями вырезок для обучения было на треть меньше. Пробовали пять вариантов обучения, показан лучший."
+  },
+  "lost": {
+   "en": "The code is not published; the version of the photos and the graphics card were not recorded.",
+   "ru": "Код не выложен; не записаны версия фотографий и видеокарта."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "No search: 124 known joins and 89 hard copies (299 pieces).",
+     "ru": "Поиска не было: 124 известных стыка и 89 трудных копий (299 кусков)."
+    },
+    "source": "tablet-joins data/hand2/ev3-after.txt:1; число кусков посчитано по списку пар"
+   },
+   "train": {
+    "text": {
+     "en": "Ten trainings, each on 36,404 to 41,184 cut-outs of signs from 261 to 297 tablets; with shuffled labels, on 22,596 to 28,786 cut-outs.",
+     "ru": "Десять обучений, в каждом от 36 404 до 41 184 вырезок знаков с 261–297 табличек; с перепутанными подписями от 22 596 до 28 786 вырезок."
+    },
+    "source": "tablet-joins data/hand/train-Jdino.log, data/hand/train-Jdino-shuf.log; число табличек посчитано по src/hand/train.py:80-86"
+   },
+   "tune": {
+    "text": {
+     "en": "No separate set: five versions of training were compared on the same pairs, the best is shown.",
+     "ru": "Отдельного набора нет: пять вариантов обучения сравнили на тех же парах, показан лучший."
+    },
+    "source": "tablet-joins data/hand/ev3.txt, «сети»: 0.712, 0.732, 0.675, 0.668, 0.652"
+   },
+   "test": {
+    "text": {
+     "en": "118 joins and 83 hard copies with enough signs in common. A working set, seen before; no untouched set was opened.",
+     "ru": "118 стыков и 83 трудные копии, где хватило общих знаков. Рабочий набор, его видели и раньше; нетронутый не открывали."
+    },
+    "source": "hepi hypotheses/H4/data.csv; tablet-joins src/hand/handscore.py:22-24"
+   },
+   "counts": {
+    "text": {
+     "en": "Join above hard copy: 7,161 of 9,794 comparisons after true labels, 7,155 after shuffled ones, 7,044 without training.",
+     "ru": "Стык выше трудной копии: 7161 сравнение из 9794 после верных подписей, 7155 после перепутанных, 7044 без обучения."
+    },
+    "source": "пересчёт из hepi hypotheses/H4/data.csv"
+   }
+  },
+  "elsewhere": {
+   "0.7": "пересчёт при проверке из tablet-joins data/hand/ev3.pkl: обычные копии, верные подписи 0.700",
+   "0.668": "там же: обычные копии, перепутанные подписи",
+   "0.011": "там же: разница +0.032 [−0.011; +0.075] по 118 стыкам и 97 обычным копиям",
+   "0.075": "там же"
+  }
+ }
 }

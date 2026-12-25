@@ -1,6 +1,7 @@
 {
  "id": "X1",
  "track": "joins",
+ "stage": "search",
  "author": "your-github-name",
  "first_done": "2026-12-31",
  "status": "planned",
@@ -199,5 +200,237 @@
  "reviewers": {},
  "picture": {
   "type": "forest"
+ },
+ "page": {
+  "title": {
+   "en": "",
+   "ru": ""
+  },
+  "answer": {
+   "en": "",
+   "ru": ""
+  },
+  "why": {
+   "en": "",
+   "ru": ""
+  },
+  "claim": {
+   "en": "",
+   "ru": ""
+  },
+  "goal": {
+   "kind": "found_in_ten",
+   "direction": "up",
+   "label": {
+    "en": "",
+    "ru": ""
+   },
+   "before": null,
+   "after": null,
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "",
+     "ru": ""
+    },
+    "text": {
+     "en": "",
+     "ru": ""
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "",
+     "ru": ""
+    },
+    "text": {
+     "en": "",
+     "ru": ""
+    },
+    "icon": "search"
+   },
+   {
+    "title": {
+     "en": "",
+     "ru": ""
+    },
+    "text": {
+     "en": "",
+     "ru": ""
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "",
+     "ru": ""
+    },
+    "text": {
+     "en": "",
+     "ru": ""
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "pieces",
+     "label": {
+      "en": "",
+      "ru": ""
+     },
+     "role": "input"
+    },
+    {
+     "id": "ours",
+     "icon": "search",
+     "label": {
+      "en": "",
+      "ru": ""
+     },
+     "role": "action"
+    },
+    {
+     "id": "base",
+     "icon": "search",
+     "label": {
+      "en": "",
+      "ru": ""
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "chance",
+     "icon": "shuffle",
+     "label": {
+      "en": "",
+      "ru": ""
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "",
+      "ru": ""
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "ours"
+    ],
+    [
+     "in",
+     "base"
+    ],
+    [
+     "in",
+     "chance"
+    ],
+    [
+     "ours",
+     "res"
+    ],
+    [
+     "base",
+     "res"
+    ],
+    [
+     "chance",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "",
+    "ru": ""
+   }
+  },
+  "yes_if": {
+   "en": "",
+   "ru": ""
+  },
+  "no_if": {
+   "en": "",
+   "ru": ""
+  },
+  "rule_timing": {
+   "en": "",
+   "ru": ""
+  },
+  "result": {
+   "en": "",
+   "ru": ""
+  },
+  "chart": {
+   "metrics": [
+    "gain"
+   ],
+   "axis": {
+    "en": "",
+    "ru": ""
+   },
+   "zero": {
+    "en": "",
+    "ru": ""
+   },
+   "threshold": 0.05
+  },
+  "meaning": {
+   "en": "",
+   "ru": ""
+  },
+  "doubt": {
+   "en": "",
+   "ru": ""
+  },
+  "lost": null,
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "",
+     "ru": ""
+    },
+    "source": ""
+   },
+   "train": {
+    "text": {
+     "en": "",
+     "ru": ""
+    },
+    "source": ""
+   },
+   "tune": {
+    "text": {
+     "en": "",
+     "ru": ""
+    },
+    "source": ""
+   },
+   "test": {
+    "text": {
+     "en": "",
+     "ru": ""
+    },
+    "source": ""
+   },
+   "counts": {
+    "text": {
+     "en": "",
+     "ru": ""
+    },
+    "source": ""
+   }
+  }
  }
 }

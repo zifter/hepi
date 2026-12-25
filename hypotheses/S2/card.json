@@ -1,6 +1,7 @@
 {
  "id": "S2",
  "track": "joins",
+ "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -352,6 +353,295 @@
   "line": 0.3,
   "where": {
    "view": "edge"
+  }
+ },
+ "page": {
+  "title": {
+   "en": "Are six views of a piece enough to rebuild the shape of its break?",
+   "ru": "Хватит ли шести видов куска, чтобы восстановить форму излома?"
+  },
+  "answer": {
+   "en": "The shape built from six views usually misses the break by 0.73 mm, and no more than 0.3 is needed: 4 edges of 56 met that. A computer drew the views from precise scans; shapes from real museum photos were not tested.",
+   "ru": "Форма по шести видам отходит от излома обычно на 0,73 мм, а нужно не больше 0,3: уложились 4 края из 56. Виды нарисовал компьютер по точным сканам; форму по настоящим музейным фото не проверяли."
+  },
+  "why": {
+   "en": "To check whether two pieces fit, one needs the shape of the break. 3D scans are rare, but a museum photo often shows a piece from six sides. Shape taken from photos could replace a scan.",
+   "ru": "Чтобы проверить, подходят ли куски друг к другу, нужна форма излома. 3D-сканы редки, зато на музейном фото кусок часто снят с шести сторон. Форма по фото могла бы заменить скан."
+  },
+  "claim": {
+   "en": "Six views of a piece are enough to rebuild its break with a typical error of no more than 0.3 mm. Here a computer draws the views from a precise scan.",
+   "ru": "Шести видов куска хватает, чтобы восстановить излом с обычной ошибкой не больше 0,3 мм. Виды здесь рисует компьютер по точному скану."
+  },
+  "goal": {
+   "kind": "shape_error",
+   "direction": "down",
+   "label": {
+    "en": "typical error of the shape on a break, mm",
+    "ru": "обычная ошибка формы на изломе, мм"
+   },
+   "before": {
+    "value": 3.127,
+    "metric": "flat",
+    "say": {
+     "en": "3.1 mm if the break is taken as flat",
+     "ru": "3,1 мм, если считать излом плоским"
+    }
+   },
+   "after": {
+    "value": 0.725,
+    "metric": "error",
+    "say": {
+     "en": "0.73 mm from six drawn views",
+     "ru": "0,73 мм по шести нарисованным видам"
+    }
+   },
+   "target": {
+    "value": 0.3,
+    "metric": null,
+    "say": {
+     "en": "0.3 mm or less",
+     "ru": "0,3 мм или меньше"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took precise scans",
+     "ru": "Взяли точные сканы"
+    },
+    "text": {
+     "en": "42 real tablets: 14 broken pieces with 56 edges and 28 complete tablets with 112. One AI agent sorted them by eye.",
+     "ru": "42 настоящие таблички: 14 обломков с 56 краями и 28 целых, у них 112. Разобрал их на глаз один ИИ-агент."
+    },
+    "icon": "scan3d"
+   },
+   {
+    "title": {
+     "en": "Drew six views",
+     "ru": "Нарисовали шесть видов"
+    },
+    "text": {
+     "en": "A computer drew six flawless views of each scan: exact scale, no tilt, known light. These are not museum photos.",
+     "ru": "Компьютер нарисовал с каждого скана шесть видов без изъянов: точный масштаб, без наклона, свет известен. Это не музейные фото."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Rebuilt the shape",
+     "ru": "Восстановили форму"
+    },
+    "text": {
+     "en": "In three ways: from outlines, with a ready-made neural network that guesses depth, and from light and shade.",
+     "ru": "Тремя способами: по силуэтам, с готовой нейросетью, угадывающей глубину, и по свету и тени."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Measured the error",
+     "ru": "Измерили ошибку"
+    },
+    "text": {
+     "en": "For each edge we took the typical distance between the rebuilt shape and the scan.",
+     "ru": "Для каждого края взяли обычное расстояние между восстановленной формой и сканом."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Compared with simpler",
+     "ru": "Сравнили с простым"
+    },
+    "text": {
+     "en": "The same was done for a flat surface instead of the break and for the smooth edges of complete tablets.",
+     "ru": "То же сделали для плоскости вместо излома и для гладких краёв целых табличек."
+    },
+    "icon": "compare"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "scan3d",
+     "label": {
+      "en": "42 real scans",
+      "ru": "42 настоящих скана"
+     },
+     "role": "input"
+    },
+    {
+     "id": "draw",
+     "icon": "photo",
+     "label": {
+      "en": "Six drawn views",
+      "ru": "Шесть нарисованных видов"
+     },
+     "role": "action"
+    },
+    {
+     "id": "our",
+     "icon": "measure",
+     "label": {
+      "en": "Shape from views",
+      "ru": "Форма по видам"
+     },
+     "role": "action"
+    },
+    {
+     "id": "base",
+     "icon": "compare",
+     "label": {
+      "en": "Break taken as flat",
+      "ru": "Излом считаем плоским"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "whole",
+     "icon": "compare",
+     "label": {
+      "en": "Edges of complete tablets",
+      "ru": "Края целых табличек"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "Error is too large",
+      "ru": "Ошибка слишком велика"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "draw"
+    ],
+    [
+     "draw",
+     "our"
+    ],
+    [
+     "in",
+     "base"
+    ],
+    [
+     "draw",
+     "whole"
+    ],
+    [
+     "our",
+     "res"
+    ],
+    [
+     "base",
+     "res"
+    ],
+    [
+     "whole",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A shape rebuilt from six drawn views is laid over the break from the precise scan.",
+    "ru": "Форму по шести нарисованным видам накладывают на излом с точного скана."
+   }
+  },
+  "yes_if": {
+   "en": "The upper end of the interval of the error is 0.3 mm or less.",
+   "ru": "Верхний край интервала ошибки не больше 0,3 мм."
+  },
+  "no_if": {
+   "en": "Even the lower end of the interval is above 0.3 mm.",
+   "ru": "Даже нижний край интервала больше 0,3 мм."
+  },
+  "rule_timing": {
+   "en": "Put into this form later, when the result was already known.",
+   "ru": "Приведено к этому виду позже, когда результат уже знали."
+  },
+  "result": {
+   "en": "On breaks the typical error is 0.73 mm with the neural network, interval from 0.55 to 1.02; 4 edges of 56 are within the limit. Outlines gave 0.66 mm (3 of 56), light and shade 0.45 mm (18 of 56), and that with exactly known light. Smooth edges of complete tablets gave 0.26 mm (67 of 112), but there is nothing to fit there.",
+   "ru": "На изломах обычная ошибка 0,73 мм с нейросетью, интервал от 0,55 до 1,02; в порог уложились 4 края из 56. По силуэтам 0,66 мм (3 из 56), по свету и тени 0,45 мм (18 из 56), и то при точно известном свете. На гладких краях целых табличек 0,26 мм (67 из 112), но там нечего подгонять."
+  },
+  "chart": {
+   "metrics": [
+    "error",
+    "outline_broken",
+    "complete"
+   ],
+   "axis": {
+    "en": "error of the shape, mm (less is better)",
+    "ru": "ошибка формы, мм (меньше — лучше)"
+   },
+   "zero": {
+    "en": "0 means the shape matches the scan exactly",
+    "ru": "0 — форма точно совпала со сканом"
+   },
+   "threshold": 0.3
+  },
+  "meaning": {
+   "en": "A break cannot be checked on such models; a real 3D scan is needed. Opposite views show the same outline, so by outline six views are really three.",
+   "ru": "По таким моделям излом не проверить, нужен настоящий 3D-скан. У противоположных видов один контур, поэтому по силуэтам шесть видов на деле три."
+  },
+  "doubt": {
+   "en": "All four edges of a broken piece were counted as breaks; whether some are intact is not recorded. With the flaws of real photos drawn in (tilt, spots, inexact light) the error grows to 1.28 mm with the network and 0.91 mm from outlines. The first version of the card mixed breaks with smooth edges; after the correction the answer is the same. Real photos were used only for a side question about the thickness of pieces, and the error in scale concerns only that.",
+   "ru": "Все четыре края обломка считали изломами; нет ли среди них целых, не записано. Если врисовать изъяны настоящих фото (наклон, пятна, неточный свет), ошибка растёт до 1,28 мм с нейросетью и 0,91 мм по силуэтам. Первая версия карточки смешивала изломы с гладкими краями; после исправления ответ тот же. Настоящие фото взяли только для побочного вопроса о толщине кусков, и ошибка масштаба касается только его."
+  },
+  "lost": {
+   "en": "The code is not published; the model that sorted the scans was not recorded.",
+   "ru": "Код не выложен; модель, разбиравшая сканы, не записана."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "Not a search: 42 scans of one collection; why these, is not recorded",
+     "ru": "Не поиск: 42 скана одного собрания; почему взяли эти, не записано"
+    },
+    "source": "tablet-joins docs/next.md:129, 279; data/scans/hs (42 файла)"
+   },
+   "train": {
+    "text": {
+     "en": "Not trained: the depth network is ready-made",
+     "ru": "Не обучали: нейросеть глубины готовая"
+    },
+    "source": "tablet-joins src/shape/recon.py:37–42"
+   },
+   "tune": {
+    "text": {
+     "en": "Not recorded; of two networks the page shows the better one",
+     "ru": "Не записано; из двух нейросетей на странице лучшая"
+    },
+    "source": "tablet-joins data/shape/recon-small.json и recon-large.json, пересчёт: 0,854 и 0,725 мм"
+   },
+   "test": {
+    "text": {
+     "en": "56 edges of 14 broken pieces, 112 edges of 28 complete tablets; nothing was set aside",
+     "ru": "56 краёв 14 обломков, 112 краёв 28 целых табличек; отложенной части не было"
+    },
+    "source": "data.csv S2 (252 строки, из них 168 краёв); tablet-joins src/shape/recon.py:65"
+   },
+   "counts": {
+    "text": {
+     "en": "4 edges of 56 within 0.3 mm with the network, 3 of 56 from outlines",
+     "ru": "В 0,3 мм уложились 4 края из 56 с нейросетью, 3 из 56 по силуэтам"
+    },
+    "source": "пересчёт из data.csv S2"
+   }
+  },
+  "elsewhere": {
+   "0.45": "tablet-joins data/shape/recon-large.json, пересчёт по 56 краям обломков: 0,451 [0,356; 0,621]",
+   "18": "то же, краёв с ошибкой не больше 0,3 мм",
+   "67": "пересчёт из data.csv S2",
+   "1.28": "tablet-joins data/shape/recon-real.json, пересчёт по 56 краям обломков",
+   "0.91": "tablet-joins data/shape/recon-real.json, пересчёт по 56 краям обломков"
   }
  }
 }
