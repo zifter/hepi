@@ -240,17 +240,21 @@
   "line": 0.336
  },
  "page": {
+  "title": {
+   "en": "If the signs are 40% wider, is it surely another tablet?",
+   "ru": "Если знаки на 40% шире, точно ли это другая табличка?"
+  },
   "answer": {
-   "en": "No: such a ban throws away too many real joins.",
-   "ru": "Нет: такой запрет выбрасывает слишком много настоящих стыков."
+   "en": "The ban threw away 9 real joins of 117, where we allowed 5 at most; but such a difference may still be chance.",
+   "ru": "Запрет выбросил 9 настоящих стыков из 117, а допускали не больше 5; но такая разница может быть и случайной."
   },
   "why": {
    "en": "The program suggests far more pairs than a person can check by eye. A simple ban that clears away the wrong ones would help. But it must not lose joins (pieces of one tablet) along with copies (other tablets with the same text).",
    "ru": "Программа предлагает намного больше пар, чем человек успеет проверить глазами. Хочется простого запрета, который сам уберёт лишние. Но он не должен терять стыки (куски одной таблички) вместе с копиями (другими табличками с тем же текстом)."
   },
   "claim": {
-   "en": "If the same signs on two pieces differ in width by more than 40%, they are different tablets. Such a ban loses no more than 5 real joins in 100.",
-   "ru": "Если одинаковые знаки на двух кусках отличаются по ширине больше чем на 40%, это разные таблички. Такой запрет теряет не больше 5 настоящих стыков из 100."
+   "en": "If the signs on one piece are more than 40% wider than on the other (each sign is measured against its usual width), the pieces are from different tablets. Such a ban loses no more than 5 real joins in 100.",
+   "ru": "Если на одном куске знаки больше чем на 40% шире, чем на другом (каждый знак сравнивают с его обычной шириной), куски от разных табличек. Такой запрет теряет не больше 5 настоящих стыков из 100."
   },
   "goal": {
    "kind": "copies_removed",
@@ -264,8 +268,8 @@
     "value": 0.211,
     "metric": "copies",
     "say": {
-     "en": "21, but almost 8 joins in 100 are lost",
-     "ru": "21, но потеряно почти 8 стыков из 100"
+     "en": "21, but 9 joins of 117 are lost too",
+     "ru": "21, но потеряны и 9 стыков из 117"
     }
    },
    "target": null
@@ -273,12 +277,12 @@
   "steps": [
    {
     "title": {
-     "en": "Took known joins",
-     "ru": "Взяли стыки"
+     "en": "Took known pairs",
+     "ru": "Взяли известные пары"
     },
     "text": {
-     "en": "117 known joins whose sign width could be measured. Copies were taken for comparison.",
-     "ru": "117 известных стыков, где ширину удалось измерить. Для сравнения взяли копии."
+     "en": "117 joins and 95 copies in which the width could be measured: at least five suitable signs on each piece.",
+     "ru": "117 стыков и 95 копий, где ширину удалось измерить: на каждом куске не меньше пяти подходящих знаков."
     },
     "icon": "pieces"
    },
@@ -288,8 +292,8 @@
      "ru": "Измерили ширину"
     },
     "text": {
-     "en": "A program found the signs in the photos. Each was compared with the usual width of that sign, and one middle value was taken per piece.",
-     "ru": "Программа нашла знаки на фото. Каждый сравнили с обычной шириной такого же знака, для куска взяли серединное значение."
+     "en": "A program found the signs in the photos. Each was compared with the usual width of that sign, and one middle value was taken per piece. The two pieces need not have signs in common.",
+     "ru": "Программа нашла знаки на фото. Каждый сравнили с обычной шириной такого же знака, для куска взяли серединное значение. Общие знаки на двух кусках для этого не нужны."
     },
     "icon": "measure"
    },
@@ -331,8 +335,8 @@
      "id": "copies",
      "icon": "pieces",
      "label": {
-      "en": "Copies for comparison",
-      "ru": "Копии для сравнения"
+      "en": "95 copies",
+      "ru": "95 копий"
      },
      "role": "baseline"
     },
@@ -340,8 +344,8 @@
      "id": "width",
      "icon": "measure",
      "label": {
-      "en": "Width of same signs",
-      "ru": "Ширина одинаковых знаков"
+      "en": "Width against the usual",
+      "ru": "Ширина против обычной"
      },
      "role": "action"
     },
@@ -361,14 +365,14 @@
       "en": "Spread for 117 pairs",
       "ru": "Разброс при 117 парах"
      },
-     "role": "control"
+     "role": "action"
     },
     {
      "id": "res",
      "icon": "judge",
      "label": {
-      "en": "9 joins lost",
-      "ru": "Потеряно 9 стыков"
+      "en": "9 of 117 lost",
+      "ru": "Потеряно 9 из 117"
      },
      "role": "result"
     }
@@ -398,8 +402,8 @@
   },
   "scene": {
    "idea": {
-    "en": "The same sign on two pieces with a ruler below: the widths differ.",
-    "ru": "Один и тот же знак на двух кусках, под ним линейка: ширина разная."
+    "en": "Signs on two pieces with a ruler below: on one piece they are wider.",
+    "ru": "Знаки на двух кусках, под ними линейка: на одном куске они шире."
    }
   },
   "yes_if": {
@@ -407,16 +411,16 @@
    "ru": "Потеряно не больше 5 стыков из 100, а верхняя граница не выше 10."
   },
   "no_if": {
-   "en": "More than 5 joins in 100 are lost.",
-   "ru": "Потеряно больше 5 стыков из 100."
+   "en": "More than 5 joins in 100 are lost. The rule looks at the number itself, not at its spread.",
+   "ru": "Потеряно больше 5 стыков из 100. Правило смотрит на само число, а не на его разброс."
   },
   "rule_timing": {
    "en": "The rule was put into this form when the result was already known.",
    "ru": "Правило приведено к этому виду, когда результат уже знали."
   },
   "result": {
-   "en": "The ban threw away 9 of 117 joins, or 7.7 in every 100. Allowing for chance, the loss is between 3.6 and 14.1. It removed 21 copies in 100.",
-   "ru": "Запрет выбросил 9 стыков из 117, это 7,7 на каждые 100. С учётом случайности потеря от 3,6 до 14,1. Копий он убрал 21 из 100."
+   "en": "The ban threw away 9 of 117 joins, or 7.7 in 100; allowing for chance, 3.6 to 14.1. We allowed 5. It removed 20 of 95 copies, or 21 in 100.",
+   "ru": "Запрет выбросил 9 стыков из 117, это 7,7 на 100; с учётом случайности от 3,6 до 14,1. Допускали 5. Копий он убрал 20 из 95, это 21 на 100."
   },
   "chart": {
    "metrics": [
@@ -429,7 +433,7 @@
    },
    "zero": {
     "en": "0 means nothing was thrown away",
-    "ru": "0 — не выброшено ничего"
+    "ru": "0 — не выброшено ничего"
    },
    "threshold": 0.05
   },
@@ -438,12 +442,53 @@
    "ru": "Запрет сняли. Большая разница в ширине говорит против стыка, но сама пару не закрывает."
   },
   "doubt": {
-   "en": "The allowed 5 in 100 is still inside the spread, so the failure is not beyond dispute. Widths were measured before an error in photo scale was fixed. The first test, 0 losses in 22, misled us: it was too small.",
-   "ru": "Допустимые 5 из 100 ещё входят в разброс, так что провал не бесспорный. Ширину мерили до исправления ошибки в масштабе фото. Первая проверка, 0 потерь из 22, обманула: она была слишком мала."
+   "en": "The failure is not beyond dispute: the allowed 5 in 100 is still inside the spread. Without the pieces that came out far larger in the photo than in the museum catalogue (probably a wrong scale) the ban lost 2 joins of 80, and the condition would have been met. After the photo scale was fixed, nearly the same count gave 6 of 118. The first test, 0 losses in 22 joins, was too small, and 18 of those joins are in the new test too.",
+   "ru": "Провал не бесспорный: допустимые 5 из 100 ещё входят в разброс. Без кусков, которые на фото вышли намного больше, чем в каталоге музея (видимо, неверный масштаб), запрет потерял 2 стыка из 80, и условие было бы выполнено. После исправления масштаба почти такой же счёт дал 6 из 118. Первая проверка, 0 потерь из 22, была слишком мала, и 18 тех стыков вошли и в новую."
   },
   "lost": {
-   "en": "The code is not published; the version of the photos and the random seed were not recorded.",
-   "ru": "Код не выложен; версия фотографий и начальное число генератора случайности не записаны."
+   "en": "The code is not published; the version of the photos was not recorded.",
+   "ru": "Код не выложен; версия фотографий не записана."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "No search: 124 known joins and 98 known copies were taken (363 pieces).",
+     "ru": "Поиска не было: взяли 124 известных стыка и 98 известных копий (363 куска)."
+    },
+    "source": "tablet-joins src/photo2/ev.py:17, data/photo2/eval.txt:1"
+   },
+   "train": {
+    "text": {
+     "en": "Nothing was trained. The usual width of each sign was taken from the same photos.",
+     "ru": "Не обучали. Обычную ширину каждого знака взяли по этим же фото."
+    },
+    "source": "tablet-joins src/photo2/ev.py:29-36"
+   },
+   "tune": {
+    "text": {
+     "en": "The 40% limit was chosen earlier on 22 joins; 18 of them are in this test too.",
+     "ru": "Порог 40% выбрали раньше на 22 стыках; 18 из них вошли и в эту проверку."
+    },
+    "source": "tablet-joins docs/next.md:70, src/sign_size.py; совпадение двух списков пар посчитано при проверке"
+   },
+   "test": {
+    "text": {
+     "en": "117 joins and 95 copies with a measurable width. A working set, seen before; no untouched set was opened.",
+     "ru": "117 стыков и 95 копий, где ширину удалось измерить. Рабочий набор, его видели и раньше; нетронутый не открывали."
+    },
+    "source": "hepi hypotheses/H2/data.csv; tablet-joins src/photo2/ev.py:105-110"
+   },
+   "counts": {
+    "text": {
+     "en": "Thrown away: 9 of 117 joins and 20 of 95 copies.",
+     "ru": "Выброшено: 9 стыков из 117 и 20 копий из 95."
+    },
+    "source": "пересчёт из hepi hypotheses/H2/data.csv; tablet-joins data/photo2/eval.txt:52"
+   }
+  },
+  "elsewhere": {
+   "80": "tablet-joins data/photo2/eval.txt, часть STRICT, «Запреты»: ширина > 40%: стыки 2/80 = 2.5% [0.3; 8.7]",
+   "118": "пересчёт на признаках после исправления масштаба (tablet-joins data/hand2/root-after): стыки 6/118 = 5.1% [1.9; 10.7], копии 21/95"
   }
  }
 }

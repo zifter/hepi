@@ -257,17 +257,21 @@
   "higher": true
  },
  "page": {
+  "title": {
+   "en": "Can a language model tell that the neighbouring piece is not there?",
+   "ru": "Поймёт ли языковая модель, что соседнего куска в списке нет?"
+  },
   "answer": {
-   "en": "Not clear yet: the model often stays silent when there is no join, but the test is too small to trust it.",
-   "ru": "Пока неясно: без стыка модель часто молчит, но проверка слишком мала, чтобы на неё положиться."
+   "en": "The test is too small to tell: in lists without the neighbouring piece the model still named one in 5 cases of 28.",
+   "ru": "Проверка слишком мала для ответа: в списках без соседнего куска модель всё же назвала какой-то кусок в 5 случаях из 28."
   },
   "why": {
    "en": "A join is two pieces of one broken tablet. For most pieces a shortlist holds no join at all. A helper that always names somebody would flood scholars with false pairs.",
-   "ru": "Стык — это куски одной разбитой таблички. Для многих кусков в списке похожих стыка просто нет. Помощник, который всегда кого-то называет, завалит учёных ложными парами."
+   "ru": "Стык — это два куска одной разбитой таблички. Для многих кусков в списке похожих стыка просто нет. Помощник, который всегда кого-то называет, завалит учёных ложными парами."
   },
   "claim": {
-   "en": "A language model tells a list with a join from a list without one: with no join, it raises a false alarm in fewer than 10 lists out of 100.",
-   "ru": "Языковая модель отличает список, где стык есть, от списка, где его нет: без стыка она ошибочно называет кусок реже чем в 10 списках из 100."
+   "en": "A language model tells a list with a join from a list without one: with no join it wrongly names a piece in fewer than 10 lists out of 100, and when the join is there it names the right piece in more than 30 out of 100.",
+   "ru": "Языковая модель отличает список со стыком от списка без него: без стыка она ошибочно называет кусок реже чем в 10 списках из 100, а когда стык есть, верно называет его чаще чем в 30 из 100."
   },
   "goal": {
    "kind": "false_pairs",
@@ -301,8 +305,8 @@
      "ru": "Взяли 28 кусков"
     },
     "text": {
-     "en": "Each has a known join. They come from the data we used for tuning, not from tablets set aside.",
-     "ru": "У каждого стык уже известен. Это данные, на которых мы настраивали метод, а не отложенные таблички."
+     "en": "Each has a known neighbour, and a plain search has it among its first 50. They come from 28 different tablets of the working half, on which methods were tuned, not from the half set aside.",
+     "ru": "У каждого сосед уже известен, и простой поиск ставит его в первые 50. Они с 28 разных табличек рабочей половины, на которой методы настраивали, а не из отложенной."
     },
     "icon": "pieces"
    },
@@ -312,8 +316,8 @@
      "ru": "Сделали два списка"
     },
     "text": {
-     "en": "One list of up to 50 similar pieces holds the join. From the other, the join and its known relatives were removed.",
-     "ru": "В одном списке похожих кусков стык есть. Из другого убрали и его, и всю известную родню."
+     "en": "The first holds 50 similar pieces, the neighbour among them. The second also holds 50, but the neighbour and all its known relatives are taken out, and the next most similar pieces stand in their places.",
+     "ru": "В первом 50 похожих кусков, сосед среди них. Во втором тоже 50, но сосед и вся известная родня убраны, а на их местах следующие по сходству."
     },
     "icon": "list"
    },
@@ -323,19 +327,19 @@
      "ru": "Спросили модель"
     },
     "text": {
-     "en": "It saw the texts, period and size, without numbers, and was told that about half of such lists have no join. For the best candidates it answered \"join\", \"copy\" (another tablet with the same text) or \"similar\", with a probability.",
-     "ru": "Она видела тексты, эпоху и размеры без номеров и знала, что примерно в половине списков стыка нет. О лучших кандидатах отвечала: «стык», «копия» (другая табличка с тем же текстом) или «похоже», и называла вероятность."
+     "en": "It saw the period, the size and the texts, with the signs that editors had filled in, but no numbers. It was told that about half of such lists have no join. For the best candidates it answered “join”, “copy” (another tablet with the same text) or “similar”, with a probability.",
+     "ru": "Она видела эпоху, размеры и тексты вместе со знаками, которые дописали издатели, но не номера. Ей сказали, что примерно в половине списков стыка нет. О лучших кандидатах она отвечала «стык», «копия» (другая табличка с тем же текстом) или «похоже» и называла вероятность."
     },
     "icon": "judge"
    },
    {
     "title": {
-     "en": "Counted the alarms",
-     "ru": "Сосчитали тревоги"
+     "en": "Counted the answers",
+     "ru": "Сосчитали ответы"
     },
     "text": {
-     "en": "A join stated at 50% or more counts as named. The list without a join is itself the check; there was no separate test against chance.",
-     "ru": "Названным считали стык с вероятностью от 50%. Список без стыка и есть проверка; отдельно случайность не проверяли."
+     "en": "A join stated at 50% or more counts as named. The list without a join is the control: a model that always names somebody would be wrong there every time.",
+     "ru": "Названным считали стык с вероятностью от 50%. Список без стыка и есть контроль: модель, которая всегда кого-то называет, ошиблась бы в нём каждый раз."
     },
     "icon": "count"
    }
@@ -355,8 +359,8 @@
      "id": "with",
      "icon": "list",
      "label": {
-      "en": "List with the join",
-      "ru": "Список со стыком"
+      "en": "50 with the join",
+      "ru": "50 кусков со стыком"
      },
      "role": "action"
     },
@@ -364,8 +368,8 @@
      "id": "without",
      "icon": "list",
      "label": {
-      "en": "Join removed",
-      "ru": "Стык убрали"
+      "en": "50 without the join",
+      "ru": "50 кусков без стыка"
      },
      "role": "control"
     },
@@ -382,8 +386,8 @@
      "id": "right",
      "icon": "count",
      "label": {
-      "en": "Right piece named",
-      "ru": "Назван верный кусок"
+      "en": "Right: 16 of 28",
+      "ru": "Верно: 16 из 28"
      },
      "role": "result"
     },
@@ -391,8 +395,8 @@
      "id": "alarm",
      "icon": "count",
      "label": {
-      "en": "False alarm",
-      "ru": "Ложная тревога"
+      "en": "False alarm: 5 of 28",
+      "ru": "Ложно: 5 из 28"
      },
      "role": "result"
     }
@@ -426,25 +430,25 @@
   },
   "scene": {
    "idea": {
-    "en": "The same list twice: with the right piece and with an empty place instead of it.",
-    "ru": "Один и тот же список дважды: с нужным куском и с пустым местом вместо него."
+    "en": "Two lists for one piece: in one the neighbour is there, in the other a strange piece stands in its place.",
+    "ru": "Два списка к одному куску: в одном сосед есть, в другом на его месте чужой кусок."
    }
   },
   "yes_if": {
-   "en": "False alarms are surely below 10 in 100, and the right piece is surely named in more than 30 in 100.",
-   "ru": "Ложных тревог заведомо меньше 10 из 100, а верный кусок назван заведомо больше чем в 30 из 100."
+   "en": "Even the high end of the false alarms is below 10 in 100, and even the low end of the right answers is above 30 in 100.",
+   "ru": "Даже верхняя граница ложных тревог меньше 10 из 100, и даже нижняя граница верных ответов больше 30 из 100."
   },
   "no_if": {
-   "en": "False alarms are surely above 10 in 100.",
-   "ru": "Ложных тревог заведомо больше 10 из 100."
+   "en": "Even the low end of the false alarms is above 10 in 100.",
+   "ru": "Даже нижняя граница ложных тревог больше 10 из 100."
   },
   "rule_timing": {
    "en": "Put into this form later, when the result was known.",
    "ru": "Приведено к этому виду позже, когда результат уже знали."
   },
   "result": {
-   "en": "Without a join the model still named a piece in 5 of 28 lists, about 18 in 100. The interval runs from 6 to 37 in 100: the true share may be on either side of the limit. With a join present it was right in 16 of 28 and named a wrong piece in 5.",
-   "ru": "Без стыка модель всё же назвала кусок в 5 списках из 28, это около 18 на 100. Интервал от 6 до 37 на 100: настоящая доля может лежать по любую сторону порога. Когда стык был, она угадала в 16 из 28 и ошиблась куском в 5."
+   "en": "With no join the model still named a piece in 5 lists of 28. That is about 18 in 100, with a margin from 6 to 37: the true share may lie on either side of the limit. When the join was there, the model named it in 16 lists of 28 (from 37 to 76 in 100), named another piece in 5 and stayed silent in 7.",
+   "ru": "Без стыка модель всё же назвала кусок в 5 списках из 28. Это около 18 на 100, разброс от 6 до 37: настоящая доля может лежать по любую сторону порога. Когда стык был, модель назвала его в 16 списках из 28 (от 37 до 76 на 100), в 5 назвала другой кусок и в 7 промолчала."
   },
   "chart": {
    "metrics": [
@@ -452,8 +456,8 @@
     "right"
    ],
    "axis": {
-    "en": "share of lists",
-    "ru": "доля списков"
+    "en": "in how many lists out of 100",
+    "ru": "в скольких списках из 100"
    },
    "zero": {
     "en": "0: never happened",
@@ -466,12 +470,49 @@
    "ru": "Ответ модели «это стык» пока нельзя считать находкой: каждый должен проверить человек."
   },
   "doubt": {
-   "en": "There are only 28 pieces, and the 50% cut was never tried on tablets set aside.",
-   "ru": "Кусков всего 28, а граница в 50% не проверена на отложенных табличках."
+   "en": "There are only 28 pieces. Five cuts of the probability, from 30 to 90%, were looked at on these same lists, and none was tried on tablets set aside. The filled-in signs may have come from the neighbour itself, and the test was not repeated without them.",
+   "ru": "Кусков всего 28. На этих же списках посмотрели пять границ вероятности, от 30 до 90%, и ни одну не проверили на отложенных табличках. Дописанные знаки могли прийти как раз с соседа, а без них опыт не повторяли."
   },
   "lost": {
    "en": "The code and the wording of the task are not published, and the model version was not kept.",
    "ru": "Код и текст задания не выложены, версия модели не сохранена."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "23,288 records; from them a plain search picked 50 for each list.",
+     "ru": "23 288 записей; из них простой поиск отбирал по 50 в каждый список."
+    },
+    "source": "рабочие заметки, не опубликованы: src/review.py, lists(n=50); src/review_dev.py; снимок eBL 2023"
+   },
+   "train": {
+    "text": {
+     "en": "Not trained: the model was taken as it is.",
+     "ru": "Не обучали: модель взяли готовую."
+    },
+    "source": "рабочие заметки, не опубликованы: src/review.py, call()"
+   },
+   "tune": {
+    "text": {
+     "en": "No separate sample: the cut at 50% and four others were looked at on these same lists.",
+     "ru": "Отдельной выборки не было: границу 50% и ещё четыре смотрели на этих же списках."
+    },
+    "source": "рабочие заметки, не опубликованы: src/review.py, report(), пять границ"
+   },
+   "test": {
+    "text": {
+     "en": "28 pieces from 28 tablets, 56 lists, the working half. Not counted on the half set aside.",
+     "ru": "28 кусков с 28 табличек, 56 списков, рабочая половина. На отложенной не считали."
+    },
+    "source": "hypotheses/T2/data.csv; рабочие заметки, не опубликованы: src/review_dev.py (просили 30 кусков, у 28 сосед был в 50)"
+   },
+   "counts": {
+    "text": {
+     "en": "No join in the list: 5 false alarms in 28. Join in the list: 16 right, 5 wrong and 7 silent of 28.",
+     "ru": "Стыка в списке нет: 5 ложных тревог из 28. Стык в списке есть: 16 верно, 5 неверно и 7 промолчала, из 28."
+    },
+    "source": "пересчёт hypotheses/T2/data.csv, граница 0,5"
+   }
   }
  }
 }

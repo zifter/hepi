@@ -244,17 +244,21 @@
   "type": "forest"
  },
  "page": {
+  "title": {
+   "en": "Is an ancient tablet recognised by its wedges, not by other marks?",
+   "ru": "Выдают ли древнюю табличку клинья, а не прочие отметины?"
+  },
   "answer": {
-   "en": "Not proven: on ancient clay it seems to be mostly the state of the surface that is recognised, not the shape of the wedge.",
-   "ru": "Не доказано: на древней глине узнаётся, похоже, в основном состояние поверхности, а не форма клина."
+   "en": "Halves of a tablet recognise each other by clear wedges, but almost as well by rejected marks: it was not shown that the wedge is the reason.",
+   "ru": "Половины таблички узнают друг друга по чётким клиньям, но почти так же и по отбракованным отметинам: что дело в клине, не показано."
   },
   "why": {
-   "en": "In modern modelling clay, wedge shape pointed to the right series of impressions (H6). But ancient clay is worn and chipped. If wedge shape survives there too, it could help match pieces of one tablet.",
-   "ru": "На современном пластилине форма клиньев указала на свою серию оттисков (H6). Но древняя глина стёрта и сколота. Если форма клина уцелела и там, по ней можно подбирать куски одной таблички."
+   "en": "In modern modelling clay the halves of one plate recognised each other by their wedges (H6). But ancient clay is worn and chipped. If the wedge survives there too, it could help match pieces of one tablet.",
+   "ru": "На современном пластилине половины одной плитки узнали друг друга по клиньям (H6). Но древняя глина стёрта и сколота. Если клин уцелел и там, по нему можно подбирать куски одной таблички."
   },
   "claim": {
-   "en": "Halves of an ancient tablet recognise each other by their wedges, and clearly better than by chips and ruling lines on the same surface.",
-   "ru": "Половины древней таблички узнают друг друга по клиньям, причём заметно лучше, чем по сколам и линейкам на той же поверхности."
+   "en": "By clear wedges the halves of an ancient tablet recognise each other better than by the marks that the program rejected (unclear wedges, chips, ruling lines), and by more than 5 cases in 100.",
+   "ru": "По чётким клиньям половины древней таблички узнают друг друга лучше, чем по отметинам, которые программа отбраковала (нечёткие клинья, сколы, линейки), причём больше чем на 5 случаев из 100."
   },
   "goal": {
    "kind": "check",
@@ -267,16 +271,16 @@
     "value": 0.717,
     "metric": "rejected",
     "say": {
-     "en": "72 by chips and ruling lines",
-     "ru": "72 по сколам и линейкам"
+     "en": "72 by rejected marks (40 tablets)",
+     "ru": "72 по отбракованным отметинам (40 табличек)"
     }
    },
    "after": {
     "value": 0.82,
     "metric": "score",
     "say": {
-     "en": "82 by wedges",
-     "ru": "82 по клиньям"
+     "en": "82 by clear wedges (33 tablets)",
+     "ru": "82 по чётким клиньям (33 таблички)"
     }
    },
    "target": null
@@ -288,21 +292,21 @@
      "ru": "Взяли древние таблички"
     },
     "text": {
-     "en": "3D scans from the Hilprecht Collection. 33 tablets had enough clear wedges.",
-     "ru": "3D-сканы коллекции Хильпрехта. Чётких клиньев хватило на 33 табличках."
+     "en": "3D scans of 42 tablets of the Hilprecht Collection, the front side of each.",
+     "ru": "3D-сканы 42 табличек коллекции Хильпрехта, у каждой лицевая сторона."
     },
     "icon": "scan3d"
    },
    {
     "title": {
-     "en": "Found the wedges",
-     "ru": "Нашли клинья"
+     "en": "Sorted the dents",
+     "ru": "Разобрали вмятины"
     },
     "text": {
-     "en": "A program found the dents, kept the clear wedges and measured their angles, tilt, depth and width.",
-     "ru": "Программа сама нашла вмятины, оставила чёткие клинья и измерила их углы, наклон, глубину и ширину."
+     "en": "A program found 5,025 dents. It took 1,824 for clear wedges and rejected 3,201: unclear wedges, chips, ruling lines. Nobody checked the sorting by hand.",
+     "ru": "Программа нашла 5025 вмятин. 1824 сочла чёткими клиньями, 3201 отбраковала: это нечёткие клинья, сколы, линейки. Вручную отбор не проверяли."
     },
-    "icon": "measure"
+    "icon": "search"
    },
    {
     "title": {
@@ -310,19 +314,19 @@
      "ru": "Сравнили половины"
     },
     "text": {
-     "en": "The left half of a side was compared with the right half of the same tablet and with halves of others.",
-     "ru": "Левую половину стороны сравнили с правой той же таблички и с половинами чужих."
+     "en": "By the angles, tilt, depth and width of the clear wedges, the left half was compared with the right half of the same tablet and with halves of others.",
+     "ru": "По углам, наклону, глубине и ширине чётких клиньев левую половину сравнили с правой той же таблички и с половинами чужих."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Tried it on chips",
-     "ru": "Проверили на сколах"
+     "en": "Repeated on rejected marks",
+     "ru": "Повторили на отбракованных"
     },
     "text": {
-     "en": "Did the same with rejected marks: chips, ruling lines, unclear wedges. If those work too, it is not the wedge.",
-     "ru": "То же повторили на отбракованных отметинах: сколах, линейках, нечётких клиньях. Если узнаёт и по ним, дело не в клине."
+     "en": "The same was done with the rejected marks. If they work as well, the wedge is not the reason. The spread was counted by tablet.",
+     "ru": "То же сделали с отбракованными отметинами. Если узнаёт и по ним, дело не в клине. Разброс считали по табличкам."
     },
     "icon": "shuffle"
    }
@@ -333,8 +337,8 @@
      "id": "scan",
      "icon": "scan3d",
      "label": {
-      "en": "Ancient clay, 33 tablets",
-      "ru": "Древняя глина, 33 таблички"
+      "en": "Ancient clay, 42 tablets",
+      "ru": "Древняя глина, 42 таблички"
      },
      "role": "input"
     },
@@ -342,8 +346,8 @@
      "id": "sort",
      "icon": "search",
      "label": {
-      "en": "Program finds the marks",
-      "ru": "Программа ищет отметины"
+      "en": "Program finds the dents",
+      "ru": "Программа ищет вмятины"
      },
      "role": "action"
     },
@@ -360,8 +364,8 @@
      "id": "junk",
      "icon": "shuffle",
      "label": {
-      "en": "Chips and ruling lines",
-      "ru": "Сколы и линейки"
+      "en": "Rejected marks",
+      "ru": "Отбракованные отметины"
      },
      "role": "control"
     },
@@ -426,53 +430,94 @@
   },
   "scene": {
    "idea": {
-    "en": "An ancient tablet with chips: do we know it by its wedges or just by its wear?",
-    "ru": "Древняя табличка со сколами: узнаём её по клиньям или просто по износу?"
+    "en": "An ancient tablet with chips: do we know it by its wedges or by any marks at all?",
+    "ru": "Древняя табличка со сколами: узнаём её по клиньям или по любым отметинам?"
    }
   },
   "yes_if": {
-   "en": "Wedges beat guessing, and beat the rejected marks by more than 5 in 100 even at the lower bound.",
-   "ru": "По клиньям лучше угадывания, и они обходят отбракованные отметины больше чем на 5 из 100 даже по нижней границе."
+   "en": "Clear wedges beat guessing even at the lower bound, and beat the rejected marks by more than 5 in 100, also at the lower bound.",
+   "ru": "По чётким клиньям лучше угадывания даже по нижней границе, и они обходят отбракованные отметины больше чем на 5 из 100, тоже по нижней границе."
   },
   "no_if": {
-   "en": "Even the upper bound for wedges is below 55 in 100.",
-   "ru": "Даже верхняя граница у клиньев ниже 55 из 100."
+   "en": "Even the upper bound for clear wedges is below 55 in 100.",
+   "ru": "Даже верхняя граница у чётких клиньев ниже 55 из 100."
   },
   "rule_timing": {
    "en": "The rule was put into this form when the result was already known.",
    "ru": "Правило приведено к этому виду, когда результат уже знали."
   },
   "result": {
-   "en": "By wedges the own half is closer than 82 others in 100, but by chips and ruling lines it is still 72. Where both were measured, wedges lead by 8.8; allowing for chance, −1.1 to +19.7. Zero is not ruled out.",
-   "ru": "По клиньям своя половина ближе, чем 82 чужие из 100, но по сколам и линейкам тоже 72. Там, где измерили и то и другое, преимущество клиньев 8,8, с учётом случайности от −1,1 до +19,7. Ноль не исключён."
+   "en": "By clear wedges the own half was closer in 866 of 1,056 comparisons (33 tablets): 82 in 100. By rejected marks, in 1,118 of 1,560 (40 tablets): 72 in 100. On the 32 tablets that have both, wedges lead by 8.8 in 100; allowing for chance, −1.1 to +19.7. Zero is not ruled out.",
+   "ru": "По чётким клиньям своя половина оказалась ближе в 866 сравнениях из 1056 (33 таблички), это 82 на 100. По отбракованным отметинам в 1118 из 1560 (40 табличек), это 72 на 100. На 32 табличках, где есть и те и другие, клинья впереди на 8,8 из 100; с учётом случайности от −1,1 до +19,7. Ноль не исключён."
   },
   "chart": {
    "metrics": [
-    "score",
-    "top_bottom",
-    "rejected"
+    "gain"
    ],
    "axis": {
-    "en": "other halves out of 100 that are farther than the own one",
-    "ru": "сколько чужих половин из 100 дальше, чем своя"
+    "en": "by how many comparisons in 100 clear wedges do better than rejected marks",
+    "ru": "на сколько сравнений из 100 чёткие клинья лучше отбракованных отметин"
    },
    "zero": {
-    "en": "50 is guessing",
-    "ru": "50 — угадывание"
+    "en": "0 means clear wedges are no better than rejected marks",
+    "ru": "0 — чёткие клинья не лучше отбракованных отметин"
    },
-   "threshold": null
+   "threshold": 0.05
   },
   "meaning": {
    "en": "Wedge shape cannot yet count as an argument for a join (that two pieces are from one tablet).",
    "ru": "Форму клина пока нельзя считать доводом за стык (что куски от одной таблички)."
   },
   "doubt": {
-   "en": "The halves come from one scan; real pieces lay apart and are harder to recognise. Nobody marked the wedges by hand, so the program's mistakes were not counted.",
-   "ru": "Половины взяты с одного скана: настоящие куски лежали порознь, и узнать их труднее. Вручную клинья никто не размечал, поэтому ошибки программы не посчитаны."
+   "en": "The rejected marks include real but unclear wedges: on modern clay the same sorting drops about 3 real wedges in 10. So the difference may be understated. The halves come from one scan; real pieces lay apart and are harder to recognise. The tablets are of different periods; within one period clear wedges give 78, but there are only 15 such tablets.",
+   "ru": "Среди отбракованных есть и настоящие, но нечёткие клинья: на современной глине такой же отбор выбрасывает около 3 настоящих из 10. Поэтому разница может быть занижена. Половины взяты с одного скана; настоящие куски лежали порознь, и узнать их труднее. Таблички разных эпох; внутри одной эпохи чёткие клинья дают 78, но таких табличек всего 15."
   },
   "lost": {
-   "en": "The code is not published; the checksum of the scans and the random seed were not recorded.",
-   "ru": "Код не выложен; контрольная сумма сканов и начальное число генератора случайности не записаны."
+   "en": "The code is not published; the checksum of the scans was not recorded.",
+   "ru": "Код не выложен; контрольная сумма сканов не записана."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "Each half was compared with one own half and 32 others; for the rejected marks, with 39 others.",
+     "ru": "Каждую половину сравнивали с одной своей и 32 чужими; на отбракованных отметинах с 39 чужими."
+    },
+    "source": "hepi hypotheses/H7/data.csv; tablet-joins src/wedge_halfauto.py"
+   },
+   "train": {
+    "text": {
+     "en": "Nothing was trained.",
+     "ru": "Не обучали."
+    },
+    "source": "tablet-joins src/wedge_auto.py, src/wedge_halfauto.py"
+   },
+   "tune": {
+    "text": {
+     "en": "The limits for a “clear wedge” were set by hand; on what data was not recorded.",
+     "ru": "Пороги «чёткого клина» заданы вручную; на каких данных, не записано."
+    },
+    "source": "tablet-joins src/wedge_halfauto.py, docs/next.md:127-138"
+   },
+   "test": {
+    "text": {
+     "en": "42 tablets, 5,025 dents. Enough clear wedges on 33 tablets (1,721), enough rejected marks on 40 (3,175), both on 32. Nothing was set aside.",
+     "ru": "42 таблички, 5025 вмятин. Чётких клиньев хватило на 33 табличках (1721), отбракованных отметин на 40 (3175), и тех и других на 32. Ничего не откладывали."
+    },
+    "source": "пересчёт из сохранённых таблиц клиньев; hepi hypotheses/H7/data.csv"
+   },
+   "counts": {
+    "text": {
+     "en": "Own half closer than another: 866 of 1,056 comparisons by clear wedges, 1,118 of 1,560 by rejected marks. Of the 32 tablets with both, wedges do better on 19, worse on 12, the same on 1.",
+     "ru": "Своя половина ближе чужой: 866 сравнений из 1056 по чётким клиньям, 1118 из 1560 по отбракованным отметинам. Из 32 табличек с теми и другими клинья лучше на 19, хуже на 12, поровну на 1."
+    },
+    "source": "пересчёт из hepi hypotheses/H7/data.csv"
+   }
+  },
+  "elsewhere": {
+   "1824": "tablet-joins, сохранённая таблица найденных клиньев: чётких 1824, отбракованных 3201, всего 5025",
+   "3201": "там же",
+   "0.776": "tablet-joins docs/next.md:134 (та же эпоха: чёткие 0,776, n=15; отброшенное 0,624, n=17)",
+   "15": "tablet-joins docs/next.md:134"
   }
  }
 }

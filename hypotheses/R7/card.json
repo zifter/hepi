@@ -294,17 +294,21 @@
   "type": "forest"
  },
  "page": {
+  "title": {
+   "en": "Does the new reading with a sign recogniser find more neighbours?",
+   "ru": "Находит ли новое чтение с распознавателем знаков больше соседей?"
+  },
   "answer": {
-   "en": "Not proven: the whole gain came from photos where the neighbour is already glued to the piece.",
-   "ru": "Не доказано: весь прирост дали фото, на которых сосед уже приклеен к куску."
+   "en": "The neighbour was found in 71 of 208 searches instead of 43, but the whole gain came from photos where it is already glued to the piece.",
+   "ru": "Сосед нашёлся в 71 поиске из 208 вместо 43, но вся прибавка — с фото, на которых он уже приклеен к куску."
   },
   "why": {
-   "en": "A program that recognises rare signs on photos helped to find copies, that is, other tablets with the same text (R6). But to put a broken tablet together we need joins: pieces of one tablet.",
-   "ru": "Программа, узнающая редкие знаки на фото, помогла находить копии — другие таблички с тем же текстом (R6). Но чтобы собрать разбитую табличку, нужны стыки: куски одной таблички."
+   "en": "A sign recogniser helped to find copies from photos, that is, other tablets with the same text (R6). But to put a broken tablet together we need joins: pieces of one tablet.",
+   "ru": "Распознаватель знаков помог находить по фото копии — другие таблички с тем же текстом (R6). Но чтобы собрать разбитую табличку, нужны стыки: куски одной таблички."
   },
   "claim": {
-   "en": "With the rare-sign reading the program puts the neighbouring piece of the same tablet in the first ten answers more often than with the reading of the eBL site, an open cuneiform database.",
-   "ru": "По чтению с редкими знаками программа чаще ставит соседний кусок той же таблички в первую десятку ответов, чем по чтению сайта eBL, открытой базы клинописи."
+   "en": "With the whole new reading (the changes from R3 plus the sign recogniser from R6) the program puts the neighbouring piece of the same tablet in the first ten answers more often than with the reading of the eBL site, an open cuneiform database.",
+   "ru": "По новому чтению целиком (изменения из R3 плюс распознаватель знаков из R6) программа чаще ставит соседний кусок той же таблички в первую десятку ответов, чем по чтению сайта eBL, открытой базы клинописи."
   },
   "goal": {
    "kind": "found_in_ten",
@@ -317,16 +321,16 @@
     "value": 0.207,
     "metric": null,
     "say": {
-     "en": "20.7 of 100 with the site's reading",
-     "ru": "20,7 из 100 по чтению сайта"
+     "en": "43 of 208 (20.7 of 100) with the site's reading",
+     "ru": "43 из 208 (20,7 из 100) по чтению сайта"
     }
    },
    "after": {
     "value": 0.341,
     "metric": null,
     "say": {
-     "en": "34.1 of 100, but including photos that already show the neighbour",
-     "ru": "34,1 из 100, но вместе с фото, где сосед уже виден"
+     "en": "71 of 208 (34.1 of 100), but including photos that already show the neighbour",
+     "ru": "71 из 208 (34,1 из 100), но вместе с фото, где сосед уже виден"
     }
    },
    "target": null
@@ -334,12 +338,12 @@
   "steps": [
    {
     "title": {
-     "en": "Took known pairs",
-     "ru": "Взяли известные пары"
+     "en": "Took new pairs",
+     "ru": "Взяли новые пары"
     },
     "text": {
-     "en": "208 pieces from 154 tablets with a known neighbour. These tablets were removed from the program's training.",
-     "ru": "208 кусков со 154 табличек, сосед известен. Из обучения эти таблички убрали."
+     "en": "208 pieces from 154 tablets with a known neighbour, not tried with photo readings before. These tablets were removed from the recogniser's training.",
+     "ru": "208 кусков со 154 табличек: сосед известен, по чтениям фото их раньше не проверяли. Из обучения распознавателя эти таблички убрали."
     },
     "icon": "pieces"
    },
@@ -349,10 +353,21 @@
      "ru": "Сравнили два чтения"
     },
     "text": {
-     "en": "The same search was run with the site's reading and with the new rare-sign one.",
-     "ru": "Тот же поиск запускали по чтению сайта и по новому, с редкими знаками."
+     "en": "The same search among 23,288 pieces was run with the site's reading and with the new one. They differ in four things at once: several scales, uncertain signs, counts of sign sequences, and the recogniser.",
+     "ru": "Один и тот же поиск среди 23 288 кусков запускали по чтению сайта и по новому. Отличий сразу четыре: несколько масштабов снимка, неуверенные знаки, подсчёт цепочек знаков и распознаватель."
     },
     "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Checked for chance",
+     "ru": "Проверили на случайность"
+    },
+    "text": {
+     "en": "With the new reading of another tablet the neighbour was found once in 208 searches.",
+     "ru": "По новому чтению чужой таблички сосед нашёлся 1 раз из 208."
+    },
+    "icon": "shuffle"
    },
    {
     "title": {
@@ -360,8 +375,8 @@
      "ru": "Убрали утечку"
     },
     "text": {
-     "en": "After counting we noticed that large pieces are often photographed already glued, with the neighbour in the picture. We kept 96 searches without hints: the reading shares no sign triple with the neighbour's text.",
-     "ru": "После счёта заметили: крупные куски часто сняты уже склеенными, и сосед виден на фото. Оставили 96 поисков без подсказок: в чтении нет ни тройки знаков из его текста."
+     "en": "After counting we noticed that large pieces are often photographed already glued, with the neighbour in the picture. We kept 96 searches without hints, where the reading shares no sign triple with the neighbour's text, and replaced the quick count by an exact one.",
+     "ru": "После счёта заметили: крупные куски часто сняты уже склеенными, и сосед виден на фото. Оставили 96 поисков без подсказок, где в чтении нет ни тройки знаков из его текста, и заменили быстрый счёт точным."
     },
     "icon": "lock"
    },
@@ -371,8 +386,8 @@
      "ru": "Разделили фото"
     },
     "text": {
-     "en": "An AI agent, not knowing the searches, marked which pieces were glued and which stood alone.",
-     "ru": "ИИ-агент, не зная поисков, отметил, где кусок склеен, а где снят один."
+     "en": "An AI agent, not knowing the results, marked the photos: 122 pieces glued, 68 not, 18 unclear. Nobody checked this a second time, and a crack is easy to take for a join.",
+     "ru": "ИИ-агент, не зная результатов поиска, отметил по снимкам: 122 куска склеены, 68 нет, 18 неясны. Второй раз это не проверяли, а трещину легко принять за склейку."
     },
     "icon": "photo"
    }
@@ -392,8 +407,8 @@
      "id": "new",
      "icon": "train",
      "label": {
-      "en": "Reading with rare signs",
-      "ru": "Чтение с редкими знаками"
+      "en": "The whole new reading",
+      "ru": "Новое чтение целиком"
      },
      "role": "action"
     },
@@ -438,7 +453,7 @@
      "icon": "compare",
      "label": {
       "en": "Does the gain remain?",
-      "ru": "Прирост остался?"
+      "ru": "Осталась ли прибавка?"
      },
      "role": "result"
     }
@@ -486,7 +501,7 @@
   },
   "yes_if": {
    "en": "The lower end of the interval for the gain is above zero both on all pieces and on those whose reading shows no trace of the neighbour.",
-   "ru": "Нижний край интервала прироста выше нуля и на всех кусках, и на тех, где соседа в чтении не видно."
+   "ru": "Нижний край интервала прибавки выше нуля и на всех кусках, и на тех, где соседа в чтении не видно."
   },
   "no_if": {
    "en": "On all pieces the lower end is not above zero. If only the first condition holds, the answer is \"not proven\".",
@@ -497,8 +512,8 @@
    "ru": "Первое условие записано до счёта, в личных заметках; второе добавлено после, когда нашли утечку."
   },
   "result": {
-   "en": "On all pieces, +13.5 hits per 100 searches (likely range 7.9 to 19.2). But without hints, with more exact scoring, the gain is 0 (−5.2 to +5.2). On glued photos it is +26.2, on ordinary ones −1.5.",
-   "ru": "На всех кусках +13,5 удачи на 100 поисков (вероятный интервал от 7,9 до 19,2). Но без подсказок, при более точном счёте, прирост 0 (от −5,2 до +5,2). На склеенных фото +26,2, на обычных −1,5."
+   "en": "All 208 searches: 71 hits instead of 43, +13.5 per 100 searches (likely range 7.9 to 19.2). But without hints, with the exact count, there were 7 and 7 hits in 96 searches: a gain of 0 (−5.2 to +5.2). On glued photos 55 instead of 23 of 122, +26.2; on ordinary ones 13 instead of 14 of 68, −1.5.",
+   "ru": "Все 208 поисков: 71 удача вместо 43, +13,5 на 100 поисков (вероятный интервал — от 7,9 до 19,2). Но без подсказок, при точном счёте, вышло 7 и 7 удач на 96 поисков: прибавка 0 (от −5,2 до +5,2). На склеенных фото 55 вместо 23 из 122, +26,2; на обычных 13 вместо 14 из 68, −1,5."
   },
   "chart": {
    "metrics": [
@@ -508,12 +523,12 @@
     "ordinary"
    ],
    "axis": {
-    "en": "Extra hits per 100 searches (0.1 = 10)",
-    "ru": "Прирост удач на 100 поисков (0,1 = 10)"
+    "en": "Extra hits per 100 searches (208 in all, 96 without hints, 122 glued, 68 ordinary)",
+    "ru": "Прибавка удач на 100 поисков (всего 208, без подсказок 96, склеенных 122, обычных 68)"
    },
    "zero": {
     "en": "0 means the new reading searches no better than the site's",
-    "ru": "0 — новое чтение ищет не лучше сайта"
+    "ru": "0 — новое чтение ищет не лучше чтения сайта"
    },
    "threshold": 0
   },
@@ -522,12 +537,49 @@
    "ru": "Искать стыки этим чтением рано: направление закрыли до появления более точного. А из любой проверки по фото надо убирать снимки, где ответ уже виден."
   },
   "doubt": {
-   "en": "At first this looked like a success: the written condition was met. The filter was chosen after counting; a gain of up to 5.2 per 100 is not ruled out. The numbers predate a fix in how two-language lines are parsed.",
-   "ru": "Сначала это выглядело успехом: записанное условие выполнено. Отсев выбран после счёта; прирост до 5,2 на 100 не исключён. Числа посчитаны до исправления ошибки в разборе двуязычных строк."
+   "en": "At first this looked like a success: the condition written in advance was met. The filter was chosen after counting, and with 96 searches a gain of up to 5.2 per 100 is not ruled out. In 5 of the 208 searches the pair taken for a join is one that eBL does not accept; neither reading found it, so the number of hits is the same without them.",
+   "ru": "Сначала это выглядело успехом: записанное заранее условие выполнено. Отсев выбран после счёта, и на 96 поисках прибавка до 5,2 на 100 не исключена. В 5 поисках из 208 стыком считали пару, которую eBL не признаёт; ни одно чтение её не нашло, поэтому без них число удач то же."
   },
   "lost": {
    "en": "The code is not published; data versions and the AI model that looked at the photos were not recorded.",
    "ru": "Код не выложен; не записаны версии данных и модель ИИ, смотревшая фото."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "23,288 pieces, by their texts.",
+     "ru": "23 288 кусков, по их текстам."
+    },
+    "source": "рабочие заметки, не опубликованы: src/rank5/plan6.md:4; снимок eBL 2023"
+   },
+   "train": {
+    "text": {
+     "en": "Recogniser anew, without these tablets: 134,832 pictures of 316 signs from 7,782 pieces. Sign sequences: 1,612,454 signs, also without them. Search program from R1: 624 searches from 234 tablets; for 24 of the 208, the version that had not seen their tablet.",
+     "ru": "Распознаватель заново, без этих табличек: 134 832 картинки 316 знаков с 7 782 кусков. Цепочки знаков: 1 612 454 знака, тоже без них. Программа поиска из R1: 624 поиска с 234 табличек; для 24 из 208 — та версия, что не видела их таблички."
+    },
+    "source": "рабочие заметки, не опубликованы: data/ocr9/clf9.log:1-2, data/ocr8/crop-snip9.pkl; data/ocr9/lm9.pkl, src/ocr9/plan.md:37; src/ocr9/fold9.py, data/ocr9/indep-frozen.json"
+   },
+   "tune": {
+    "text": {
+     "en": "Not on these pieces: the reading comes from R3, the weight of the recogniser from R6. To search with the new reading alone, without the site's, was decided on the 217 pieces of R6.",
+     "ru": "Не на этих кусках: чтение взято из R3, вес распознавателя — из R6. Искать по одному новому чтению, без чтения сайта, решили на 217 кусках из R6."
+    },
+    "source": "рабочие заметки, не опубликованы: src/ocr9/plan.md:10, 32, 37"
+   },
+   "test": {
+    "text": {
+     "en": "208 searches from 154 tablets; without hints 96 from 72. First count on photo readings. The list had 256: in 28 the reading showed the neighbour, in 20 it was too short to check this.",
+     "ru": "208 поисков со 154 табличек; без подсказок 96 с 72. По чтениям фото искали впервые. В списке было 256: у 28 в чтении виден сосед, у 20 оно слишком короткое, чтобы это проверить."
+    },
+    "source": "hypotheses/R7/data.csv; рабочие заметки, не опубликованы: src/ocr9/plan.md:42, 56"
+   },
+   "counts": {
+    "text": {
+     "en": "Quick count, 208 searches: new reading 71, the site's 43, new without the recogniser 59, another tablet's 1. Exact count: without hints 7 and 7 of 96; glued photos 55 and 23 of 122; ordinary 13 and 14 of 68; unclear 3 and 4 of 18.",
+     "ru": "Быстрый счёт, 208 поисков: новое чтение 71, чтение сайта 43, новое без распознавателя 59, чужое 1. Точный счёт: без подсказок 7 и 7 из 96; склеенные фото 55 и 23 из 122; обычные 13 и 14 из 68; неясные 3 и 4 из 18."
+    },
+    "source": "пересчёт hypotheses/R7/data.csv и data-exact.csv; без распознавателя и чужое — рабочие заметки, не опубликованы: data/ocr9/indep-report.log:4-7"
+   }
   }
  }
 }

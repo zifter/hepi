@@ -255,17 +255,21 @@
   "type": "forest"
  },
  "page": {
+  "title": {
+   "en": "Does training on more known joins improve the search?",
+   "ru": "Улучшит ли поиск обучение на большем числе известных стыков?"
+  },
   "answer": {
-   "en": "Not proven: the search got better, but because the program became larger, not because of the new examples.",
-   "ru": "Не доказано: поиск стал лучше, но из-за более крупной модели, а не из-за новых примеров."
+   "en": "With the new examples alone nothing changed: 159 finds in 328 searches against 158 before. It came to 173 only when the setup of the program was changed as well.",
+   "ru": "От одних новых примеров ничего не изменилось: 159 находок на 328 поисков, а было 158. До 173 дошло, только когда поменяли и устройство программы."
   },
   "why": {
    "en": "A program learns to look for joins (pieces of one broken tablet) from joins that scholars have already found. The website of eBL, a large library of cuneiform texts, lists more of them than we first had. Is it worth collecting more examples?",
    "ru": "Программа учится искать стыки, то есть куски одной разбитой таблички, на тех, что учёные уже нашли. На сайте eBL, большой библиотеки клинописных текстов, их больше, чем было у нас сначала. Стоит ли собирать примеры дальше?"
   },
   "claim": {
-   "en": "If the program learns from more known joins, it puts the right piece in the first ten more often than before, and it is the examples that do it.",
-   "ru": "Если обучить программу на большем числе известных стыков, нужный кусок чаще попадёт в первую десятку, и причиной будут именно примеры."
+   "en": "If there are more than twice as many known joins to learn from, the program puts the right piece in the first ten more often, also when nothing but the examples is changed.",
+   "ru": "Если известных стыков для обучения станет больше чем вдвое, программа чаще поставит нужный кусок в первую десятку, в том числе когда кроме примеров ничего не меняли."
   },
   "goal": {
    "kind": "found_in_ten",
@@ -278,16 +282,16 @@
     "value": 0.482,
     "metric": null,
     "say": {
-     "en": "previous program: 48 in 100",
-     "ru": "прежняя программа: 48 из 100"
+     "en": "48.2 with the previous program",
+     "ru": "48,2 у прежней программы"
     }
    },
    "after": {
     "value": 0.527,
     "metric": "top",
     "say": {
-     "en": "new examples and a larger model: 53 in 100",
-     "ru": "новые примеры и более крупная модель: 53 из 100"
+     "en": "52.7 with new examples and a new setup",
+     "ru": "52,7 с новыми примерами и новым устройством"
     }
    },
    "target": null
@@ -295,23 +299,23 @@
   "steps": [
    {
     "title": {
-     "en": "Added examples",
-     "ru": "Добавили примеры"
+     "en": "More examples",
+     "ru": "Больше примеров"
     },
     "text": {
-     "en": "We took joins listed on the eBL site that our first training set lacked.",
-     "ru": "Взяли с сайта eBL стыки, которых не было в первом наборе для обучения."
+     "en": "To the joins that the previous program had learned from we added those listed on the eBL site, and took out the ones that the site does not confirm. There are now more than twice as many usable examples.",
+     "ru": "К стыкам, на которых училась прежняя программа, добавили стыки с сайта eBL и убрали те, которых сайт не подтверждает. Пригодных примеров стало больше чем вдвое."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Trained again",
-     "ru": "Обучили заново"
+     "en": "New setup",
+     "ru": "Новое устройство"
     },
     "text": {
-     "en": "Seven variants were tried. Each tablet was searched by a program that had not learned from it.",
-     "ru": "Перебрали семь вариантов. Каждую табличку искала программа, которая на ней не училась."
+     "en": "The setup of the program was chosen from seven, and larger versions won. Each tablet was searched by a program that had not learned from it.",
+     "ru": "Устройство программы выбирали из семи вариантов, победили более крупные. Каждую табличку искала программа, которая на ней не училась."
     },
     "icon": "train"
    },
@@ -321,19 +325,19 @@
      "ru": "Сравнили с прежней"
     },
     "text": {
-     "en": "Both programs ran the same 328 searches on 136 tablets; the pieces of these joins touch each other. The old program had not seen these tablets either.",
-     "ru": "Обе программы провели одни и те же 328 поисков по 136 табличкам; куски в этих стыках касаются друг друга. Прежняя программа этих табличек тоже не видела."
+     "en": "Both programs ran the same 328 searches on 136 tablets, all for joins whose pieces touch each other. The previous program had not learned from these tablets either.",
+     "ru": "Обе программы провели одни и те же 328 поисков по 136 табличкам: в этих стыках куски касаются друг друга. Прежняя программа на этих табличках тоже не училась."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Separated the causes",
-     "ru": "Разделили причины"
+     "en": "Only the examples",
+     "ru": "Только примеры"
     },
     "text": {
-     "en": "We kept the old size of the program and changed only the examples. An interval over tablets shows how much is chance.",
-     "ru": "Оставили прежний размер модели и поменяли только примеры. Долю случайности показывает интервал, посчитанный по табличкам."
+     "en": "A third program learned from the new examples but kept the old setup. The opposite, a new setup with the old examples, was not tried. There was no check on shuffled answers: chance is judged by the interval only.",
+     "ru": "Третья программа училась на новых примерах, но устроена была по-старому. Обратного, то есть нового устройства при старых примерах, не проверяли. Проверки на перемешанных ответах не было: случайность оценивает только интервал."
     },
     "icon": "measure"
    }
@@ -362,8 +366,8 @@
      "id": "new",
      "icon": "train",
      "label": {
-      "en": "New examples, larger model",
-      "ru": "Новые примеры, крупнее модель"
+      "en": "New examples and setup",
+      "ru": "Новые примеры и устройство"
      },
      "role": "action"
     },
@@ -371,17 +375,26 @@
      "id": "same",
      "icon": "train",
      "label": {
-      "en": "Only new examples",
+      "en": "New examples only",
       "ru": "Только новые примеры"
      },
      "role": "control"
     },
     {
-     "id": "res",
+     "id": "r1",
      "icon": "count",
      "label": {
-      "en": "Right piece in ten",
-      "ru": "Нужный в первой десятке"
+      "en": "173 against 158",
+      "ru": "173 против 158"
+     },
+     "role": "result"
+    },
+    {
+     "id": "r2",
+     "icon": "count",
+     "label": {
+      "en": "159 against 158",
+      "ru": "159 против 158"
      },
      "role": "result"
     }
@@ -400,40 +413,44 @@
      "same"
     ],
     [
-     "old",
-     "res"
+     "new",
+     "r1"
     ],
     [
-     "new",
-     "res"
+     "old",
+     "r1"
     ],
     [
      "same",
-     "res"
+     "r2"
+    ],
+    [
+     "old",
+     "r2"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "Two dials: more examples and a larger program; only the second one moves the result.",
-    "ru": "Две ручки: больше примеров и крупнее модель; результат сдвигает только вторая."
+    "en": "Two changes at once: more examples, and a different setup of the program. If the examples matter, the result rises from them alone.",
+    "ru": "Две перемены сразу: больше примеров и другое устройство программы. Если дело в примерах, результат вырастет уже от них одних."
    }
   },
   "yes_if": {
-   "en": "The gain is above zero over the whole interval, both in full and from the examples alone.",
-   "ru": "Прирост выше нуля на всём интервале, и общий, и от одних примеров."
+   "en": "The gain is above zero over the whole interval, both with everything changed and with the examples alone.",
+   "ru": "Прибавка выше нуля на всём интервале: и когда поменяли всё, и от одних примеров."
   },
   "no_if": {
-   "en": "The full gain is surely below 5 searches in 100.",
-   "ru": "Общий прирост заведомо меньше 5 поисков из 100."
+   "en": "With everything changed the gain is surely below 5 searches in 100.",
+   "ru": "Когда поменяли всё, прибавка заведомо меньше 5 поисков из 100."
   },
   "rule_timing": {
-   "en": "Written before counting, in private notes, for a separate check on new tablets. That check could not be run, so the rule is applied here to the tuning data.",
-   "ru": "Записано до счёта в личных заметках, но для отдельной проверки на новых табличках. Она не состоялась, и здесь правило применено к данным настройки."
+   "en": "“Above zero” was written before counting, in private notes, but for a separate check on new tablets, and that check could not be run. The limit of 5 in 100 and the condition about the examples alone came with the card, when the numbers were known.",
+   "ru": "«Выше нуля» записано до счёта, в личных заметках, но для отдельной проверки на новых табличках, а она не состоялась. Порог 5 из 100 и условие про одни примеры появились вместе с карточкой, когда числа уже знали."
   },
   "result": {
-   "en": "In 100 searches there were 4.6 more successes, with an interval from 0.9 to 8.8. The new examples alone gave 0.3, from −2.2 to 3.1: this cannot be told from zero.",
-   "ru": "На 100 поисков прибавилось 4,6 удачных, интервал от 0,9 до 8,8. Одни новые примеры дали 0,3, от −2,2 до 3,1: от нуля не отличить."
+   "en": "Of 328 searches 173 succeeded instead of 158: 4.6 more per 100, with an interval from 0.9 to 8.8. With the new examples alone it was 159: 0.3 more per 100, from −2.2 to 3.1, which cannot be told from zero.",
+   "ru": "Из 328 поисков удачных стало 173 вместо 158: на 4,6 больше на каждые 100, интервал от 0,9 до 8,8. С одними новыми примерами вышло 159: на 0,3 больше на каждые 100, от −2,2 до 3,1. От нуля это не отличить."
   },
   "chart": {
    "metrics": [
@@ -442,8 +459,8 @@
     "gain_gap"
    ],
    "axis": {
-    "en": "change in the share of successful searches",
-    "ru": "изменение доли удачных поисков"
+    "en": "how many more searches out of 100 succeed",
+    "ru": "на сколько больше удачных поисков из 100"
    },
    "zero": {
     "en": "0: nothing changed",
@@ -452,16 +469,53 @@
    "threshold": 0
   },
   "meaning": {
-   "en": "Collecting more examples of the same kind is not a priority now. A larger model may help, but that needs its own check.",
-   "ru": "Копить такие же примеры сейчас не главное. Более крупная модель, возможно, помогает, но это надо проверять отдельно."
+   "en": "Collecting more examples of the same kind is not worth it now: on their own they add less than the 5 per 100 that matter to us. Whether the new setup helps by itself needs its own check.",
+   "ru": "Копить такие же примеры сейчас незачем: сами по себе они прибавляют меньше 5 на 100, важных для нас. Помогает ли само новое устройство, надо проверять отдельно."
   },
   "doubt": {
-   "en": "Everything was checked inside the same data. Of 109 new pieces for an independent check, 108 had no text and the last one gave the answer away. The count was made before an error in reading the texts was corrected.",
-   "ru": "Всё проверено внутри одних и тех же данных. Из 109 новых кусков для независимой проверки у 108 не было текста, а последний содержал подсказку. Считали до исправления ошибки в чтении текстов."
+   "en": "This is a cross-check inside data we already had. The independent check did not take place: of 109 new pieces, 108 had no text and the last one gave the answer away. The new setup may work only together with the new examples.",
+   "ru": "Это перекрёстная проверка внутри данных, которые у нас уже были. Независимая не состоялась: из 109 новых кусков у 108 не было текста, а последний содержал подсказку. Возможно, новое устройство помогает только вместе с новыми примерами."
   },
   "lost": {
    "en": "The code is not published, and the version of the site data was not recorded.",
    "ru": "Код не выложен, версия данных с сайта не записана."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "23,288 pieces. In one search the program ranks about 1,391 of them; in 53 of the 328 searches the right piece was not among these.",
+     "ru": "23 288 кусков. В одном поиске программа расставляет по местам около 1 391 из них; в 53 из 328 поисков нужного куска среди них не было."
+    },
+    "source": "docs/next.md:354 (23 288 кусков снимка); data/rank5/feat-v2.log:5 (кандидатов 1391); hypotheses/T8/data.csv: место 100000 у 53 строк touching, у обеих программ"
+   },
+   "train": {
+    "text": {
+     "en": "Previous program: 324 searches on 134 tablets, 274 of them with the right piece on the list. New one: 574 to 624 such searches on 223 to 234 tablets.",
+     "ru": "Прежняя программа: 324 поиска по 134 табличкам, в 274 из них нужный кусок был в списке. Новая: 574–624 таких поиска по 223–234 табличкам."
+    },
+    "source": "data/rank2/feat-dev-none.pkl (324 запроса, 134 группы, 274 с ответом); data/rank5/feat-v2.pkl, деление parts(g, 0, 5) из src/rank5/train5.py:36,38; пересчёт audit-work/t8_sizes.py"
+   },
+   "tune": {
+    "text": {
+     "en": "Seven setups, compared inside the training tablets and never on those being searched.",
+     "ru": "Семь вариантов устройства; сравнивали их внутри учебных табличек, а не на тех, по которым искали."
+    },
+    "source": "src/rank5/train5.py:7 (семь вариантов), :39 (внутренние четыре части); data/rank5/cv.pkl"
+   },
+   "test": {
+    "text": {
+     "en": "328 searches on 136 tablets: 211 for joins added now, 117 already opened in an earlier check (T7).",
+     "ru": "328 поисков по 136 табличкам: 211 по добавленным стыкам, 117 уже открывали в прежней проверке (T7)."
+    },
+    "source": "hypotheses/T8/data.csv (328 строк touching, 136 групп); происхождение запросов: data/truth/pairs.json, пересчёт audit-work/t8_choice.py"
+   },
+   "counts": {
+    "text": {
+     "en": "173 of 328 with everything changed, 158 of 328 before, 159 of 328 with the new examples alone. Where a part is missing between the two pieces: 143 of 313 against 136.",
+     "ru": "173 из 328, когда поменяли всё; прежде было 158 из 328; с одними новыми примерами 159 из 328. Где между кусками недостаёт части: 143 из 313 против 136."
+    },
+    "source": "hypotheses/T8/data.csv: rank_retrained, rank_previous_model, rank_retrained_same_trees ≤ 10; пересчёт audit-work/recount_t8.py"
+   }
   }
  }
 }

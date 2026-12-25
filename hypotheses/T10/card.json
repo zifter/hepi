@@ -236,17 +236,21 @@
   }
  },
  "page": {
+  "title": {
+   "en": "Do pairs picked in four other ways turn out to be joins?",
+   "ru": "Оказываются ли стыками пары, отобранные четырьмя другими способами?"
+  },
   "answer": {
-   "en": "No: four other ways to pick pairs gave almost nothing.",
-   "ru": "Нет: четыре других способа отбирать пары почти ничего не дали."
+   "en": "Of 159 pairs picked in four other ways the site confirmed one, and scholars already knew it. The ways were counted together, so a single good one is not ruled out.",
+   "ru": "Из 159 пар, отобранных четырьмя другими способами, сайт подтвердил одну, и её учёные уже знали. Способы считали вместе, поэтому один хороший среди них не исключён."
   },
   "why": {
    "en": "We look for joins, pieces of one broken tablet. One search always looks in the same way and may miss some of them. Perhaps another way of picking pairs would show what it cannot see.",
    "ru": "Мы ищем стыки, то есть куски одной разбитой таблички. Один поиск всегда смотрит одинаково и что-то может упускать. Вдруг другой способ отбирать пары покажет то, чего он не видит."
   },
   "claim": {
-   "en": "At least one of four other ways gives pairs that prove to be joins in more than 5 cases out of 100, more often than random pairs from the same work.",
-   "ru": "Хотя бы один из четырёх других способов даёт пары, которые оказываются стыками чаще чем в 5 случаях из 100 и чаще случайных пар из того же сочинения."
+   "en": "Of the pairs picked in four other ways, all counted together, the eBL site confirms more than 5 in 100 as joins.",
+   "ru": "Из пар, отобранных четырьмя другими способами, если считать их вместе, сайт eBL подтверждает как стыки больше 5 на 100."
   },
   "goal": {
    "kind": "new_joins",
@@ -298,8 +302,8 @@
      "ru": "Закрепили списки"
     },
     "text": {
-     "en": "About 40 best pairs from each way, 159 checked in all, fixed before asking.",
-     "ru": "Примерно по 40 лучших пар от каждого, проверено 159; списки закрепили заранее."
+     "en": "We took out the pairs that scholars had already joined or suggested in our copy of the database and kept the 40 best from each way. The lists were fixed before asking. One pair has no record on the site, so 159 are counted.",
+     "ru": "Убрали пары, которые учёные уже соединили или предполагали в нашей копии базы, и взяли по 40 лучших от каждого способа. Списки закрепили до вопроса к сайту. Для одной пары на сайте нет записи, поэтому считаем 159."
     },
     "icon": "lock"
    },
@@ -309,8 +313,8 @@
      "ru": "Добавили случайные"
     },
     "text": {
-     "en": "In 40 pairs the second piece was replaced by a random one from the same work: such pairs may also turn out to be joined.",
-     "ru": "В 40 парах второй кусок заменили случайным из того же сочинения: вдруг и такие часто соединены."
+     "en": "In 40 pairs the second piece was replaced by a random one from the same work, period and collection: such pairs may also turn out to be joined.",
+     "ru": "В 40 парах второй кусок заменили случайным из того же сочинения, времени и собрания: вдруг и такие часто соединены."
     },
     "icon": "shuffle"
    },
@@ -320,8 +324,8 @@
      "ru": "Спросили сайт eBL"
     },
     "text": {
-     "en": "This library of cuneiform texts shows which pieces scholars have joined.",
-     "ru": "Эта библиотека клинописных текстов показывает, какие куски учёные соединили."
+     "en": "This library of cuneiform texts shows which pieces scholars have joined. The four ways were not compared with our main search.",
+     "ru": "Эта библиотека клинописных текстов показывает, какие куски учёные соединили. С нашим основным поиском эти способы не сравнивали."
     },
     "icon": "compare"
    }
@@ -368,8 +372,8 @@
      "id": "r1",
      "icon": "count",
      "label": {
-      "en": "1 confirmed, known",
-      "ru": "Подтверждена 1, известная"
+      "en": "1 of 159, known",
+      "ru": "1 из 159, известная"
      },
      "role": "result"
     },
@@ -377,8 +381,8 @@
      "id": "r0",
      "icon": "count",
      "label": {
-      "en": "0 confirmed",
-      "ru": "Подтверждено 0"
+      "en": "0 of 40 random",
+      "ru": "0 из 40 случайных"
      },
      "role": "result"
     }
@@ -429,8 +433,8 @@
    "ru": "Списки закрепили до ответа сайта, а порог в 5 из 100 поставили позже, когда результат уже знали."
   },
   "result": {
-   "en": "One pair of 159 was confirmed, and scholars already knew it: fewer than 1 in 100. The interval from 0 to 3.4 stays below the limit. Random pairs gave 0 of 40.",
-   "ru": "Подтвердилась одна пара из 159, и та уже известна учёным: меньше 1 на 100. Интервал от 0 до 3,4 целиком ниже порога. Случайные пары дали 0 из 40."
+   "en": "The site confirmed 1 of 159 pairs, and scholars already knew it: fewer than 1 in 100. The interval from 0 to 3.4 stays below the limit of 5. Random pairs gave 0 of 40, so no difference from chance can be seen either.",
+   "ru": "Сайт подтвердил 1 пару из 159, и её учёные уже знали: меньше 1 на 100. Интервал от 0 до 3,4 целиком ниже порога 5. Случайные пары дали 0 из 40, так что и разницы со случаем не видно."
   },
   "chart": {
    "metrics": [
@@ -448,16 +452,56 @@
    "threshold": 0.05
   },
   "meaning": {
-   "en": "There is no reason to replace the main search with one of these ways. The site is a poor judge of new pairs: it knows only joins already recorded.",
-   "ru": "Менять основной поиск на один из этих способов причин нет. А сайт плохо судит о новых парах: он знает только записанные стыки."
+   "en": "There is no reason to go on with these four ways as they are. This is not a comparison with the main search, though. And the site is a poor judge of new pairs: it knows only joins already recorded.",
+   "ru": "Продолжать с этими способами в нынешнем виде причин нет. Но это не сравнение с основным поиском. А сайт плохо судит о новых парах: он знает только записанные стыки."
   },
   "doubt": {
-   "en": "The verdict is about the four ways together. Each alone has only about 40 pairs, so a difference of a few percent would not be seen. The count was made before an error in reading the texts was corrected.",
-   "ru": "Вывод сделан о четырёх способах вместе. По отдельности в каждом лишь около 40 пар, и разницу в несколько процентов тут не увидеть. Считали до исправления ошибки в чтении текстов."
+   "en": "Joins known to us had been taken out beforehand, so only those that the site knows and we did not could count. Each way alone has about 40 pairs, and its true share could still be 9 or even 13 in 100.",
+   "ru": "Известные нам стыки убрали заранее, поэтому засчитаться могли только те, что сайт знает, а мы нет. По отдельности у каждого способа около 40 пар, и настоящая доля у него может доходить до 9 и даже 13 на 100."
   },
   "lost": {
    "en": "The code is not published, and the version of the site data was not recorded.",
    "ru": "Код не выложен, версия данных с сайта не записана."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "23,288 pieces. The four ways had 41,383, 20,692, 963 and 1,147 suitable pairs to choose from.",
+     "ru": "23 288 кусков. Подходящих пар у четырёх способов было 41 383, 20 692, 963 и 1 147."
+    },
+    "source": "docs/next.md:354; пары: data/sets/{A2,B,C,D}.pkl с отсевом из src/sets/freeze.py:6-13"
+   },
+   "train": {
+    "text": {
+     "en": "No training of their own. Two of the ways use the program of T7, which had learned from 324 searches on 134 tablets.",
+     "ru": "Отдельно не обучали. Два способа используют программу из T7, она училась на 324 поисках по 134 табличкам."
+    },
+    "source": "data/sets/plan.md:3,6,7; src/sets/group.py:2, mutual.py:1; data/rank2/feat-dev-none.pkl"
+   },
+   "tune": {
+    "text": {
+     "en": "The scoring was chosen on known joins from 32 variants: 10, 18, 3 and 1 for the four ways.",
+     "ru": "Формулы подбирали на известных стыках из 32 вариантов: 10, 18, 3 и 1 для четырёх способов."
+    },
+    "source": "data/sets/plan.md:12"
+   },
+   "test": {
+    "text": {
+     "en": "160 pairs, 40 from each way; one has no record on the site, 159 are left. And 40 random pairs. Nobody had looked them up before.",
+     "ru": "160 пар, по 40 от каждого способа; у одной нет записи на сайте, осталось 159. И ещё 40 случайных. Раньше их не проверяли."
+    },
+    "source": "data/sets/order.json, judge.json; data/sets/plan.md:3 (просмотренные раньше пары убраны), :10, :14; hypotheses/T10/data.csv (160 строк, у одной статус пуст)"
+   },
+   "counts": {
+    "text": {
+     "en": "1 of 159 confirmed. By way: 0 of 39, 0 of 40, 1 of 40, 0 of 40. Random pairs: 0 of 40.",
+     "ru": "Подтверждена 1 из 159. По способам: 0 из 39, 0 из 40, 1 из 40, 0 из 40. Случайные пары: 0 из 40."
+    },
+    "source": "hypotheses/T10/data.csv; data/sets/judge.json"
+   }
+  },
+  "elsewhere": {
+   "13": "точный 95% интервал для 1 из 40: до 13,2 на 100 (для 0 из 39 и 0 из 40: до 9,0 и 8,8)"
   }
  }
 }

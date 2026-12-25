@@ -165,25 +165,23 @@ def mini(x, y, k, cls=""):
 # ---------- text, the rest ----------
 def _t1(a, b):
     grid = "".join(mini(100 + c * 30, 20 + r * 29, c * 7 + r, "on" if (r, c) == (2, 1) else "") for r in range(5) for c in range(4))
-    return piece(10, 60, 66, 74, ("xxx", "xxx", "xxx"), r=5) + label(43, 156, "lines break off", "строки оборваны", 80) + grid + ranks(246, 40, a, w=38) + ranks(312, 40, b, w=38) + tx(265, 28, "agent", "агент", "m") + tx(331, 28, "program", "модель", "m")
+    return piece(10, 60, 66, 74, ("xxx", "xxx", "xxx"), r=5) + label(43, 156, "lines break off", "строки оборваны", 80) + grid + ranks(242, 40, a, w=38) + ranks(304, 40, b, w=38) + tx(259, 14, "language model", "языковая модель", "m", width=8, step=15) + tx(323, 29, "program", "программа", "m")
 
 
 scene(
     "T1",
     _t1(1, 4),
     _t1(3, 3),
-    ("The agent reads the candidates and puts the right piece first. The simple program puts it lower.", "Агент прочитывает кандидатов и ставит нужный кусок первым. Простая модель ставит его ниже."),
+    ("The language model reads the candidates and puts the right piece first. The simple program puts it lower.", "Языковая модель прочитывает кандидатов и ставит нужный кусок первым. Простая программа ставит его ниже."),
     ("Both put the right piece in the same place. Reading adds nothing.", "Оба ставят нужный кусок на одно и то же место. Чтение ничего не даёт."),
 )
 
 
 def _t2(false):
     def tray(x, has):
-        cells = [(r, c) for r in range(2) for c in range(3) if has or (r, c) != (0, 1)]
-        gone = "" if has else f'<rect class="lost" x="{x + 57}" y="44" width="28" height="26" rx="3"/>'
-        return f'<rect class="ph" x="{x}" y="34" width="150" height="92" rx="6"/>' + "".join(mini(x + 12 + c * 45, 44 + r * 40, r * 5 + c, "on" if has and (r, c) == (0, 1) else "") for r, c in cells) + gone
+        return f'<rect class="ph" x="{x}" y="34" width="150" height="92" rx="6"/>' + "".join(mini(x + 12 + c * 45, 44 + r * 40, 9 if (r, c) == (0, 1) and not has else r * 5 + c, "on" if has and (r, c) == (0, 1) else "") for r in range(2) for c in range(3))
 
-    out = tray(14, True) + tray(196, False) + tx(89, 24, "the join is here", "стык в списке", "m") + tx(271, 24, "the join is taken out", "стык убрали", "m")
+    out = tray(14, True) + tray(196, False) + tx(89, 24, "the neighbour is here", "сосед в списке", "m") + tx(271, 24, "a stranger in its place", "вместо соседа чужой кусок", "m")
     out += arrow(89, 156, 82, 74, "on") + tx(89, 176, "this one", "вот этот") + ok(89, 194, True, 9)
     if false:
         return out + arrow(271, 156, 224, 114, "on") + tx(271, 176, "this one", "вот этот") + ok(271, 194, False, 9)
@@ -194,8 +192,8 @@ scene(
     "T2",
     _t2(False),
     _t2(True),
-    ("With the join in the list the agent names it. Without it the agent says that there is none.", "Когда стык в списке есть, агент его называет. Когда стык убрали, говорит, что его нет."),
-    ("The agent names a piece even when the join is not there: a false alarm.", "Агент называет какой-нибудь кусок, даже когда стыка в списке нет: ложная тревога."),
+    ("With the neighbour in the list the language model names it. With a strange piece in its place it says that there is no join.", "Когда сосед в списке есть, языковая модель его называет. Когда вместо него чужой кусок, говорит, что стыка нет."),
+    ("The model names a piece even when the neighbour is not there: a false alarm.", "Модель называет какой-нибудь кусок, даже когда соседа в списке нет: ложная тревога."),
 )
 
 
@@ -259,7 +257,7 @@ scene(
 
 def _t6(good):
     yb = 128 if good else 34
-    out = strip(150, 12, 164, [(0.12, 0.36, "sp q"), (0.68, 0.92, "sp hit") if good else (0.12, 0.36, "sp hit")], w=56, en="whole copy", ru="целая копия")
+    out = strip(150, 12, 164, [(0.12, 0.36, "sp q"), (0.68, 0.92, "sp hit") if good else (0.12, 0.36, "sp hit")], w=56, en="other tablets with the same text", ru="другие таблички с тем же текстом")
     out += piece(26, 28, 66, 50, ("xxx", "xxx"), b=5, s=12) + piece(268, yb, 66, 50, ("ooo", "ooo"), t=5, s=12) + arrow(98, 52, 142, 52) + arrow(262, yb + 24, 214, yb + 18)
     if good:
         return out + '<path class="ar on" d="M222 52h12M228 52V122M222 122h12"/>' + tx(300, 92, "the gap is right", "промежуток верен", "m", width=11)
@@ -270,27 +268,27 @@ scene(
     "T6",
     _t6(True),
     _t6(False),
-    ("Both pieces find their place in the whole text. The number of lines between them comes out right.", "Оба куска находят своё место в целом тексте. Число строк между ними выходит верным."),
+    ("Both pieces find their place in the text, as other tablets hold it. The number of lines between them comes out right.", "Оба куска находят своё место в тексте, который уцелел на других табличках. Число строк между ними выходит верным."),
     ("One piece lands on a similar phrase elsewhere. The number of lines between them is wrong.", "Один кусок садится на похожую фразу в другом месте. Число строк между ними неверно."),
 )
 
 
 def _t8(good):
-    def knob(x, en, ru, art):
-        return f'<rect class="ph" x="{x}" y="30" width="96" height="70" rx="6"/>{art}' + label(x + 48, 122, en, ru, 100)
+    def knob(y, en, ru, art):
+        return f'<rect class="ph" x="19" y="{y}" width="82" height="62" rx="6"/>{art}' + tx(60, y + 78, en, ru, "m", width=20)
 
-    pairs = "".join(mini(26 + 18 * k, 44 + 6 * k, k) for k in range(4))
-    tree = '<path class="acc" d="M182 42v14M182 56l-22 14M182 56l22 14M160 70l-10 16M160 70l10 16M204 70l-10 16M204 70l10 16"/>'
-    a, b = (0.85, 0.3) if good else (0.08, 0.85)
-    return knob(14, "more examples", "больше примеров", pairs) + knob(134, "a larger model", "модель крупнее", tree) + cols(250, 40, [(a, "hit" if good else "", "more", "больше"), (b, "" if good else "hit", "larger", "крупнее")], w=38, gap=20) + tx(298, 24, "gain", "прибавка", "m")
+    pairs = "".join(mini(27 + 14 * k, 20 + 5 * k, k) for k in range(4))
+    tree = '<g transform="translate(-123 70)"><path class="acc" d="M182 42v14M182 56l-22 14M182 56l22 14M160 70l-10 12M160 70l10 12M204 70l-10 12M204 70l10 12"/></g>'
+    bars = [(0.5, "", "before", "раньше"), (0.78 if good else 0.5, "hit", "examples only", "только примеры"), (0.9, "", "both", "обе сразу")]
+    return knob(12, "more examples", "больше примеров", pairs) + knob(108, "another build", "другое устройство", tree) + cols(146, 44, bars, w=34, gap=40) + tx(236, 24, "right piece in the first ten", "нужный кусок в первой десятке", "m")
 
 
 scene(
     "T8",
     _t8(True),
     _t8(False),
-    ("The gain comes from the new examples: collecting more of them pays.", "Прибавку дают новые примеры: значит, их стоит собирать дальше."),
-    ("The gain comes from a larger model. More examples of the same kind hardly change anything.", "Прибавку даёт более крупная модель. Новые такие же примеры почти ничего не меняют."),
+    ("New examples alone already raise the result: collecting more of them pays.", "Результат растёт уже от одних новых примеров: значит, их стоит собирать дальше."),
+    ("New examples alone change nothing. The result rises only when the build of the program is changed as well.", "От одних новых примеров ничего не меняется. Результат растёт, только когда меняют и устройство программы."),
 )
 
 
@@ -318,7 +316,7 @@ def _t10(good):
     names = (("A: lines", "А: строки"), ("B: whole", "Б: целая"), ("C: mutual", "В: взаимно"), ("D: a gap", "Г: пробел"), ("at random", "наугад"))
     for r, nm in enumerate(names):
         y = 24 + r * 37
-        hits = (9 if r == 0 else 1) if good else int(r == 2)
+        hits = (3, 2, 4, 2, 0)[r] if good else int(r == 2)
         out += link(80, 104, 96, y + 6, "") + tx(102, y + 11, *nm, "" if r < 4 else "m", mid=False)
         out += "".join(f'<circle class="{"pt hit" if (k * 7) % 20 < hits else "pt cp"}" cx="{194 + (k % 10) * 16}" cy="{y + 12 * (k // 10)}" r="4"/>' for k in range(20))
     return out
@@ -328,8 +326,8 @@ scene(
     "T10",
     _t10(True),
     _t10(False),
-    ("One of the four ways brings clearly more confirmed pairs (filled) than drawing at random.", "Один из четырёх способов даёт заметно больше подтверждённых пар (закрашены), чем выбор наугад."),
-    ("All four ways come back almost empty, like drawing at random.", "Все четыре способа почти пусты, как и выбор наугад."),
+    ("The four ways together bring clearly more confirmed pairs (filled) than 5 in 100. Pairs drawn at random bring almost none.", "Четыре способа вместе дают заметно больше подтверждённых пар (закрашены), чем 5 на 100. Выбор наугад почти ничего не даёт."),
+    ("All four ways together come back almost empty, like drawing at random.", "Все четыре способа вместе почти пусты, как и выбор наугад."),
 )
 
 
@@ -350,10 +348,10 @@ scene(
 )
 scene(
     "T12",
-    _new(True, "one box", "одна коробка", False),
-    _new(False, "one box", "одна коробка", False),
-    ("Two pieces from one box fit together, and the lines run on.", "Два куска из одной коробки складываются, и строки продолжаются."),
-    ("Both pieces hold the same place of a text. They come from two tablets.", "На обоих кусках одно и то же место текста. Они от двух разных табличек."),
+    _new(True, "new pieces", "новые обломки", False),
+    _new(False, "new pieces", "новые обломки", False),
+    ("Two new pieces fit together, and the lines run on: one tablet.", "Два новых обломка складываются, и строки продолжаются: это одна табличка."),
+    ("Both pieces hold the same place of a text. They come from two tablets.", "На обоих обломках одно и то же место текста. Они от двух разных табличек."),
 )
 
 
@@ -402,8 +400,8 @@ scene(
     "R2",
     _r2(True),
     _r2(False),
-    ("A program that has seen mistakes before copes with them and finds the neighbour.", "Программа, которая уже видела ошибки, справляется с ними и находит соседа."),
-    ("Practice on bad readings changes nothing: both miss the neighbour equally often.", "Тренировка на чтениях с ошибками ничего не меняет: обе промахиваются одинаково часто."),
+    ("A program that has practised on bad readings, most often with a table of common mistakes as well, copes with them and finds the neighbour.", "Программа, которая училась на чтениях с ошибками, чаще всего ещё и с таблицей частых ошибок, справляется с ними и находит соседа."),
+    ("Neither the practice nor the table changes anything: both miss the neighbour equally often.", "Ни такая учёба, ни таблица ничего не меняют: обе промахиваются одинаково часто."),
 )
 
 
@@ -435,7 +433,7 @@ scene(
     _r4(True),
     _r4(False),
     ("Counts of sign sequences put the right rare sign back (in colour), and the neighbour comes into the list.", "Подсчёт цепочек знаков возвращает верный редкий знак (цветной), и сосед попадает в список."),
-    ("The counts always favour a common sign. The list stays the same.", "Подсчёт всегда подставляет частый знак. Список остаётся прежним."),
+    ("The list stays the same. Perhaps the counts put in a common sign where a rare one stood.", "Список остаётся прежним. Возможно, подсчёт подставляет частый знак вместо редкого."),
 )
 
 
@@ -449,8 +447,8 @@ scene(
     "R6",
     _r6(True),
     _r6(False),
-    ("Once the rare sign is recognised, the other tablet with the same text rises into the first ten.", "Когда редкий знак узнан, другая табличка с тем же текстом поднимается в первую десятку."),
-    ("Knowing the rare sign does not move the copy.", "Узнанный редкий знак не сдвигает копию с места."),
+    ("When the signs are read more correctly, the other tablet with the same text rises into the first ten.", "Когда знаки прочитаны вернее, другая табличка с тем же текстом поднимается в первую десятку."),
+    ("The more correct reading does not move the copy.", "Более верное чтение не сдвигает копию с места."),
 )
 
 
@@ -486,28 +484,31 @@ scene(
 
 # ---------- handwriting and wedges, the rest ----------
 def _h1(good):
-    def big(x, s, cls="", **k):
-        return piece(x, 40, 84, 84, ("o",), cls=cls, s=s, seed=3, pad=20, **k)
+    """The same sign, equally large on all three: only its shape differs. What the size gives was not shown."""
 
-    a, b, c = (34, 34, 48) if good else (34, 38, 36)
-    out = big(12, a, r=3) + big(100, b, l=3) + big(240, c, "cp", l=8) + tx(98, 26, "one tablet", "одна табличка", "m") + tx(282, 26, "a copy", "копия", "m")
-    out += size(32, 142, a) + size(120, 142, b) + size(260, 142, c, "")
-    return out + tx(98, 172, *(("same size, same hand", "размер и рука те же") if good else ("not quite the same", "не совсем одинаковы"))) + tx(282, 172, *(("different", "другие") if good else ("no less alike", "похожи не меньше")))
+    def big(x, kind, cls="", **k):
+        return piece(x, 40, 84, 84, cls=cls, **k) + f'<path class="sg on" d="{wedge(x + 24, 62, 38, kind)}"/>'
+
+    out = big(12, 2, r=3) + big(100, 2, l=3) + big(240, 0 if good else 2, "cp", l=8) + tx(98, 26, "one tablet", "одна табличка", "m") + tx(282, 26, "a copy", "копия", "m")
+    if good:
+        return out + tx(98, 152, "shaped alike", "начерчены одинаково") + tx(282, 152, "shaped otherwise", "начерчен иначе", width=12)
+    rulers = "".join(f'<rect class="{"rk" if k % 2 else "rw"}" x="{x + k * 9}" y="140" width="9" height="6"/>' for x in (32, 120) for k in range(5))
+    return out + rulers + tx(98, 170, "only the photos are alike", "похожи только снимки") + tx(282, 152, "shaped the same", "начерчен так же", width=12)
 
 
 scene(
     "H1",
     _h1(True),
     _h1(False),
-    ("On two pieces of one tablet the same sign has the same size and shape. On the copy it differs.", "На двух кусках одной таблички один и тот же знак того же размера и вида. На копии он другой."),
-    ("The sign differs as little between tablets as within one. Only the way of taking the photo is alike.", "Между табличками знак отличается так же мало, как внутри одной. Похожа только съёмка."),
+    ("The writing on two pieces of one tablet is shaped alike, on the copy it is shaped otherwise.", "На двух кусках одной таблички письмо начерчено одинаково, на копии иначе."),
+    ("The writing on the copy is no less alike. Only the way of taking the photo gives the join away.", "На копии письмо похоже не меньше. Стык выдаёт только съёмка."),
 )
 
 
 def _h2(good):
     def row(y, w1, w2, l, en, ru):
-        out = tx(12, y + 34, en, ru, mid=False, width=9) + piece(84, y, 88, 74, ("o",), r=3, s=w1, pad=10, seed=3)
-        return out + piece(180, y, 88, 74, ("o",), l=l, s=w2, pad=10, seed=3, cls="cp" if l == 8 else "") + size(94, y + 84, w1) + size(190, y + 84, w2)
+        out = tx(12, y + 34, en, ru, mid=False, width=9) + piece(84, y, 88, 74, ("x",), r=3, s=w1, pad=10, seed=3)
+        return out + piece(180, y, 88, 74, ("x",), l=l, s=w2, pad=10, seed=5, cls="cp" if l == 8 else "") + size(94, y + 84, w1) + size(190, y + 84, w2)
 
     out = row(8, 36, 38 if good else 54, 3, "a join", "стык") + row(112, 36, 54, 8, "a copy", "копия")
     return out + ok(310, 40, good) + tx(310, 70, *(("kept", "оставлен") if good else ("lost", "потерян")), "m") + ok(310, 144, False) + tx(310, 174, "thrown out", "отброшена", "m")
@@ -517,8 +518,8 @@ scene(
     "H2",
     _h2(True),
     _h2(False),
-    ("On a join the same sign is equally wide. A ban on large differences removes copies only.", "На стыке один и тот же знак одинаковой ширины. Запрет на большую разницу убирает только копии."),
-    ("A real join can also have signs of different width. The ban throws it out by mistake.", "И у настоящего стыка знаки бывают разной ширины. Запрет выбрасывает его по ошибке."),
+    ("On the two pieces of a join the signs are about equally wide, even if they are different signs. A ban on large differences removes copies only.", "На двух кусках стыка знаки примерно одной ширины, даже если сами знаки разные. Запрет на большую разницу убирает только копии."),
+    ("On a real join too the signs of one piece can be much wider. The ban throws it out by mistake.", "И у настоящего стыка на одном куске знаки бывают намного шире. Запрет выбрасывает его по ошибке."),
 )
 
 
@@ -586,15 +587,15 @@ scene(
 
 def _h7(good):
     out = piece(14, 34, 140, 112, ("oo-.oo-", "o.ooo.o", "oo.o-oo", "o-oo.oo"), l=4, t=6, b=9, s=14, step=26) + '<path class="hair" stroke-dasharray="4 4" d="M84 30v122"/>' + tx(84, 172, "ancient, worn", "древняя, потёртая", "m")
-    return out + cols(196, 34, [(0.9, "hit", "wedges", "клинья"), (0.4 if good else 0.78, "", "chips and lines", "сколы, линейки")], w=52, gap=34)
+    return out + cols(196, 34, [(0.9, "hit", "clear wedges", "чёткие клинья"), (0.4 if good else 0.84, "", "rejected marks", "отбракованные отметины")], w=52, gap=34)
 
 
 scene(
     "H7",
     _h7(True),
     _h7(False),
-    ("The wedges recognise the tablet far better than chips and ruled lines do.", "Клинья узнают табличку намного лучше, чем сколы и линейки."),
-    ("Chips and lines do almost as well. It is the state of the surface that gives the tablet away, not the wedges.", "Сколы и линейки узнают почти так же. Табличку выдаёт состояние поверхности, а не клинья."),
+    ("The clear wedges recognise the tablet far better than the marks that the program rejected: blurred wedges, chips and ruled lines.", "Чёткие клинья узнают табличку намного лучше, чем отметины, которые программа отбраковала: нечёткие клинья, сколы и линейки."),
+    ("The rejected marks do almost as well. It is the state of the surface that gives the tablet away, not the wedges.", "Отбракованные отметины узнают почти так же. Табличку выдаёт состояние поверхности, а не клинья."),
 )
 
 
@@ -611,7 +612,7 @@ scene(
     _c1("k1", "k1", "k2"),
     _c1("k2", "k1", "k1"),
     ("Pieces of one tablet have one colour, a copy has another.", "Куски одной таблички одного цвета, копия другого."),
-    ("The pieces lay in different soil and differ in colour. A copy may be closer in colour than the neighbour.", "Куски лежали в разной земле и отличаются цветом. Копия может оказаться ближе по цвету, чем сосед."),
+    ("The pieces of one tablet differ in colour; perhaps they lay in different soil. A copy may be closer in colour than the neighbour.", "Куски одной таблички разного цвета: возможно, они лежали в разной земле. Копия может оказаться ближе по цвету, чем сосед."),
 )
 
 
@@ -751,10 +752,10 @@ scene(
 
 def _s5(good):
     out = '<path class="cl" d="M20 44h112L76 150z"/><path class="hair" d="M76 72L20 44M76 72l56 -28M76 72V150"/>'
-    out += "".join(f'<path class="acc" d="M{26 + 6 * k} {54 + 12 * k}L74 {82 + 9 * k}"/>' for k in range(6)) if good else ""
+    out += "".join(f'<path class="acc" d="M{26 + 6 * k} {54 + 12 * k}L74 {82 + 9 * k}"/>' for k in range(6))
     out += tx(46, 32, "left face", "левая грань", "m") + tx(76, 178, "a wedge, close up", "клин крупно", "m")
-    for x, s, en, ru in ((182, (4, 10, 13, 24, 30), "front", "лицо"), (240, (4, 10, 13, 24, 30), "back", "оборот"), (304, (7, 17, 20, 28, 40), "stranger", "чужая")):
-        out += f'<rect class="cl" x="{x - 2}" y="54" width="52" height="46"/>' + "".join(f'<path class="acc" d="M{x} {54 + k}h48"/>' for k in s if good) + tx(x + 24, 122, en, ru, "m")
+    for x, s, en, ru in ((182, (4, 10, 13, 24, 30), "front", "лицо"), (240, (4, 10, 13, 24, 30) if good else (6, 15, 19, 33, 38), "back", "оборот"), (304, (7, 17, 20, 28, 40), "stranger", "чужая")):
+        out += f'<rect class="cl" x="{x - 2}" y="54" width="52" height="46"/>' + "".join(f'<path class="acc" d="M{x} {54 + k}h48"/>' for k in s) + tx(x + 24, 122, en, ru, "m")
     return out
 
 
@@ -762,8 +763,8 @@ scene(
     "S5",
     _s5(True),
     _s5(False),
-    ("The reed stylus leaves the same fine grooves on the front and the back of its tablet.", "Тростниковая палочка оставляет одинаковые тонкие бороздки на лице и обороте своей таблички."),
-    ("On the scan no grooves can be seen on the left face, so there is nothing to compare.", "На скане бороздок на левой грани не видно, сравнивать нечего."),
+    ("Where the reed leaves its fibres, on the left face, the grooves on the front and the back of one tablet are alike.", "На левой грани, где ждут следы волокон тростника, бороздки на лице и обороте одной таблички одинаковы."),
+    ("The left face finds the other side of its tablet no better than the right face, where no fibres are expected.", "По левой грани другая сторона таблички находится не лучше, чем по правой, где волокон не ждут."),
 )
 
 
@@ -807,20 +808,20 @@ def _balance(x, tilt, en, ru, mark):
 
 def _k4(good):
     out = _balance(92, 22 if good else 6, "our tools", "наши средства", icon("text", 52, 14, 22) + icon("measure", 81, 14, 22) + icon("photo", 110, 14, 22))
-    return out + _balance(268, 6, "size of the piece", "размер куска", icon("measure", 256, 14, 24))
+    return out + _balance(268, 6, "difference in size", "разница в размере", icon("measure", 256, 14, 24))
 
 
 scene(
     "K4",
     _k4(True),
     _k4(False),
-    ("Text, writing and photo together lean to the real join (filled) much more clearly than mere size does.", "Текст, почерк и фото вместе склоняются к настоящему стыку (закрашен) куда увереннее, чем простой размер."),
-    ("Our tools do no better than a ruler that only measures how large the piece is.", "Наши средства не лучше линейки, которая просто меряет, велик ли кусок."),
+    ("All our tools together lean to the real join (filled) much more clearly than the mere difference in size of the two pieces does.", "Все наши средства вместе склоняются к настоящему стыку (закрашен) куда увереннее, чем простая разница в размере двух кусков."),
+    ("Our tools do no better than a ruler that only compares the sizes of the two pieces.", "Наши средства не лучше линейки, которая просто сравнивает размеры двух кусков."),
 )
 
 
 def _k5(good):
-    words = (("text", "текст"), ("hand", "рука"), ("clay", "глина"), ("shape", "форма"))
+    words = (("text", "текст"), ("writing", "почерк"), ("clay", "глина"), ("shape", "форма"))
     out = "".join(icon(k, 92 + 62 * j, 12, 26) + tx(105 + 62 * j, 54, *words[j], "m") for j, k in enumerate(("text", "measure", "pieces", "scan3d")))
     for r in range(4):
         y, real = 68 + r * 34, r < 2
@@ -833,8 +834,8 @@ scene(
     "K5",
     _k5(True),
     _k5(False),
-    ("Every line of the file speaks for the joins and against the copies.", "Каждый довод досье говорит за стыки и против копий."),
-    ("Apart from the text, the arguments for joins and for copies are mixed.", "Кроме текста, доводы у стыков и у копий вперемешку."),
+    ("The writing alone already speaks for most of the joins and for none of the copies.", "Уже один почерк говорит за большинство стыков и ни за одну копию."),
+    ("The writing speaks for joins and for copies alike and does not tell them apart.", "Почерк говорит то за стык, то за копию и не различает их."),
 )
 
 
@@ -852,8 +853,8 @@ scene(
     "K6",
     _k6(True),
     _k6(False),
-    ("The piece of the same tablet comes first, above all other tablets of the work.", "Первым стоит кусок той же таблички, выше всех других табличек с этим сочинением."),
-    ("It gets lost among pieces that hold other parts of the same work.", "Он теряется среди кусков с другими частями того же сочинения."),
+    ("The piece of the same tablet stands above a rival from another tablet at least 80 times out of 100.", "Кусок той же таблички стоит выше соперника с другой таблички не меньше 80 раз из 100."),
+    ("It often stands below pieces that hold other parts of the same work.", "Он часто оказывается ниже кусков с другими частями того же сочинения."),
 )
 
 
@@ -876,7 +877,7 @@ scene(
 
 
 def _p2(good):
-    out = piece(12, 50, 56, 64, ("xx", "xx"), r=3, s=14) + piece(82, 50, 56, 64, ("xx", "xx"), l=3, s=14) + tx(75, 38, "“possibly a join”", "«возможно, стык»") + tx(75, 138, "remark", "пометка", "m") + arrow(150, 82, 200, 82, "on") + tx(175, 70, "years", "годы", "m")
+    out = piece(12, 50, 56, 64, ("xx", "xx"), r=3, s=14) + piece(82, 50, 56, 64, ("xx", "xx"), l=3, s=14) + tx(75, 38, "“possibly a join”", "«возможно, стык»") + tx(75, 138, "remark", "пометка", "m") + arrow(150, 82, 200, 82, "on") + tx(175, 70, "today", "сегодня", "m")
     if good:
         return out + join(220, 50, 56, 64, 0, ("xx", "xx"), s=14) + tx(276, 138, "joined today", "сегодня соединены", "m") + ok(276, 168)
     return out + piece(212, 50, 56, 64, ("xx", "xx"), r=3, s=14) + piece(292, 50, 56, 64, ("xx", "xx"), l=8, s=14, cls="cp") + tx(280, 138, "still apart", "по-прежнему порознь", "m") + ok(280, 168, False)
@@ -886,8 +887,8 @@ scene(
     "P2",
     _p2(True),
     _p2(False),
-    ("Pairs with the remark “possibly” are joined later more often than those with “certainly not”.", "Пары с пометкой «возможно» позже соединяют чаще, чем пары с пометкой «точно нет»."),
-    ("The remark says nothing about the future: both kinds are joined equally often.", "Пометка ничего не говорит о будущем: и те и другие соединяют одинаково часто."),
+    ("Pairs with the remark “possibly” are joined today more often than those with “certainly not”.", "Пары с пометкой «возможно» сегодня соединены чаще, чем пары с пометкой «точно нет»."),
+    ("The remark tells nothing: today both kinds are joined equally often.", "Пометка ничего не говорит: сегодня и те и другие соединены одинаково часто."),
 )
 
 
@@ -910,7 +911,7 @@ scene(
     _p3(True),
     _p3(False),
     ("The pieces close up into one tablet: breaks, columns and body all agree.", "Куски складываются в одну табличку: сходятся изломы, колонки и тело."),
-    ("The text looked right, but each pair fails on its own point.", "Текст подходил, но каждая пара споткнулась на своём."),
+    ("Each pair looked like a join, and each had its own contradiction.", "Каждая пара была похожа на стык, и у каждой нашлось своё противоречие."),
 )
 
 
@@ -920,8 +921,8 @@ def _p4(good):
         x, y = 10 + (k % 7) * 30, 34 + (k // 7) * 46
         out += f'<rect class="ph" x="{x}" y="{y}" width="26" height="38" rx="3"/>' + piece(x + 4, y + 5, 8, 14, r=k) + piece(x + 14, y + 5, 8, 14, l=k + 3)
         out += (ok(x + 13, y + 29, True, 7) if k == 9 else f'<text class="m" x="{x + 13}" y="{y + 34}" text-anchor="middle">?</text>') if good else f'<path class="bad" d="M{x + 7} {y + 24}l12 10m0 -10l-12 10"/>'
-    for k, (ic, en, ru) in enumerate((("judge", "specialist", "специалист"), ("photo", "photo of the break", "фото излома"), ("scan3d", "3D scan", "3D-скан"))):
-        out += icon(ic, 262, 28 + 54 * k, 26) + tx(296, 44 + 54 * k, en, ru, mid=False, width=10, step=15)
+    for k, (ic, en, ru) in enumerate((("judge", "a specialist", "специалист"), ("scan3d", "or a 3D scan", "или 3D-скан"))):
+        out += icon(ic, 288, 32 + 76 * k, 26) + tx(302, 76 + 76 * k, en, ru)
     return out + arrow(226, 100, 252, 100) + tx(130, 196, "the pairs are not shown on purpose", "пары не показаны намеренно", "m")
 
 
@@ -929,8 +930,8 @@ scene(
     "P4",
     _p4(True),
     _p4(False),
-    ("At least one of the candidates passes the specialist, the photo of the break and the scan.", "Хотя бы один кандидат проходит и специалиста, и фото излома, и скан."),
-    ("Checked one by one, all of them are rejected.", "При проверке отвергнуты все до одного."),
+    ("A specialist or a 3D scan confirms at least one of the candidates.", "Хотя бы одного кандидата подтверждает специалист или 3D-скан."),
+    ("Checked one by one, all of them are rejected or turn out to be recorded already.", "Все кандидаты отвергнуты или уже где-то записаны."),
 )
 
 

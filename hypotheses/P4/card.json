@@ -207,17 +207,21 @@
   }
  ],
  "page": {
+  "title": {
+   "en": "Is there an unrecorded join among the 21 pairs still not ruled out?",
+   "ru": "Есть ли незаписанный стык среди 21 неисключённой пары?"
+  },
   "answer": {
-   "en": "Not known yet: not one of the 21 candidates is proven.",
-   "ru": "Пока неизвестно: ни один из 21 кандидата не доказан."
+   "en": "There is no answer yet: none of the 21 pairs is proven, and two have been dropped because the CDLI catalogue already records their join.",
+   "ru": "Ответа пока нет: из 21 пары не доказана ни одна, а две сняты, потому что их стык уже записан в каталоге CDLI."
   },
   "why": {
-   "en": "The aim of the project is to find joins that nobody has recorded: two pieces of one tablet. Our searches left 21 pairs that we have not been able to rule out. That is not yet a find.",
-   "ru": "Цель проекта — находить никем не записанные стыки, то есть два куска одной таблички. После поисков осталась 21 пара, которую не удалось исключить. Но это ещё не находка."
+   "en": "The aim of the project is to find joins that nobody has recorded: two pieces of one tablet. Our searches and scholars’ remarks left 21 pairs that we have not been able to rule out. That is not yet a find.",
+   "ru": "Цель проекта — находить никем не записанные стыки, то есть два куска одной таблички. После наших поисков и разбора пометок учёных осталась 21 пара, которую не удалось исключить. Но это ещё не находка."
   },
   "claim": {
-   "en": "At least one of our 21 candidates is a join that nobody has recorded.",
-   "ru": "Среди наших 21 кандидата есть хотя бы один стык, которого никто не записал."
+   "en": "Among the 21 pairs we could not rule out there is at least one join that no catalogue records yet.",
+   "ru": "Среди 21 пары, которую мы не смогли исключить, есть хотя бы один стык, ещё не записанный ни в одном каталоге."
   },
   "goal": {
    "kind": "new_joins",
@@ -247,12 +251,12 @@
   "steps": [
    {
     "title": {
-     "en": "Collect candidates",
-     "ru": "Собрать кандидатов"
+     "en": "Where they come from",
+     "ru": "Откуда пары"
     },
     "text": {
-     "en": "17 pairs were studied one by one, 4 more came from a search among newly published pieces. The notes do not sum up which filters each pair passed.",
-     "ru": "17 пар разобрали по одной, ещё 4 дал поиск среди недавно изданных кусков. Какие отсевы прошла каждая пара, в записях не сведено."
+     "en": "9 pairs come from scholars’ remarks “possibly a join”, 8 from our search over the whole collection, 4 from the search among newly published pieces.",
+     "ru": "9 пар взяты из пометок учёных «возможно, стык», 8 дал наш поиск по всему собранию, 4 — поиск среди недавно изданных кусков."
     },
     "icon": "search"
    },
@@ -262,8 +266,8 @@
      "ru": "Искать возражения"
     },
     "text": {
-     "en": "We compared texts and photos. The notes do not say whether a person or a model did it.",
-     "ru": "Сравнили тексты и фото. Кто это делал, человек или модель, в записях не сказано."
+     "en": "AI agents compared the texts and photos and looked for anything that rules a pair out. No specialist has seen these pairs.",
+     "ru": "ИИ-агенты сравнили тексты и фото и искали то, что исключает пару. Специалист этих пар не видел."
     },
     "icon": "judge"
    },
@@ -273,8 +277,8 @@
      "ru": "Сверить с известными"
     },
     "text": {
-     "en": "Our own standard asks to place each measurement among known joins, copies (other tablets with the same text) and unrelated pairs. This has hardly been tested.",
-     "ru": "По нашему же стандарту каждый замер надо ставить рядом с известными стыками, копиями (другими табличками с тем же текстом) и чужими парами. Сам этот способ почти не испытан."
+     "en": "For 16 pairs the writing was measured and placed among 120 known joins, 85 copies (other tablets of the same work) and 1,500 unrelated pairs. This way of judging has itself hardly been tested.",
+     "ru": "У 16 пар измерили письмо и поставили замеры рядом с 120 известными стыками, 85 копиями (другими табличками того же сочинения) и 1500 посторонними парами. Сам этот способ почти не испытан."
     },
     "icon": "compare"
    },
@@ -284,8 +288,8 @@
      "ru": "Ждать проверки"
     },
     "text": {
-     "en": "The pairs are not named until specialists have seen them. Chance has not been estimated.",
-     "ru": "Пары не называем, пока их не посмотрят специалисты. Случайность не оценивали."
+     "en": "The pairs are not named until specialists have seen them. How many of them are joins has not been estimated.",
+     "ru": "Пары не называем, пока их не посмотрят специалисты. Сколько среди них стыков, не оценивали."
     },
     "icon": "lock"
    }
@@ -296,8 +300,8 @@
      "id": "a",
      "icon": "search",
      "label": {
-      "en": "Our searches",
-      "ru": "Наши поиски"
+      "en": "Searches and remarks",
+      "ru": "Поиски и пометки"
      },
      "role": "input"
     },
@@ -305,8 +309,8 @@
      "id": "b",
      "icon": "list",
      "label": {
-      "en": "21 candidates",
-      "ru": "21 кандидат"
+      "en": "21 pairs",
+      "ru": "21 пара"
      },
      "role": "input"
     },
@@ -326,14 +330,14 @@
       "en": "Known joins and copies",
       "ru": "Известные стыки и копии"
      },
-     "role": "control"
+     "role": "baseline"
     },
     {
      "id": "e",
      "icon": "scan3d",
      "label": {
-      "en": "Specialist or 3D scan",
-      "ru": "Специалист или 3D-скан"
+      "en": "Specialist: not yet",
+      "ru": "Специалист: ещё впереди"
      },
      "role": "action"
     },
@@ -341,8 +345,8 @@
      "id": "f",
      "icon": "count",
      "label": {
-      "en": "Proven: 0",
-      "ru": "Доказано: 0"
+      "en": "Proven: 0 of 21",
+      "ru": "Доказано: 0 из 21"
      },
      "role": "result"
     }
@@ -381,29 +385,26 @@
    "ru": "Специалист подтвердил хотя бы одну пару, или её края сошлись в 3D."
   },
   "no_if": {
-   "en": "All 21 are rejected.",
-   "ru": "Отвергнуты все 21."
+   "en": "Nothing is left open: all 21 are rejected or turn out to be recorded already.",
+   "ru": "Открытых пар не осталось: все 21 отвергнуты или уже где-то записаны."
   },
   "rule_timing": {
    "en": "The threshold was put into this form after the count, when the result was known.",
    "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
   },
   "result": {
-   "en": "0 of 21 are proven. Later checks weakened several, and at least one is probably in print already. This is the count of 24 December 2026: checks go on, and we have not counted again how many pairs are still open.",
-   "ru": "Доказано 0 из 21. Несколько пар ослабли после новых проверок, а по меньшей мере одна, вероятно, уже опубликована. Это счёт на 24 декабря 2026: проверки идут дальше, и сколько пар ещё открыто, мы не пересчитали."
+   "en": "0 of 21 are proven. This is the count of 24 December 2026. Since then two pairs have been dropped, because CDLI already records their join, and one more is probably in print. So at most 19 are still open.",
+   "ru": "Доказано 0 из 21. Это счёт на 24 декабря 2026. С тех пор две пары сняты: их стык уже записан в CDLI. Ещё одна, вероятно, опубликована. Значит, открытых осталось не больше 19."
   },
   "chart": {
-   "metrics": [
-    "proven",
-    "open"
-   ],
+   "metrics": [],
    "axis": {
-    "en": "number of pairs",
-    "ru": "число пар"
+    "en": "number of pairs on 24 December 2026",
+    "ru": "число пар на 24 декабря 2026"
    },
    "zero": {
-    "en": "0: no such pairs",
-    "ru": "0 — таких пар нет"
+    "en": "zero: no such pairs",
+    "ru": "ноль: таких пар нет"
    },
    "threshold": null
   },
@@ -412,12 +413,49 @@
    "ru": "Список кандидатов — просьба о помощи, а не результат. Многим парам нужны фото краёв, 3D-скан или осмотр оригиналов."
   },
   "doubt": {
-   "en": "Nobody outside the project has checked these pairs. The texts were compared before an error in reading them was corrected, and not again since.",
-   "ru": "Вне проекта эти пары никто не проверял. Тексты сравнивали до исправления ошибки чтения и с тех пор не пересматривали."
+   "en": "Nine of the 21 pairs had already been named a possible join by scholars, so the guess itself is not new. Nobody outside the project has checked the pairs.",
+   "ru": "Девять пар из 21 учёные уже называли возможным стыком, так что сама догадка не нова. Вне проекта эти пары никто не проверял."
   },
   "lost": {
-   "en": "The pairs are withheld, and who judged them was not recorded.",
-   "ru": "Пары не названы, и не записано, кто их разбирал."
+   "en": "Which models studied the pairs, and with what instructions, was not recorded; the pairs are withheld.",
+   "ru": "Не записано, какие модели разбирали пары и по какой инструкции; сами пары не названы."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "21 pairs: 17 studied one by one (9 from scholars’ remarks, 8 from our search over the whole collection) and 4 from the search among newly published pieces.",
+     "ru": "21 пара: 17 разобраны по одной (9 из пометок учёных, 8 из нашего поиска по всему собранию) и 4 из поиска среди недавно изданных кусков."
+    },
+    "source": "HYPOTHESES.md#p4, #t12; рабочие заметки, не опубликованы: src/dossier/measure/base.py (две очереди), src/scholar/review.py"
+   },
+   "train": {
+    "text": {
+     "en": "Not trained.",
+     "ru": "Не обучали."
+    },
+    "source": "разбор по одной паре"
+   },
+   "tune": {
+    "text": {
+     "en": "Nothing was tuned.",
+     "ru": "Ничего не настраивали."
+    },
+    "source": "разбор по одной паре"
+   },
+   "test": {
+    "text": {
+     "en": "Each of the 21 pairs by itself. For 16 the writing is measured against 120 joins, 85 copies and 1,500 unrelated pairs.",
+     "ru": "Каждая из 21 пары сама по себе. У 16 письмо сверено со 120 стыками, 85 копиями и 1500 посторонними парами."
+    },
+    "source": "рабочие заметки, не опубликованы: data/dossier, файлы measure.json (у одной из 17 нет фото; у четырёх новых досье нет)"
+   },
+   "counts": {
+    "text": {
+     "en": "0 of 21 proven on 24 December 2026. Two have been dropped since, so at most 19 are open.",
+     "ru": "Доказано 0 из 21 на 24 декабря 2026. Две с тех пор сняты, открыто не больше 19."
+    },
+    "source": "hypotheses/P4/card.json; рабочие заметки, не опубликованы: docs/next.md:619, коммит fc38a5d"
+   }
   }
  }
 }

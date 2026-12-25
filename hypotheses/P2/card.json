@@ -255,24 +255,28 @@
   }
  },
  "page": {
+  "title": {
+   "en": "Are “possibly” pairs joined more often than “certainly not” ones?",
+   "ru": "Чаще ли соединены пары с пометкой «возможно», чем «точно нет»?"
+  },
   "answer": {
-   "en": "Not proven: “possibly” does come true more often, but the same people often record the joins.",
-   "ru": "Не доказано: «возможно» и правда сбывается чаще, но стыки часто вносят те же люди."
+   "en": "They are joined more often, 69 of 249 against 6 of 59. But in 54 of the 58 cases where both names are known, the remark and the join come from the same scholar.",
+   "ru": "Соединены чаще, 69 из 249 против 6 из 59. Но в 54 случаях из 58, где известны оба имени, и пометку, и стык сделал один и тот же учёный."
   },
   "why": {
    "en": "Next to a piece, editors sometimes write “possibly the same tablet” as another one. If such remarks come true, those pairs should be checked first, as likely joins: pieces of one tablet.",
    "ru": "Издатели иногда пишут рядом с куском: «возможно, та же табличка», что и другой. Если такие догадки сбываются, эти пары стоит проверять первыми: вероятно, это стыки, то есть куски одной таблички."
   },
   "claim": {
-   "en": "Pairs marked “possibly” turn out to be joined today more often than pairs marked “certainly not”.",
-   "ru": "Пары с пометкой «возможно» сегодня соединены чаще, чем пары с пометкой «точно нет»."
+   "en": "Pairs marked “possibly” are joined on the website today more often than pairs marked “certainly not”, and the same holds for joins made by somebody other than the author of the remark.",
+   "ru": "Пары с пометкой «возможно» сегодня соединены на сайте чаще, чем пары с пометкой «точно нет», и то же верно для стыков, которые сделал не автор пометки."
   },
   "goal": {
    "kind": "check",
    "direction": "up",
    "label": {
-    "en": "take a “possibly” and a “certainly not” pair at random: how often out of 100 the first is ahead (a tie counts half)",
-    "ru": "берём наугад пару «возможно» и пару «точно нет»: в скольких случаях из 100 первая впереди (ничья — половина)"
+    "en": "take one “possibly” and one “certainly not” pair at random: how often out of 100 only the first is joined (a tie counts half)",
+    "ru": "берём наугад пару «возможно» и пару «точно нет»: в скольких случаях из 100 соединена только первая (ничья считается за половину)"
    },
    "before": null,
    "after": {
@@ -299,8 +303,8 @@
      "ru": "Собрать пометки"
     },
     "text": {
-     "en": "From old eBL records we took 249 “possible”, 62 “probable” and 59 “certainly not” pairs.",
-     "ru": "Из старых записей eBL взяли 249 пар «возможно», 62 «вероятно» и 59 «точно нет»."
+     "en": "A program with written rules read the remarks in 23,288 records of the eBL library as they stood in 2023. On the working half it found 249 pairs “possibly”, 62 “probably” and 59 “certainly not”.",
+     "ru": "Программа по письменным правилам прочитала пометки в 23 288 карточках библиотеки eBL, какими они были в 2023 году. На рабочей половине нашлось 249 пар «возможно», 62 «вероятно» и 59 «точно нет»."
     },
     "icon": "text"
    },
@@ -310,8 +314,8 @@
      "ru": "Что сегодня"
     },
     "text": {
-     "en": "For each pair we looked whether the eBL website now joins the pieces. Some pairs got no answer.",
-     "ru": "Для каждой пары посмотрели, соединены ли куски на сайте eBL сейчас. Для части пар ответа нет."
+     "en": "For each pair we looked whether the eBL website joined the pieces on 24 December 2026. For 30 “possibly” and 18 “certainly not” pairs there was no answer.",
+     "ru": "Для каждой пары посмотрели, соединены ли куски на сайте eBL 24 декабря 2026. Для 30 пар «возможно» и 18 «точно нет» ответа не нашлось."
     },
     "icon": "search"
    },
@@ -321,21 +325,21 @@
      "ru": "Сравнить доли"
     },
     "text": {
-     "en": "We compared “possible” with “certainly not”.",
-     "ru": "Сравнили «возможно» с «точно нет»."
+     "en": "We compared what share of the “possibly” and of the “certainly not” pairs is joined; the margin of error was worked out over pairs.",
+     "ru": "Сравнили, какая доля пар соединена среди «возможно» и среди «точно нет»; погрешность оценили по парам."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Chance and authors",
-     "ru": "Случай и авторы"
+     "en": "Whose join is it",
+     "ru": "Чей это стык"
     },
     "text": {
-     "en": "We worked out the margin of error over pairs. We did not separate joins entered by the authors of the remarks themselves.",
-     "ru": "Погрешность оценили по парам. Стыки, которые внесли сами авторы пометок, не отделили."
+     "en": "Later, when this record was checked, the names were compared too: who signed the remark and whom the website names as the author of the join. Both are known for 58 of the 69 joins.",
+     "ru": "Позже, при проверке этой записи, сверили и имена: кто подписал пометку и кого сайт называет автором стыка. Оба известны для 58 стыков из 69."
     },
-    "icon": "count"
+    "icon": "judge"
    }
   ],
   "flow": {
@@ -377,15 +381,6 @@
      "role": "action"
     },
     {
-     "id": "e",
-     "icon": "lock",
-     "label": {
-      "en": "Independent? Not checked",
-      "ru": "Независимо? Не проверено"
-     },
-     "role": "control"
-    },
-    {
      "id": "f",
      "icon": "count",
      "label": {
@@ -411,22 +406,18 @@
     [
      "d",
      "f"
-    ],
-    [
-     "d",
-     "e"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "A pencilled guess in the margin, and what became of the pair later.",
-    "ru": "Догадка на полях и то, что стало с парой потом."
+    "en": "A pencilled guess in the margin, and whether the pair is joined today.",
+    "ru": "Догадка на полях и то, соединена ли пара сегодня."
    }
   },
   "yes_if": {
-   "en": "The whole margin is above 50, and this also holds for joins entered by other people.",
-   "ru": "Вся погрешность выше 50, и то же видно на стыках, которые внесли другие люди."
+   "en": "The whole margin is above 50, and the same is seen on joins made by other people.",
+   "ru": "Вся погрешность выше 50, и то же видно на стыках, которые сделали другие люди."
   },
   "no_if": {
    "en": "The whole margin is below 55.",
@@ -437,8 +428,8 @@
    "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
   },
   "result": {
-   "en": "69 of 249 “possible” pairs are joined today (27.7%), and 6 of 59 “certainly not” pairs (10.2%). Among pairs with an answer the first is ahead in 58.4 cases of 100 (margin 52.0 to 64.5). The second condition was not checked.",
-   "ru": "Сегодня соединены 69 из 249 «возможных» пар (27,7%) и 6 из 59 «точно нет» (10,2%). Среди пар с ответом первая впереди в 58,4 случая из 100 (погрешность 52,0–64,5). Второе условие не проверили."
+   "en": "Today 69 of 249 “possibly” pairs are joined (27.7%) and 6 of 59 “certainly not” ones (10.2%); a pair without an answer counts as not joined. Taking only pairs with an answer (219 and 41), “possibly” is ahead in 58.4 cases of 100, a tie counting half (margin 52.0 to 64.5). The second condition, on other people, has nothing to rest on: for only 4 joins does the website name somebody other than the author of the remark.",
+   "ru": "Сегодня соединены 69 из 249 пар «возможно» (27,7%) и 6 из 59 «точно нет» (10,2%); пара без ответа считается несоединённой. Если брать только пары с ответом (219 и 41), «возможно» впереди в 58,4 случая из 100, ничья считается за половину (погрешность 52,0–64,5). Второе условие, о других людях, подтвердить нечем: лишь у 4 стыков сайт называет автором кого-то другого."
   },
   "chart": {
    "metrics": [
@@ -446,12 +437,12 @@
     "certainly_not"
    ],
    "axis": {
-    "en": "share of pairs joined today",
-    "ru": "доля пар, соединённых сегодня"
+    "en": "how many pairs of 100 are joined today",
+    "ru": "сколько пар из 100 соединены сегодня"
    },
    "zero": {
-    "en": "0: none is joined",
-    "ru": "0 — не соединена ни одна"
+    "en": "zero means that none is joined",
+    "ru": "ноль значит, что не соединена ни одна"
    },
    "threshold": null
   },
@@ -460,12 +451,56 @@
    "ru": "Пометка — хороший повод посмотреть на пару, но не доказательство стыка."
   },
   "doubt": {
-   "en": "Those who write the remarks often enter the joins too. “Apart” on the website does not mean “disproved”. A second count found 64 joined pairs, not 69: some numbers were not matched.",
-   "ru": "Авторы пометок часто сами и вносят стыки. «Порознь» на сайте не значит «опровергнуто». Второй подсчёт дал 64 соединённые пары, а не 69: часть номеров не сопоставили."
+   "en": "The remarks may simply confirm themselves: in 54 of 58 cases both the remark and the join come from the same scholar. Nor is it clear that they come true later: a date is known for only 17 of the 69 joins, and 14 of those are not later than 2023, the year of the remarks. “Apart” on the website does not mean “disproved”. A second count found 64 joined pairs, not 69: some numbers were not matched.",
+   "ru": "Пометки могут просто подтверждать сами себя: в 54 случаях из 58 и пометка, и стык идут от одного учёного. Не видно и того, что догадки сбываются потом: дата известна лишь у 17 стыков из 69, и у 14 она не позже 2023 года, когда взяты пометки. «Порознь» на сайте не значит «опровергнуто». Второй подсчёт дал 64 соединённые пары, а не 69: часть номеров не сопоставили."
   },
   "lost": {
-   "en": "The date of the website data was not recorded; the code is not published.",
-   "ru": "Не записано, на какую дату взяты данные сайта; код не выложен."
+   "en": "The date of most joins is not known; the code is not published.",
+   "ru": "У большинства стыков неизвестна дата; код не выложен."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "1,524 judgements on 1,223 pairs, from the remarks in 23,288 records. The 370 pairs of the working half were used: 249 “possibly”, 62 “probably”, 59 “certainly not”.",
+     "ru": "1524 суждения о 1223 парах из пометок в 23 288 карточках. Взяли 370 пар рабочей половины: 249 «возможно», 62 «вероятно», 59 «точно нет»."
+    },
+    "source": "hypotheses/P2/data.csv; рабочие заметки, не опубликованы: src/scholar/verdicts.py, data/scholar/verdicts.json"
+   },
+   "train": {
+    "text": {
+     "en": "Not trained: the remarks were read by written rules.",
+     "ru": "Не обучали: пометки читала программа по письменным правилам."
+    },
+    "source": "рабочие заметки, не опубликованы: src/scholar/verdicts.py"
+   },
+   "tune": {
+    "text": {
+     "en": "The rules for reading were fitted on the remarks of the same half; a check of 80 remarks found 5 errors.",
+     "ru": "Правила чтения подгоняли по пометкам той же половины; проверка 80 пометок нашла 5 ошибок."
+    },
+    "source": "рабочие заметки, не опубликованы: docs/next.md, «Суждения учёных из пометок»"
+   },
+   "test": {
+    "text": {
+     "en": "The same pairs, by the eBL website of 24 December 2026; it had an answer for 219 “possibly” and 41 “certainly not” pairs.",
+     "ru": "Те же пары, по сайту eBL на 24 декабря 2026; ответ нашёлся для 219 пар «возможно» и 41 «точно нет»."
+    },
+    "source": "hypotheses/P2/data.csv, state_on_site; рабочие заметки, не опубликованы: src/scholar/fate.py, data/scholar/fate.json (файл от 24.12.2026)"
+   },
+   "counts": {
+    "text": {
+     "en": "Joined today: 69 of 249 “possibly” pairs and 6 of 59 “certainly not”. Among pairs with an answer, 69 of 219 and 6 of 41.",
+     "ru": "Соединены сегодня 69 из 249 пар «возможно» и 6 из 59 «точно нет». Среди пар с ответом 69 из 219 и 6 из 41."
+    },
+    "source": "пересчёт hypotheses/P2/data.csv: joined_today"
+   }
+  },
+  "elsewhere": {
+   "17": "tablet-joins data/scholar/fate.json: joins of “possibly” pairs with a date",
+   "14": "the same file: of these, dated 2023 or earlier",
+   "58": "tablet-joins data/scholar/verdicts.json (author of the remark) against fate.json (who made the join): joined “possibly” pairs where both names are known",
+   "54": "the same comparison: the same scholar; 4 somebody else; for 11 of the 69 a name is missing",
+   "2023": "a year: the eBL snapshot with the remarks"
   }
  }
 }

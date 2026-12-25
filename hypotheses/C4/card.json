@@ -237,17 +237,21 @@
   "type": "forest"
  },
  "page": {
+  "title": {
+   "en": "Does the fine relief of a tablet’s front recognise its own back?",
+   "ru": "Узнаёт ли мелкий рельеф лица таблички её собственный оборот?"
+  },
   "answer": {
-   "en": "Yes, weakly: fine relief links the front and the back of one intact 3D model. Broken pieces were not tested.",
-   "ru": "Да, но слабо: мелкий рельеф связывает лицо и оборот одной целой 3D-модели. На разбитых кусках не проверяли."
+   "en": "On 123 tablets of 152 the front and the back are closer to each other in fine relief than to most other tablets. The signal is weak, and both sides come from one 3D scan: pieces that lay apart were not tested.",
+   "ru": "У 123 табличек из 152 лицо и оборот по мелкому рельефу ближе друг к другу, чем к большинству чужих. Сигнал слабый, и обе стороны взяты с одного 3D-скана: куски, лежавшие порознь, не проверяли."
   },
   "why": {
    "en": "On photos, light and camera hide the clay. A 3D scan keeps the relief without light or colour. If relief recognises a tablet, it could one day help to find joins, that is, pieces of one tablet.",
    "ru": "На фото глину заслоняют свет и камера. 3D-скан хранит рельеф без света и цвета. Если рельеф узнаёт табличку, когда-нибудь он поможет искать стыки, то есть куски одной таблички."
   },
   "claim": {
-   "en": "The fine relief of a tablet’s front is closer to its own back than to the backs of other tablets, and scanner noise does not explain it.",
-   "ru": "Мелкий рельеф лицевой стороны таблички ближе к рельефу её собственного оборота, чем чужих, и шум сканера этого не объясняет."
+   "en": "By the fine relief of the clay the front of a tablet is closer to its own back than to the backs of other tablets, and scanner noise taken alone cannot do the same.",
+   "ru": "По мелкому рельефу глины лицо таблички ближе к своему обороту, чем к чужим, и один шум сканера так не умеет."
   },
   "goal": {
    "kind": "own_vs_other",
@@ -268,8 +272,8 @@
     "value": 0.715,
     "metric": "score",
     "say": {
-     "en": "72 by relief",
-     "ru": "72 по рельефу"
+     "en": "71.5 by relief",
+     "ru": "71,5 по рельефу"
     }
    },
    "target": null
@@ -281,8 +285,8 @@
      "ru": "Взяли 3D-сканы"
     },
     "text": {
-     "en": "152 comparisons of front and back on scans of real tablets that were set aside in advance.",
-     "ru": "152 сравнения лица и оборота на сканах настоящих табличек, отложенных заранее."
+     "en": "264 scans of real tablets were set aside beforehand. On 152 both sides had enough clay without wedges.",
+     "ru": "264 скана настоящих табличек отложили заранее. У 152 на обеих сторонах хватило глины без клиньев."
     },
     "icon": "scan3d"
    },
@@ -292,8 +296,8 @@
      "ru": "Измерили рельеф"
     },
     "text": {
-     "en": "Only small patches without wedges, so that the writing does not help.",
-     "ru": "Брали только участки без клиньев, чтобы не подсказывало письмо."
+     "en": "In windows of 2 mm without wedges we measured roughness at 16 sizes, from 0.09 to 1.5 mm.",
+     "ru": "В окошках по 2 мм без клиньев измерили шероховатость на 16 размерах, от 0,09 до 1,5 мм."
     },
     "icon": "measure"
    },
@@ -303,8 +307,8 @@
      "ru": "Свой против чужих"
     },
     "text": {
-     "en": "The front was compared with its own back and with the backs of tablets of similar size and similar scan density.",
-     "ru": "Лицо сравнили со своим оборотом и с оборотами табличек похожего размера, снятых с похожей подробностью."
+     "en": "The front was compared with its own back and with the backs of at least 5 other tablets of similar length and scan detail. Then the back with the fronts.",
+     "ru": "Лицо сравнили со своим оборотом и с оборотами не меньше 5 чужих табличек похожей длины и подробности скана. Потом оборот с лицами."
     },
     "icon": "compare"
    },
@@ -314,10 +318,21 @@
      "ru": "Исключили сканер"
     },
     "text": {
-     "en": "The same by scanner noise alone, and again only among tablets with close museum numbers. The interval comes from redrawing tablets at random.",
-     "ru": "То же по одному шуму сканера и ещё раз среди табличек с близкими музейными номерами. Интервал получили, перевыбирая таблички наугад."
+     "en": "The same was done by one number: the strength of the finest ripple, where scanner noise shows.",
+     "ru": "То же сделали по одному числу: силе самой мелкой ряби, где виден шум сканера."
     },
-    "icon": "shuffle"
+    "icon": "scan3d"
+   },
+   {
+    "title": {
+     "en": "Close numbers",
+     "ru": "Близкие номера"
+    },
+    "text": {
+     "en": "And once more only against tablets with close museum numbers, which could have been kept together. This was counted after the main result.",
+     "ru": "И ещё раз только против табличек с близкими музейными номерами: они могли храниться вместе. Это посчитали после главного результата."
+    },
+    "icon": "list"
    }
   ],
   "flow": {
@@ -351,10 +366,19 @@
     },
     {
      "id": "ctl",
-     "icon": "shuffle",
+     "icon": "scan3d",
      "label": {
       "en": "Only scanner noise",
       "ru": "Только шум сканера"
+     },
+     "role": "control"
+    },
+    {
+     "id": "num",
+     "icon": "list",
+     "label": {
+      "en": "Only close numbers",
+      "ru": "Только близкие номера"
      },
      "role": "control"
     },
@@ -378,6 +402,10 @@
      "ctl"
     ],
     [
+     "in",
+     "num"
+    ],
+    [
      "base",
      "our"
     ],
@@ -392,6 +420,10 @@
     [
      "ctl",
      "res"
+    ],
+    [
+     "num",
+     "res"
     ]
    ]
   },
@@ -402,20 +434,20 @@
    }
   },
   "yes_if": {
-   "en": "The whole interval lies above 50 out of 100, and relief beats scanner noise.",
-   "ru": "Весь интервал выше 50 из 100, и рельеф обходит шум сканера."
+   "en": "The whole interval lies above 50 of 100, and relief beats scanner noise: the whole interval of that difference is above zero.",
+   "ru": "Весь интервал выше 50 из 100, и рельеф обходит шум сканера: весь интервал этой разницы выше нуля."
   },
   "no_if": {
-   "en": "The upper end of the interval is below 55 out of 100.",
+   "en": "The upper end of the interval is below 55 of 100.",
    "ru": "Верхний край интервала ниже 55 из 100."
   },
   "rule_timing": {
-   "en": "Written down before counting, but in private notes: an outsider cannot check that.",
-   "ru": "Записано до счёта, но в личных заметках: со стороны это не проверить."
+   "en": "The condition for “yes” was written before counting, but in private notes: an outsider cannot check that. The condition for “no” was added later, with the card.",
+   "ru": "Условие «да» записано до счёта, но в личных заметках: со стороны это не проверить. Условие «нет» добавили позже, вместе с карточкой."
   },
   "result": {
-   "en": "Of 100 backs of other tablets, 72 were further away than the tablet’s own; 50 is guessing. The interval from 67 to 76 lies well above guessing. Scanner noise gave 52, close museum numbers 69.",
-   "ru": "Из 100 чужих оборотов 72 оказались дальше своего; 50 — монетка. Интервал от 67 до 76, это заметно выше угадывания. Шум сканера дал 52, сравнение среди близких номеров 69."
+   "en": "On average 71.5 backs of other tablets out of 100 were further away than the own one (50 is guessing; 152 tablets), interval from 67 to 76. Scanner noise gave 52. Relief did better than noise on 115 tablets, worse on 36. The own side was the closest of all on only 13. Among close numbers (121 tablets) the result is 69.",
+   "ru": "В среднем дальше своего оказались 71,5 чужих оборота из 100 (50 — угадывание; 152 таблички), интервал от 67 до 76. Шум сканера дал 52. Рельеф лучше шума у 115 табличек, хуже у 36. Самой близкой из всех своя сторона была только у 13. Среди близких номеров (121 табличка) вышло 69."
   },
   "chart": {
    "metrics": [
@@ -428,22 +460,68 @@
     "ru": "доля чужих оборотов, которые оказались дальше своего"
    },
    "zero": {
-    "en": "0.5 is guessing",
-    "ru": "0,5 — угадывание"
+    "en": "50 of 100 is guessing",
+    "ru": "50 из 100 — угадывание"
    },
    "threshold": null
   },
   "meaning": {
-   "en": "Relief tells more about the clay than a photo does. It is too weak to find joins by itself; it may serve as a small extra argument when both pieces have been scanned.",
-   "ru": "Рельеф говорит о глине больше, чем фото. Искать стыки по нему одному нельзя, но он может стать слабым доводом, если отсканированы оба куска."
+   "en": "Relief seems to tell more about the clay than a photo does, though the two were not compared directly. It is too weak to find joins by itself. It might become a small extra argument when both pieces are scanned, but that has not been tested.",
+   "ru": "Похоже, рельеф говорит о глине больше, чем фото, хотя прямо их не сравнивали. Искать стыки по нему одному нельзя. Он мог бы стать слабым доводом, если отсканированы оба куска, но это не проверено."
   },
   "doubt": {
-   "en": "Front and back come from one scan of one object. Pieces that lay apart were not tested: the archives we have contain only one such pair.",
-   "ru": "Лицо и оборот взяты с одного скана одного предмета. Куски, лежавшие порознь, не проверяли: в доступных архивах лишь одна такая пара."
+   "en": "Both sides come from one scan of one object; the archives we have contain only one pair of pieces of one tablet scanned apart. Scanner noise was described by one number and relief by 16, so the comparison may favour relief.",
+   "ru": "Обе стороны взяты с одного скана одного предмета; в доступных архивах лишь одна пара кусков одной таблички, снятых порознь. Шум сканера описан одним числом, рельеф 16 числами, поэтому сравнение может быть на стороне рельефа."
   },
   "lost": {
-   "en": "The code is not published; the random seed was not recorded.",
-   "ru": "Код не выложен; начальное число генератора случайностей не записано."
+   "en": "The code is not published.",
+   "ru": "Код не выложен."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "Usually 49 similar tablets for each, out of 428 measured scans; at least 5 of them had to have the needed side",
+     "ru": "Обычно 49 похожих табличек на каждую, из 428 измеренных сканов; нужная сторона должна быть хотя бы у 5 из них"
+    },
+    "source": "tablet-joins data/texture/step3-test.txt:1 (медиана 49), step3-tune.txt:1 (164 + 264 скана); src/texture/step3.py:40–44"
+   },
+   "train": {
+    "text": {
+     "en": "Not trained",
+     "ru": "Не обучали"
+    },
+    "source": "tablet-joins src/texture/step3.py:23–25"
+   },
+   "tune": {
+    "text": {
+     "en": "164 scans (92 with both sides), 23 ways of measuring",
+     "ru": "164 скана (92 с обеими сторонами), 23 способа измерения"
+    },
+    "source": "tablet-joins data/texture/step3-tune.txt:1, 3–25"
+   },
+   "test": {
+    "text": {
+     "en": "264 scans set aside (152 with both sides); the main count was made once",
+     "ru": "264 отложенных скана (152 с обеими сторонами); главный счёт сделан один раз"
+    },
+    "source": "tablet-joins data/texture/step3-test.txt:1; git e8663af (выбор меры до счёта)"
+   },
+   "counts": {
+    "text": {
+     "en": "Own side closer than most others on 123 tablets of 152 by relief, on 76 by scanner noise",
+     "ru": "Своя сторона ближе большинства чужих у 123 табличек из 152 по рельефу, у 76 по шуму сканера"
+    },
+    "source": "пересчёт из data.csv C4 (152 строки)"
+   }
+  },
+  "elsewhere": {
+   "16": "tablet-joins src/texture/step3.py:3, 6 (16 радиусов)",
+   "0.09": "tablet-joins src/texture/plan.md:33",
+   "1.5": "tablet-joins src/texture/plan.md:33",
+   "115": "пересчёт из data.csv C4",
+   "36": "пересчёт из data.csv C4",
+   "13": "пересчёт из data.csv C4",
+   "121": "tablet-joins data/texture/step3b.txt:2"
   }
  }
 }

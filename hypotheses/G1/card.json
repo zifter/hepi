@@ -531,17 +531,21 @@
   }
  ],
  "page": {
+  "title": {
+   "en": "Do copies help restore lost signs, and is a sure answer right?",
+   "ru": "Помогают ли копии восстановить знаки и верны ли уверенные ответы?"
+  },
   "answer": {
-   "en": "Yes: copies help to restore a lost place, and the program knows when it can be trusted. But it is sure in only one case out of nine.",
-   "ru": "Да: копии помогают восстановить утраченное место, и программа знает, когда ей можно верить. Но уверена она лишь в одном случае из девяти."
+   "en": "With copies the program restored 6,921 of 21,271 hidden places correctly, without them 5,433. It was sure of only 2,388, one in nine, and was right in 2,291 of these.",
+   "ru": "С копиями программа верно восстановила 6 921 из 21 271 спрятанного места, без них 5 433. Уверена она была только в 2 388, то есть в одном из девяти, и из них права в 2 291."
   },
   "why": {
    "en": "On a broken tablet some signs are lost. Many texts were written out again and again, and what is broken off here often survives on another tablet, a copy. Looking for it by hand takes long, and a wrong guess is worse than a gap.",
    "ru": "На разбитой табличке часть знаков утрачена. Многие тексты переписывали снова и снова, и отбитое здесь нередко уцелело на другой табличке, в копии. Искать вручную долго, а неверная догадка хуже пробела."
   },
   "claim": {
-   "en": "With copies the program restores more places correctly than without them, and at least 90 out of 100 answers it calls sure are right.",
-   "ru": "С копиями программа верно восстанавливает больше мест, чем без них, а из 100 ответов, которые она назвала уверенными, верны не меньше 90."
+   "en": "With copies the program restores more places correctly than without them and than the closest copy alone, and at least 90 out of 100 answers it calls sure are right.",
+   "ru": "С копиями программа верно восстанавливает больше мест, чем без них и чем одна ближайшая копия, а из 100 ответов, которые она назвала уверенными, верны не меньше 90."
   },
   "goal": {
    "kind": "text_restored",
@@ -586,8 +590,8 @@
      "ru": "Спросили копии"
     },
     "text": {
-     "en": "The program finds similar lines on other tablets, adds a guess from the neighbouring signs, and gives an answer with its chance of being right.",
-     "ru": "Программа находит похожие строки на других табличках, добавляет догадку по соседним знакам и даёт ответ с вероятностью."
+     "en": "The program takes up to 60 similar lines from other tablets and a guess from the neighbouring signs. Trained on the other half of the tablets, it picks one answer and states its chance of being right.",
+     "ru": "Программа берёт до 60 похожих строк с других табличек и догадку по соседним знакам. Обучившись на другой половине табличек, она выбирает один ответ и называет его вероятность."
     },
     "icon": "text"
    },
@@ -597,8 +601,8 @@
      "ru": "Три соперника"
     },
     "text": {
-     "en": "The same guess without copies, the closest copy alone, and simply the commonest sign after this neighbour.",
-     "ru": "Та же догадка без копий, одна ближайшая копия и просто самый частый знак при таком соседе."
+     "en": "The guess from the neighbouring signs alone, the closest copy alone, and simply the commonest sign after this neighbour. The training by itself gains nothing: without copies, on the other half of the tablets, it was no better than the plain guess.",
+     "ru": "Одна догадка по соседним знакам, одна ближайшая копия и просто самый частый знак при таком соседе. Само обучение ничего не даёт: без копий, на другой половине табличек, оно было не лучше простой догадки."
     },
     "icon": "compare"
    },
@@ -608,8 +612,8 @@
      "ru": "Закрыли лазейки"
     },
     "text": {
-     "en": "Known pieces of the same tablet and near-identical records do not count as copies. Signs filled in by editors are never used.",
-     "ru": "Известные куски той же таблички и почти одинаковые записи копиями не считаются. Дописанное издателями не используется нигде."
+     "en": "Known pieces of the same tablet and near-identical records do not count as copies. Signs filled in by editors are never used. With a stricter filter against twin records 6,848 places are still right.",
+     "ru": "Известные куски той же таблички и почти одинаковые записи копиями не считаются. Дописанное издателями не используется нигде. С более строгим отсевом двойников верных мест всё ещё 6 848."
     },
     "icon": "judge"
    }
@@ -654,10 +658,19 @@
     },
     {
      "id": "ctl",
-     "icon": "shuffle",
+     "icon": "list",
      "label": {
       "en": "Commonest sign",
       "ru": "Самый частый знак"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "twin",
+     "icon": "judge",
+     "label": {
+      "en": "Twin records removed",
+      "ru": "Без записей-двойников"
      },
      "role": "control"
     },
@@ -674,8 +687,8 @@
      "id": "res",
      "icon": "count",
      "label": {
-      "en": "32.5 against 25.5",
-      "ru": "32,5 против 25,5"
+      "en": "6,921 against 5,433",
+      "ru": "6 921 против 5 433"
      },
      "role": "result"
     }
@@ -698,6 +711,10 @@
      "ctl"
     ],
     [
+     "in",
+     "twin"
+    ],
+    [
      "ours",
      "cmp"
     ],
@@ -711,6 +728,10 @@
     ],
     [
      "ctl",
+     "cmp"
+    ],
+    [
+     "twin",
      "cmp"
     ],
     [
@@ -738,8 +759,8 @@
    "ru": "«Да» записано до счёта, в личных заметках; «нет» добавлено вместе с карточкой."
   },
   "result": {
-   "en": "Per 100 places copies add 7 correct ones; the interval is narrow, 6.5 to 7.5. The program is sure in 11.2 of 100 places, and then it is right in 95.9 of 100.",
-   "ru": "На 100 мест копии добавляют 7 верных; разброс узкий, от 6,5 до 7,5. Уверена программа в 11,2 места из 100, и тогда права в 95,9 случая из 100."
+   "en": "Of 21,271 places 6,921 came out right with copies and 5,433 without: 7 more per 100, and the interval is narrow, 6.5 to 7.5. The program called 2,388 answers sure, 11.2 per 100, and 2,291 of them are right, 95.9 per 100.",
+   "ru": "Из 21 271 места с копиями верно восстановлено 6 921, без них 5 433: на 7 больше на каждые 100, разброс узкий, от 6,5 до 7,5. Уверенными программа назвала 2 388 ответов, 11,2 на 100, и верны из них 2 291, то есть 95,9 на 100."
   },
   "chart": {
    "metrics": [
@@ -763,9 +784,51 @@
    "ru": "Уверенные ответы можно давать учёному как черновик. В остальных восьми случаях из девяти программе лучше молчать."
   },
   "doubt": {
-   "en": "We hid signs that survive; real losses may be harder, and their length is not always known. Three quarters of the sure answers are phrases found on five or more tablets. After an error in reading the text was corrected, sure answers were right in 95.9, not 96.8.",
-   "ru": "Прятали уцелевшие знаки, а настоящие утраты могут быть труднее, и длина их не всегда известна. Три четверти уверенных ответов — обороты, которые есть на пяти и более табличках. После исправления ошибки в чтении текста верных среди уверенных стало 95,9 вместо 96,8."
+   "en": "We hid signs that survive; real losses may be harder, and the program was told how many signs are missing. Editors may have read worn signs with the copies in hand, and that flatters the match. Three quarters of the sure answers, 1,813 of 2,388, are phrases found on five or more tablets.",
+   "ru": "Прятали уцелевшие знаки, а настоящие утраты могут быть труднее, и программе говорили, сколько знаков пропало. Издатели могли читать стёртые знаки, глядя в копии, и это завышает совпадение. Три четверти уверенных ответов, 1 813 из 2 388, это обороты, которые есть на пяти и более табличках."
   },
-  "lost": null
+  "lost": null,
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "515,938 lines from 29,206 records of 27,573 tablets, in two open collections of texts, eBL and CDLI.",
+     "ru": "515 938 строк из 29 206 записей о 27 573 табличках, в двух открытых собраниях текстов, eBL и CDLI."
+    },
+    "source": "pf-G1b.log:18,20"
+   },
+   "train": {
+    "text": {
+     "en": "21,198 hidden places on the other half of the tablets.",
+     "ru": "21 198 спрятанных мест на другой половине табличек."
+    },
+    "source": "pf-G1b.log:20,32; src/gaps.py (tune)"
+   },
+   "tune": {
+    "text": {
+     "en": "The same places, in five parts divided by tablet. Only one version was made ready for the test.",
+     "ru": "Те же места, пять частей с делением по табличкам. К проверке готовили только один вариант."
+    },
+    "source": "src/fill.py:3,66-69; card.json: plan.variants = 1"
+   },
+   "test": {
+    "text": {
+     "en": "21,271 places on 5,494 tablets. This half was counted three times with the same rule: again with the published code, and again after an error in the texts was corrected.",
+     "ru": "21 271 место на 5 494 табличках. Эту половину считали трижды по одному правилу: ещё раз опубликованным кодом и ещё раз после исправления ошибки в текстах."
+    },
+    "source": "pf-G1b.log:47; HYPOTHESES.md#g1 («Repeated», «Recounted»: 21 108, затем 21 239, затем 21 271 место)"
+   },
+   "counts": {
+    "text": {
+     "en": "Right: 6,921 of 21,271 with copies, 5,433 without, 4,716 by the closest copy alone. Of 2,388 sure answers 2,291 are right; without copies 1,579 would be sure.",
+     "ru": "Верных 6 921 из 21 271 с копиями, 5 433 без них, 4 716 по одной ближайшей копии. Из 2 388 уверенных ответов верны 2 291; без копий уверенных было бы 1 579."
+    },
+    "source": "hypotheses/G1/data.csv; пересчёт audit-work/recount_g1.py"
+   }
+  },
+  "elsewhere": {
+   "60": "src/gaps.py:12 (TOP = 60 похожих строк)",
+   "6848": "hypotheses/G1/data.csv: верные при строгом отсеве двойников (strict, 0.322)",
+   "1813": "hypotheses/G1/data.csv: уверенные ответы с опорой «5 or more»"
+  }
  }
 }

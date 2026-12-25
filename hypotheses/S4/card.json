@@ -197,32 +197,36 @@
   }
  ],
  "page": {
+  "title": {
+   "en": "On rough 3D models, do pieces of one tablet fit better than copies?",
+   "ru": "Сходятся ли куски одной таблички на грубых 3D-моделях лучше копий?"
+  },
   "answer": {
-   "en": "Not proven: rough 3D models did not settle a single pair, and whether they hold even a faint signal is unknown.",
-   "ru": "Не доказано: грубые 3D-модели не решили ни одной пары, и есть ли в них хоть слабый сигнал, неизвестно."
+   "en": "On rough 3D models a join (pieces of one tablet) fitted better than a copy (a piece of another tablet with the same composition) in 676 comparisons of 1,287, almost as in guessing. Of 13 single pairs the models settled none.",
+   "ru": "На грубых 3D-моделях стык (куски одной таблички) сошёлся лучше копии (куска другой таблички с тем же сочинением) в 676 сравнениях из 1 287, почти как при угадывании. Из 13 отдельных пар модели не решили ни одной."
   },
   "why": {
    "en": "When two pieces look promising, one wants to put them together. The pieces lie in museums, but a rough 3D model can be made from photos of any piece. Could such a model decide?",
    "ru": "Когда два куска кажутся подходящими, хочется их сложить. Сами куски в музеях, но грубую 3D-модель можно сделать по фото любого. Вдруг её хватит для ответа?"
   },
   "claim": {
-   "en": "On rough 3D models, a join (pieces of one tablet) fits together better than a copy (a piece of another tablet with the same composition).",
-   "ru": "На грубых 3D-моделях стык (куски одной таблички) сходится лучше, чем копия (кусок другой таблички с тем же сочинением)."
+   "en": "On rough 3D models, each made from one photo of the face, the edges of a join close up more tightly than the edges of a copy.",
+   "ru": "На грубых 3D-моделях, сделанных по одному фото лица, края стыка сходятся плотнее, чем края копии."
   },
   "goal": {
    "kind": "join_vs_copy",
    "direction": "up",
    "label": {
-    "en": "how often out of 100 a join is ranked above a copy",
-    "ru": "сколько раз из 100 стык оказывается выше копии"
+    "en": "how many comparisons of 100 rank a join above a copy",
+    "ru": "в скольких сравнениях из 100 стык стоит выше копии"
    },
    "before": null,
    "after": {
     "value": 0.53,
     "metric": "score",
     "say": {
-     "en": "53, almost a coin toss",
-     "ru": "53, почти монетка"
+     "en": "53, almost guessing",
+     "ru": "53, почти угадывание"
     }
    },
    "target": {
@@ -241,8 +245,8 @@
      "ru": "Взяли известные пары"
     },
     "text": {
-     "en": "Photos of real pieces: 33 touching joins and 39 copies.",
-     "ru": "Фото настоящих кусков: 33 касающихся стыка и 39 копий."
+     "en": "Photos of real pieces: 33 joins whose pieces touch and 39 copies. A rule named the copies; nobody looked at them.",
+     "ru": "Фото настоящих кусков: 33 стыка, где куски касаются, и 39 копий. Копии назначило правило, глазами их не смотрели."
     },
     "icon": "photo"
    },
@@ -252,8 +256,8 @@
      "ru": "Сделали грубые модели"
     },
     "text": {
-     "en": "A neural network guessed the depth of each face from its photo.",
-     "ru": "Нейросеть угадала глубину лицевой стороны каждого куска по фото."
+     "en": "A ready-made neural network guessed the depth of the face from one photo. It shows where the written surface ends; the break itself was not compared.",
+     "ru": "Готовая нейросеть угадала глубину лицевой стороны по одному фото. По ней нашли, где кончается исписанная поверхность; сам излом не сличали."
     },
     "icon": "scan3d"
    },
@@ -263,8 +267,19 @@
      "ru": "Сдвинули куски"
     },
     "text": {
-     "en": "The program tried possible positions and measured the gap between the edges of the faces.",
-     "ru": "Программа перебрала возможные положения и измерила просвет между краями лиц."
+     "en": "The program matched the lines, moved the pieces until they touched, tried all four sides and kept the best position.",
+     "ru": "Программа совместила строки, сдвинула куски до касания, перебрала четыре стороны и взяла лучшее положение."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Measured the gap",
+     "ru": "Измерили просвет"
+    },
+    "text": {
+     "en": "The average gap between the edges was divided by the usual gap of random pairs with an edge of the same length.",
+     "ru": "Средний просвет между краями поделили на обычный просвет случайных пар при такой же длине края."
     },
     "icon": "measure"
    },
@@ -274,8 +289,8 @@
      "ru": "Стыки против копий"
     },
     "text": {
-     "en": "We compared the gaps. The interval comes from redrawing tablets at random. There was no separate test on tablets set aside.",
-     "ru": "Сравнили просветы. Интервал получили, перевыбирая таблички наугад. Отдельной проверки на отложенных табличках не было."
+     "en": "Each join was compared with each copy. Besides, 13 single pairs were judged one by one, with hints: which edges are intact and what the text says about the place.",
+     "ru": "Каждый стык сравнили с каждой копией. Ещё 13 отдельных пар разобрали поштучно, с подсказками: какие края целые и что говорит о месте текст."
     },
     "icon": "compare"
    }
@@ -319,20 +334,11 @@
      "role": "action"
     },
     {
-     "id": "ctl",
-     "icon": "shuffle",
-     "label": {
-      "en": "Tablets redrawn at random",
-      "ru": "Перевыбор табличек"
-     },
-     "role": "control"
-    },
-    {
      "id": "res",
      "icon": "judge",
      "label": {
-      "en": "No pair settled",
-      "ru": "Ни одна не решена"
+      "en": "Joins hardly beat copies",
+      "ru": "Стыки почти как копии"
      },
      "role": "result"
     }
@@ -353,10 +359,6 @@
     [
      "our",
      "res"
-    ],
-    [
-     "res",
-     "ctl"
     ]
    ]
   },
@@ -367,11 +369,11 @@
    }
   },
   "yes_if": {
-   "en": "The whole interval lies above 50 out of 100.",
+   "en": "The whole interval lies above 50 of 100.",
    "ru": "Весь интервал лежит выше 50 из 100."
   },
   "no_if": {
-   "en": "The upper end of the interval is below 60 out of 100.",
+   "en": "The upper end of the interval is below 60 of 100.",
    "ru": "Верхний край интервала ниже 60 из 100."
   },
   "rule_timing": {
@@ -379,8 +381,8 @@
    "ru": "Приведено к этому виду позже, когда результат уже знали."
   },
   "result": {
-   "en": "A join was ranked above a copy 53 times out of 100; 50 is a coin toss. The interval runs from 38 to 69: a weak signal is possible, but even the best end is below the 80 needed.",
-   "ru": "Стык оказывался выше копии 53 раза из 100; 50 — монетка. Интервал от 38 до 69: слабый сигнал возможен, но даже лучший край ниже нужных 80."
+   "en": "A join fitted better than a copy in 676 comparisons of 1,287: 53 of 100, where 50 is guessing. The interval runs from 38 to 69: a weak signal is possible, but even the best end is below the 80 needed to trust the answer. All 13 single pairs ended with “does not decide”.",
+   "ru": "Стык сошёлся лучше копии в 676 сравнениях из 1 287: 53 из 100, где 50 — угадывание. Интервал от 38 до 69: слабый сигнал возможен, но даже лучший край ниже 80, которые нужны, чтобы верить ответу. По всем 13 отдельным парам итог «не решает»."
   },
   "chart": {
    "metrics": [
@@ -391,22 +393,63 @@
     "ru": "шанс поставить стык выше копии"
    },
    "zero": {
-    "en": "0.5 is guessing",
-    "ru": "0,5 — угадывание"
+    "en": "50 of 100 is guessing",
+    "ru": "50 из 100 — угадывание"
    },
-   "threshold": 0.8
+   "threshold": 0.6
   },
   "meaning": {
    "en": "Such models are good for showing pieces and for a rough check that they do not collide. They cannot decide whether a pair is a join.",
    "ru": "Такие модели годятся, чтобы показать куски и грубо проверить, не сталкиваются ли они. Решать по ним, стык ли это, нельзя."
   },
   "doubt": {
-   "en": "The models are off by 0.49 mm on the face and 0.89 mm on the break. Photo scale was partly wrong and was not recounted. On 25 December 2026 the verdict changed from “does not work” to “not proven”. The copies were named by a rule, nobody checked them by eye.",
-   "ru": "Модели ошибаются на 0,49 мм на лице и на 0,89 мм на изломе. Масштаб части фото был ошибочным, пересчёта не было. 25 декабря 2026 вывод сменили с «не работает» на «не доказано». Копии назначило правило, глазами их не проверяли."
+   "en": "The table of scores exists but is not published, so an outsider cannot recount the number. How accurate such models are was measured not here but on 42 precise scans with drawn views: off by 0.64 mm on the face from one view; from six views by 0.49 mm on the face and 0.89 mm on the break. On 25 December 2026 the verdict changed from “does not work” to “not proven”.",
+   "ru": "Таблица оценок есть, но не выложена: со стороны число не пересчитать. Насколько точны такие модели, мерили не здесь, а на 42 точных сканах с нарисованными видами: по одному виду ошибка 0,64 мм на лице, по шести видам 0,49 мм на лице и 0,89 мм на изломе. 25 декабря 2026 вывод сменили с «не работает» на «не доказано»."
   },
   "lost": {
-   "en": "The scores of single pairs were not kept, so the number cannot be recounted; the code is not published.",
-   "ru": "Оценки отдельных пар не сохранились, поэтому число не пересчитать; код не выложен."
+   "en": "The code is not published.",
+   "ru": "Код не выложен."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "Not a search: known pairs, 59 touching joins and 83 copies with photos; 33 and 39 have at least 4 readable lines on both pieces",
+     "ru": "Не поиск, а известные пары: 59 касающихся стыков и 83 копии с фото; не меньше 4 читаемых строк на обоих кусках у 33 и 39"
+    },
+    "source": "tablet-joins data/dossier/shape-cache/pool.pkl (списки пар); src/dossier/shape/pool.py:19, run.py:42"
+   },
+   "train": {
+    "text": {
+     "en": "Not trained: the depth network is ready-made",
+     "ru": "Не обучали: нейросеть глубины готовая"
+    },
+    "source": "tablet-joins src/dossier/shape/pool.py:20; src/shape/recon.py:37–42"
+   },
+   "tune": {
+    "text": {
+     "en": "Not recorded",
+     "ru": "Не записано"
+    },
+    "source": "card.json S4: plan.variants = null"
+   },
+   "test": {
+    "text": {
+     "en": "33 joins and 39 copies; the half set aside was not opened",
+     "ru": "33 стыка и 39 копий; отложенную половину не открывали"
+    },
+    "source": "tablet-joins src/dossier/shape/pool.py:1–9; data/dossier/shape-cache/res.pkl"
+   },
+   "counts": {
+    "text": {
+     "en": "The join fits better than a copy in 676 comparisons of 1,287 (33 × 39)",
+     "ru": "Стык сошёлся лучше копии в 676 сравнениях из 1 287 (33 × 39)"
+    },
+    "source": "пересчёт из tablet-joins data/dossier/shape-cache/res.pkl; таблицы data.csv у S4 нет"
+   }
+  },
+  "elsewhere": {
+   "0.64": "tablet-joins data/dossier/shape-hs.json, single.med = 0,643 (84 лица)",
+   "42": "tablet-joins src/dossier/shape/hs.py:1 (42 скана)"
   }
  }
 }

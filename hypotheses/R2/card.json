@@ -250,17 +250,21 @@
   "type": "forest"
  },
  "page": {
+  "title": {
+   "en": "Does retraining on machine readings of photos improve the search?",
+   "ru": "Лучше ли ищет программа, переученная на машинных чтениях фото?"
+  },
   "answer": {
-   "en": "No benefit shown: a search trained on faulty readings found almost as many neighbours as the old one.",
-   "ru": "Пользы не показано: поиск, обученный на чтениях с ошибками, нашёл почти столько же соседей, сколько прежний."
+   "en": "Hardly better: the retrained program found the neighbour in 63 of 282 searches, the old one in 57, and such a difference can be chance.",
+   "ru": "Почти не лучше: переученная программа нашла соседа в 63 поисках из 282, прежняя — в 57, и такая разница бывает случайной."
   },
   "why": {
    "en": "The search program learned from scholars' clean texts. Many fragments have only a machine reading of the photo, full of errors. Perhaps it should learn from such readings.",
    "ru": "Программа поиска училась на чистых текстах учёных. У многих обломков есть только машинное чтение фото, полное ошибок. Возможно, на таких чтениях её и надо учить."
   },
   "claim": {
-   "en": "A search trained on machine readings puts the neighbour in the first ten answers more often than one trained on clean texts. A neighbour is another piece of the same tablet; such a pair is called a join.",
-   "ru": "Поиск, обученный на машинных чтениях, чаще ставит соседа в первую десятку ответов, чем обученный на чистых текстах. Сосед — другой кусок той же таблички; такая пара называется стыком."
+   "en": "A search retrained on machine readings of photos puts the neighbour in the first ten answers more often than the old one, trained only on scholars' texts. In most of the test the new search also used a table of typical reading errors, so the two differ in more than their training. A neighbour is another piece of the same tablet; such a pair is called a join.",
+   "ru": "Поиск, переученный на машинных чтениях фото, чаще ставит соседа в первую десятку ответов, чем прежний, обученный только на текстах учёных. В большей части проверки новый поиск ещё и пользовался таблицей типичных ошибок чтения: отличие не только в обучении. Сосед — другой кусок той же таблички; такая пара называется стыком."
   },
   "goal": {
    "kind": "found_in_ten",
@@ -273,24 +277,24 @@
     "value": 0.202,
     "metric": null,
     "say": {
-     "en": "20.2 of 100 with the old model",
-     "ru": "20,2 из 100 у прежней модели"
+     "en": "57 of 282 (20.2 of 100) with the old program",
+     "ru": "57 из 282 (20,2 из 100) у прежней программы"
     }
    },
    "after": {
     "value": 0.223,
     "metric": "retrained",
     "say": {
-     "en": "22.3 of 100 with the new one",
-     "ru": "22,3 из 100 у новой"
+     "en": "63 of 282 (22.3 of 100) with the new one",
+     "ru": "63 из 282 (22,3 из 100) у новой"
     }
    },
    "target": {
     "value": 0.293,
     "metric": null,
     "say": {
-     "en": "at least 29.3 of 100",
-     "ru": "не меньше 29,3 из 100"
+     "en": "at least 29.3 of 100, that is 83 of 282",
+     "ru": "не меньше 29,3 из 100, то есть 83 из 282"
     }
    }
   },
@@ -301,8 +305,8 @@
      "ru": "Взяли известные пары"
     },
     "text": {
-     "en": "282 pieces from 245 tablets with a known neighbour and a machine reading from the eBL site, an open cuneiform database.",
-     "ru": "282 куска с 245 табличек: сосед известен, есть чтение фото с сайта eBL, открытой базы клинописи."
+     "en": "The same 282 pieces from 245 tablets as in R1: the neighbour is known, and the eBL site, an open cuneiform database, has a reading of the photo.",
+     "ru": "Те же 282 куска с 245 табличек, что в R1: сосед известен, есть чтение фото с сайта eBL, открытой базы клинописи."
     },
     "icon": "pieces"
    },
@@ -312,41 +316,41 @@
      "ru": "Обучили заново"
     },
     "text": {
-     "en": "Four ways were tried, for example readings alone and together with texts. Each piece was tested by a model that had not seen its tablet.",
-     "ru": "Попробовали четыре способа, например чтения отдельно и вместе с текстами. Каждый кусок проверяла модель, не видевшая его таблички."
+     "en": "Four variants: readings only; readings and texts; the same plus a table of typical reading errors; the same plus a mark for how good the reading looks.",
+     "ru": "Четыре варианта: только чтения; чтения и тексты; то же плюс таблица типичных ошибок чтения; то же плюс оценка качества чтения."
     },
     "icon": "train"
    },
    {
     "title": {
-     "en": "Compared two models",
-     "ru": "Сравнили две модели"
+     "en": "Chose without peeking",
+     "ru": "Выбрали, не подглядывая"
     },
     "text": {
-     "en": "The old and the new model searched from the same readings.",
-     "ru": "Прежняя и новая искали соседей по одним и тем же чтениям."
-    },
-    "icon": "compare"
-   },
-   {
-    "title": {
-     "en": "Removed hints",
-     "ru": "Убрали подсказки"
-    },
-    "text": {
-     "en": "We counted separately the 219 searches whose reading shares no sign triple with the neighbour's text, because some pieces were photographed already glued to it.",
-     "ru": "Кусок бывает снят уже склеенным с соседом. Отдельно посчитали 219 поисков, где в чтении нет ни тройки знаков из его текста."
+     "en": "The pieces were split into five parts. For each part the variant was chosen on the other four. In 184 searches of 282 a variant with the error table won.",
+     "ru": "Куски разделили на пять частей. Для каждой вариант выбирали по остальным четырём. В 184 поисках из 282 победил вариант с таблицей ошибок."
     },
     "icon": "lock"
    },
    {
     "title": {
-     "en": "Gave a wrong reading",
-     "ru": "Дали чужое чтение"
+     "en": "Compared two programs",
+     "ru": "Сравнили две программы"
     },
     "text": {
-     "en": "With another tablet's reading the program was confident as often as with the right one: 14 and 10 cases of 282.",
-     "ru": "С чтением чужой таблички программа бывала уверена не реже, чем с верным: 14 и 10 случаев из 282."
+     "en": "The old and the new program looked for neighbours among 23,288 pieces from the same readings.",
+     "ru": "Прежняя и новая программы искали соседей среди 23 288 кусков по одним и тем же чтениям."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Ruled out other causes",
+     "ru": "Исключили другие причины"
+    },
+    "text": {
+     "en": "The 219 searches whose reading has no sign triple of the neighbour were counted separately: a piece may have been photographed already glued to it. With other tablets' readings the neighbour was found 2 times in 282.",
+     "ru": "Отдельно посчитали 219 поисков, где в чтении нет ни тройки знаков соседа: кусок могли снять уже склеенным с ним. По чтениям чужих табличек сосед нашёлся 2 раза из 282."
     },
     "icon": "shuffle"
    }
@@ -366,8 +370,8 @@
      "id": "new",
      "icon": "train",
      "label": {
-      "en": "Trained on readings",
-      "ru": "Обучение на чтениях"
+      "en": "Retrained program",
+      "ru": "Переученная программа"
      },
      "role": "action"
     },
@@ -375,8 +379,8 @@
      "id": "old",
      "icon": "text",
      "label": {
-      "en": "Trained on texts",
-      "ru": "Обучение на текстах"
+      "en": "Old program",
+      "ru": "Прежняя программа"
      },
      "role": "baseline"
     },
@@ -393,8 +397,8 @@
      "id": "f",
      "icon": "lock",
      "label": {
-      "en": "Hints removed",
-      "ru": "Отсев подсказок"
+      "en": "219 without hints",
+      "ru": "219 без подсказок"
      },
      "role": "control"
     },
@@ -454,25 +458,25 @@
   },
   "scene": {
    "idea": {
-    "en": "Two pupils search with a blotted text: one learned from clean pages, the other from equally blotted ones.",
-    "ru": "Два ученика ищут соседа по тексту с кляксами: один учился на чистых страницах, другой на таких же испорченных."
+    "en": "Two pupils search with a blotted text: one learned from clean pages, the other from equally blotted ones and mostly with a list of common slips.",
+    "ru": "Два ученика ищут соседа по тексту с кляксами: один учился на чистых страницах, другой — на таких же испорченных и чаще всего со списком частых ошибок."
    }
   },
   "yes_if": {
-   "en": "Both hold: the lower end of the interval for the gain is above zero, and the new model finds at least 29.3 neighbours per 100 searches (half the result with text).",
-   "ru": "Выполнены оба условия: нижний край интервала прироста выше нуля, и новая модель находит не меньше 29,3 соседа на 100 поисков (половина результата по тексту)."
+   "en": "Both hold: the lower end of the interval for the gain is above zero, and the new program finds at least 29.3 neighbours per 100 searches (half the result with scholars' text).",
+   "ru": "Выполнены оба условия: нижний край интервала прибавки выше нуля, и новая программа находит не меньше 29,3 соседа на 100 поисков (половина результата по тексту учёных)."
   },
   "no_if": {
    "en": "The lower end of the interval for the gain is not above zero.",
-   "ru": "Нижний край интервала прироста не выше нуля."
+   "ru": "Нижний край интервала прибавки не выше нуля."
   },
   "rule_timing": {
    "en": "Written before counting, but in private notes, so nobody outside can check it.",
    "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить."
   },
   "result": {
-   "en": "Per 100 searches there were 2.1 more hits. The likely range is −1.1 to +5.4, so there may be no gain at all. Without hints it is +2.3. Neither condition was met.",
-   "ru": "На 100 поисков прибавилось 2,1 удачных. Вероятный интервал — от −1,1 до +5,4: прироста могло и не быть. Без подсказок +2,3. Оба условия не выполнены."
+   "en": "63 hits instead of 57 in 282 searches: 13 gained, 7 lost. That is +2.1 per 100 searches, with a likely range of −1.1 to +5.4, so there may be no gain at all. Without hints 37 instead of 32 in 219 searches, +2.3. Neither condition for a \"yes\" was met.",
+   "ru": "63 удачи вместо 57 на 282 поиска: 13 новых, 7 потеряно. На 100 поисков это +2,1, вероятный интервал — от −1,1 до +5,4: прибавки могло и не быть. Без подсказок 37 вместо 32 на 219 поисков, +2,3. Ни одно из условий для «да» не выполнено."
   },
   "chart": {
    "metrics": [
@@ -480,26 +484,63 @@
     "gain_strict"
    ],
    "axis": {
-    "en": "Extra hits per 100 searches (0.1 = 10)",
-    "ru": "Прирост удач на 100 поисков (0,1 = 10)"
+    "en": "Extra hits per 100 searches (282 in all, 219 without hints)",
+    "ru": "Прибавка удач на 100 поисков (всего 282, без подсказок 219)"
    },
    "zero": {
-    "en": "0 means the new model is no better than the old one",
-    "ru": "0 — новая модель не лучше прежней"
+    "en": "0 means the new program is no better than the old one",
+    "ru": "0 — новая программа не лучше прежней"
    },
    "threshold": 0
   },
   "meaning": {
-   "en": "Retraining does not replace a more accurate reading.",
-   "ru": "Переучивание не заменяет более точного чтения."
+   "en": "Retraining did not bring what was needed: 63 hits of 282, not 83. What the readings gave and what the error table gave, this test does not separate. The program's confidence is no guide either: it was sure in 14 cases of 282 with a wrong reading and in 10 with the right one.",
+   "ru": "Нужного переучивание не дало: 63 удачи из 282, а не 83. Что дали чтения, а что таблица ошибок, эта проверка не разделяет. Верить уверенности программы тоже нельзя: она была уверена в 14 случаях из 282 с чужим чтением и в 10 со своим."
   },
   "doubt": {
-   "en": "By the rule the answer is \"no\", but a gain of up to 5.4 per 100 is not ruled out. The numbers predate a fix in how two-language lines are parsed.",
-   "ru": "По правилу ответ «нет», но прирост до 5,4 на 100 не исключён. Числа посчитаны до исправления ошибки в разборе двуязычных строк."
+   "en": "The rule says \"no\" because the lower end is not above zero. But a gain of up to 5.4 per 100 is not ruled out, so \"not proven\" would be more exact. Three of the four variants on their own came out above zero, but choosing one after counting is not allowed.",
+   "ru": "Правило говорит «нет», потому что нижний край не выше нуля. Но прибавка до 5,4 на 100 не исключена, и точнее было бы «не доказано». Три варианта из четырёх поодиночке дали прибавку выше нуля, но выбирать после счёта нельзя."
   },
   "lost": {
    "en": "The code is not published; the versions of the photos and readings were not recorded.",
    "ru": "Код не выложен; версии фото и чтений не записаны."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "23,288 pieces, by their texts. For each search a quick count picks 1,094–1,771 of them for detailed comparison; a neighbour left out is a miss.",
+     "ru": "23 288 кусков, по их текстам. На каждый поиск быстрый счёт отбирает из них 1 094–1 771 для подробного сравнения; сосед вне отбора — промах."
+    },
+    "source": "рабочие заметки, не опубликованы: src/rank5/plan6.md:4; число кандидатов посчитано по data/rank5/ocr-feat-*.pkl"
+   },
+   "train": {
+    "text": {
+     "en": "Old program: scholars' texts, 574–624 searches from 223–234 tablets. New one: photo readings for 218–235 searches from 190–203 tablets, in four parts of five together with the same texts. Never the tested tablet.",
+     "ru": "Прежняя программа: тексты учёных, 574–624 поиска с 223–234 табличек. Новая: чтения фото для 218–235 поисков со 190–203 табличек, в четырёх частях из пяти вместе с теми же текстами. Проверяемой таблички там нет."
+    },
+    "source": "рабочие заметки, не опубликованы: data/rank5/feat-v2.pkl, data/rank5/ocr-q.json, data/rank5/ocr-train-report.txt:2-6"
+   },
+   "tune": {
+    "text": {
+     "en": "1 variant of 4 for each fifth of these same 282 searches, chosen on the other four fifths. With the error table for 184 searches, without it for 98.",
+     "ru": "1 вариант из 4 для каждой пятой части тех же 282 поисков, выбран по остальным четырём. Для 184 поисков с таблицей ошибок, для 98 — без неё."
+    },
+    "source": "рабочие заметки, не опубликованы: src/rank5/plan6.md, раздел «Дополнение: обучение на самом OCR»; data/rank5/ocr-train-report.txt:2-6"
+   },
+   "test": {
+    "text": {
+     "en": "282 searches from 245 tablets; without hints 219 from 192. The same as in R1, so the old program's result on them was already known.",
+     "ru": "282 поиска с 245 табличек; без подсказок 219 со 192. Те же, что в R1: результат прежней программы на них уже знали."
+    },
+    "source": "hypotheses/R2/data.csv; рабочие заметки, не опубликованы: src/rank5/plan6.md, то же дополнение"
+   },
+   "counts": {
+    "text": {
+     "en": "All 282: new program 63, old one 57 (13 gained, 7 lost); 83 were needed. Without hints, 219 searches: 37 and 32. With other tablets' readings: 2 of 282.",
+     "ru": "Все 282: новая программа 63, прежняя 57 (13 новых, 7 потеряно); нужно было 83. Без подсказок, 219 поисков: 37 и 32. По чужим чтениям: 2 из 282."
+    },
+    "source": "пересчёт hypotheses/R2/data.csv; новая программа с чужими чтениями — рабочие заметки, не опубликованы: data/rank5/ocr-train.pkl"
+   }
   }
  }
 }

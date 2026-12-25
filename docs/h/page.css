@@ -98,7 +98,6 @@ svg .rv{font-weight:700;font-size:15px}svg .ax{font-size:13px;fill:var(--muted)}
   .wide{display:none}.tall{display:block}.pans,.yn{grid-template-columns:1fr}
   .goal dl div{flex-basis:100%;padding:0!important;border:0!important}
   .sizes div{grid-template-columns:1fr}
-  .hist text{font-size:24px}
   header{gap:12px}.seg button{padding:10px 9px}
 }
 @media print{header,.pn{display:none}}

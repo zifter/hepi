@@ -241,8 +241,8 @@
   },
   "before": {
    "label": {
-    "en": "The same with the search from T13",
-    "ru": "То же с поиском из T13"
+    "en": "The same, earlier search",
+    "ru": "То же, прежний поиск"
    },
    "value": 0.661,
    "low": 0.637,
@@ -256,8 +256,8 @@
   },
   "gain": {
    "label": {
-    "en": "Gain over the search from T13",
-    "ru": "Прирост к поиску из T13"
+    "en": "Gain over the earlier search",
+    "ru": "Прирост к прежнему поиску"
    },
    "value": 0.057,
    "low": 0.041,
@@ -446,17 +446,21 @@
   }
  ],
  "page": {
+  "title": {
+   "en": "Can a program tell a join from another tablet of the same work?",
+   "ru": "Отличит ли программа стык от другой таблички того же сочинения?"
+  },
   "answer": {
-   "en": "No: training helps a little, but falls short of a usable level.",
-   "ru": "Нет: обучение немного помогает, но до пригодного уровня не дотягивает."
+   "en": "Training helped, but not up to the 80 we need: the join stands above its rival 71.8 times out of 100, against 66.1 with the earlier search (1,192 pieces).",
+   "ru": "Обучение помогло, но не до нужных 80: стык стоит выше соперника 71,8 раза из 100 против 66,1 у прежнего поиска (1192 куска)."
   },
   "why": {
    "en": "A join is two pieces of one tablet. The same work was written on many tablets, and search confuses their pieces with the one we need. We wanted a program trained on exactly this distinction.",
    "ru": "Стык — это два куска одной таблички. Одно сочинение записывали на многих табличках, и поиск путает их куски с нужным. Хотели обучить программу именно этому различию."
   },
   "claim": {
-   "en": "A program trained on this question puts the join above pieces of other tablets with the same work at least 80 times out of 100.",
-   "ru": "Программа, обученная этому вопросу, ставит стык выше кусков других табличек с тем же сочинением не меньше 80 раз из 100."
+   "en": "The best of eight versions of a program taught exactly this distinction puts the join above a piece of another tablet with the same work at least 80 times out of 100.",
+   "ru": "Лучший из восьми вариантов программы, которую учили именно этому различию, ставит стык выше куска другой таблички с тем же сочинением не меньше 80 раз из 100."
   },
   "goal": {
    "kind": "join_vs_copy",
@@ -477,16 +481,16 @@
     "value": 0.718,
     "metric": "best",
     "say": {
-     "en": "71.8 after training",
-     "ru": "71,8 после обучения"
+     "en": "71.8, best of eight versions",
+     "ru": "71,8, лучший из восьми вариантов"
     }
    },
    "target": {
     "value": 0.8,
     "metric": null,
     "say": {
-     "en": "80",
-     "ru": "80"
+     "en": "at least 80",
+     "ru": "не меньше 80"
     }
    }
   },
@@ -497,19 +501,19 @@
      "ru": "Хеттские таблички"
     },
     "text": {
-     "en": "We took 1,192 pieces from 435 joined tablets, 217 works in all. The rivals were all pieces of other tablets with the same work.",
-     "ru": "Взяли 1192 куска 435 склеенных табличек, всего 217 сочинений. Соперники — все куски других табличек с тем же сочинением."
+     "en": "We took 1,192 pieces from 435 joined tablets, 217 works in all. The rivals were all pieces of other tablets with the same work, usually about 38 for each piece.",
+     "ru": "Взяли 1192 куска 435 склеенных табличек, всего 217 сочинений. Соперники — все куски других табличек с тем же сочинением, обычно около 38 на кусок."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Eight variants",
+     "en": "Eight versions",
      "ru": "Восемь вариантов"
     },
     "text": {
-     "en": "We tried one rule without training and seven trained variants with clues from text, place in the work, lines, spelling and size. We never trained and tested on the same work.",
-     "ru": "Испытали одно правило без обучения и семь обученных вариантов: по тексту, месту в сочинении, строкам, написанию, размеру. Учили и проверяли всегда на разных сочинениях."
+     "en": "One was a rule without training, seven were trained. The best adds five groups of clues to the score of the earlier search: likeness of the texts, place in the work, lines and edges, spelling, size. It was never trained and tested on the same work.",
+     "ru": "Один — правило без обучения, семь обучали. Лучший добавляет к оценке прежнего поиска пять групп подсказок: сходство текстов, место в сочинении, строки и края, написание, размер. Учили и проверяли всегда на разных сочинениях."
     },
     "icon": "train"
    },
@@ -519,8 +523,8 @@
      "ru": "Прежний поиск"
     },
     "text": {
-     "en": "We compared the best variant with the search that had not been trained on this question.",
-     "ru": "Лучший вариант сравнили с поиском, который этому вопросу не учили."
+     "en": "The earlier search had learned to find joins among Babylonian tablets and was never asked this question. So the gain mixes new clues, Hittite examples and the new question.",
+     "ru": "Прежний поиск учили находить стыки среди вавилонских табличек, а этого вопроса ему не задавали. Поэтому прибавка смешивает новые подсказки, хеттские примеры и сам вопрос."
     },
     "icon": "compare"
    },
@@ -530,8 +534,8 @@
      "ru": "Исключить уловки"
     },
     "text": {
-     "en": "We trained on shuffled answers and, separately, kept only rivals of the same size or from glued tablets.",
-     "ru": "Обучили на перемешанных ответах. Отдельно оставили соперников того же размера или из склеенных табличек."
+     "en": "We trained the five groups of clues on shuffled answers and, separately, kept only rivals of the same size or from glued tablets.",
+     "ru": "Обучили пять групп подсказок на перемешанных ответах. Отдельно оставили соперников того же размера или из склеенных табличек."
     },
     "icon": "shuffle"
    }
@@ -560,8 +564,8 @@
      "id": "c",
      "icon": "train",
      "label": {
-      "en": "Eight variants",
-      "ru": "Восемь вариантов"
+      "en": "Best of eight versions",
+      "ru": "Лучший из восьми"
      },
      "role": "action"
     },
@@ -647,12 +651,12 @@
    "ru": "Даже верхняя граница ниже 80."
   },
   "rule_timing": {
-   "en": "We wrote 80 down before counting, but in private notes that nobody outside can check. There it was meant for a final test on tablets set aside.",
-   "ru": "80 записали до счёта, но в личных заметках, постороннему их не проверить. Там порог относился к итоговой проверке на отложенных табличках."
+   "en": "We wrote 80 down before counting, but in private notes that nobody outside can check. There it was meant for a final test on tablets set aside. The gain was large enough to go on to that test, but it was not run, because 80 was too far away. The “no” condition was added after the count.",
+   "ru": "80 записали до счёта, но в личных заметках, постороннему их не проверить. Там порог относился к итоговой проверке на отложенных табличках. Прибавки для неё хватало, но её не провели: до 80 слишком далеко. Условие «нет» добавили после счёта."
   },
   "result": {
-   "en": "The join wins 71.8 comparisons of 100 (margin 69.5 to 74.0). That is 5.7 more than before, and the gain is no accident: shuffled answers give 51.1. But 80 is out of reach.",
-   "ru": "Стык выигрывает 71,8 сравнения из 100 (погрешность 69,5–74,0). Это на 5,7 больше прежнего, и прибавка не случайна: перемешанные ответы дают 51,1. Но до 80 далеко."
+   "en": "The join wins 71.8 comparisons of 100 (margin 69.5 to 74.0; 1,192 pieces, every one of the 435 tablets counts equally), 5.7 more than with the earlier search. The gain is no accident: trained on shuffled answers, the program gives only 51.1. But 80 is out of reach.",
+   "ru": "Стык выигрывает 71,8 сравнения из 100 (погрешность 69,5–74,0; 1192 куска, каждая из 435 табличек весит одинаково), на 5,7 больше, чем у прежнего поиска. Прибавка не случайна: программа, обученная на перемешанных ответах, даёт только 51,1. Но до 80 далеко."
   },
   "chart": {
    "metrics": [
@@ -662,23 +666,64 @@
     "shuffled"
    ],
    "axis": {
-    "en": "share of comparisons the join wins",
-    "ru": "доля сравнений, выигранных стыком"
+    "en": "how many comparisons of 100 the join wins",
+    "ru": "сколько сравнений из 100 выигрывает стык"
    },
    "zero": {
-    "en": "0.5 is a coin toss",
-    "ru": "0,5 — монетка"
+    "en": "guessing gives 50 of 100",
+    "ru": "угадывание — это 50 из 100"
    },
    "threshold": 0.8
   },
   "meaning": {
-   "en": "Text alone hardly settles it: only about 5% of rivals repeat the text of our piece, the rest hold other places of the work. We need a clue from outside the text.",
-   "ru": "Одного текста мало: текст нашего куска повторяют лишь около 5% соперников, у остальных другие места сочинения. Нужна подсказка не из текста."
+   "en": "Text alone is not enough: only about 5% of rivals repeat the text of our piece, the rest hold other places of the work. With likeness of the texts alone the trained program gives 68.6, with lines and edges added 70.8. We need a clue from outside the text.",
+   "ru": "Одного текста мало: текст нашего куска повторяют лишь около 5% соперников, у остальных другие места сочинения. На одном сходстве текстов обученная программа даёт 68,6, со строками и краями 70,8. Нужна подсказка не из текста."
   },
   "doubt": {
-   "en": "The best of eight was chosen on these same tablets, so 71.8 may be too high. We did not run the final test on the tablets set aside.",
-   "ru": "Лучший из восьми выбран на этих же табличках, так что 71,8 может быть завышено. Итоговую проверку на отложенных табличках не проводили."
+   "en": "The best of eight was chosen on these same tablets, so 71.8 may be too high. The program was not tried on the tablets set aside.",
+   "ru": "Лучший из восьми выбран на этих же табличках, так что 71,8 может быть завышено. На отложенных табличках программу не испытывали."
   },
-  "lost": null
+  "lost": null,
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "1,192 pieces of 435 joined Hittite tablets, 217 works. Usually 38 rivals for a piece (half of the pieces have fewer), 205,528 comparisons in all.",
+     "ru": "1192 куска 435 склеенных хеттских табличек, 217 сочинений. Обычно 38 соперников на кусок (у половины кусков меньше), всего 205 528 сравнений."
+    },
+    "source": "hypotheses/K6/data.csv; src/hit_pairs.py (медиана и сумма числа соперников)"
+   },
+   "train": {
+    "text": {
+     "en": "Each time about four fifths of these 435 tablets; a work never falls into two parts. The earlier search learned from 324 searches on 134 Babylonian tablets.",
+     "ru": "Каждый раз около четырёх пятых этих 435 табличек; сочинение никогда не делится. Прежний поиск учился на 324 поисках по 134 вавилонским табличкам."
+    },
+    "source": "src/hit_pairs.py, fold_scores(); src/hit_strong.py babylonian"
+   },
+   "tune": {
+    "text": {
+     "en": "The best of eight versions was chosen on the same 435 tablets.",
+     "ru": "Лучший из восьми вариантов выбран на тех же 435 табличках."
+    },
+    "source": "src/hit_pairs.py, VARIANTS; card.json: variants = 8, weak"
+   },
+   "test": {
+    "text": {
+     "en": "The same 1,192 pieces, each scored by a model that had not seen its work. The 261 tablets set aside were not used for this question.",
+     "ru": "Те же 1192 куска, каждый оценён моделью, не видевшей его сочинения. 261 отложенную табличку для этого вопроса не брали."
+    },
+    "source": "src/hit_pairs.py; card.json: plan.power; HYPOTHESES.md#k6 («The test part was not used»)"
+   },
+   "counts": {
+    "text": {
+     "en": "Compared with the earlier search the join rose on 659 pieces of 1,192, sank on 383 and stayed level on 150.",
+     "ru": "По сравнению с прежним поиском стык поднялся у 659 кусков из 1192, опустился у 383, у 150 остался на месте."
+    },
+    "source": "пересчёт hypotheses/K6/data.csv: столбцы v8 и b"
+   }
+  },
+  "elsewhere": {
+   "68.6": "hypotheses/K6/data.csv, column v2 (likeness of the texts only), mean over tablets 0.6858",
+   "70.8": "hypotheses/K6/data.csv, column v4 (likeness of the texts, lines and edges), mean over tablets 0.7085"
+  }
  }
 }

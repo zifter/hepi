@@ -277,24 +277,28 @@
   "type": "forest"
  },
  "page": {
+  "title": {
+   "en": "Does clay grain on a photo recognise another side of the same piece?",
+   "ru": "Узнаёт ли зерно глины на фото другую сторону того же куска?"
+  },
   "answer": {
-   "en": "No: camera noise and sharpness recognise the tablet better than the clay does.",
-   "ru": "Нет: шум и резкость снимка узнают табличку лучше, чем сама глина."
+   "en": "Noise and sharpness of the photo recognise another side of a piece better than the grain of the clay: on 47 pieces of 70 against 23. For joins (pieces of one tablet) photographed apart there are only 33 pairs, too few for an answer.",
+   "ru": "Шум и резкость снимка узнают другую сторону куска лучше, чем зерно глины: у 47 кусков из 70 против 23. Для стыков (кусков одной таблички), снятых порознь, есть только 33 пары, для ответа этого мало."
   },
   "why": {
-   "en": "To find a join (pieces of one tablet) without reading the text, we need a sign in the clay itself. Every clay has its own fine grain, and it can be seen on an ordinary grey photo.",
-   "ru": "Чтобы найти стык (куски одной таблички) без чтения текста, нужна примета самой глины. У каждой глины своё мелкое зерно, и его видно даже на сером фото."
+   "en": "To find a join without reading the text, we need a sign in the clay itself. The clay of each tablet may have its own fine grain, and grain can be seen even on a grey photo.",
+   "ru": "Чтобы найти стык без чтения текста, нужна примета самой глины. У глины каждой таблички может быть своё мелкое зерно, а зерно видно даже на сером фото."
   },
   "claim": {
-   "en": "The grey texture of the clay recognises its own tablet among others better than the noise and sharpness of the photo do.",
-   "ru": "Серая фактура глины узнаёт свою табличку среди чужих лучше, чем шум и резкость снимка."
+   "en": "On a grey photo the grain of the clay recognises another side of the same piece, among pieces of other tablets, better than the noise and sharpness of the photo do.",
+   "ru": "На сером фото зерно глины узнаёт другую сторону того же куска среди кусков других табличек лучше, чем шум и резкость снимка."
   },
   "goal": {
    "kind": "own_vs_other",
    "direction": "up",
    "label": {
-    "en": "how many of 100 pieces of other tablets are rightly placed further away than the tablet’s own side",
-    "ru": "сколько из 100 чужих кусков программа верно ставит дальше своего"
+    "en": "how many of 100 similar pieces of other tablets are rightly placed further away than the piece’s own other side",
+    "ru": "сколько из 100 похожих чужих кусков программа верно ставит дальше, чем другую сторону своего"
    },
    "before": {
     "value": 0.722,
@@ -308,8 +312,8 @@
     "value": 0.629,
     "metric": "texture",
     "say": {
-     "en": "63 by clay texture",
-     "ru": "63 по фактуре глины"
+     "en": "63 by clay grain",
+     "ru": "63 по зерну глины"
     }
    },
    "target": null
@@ -321,21 +325,32 @@
      "ru": "Взяли фото"
     },
     "text": {
-     "en": "Real pieces: 70 compared with another side of the same piece, 39 with a neighbour on a photo of a glued tablet, 33 with a piece of the same tablet photographed apart.",
-     "ru": "Настоящие куски: 70 сравнили с другой стороной того же куска, 39 с соседом на фото склеенной таблички, 33 с куском той же таблички, снятым отдельно."
+     "en": "Real pieces. The main test: 70 pieces, each compared with another side of itself on the same photo.",
+     "ru": "Настоящие куски. Главная проверка: 70 кусков, каждый сравнили с другой его стороной на том же снимке."
     },
     "icon": "photo"
    },
    {
     "title": {
-     "en": "Compared the grain",
-     "ru": "Сравнили зерно"
+     "en": "Evened out the photos",
+     "ru": "Выровняли снимки"
     },
     "text": {
-     "en": "Small patches of clay without writing, in grey. We counted how many pieces of other tablets look less alike than the tablet’s own piece.",
-     "ru": "Взяли серые клетки глины без письма. Считали, сколько чужих кусков похожи меньше, чем свой."
+     "en": "First the noise and sharpness of the grey patches without writing were made equal, so that the clay would tell and not the camera.",
+     "ru": "Сначала у серых клеток глины без письма выровняли шум и резкость, чтобы узнавала глина, а не камера."
     },
     "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Own against others",
+     "ru": "Своё против чужих"
+    },
+    "text": {
+     "en": "A ready-made image network compared the grain. We counted how many similar pieces of other tablets are further away than the own side. Similar: same collection, close days and detail of the photo.",
+     "ru": "Готовая нейросеть сравнила зерно. Считали, сколько похожих чужих кусков дальше своей стороны. Похожие: то же собрание, близкие дни и подробность съёмки."
+    },
+    "icon": "compare"
    },
    {
     "title": {
@@ -343,21 +358,21 @@
      "ru": "Шум и резкость"
     },
     "text": {
-     "en": "The same was done by noise and sharpness of the photo alone, without clay grain.",
-     "ru": "То же сделали по одним шуму и резкости снимка, без зерна глины."
+     "en": "The same was done by the noise and sharpness of the photo alone, without grain.",
+     "ru": "То же сделали по одним шуму и резкости снимка, без зерна."
     },
-    "icon": "compare"
+    "icon": "photo"
    },
    {
     "title": {
-     "en": "Separate tablets",
-     "ru": "Отдельные таблички"
+     "en": "Two more tests",
+     "ru": "Ещё две проверки"
     },
     "text": {
-     "en": "The method was chosen on some tablets and scored on others. The interval comes from redrawing tablets at random.",
-     "ru": "Способ выбрали на одних табличках, считали на других. Интервал получили, перевыбирая таблички наугад."
+     "en": "Neighbouring pieces on 39 photos of glued tablets, and 33 joins whose pieces were photographed apart.",
+     "ru": "Соседние куски на 39 фото склеенных табличек и 33 стыка, чьи куски сняты порознь."
     },
-    "icon": "lock"
+    "icon": "pieces"
    }
   ],
   "flow": {
@@ -381,8 +396,17 @@
      "role": "action"
     },
     {
-     "id": "our",
+     "id": "even",
      "icon": "measure",
+     "label": {
+      "en": "Noise, sharpness made equal",
+      "ru": "Шум и резкость выровнены"
+     },
+     "role": "action"
+    },
+    {
+     "id": "our",
+     "icon": "compare",
      "label": {
       "en": "Clay grain",
       "ru": "Зерно глины"
@@ -391,10 +415,10 @@
     },
     {
      "id": "base",
-     "icon": "compare",
+     "icon": "pieces",
      "label": {
-      "en": "Pieces of other tablets",
-      "ru": "Куски чужих табличек"
+      "en": "Similar other pieces",
+      "ru": "Похожие чужие куски"
      },
      "role": "baseline"
     },
@@ -411,8 +435,8 @@
      "id": "res",
      "icon": "count",
      "label": {
-      "en": "Noise beats clay",
-      "ru": "Шум сильнее глины"
+      "en": "Noise beats grain",
+      "ru": "Шум сильнее зерна"
      },
      "role": "result"
     }
@@ -424,6 +448,10 @@
     ],
     [
      "lock",
+     "even"
+    ],
+    [
+     "even",
      "our"
     ],
     [
@@ -450,25 +478,25 @@
   },
   "scene": {
    "idea": {
-    "en": "Two views of one piece look alike because of the camera, not because of the clay.",
-    "ru": "Два вида одного куска похожи из-за камеры, а не из-за глины."
+    "en": "Two sides of one piece look alike on a photo more because of the camera than because of the clay.",
+    "ru": "Две стороны одного куска похожи на фото больше из-за камеры, чем из-за глины."
    }
   },
   "yes_if": {
-   "en": "Texture beats noise and sharpness, and the whole interval of the difference is above zero.",
-   "ru": "Фактура обходит шум и резкость, и весь интервал разницы выше нуля."
+   "en": "Grain beats noise and sharpness, and the whole interval of the difference is above zero.",
+   "ru": "Зерно обходит шум и резкость, и весь интервал разницы выше нуля."
   },
   "no_if": {
-   "en": "The upper end of the interval of the difference is below 5 out of 100.",
+   "en": "The upper end of the interval of the difference is below 5 of 100.",
    "ru": "Верхний край интервала разницы ниже 5 из 100."
   },
   "rule_timing": {
-   "en": "Written down before counting, but in private notes: an outsider cannot check that.",
-   "ru": "Записано до счёта, но в личных заметках: со стороны это не проверить."
+   "en": "The condition for “yes” was written before counting, but in private notes: an outsider cannot check that. The condition for “no” was added later; the notes had another one, fewer than 60 of 100, and it was not met.",
+   "ru": "Условие «да» записано до счёта, но в личных заметках: со стороны это не проверить. Условие «нет» добавили позже; в заметках стояло другое, меньше 60 из 100, и оно не сработало."
   },
   "result": {
-   "en": "By clay, 63 of 100 pieces of other tablets were further away than the tablet’s own side; by noise and sharpness, 72 (50 is guessing). Clay is behind by 9.4, interval from 4.3 to 14.8. For joins photographed apart: 59, interval from 47 to 71, so guessing is not excluded.",
-   "ru": "По глине дальше своего оказались 63 чужих из 100, по шуму и резкости 72 (50 — монетка). Глина отстала на 9,4, интервал от 4,3 до 14,8. У стыков, снятых порознь: 59, интервал от 47 до 71, угадывание не исключено."
+   "en": "By grain, 63 other pieces of 100 were further away than the own side; by noise and sharpness, 72 (50 is guessing; 70 pieces). Grain is behind by 9.4, interval from 4.3 to 14.8. Neighbours on 39 glued photos: 65 against 86. Joins photographed apart, 33 pairs: 59 against 53. There grain is not behind, but its interval runs from 47 to 71, so guessing is not excluded.",
+   "ru": "По зерну дальше своей стороны оказались 63 чужих куска из 100, по шуму и резкости 72 (50 — угадывание; 70 кусков). Зерно отстало на 9,4, интервал от 4,3 до 14,8. Соседи на 39 склеенных фото: 65 против 86. Стыки, снятые порознь, 33 пары: 59 против 53. Там зерно не отстаёт, но его интервал от 47 до 71, и угадывание не исключено."
   },
   "chart": {
    "metrics": [
@@ -478,26 +506,68 @@
     "apart"
    ],
    "axis": {
-    "en": "share of other tablets’ pieces placed further away than the own piece",
-    "ru": "доля чужих, которые оказались дальше своего"
+    "en": "share of other tablets’ pieces placed further away than the own one",
+    "ru": "доля чужих кусков, которые оказались дальше своего"
    },
    "zero": {
-    "en": "0.5 is guessing",
-    "ru": "0,5 — угадывание"
+    "en": "50 of 100 is guessing",
+    "ru": "50 из 100 — угадывание"
    },
    "threshold": null
   },
   "meaning": {
-   "en": "We stopped looking for joins by clay grain on photos. If the camera recognises a tablet better than the clay, we have not measured the clay.",
-   "ru": "Искать стыки по зерну глины на фото перестали. Если камера узнаёт табличку лучше глины, значит, саму глину мы не измерили."
+   "en": "We stopped looking for joins by clay grain on photos. If the camera recognises a piece better than the clay does, we have not measured the clay.",
+   "ru": "Искать стыки по зерну глины на фото перестали. Если камера узнаёт кусок лучше глины, значит, саму глину мы не измерили."
   },
   "doubt": {
-   "en": "One AI agent marked the glued pieces by hand. “Closed” is our decision to stop; by the rule the answer is “does not work”.",
-   "ru": "Куски на склеенных табличках разметил вручную один ИИ-агент. «Закрыто» — наше решение остановиться; по правилу ответ «не работает»."
+   "en": "The own side was on the same photo: whether grain links pieces photographed apart, this test does not say. By the rule “does not work” concerns only one photo; “closed” is our decision to stop. One AI agent marked the glued pieces by hand.",
+   "ru": "Своя сторона была на том же снимке: свяжет ли зерно куски, снятые порознь, эта проверка не говорит. По правилу «не работает» относится только к одному снимку; «закрыто» — наше решение остановиться. Куски на склеенных табличках разметил вручную один ИИ-агент."
   },
   "lost": {
-   "en": "The code is not published; the version of the photos, the random seed and the model that marked the pieces were not recorded.",
-   "ru": "Код не выложен; не записаны версия фото, начальное число генератора случайностей и модель, размечавшая куски."
+   "en": "The code is not published; the version of the photos and the model that marked the glued pieces were not recorded.",
+   "ru": "Код не выложен; версия фотографий и модель, размечавшая склеенные куски, не записаны."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "At least 3 similar pieces of other tablets for each side, out of 278 pieces with usable photos",
+     "ru": "Не меньше 3 похожих чужих кусков на каждую сторону, из 278 кусков с годными фото"
+    },
+    "source": "tablet-joins data/texture/step1-test.txt:1; src/texture/plan.md:14; src/texture/step1.py:37–38, 63"
+   },
+   "train": {
+    "text": {
+     "en": "Not trained: the network is ready-made",
+     "ru": "Не обучали: нейросеть готовая"
+    },
+    "source": "tablet-joins src/texture/step1.py:39–51"
+   },
+   "tune": {
+    "text": {
+     "en": "107 pieces, 36 ways of measuring",
+     "ru": "107 кусков, 36 способов измерения"
+    },
+    "source": "tablet-joins data/texture/step1-tune.txt:1, 3–38"
+   },
+   "test": {
+    "text": {
+     "en": "171 pieces set aside, 70 of them suitable (50 tablets); the two extra tests also used tuning tablets",
+     "ru": "171 отложенный кусок, годились 70 (50 табличек); в двух других проверках были и настроечные таблички"
+    },
+    "source": "tablet-joins data/texture/step1-test.txt:1, 16; src/texture/joins2.py:5, step2.py:16 (отбора по частям нет): 19 из 51 стыка и 22 из 58 склеенных фото из настроечной части, до отбора годных"
+   },
+   "counts": {
+    "text": {
+     "en": "Grain better than noise on 23 pieces of 70, on 6 glued photos of 39, on 18 joins of 33 photographed apart",
+     "ru": "Зерно лучше шума у 23 кусков из 70, на 6 склеенных фото из 39, у 18 стыков из 33, снятых порознь"
+    },
+    "source": "пересчёт из data.csv C3 (142 строки); поровну 0, 2 и 1"
+   }
+  },
+  "elsewhere": {
+   "53": "tablet-joins data/texture/joins2.txt:17 (0,534), пересчёт из data.csv C3: 0,5343",
+   "30": "tablet-joins src/texture/step1.py:38; plan.md:14",
+   "60": "tablet-joins src/texture/plan.md:17"
   }
  }
 }

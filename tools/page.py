@@ -74,6 +74,11 @@ def say(v, sign=False, digits=1, plain=False):
     return s, s.replace(".", ",")
 
 
+def comma(p):
+    """The same text with a Russian decimal comma. The cards hold some numbers with a point; versions like 1.2.3 stay."""
+    return {"en": p["en"], "ru": re.sub(r"(?<![\d.])(\d+)\.(\d+)(?!\d|\.\d)", r"\1,\2", p["ru"])}
+
+
 def unit(card, names, chart):
     """(factor, zero, signed): numbers up to 1 are shown out of 100, millimetres and counts as they are."""
     M = [card["metrics"][k] for k in names]
@@ -120,7 +125,7 @@ def chart(card, page, size):
         lines = max(len(wrap(m["label"][l], chars)) for l in ("en", "ru"))
         v, a, b = val(m, "value"), val(m, "low"), val(m, "high")
         main = " main" if k == card["plan"]["measure"] else ""
-        rows += f'<g class="row{main}">' + tx(left, y, m["label"]["en"], m["label"]["ru"], "rl", mid=False, width=chars)
+        rows += f'<g class="row{main}">' + tx(left, y, *comma(m["label"]).values(), "rl", mid=False, width=chars)
         rows += f'<g text-anchor="end">{tx(edge, y, *say(v, signed, 2 if f == 1 else 1), "rv", mid=False)}</g>'
         y += lines * 16 + 6
         if a is not None and b is not None:
@@ -149,6 +154,7 @@ def chart_caption(card, page):
     has = any(card["metrics"][k].get("low") is not None for k in c["metrics"])
     f, zero, signed = unit(card, c["metrics"], c)
     first = {l: re.sub(r"^0[.,]5\b", "50", c["zero"][l]) if zero == 50 else c["zero"][l] for l in ("en", "ru")}  # the axis counts out of 100
+    first = {l: x if re.search(r"\d|\b(zero|ноль|half|половина)\b", x, re.I) else f"{zero}: {x}" for l, x in first.items()}  # say which line it is
     out = [u("read" if has else "point"), both({l: x[:1].upper() + x[1:].rstrip(".") + "." for l, x in first.items()})]
     if c.get("threshold") is not None and c["threshold"] * f == zero:
         out.append(both(("The limit from the rule is this same line.", "Порог из правила проходит по этой же линии.")))
@@ -161,9 +167,8 @@ def chart_caption(card, page):
 
 
 # ---------- the pairs themselves, from the saved table ----------
-def hist(p):
-    """How the pairs of each group lie. Where the groups overlap, the method cannot tell them apart."""
-    size, h, top = 640, 74, max(max(b) for b in p["bars"])
+def heaps(p, size):
+    h, top = 74, max(max(b) for b in p["bars"])
     X = lambda v: 8 + (v - p["lo"]) / (p["hi"] - p["lo"]) * (size - 16)
     out, y = "", 0
     for k, b in enumerate(p["bars"]):
@@ -177,10 +182,15 @@ def hist(p):
         out += f'<path class="limit" d="M{n(X(p["line"]))} 4V{y - 14}"/>'
     nice = lambda v: say(v, digits=2)
     out += f'{tx(8, y + 6, *nice(p["lo"]), "m", mid=False)}<g text-anchor="end">{tx(size - 8, y + 6, *nice(p["hi"]), "m", mid=False)}</g>'
-    cap = both(("How the pairs themselves lie. Across: ", "Как лежат сами пары. По горизонтали: ")) + both(p["xlabel"]) + both((". Where the groups overlap, the method cannot tell them apart.", ". Где группы перекрываются, метод их не различает."))
+    return f'<svg class="hist {"wide" if size > 400 else "tall"}" viewBox="0 0 {size} {y + 14}" role="img" aria-labelledby="hist-cap">{out}</svg>'
+
+
+def hist(p):
+    """How the pairs of each group lie. Where the groups overlap, the method cannot tell them apart."""
+    cap = both(("How the pairs themselves lie. Across: ", "Как лежат сами пары. По горизонтали: ")) + both(comma(p["xlabel"]) if isinstance(p["xlabel"], dict) else comma(dict(zip(("en", "ru"), p["xlabel"])))) + both((". Where the groups overlap, the method cannot tell them apart.", ". Где группы перекрываются, метод их не различает."))
     if p["left"]:
         cap += both((f" Not drawn: {p['left']} more pairs of the table that are in none of these groups or have no such number.", f" Не показаны ещё {p['left']} пар из таблицы: они вне этих групп или без такого числа."))
-    return f'<figure class="fig"><svg class="hist" viewBox="0 0 {size} {y + 14}" role="img" aria-labelledby="hist-cap">{out}</svg><figcaption id="hist-cap">{cap}</figcaption></figure>'
+    return f'<figure class="fig">{heaps(p, 640)}{heaps(p, 340)}<figcaption id="hist-cap">{cap}</figcaption></figure>'
 
 
 def extra(p):
@@ -250,7 +260,7 @@ def result(i, card, page, pic):
 
 def recount(card, page):
     """Numbers of an earlier count and warnings that a person wrote into the card."""
-    out, m = "", card["plan"]["measure"]
+    out, m = [], card["plan"]["measure"]
     f, _, signed = unit(card, [m], page["chart"])
     for b in card.get("before", []):
         was, now = b["numbers"].get(m), card["metrics"][m]["value"]
@@ -258,9 +268,13 @@ def recount(card, page):
         if was and was[0] != now:
             x, y = say(was[0] * f, signed), say(now * f, signed)
             text = {"en": f"{text['en']} We counted again: the main number was {x[0]} and is now {y[0]}.", "ru": f"{text['ru']} Посчитали заново: главное число было {x[1]}, стало {y[1]}."}
-        out += f"<li>{both(text)}</li>"
-    out += "".join(f"<li>{both(r['note'])}</li>" for r in card.get("review", []))
-    return f'<ul class="care">{out}</ul>' if out else ""
+        out.append(text)
+    out += [comma(r["note"]) for r in card.get("review", [])]
+    seen = []
+    for t in out:  # the same warning can stand in both lists of a card
+        if t not in seen:
+            seen.append(t)
+    return f'<ul class="care">{"".join(f"<li>{both(t)}</li>" for t in seen)}</ul>' if seen else ""
 
 
 ROLE = {"judge": ("judged the pieces", "судила о кусках"), "reads photos": ("read photos", "читала фото"), "reads texts": ("read texts", "читала тексты"), "parses": ("parsed text", "разбирала текст")}
@@ -299,14 +313,14 @@ def again(i, card, page, last):
         out += "".join(f'<div class="cmd"><code>{c}</code><button type="button" data-copy="{c}">{copy}</button></div>' for c in cmds)
     else:
         out += f'<p>{both(("There is no command for this one yet.", "Команды для этой проверки пока нет."))}</p>'
-    items = [both(card["full"]["note"])]
+    items = [both(comma(card["full"]["note"]))]
     gb = nd.get("download_gb")
     if gb:
         a = (f"{gb * 1000:.0f} MB", f"{gb * 1000:.0f} МБ") if gb < 1 else (f"{gb:g} GB", f"{gb:g} ГБ".replace(".", ","))
         names = ", ".join(d["name"] for d in w["data"])
         items.append(both((f"To download: {a[0]}. {names}.", f"Скачать: {a[1]}. {names}.")))
     if runs:
-        items.append(both((f"Time: about {nd['minutes']} minutes. Memory: {nd['memory_gb']} GB.", f"Время: около {nd['minutes']} минут. Память: {nd['memory_gb']} ГБ.")))
+        items.append(both((f"Time: about {nd['minutes']} minutes. Memory: {nd['memory_gb']} GB.", f"Время: около {nd['minutes']} минут. Память: {nd['memory_gb']} ГБ.".replace(".5", ",5"))))
     if nd.get("gpu"):
         items.append(both(card["made_with"]["hardware"] or ("A graphics card is needed.", "Нужна видеокарта.")))
     P = ", ".join(f"{k} {v}" if known(v) else k for k, v in w["programs"].items() if known(k))
@@ -351,8 +365,8 @@ def html(i, card, order, pic, last):
     k = order.index(i)
     side = lambda j, w, rel: f'<a class="{w}" rel="{rel}" href="{order[j]}.html"><small>{u(w)}</small> <b>{order[j]}</b></a>' if 0 <= j < len(order) else "<span></span>"
     v = card["verdict"]
-    differs = f"<p>{both(card['verdict_differs'])}</p>" if card.get("verdict_differs") else ""
-    second = f"<p>{both(card['second_rule']['note'])} {both(('By this second rule the verdict would be', 'По этому второму правилу вывод был бы'))} «{both(VERDICT[card['second_rule']['verdict']])}».</p>" if card.get("second_rule") else ""
+    differs = f"<p>{both(card['verdict_differs'])}</p>" if card.get("verdict_differs") and not re.search(r"\bclosed\b", p["result"]["en"], re.I) else ""  # the author has said it already
+    second = f"<p>{both(('By the corrected rule the verdict would be', 'По исправленному правилу вывод был бы'))} «{both(VERDICT[card['second_rule']['verdict']])}».</p>" if card.get("second_rule") else ""
     return (
         HEAD.format(i=i, t_en=a(f"{i}. {q['en']}"), t_ru=a(f"{i}. {q['ru']}"), d_en=a(p["answer"]["en"]))
         + f'<header><a class="brand" href="../index.html">hepi</a><a class="all" href="../index.html#hypotheses">← {u("back")}</a>'

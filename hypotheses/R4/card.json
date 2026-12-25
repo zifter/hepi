@@ -211,17 +211,21 @@
   "type": "forest"
  },
  "page": {
+  "title": {
+   "en": "Does repairing a reading without the photo help to find neighbours?",
+   "ru": "Поможет ли найти соседа, если исправить чтение, не глядя на фото?"
+  },
   "answer": {
-   "en": "No noticeable benefit: repairing machine readings from adjacent signs hardly helped to find neighbouring pieces.",
-   "ru": "Заметной пользы нет: исправление машинного чтения по соседним знакам почти не помогло найти соседние куски."
+   "en": "No noticeable help: after the repair the neighbour was found in 103 of 367 searches, before it in 99.",
+   "ru": "Заметно не помогло: после исправления сосед нашёлся в 103 поисках из 367, до него — в 99."
   },
   "why": {
    "en": "The eBL site, an open cuneiform database, reads signs from photos by machine and is often wrong. Many errors are alike, and the right sign can be guessed from those around it, like a letter in a misspelt word. Then photos would not need to be read again.",
    "ru": "Сайт eBL, открытая база клинописи, читает знаки с фото программой и часто ошибается. Многие ошибки однотипны, и верный знак можно угадать по соседним, как букву в слове с опечаткой. Тогда фото заново читать не пришлось бы."
   },
   "claim": {
-   "en": "With the repaired reading the program puts the neighbour in the first ten answers more often than with the unrepaired one. A neighbour is another piece of the same tablet; such a pair is called a join.",
-   "ru": "По исправленному чтению программа чаще ставит соседа в первую десятку ответов, чем по неисправленному. Сосед — другой кусок той же таблички; такая пара называется стыком."
+   "en": "With a reading repaired without looking at the photo the program puts the neighbour in the first ten answers more often than with the same reading unrepaired. The repair used two things at once: statistics on which signs stand next to each other, and a table of common reading errors. A neighbour is another piece of the same tablet; such a pair is called a join.",
+   "ru": "По чтению, исправленному без взгляда на фото, программа чаще ставит соседа в первую десятку ответов, чем по тому же чтению без исправлений. Исправляли сразу двумя средствами: статистикой соседних знаков и таблицей частых ошибок чтения. Сосед — другой кусок той же таблички; такая пара называется стыком."
   },
   "goal": {
    "kind": "found_in_ten",
@@ -230,19 +234,33 @@
     "en": "how many of 100 pieces found their neighbour in the first ten",
     "ru": "сколько из 100 кусков нашли соседа в первой десятке"
    },
-   "before": null,
-   "after": null,
+   "before": {
+    "value": 0.27,
+    "metric": null,
+    "say": {
+     "en": "99 of 367 (27.0 of 100) before the repair",
+     "ru": "99 из 367 (27,0 из 100) до исправления"
+    }
+   },
+   "after": {
+    "value": 0.281,
+    "metric": null,
+    "say": {
+     "en": "103 of 367 (28.1 of 100) after it",
+     "ru": "103 из 367 (28,1 из 100) после него"
+    }
+   },
    "target": null
   },
   "steps": [
    {
     "title": {
-     "en": "Took fresh pieces",
-     "ru": "Взяли новые куски"
+     "en": "Took known pairs",
+     "ru": "Взяли известные пары"
     },
     "text": {
-     "en": "367 pieces with a known neighbour whose readings had not been tested before. For reference we also counted all 648.",
-     "ru": "367 кусков с известным соседом, чьи чтения раньше в проверках не участвовали. Для справки посчитали и все 648."
+     "en": "367 pieces from 231 tablets with a known neighbour and the site's reading. Their readings had not been tried in the search before, but 320 of them come from tablets of R1. For reference we counted all 648.",
+     "ru": "367 кусков с 231 таблички: сосед известен, есть чтение сайта. В поиске их чтения раньше не пробовали, но 320 из них — с табличек R1. Для справки посчитали и все 648."
     },
     "icon": "pieces"
    },
@@ -252,8 +270,8 @@
      "ru": "Исправили без фото"
     },
     "text": {
-     "en": "A language model replaced doubtful signs. It is not a chatbot but statistics on which signs usually follow each other. It also used which signs the reading often confuses.",
-     "ru": "Языковая модель заменяла сомнительные знаки. Это не чат-бот, а статистика: какие знаки обычно идут подряд. Ещё она учитывала, какие знаки чтение часто путает."
+     "en": "Any sign could be replaced by a likelier one or dropped. Two counts decided: which signs usually follow each other, and which ones the reading often confuses. No chatbot was used.",
+     "ru": "Любой знак могли заменить более вероятным или убрать. Решали два подсчёта: какие знаки обычно идут подряд и какие чтение часто путает. Чат-бота здесь нет."
     },
     "icon": "text"
    },
@@ -263,8 +281,8 @@
      "ru": "Выбрали настройку заранее"
     },
     "text": {
-     "en": "We tried 9 variants on 200 other pieces and kept one.",
-     "ru": "Перебрали 9 вариантов на 200 других кусках и оставили один."
+     "en": "We tried 9 variants on 200 other pieces and kept the one with the most right sign triples: 30.9% instead of 21.8%.",
+     "ru": "Перебрали 9 вариантов на 200 других кусках и оставили тот, где верных троек знаков больше всего: 30,9% вместо 21,8%."
     },
     "icon": "lock"
    },
@@ -274,8 +292,8 @@
      "ru": "Сравнили поиск"
     },
     "text": {
-     "en": "The same program searched with the reading before and after repair.",
-     "ru": "Одна программа искала соседа по чтению до и после исправления."
+     "en": "The same program looked for the neighbour among 23,288 pieces with the reading before and after the repair. The count was a quick, approximate one.",
+     "ru": "Одна программа искала соседа среди 23 288 кусков по чтению до и после исправления. Счёт быстрый, приближённый."
     },
     "icon": "compare"
    },
@@ -306,8 +324,8 @@
      "id": "fix",
      "icon": "train",
      "label": {
-      "en": "Repair from adjacent signs",
-      "ru": "Исправление по соседним знакам"
+      "en": "Repair without the photo",
+      "ru": "Исправление без фото"
      },
      "role": "action"
     },
@@ -386,20 +404,20 @@
    }
   },
   "yes_if": {
-   "en": "On the 367 fresh pieces the lower end of the interval for the gain is above zero.",
-   "ru": "На 367 новых кусках нижний край интервала прироста выше нуля."
+   "en": "On these 367 pieces the lower end of the interval for the gain is above zero.",
+   "ru": "На этих 367 кусках нижний край интервала прибавки выше нуля."
   },
   "no_if": {
    "en": "The lower end of the interval for the gain is not above zero.",
-   "ru": "Нижний край интервала прироста не выше нуля."
+   "ru": "Нижний край интервала прибавки не выше нуля."
   },
   "rule_timing": {
    "en": "Written before counting, but in private notes, so nobody outside can check it.",
    "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить."
   },
   "result": {
-   "en": "Per 100 searches there were 1.1 more hits. The likely range is −1.9 to +4.0: there may be no gain at all, and 5 or more is unlikely. Without hints it is +0.8.",
-   "ru": "На 100 поисков прибавилось 1,1 удачных. Вероятный интервал — от −1,9 до +4,0: прироста могло и не быть, а 5 и больше маловероятны. Без подсказок +0,8."
+   "en": "103 hits instead of 99 in 367 searches: 18 gained, 14 lost. That is +1.1 per 100 searches, with a likely range of −1.9 to +4.0: there may be no gain at all, and 5 or more is unlikely. Without hints 45 instead of 43 in 239 searches, +0.8.",
+   "ru": "103 удачи вместо 99 на 367 поисков: 18 новых, 14 потеряно. На 100 поисков это +1,1, вероятный интервал — от −1,9 до +4,0: прибавки могло и не быть, а 5 и больше маловероятны. Без подсказок 45 вместо 43 на 239 поисков, +0,8."
   },
   "chart": {
    "metrics": [
@@ -407,26 +425,63 @@
     "gain_strict"
    ],
    "axis": {
-    "en": "Extra hits per 100 searches (0.1 = 10)",
-    "ru": "Прирост удач на 100 поисков (0,1 = 10)"
+    "en": "Extra hits per 100 searches (367 in all, 239 without hints)",
+    "ru": "Прибавка удач на 100 поисков (всего 367, без подсказок 239)"
    },
    "zero": {
-    "en": "0 means the repair changes nothing",
-    "ru": "0 — исправление ничего не меняет"
+    "en": "0 means the repair did not help the search",
+    "ru": "0 — исправление поиску не помогло"
    },
    "threshold": 0
   },
   "meaning": {
-   "en": "No cheap way around the photo was found. A possible explanation: guessing brings back common signs, while rare ones give the neighbour away.",
-   "ru": "Дешёвого пути в обход фото не нашлось. Возможное объяснение: угадывание возвращает частые знаки, а соседа выдают редкие."
+   "en": "No cheap way around the photo was found: more sign triples are right, 33.6% instead of 22.7%, yet hardly more neighbours are found. A possible explanation, not tested here: the counts bring back common signs, while rare ones give the neighbour away.",
+   "ru": "Дешёвого пути в обход фото не нашлось: верных троек знаков стало больше, 33,6% вместо 22,7%, а найденных соседей — почти столько же. Возможное объяснение, здесь не проверенное: подсчёт возвращает частые знаки, а соседа выдают редкие."
   },
   "doubt": {
-   "en": "Only one setting was tested; another might behave differently. A small benefit is not ruled out. The numbers predate a fix in how two-language lines are parsed.",
-   "ru": "Проверена одна настройка; другая могла бы сработать иначе. Небольшая польза не исключена. Числа посчитаны до исправления ошибки в разборе двуязычных строк."
+   "en": "One setting was tested, with the quick count only, and the two means of repair were not tried separately. A small benefit, up to 4 per 100, is not ruled out.",
+   "ru": "Проверена одна настройка и только быстрым счётом; два средства исправления порознь не пробовали. Небольшая польза, до 4 на 100, не исключена."
   },
   "lost": {
    "en": "The code is not published; the versions of the photos and readings were not recorded.",
    "ru": "Код не выложен; версии фото и чтений не записаны."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "23,288 pieces, by their texts.",
+     "ru": "23 288 кусков, по их текстам."
+    },
+    "source": "рабочие заметки, не опубликованы: src/rank5/plan6.md:4; снимок eBL 2023"
+   },
+   "train": {
+    "text": {
+     "en": "Search program from R1: scholars' texts, 574–624 searches from 223–234 tablets. Sign sequences: 1,655,043 signs from 21,549 other pieces. Error table: 138,799 pairs of signs from 6,000 other pieces.",
+     "ru": "Программа поиска из R1: тексты учёных, 574–624 поиска с 223–234 табличек. Цепочки знаков: 1 655 043 знака с 21 549 других кусков. Таблица ошибок: 138 799 пар знаков с 6 000 других кусков."
+    },
+    "source": "рабочие заметки, не опубликованы: data/rank5/feat-v2.pkl; src/ocr8/plan.md:9, 31; data/ocr8/fix.log:1-2; src/ocr8/fix.py"
+   },
+   "tune": {
+    "text": {
+     "en": "9 variants of the repair on 200 other pieces; in the chosen one 30.9% of sign triples are right instead of 21.8%.",
+     "ru": "9 вариантов исправления на 200 других кусках; в выбранном верны 30,9% троек знаков вместо 21,8%."
+    },
+    "source": "рабочие заметки, не опубликованы: src/ocr8/plan.md:31; data/ocr8/fix.log:3-13"
+   },
+   "test": {
+    "text": {
+     "en": "367 searches from 231 tablets; without hints 239 from 173. First search with these readings, but 320 of the pieces come from tablets of R1. The repair raised right sign triples from 22.7% to 33.6%. For reference all 648 from 271 tablets.",
+     "ru": "367 поисков с 231 таблички; без подсказок 239 со 173. По этим чтениям искали впервые, но 320 кусков — с табличек R1. Верных троек знаков после исправления 33,6% вместо 22,7%. Для справки все 648 с 271 таблички."
+    },
+    "source": "hypotheses/R4/data.csv; рабочие заметки, не опубликованы: data/ocr8/frozen.json; data/ocr8/report-final.txt:80-90"
+   },
+   "counts": {
+    "text": {
+     "en": "The 367: 103 after the repair, 99 before (28.1 and 27.0 of 100; 18 gained, 14 lost), with another tablet's reading 2. Without hints, 239 searches: 45 and 43. All 648: 161 and 154.",
+     "ru": "Эти 367: после исправления 103, до него 99 (28,1 и 27,0 из 100; 18 новых удач, 14 потеряно), по чужому чтению 2. Без подсказок, 239 поисков: 45 и 43. Все 648: 161 и 154."
+    },
+    "source": "пересчёт hypotheses/R4/data.csv; чужое чтение и все 648 — рабочие заметки, не опубликованы: data/ocr8/report-final.txt:80-90, data/ocr8/rank-fast.json"
+   }
   }
  }
 }

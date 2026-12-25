@@ -285,8 +285,8 @@
     "url": "https://zenodo.org/records/10018951"
    },
    "caption": {
-    "en": "Two pieces that a scholar noted as parts of one tablet. Grey text in brackets is restored, dark text survives. The start of line 2 is restored on the upper piece and survives on the lower one. Whoever compares grey with dark finds the partner, but only because an editor had already found it.",
-    "ru": "Два куска, которые учёный отметил как части одной таблички. Серый текст в скобках восстановлен, тёмный уцелел. Начало строки 2 на верхнем куске восстановлено, а на нижнем уцелело. Кто сравнит серое с тёмным, найдёт партнёра, но лишь потому, что издатель уже нашёл его раньше."
+    "en": "Two pieces that a scholar marked as parts of one tablet. Grey text in brackets was filled in by the editor. On the upper piece the starts of the lines follow a third tablet with the same text, not the neighbour: in line 2 the neighbour has “ib-n…”, the editor wrote “ib-ba-nu-u₂”. So grey text that matches dark text speaks of a common text, not of one tablet.",
+    "ru": "Два куска, которые учёный отметил как части одной таблички. Серое в скобках дописал издатель. На верхнем куске он дописал начала строк не по соседу, а по третьей табличке с тем же текстом: во второй строке у соседа «ib-n…», а дописано «ib-ba-nu-u₂». Поэтому сходство серого с тёмным говорит об общем тексте, а не об одной табличке."
    }
   }
  },
@@ -313,17 +313,21 @@
   }
  ],
  "page": {
+  "title": {
+   "en": "Does it help a search to see how the lines of two pieces fit?",
+   "ru": "Помогает ли поиску то, как строки двух кусков дополняют друг друга?"
+  },
   "answer": {
-   "en": "No: almost the whole gain came from what editors had filled in.",
-   "ru": "Нет: почти всю прибавку давало то, что дописали издатели."
+   "en": "The clue rested on signs that editors had filled in. Counted from surviving signs, it puts the right piece first in 35 searches of 237, against 33 without it.",
+   "ru": "Подсказка держалась на знаках, дописанных издателями. Если считать её по уцелевшим, нужный кусок первый в 35 поисках из 237, а без неё в 33."
   },
   "why": {
    "en": "When a tablet breaks from top to bottom, a line starts on one piece and ends on the other. It seemed that this continuation could point to a join, that is, to two pieces of one tablet.",
    "ru": "Если табличка раскололась сверху вниз, строка начинается на одном куске, а кончается на другом. Казалось, что по такому продолжению легче узнать стык, то есть куски одной таблички."
   },
   "claim": {
-   "en": "If a search also looks at how the lines of two pieces continue each other, the right piece comes first more often, even without the signs that editors filled in.",
-   "ru": "Если поиск учитывает, как строки двух кусков продолжают друг друга, нужный кусок чаще оказывается первым, даже без дописанных издателями знаков."
+   "en": "If a search program also gets a clue about how the lines of two pieces lie side by side and complete each other, the right piece comes first more often, even when this clue is counted from surviving signs only.",
+   "ru": "Если добавить к программе поиска подсказку о том, как строки двух кусков ложатся рядом и дополняют друг друга, нужный кусок чаще окажется первым, даже когда эту подсказку считают только по уцелевшим знакам."
   },
   "goal": {
    "kind": "found_first",
@@ -337,8 +341,8 @@
     "value": 0.007,
     "metric": "gain_clean",
     "say": {
-     "en": "0.7 more, on surviving signs",
-     "ru": "прибавка 0,7 по уцелевшим знакам"
+     "en": "0.7 more: 35 of 237 instead of 33, on surviving signs",
+     "ru": "прибавка 0,7: 35 из 237 вместо 33, по уцелевшим знакам"
     }
    },
    "target": {
@@ -357,8 +361,8 @@
      "ru": "Известные стыки"
     },
     "text": {
-     "en": "237 searches for a piece whose neighbour is already known.",
-     "ru": "237 поисков куска, сосед которого уже известен."
+     "en": "237 searches with pieces of 105 tablets; the neighbour of each is already known.",
+     "ru": "237 поисков по кускам 105 табличек, сосед каждого уже известен."
     },
     "icon": "pieces"
    },
@@ -368,8 +372,8 @@
      "ru": "Приложили строки"
     },
     "text": {
-     "en": "The program laid the lines of two pieces side by side and noted how many match and whether they complete each other. The search received this as an extra clue.",
-     "ru": "Программа прикладывала строки двух кусков друг к другу: сколько совпало, дополняют ли они друг друга. Это стало новой подсказкой для поиска."
+     "en": "The program laid the lines of two pieces side by side and noted eight numbers: how well they meet at the best shift and how many, how much worse the next shift is, how much of the match survives on both pieces and how much rests on additions, on which side the lines break off. These were added to the program of T3: likeness of the texts, catalogue, neural network.",
+     "ru": "Программа прикладывала строки двух кусков и записывала восемь чисел: насколько они сходятся при лучшем сдвиге и сколько их, насколько хуже следующий сдвиг, сколько совпавшего уцелело на обоих кусках, а сколько держится на дописанном, с какой стороны строки обломаны. Их добавили к программе из T3: сходство текста, каталог, нейросеть."
     },
     "icon": "text"
    },
@@ -379,8 +383,8 @@
      "ru": "Сравнили"
     },
     "text": {
-     "en": "The same search without this clue.",
-     "ru": "Тот же поиск без этой подсказки."
+     "en": "The same program without this clue, with the same candidates. Each version was run three times, with the tablets divided differently into those to learn from and those to test on.",
+     "ru": "Та же программа без этой подсказки, с теми же кандидатами. Каждый вариант прогнали трижды, по-разному деля таблички на учебные и проверочные."
     },
     "icon": "compare"
    },
@@ -390,8 +394,8 @@
      "ru": "Только уцелевшее"
     },
     "text": {
-     "en": "The clue was counted again from surviving signs. An editor, the scholar who published the text, may have written the end of a line from the neighbour: then the answer is already in the question. There was no test on shuffled lines.",
-     "ru": "Подсказку пересчитали по уцелевшим знакам. Издатель, то есть опубликовавший текст учёный, мог дописать конец строки по соседу, и тогда ответ уже лежит в вопросе. На перемешанных строках не проверяли."
+     "en": "An editor, the scholar who published the text, may have filled in the end of a line from the neighbour: then the answer is already in the question. So the clue itself was counted again from surviving signs; the rest of the search still saw the additions. There was no test on shuffled lines.",
+     "ru": "Издатель, то есть опубликовавший текст учёный, мог дописать конец строки по соседу, и тогда ответ уже лежит в вопросе. Поэтому саму подсказку посчитали ещё раз по уцелевшим знакам; остальной поиск дописанное видел. На перемешанных строках не проверяли."
     },
     "icon": "lock"
    }
@@ -411,8 +415,8 @@
      "id": "base",
      "icon": "search",
      "label": {
-      "en": "Search without lines",
-      "ru": "Поиск без строк"
+      "en": "Program without the clue",
+      "ru": "Программа без подсказки"
      },
      "role": "baseline"
     },
@@ -420,8 +424,8 @@
      "id": "ours",
      "icon": "text",
      "label": {
-      "en": "Search plus lines",
-      "ru": "Поиск плюс строки"
+      "en": "Plus the line clue",
+      "ru": "Плюс подсказка о строках"
      },
      "role": "action"
     },
@@ -429,8 +433,8 @@
      "id": "clean",
      "icon": "lock",
      "label": {
-      "en": "Lines, surviving signs",
-      "ru": "Строки, только уцелевшее"
+      "en": "Clue from surviving signs",
+      "ru": "Подсказка по уцелевшему"
      },
      "role": "control"
     },
@@ -447,8 +451,8 @@
      "id": "res",
      "icon": "count",
      "label": {
-      "en": "+5.6, then +0.7",
-      "ru": "+5,6, затем +0,7"
+      "en": "35 against 33",
+      "ru": "35 против 33"
      },
      "role": "result"
     }
@@ -486,25 +490,25 @@
   },
   "scene": {
    "idea": {
-    "en": "An editor wrote the lost start of a line from the neighbour; a program then “finds” the neighbour by it.",
-    "ru": "Издатель дописал начало строки по соседу, а потом программа по нему же «находит» соседа."
+    "en": "An editor may fill in the lost part of a line from the neighbour; a program then “finds” the neighbour by it.",
+    "ru": "Издатель мог дописать утраченную часть строки по соседу, а потом программа по ней же «находит» соседа."
    }
   },
   "yes_if": {
-   "en": "On surviving signs the gain is above zero even at the low end.",
-   "ru": "По уцелевшим знакам прибавка больше нуля даже по нижней границе."
+   "en": "With the clue counted from surviving signs, the gain is above zero even at the low end.",
+   "ru": "Когда подсказку считают по уцелевшим знакам, прибавка больше нуля даже по нижней границе."
   },
   "no_if": {
-   "en": "On surviving signs even the high end is below 5 per 100.",
-   "ru": "По уцелевшим знакам даже верхняя граница меньше 5 на 100."
+   "en": "With the clue counted from surviving signs, even the high end is below 5 searches in 100.",
+   "ru": "Когда подсказку считают по уцелевшим знакам, даже верхняя граница меньше 5 поисков из 100."
   },
   "rule_timing": {
    "en": "Put into this form later, when the result was known.",
    "ru": "Приведено к этому виду потом, когда результат уже знали."
   },
   "result": {
-   "en": "With the additions, 5.6 more searches out of 100 put the right piece first. Without them only 0.7. The interval runs from −0.4 to 1.9: there may be no gain at all, and a useful one is very unlikely.",
-   "ru": "С дописанными знаками на 100 поисков прибавилось 5,6 удачных, без них только 0,7. Возможный разброс от −0,4 до 1,9: пользы может не быть совсем, а важная для нас прибавка почти исключена."
+   "en": "Without the clue the right piece comes first in 33 searches of 237 on average, with it in 46: a gain of 5.6 per 100. With the clue counted from surviving signs it is 35 of 237: a gain of 0.7 per 100, between −0.4 and 1.9. There may be no gain at all, and one that matters is very unlikely.",
+   "ru": "Без подсказки нужный кусок первый в среднем в 33 поисках из 237, с ней в 46: прибавка 5,6 на 100. Если считать подсказку по уцелевшим знакам, то в 35 из 237: прибавка 0,7 на 100, разброс от −0,4 до 1,9. Пользы может не быть совсем, а важная для нас почти исключена."
   },
   "chart": {
    "metrics": [
@@ -512,26 +516,63 @@
     "gain_clean"
    ],
    "axis": {
-    "en": "extra share of searches with the right piece first",
-    "ru": "прибавка к доле поисков, где нужный кусок первый"
+    "en": "how many more searches out of 100 have the right piece first",
+    "ru": "на сколько поисков из 100 больше нужный кусок стоит первым"
    },
    "zero": {
-    "en": "the clue gives nothing",
-    "ru": "подсказка ничего не даёт"
+    "en": "0: the clue gives nothing",
+    "ru": "0: подсказка ничего не даёт"
    },
    "threshold": 0.05
   },
   "meaning": {
-   "en": "This way of comparing lines does not help the search. Any clue from the text must be checked without editors’ additions.",
-   "ru": "Такое сравнение строк поиску не помогает. Любую подсказку из текста надо проверять без дописанного издателями."
+   "en": "This clue does not help the search. Any clue from the text must be checked without editors’ additions too.",
+   "ru": "Эта подсказка поиску не помогает. Любую подсказку из текста надо проверять и без дописанного издателями."
   },
   "doubt": {
-   "en": "This tested one way of comparing lines, on the same searches on which the clues were chosen. The order in which the program receives them shifts the number a little.",
-   "ru": "Проверен один способ сравнивать строки, и на тех же поисках, где выбирали подсказки. Порядок, в котором программа их получает, немного сдвигает число."
+   "en": "The clue matches lines by the words they share. If one piece holds the start of a line and the other its end, nothing is shared, and without the additions the clue stays silent. So the test closes this clue, not every way of comparing lines. Only the clue was cleaned of additions, not the rest of the search. Six versions were tried, all on these same searches.",
+   "ru": "Подсказка сопоставляет строки по общим словам. Если на одном куске начало строки, а на другом конец, общих слов нет, и без дописанного она молчит. Поэтому проверка закрывает эту подсказку, а не всякое сравнение строк. От дописанного очистили только её, а не весь поиск. Пробовали шесть вариантов, все на этих же поисках."
   },
   "lost": {
    "en": "The order of the clues in the first count was not written down.",
    "ru": "Порядок подсказок в первом счёте не записан."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "23,288 records. The program ordered those that were among the first 300 by at least one clue.",
+     "ru": "23 288 записей. Программа упорядочивала те, что попали в первые 300 хотя бы по одной подсказке."
+    },
+    "source": "src/combine.py: TOP = 300, build(); python verify.py T4 --full: «fragments 23288»"
+   },
+   "train": {
+    "text": {
+     "en": "The program: four fifths of the 237 searches each time. The network is the one of T3: 11,022 pieces torn by the computer.",
+     "ru": "Программа: каждый раз четыре пятых из 237 поисков. Нейросеть та же, что в T3: 11 022 куска, разорванных компьютером."
+    },
+    "source": "src/combine.py, crossval(); python verify.py T4 --full: «11022 tablets to learn from»"
+   },
+   "tune": {
+    "text": {
+     "en": "The same 237 searches: six versions of the clue were tried on them.",
+     "ru": "Те же 237 поисков: на них пробовали шесть вариантов подсказки."
+    },
+    "source": "HYPOTHESES.md#t4 (6 variants tried); рабочие заметки, не опубликованы: docs/next.md, раздел 4"
+   },
+   "test": {
+    "text": {
+     "en": "237 searches from 105 tablets, the working half, three runs. Not counted on the half set aside.",
+     "ru": "237 поисков со 105 табличек, рабочая половина, три прогона. На отложенной не считали."
+    },
+    "source": "hypotheses/T4/data.csv: 237 строк, 105 групп, столбцы _1, _2, _3"
+   },
+   "counts": {
+    "text": {
+     "en": "Right piece first, mean of three runs: 33 of 237 without the clue, 46 with it, 35 with it counted from surviving signs.",
+     "ru": "Нужный кусок первый, среднее трёх прогонов: 33 из 237 без подсказки, 46 с ней, 35 с ней по уцелевшим знакам."
+    },
+    "source": "пересчёт hypotheses/T4/data.csv: 33,0; 46,3; 34,7"
+   }
   }
  }
 }

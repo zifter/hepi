@@ -120,8 +120,8 @@
  "metrics": {
   "agent_first": {
    "label": {
-    "en": "Agent puts the partner first",
-    "ru": "Агент ставит партнёра первым"
+    "en": "Language model puts the neighbour first",
+    "ru": "Языковая модель ставит соседа первым"
    },
    "value": 0.6,
    "low": 0.473,
@@ -136,8 +136,8 @@
   },
   "simple_first": {
    "label": {
-    "en": "Simple model puts it first",
-    "ru": "Простая модель ставит первым"
+    "en": "Simple program puts it first",
+    "ru": "Простая программа ставит его первым"
    },
    "value": 0.291,
    "low": 0.182,
@@ -152,8 +152,8 @@
   },
   "search_first": {
    "label": {
-    "en": "Plain search puts it first",
-    "ru": "Простой поиск ставит первым"
+    "en": "Search by shared signs puts it first",
+    "ru": "Простой поиск ставит его первым"
    },
    "value": 0.2,
    "low": 0.091,
@@ -350,17 +350,21 @@
   "limit": 50
  },
  "page": {
+  "title": {
+   "en": "Does a language model pick the right one of 50 better than a program?",
+   "ru": "Выберет ли языковая модель нужный кусок из 50 лучше программы?"
+  },
   "answer": {
-   "en": "Yes: given a list of 50 pieces, a language model picks the right one about twice as often as a simple program.",
-   "ru": "Да: из списка в 50 кусков языковая модель выбирает нужный примерно вдвое чаще простой программы."
+   "en": "The language model put the neighbouring piece first in 33 lists of 55, a simple program in 16.",
+   "ru": "Языковая модель поставила соседний кусок первым в 33 списках из 55, простая программа в 16."
   },
   "why": {
    "en": "Clay tablets broke, and their pieces lie under different museum numbers. A program can shortlist 50 similar pieces, but it rarely puts the right one first. The whole list then has to be read.",
-   "ru": "Глиняные таблички разбились, и их куски лежат в музеях под разными номерами. Программа умеет отобрать 50 похожих кусков, но нужный редко ставит первым. Дальше список надо читать."
+   "ru": "Глиняные таблички разбились, и их куски лежат в музеях под разными номерами. Программа умеет отобрать 50 похожих кусков, но нужный редко ставит первым. Дальше весь список надо читать."
   },
   "claim": {
-   "en": "A language model that reads all 50 pieces puts a piece of the same tablet (a join) first more often than a trained simple program does on the same lists.",
-   "ru": "Языковая модель, прочитав 50 кусков, чаще ставит первым кусок той же таблички (это и есть стык), чем обученная простая программа на тех же списках."
+   "en": "After reading the texts of 50 pieces, a language model puts a piece of the same tablet (two such pieces are a join) first more often than a simple trained program does on the same lists. They do not see the same things: the model reads the texts, the program adds up 11 numbers about each piece.",
+   "ru": "Языковая модель, прочитав тексты 50 кусков, чаще ставит первым кусок той же таблички (два таких куска называют стыком), чем простая обученная программа на тех же списках. Сведения у них разные: модель читает тексты, программа складывает 11 чисел о каждом куске."
   },
   "goal": {
    "kind": "found_first",
@@ -394,8 +398,8 @@
      "ru": "Взяли 55 списков"
     },
     "text": {
-     "en": "Each has one piece with a known join and 50 candidates from a plain search, the right one among them. These tablets had been set aside and were not used for tuning.",
-     "ru": "В каждом: кусок с уже известным стыком и 50 кандидатов простого поиска, нужный среди них. Эти таблички отложили заранее, не для настройки."
+     "en": "For 243 pieces with a known neighbour a plain search picked 50 similar ones each; the neighbour got in 119 times. From these lists one per tablet was taken: 55. The tablets had been set aside beforehand.",
+     "ru": "Для 243 кусков с известным соседом простой поиск отобрал по 50 похожих; сосед попал туда 119 раз. Из этих списков взяли по одному на табличку: 55. Таблички отложили заранее."
     },
     "icon": "list"
    },
@@ -405,8 +409,8 @@
      "ru": "Спросили модель"
     },
     "text": {
-     "en": "It saw the texts, period and size, in random order, without museum numbers or scholars' notes. It was told that a join is there, and named its ten best.",
-     "ru": "Она видела тексты, эпоху и размеры, вперемешку, без музейных номеров и пометок учёных. Ей сказали, что стык в списке есть; она назвала десять лучших."
+     "en": "It saw the period, the size and the texts, with the signs that editors (the scholars who published them) had filled in, but neither numbers nor collection. It was told that the neighbour is in the list, and named its ten best.",
+     "ru": "Она видела эпоху, размеры и тексты вместе со знаками, которые дописали издатели (опубликовавшие их учёные), но не номера и не собрание. Ей сказали, что сосед в списке есть; она назвала десять лучших."
     },
     "icon": "judge"
    },
@@ -416,19 +420,19 @@
      "ru": "Сравнили с программой"
     },
     "text": {
-     "en": "A simple program, trained on other tablets, ordered the same 55 lists.",
-     "ru": "Те же 55 списков упорядочила простая программа, обученная на других табличках."
+     "en": "A simple program, trained on other tablets, ordered the same lists. It adds up 11 numbers: the places of the piece in three searches, the share of common signs, period, collection, closeness of museum numbers, width, length of text.",
+     "ru": "Те же списки упорядочила простая программа, обученная на других табличках. Она складывает 11 чисел: места куска в трёх поисках, долю общих знаков, эпоху, собрание, близость номеров, ширину, длину текста."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Looked for hints",
-     "ru": "Искали подсказки"
+     "en": "Checked for hints",
+     "ru": "Проверили на подсказки"
     },
     "text": {
-     "en": "We removed the signs that editors had restored: 34 of 55 were right. Asked from memory, without a list, the model named the right piece once in 55.",
-     "ru": "Убрали знаки, дописанные издателями: верно 34 из 55. Без списка, по памяти, модель назвала нужный кусок один раз из 55."
+     "en": "With the filled-in signs taken out of the texts for the model, 34 of 55 were right. To test its memory, it was shown one piece without a list and asked for the number of the neighbour: 1 of 55 right.",
+     "ru": "Когда из текстов для модели убрали дописанные знаки, верно было 34 из 55. Чтобы проверить память, ей показали один кусок без списка и спросили номер соседа: верно 1 из 55."
     },
     "icon": "lock"
    }
@@ -448,8 +452,8 @@
      "id": "llm",
      "icon": "judge",
      "label": {
-      "en": "Model reads the list",
-      "ru": "Модель читает список"
+      "en": "Model reads the texts",
+      "ru": "Модель читает тексты"
      },
      "role": "action"
     },
@@ -457,8 +461,8 @@
      "id": "simple",
      "icon": "compare",
      "label": {
-      "en": "Simple program orders it",
-      "ru": "Простая программа"
+      "en": "Program adds 11 numbers",
+      "ru": "Программа складывает 11 чисел"
      },
      "role": "baseline"
     },
@@ -466,7 +470,7 @@
      "id": "bare",
      "icon": "text",
      "label": {
-      "en": "Without restored signs",
+      "en": "Without filled-in signs",
       "ru": "Без дописанных знаков"
      },
      "role": "control"
@@ -484,8 +488,8 @@
      "id": "res",
      "icon": "count",
      "label": {
-      "en": "Who is right first",
-      "ru": "Кто чаще прав"
+      "en": "33 against 16",
+      "ru": "33 против 16"
      },
      "role": "result"
     }
@@ -532,20 +536,20 @@
    }
   },
   "yes_if": {
-   "en": "The model's lead is above zero over the whole interval, it stays without the restored signs, and from memory the model names fewer than 10 in 100.",
-   "ru": "Перевес модели выше нуля на всём интервале, сохраняется без дописанных знаков, а по памяти она называет меньше 10 из 100."
+   "en": "The model’s lead is above zero even at the low end, it stays without the filled-in signs, and from memory the model names the neighbour in fewer than 10 cases out of 100.",
+   "ru": "Перевес модели больше нуля даже по нижней границе, сохраняется без дописанных знаков, а по памяти она называет соседа меньше чем в 10 случаях из 100."
   },
   "no_if": {
-   "en": "The lead is surely below 10 lists in 100.",
-   "ru": "Перевес заведомо меньше 10 списков из 100."
+   "en": "Even the high end of the lead is below 10 lists in 100.",
+   "ru": "Даже верхняя граница перевеса меньше 10 списков из 100."
   },
   "rule_timing": {
-   "en": "Written before counting, but in private notes. An exact test stood there; here the interval replaces it.",
-   "ru": "Записано до счёта, но в личных заметках. Там стоял точный тест, здесь его заменяет интервал."
+   "en": "Before the model was run, one condition was written in private notes: the model is right more often than the program, by an exact test on the same lists; from outside this cannot be checked. The limit for “no” and the checks for hints entered the rule later. The measure was at first the first ten. It was changed to the first place once the program’s own result on the lists set aside had been seen: it had the neighbour in the ten almost every time. The model had not been run yet.",
+   "ru": "До запуска модели в личных заметках записали одно условие: модель права чаще программы, точный тест по тем же спискам; снаружи это не проверить. Порог для «нет» и проверки на подсказки вошли в правило потом. Мерой сначала была первая десятка. Её сменили на первое место, когда увидели результат самой программы на отложенных списках: она и так почти всегда ставила соседа в десятку. Модель тогда ещё не запускали."
   },
   "result": {
-   "en": "Out of 100 such lists the model is right first in 60, the program in 29: 31 more. The interval runs from 14.5 to 45.5, so chance does not explain the lead.",
-   "ru": "На 100 списков модель сразу права в 60, программа в 29: на 31 больше. Интервал от 14,5 до 45,5: это не случайность."
+   "en": "The model put the neighbour first in 33 lists of 55, the program in 16. Per 100 lists the lead is 30.9; with another set of tablets it would probably lie between 14.5 and 45.5. By the measure chosen at first, the first ten, a lead is not proven: 53 against 47 of 55.",
+   "ru": "Модель поставила соседа первым в 33 списках из 55, программа в 16. На 100 списков перевес 30,9; с другим набором табличек вышло бы, вероятно, от 14,5 до 45,5. По первоначальной мере, первой десятке, перевес не доказан: 53 против 47 из 55."
   },
   "chart": {
    "metrics": [
@@ -554,26 +558,63 @@
     "search_first"
    ],
    "axis": {
-    "en": "share of lists with the right piece first",
-    "ru": "доля списков, где нужный кусок первый"
+    "en": "in how many lists out of 100 the neighbouring piece is first",
+    "ru": "в скольких списках из 100 соседний кусок стоит первым"
    },
    "zero": {
-    "en": "0: the right piece is never first",
-    "ru": "0: нужный кусок ни разу не первый"
+    "en": "0: never first",
+    "ru": "0: ни разу не первый"
    },
    "threshold": null
   },
   "meaning": {
-   "en": "A model is useful as the last step, for reading a shortlist. The search before it is the weak place: the right piece gets into the 50 in only 49% of 243 cases.",
-   "ru": "Модель полезна на последнем шаге, когда надо прочесть короткий список. Слабое место раньше: нужный кусок попадает в эти 50 лишь в 49% из 243 случаев."
+   "en": "A model is useful as the last step, for reading a shortlist. The weak place comes before it: the neighbour got into the list in only 119 searches of 243.",
+   "ru": "Модель полезна на последнем шаге, когда надо прочесть короткий список. Слабое место раньше: сосед попал в список лишь в 119 поисках из 243."
   },
   "doubt": {
-   "en": "The model knew that a join was in the list; in real work nobody knows that. It is also too sure of itself: when it stated 80% or more, 23 of 34 answers were right.",
-   "ru": "Модель знала, что стык в списке есть; в настоящей работе этого не знает никто. И она самоуверенна: при заявленных 80% и выше верны 23 ответа из 34."
+   "en": "The model knew that the neighbour was in the list; in real work nobody knows that. Whether the reading itself helped, or the fact that the model saw more than the program, this test does not separate. The model is too sure of itself: where it stated 80% or more, 23 of 34 answers were right.",
+   "ru": "Модель знала, что сосед в списке есть; в настоящей работе этого не знает никто. Помогло ли само чтение или то, что модель видела больше программы, эта проверка не разделяет. Модель самоуверенна: где она заявляла 80% и выше, верны 23 ответа из 34."
   },
   "lost": {
    "en": "The effort setting and program version were not kept, and a new run will not give the same answers word for word.",
    "ru": "Не сохранены настройка усилия и версия программы; повтор не будет дословным."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "23,288 records; from them a plain search picked 50 for each list. The neighbour got into the list in 119 searches of 243.",
+     "ru": "23 288 записей; из них простой поиск отбирал по 50 в каждый список. Сосед попал туда в 119 поисках из 243."
+    },
+    "source": "results/plain-search.csv: known join, 243, top_50 0.49 (= 119/243); HYPOTHESES.md#t1; снимок eBL 2023"
+   },
+   "train": {
+    "text": {
+     "en": "The language model was not trained by us. The simple program learned from lists of the other, working half; how many there were is not recorded.",
+     "ru": "Языковую модель мы не обучали. Простую программу учили на списках другой, рабочей половины; сколько их было, не записано."
+    },
+    "source": "src/rerank_simple.py, список dev: его длина нигде не напечатана"
+   },
+   "tune": {
+    "text": {
+     "en": "The plain search was chosen from 18 versions on 80 searches of the working half. Whether the task for the model was tried out there is not recorded.",
+     "ru": "Простой поиск выбрали из 18 вариантов по 80 поискам рабочей половины. Пробовали ли там задание для модели, не записано."
+    },
+    "source": "src/baseline.py: VARIANTS (3 x 3 x 2), qs[:80]"
+   },
+   "test": {
+    "text": {
+     "en": "55 lists, one per tablet, from the half set aside. It was opened for the first time, on 22 December 2026.",
+     "ru": "55 списков, по одному на табличку, из отложенной половины. Её открыли впервые, 22 декабря 2026."
+    },
+    "source": "hypotheses/T1/data.csv; src/agent.py, sample(); рабочие заметки, не опубликованы: docs/plan.md, коммиты 6ad86fc и 414ae2f"
+   },
+   "counts": {
+    "text": {
+     "en": "Neighbour first: model 33 of 55, simple program 16 of 55, plain search 11 of 55. Only the model was right 21 times, only the program 4.",
+     "ru": "Сосед первый: модель 33 из 55, простая программа 16 из 55, простой поиск 11 из 55. Права только модель 21 раз, только программа 4."
+    },
+    "source": "пересчёт hypotheses/T1/data.csv"
+   }
   }
  }
 }

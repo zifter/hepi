@@ -494,17 +494,21 @@
   }
  ],
  "page": {
+  "title": {
+   "en": "Does comparing line by line name a small piece’s text more often?",
+   "ru": "Чаще ли узнаёт сочинение обломка сравнение строка за строкой?"
+  },
   "answer": {
-   "en": "Yes, but only for literary pieces from one collection, CDLI. For the other, eBL, it is not proven.",
-   "ru": "Да, но только для литературных обломков из одного собрания, CDLI. Для другого, eBL, не доказано."
+   "en": "For small literary pieces from the CDLI collection it does: 241 of 267 are named correctly against 221 by the measure that eBL uses. For the eBL collection it is not proven: 29 of 61 against 25, and the line was found for only 20 of 35.",
+   "ru": "На мелких литературных обломках из собрания CDLI чаще: верно названы 241 из 267 против 221 у меры сходства, которой пользуется eBL. Для собрания eBL не доказано: 29 из 61 против 25, а строка найдена лишь у 20 из 35."
   },
   "why": {
    "en": "A small piece may carry a few signs from each line of a well-known text, and nobody has noticed. If we name the text and the line, we know what stood on the piece and what to look for beside it.",
    "ru": "На мелком обломке бывает по нескольку знаков от строк известного сочинения, а никто этого не заметил. Если назвать сочинение и строку, станет ясно, что стояло рядом и какой кусок искать."
   },
   "claim": {
-   "en": "A program that takes the order of lines into account names the text of a small literary piece from CDLI more often than the measure used by eBL, which ignores the order, and finds the line.",
-   "ru": "Программа, которая учитывает порядок строк, чаще верно называет сочинение литературного обломка из CDLI, чем мера сходства eBL, где порядок не важен, и находит строку."
+   "en": "A program that compares a small literary piece from CDLI line by line, and wants the lines in the same order, names its text more often than the eBL measure, which compares it with the whole text at once, and it finds the line.",
+   "ru": "Программа, которая сличает мелкий литературный обломок из CDLI строка за строкой и требует того же порядка строк, чаще верно называет его сочинение, чем мера eBL, которая сличает его сразу со всем текстом, и находит строку."
   },
   "goal": {
    "kind": "piece_named",
@@ -525,8 +529,8 @@
     "value": 0.903,
     "metric": "program",
     "say": {
-     "en": "90.3 with line order",
-     "ru": "90,3 с порядком строк"
+     "en": "90.3 line by line",
+     "ru": "90,3 строка за строкой"
     }
    },
    "target": null
@@ -538,30 +542,30 @@
      "ru": "Вырезали обломки"
     },
     "text": {
-     "en": "From tablets already identified the computer cut pieces of 5 lines, up to 5 signs each: 359 from CDLI and 310 from eBL, two open collections of tablet texts.",
-     "ru": "Из уже узнанных табличек компьютер вырезал обломки в 5 строк до 5 знаков: 359 из CDLI и 310 из eBL, двух открытых собраний текстов."
+     "en": "From tablets already identified the computer cut pieces of 5 lines, up to 5 signs each: 359 literary ones from CDLI and 310 from eBL, two open collections of tablet texts.",
+     "ru": "Из уже узнанных табличек компьютер вырезал обломки в 5 строк до 5 знаков: 359 литературных из CDLI и 310 из eBL, двух открытых собраний текстов."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Looked for the text",
-     "ru": "Искали сочинение"
+     "en": "Line by line",
+     "ru": "Строка за строкой"
     },
     "text": {
-     "en": "The program looks for the same runs of signs on other tablets, going in the same order of lines. The title is hidden.",
-     "ru": "Программа ищет те же цепочки знаков на других табличках, причём в том же порядке строк. Название скрыто."
+     "en": "The program looks for the same runs of signs in the lines of other tablets and adds up the lines that go in the same order. The title is hidden.",
+     "ru": "Программа ищет те же цепочки знаков в строках других табличек и складывает те строки, что идут в том же порядке. Название скрыто."
     },
     "icon": "search"
    },
    {
     "title": {
-     "en": "Against the eBL measure",
-     "ru": "Сравнили"
+     "en": "Whole text at once",
+     "ru": "Весь текст сразу"
     },
     "text": {
-     "en": "The same pieces by the eBL measure. Only those with a line on another tablet were compared: 267 in CDLI.",
-     "ru": "Те же обломки мерой eBL. Сравнивали только те, чья строка есть и на другой табличке: в CDLI их 267."
+     "en": "The eBL measure takes the text as a whole: the order of lines does not matter to it, and it weighs the runs of signs differently. Only pieces with a line on another tablet were compared: 267 in CDLI, 61 in eBL.",
+     "ru": "Мера eBL берёт текст целиком: порядок строк ей не важен, и цепочки знаков она взвешивает иначе. Сравнивали только обломки, чья строка есть и на другой табличке: 267 в CDLI и 61 в eBL."
     },
     "icon": "compare"
    },
@@ -592,8 +596,8 @@
      "id": "ours",
      "icon": "search",
      "label": {
-      "en": "With line order",
-      "ru": "С порядком строк"
+      "en": "Line by line",
+      "ru": "Строка за строкой"
      },
      "role": "action"
     },
@@ -601,8 +605,8 @@
      "id": "base",
      "icon": "compare",
      "label": {
-      "en": "eBL measure",
-      "ru": "Мера eBL"
+      "en": "Whole text (eBL)",
+      "ru": "Весь текст (eBL)"
      },
      "role": "baseline"
     },
@@ -637,8 +641,8 @@
      "id": "res",
      "icon": "count",
      "label": {
-      "en": "90.3 against 82.8",
-      "ru": "90,3 против 82,8"
+      "en": "241 against 221",
+      "ru": "241 против 221"
      },
      "role": "result"
     }
@@ -701,8 +705,8 @@
    "ru": "«Да» записано до счёта, в личных заметках; «нет» добавлено вместе с карточкой."
   },
   "result": {
-   "en": "Per 100 CDLI pieces 7.5 more were named correctly, probably between 4.5 and 10.9. With shuffled signs only 6.1 were right. On eBL 47.5 against 41, but the line is right for only 57.1 of 100 instead of 85.",
-   "ru": "На 100 обломков CDLI верно названо на 7,5 больше, вероятно, от 4,5 до 10,9. С перемешанными знаками верных лишь 6,1. На eBL 47,5 против 41, но строка верна лишь у 57,1 из 100 вместо 85."
+   "en": "Of 267 CDLI pieces 241 were named correctly against 221: 7.5 more per 100, probably between 4.5 and 10.9. The line was found to within 2 for 216 of the 241. With shuffled signs only 18 of 294 were right, 6.1 per 100. On eBL it is 29 of 61 against 25, but the line is right for 20 of 35, 57.1 per 100 instead of 85.",
+   "ru": "Из 267 обломков CDLI верно названы 241 против 221: на 7,5 больше на каждые 100, вероятно, от 4,5 до 10,9. Строка найдена с точностью до 2 у 216 из 241. С перемешанными знаками верных лишь 18 из 294, 6,1 на 100. На eBL 29 из 61 против 25, но строка верна у 20 из 35, 57,1 на 100 вместо 85."
   },
   "chart": {
    "metrics": [
@@ -726,9 +730,54 @@
    "ru": "Мелкие литературные обломки можно раскладывать по сочинениям там, где размечено много строк: в CDLI их 85 328, в eBL только 6 285."
   },
   "doubt": {
-   "en": "The computer cuts cleanly, real pieces are more worn. All the texts had already been identified by somebody. The program said “I know” for only a third of the texts it could have known. The eBL part rests on 61 pieces.",
-   "ru": "Компьютер режет чисто, настоящие обломки стёрты сильнее. Все сочинения уже кто-то узнал раньше. «Знаю» программа сказала лишь о трети известных ей. Часть про eBL держится на 61 обломке."
+   "en": "The two methods differ in several ways, so it is not shown that the order of the lines is what helps. The gain holds for small pieces: on whole tablets of the other half there was almost none. The computer cuts cleanly, real pieces are more worn. All the texts had already been identified by somebody. The program said “I know” for 109 of the 294 texts it could have known.",
+   "ru": "Два способа отличаются сразу несколькими вещами, поэтому не показано, что помогает именно порядок строк. Прибавка есть на мелких обломках: на целых табличках другой половины её почти не было. Компьютер режет чисто, настоящие обломки стёрты сильнее. Все сочинения уже кто-то узнал раньше. «Знаю» программа сказала о 109 из 294 известных ей."
   },
-  "lost": null
+  "lost": null,
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "CDLI: 85,328 labelled lines on 2,809 tablets, 814 texts. eBL: 6,285 lines on 623 tablets, 521 texts.",
+     "ru": "CDLI: 85 328 размеченных строк на 2 809 табличках, 814 сочинений. eBL: 6 285 строк на 623 табличках, 521 сочинение."
+    },
+    "source": "data/restore/ident-tune.log:2,25"
+   },
+   "train": {
+    "text": {
+     "en": "Naming a text needed no training. The answer “I know” was learned from 1,581 examples of the other half, both small pieces and whole tablets.",
+     "ru": "Называть сочинение не учили. Ответу «знаю» учили на 1 581 примере из другой половины: это и обломки, и целые таблички."
+    },
+    "source": "pf-I1b.log:20 (1581 queries to learn from); src/identify.py (tune)"
+   },
+   "tune": {
+    "text": {
+     "en": "Four limits for noise and two models of confidence, on the same other half.",
+     "ru": "Четыре порога шума и две модели уверенности, на той же другой половине."
+    },
+    "source": "card.json: plan.data, plan.variants; tablet-joins src/restore/plan.md:32"
+   },
+   "test": {
+    "text": {
+     "en": "359 pieces from CDLI, 267 of them with a line on another tablet, and 310 from eBL, 61 of them; tablets set aside in advance. The count was repeated twice with the same rule.",
+     "ru": "359 обломков из CDLI, из них у 267 строка есть на другой табличке, и 310 из eBL, из них у 61; таблички отложены заранее. Счёт повторяли дважды по тому же правилу."
+    },
+    "source": "hypotheses/I1/data.csv; pf-I1b.log:23-24; HYPOTHESES.md#i1 («Repeated», «Recounted»)"
+   },
+   "counts": {
+    "text": {
+     "en": "CDLI: 241 of 267 against 221 of 267; the line was found for 216 of 241. eBL: 29 of 61 against 25 of 61; the line for 20 of 35.",
+     "ru": "CDLI: 241 из 267 против 221 из 267; строка найдена у 216 из 241. eBL: 29 из 61 против 25 из 61; строка у 20 из 35."
+    },
+    "source": "hypotheses/I1/data.csv; пересчёт audit-work/recount_i1.py"
+   }
+  },
+  "elsewhere": {
+   "18": "hypotheses/I1/data.csv: верные при перемешанных знаках, CDLI literary (0.061)",
+   "216": "hypotheses/I1/data.csv: строка с точностью до 2, CDLI literary (0.896)",
+   "20": "hypotheses/I1/data.csv: строка с точностью до 2, eBL (0.571)",
+   "35": "hypotheses/I1/data.csv: узнанные обломки eBL",
+   "109": "hypotheses/I1/data.csv: ответы «знаю», CDLI literary",
+   "294": "hypotheses/I1/data.csv: обломки CDLI literary, чьё сочинение есть на другой табличке"
+  }
  }
 }

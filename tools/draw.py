@@ -22,7 +22,9 @@ def both(p, tag="span", cls=""):
 
 def wrap(text, width):
     out = [""]
-    for w in text.split():
+    # a long word may be parted at its hyphen
+    words = [x for w in text.split() for x in (re.findall(r"[^-]+-?", w) if len(w) > width and "-" in w else [w])]
+    for w in words:
         if out[-1] and len(out[-1]) + 1 + len(w) > width:
             out.append(w)
         else:
@@ -260,7 +262,7 @@ def flow(f, tall):
         role = N[i]["role"]
         out += box(role, x, y, w, h) + f'<g class="ng {role}">' + icon(N[i]["icon"], x + w / 2 - 10, y + 7, 20)
         room = w - {"control": 30, "input": 22}.get(role, 14)  # the text does not touch the outline
-        word = max(len(x) for l in LANG for x in N[i]["label"][l].split())
+        word = max(len(x) for l in LANG for w_ in N[i]["label"][l].split() for x in (w_.split("-") if len(w_) > 12 else [w_]))
         size = max(9.5, min(13, room / word / 0.6))  # a long word in a narrow box
         chars = max(word, int(room / size / 0.56))
         lines = max(len(wrap(N[i]["label"][l], chars)) for l in LANG)

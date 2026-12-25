@@ -261,17 +261,21 @@
   "type": "forest"
  },
  "page": {
+  "title": {
+   "en": "Does our new photo reading help to find more neighbouring pieces?",
+   "ru": "Помогает ли наше новое чтение фото найти больше соседних кусков?"
+  },
   "answer": {
-   "en": "No benefit shown: many more signs were read correctly, yet almost the same number of neighbours was found.",
-   "ru": "Пользы не показано: верно прочитанных знаков стало намного больше, а соседей нашлось почти столько же."
+   "en": "The share of right sign triples doubled, yet the neighbour was found in 50 of 193 searches instead of 49.",
+   "ru": "Доля верных троек знаков выросла вдвое, а сосед нашёлся в 50 поисках из 193 вместо 49."
   },
   "why": {
    "en": "The machine reading of photos on the eBL site, an open cuneiform database, is full of errors: 21.8% of triples of adjacent signs are right. We built another reading with 44.3% right. Search seemed bound to improve too.",
    "ru": "Машинное чтение фото на сайте eBL, открытой базе клинописи, полно ошибок: верны 21,8% троек соседних знаков. Мы собрали другое чтение, где верных троек 44,3%. Казалось, что и поиск станет лучше."
   },
   "claim": {
-   "en": "With a more accurate photo reading the program puts the neighbour in the first ten answers more often than with the site's reading. A neighbour is another piece of the same tablet; such a pair is called a join.",
-   "ru": "По более точному чтению фото программа чаще ставит соседа в первую десятку ответов, чем по чтению сайта. Сосед — другой кусок той же таблички; такая пара называется стыком."
+   "en": "With our new photo reading the program puts the neighbour in the first ten answers more often than with the reading of the eBL site. The new reading differs in three things at once: the photo is read at several scales, uncertain signs are kept, and sign sequences are chosen by statistics. A neighbour is another piece of the same tablet; such a pair is called a join.",
+   "ru": "По нашему новому чтению фото программа чаще ставит соседа в первую десятку ответов, чем по чтению сайта eBL. Новое чтение отличается сразу тремя вещами: снимок читают в нескольких масштабах, берут и неуверенные знаки, а цепочки знаков выбирают по статистике. Сосед — другой кусок той же таблички; такая пара называется стыком."
   },
   "goal": {
    "kind": "found_in_ten",
@@ -284,16 +288,16 @@
     "value": 0.254,
     "metric": "site",
     "say": {
-     "en": "25.4 of 100 with the site's reading",
-     "ru": "25,4 из 100 по чтению сайта"
+     "en": "49 of 193 (25.4 of 100) with the site's reading",
+     "ru": "49 из 193 (25,4 из 100) по чтению сайта"
     }
    },
    "after": {
     "value": 0.259,
     "metric": "new",
     "say": {
-     "en": "25.9 of 100 with the new reading",
-     "ru": "25,9 из 100 по новому чтению"
+     "en": "50 of 193 (25.9 of 100) with the new reading",
+     "ru": "50 из 193 (25,9 из 100) по новому чтению"
     }
    },
    "target": null
@@ -305,8 +309,8 @@
      "ru": "Взяли известные пары"
     },
     "text": {
-     "en": "193 pieces from 95 tablets with a known neighbour, a photo and the site's reading.",
-     "ru": "193 куска с 95 табличек: сосед известен, есть фото и чтение сайта."
+     "en": "193 pieces from 95 tablets with a known neighbour, a photo and the site's reading. 88 of them had already been in R1.",
+     "ru": "193 куска с 95 табличек: сосед известен, есть фото и чтение сайта. 88 из них уже были в R1."
     },
     "icon": "pieces"
    },
@@ -316,19 +320,30 @@
      "ru": "Прочитали фото заново"
     },
     "text": {
-     "en": "An open program found the signs on the photo, and a language model picked the likeliest sequences. It is not a chatbot but statistics on which signs usually follow each other.",
-     "ru": "Открытая программа нашла знаки на фото, а языковая модель выбрала самые вероятные цепочки. Это не чат-бот, а статистика: какие знаки обычно идут подряд."
+     "en": "An open program finds the signs; by our notes the site uses the same one. But we gave it the photo whole and at three scales, and kept uncertain signs too.",
+     "ru": "Знаки ищет открытая программа; по нашим записям, такая же работает на сайте. Но мы дали ей снимок целиком и в трёх масштабах и оставили неуверенные знаки."
     },
     "icon": "photo"
    },
    {
     "title": {
-     "en": "Changed only the reading",
-     "ru": "Поменяли только чтение"
+     "en": "Chose sign sequences",
+     "ru": "Выбрали цепочки знаков"
     },
     "text": {
-     "en": "The same program searched for the neighbour twice: with the site's reading and with the new one.",
-     "ru": "Одна и та же программа искала соседа дважды: по чтению сайта и по новому."
+     "en": "Of the possible signs we took those that more often follow each other in the texts of other tablets. This is counting, not a chatbot.",
+     "ru": "Из возможных знаков брали те, что чаще идут подряд в текстах других табличек. Это подсчёт, а не чат-бот."
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "Compared the search",
+     "ru": "Сравнили поиск"
+    },
+    "text": {
+     "en": "The same program looked for the neighbour among 23,288 pieces with the site's reading and with the new one. With another tablet's reading it was found once in 193 searches.",
+     "ru": "Одна и та же программа искала соседа среди 23 288 кусков по чтению сайта и по новому. По чужому чтению сосед нашёлся 1 раз из 193."
     },
     "icon": "compare"
    },
@@ -359,8 +374,8 @@
      "id": "new",
      "icon": "text",
      "label": {
-      "en": "New, better reading",
-      "ru": "Новое, точнее чтение"
+      "en": "New reading",
+      "ru": "Новое чтение"
      },
      "role": "action"
     },
@@ -434,25 +449,25 @@
   },
   "scene": {
    "idea": {
-    "en": "The new reading fills in more signs but misses the rare one that gives the neighbour away.",
-    "ru": "Новое чтение заполнило больше знаков, но пропустило редкий — тот, по которому узнают соседа."
+    "en": "The new reading has more correct signs, but the neighbour does not rise in the list. Perhaps the rare sign that gives it away is still missing.",
+    "ru": "Верных знаков в новом чтении больше, а сосед в списке не поднялся. Возможно, не хватает редкого знака, по которому его узнают."
    }
   },
   "yes_if": {
    "en": "The lower end of the interval for the gain is above zero.",
-   "ru": "Нижний край интервала прироста выше нуля."
+   "ru": "Нижний край интервала прибавки выше нуля."
   },
   "no_if": {
    "en": "The lower end of the interval for the gain is not above zero.",
-   "ru": "Нижний край интервала прироста не выше нуля."
+   "ru": "Нижний край интервала прибавки не выше нуля."
   },
   "rule_timing": {
    "en": "Written before counting, but in private notes, so nobody outside can check it.",
    "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить."
   },
   "result": {
-   "en": "Per 100 searches there were 0.5 more hits. The likely range is −5.2 to +6.4: it could be worse or better. Without hints it is −0.9, also indistinguishable from zero.",
-   "ru": "На 100 поисков прибавилось 0,5 удачных. Вероятный интервал — от −5,2 до +6,4: могло стать и хуже, и лучше. Без подсказок −0,9, тоже неотличимо от нуля."
+   "en": "50 hits instead of 49 in 193 searches: 25 neighbours were found only with the new reading, 24 only with the site's. That is +0.5 per 100 searches, with a likely range of −5.2 to +6.4: it could be worse or better. Without hints 19 instead of 20 in 115 searches, −0.9.",
+   "ru": "50 удач вместо 49 на 193 поиска: 25 соседей нашлись только по новому чтению, 24 — только по чтению сайта. На 100 поисков это +0,5, вероятный интервал — от −5,2 до +6,4: могло стать и хуже, и лучше. Без подсказок 19 вместо 20 на 115 поисков, −0,9."
   },
   "chart": {
    "metrics": [
@@ -460,26 +475,63 @@
     "gain_strict"
    ],
    "axis": {
-    "en": "Extra hits per 100 searches (0.1 = 10)",
-    "ru": "Прирост удач на 100 поисков (0,1 = 10)"
+    "en": "Extra hits per 100 searches (193 in all, 115 without hints)",
+    "ru": "Прибавка удач на 100 поисков (всего 193, без подсказок 115)"
    },
    "zero": {
     "en": "0 means the new reading searches no better than the site's",
-    "ru": "0 — новое чтение ищет не лучше сайта"
+    "ru": "0 — новое чтение ищет не лучше чтения сайта"
    },
    "threshold": 0
   },
   "meaning": {
-   "en": "A higher share of correct signs does not by itself promise better search. The likely cause: rare signs give the neighbour away, and the new reading finds fewer of them. R6 followed this up.",
-   "ru": "Доля верных знаков сама по себе не обещает лучшего поиска. Вероятная причина: соседа выдают редкие знаки, а их новое чтение находит реже. Это проверяли дальше, в R6."
+   "en": "A higher share of correct signs does not by itself promise better search. A possible cause: rare signs give the neighbour away, and on the pieces used for tuning the new reading found fewer of them, 3.5% against 9.3%. R6 followed this up.",
+   "ru": "Доля верных знаков сама по себе не обещает лучшего поиска. Возможная причина: соседа выдают редкие знаки, а на настроечных кусках новое чтение находило их реже, 3,5% против 9,3%. Это проверяли дальше, в R6."
   },
   "doubt": {
-   "en": "A gain of up to 6.4 per 100 is not ruled out. Many pieces come from tablets used in earlier tests. The numbers predate a fix in how two-language lines are parsed.",
-   "ru": "Прирост до 6,4 на 100 не исключён. Многие куски — с табличек, уже бывших в прежних проверках. Числа посчитаны до исправления ошибки в разборе двуязычных строк."
+   "en": "On its own this test is too small: a gain of up to 6.4 per 100 is not ruled out, so \"not proven\" would be more exact. But in another 257 searches (R5) the new reading alone found 60 neighbours and the site's 65, which makes a gain above 5 unlikely. 180 of the 193 pieces come from tablets of R1.",
+   "ru": "Сама по себе проверка мала: прибавка до 6,4 на 100 не исключена, и точнее было бы «не доказано». Но в других 257 поисках (R5) новое чтение в одиночку нашло 60 соседей, а чтение сайта — 65, так что прибавка больше 5 маловероятна. 180 из 193 кусков — с табличек R1."
   },
   "lost": {
    "en": "The code is not published; the versions of the photos and readings were not recorded.",
    "ru": "Код не выложен; версии фото и чтений не записаны."
+  },
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "23,288 pieces, by their texts.",
+     "ru": "23 288 кусков, по их текстам."
+    },
+    "source": "рабочие заметки, не опубликованы: src/rank5/plan6.md:4; снимок eBL 2023"
+   },
+   "train": {
+    "text": {
+     "en": "Search program from R1: scholars' texts, 574–624 searches from 223–234 tablets. Sign sequences: 1,655,043 signs from 21,549 other pieces. The program that finds signs was taken ready-made; the list of its training photos is not published.",
+     "ru": "Программа поиска из R1: тексты учёных, 574–624 поиска с 223–234 табличек. Цепочки знаков: 1 655 043 знака с 21 549 других кусков. Программа, которая находит знаки, взята готовой; список её учебных фото не опубликован."
+    },
+    "source": "рабочие заметки, не опубликованы: data/rank5/feat-v2.pkl; src/ocr8/plan.md:4, 9, 23; src/ocr8/lm.py и data/ocr8/lm.pkl"
+   },
+   "tune": {
+    "text": {
+     "en": "About 35 settings of the reading on 77 pieces, then 1 reading of 3 on 67 pieces with a known copy (another tablet with the same text). On such pieces the new reading found 3.5% of rare signs, the site's 9.3%.",
+     "ru": "Около 35 настроек чтения на 77 кусках, потом 1 чтение из 3 на 67 кусках с известной копией (другой табличкой с тем же текстом). На таких кусках новое чтение находило 3,5% редких знаков, чтение сайта — 9,3%."
+    },
+    "source": "рабочие заметки, не опубликованы: src/ocr8/plan.md:6, 27, 68; data/ocr8/pipe-choose.log"
+   },
+   "test": {
+    "text": {
+     "en": "193 searches from 95 tablets; without hints 115 from 67. The new reading was counted on them for the first time, but 180 pieces come from tablets of R1, and 88 of them had been in R1 themselves.",
+     "ru": "193 поиска с 95 табличек; без подсказок 115 с 67. Новое чтение на них считали впервые, но 180 кусков — с табличек R1, и 88 из них сами уже были в R1."
+    },
+    "source": "hypotheses/R3/data.csv; рабочие заметки, не опубликованы: data/ocr8/frozen.json, data/rank5/ocr-q.json, src/ocr8/plan.md:22, 39"
+   },
+   "counts": {
+    "text": {
+     "en": "All 193: new reading 50, the site's 49 (25 found only with the new one, 24 only with the site's), another tablet's 1 (quick count). Without hints, 115 searches: 19 and 20. Another 257 searches, from R5: 60 and 65, that is −1.9 per 100 (−6.4 to +2.7).",
+     "ru": "Все 193: новое чтение 50, чтение сайта 49 (25 нашлись только по новому, 24 — только по чтению сайта), чужое 1 (быстрым счётом). Без подсказок, 115 поисков: 19 и 20. Другие 257 поисков, из R5: 60 и 65, то есть −1,9 на 100 (от −6,4 до +2,7)."
+    },
+    "source": "пересчёт hypotheses/R3/data.csv; чужое чтение — рабочие заметки, не опубликованы: data/ocr8/report-final.txt:33; 257 поисков — data/ocr8/indep-report.txt:38 и src/ocr8/plan.md:111"
+   }
   }
  }
 }
