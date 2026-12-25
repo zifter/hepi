@@ -4,7 +4,7 @@
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
- "verdict": "fails",
+ "verdict": "not proven",
  "evidence": {
   "en": "Tuning",
   "ru": "Данные настройки"
@@ -150,12 +150,12 @@
   "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
  },
  "conclusion": {
-  "en": "It looks good alone and adds nothing.",
-  "ru": "Сам по себе выглядит хорошо, но ничего не добавляет."
+  "en": "It looks good alone and adds nothing. Not proven either way until the copies are checked by eye.",
+  "ru": "Сам по себе выглядит хорошо, но ничего не добавляет. Пока копии не проверены глазами, вопрос не решён."
  },
  "weak": {
-  "en": "Not counted again after the scale fix.",
-  "ru": "После исправления масштаба не пересчитано."
+  "en": "Not counted again after the scale fix. The hard copies were named by a rule, not looked at one by one.",
+  "ru": "После исправления масштаба не пересчитано. Трудные копии назвало правило, поштучно их не смотрели."
  },
  "learned": {
   "en": "Even the number of views in a photo separates pairs. Each photo feature needs that control.",
@@ -220,9 +220,47 @@
     "ru": "Посчитано до исправления ошибки в масштабе фото."
    },
    "link": "trap-scale"
+  },
+  {
+   "reason": "weak test",
+   "note": {
+    "en": "All the hard copies here were named by a rule: if A copies B, and B belongs with C, then A copies C. Nobody looked at the pairs themselves. Without them this test has no negative examples.",
+    "ru": "Все трудные копии здесь назвало правило: если A копия B, а B относится к C, то A копия C. Сами пары никто не смотрел. Без них в этой проверке нет отрицательных примеров."
+   }
   }
  ],
  "picture": {
   "type": "forest"
- }
+ },
+ "verdict_differs": {
+  "en": "By the rule the result is \"fails\". But every hard copy here was named by a rule and not looked at, so we do not count this as a failure.",
+  "ru": "По правилу итог: «не работает». Но все трудные копии здесь назвало правило, их никто не смотрел, поэтому провалом мы это не считаем."
+ },
+ "before": [
+  {
+   "date": "2026-12-25",
+   "why": {
+    "en": "All the hard copies here were named by a rule: if A copies B, and B belongs with C, then A copies C. Nobody looked at the pairs themselves. Without them this test has no negative examples.",
+    "ru": "Все трудные копии здесь назвало правило: если A копия B, а B относится к C, то A копия C. Сами пары никто не смотрел. Без них в этой проверке нет отрицательных примеров."
+   },
+   "verdict": "fails",
+   "numbers": {
+    "gain": [
+     0.016,
+     -0.009,
+     0.041
+    ],
+    "alone": [
+     0.7,
+     0.61,
+     0.79
+    ],
+    "views": [
+     0.69,
+     0.579,
+     0.785
+    ]
+   }
+  }
+ ]
 }

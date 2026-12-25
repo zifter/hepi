@@ -4,7 +4,7 @@ A catalogue of every question this project has tested, including the ones that f
 
 A cuneiform tablet often survives as several pieces with different museum numbers. We look for pieces of **the same tablet** (a *join*) among tens of thousands of fragments. **We have not proven a single new join.** Pairs our search found that turned out to be real were already known to scholars.
 
-**Counts:** 49 entries: 11 holds, 18 fails, 14 not proven, 6 closed.
+**Counts:** 49 entries: 11 holds, 16 fails, 16 not proven, 6 closed.
 
 ## What works best
 
@@ -60,12 +60,12 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [H1](#h1) | Do letter size and handwriting separate joins from ordinary copies? | Tuning | 0.694 [0.62; 0.76] | holds |
 | [H2](#h2) | Can a large difference in sign width rule out a join? | Tuning | rejects 7.7% of real joins | fails |
 | [H3](#h3) | Does handwriting separate joins from hard copies well enough to use? | Tuning | 0.704 [0.63; 0.77]: a real difference, target 0.80 missed | fails |
-| [H4](#h4) | Can a network learn the scribe's hand? | Tuning | 0.732, shuffled labels 0.731 | fails |
+| [H4](#h4) | Can a network learn the scribe's hand? | Tuning | 0.732, shuffled labels 0.731 | not proven |
 | [H5](#h5) | Does the width of identical words filter out copies? | Held-out | loses 7.0% of joins, limit 5% | fails |
 | [H6](#h6) | Do wedge shapes identify a tablet in modern clay? | Tuning | 0.876 [0.82; 0.93] | holds |
 | [H7](#h7) | Do wedge shapes identify an ancient tablet? | Tuning | 0.820, rejected marks 0.717 | not proven |
 | [C1](#c1) | Does clay colour help? | Tuning | nothing added; joins can differ in colour | fails |
-| [C2](#c2) | Does the material of the break help? | Tuning | +0.016 [−0.009; 0.041] | fails |
+| [C2](#c2) | Does the material of the break help? | Tuning | +0.016 [−0.009; 0.041] | not proven |
 | [C3](#c3) | Does grey clay texture on photos help? | Held-out | 0.629, noise and sharpness alone 0.722 | closed |
 | [C4](#c4) | Does 3D surface relief identify a tablet? | Held-out | 0.715, scanner noise 0.523 | holds |
 | [S1](#s1) | Can broken edges be matched on photos? | Tuning | 0.483 [0.33; 0.63] | not proven |
@@ -362,7 +362,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Result (tuning):** writing + image network ([DINOv2](LITERATURE.md#oquab2023dinov2)) 0.704 [0.63; 0.77] after the scale fix (0.703 before). Text alone 0.520; adding writing and handwriting to text: +0.159 [0.073; 0.243], measured before the fix.
 - **Control:** photo conditions 0.515; the gain over them is +0.189 [0.084; 0.307]. For pairs photographed the same way: 0.684 [0.57; 0.79]. Cut-outs **without signs** still give 0.600, so part of the signal is clay or photography.
 - **Verdict: fails, measured by the target of 0.80 that we wrote in advance.** The upper end is 0.77, so no held-out test was run. **The difference itself is there:** it beats a coin and it beats photo conditions. That is enough for one argument among several, not enough to decide a pair or to filter a list. **Verdict changed on 2026-12-25**, was "holds": it had judged the difference, not the target.
-- **Weak point:** no independent check. See also [K4](#k4).
+- **Weak point:** no independent check. All 89 hard copies were named by a rule (a copy of a piece is a copy of its partner), nobody looked at the pairs. Against 98 other copies the score is 0.710 [0.641; 0.778], also below the target. See also [K4](#k4).
 - **Not recounted:** text alone, and the gain over it: counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
@@ -372,7 +372,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Compared:** a ready-made image network ([DINOv2](LITERATURE.md#oquab2023dinov2)) against a layer trained on known tablets; hard copies.
 - **Result (tuning):** ready-made 0.720 [0.65; 0.79], trained 0.732 [0.66; 0.80].
 - **Control:** the same training with shuffled tablet labels: 0.731 [0.66; 0.80].
-- **Verdict: fails.** Training did not learn the hand.
+- **Verdict: not proven.** Training did not learn the hand on these pairs. **Verdict changed on 2026-12-25**, was "fails": all the hard copies were named by a rule (a copy of a piece is a copy of its partner), nobody looked at the pairs.
 - **Weak point:** a small training set.
 - **Code:** not published.
 
@@ -426,7 +426,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Compared:** [image features](LITERATURE.md#oquab2023dinov2) of the broken surface, joins against hard copies.
 - **Result (tuning):** alone 0.70 [0.61; 0.79] (64 joins, 51 hard copies with usable cut-outs). Added to writing and handwriting: +0.016 [−0.009; 0.041].
 - **Control:** the **number of views in the photo**, with no clay at all, gives 0.69. The ordinary surface does as well as the break.
-- **Verdict: fails** to add anything.
+- **Verdict: not proven.** It added nothing on these pairs. **Verdict changed on 2026-12-25**, was "fails": all the hard copies were named by a rule (a copy of a piece is a copy of its partner), nobody looked at the pairs.
 - **Weak point:** not recalculated after the scale fix.
 - **Code:** not published.
 

@@ -208,8 +208,8 @@
   "ru": "Различие на этих данных есть: 0.704 [0.63; 0.77], лучше монетки и лучше условий съёмки. Этого хватает для одного довода среди нескольких. Чтобы решить судьбу пары или отсеять список, не хватает: мы требовали 0.80, а весь интервал ниже."
  },
  "weak": {
-  "en": "No independent check was made.",
-  "ru": "Независимой проверки не было."
+  "en": "No independent check was made. The hard copies were named by a rule, not looked at one by one. Against 98 other copies the score is 0.710 [0.641; 0.778], also below the target.",
+  "ru": "Независимой проверки не было. Трудные копии назвало правило, поштучно их не смотрели. Против 98 других копий оценка 0.710 [0.641; 0.778], тоже ниже цели."
  },
  "learned": {
   "en": "\"Better than chance\" and \"good enough\" are two questions, and need two rules.",
@@ -273,6 +273,13 @@
     "ru": "Одна часть («один текст» и прирост к нему) опирается на текст, как он читался до 2026-12-25, когда исправлена ошибка в двуязычных строках. Заново она не посчитана."
    },
    "link": "trap-bar"
+  },
+  {
+   "reason": "weak test",
+   "note": {
+    "en": "All the hard copies here were named by a rule: if A copies B, and B belongs with C, then A copies C. Nobody looked at the pairs themselves. Without them this test has no negative examples.",
+    "ru": "Все трудные копии здесь назвало правило: если A копия B, а B относится к C, то A копия C. Сами пары никто не смотрел. Без них в этой проверке нет отрицательных примеров."
+   }
   }
  ],
  "picture": {
