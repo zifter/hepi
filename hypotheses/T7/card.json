@@ -1,6 +1,7 @@
 {
  "id": "T7",
  "track": "joins",
+ "stage": "search",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "runs",
@@ -361,5 +362,227 @@
     ]
    }
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "ru": "Да: новая программа поиска находит соседний кусок чаще прежней, 160 раз из 347 против 117. Но помогли не копии текста, как мы думали.",
+   "en": "Yes: the new search program finds the neighbouring piece more often than the earlier one, 160 times out of 347 against 117. But it was not the copies of the text that helped, as we had thought."
+  },
+  "why": {
+   "en": "Two pieces of one tablet, a join, often share not a single word: one has the start of the lines, the other the end. A direct comparison finds nothing. But the same text may survive on another tablet, a copy.",
+   "ru": "У двух кусков одной таблички (это стык) часто нет ни одного общего слова: на одном начала строк, на другом концы. Прямое сравнение ничего не даст. Но тот же текст мог уцелеть на другой табличке, то есть в копии."
+  },
+  "claim": {
+   "ru": "Новая программа поиска (прежняя плюс семь групп подсказок) чаще ставит нужный кусок в первую десятку, чем прежняя.",
+   "en": "The new search program (the earlier one plus seven groups of clues) puts the right piece among the first ten more often than the earlier one."
+  },
+  "goal": {
+   "kind": "found_in_ten",
+   "direction": "up",
+   "label": {
+    "en": "how many searches out of 100 have the right piece in the first ten",
+    "ru": "в скольких поисках из 100 нужный кусок есть в первой десятке"
+   },
+   "before": {
+    "value": 0.337,
+    "metric": "baseline",
+    "say": {
+     "en": "33.7 with the earlier search",
+     "ru": "33,7 прежним поиском"
+    }
+   },
+   "after": {
+    "value": 0.461,
+    "metric": "strict",
+    "say": {
+     "en": "46.1 with the new search",
+     "ru": "46,1 новым поиском"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Tablets set aside",
+     "ru": "Отложенные таблички"
+    },
+    "text": {
+     "en": "347 searches with a known neighbour. This half was set aside beforehand; the program did not learn from it.",
+     "ru": "347 поисков с известным соседом. Эту половину отложили заранее, программа на ней не училась."
+    },
+    "icon": "lock"
+   },
+   {
+    "title": {
+     "en": "Through the copies",
+     "ru": "Через копии"
+    },
+    "text": {
+     "en": "The program looks for a third tablet with the same text on which both pieces fall on nearby lines, and adds other clues.",
+     "ru": "Программа ищет третью табличку с тем же текстом, где оба куска ложатся на соседние строки, и добавляет другие подсказки."
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "Against the earlier search",
+     "ru": "Сравнили"
+    },
+    "text": {
+     "en": "The same searches with the earlier program.",
+     "ru": "Те же поиски прежней программой."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Without editors’ additions",
+     "ru": "Без дописанного"
+    },
+    "text": {
+     "en": "An editor, the scholar who published the text, may have filled in signs from the neighbour, so everything was also counted without such signs. There was no test on shuffled texts; chance is judged by the interval only.",
+     "ru": "Издатель, то есть опубликовавший текст учёный, мог дописать знаки по соседу, поэтому посчитали и совсем без них. На перемешанных текстах не проверяли, случайность оценивает только разброс."
+    },
+    "icon": "judge"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "lock",
+     "label": {
+      "en": "347 searches set aside",
+      "ru": "347 отложенных поисков"
+     },
+     "role": "input"
+    },
+    {
+     "id": "ours",
+     "icon": "text",
+     "label": {
+      "en": "Search through copies",
+      "ru": "Поиск через копии"
+     },
+     "role": "action"
+    },
+    {
+     "id": "base",
+     "icon": "search",
+     "label": {
+      "en": "Earlier search",
+      "ru": "Прежний поиск"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "clean",
+     "icon": "judge",
+     "label": {
+      "en": "Without editors’ additions",
+      "ru": "Без дописанных знаков"
+     },
+     "role": "control"
+    },
+    {
+     "id": "cmp",
+     "icon": "list",
+     "label": {
+      "en": "Neighbour in ten?",
+      "ru": "Сосед в десятке?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "46.1 against 33.7",
+      "ru": "46,1 против 33,7"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "ours"
+    ],
+    [
+     "in",
+     "base"
+    ],
+    [
+     "in",
+     "clean"
+    ],
+    [
+     "ours",
+     "cmp"
+    ],
+    [
+     "base",
+     "cmp"
+    ],
+    [
+     "clean",
+     "cmp"
+    ],
+    [
+     "cmp",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Two pieces without a common sign fall on the same lines of a whole copy.",
+    "ru": "Два куска без единого общего знака ложатся на одни и те же строки целой копии."
+   }
+  },
+  "yes_if": {
+   "en": "The gain is above zero even at the low end, also without the signs editors filled in.",
+   "ru": "Прибавка больше нуля даже по нижней границе, в том числе совсем без дописанных знаков."
+  },
+  "no_if": {
+   "en": "Even the high end of the gain is below 5 per 100.",
+   "ru": "Даже верхняя граница прибавки меньше 5 на 100."
+  },
+  "rule_timing": {
+   "en": "Written before counting, but in private notes: from outside this cannot be checked.",
+   "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить."
+  },
+  "result": {
+   "en": "Per 100 searches there were 12.4 more successful ones. With another set of tablets the gain would probably lie between 7.8 and 16.8. Without any filled-in signs it is 7.5, also above zero.",
+   "ru": "На 100 поисков прибавилось 12,4 удачных. С другим набором табличек вышло бы, вероятно, от 7,8 до 16,8. Совсем без дописанных знаков прибавка 7,5, тоже надёжно больше нуля."
+  },
+  "chart": {
+   "metrics": [
+    "gain",
+    "gain_clean"
+   ],
+   "axis": {
+    "en": "extra share of searches with the neighbour in the first ten",
+    "ru": "прибавка к доле поисков с соседом в десятке"
+   },
+   "zero": {
+    "en": "no better than the earlier search",
+    "ru": "не лучше прежнего поиска"
+   },
+   "threshold": 0.05
+  },
+  "meaning": {
+   "en": "If the neighbour is in the database, in almost half of the cases it is enough to look through ten candidates. The search only suggests: the join itself has to be proven separately.",
+   "ru": "Если сосед вообще есть в базе, почти в половине случаев достаточно просмотреть десять кандидатов. Но поиск только подсказывает, сам стык надо доказывать отдельно."
+  },
+  "doubt": {
+   "en": "How much came from the copies alone was not measured: the new search also uses mutual likeness, numbers, the catalogue and habits of the scribe. The search does not tell a piece of the same tablet from a copy. The first count on fresh tablets gave 13.5; after an error in reading the text was corrected, this second count gave 12.4. The conclusion did not change.",
+   "ru": "Сколько прибавили именно копии, отдельно не измерено: новый поиск учитывает ещё взаимное сходство, номера, каталог и привычки писца. Поиск не отличает кусок той же таблички от копии. Первый счёт, на нетронутых табличках, дал 13,5; после исправления ошибки в чтении текста повторный дал 12,4. Вывод не изменился."
+  },
+  "lost": {
+   "en": "Why 347 searches came out instead of the expected 349 is unknown.",
+   "ru": "Почему поисков вышло 347, а не 349, неизвестно."
+  }
+ }
 }

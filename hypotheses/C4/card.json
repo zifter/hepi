@@ -1,6 +1,7 @@
 {
  "id": "C4",
  "track": "joins",
+ "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -234,5 +235,215 @@
  "review": [],
  "picture": {
   "type": "forest"
+ },
+ "page": {
+  "answer": {
+   "en": "Yes, weakly: fine relief links the front and the back of one intact 3D model. Broken pieces were not tested.",
+   "ru": "Да, но слабо: мелкий рельеф связывает лицо и оборот одной целой 3D-модели. На разбитых кусках не проверяли."
+  },
+  "why": {
+   "en": "On photos, light and camera hide the clay. A 3D scan keeps the relief without light or colour. If relief recognises a tablet, it could one day help to find joins, that is, pieces of one tablet.",
+   "ru": "На фото глину заслоняют свет и камера. 3D-скан хранит рельеф без света и цвета. Если рельеф узнаёт табличку, когда-нибудь он поможет искать стыки, то есть куски одной таблички."
+  },
+  "claim": {
+   "en": "The fine relief of a tablet’s front is closer to its own back than to the backs of other tablets, and scanner noise does not explain it.",
+   "ru": "Мелкий рельеф лицевой стороны таблички ближе к рельефу её собственного оборота, чем чужих, и шум сканера этого не объясняет."
+  },
+  "goal": {
+   "kind": "own_vs_other",
+   "direction": "up",
+   "label": {
+    "en": "how many of 100 backs of other tablets are rightly placed further away than the tablet’s own",
+    "ru": "сколько из 100 чужих оборотов программа верно ставит дальше своего"
+   },
+   "before": {
+    "value": 0.523,
+    "metric": "noise",
+    "say": {
+     "en": "52 by scanner noise",
+     "ru": "52 по шуму сканера"
+    }
+   },
+   "after": {
+    "value": 0.715,
+    "metric": "score",
+    "say": {
+     "en": "72 by relief",
+     "ru": "72 по рельефу"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took 3D scans",
+     "ru": "Взяли 3D-сканы"
+    },
+    "text": {
+     "en": "152 comparisons of front and back on scans of real tablets that were set aside in advance.",
+     "ru": "152 сравнения лица и оборота на сканах настоящих табличек, отложенных заранее."
+    },
+    "icon": "scan3d"
+   },
+   {
+    "title": {
+     "en": "Measured the relief",
+     "ru": "Измерили рельеф"
+    },
+    "text": {
+     "en": "Only small patches without wedges, so that the writing does not help.",
+     "ru": "Брали только участки без клиньев, чтобы не подсказывало письмо."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Own against others",
+     "ru": "Свой против чужих"
+    },
+    "text": {
+     "en": "The front was compared with its own back and with the backs of tablets of similar size and similar scan density.",
+     "ru": "Лицо сравнили со своим оборотом и с оборотами табличек похожего размера, снятых с похожей подробностью."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Ruled out the scanner",
+     "ru": "Исключили сканер"
+    },
+    "text": {
+     "en": "The same by scanner noise alone, and again only among tablets with close museum numbers. The interval comes from redrawing tablets at random.",
+     "ru": "То же по одному шуму сканера и ещё раз среди табличек с близкими музейными номерами. Интервал получили, перевыбирая таблички наугад."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "scan3d",
+     "label": {
+      "en": "152 fronts and backs",
+      "ru": "152 лица и оборота"
+     },
+     "role": "input"
+    },
+    {
+     "id": "our",
+     "icon": "measure",
+     "label": {
+      "en": "Relief without wedges",
+      "ru": "Рельеф без клиньев"
+     },
+     "role": "action"
+    },
+    {
+     "id": "base",
+     "icon": "compare",
+     "label": {
+      "en": "Backs of other tablets",
+      "ru": "Чужие обороты"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "ctl",
+     "icon": "shuffle",
+     "label": {
+      "en": "Only scanner noise",
+      "ru": "Только шум сканера"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "Own back is closer",
+      "ru": "Свой оборот ближе"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "our"
+    ],
+    [
+     "in",
+     "ctl"
+    ],
+    [
+     "base",
+     "our"
+    ],
+    [
+     "base",
+     "ctl"
+    ],
+    [
+     "our",
+     "res"
+    ],
+    [
+     "ctl",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "The front of a tablet looks for its own back by touch.",
+    "ru": "Лицо таблички на ощупь ищет свой оборот."
+   }
+  },
+  "yes_if": {
+   "en": "The whole interval lies above 50 out of 100, and relief beats scanner noise.",
+   "ru": "Весь интервал выше 50 из 100, и рельеф обходит шум сканера."
+  },
+  "no_if": {
+   "en": "The upper end of the interval is below 55 out of 100.",
+   "ru": "Верхний край интервала ниже 55 из 100."
+  },
+  "rule_timing": {
+   "en": "Written down before counting, but in private notes: an outsider cannot check that.",
+   "ru": "Записано до счёта, но в личных заметках: со стороны это не проверить."
+  },
+  "result": {
+   "en": "Of 100 backs of other tablets, 72 were further away than the tablet’s own; 50 is guessing. The interval from 67 to 76 lies well above guessing. Scanner noise gave 52, close museum numbers 69.",
+   "ru": "Из 100 чужих оборотов 72 оказались дальше своего; 50 — монетка. Интервал от 67 до 76, это заметно выше угадывания. Шум сканера дал 52, сравнение среди близких номеров 69."
+  },
+  "chart": {
+   "metrics": [
+    "score",
+    "close_numbers",
+    "noise"
+   ],
+   "axis": {
+    "en": "share of other tablets’ backs placed further away than the own back",
+    "ru": "доля чужих оборотов, которые оказались дальше своего"
+   },
+   "zero": {
+    "en": "0.5 is guessing",
+    "ru": "0,5 — угадывание"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "Relief tells more about the clay than a photo does. It is too weak to find joins by itself; it may serve as a small extra argument when both pieces have been scanned.",
+   "ru": "Рельеф говорит о глине больше, чем фото. Искать стыки по нему одному нельзя, но он может стать слабым доводом, если отсканированы оба куска."
+  },
+  "doubt": {
+   "en": "Front and back come from one scan of one object. Pieces that lay apart were not tested: the archives we have contain only one such pair.",
+   "ru": "Лицо и оборот взяты с одного скана одного предмета. Куски, лежавшие порознь, не проверяли: в доступных архивах лишь одна такая пара."
+  },
+  "lost": {
+   "en": "The code is not published; the random seed was not recorded.",
+   "ru": "Код не выложен; начальное число генератора случайностей не записано."
+  }
  }
 }

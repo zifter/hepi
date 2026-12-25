@@ -1,6 +1,7 @@
 {
  "id": "H1",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
@@ -249,6 +250,228 @@
   "xlabel": {
    "en": "difference between the two pieces, smaller is more alike",
    "ru": "различие двух кусков, меньше значит похожее"
+  }
+ },
+ "page": {
+  "answer": {
+   "en": "Yes, but weakly: the writing adds a little to what the photo conditions already give away.",
+   "ru": "Да, но слабо: почерк добавляет немного к тому, что и так выдаёт съёмка."
+  },
+  "why": {
+   "en": "A text search brings back both joins (pieces of one tablet) and copies (other tablets with the same text). One scribe wrote one tablet, so its pieces should share a hand and a sign size. But pieces of one tablet are often photographed alike too, and that is easily mistaken for similar writing.",
+   "ru": "Поиск по тексту приносит и стыки (куски одной таблички), и копии (другие таблички с тем же текстом). Писал табличку один писец, поэтому у её кусков должны совпадать рука и размер знаков. Но куски одной таблички часто и сняты одинаково, а это легко принять за сходство почерка."
+  },
+  "claim": {
+   "en": "If sign size, handwriting and the look of the written surface are added to photo conditions, the program ranks a join above a copy more often than with photo conditions alone.",
+   "ru": "Если к условиям съёмки добавить размер знаков, почерк и вид исписанной поверхности, программа чаще поставит стык выше копии, чем по одной съёмке."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "in how many cases out of 100 a join ranks above a copy",
+    "ru": "в скольких случаях из 100 стык встаёт выше копии"
+   },
+   "before": {
+    "value": 0.612,
+    "metric": "photo",
+    "say": {
+     "en": "61 with photo conditions alone",
+     "ru": "61 по одной съёмке"
+    }
+   },
+   "after": {
+    "value": 0.712,
+    "metric": null,
+    "say": {
+     "en": "71 with the writing added",
+     "ru": "71 вместе с почерком"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took the pairs",
+     "ru": "Взяли пары"
+    },
+    "text": {
+     "en": "124 joins and 98 copies. Both pieces of a pair share a museum and a period.",
+     "ru": "124 стыка и 98 копий. В каждой паре один музей и одна эпоха."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Measured the writing",
+     "ru": "Измерили письмо"
+    },
+    "text": {
+     "en": "From photos, compared the size of the same signs, line spacing, letter shapes and the look of the surface.",
+     "ru": "По фото сравнили размер одинаковых знаков, шаг строк, начертание и вид поверхности."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Compared with the photo",
+     "ru": "Сравнили со съёмкой"
+    },
+    "text": {
+     "en": "Scored the same pairs only by the date, scale, ruler and colour chart of the photo.",
+     "ru": "Отдельно оценили пары только по дате, масштабу, линейке и цветовой шкале снимка."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Checked for chance",
+     "ru": "Проверили случайность"
+    },
+    "text": {
+     "en": "Scored pairs the model had not seen; the spread comes from redrawing the set of tablets many times.",
+     "ru": "Оценивали пары, которых модель не видела; разброс считали, много раз меняя набор табличек."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "pairs",
+     "icon": "pieces",
+     "label": {
+      "en": "124 joins, 98 copies",
+      "ru": "124 стыка, 98 копий"
+     },
+     "role": "input"
+    },
+    {
+     "id": "photo",
+     "icon": "photo",
+     "label": {
+      "en": "Photo conditions only",
+      "ru": "Только съёмка"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "both",
+     "icon": "measure",
+     "label": {
+      "en": "Photo plus writing",
+      "ru": "Съёмка плюс письмо"
+     },
+     "role": "action"
+    },
+    {
+     "id": "cmp",
+     "icon": "compare",
+     "label": {
+      "en": "Join or copy higher?",
+      "ru": "Кто выше: стык, копия?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "boot",
+     "icon": "shuffle",
+     "label": {
+      "en": "Redrawn sets of tablets",
+      "ru": "Другие наборы табличек"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "Plus 10 in 100",
+      "ru": "Плюс 10 из 100"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "pairs",
+     "photo"
+    ],
+    [
+     "pairs",
+     "both"
+    ],
+    [
+     "photo",
+     "cmp"
+    ],
+    [
+     "both",
+     "cmp"
+    ],
+    [
+     "cmp",
+     "boot"
+    ],
+    [
+     "boot",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Two pieces of one tablet are written by one hand, the copy by another.",
+    "ru": "Два куска одной таблички исписаны одной рукой, копия — другой."
+   }
+  },
+  "yes_if": {
+   "en": "The gain over photo conditions is above zero even at its lower bound, and writing alone reliably beats guessing.",
+   "ru": "Прибавка к съёмке больше нуля даже по нижней границе, и одно письмо надёжно лучше угадывания."
+  },
+  "no_if": {
+   "en": "Even the upper bound of the gain is below 5 cases in 100.",
+   "ru": "Даже верхняя граница прибавки меньше 5 случаев из 100."
+  },
+  "rule_timing": {
+   "en": "The rule was put into this form when the result was already known.",
+   "ru": "Правило приведено к этому виду, когда результат уже знали."
+  },
+  "result": {
+   "en": "Writing added 10 correct cases in 100 to photo conditions. Allowing for chance, the gain is between 3.5 and 16.7, so not zero. Writing alone gives 69 in 100.",
+   "ru": "Письмо добавило к съёмке 10 верных случаев из 100. С учётом случайности прибавка от 3,5 до 16,7, то есть не ноль. Одно письмо даёт 69 из 100."
+  },
+  "chart": {
+   "metrics": [
+    "photo",
+    "writing"
+   ],
+   "axis": {
+    "en": "cases out of 100 in which the join ranks above the copy",
+    "ru": "в скольких случаях из 100 стык оказался выше копии"
+   },
+   "zero": {
+    "en": "50 is guessing",
+    "ru": "50 — угадывание"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "Writing can serve as one argument for a join. It cannot decide on its own.",
+   "ru": "Почерк годится как один из доводов в пользу стыка. Решать по нему одному нельзя."
+  },
+  "doubt": {
+   "en": "It was tested on the data used for tuning. That writing alone beats photo conditions is not proven. The scale of some photos was wrong, and this count was not repeated after the fix. Text alone separates these copies far better: 97 in 100.",
+   "ru": "Проверяли на тех же данных, на которых настраивали. Что письмо одно лучше съёмки, не доказано. Масштаб части фото был ошибочным; этот счёт после исправления не повторяли. Эти копии куда лучше отличает сам текст: 97 из 100."
+  },
+  "lost": {
+   "en": "The code is not published; the version of the photos and the random seed were not recorded.",
+   "ru": "Код не выложен; версия фотографий и начальное число генератора случайности не записаны."
+  },
+  "elsewhere": {
+   "0.712": "photo 0.612 plus gain 0.100; the column photo_and_writing of data.csv gives the same",
+   "71": "the same number out of 100"
   }
  }
 }

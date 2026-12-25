@@ -1,6 +1,7 @@
 {
  "id": "K2",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "runs",
@@ -286,5 +287,221 @@
     ]
    }
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "Yes, but only when the copies preserve the same place of the text.",
+   "ru": "Да, но только если на копиях уцелело одно и то же место текста."
+  },
+  "why": {
+   "en": "A join is two pieces of one tablet; a copy is another tablet with the same text. Pieces of one tablet usually keep different places of the text, while copies can keep the same one. That could weed out false pairs.",
+   "ru": "Стык — куски одной таблички, копия — другая табличка с тем же текстом. На кусках одной таблички обычно уцелели разные места, а на копиях может уцелеть одно и то же. Это помогло бы отсеивать ложные пары."
+  },
+  "claim": {
+   "en": "Copies share more surviving text than joins do, even when the pieces are of similar size.",
+   "ru": "У копий больше общего уцелевшего текста, чем у стыков, даже если куски близки по размеру."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "take one join and one copy at random: how often out of 100 the copy shares more text",
+    "ru": "берём наугад стык и копию: в скольких случаях из 100 общего текста больше у копии"
+   },
+   "before": null,
+   "after": {
+    "value": 0.858,
+    "metric": "named",
+    "say": {
+     "en": "85.8 of 100",
+     "ru": "85,8 из 100"
+    }
+   },
+   "target": {
+    "value": 0.5,
+    "metric": null,
+    "say": {
+     "en": "reliably above 50, which is guessing",
+     "ru": "надёжно больше 50, то есть угадывания"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Known pairs",
+     "ru": "Известные пары"
+    },
+    "text": {
+     "en": "We took 396 joins, about 200 copies named by scholars and about 200 copies inferred by a rule.",
+     "ru": "Взяли 396 стыков, около 200 копий, названных учёными, и около 200 копий, выведенных по правилу."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Shared text",
+     "ru": "Общий текст"
+    },
+    "text": {
+     "en": "For each pair we measured how many neighbouring surviving signs both pieces have. Rare ones weigh more; signs restored by editors do not count.",
+     "ru": "В каждой паре измерили, сколько соседних уцелевших знаков есть на обоих кусках. Редкие весят больше, восстановленные издателями не считаются."
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "Joins against copies",
+     "ru": "Стыки против копий"
+    },
+    "text": {
+     "en": "We compared joins with each kind of copy separately.",
+     "ru": "Сравнили стыки с каждым видом копий отдельно."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Similar size",
+     "ru": "Близкий размер"
+    },
+    "text": {
+     "en": "Large pieces share more by themselves, so we repeated the count on pieces of similar size and worked out the margin of error over tablets.",
+     "ru": "У крупных кусков общего больше само собой. Поэтому повторили счёт на кусках близкого размера и оценили погрешность по табличкам."
+    },
+    "icon": "measure"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "pieces",
+     "label": {
+      "en": "396 joins",
+      "ru": "396 стыков"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "text",
+     "label": {
+      "en": "Copies named by scholars",
+      "ru": "Копии из заметок"
+     },
+     "role": "input"
+    },
+    {
+     "id": "c",
+     "icon": "list",
+     "label": {
+      "en": "Inferred copies",
+      "ru": "Выведенные копии"
+     },
+     "role": "input"
+    },
+    {
+     "id": "d",
+     "icon": "measure",
+     "label": {
+      "en": "Count shared text",
+      "ru": "Считаем общий текст"
+     },
+     "role": "action"
+    },
+    {
+     "id": "e",
+     "icon": "compare",
+     "label": {
+      "en": "Pieces of similar size",
+      "ru": "Куски близкого размера"
+     },
+     "role": "control"
+    },
+    {
+     "id": "f",
+     "icon": "count",
+     "label": {
+      "en": "85.8 and 57.7",
+      "ru": "85,8 и 57,7"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "d"
+    ],
+    [
+     "b",
+     "d"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "d",
+     "e"
+    ],
+    [
+     "d",
+     "f"
+    ],
+    [
+     "e",
+     "f"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Copies repeat a place of the text; pieces of one tablet split it.",
+    "ru": "Копии повторяют место текста, куски одной таблички делят его."
+   }
+  },
+  "yes_if": {
+   "en": "The whole margin is above 50, and pieces of similar size give more than 60.",
+   "ru": "Вся погрешность выше 50, а на кусках близкого размера больше 60."
+  },
+  "no_if": {
+   "en": "The whole margin is below 60.",
+   "ru": "Вся погрешность ниже 60."
+  },
+  "rule_timing": {
+   "en": "The threshold was put into this form after the count, when the result was known.",
+   "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
+  },
+  "result": {
+   "en": "Copies named by scholars share more text in 85.8 cases of 100 (margin 81.3 to 89.6); at similar size, 81.5. For inferred copies it is only 57.7 (51.3 to 63.9), little better than guessing.",
+   "ru": "У копий, названных учёными, общего текста больше в 85,8 случая из 100 (погрешность 81,3–89,6), при близком размере — в 81,5. У выведенных копий лишь 57,7 (51,3–63,9): чуть лучше угадывания."
+  },
+  "chart": {
+   "metrics": [
+    "named",
+    "equal_size",
+    "inferred"
+   ],
+   "axis": {
+    "en": "how often the copy shares more text than the join",
+    "ru": "как часто общего текста больше у копии"
+   },
+   "zero": {
+    "en": "0.5 is guessing",
+    "ru": "0,5 — угадывание"
+   },
+   "threshold": 0.5
+  },
+  "meaning": {
+   "en": "Much shared text is a reason to reject a pair. No shared text is not a reason to accept it.",
+   "ru": "Много общего текста — повод отклонить пару. Отсутствие общего — не повод её принять."
+  },
+  "doubt": {
+   "en": "Counted only on the tablets used for tuning. New finds mostly look like the second case, where the sign barely works.",
+   "ru": "Считали только на табличках, на которых настраивали программы. Для новых находок важнее второй случай, а там признак почти не помогает."
+  },
+  "lost": null
+ }
 }

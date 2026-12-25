@@ -1,6 +1,7 @@
 {
  "id": "P1",
  "track": "joins",
+ "stage": "sources",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "not portable yet",
@@ -248,6 +249,224 @@
     "en": "number found nowhere",
     "ru": "номера нигде нет"
    }
+  }
+ },
+ "page": {
+  "answer": {
+   "en": "No new joins were found.",
+   "ru": "Новых стыков не нашлось."
+  },
+  "why": {
+   "en": "A museum piece has its own number written on it. Photos of glued tablets sometimes show numbers that are missing from our records. Each could be a join (two pieces of one tablet) that museum staff made and no catalogue lists.",
+   "ru": "На музейном куске написан его номер. На фото склеенных табличек попадаются номера, которых нет в наших записях. За каждым мог стоять стык (два куска одной таблички), который в музее сделали, а в каталог не внесли."
+  },
+  "claim": {
+   "en": "At least some of these numbers belong to joins that neither of the two large catalogues, CDLI and eBL, lists.",
+   "ru": "Хотя бы часть этих номеров — стыки, которых нет ни в одном из двух больших каталогов, CDLI и eBL."
+  },
+  "goal": {
+   "kind": "new_joins",
+   "direction": "up",
+   "label": {
+    "en": "how many proven joins missing from the catalogues",
+    "ru": "сколько доказанных стыков, которых нет в каталогах"
+   },
+   "before": null,
+   "after": {
+    "value": 0,
+    "metric": "unlisted",
+    "say": {
+     "en": "0",
+     "ru": "0"
+    }
+   },
+   "target": {
+    "value": 1,
+    "metric": null,
+    "say": {
+     "en": "at least one",
+     "ru": "хотя бы один"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Look at photos",
+     "ru": "Просмотр фото"
+    },
+    "text": {
+     "en": "A model looked at reduced photos of tablets, marked the glued ones and read the numbers. 62 were unexpected.",
+     "ru": "Модель просмотрела уменьшенные фото табличек, отметила склеенные и прочитала номера. Неожиданных оказалось 62."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Two catalogues",
+     "ru": "Два каталога"
+    },
+    "text": {
+     "en": "We looked up each number in CDLI and eBL.",
+     "ru": "Каждый номер искали в CDLI и в eBL."
+    },
+    "icon": "search"
+   },
+   {
+    "title": {
+     "en": "Sort the numbers",
+     "ru": "Разложить номера"
+    },
+    "text": {
+     "en": "We sorted them: already listed with this tablet, partner missing, number found nowhere.",
+     "ru": "Разложили: уже записан при этой табличке, партнёра нет, номера нигде нет."
+    },
+    "icon": "list"
+   },
+   {
+    "title": {
+     "en": "Misread digits",
+     "ru": "Ошибки чтения"
+    },
+    "text": {
+     "en": "A number found nowhere may simply be misread. There was no comparison with random numbers.",
+     "ru": "Номер, которого нигде нет, мог быть просто неверно прочитан. Сравнения со случайными номерами не делали."
+    },
+    "icon": "judge"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "photo",
+     "label": {
+      "en": "Photos of glued tablets",
+      "ru": "Фото склеенных табличек"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "list",
+     "label": {
+      "en": "62 unexpected numbers",
+      "ru": "62 неожиданных номера"
+     },
+     "role": "input"
+    },
+    {
+     "id": "c",
+     "icon": "search",
+     "label": {
+      "en": "Look up in CDLI",
+      "ru": "Поиск в CDLI"
+     },
+     "role": "action"
+    },
+    {
+     "id": "d",
+     "icon": "search",
+     "label": {
+      "en": "Look up in eBL",
+      "ru": "Поиск в eBL"
+     },
+     "role": "action"
+    },
+    {
+     "id": "e",
+     "icon": "judge",
+     "label": {
+      "en": "Misread digits?",
+      "ru": "Ошибка чтения?"
+     },
+     "role": "control"
+    },
+    {
+     "id": "f",
+     "icon": "count",
+     "label": {
+      "en": "New joins: 0",
+      "ru": "Новых стыков: 0"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "b",
+     "d"
+    ],
+    [
+     "c",
+     "e"
+    ],
+    [
+     "d",
+     "e"
+    ],
+    [
+     "e",
+     "f"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A stranger's number on a glued tablet: a forgotten join or a misread digit?",
+    "ru": "Чужой номер на склеенной табличке: забытый стык или неверно прочитанная цифра?"
+   }
+  },
+  "yes_if": {
+   "en": "At least one number proves to be a join missing from both catalogues.",
+   "ru": "Хотя бы один номер оказался стыком, которого нет в обоих каталогах."
+  },
+  "no_if": {
+   "en": "We can show that such joins are fewer than 5 of 100 numbers. We did not work out that margin.",
+   "ru": "Показано, что таких стыков меньше 5 на 100 номеров. Эту границу мы не считали."
+  },
+  "rule_timing": {
+   "en": "The threshold was put into this form after the count, when the result was known.",
+   "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
+  },
+  "result": {
+   "en": "Of 62 numbers, 30 are already listed in CDLI with the same tablet and 2 are joined in eBL. Nearly all of the other 30 are misread digits; four cases remain unexplained.",
+   "ru": "Из 62 номеров 30 уже записаны в CDLI при той же табличке, ещё 2 соединены в eBL. Остальные 30 — почти все ошибки чтения цифр; четыре случая не объяснены."
+  },
+  "chart": {
+   "metrics": [
+    "listed",
+    "nowhere"
+   ],
+   "axis": {
+    "en": "share of the 62 numbers",
+    "ru": "доля из 62 номеров"
+   },
+   "zero": {
+    "en": "0: no such numbers",
+    "ru": "0 — таких номеров нет"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "An unfamiliar number on a photo is not a find. Look into the second catalogue first.",
+   "ru": "Незнакомый номер на фото — ещё не находка. Сначала надо заглянуть во второй каталог."
+  },
+  "doubt": {
+   "en": "“Closed” is our decision to stop; strictly, the answer is “not proven”, because four cases were left unresolved.",
+   "ru": "«Закрыто» — наше решение остановиться. Строго говоря, ответ «не доказано»: четыре случая не разобраны."
+  },
+  "lost": {
+   "en": "The model, its instructions and the version of the photos were not recorded; the code is not published.",
+   "ru": "Не записаны модель, её инструкция и версия фотографий; код не выложен."
   }
  }
 }

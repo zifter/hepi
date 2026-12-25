@@ -1,6 +1,7 @@
 {
  "id": "R2",
  "track": "joins",
+ "stage": "reading",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -247,5 +248,258 @@
  ],
  "picture": {
   "type": "forest"
+ },
+ "page": {
+  "answer": {
+   "en": "No benefit shown: a search trained on faulty readings found almost as many neighbours as the old one.",
+   "ru": "Пользы не показано: поиск, обученный на чтениях с ошибками, нашёл почти столько же соседей, сколько прежний."
+  },
+  "why": {
+   "en": "The search program learned from scholars' clean texts. Many fragments have only a machine reading of the photo, full of errors. Perhaps it should learn from such readings.",
+   "ru": "Программа поиска училась на чистых текстах учёных. У многих обломков есть только машинное чтение фото, полное ошибок. Возможно, на таких чтениях её и надо учить."
+  },
+  "claim": {
+   "en": "A search trained on machine readings puts the neighbour in the first ten answers more often than one trained on clean texts. A neighbour is another piece of the same tablet; such a pair is called a join.",
+   "ru": "Поиск, обученный на машинных чтениях, чаще ставит соседа в первую десятку ответов, чем обученный на чистых текстах. Сосед — другой кусок той же таблички; такая пара называется стыком."
+  },
+  "goal": {
+   "kind": "found_in_ten",
+   "direction": "up",
+   "label": {
+    "en": "how many of 100 pieces found their neighbour in the first ten",
+    "ru": "сколько из 100 кусков нашли соседа в первой десятке"
+   },
+   "before": {
+    "value": 0.202,
+    "metric": null,
+    "say": {
+     "en": "20.2 of 100 with the old model",
+     "ru": "20,2 из 100 у прежней модели"
+    }
+   },
+   "after": {
+    "value": 0.223,
+    "metric": "retrained",
+    "say": {
+     "en": "22.3 of 100 with the new one",
+     "ru": "22,3 из 100 у новой"
+    }
+   },
+   "target": {
+    "value": 0.293,
+    "metric": null,
+    "say": {
+     "en": "at least 29.3 of 100",
+     "ru": "не меньше 29,3 из 100"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took known pairs",
+     "ru": "Взяли известные пары"
+    },
+    "text": {
+     "en": "282 pieces from 245 tablets with a known neighbour and a machine reading from the eBL site, an open cuneiform database.",
+     "ru": "282 куска с 245 табличек: сосед известен, есть чтение фото с сайта eBL, открытой базы клинописи."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Trained again",
+     "ru": "Обучили заново"
+    },
+    "text": {
+     "en": "Four ways were tried, for example readings alone and together with texts. Each piece was tested by a model that had not seen its tablet.",
+     "ru": "Попробовали четыре способа, например чтения отдельно и вместе с текстами. Каждый кусок проверяла модель, не видевшая его таблички."
+    },
+    "icon": "train"
+   },
+   {
+    "title": {
+     "en": "Compared two models",
+     "ru": "Сравнили две модели"
+    },
+    "text": {
+     "en": "The old and the new model searched from the same readings.",
+     "ru": "Прежняя и новая искали соседей по одним и тем же чтениям."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Removed hints",
+     "ru": "Убрали подсказки"
+    },
+    "text": {
+     "en": "We counted separately the 219 searches whose reading shares no sign triple with the neighbour's text, because some pieces were photographed already glued to it.",
+     "ru": "Кусок бывает снят уже склеенным с соседом. Отдельно посчитали 219 поисков, где в чтении нет ни тройки знаков из его текста."
+    },
+    "icon": "lock"
+   },
+   {
+    "title": {
+     "en": "Gave a wrong reading",
+     "ru": "Дали чужое чтение"
+    },
+    "text": {
+     "en": "With another tablet's reading the program was confident as often as with the right one: 14 and 10 cases of 282.",
+     "ru": "С чтением чужой таблички программа бывала уверена не реже, чем с верным: 14 и 10 случаев из 282."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "p",
+     "icon": "pieces",
+     "label": {
+      "en": "282 photo readings",
+      "ru": "282 чтения фото"
+     },
+     "role": "input"
+    },
+    {
+     "id": "new",
+     "icon": "train",
+     "label": {
+      "en": "Trained on readings",
+      "ru": "Обучение на чтениях"
+     },
+     "role": "action"
+    },
+    {
+     "id": "old",
+     "icon": "text",
+     "label": {
+      "en": "Trained on texts",
+      "ru": "Обучение на текстах"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "s",
+     "icon": "search",
+     "label": {
+      "en": "Search for neighbour",
+      "ru": "Поиск соседа"
+     },
+     "role": "action"
+    },
+    {
+     "id": "f",
+     "icon": "lock",
+     "label": {
+      "en": "Hints removed",
+      "ru": "Отсев подсказок"
+     },
+     "role": "control"
+    },
+    {
+     "id": "al",
+     "icon": "shuffle",
+     "label": {
+      "en": "Other tablets' readings",
+      "ru": "Чужие чтения"
+     },
+     "role": "control"
+    },
+    {
+     "id": "r",
+     "icon": "compare",
+     "label": {
+      "en": "More hits?",
+      "ru": "Стало ли больше удач?"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "p",
+     "new"
+    ],
+    [
+     "p",
+     "old"
+    ],
+    [
+     "new",
+     "s"
+    ],
+    [
+     "old",
+     "s"
+    ],
+    [
+     "al",
+     "s"
+    ],
+    [
+     "s",
+     "r"
+    ],
+    [
+     "s",
+     "f"
+    ],
+    [
+     "f",
+     "r"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Two pupils search with a blotted text: one learned from clean pages, the other from equally blotted ones.",
+    "ru": "Два ученика ищут соседа по тексту с кляксами: один учился на чистых страницах, другой на таких же испорченных."
+   }
+  },
+  "yes_if": {
+   "en": "Both hold: the lower end of the interval for the gain is above zero, and the new model finds at least 29.3 neighbours per 100 searches (half the result with text).",
+   "ru": "Выполнены оба условия: нижний край интервала прироста выше нуля, и новая модель находит не меньше 29,3 соседа на 100 поисков (половина результата по тексту)."
+  },
+  "no_if": {
+   "en": "The lower end of the interval for the gain is not above zero.",
+   "ru": "Нижний край интервала прироста не выше нуля."
+  },
+  "rule_timing": {
+   "en": "Written before counting, but in private notes, so nobody outside can check it.",
+   "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить."
+  },
+  "result": {
+   "en": "Per 100 searches there were 2.1 more hits. The likely range is −1.1 to +5.4, so there may be no gain at all. Without hints it is +2.3. Neither condition was met.",
+   "ru": "На 100 поисков прибавилось 2,1 удачных. Вероятный интервал — от −1,1 до +5,4: прироста могло и не быть. Без подсказок +2,3. Оба условия не выполнены."
+  },
+  "chart": {
+   "metrics": [
+    "gain",
+    "gain_strict"
+   ],
+   "axis": {
+    "en": "Extra hits per 100 searches (0.1 = 10)",
+    "ru": "Прирост удач на 100 поисков (0,1 = 10)"
+   },
+   "zero": {
+    "en": "0 means the new model is no better than the old one",
+    "ru": "0 — новая модель не лучше прежней"
+   },
+   "threshold": 0
+  },
+  "meaning": {
+   "en": "Retraining does not replace a more accurate reading.",
+   "ru": "Переучивание не заменяет более точного чтения."
+  },
+  "doubt": {
+   "en": "By the rule the answer is \"no\", but a gain of up to 5.4 per 100 is not ruled out. The numbers predate a fix in how two-language lines are parsed.",
+   "ru": "По правилу ответ «нет», но прирост до 5,4 на 100 не исключён. Числа посчитаны до исправления ошибки в разборе двуязычных строк."
+  },
+  "lost": {
+   "en": "The code is not published; the versions of the photos and readings were not recorded.",
+   "ru": "Код не выложен; версии фото и чтений не записаны."
+  }
  }
 }

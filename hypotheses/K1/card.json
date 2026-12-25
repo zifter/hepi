@@ -1,6 +1,7 @@
 {
  "id": "K1",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "runs",
@@ -249,5 +250,227 @@
     ]
    }
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "Not shown: whether the join or the copy comes first looks like a coin toss.",
+   "ru": "Не показано: кто выше, стык или копия, похоже на монетку."
+  },
+  "why": {
+   "en": "A join is two pieces of one broken tablet. A copy is another tablet with the same text. Search looks for similar text, so a copy can push the piece we need down the list.",
+   "ru": "Стык — это два куска одной разбитой таблички. Копия — другая табличка с тем же текстом. Поиск ищет похожий текст, поэтому копия может вытеснить нужный кусок вниз по списку."
+  },
+  "claim": {
+   "en": "Our text search puts the true join above the copy more often than the other way round.",
+   "ru": "Наш поиск по тексту ставит настоящий стык выше копии чаще, чем наоборот."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "down",
+   "label": {
+    "en": "in how many searches out of 100 the copy stands above the join",
+    "ru": "в скольких поисках из 100 копия стоит выше стыка"
+   },
+   "before": {
+    "value": 0.559,
+    "metric": "baseline",
+    "say": {
+     "en": "55.9 with plain sign search",
+     "ru": "55,9 у простого поиска по знакам"
+    }
+   },
+   "after": {
+    "value": 0.535,
+    "metric": "above",
+    "say": {
+     "en": "53.5 with the new search",
+     "ru": "53,5 у нового поиска"
+    }
+   },
+   "target": {
+    "value": 0.5,
+    "metric": null,
+    "say": {
+     "en": "reliably below 50",
+     "ru": "надёжно меньше 50"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "127 pieces",
+     "ru": "127 кусков"
+    },
+    "text": {
+     "en": "We took 127 pieces with both a known join and a known copy. The search had not been trained on them.",
+     "ru": "Взяли 127 кусков, у которых известны и стык, и копия. На них поиск не обучали."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Search each one",
+     "ru": "Поиск по каждому"
+    },
+    "text": {
+     "en": "For each piece the program ranked the others and we noted which came higher, the best join or the best copy.",
+     "ru": "Для каждого программа выстроила остальные куски по порядку. Записали, кто выше: лучший стык или лучшая копия."
+    },
+    "icon": "search"
+   },
+   {
+    "title": {
+     "en": "Plain search",
+     "ru": "Простой поиск"
+    },
+    "text": {
+     "en": "We did the same with a plain search for matching signs.",
+     "ru": "То же посчитали для простого поиска по совпадающим знакам."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Margin of error",
+     "ru": "Погрешность"
+    },
+    "text": {
+     "en": "We recounted many times on random sets of the same tablets. There was no separate test on shuffled data.",
+     "ru": "Много раз пересчитали на случайных наборах тех же табличек. Отдельной проверки на перемешанных данных не было."
+    },
+    "icon": "count"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "pieces",
+     "label": {
+      "en": "127 pieces",
+      "ru": "127 кусков"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "search",
+     "label": {
+      "en": "New search",
+      "ru": "Новый поиск"
+     },
+     "role": "action"
+    },
+    {
+     "id": "c",
+     "icon": "text",
+     "label": {
+      "en": "Plain sign search",
+      "ru": "Простой поиск"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "d",
+     "icon": "compare",
+     "label": {
+      "en": "Join or copy higher?",
+      "ru": "Кто выше?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "e",
+     "icon": "shuffle",
+     "label": {
+      "en": "Random sets of tablets",
+      "ru": "Случайные наборы табличек"
+     },
+     "role": "control"
+    },
+    {
+     "id": "f",
+     "icon": "count",
+     "label": {
+      "en": "Copy higher: 53.5%",
+      "ru": "Копия выше: 53,5%"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "b",
+     "d"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "d",
+     "e"
+    ],
+    [
+     "e",
+     "f"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "One list, two similar pieces: which one stands higher?",
+    "ru": "Один список, два похожих куска: кто стоит выше?"
+   }
+  },
+  "yes_if": {
+   "en": "The copy is above the join in fewer than 50 searches of 100, and the whole margin of error is below 50.",
+   "ru": "Копия выше стыка меньше чем в 50 поисках из 100, и вся погрешность ниже 50."
+  },
+  "no_if": {
+   "en": "The whole margin is above 45. Anything else is not proven.",
+   "ru": "Вся погрешность выше 45. Всё остальное — «не доказано»."
+  },
+  "rule_timing": {
+   "en": "The threshold was put into this form after the count, when the result was known.",
+   "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
+  },
+  "result": {
+   "en": "The copy stood higher in 68 of 127 searches, 53.5 of 100. The margin runs from 43.9 to 63.5, so it includes 50, a coin toss.",
+   "ru": "Копия оказалась выше в 68 поисках из 127, то есть в 53,5 из 100. Погрешность — от 43,9 до 63,5: монетка, то есть 50, внутри."
+  },
+  "chart": {
+   "metrics": [
+    "above",
+    "baseline"
+   ],
+   "axis": {
+    "en": "share of searches with the copy above the join",
+    "ru": "доля поисков, где копия выше стыка"
+   },
+   "zero": {
+    "en": "0.5 is a coin toss; lower is better",
+    "ru": "0,5 — монетка; меньше — лучше"
+   },
+   "threshold": 0.5
+  },
+  "meaning": {
+   "en": "A high place in the list does not yet mean a join. Copies have to be ruled out in some other way.",
+   "ru": "Высокое место в списке ещё не означает стык. Копии нужно отсеивать чем-то другим."
+  },
+  "doubt": {
+   "en": "The verdict used to be “fails”. We corrected an error in reading the text, 74 cases became 68, and the lower end slipped just under 45. These tablets have now been counted twice.",
+   "ru": "Раньше вывод был «не работает». Исправили ошибку чтения текста, 74 случая стали 68, и нижняя граница чуть опустилась под 45. Эти таблички посчитаны уже дважды."
+  },
+  "lost": null
+ }
 }

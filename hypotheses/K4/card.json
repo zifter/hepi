@@ -1,6 +1,7 @@
 {
  "id": "K4",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -234,5 +235,227 @@
  ],
  "picture": {
   "type": "forest"
+ },
+ "page": {
+  "answer": {
+   "en": "Not proven: our tools did no better than the size of the piece.",
+   "ru": "Не доказано: наши средства сработали не лучше размера куска."
+  },
+  "why": {
+   "en": "A join is two pieces of one tablet. Some pairs look convincing, yet a scholar studied them and said “not a join”. These are the hardest cases, and they show whether a program can be trusted.",
+   "ru": "Стык — это два куска одной таблички. Бывают пары, которые выглядят убедительно, но учёный разобрал их и написал «не стык». Это самые трудные случаи, и на них видно, можно ли доверять программе."
+  },
+  "claim": {
+   "en": "Text, writing and an image network together tell joins from rejected pairs better than the size of the piece alone.",
+   "ru": "Текст, письмо и нейросеть по фото вместе отличают стыки от отвергнутых пар лучше, чем один размер куска."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "take one join and one rejected pair at random: how often out of 100 the join scores higher",
+    "ru": "берём наугад стык и отвергнутую пару: в скольких случаях из 100 оценка стыка выше"
+   },
+   "before": {
+    "value": 0.65,
+    "metric": "size",
+    "say": {
+     "en": "65.0 by size alone",
+     "ru": "65,0 по одному размеру"
+    }
+   },
+   "after": {
+    "value": 0.651,
+    "metric": "score",
+    "say": {
+     "en": "65.1 with all tools",
+     "ru": "65,1 всеми средствами"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Joins and refusals",
+     "ru": "Стыки и отказы"
+    },
+    "text": {
+     "en": "We took 124 known joins and 42 pairs that scholars had rejected.",
+     "ru": "Взяли 124 известных стыка и 42 пары, отвергнутые учёными."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Score each pair",
+     "ru": "Оценка пары"
+    },
+    "text": {
+     "en": "The program combined shared text, the look of the writing and a network's reading of the photos. It was trained on other pairs; the rejected ones took no part.",
+     "ru": "Программа сложила общий текст, вид письма и сравнение фото нейросетью. Учили её на других парах, отвергнутые в обучении не участвовали."
+    },
+    "icon": "train"
+   },
+   {
+    "title": {
+     "en": "Size alone",
+     "ru": "Только размер"
+    },
+    "text": {
+     "en": "The same pairs were ranked by the size of the piece alone.",
+     "ru": "Те же пары расставили просто по размеру куска."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Margin of error",
+     "ru": "Погрешность"
+    },
+    "text": {
+     "en": "We worked out the margin of the difference over tablets. There was no test on shuffled answers.",
+     "ru": "Погрешность разницы оценили по табличкам. Проверки на перемешанных ответах не было."
+    },
+    "icon": "count"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "pieces",
+     "label": {
+      "en": "124 joins",
+      "ru": "124 стыка"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "judge",
+     "label": {
+      "en": "42 rejected pairs",
+      "ru": "42 отвергнутые пары"
+     },
+     "role": "input"
+    },
+    {
+     "id": "c",
+     "icon": "train",
+     "label": {
+      "en": "Text, writing, network",
+      "ru": "Текст, письмо, нейросеть"
+     },
+     "role": "action"
+    },
+    {
+     "id": "d",
+     "icon": "measure",
+     "label": {
+      "en": "Size of the piece",
+      "ru": "Размер куска"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "e",
+     "icon": "shuffle",
+     "label": {
+      "en": "Margin over tablets",
+      "ru": "Погрешность по табличкам"
+     },
+     "role": "control"
+    },
+    {
+     "id": "f",
+     "icon": "compare",
+     "label": {
+      "en": "65.1 against 65.0",
+      "ru": "65,1 против 65,0"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "c"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "a",
+     "d"
+    ],
+    [
+     "b",
+     "d"
+    ],
+    [
+     "c",
+     "e"
+    ],
+    [
+     "d",
+     "e"
+    ],
+    [
+     "e",
+     "f"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A clever program and a plain ruler judge the same pairs.",
+    "ru": "Умная программа и простая линейка судят одни и те же пары."
+   }
+  },
+  "yes_if": {
+   "en": "The gain over size is reliably above 0, and the score itself reliably above 50.",
+   "ru": "Прибавка к размеру надёжно больше 0, а сама оценка надёжно выше 50."
+  },
+  "no_if": {
+   "en": "Even the upper end of the gain is below 5 cases of 100.",
+   "ru": "Даже верхняя граница прибавки меньше 5 случаев из 100."
+  },
+  "rule_timing": {
+   "en": "The threshold was put into this form after the count, when the result was known.",
+   "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
+  },
+  "result": {
+   "en": "The tools add 0.2 cases of 100 to the size of the piece. The margin runs from 13.5 fewer to 14.1 more, so both harm and a real benefit remain possible.",
+   "ru": "К размеру куска средства добавили 0,2 случая из 100. Погрешность — от минус 13,5 до плюс 14,1: возможны и вред, и заметная польза."
+  },
+  "chart": {
+   "metrics": [
+    "score",
+    "size"
+   ],
+   "axis": {
+    "en": "how often the join scores above the rejected pair",
+    "ru": "как часто стык оценён выше отвергнутой пары"
+   },
+   "zero": {
+    "en": "0.5 is guessing",
+    "ru": "0,5 — угадывание"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "For now a program's score cannot overrule a scholar's “no”. Any new tool has to be compared with the size of the piece.",
+   "ru": "Пока оценка программы не может спорить с «нет» учёного. Любое новое средство надо сравнивать с размером куска."
+  },
+  "doubt": {
+   "en": "There are only 42 rejected pairs, too few to notice a small gain. The verdict was “fails” and was softened for that reason. The numbers were not recounted after an error in reading the text was corrected.",
+   "ru": "Отвергнутых пар всего 42: небольшую пользу так не заметить. Поэтому прежний вывод «не работает» смягчён. После исправления ошибки чтения текста числа не пересчитывали."
+  },
+  "lost": {
+   "en": "The code is not published, and the version of the photos was not recorded.",
+   "ru": "Код не выложен, версия фотографий не записана."
+  }
  }
 }

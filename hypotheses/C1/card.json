@@ -1,6 +1,7 @@
 {
  "id": "C1",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
@@ -230,5 +231,209 @@
  ],
  "picture": {
   "type": "forest"
+ },
+ "page": {
+  "answer": {
+   "en": "No: the colour of the clay does not help to tell pieces of one tablet from pieces of two.",
+   "ru": "Нет: цвет глины не помогает отличить куски одной таблички от кусков разных."
+  },
+  "why": {
+   "en": "A program that looks for a join (pieces of one tablet) often brings up a copy instead: a piece of another tablet with the same text. The words cannot separate them, so we need a sign in the clay itself. Colour is visible on an ordinary photo.",
+   "ru": "Программа ищет стык, то есть куски одной таблички, а часто находит копию: кусок другой таблички с тем же текстом. Слова тут не помогут, нужна примета самой глины. Цвет виден на обычном фото."
+  },
+  "claim": {
+   "en": "If clay colour is added to handwriting and photo conditions, the program will rank a join above a copy more often than without colour.",
+   "ru": "Если к почерку и условиям съёмки добавить цвет глины, программа будет ставить стык выше копии чаще, чем без цвета."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "how many more times out of 100 a join is ranked above a copy than by photo conditions alone",
+    "ru": "на сколько раз из 100 чаще стык оказывается выше копии, чем по одним условиям съёмки"
+   },
+   "before": {
+    "value": 0.1,
+    "metric": "without",
+    "say": {
+     "en": "+10 with handwriting, no colour",
+     "ru": "+10 с почерком, без цвета"
+    }
+   },
+   "after": {
+    "value": 0.096,
+    "metric": "with_colour",
+    "say": {
+     "en": "+9.6 with colour added",
+     "ru": "+9,6, когда добавили цвет"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Known pairs",
+     "ru": "Известные пары"
+    },
+    "text": {
+     "en": "Photos of real pieces: 124 joins and 98 copies.",
+     "ru": "Взяли фото настоящих кусков: 124 стыка и 98 копий."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Measured colour",
+     "ru": "Измерили цвет"
+    },
+    "text": {
+     "en": "We compared the shade of the clay in each pair. Colours were corrected by the colour chart in the photo.",
+     "ru": "Сравнили оттенок глины в каждой паре. Цвета поправили по цветовой шкале на снимке."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "With and without",
+     "ru": "С цветом и без"
+    },
+    "text": {
+     "en": "One program saw handwriting and photo conditions, the other also saw colour.",
+     "ru": "Одна программа видела почерк и условия съёмки, другая ещё и цвет."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Ruled out luck",
+     "ru": "Проверили случайность"
+    },
+    "text": {
+     "en": "Each pair was scored by a program that had not seen its tablets. The interval comes from redrawing tablets at random many times.",
+     "ru": "Каждую пару оценивала программа, не видевшая её табличек. Интервал получили, много раз перевыбирая таблички наугад."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "photo",
+     "label": {
+      "en": "124 joins, 98 copies",
+      "ru": "124 стыка, 98 копий"
+     },
+     "role": "input"
+    },
+    {
+     "id": "base",
+     "icon": "compare",
+     "label": {
+      "en": "Handwriting and photo conditions",
+      "ru": "Почерк и съёмка"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "our",
+     "icon": "measure",
+     "label": {
+      "en": "The same plus colour",
+      "ru": "То же и цвет"
+     },
+     "role": "action"
+    },
+    {
+     "id": "ctl",
+     "icon": "shuffle",
+     "label": {
+      "en": "Tablets redrawn at random",
+      "ru": "Перевыбор табличек"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "Colour added nothing",
+      "ru": "Цвет ничего не добавил"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "base"
+    ],
+    [
+     "in",
+     "our"
+    ],
+    [
+     "base",
+     "res"
+    ],
+    [
+     "our",
+     "res"
+    ],
+    [
+     "res",
+     "ctl"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Pieces of one tablet can have different colours, because they lay in different soil.",
+    "ru": "Куски одной таблички бывают разного цвета: они лежали в разной земле."
+   }
+  },
+  "yes_if": {
+   "en": "The whole interval for the gain from colour lies above zero.",
+   "ru": "Весь интервал прибавки от цвета лежит выше нуля."
+  },
+  "no_if": {
+   "en": "Even the upper end of the interval is below 5 times out of 100.",
+   "ru": "Даже верхний край интервала ниже 5 раз из 100."
+  },
+  "rule_timing": {
+   "en": "Put into this form later, when the result was already known.",
+   "ru": "Приведено к этому виду позже, когда результат уже знали."
+  },
+  "result": {
+   "en": "With colour, a join was ranked above a copy 0.4 times out of 100 less often. The interval runs from −0.9 to +0.1, so a useful gain of 5 is excluded here.",
+   "ru": "С цветом стык оказывался выше копии на 0,4 раза из 100 реже. Интервал от −0,9 до +0,1: полезная прибавка в 5 раз здесь исключена."
+  },
+  "chart": {
+   "metrics": [
+    "gain"
+   ],
+   "axis": {
+    "en": "change in the chance to rank a join above a copy",
+    "ru": "насколько изменился шанс поставить стык выше копии"
+   },
+   "zero": {
+    "en": "colour changes nothing",
+    "ru": "цвет ничего не меняет"
+   },
+   "threshold": 0.05
+  },
+  "meaning": {
+   "en": "We do not use colour in the search. A different colour is no reason to reject a pair either: neighbouring pieces of one published tablet are black, grey and reddish.",
+   "ru": "В поиске цвет не используем. Но и отвергать пару из-за разного цвета нельзя: соседние куски одной изданной таблички бывают чёрными, серыми и рыжеватыми."
+  },
+  "doubt": {
+   "en": "The method was tuned on the same data. The count was made before an error in the scale of some photos was corrected.",
+   "ru": "Метод настраивали на этих же данных. Считали до того, как исправили ошибку в масштабе части фото."
+  },
+  "lost": {
+   "en": "The code is not published; the version of the photos and the random seed were not recorded.",
+   "ru": "Код не выложен; версия фотографий и начальное число генератора случайностей не записаны."
+  }
  }
 }

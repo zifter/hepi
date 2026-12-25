@@ -1,6 +1,7 @@
 {
  "id": "H6",
  "track": "joins",
+ "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
@@ -226,5 +227,220 @@
   },
   "higher": true,
   "line": 0.5
+ },
+ "page": {
+  "answer": {
+   "en": "Yes, but this is about modern modelling clay: the shape of the wedges shows which impressions belong to one series.",
+   "ru": "Да, но речь о современном пластилине: по форме клиньев видно, какие оттиски из одной серии."
+  },
+  "why": {
+   "en": "A scribe pressed a stylus into clay, and its corner left a wedge of its own shape. If that shape is recognisable, it could help match pieces of one tablet. Before turning to ancient, damaged clay, we tried clean modern impressions.",
+   "ru": "Писец вдавливал в глину палочку, и угол палочки оставлял клин своей формы. Если форма клина узнаваема, по ней можно подбирать куски одной таблички. Прежде чем браться за древнюю, повреждённую глину, проверили на чистых современных оттисках."
+  },
+  "claim": {
+   "en": "By wedge shape, one half of a modern series of impressions is closer to its own other half than to halves of other series.",
+   "ru": "Половина современной серии оттисков по форме клиньев ближе к своей второй половине, чем к половинам чужих серий."
+  },
+  "goal": {
+   "kind": "check",
+   "direction": "up",
+   "label": {
+    "en": "how many other halves out of 100 are farther than the own one",
+    "ru": "сколько чужих половин из 100 дальше, чем своя"
+   },
+   "before": null,
+   "after": {
+    "value": 0.876,
+    "metric": "score",
+    "say": {
+     "en": "88, where 50 is guessing",
+     "ru": "88, где 50 — угадывание"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took 3D scans",
+     "ru": "Взяли 3D-сканы"
+    },
+    "text": {
+     "en": "35 series of modern impressions in modelling clay, each with at least 10 wedges.",
+     "ru": "35 серий современных оттисков в пластилине, в каждой не меньше 10 клиньев."
+    },
+    "icon": "scan3d"
+   },
+   {
+    "title": {
+     "en": "Measured the wedges",
+     "ru": "Измерили клинья"
+    },
+    "text": {
+     "en": "For each wedge, took the angles between its faces, their tilt, the depth and the width.",
+     "ru": "У каждого клина взяли углы между гранями, их наклон, глубину и ширину."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Split in half",
+     "ru": "Разделили пополам"
+    },
+    "text": {
+     "en": "Each series was split by position: left and right, top and bottom. Then we looked for the closest half.",
+     "ru": "Каждую серию делили по месту: левая и правая половины, верх и низ. Искали, какая половина ближе всего."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Ruled out the typeface",
+     "ru": "Исключили шрифт"
+    },
+    "text": {
+     "en": "Repeated the comparison only among series with the same model of signs. The spread was counted by series.",
+     "ru": "Повторили сравнение только среди серий с тем же образцом знаков. Разброс считали по сериям."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "scan",
+     "icon": "scan3d",
+     "label": {
+      "en": "Modern clay, 35 series",
+      "ru": "Современный пластилин, 35 серий"
+     },
+     "role": "input"
+    },
+    {
+     "id": "wedge",
+     "icon": "measure",
+     "label": {
+      "en": "Shape of each wedge",
+      "ru": "Форма каждого клина"
+     },
+     "role": "action"
+    },
+    {
+     "id": "own",
+     "icon": "pieces",
+     "label": {
+      "en": "Its own other half",
+      "ru": "Своя вторая половина"
+     },
+     "role": "action"
+    },
+    {
+     "id": "other",
+     "icon": "pieces",
+     "label": {
+      "en": "Halves of other series",
+      "ru": "Половины чужих серий"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "font",
+     "icon": "shuffle",
+     "label": {
+      "en": "Same model of signs",
+      "ru": "Тот же образец знаков"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "judge",
+     "label": {
+      "en": "Closer than 88 others",
+      "ru": "Ближе 88 из 100"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "scan",
+     "wedge"
+    ],
+    [
+     "wedge",
+     "own"
+    ],
+    [
+     "wedge",
+     "other"
+    ],
+    [
+     "wedge",
+     "font"
+    ],
+    [
+     "own",
+     "res"
+    ],
+    [
+     "other",
+     "res"
+    ],
+    [
+     "font",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A modern slab of modelling clay split in two: the wedges in both halves share a shape.",
+    "ru": "Современная пластилиновая плитка разделена пополам: клинья в половинах одной формы."
+   }
+  },
+  "yes_if": {
+   "en": "The own half is closer more often than by guessing, even at the lower bound, also among series with the same model of signs.",
+   "ru": "Своя половина ближе чаще, чем при угадывании, даже по нижней границе, в том числе среди серий с тем же образцом знаков."
+  },
+  "no_if": {
+   "en": "Even the upper bound is below 55 in 100.",
+   "ru": "Даже верхняя граница ниже 55 из 100."
+  },
+  "rule_timing": {
+   "en": "The rule was put into this form when the result was already known.",
+   "ru": "Правило приведено к этому виду, когда результат уже знали."
+  },
+  "result": {
+   "en": "The own half was closer than 88 others in 100; allowing for chance, 82 to 93. Among series with the same model of signs, 87. It was the closest of all 35 in 37% of cases, against 3% by chance.",
+   "ru": "Своя половина оказалась ближе, чем 88 чужих из 100; с учётом случайности от 82 до 93. Среди серий с тем же образцом знаков 87. Самой близкой из 35 она была в 37% случаев при случайных 3%."
+  },
+  "chart": {
+   "metrics": [
+    "score",
+    "same_typeface"
+   ],
+   "axis": {
+    "en": "other halves out of 100 that are farther than the own one",
+    "ru": "сколько чужих половин из 100 дальше, чем своя"
+   },
+   "zero": {
+    "en": "50 is guessing",
+    "ru": "50 — угадывание"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "The measure works on a clean surface. It has not been shown to recognise ancient tablets: that is a separate test, H7.",
+   "ru": "Мера работает на чистой поверхности. Древние таблички она пока узнавать не доказала: это отдельная проверка, H7."
+  },
+  "doubt": {
+   "en": "Both halves come from one scan, which is easier than two separate pieces. It is not proven that the stylus is what differs.",
+   "ru": "Обе половины взяты с одного скана, а это проще, чем два отдельных куска. Что различается именно палочка, не доказано."
+  },
+  "lost": {
+   "en": "The code is not published; the version of the scan set and the random seed were not recorded.",
+   "ru": "Код не выложен; версия набора сканов и начальное число генератора случайности не записаны."
+  }
  }
 }

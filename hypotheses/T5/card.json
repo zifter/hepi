@@ -1,6 +1,7 @@
 {
  "id": "T5",
  "track": "joins",
+ "stage": "search",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "runs",
@@ -282,5 +283,225 @@
     ]
    }
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "Not proven: it probably helps, but the gain on new searches is too uncertain.",
+   "ru": "Не доказано: вероятно, помогает, но на новых поисках прибавка ненадёжна."
+  },
+  "why": {
+   "en": "A join is pieces of one tablet. A piece full of common phrases resembles everything and pushes the right one down the list. A true neighbour should fit both ways.",
+   "ru": "Стык — это куски одной таблички. Кусок с ходовыми фразами похож на всех подряд и вытесняет нужный из начала списка. Настоящий сосед должен подходить в обе стороны."
+  },
+  "claim": {
+   "en": "If we also ask the reverse, how high the first piece stands in the candidate’s own list, the right piece will be in the first ten more often.",
+   "ru": "Если спросить и обратное, высоко ли исходный кусок в списке самого кандидата, нужный кусок чаще попадёт в первую десятку."
+  },
+  "goal": {
+   "kind": "found_in_ten",
+   "direction": "up",
+   "label": {
+    "en": "in how many more searches out of 100 the right piece is in the first ten",
+    "ru": "на сколько поисков из 100 больше нужный кусок есть в первой десятке"
+   },
+   "before": null,
+   "after": {
+    "value": 0.056,
+    "metric": "gain_dev",
+    "say": {
+     "en": "5.6 more on tuning data",
+     "ru": "прибавка 5,6 на данных настройки"
+    }
+   },
+   "target": {
+    "value": 0.05,
+    "metric": null,
+    "say": {
+     "en": "a gain of 5 would matter",
+     "ru": "важной считали прибавку 5"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Known joins",
+     "ru": "Известные стыки"
+    },
+    "text": {
+     "en": "324 searches with a known neighbour. Some had been used to pick this clue, some were new.",
+     "ru": "324 поиска с известным соседом. На части из них эту подсказку и выбирали, остальные новые."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Asked both ways",
+     "ru": "Спросили в обе стороны"
+    },
+    "text": {
+     "en": "For each candidate the program looked at how high the first piece stands in its list, and whether it resembles everyone.",
+     "ru": "Для каждого кандидата смотрели, высоко ли исходный кусок в его списке и не похож ли он на всех подряд."
+    },
+    "icon": "search"
+   },
+   {
+    "title": {
+     "en": "With and without",
+     "ru": "Сравнили"
+    },
+    "text": {
+     "en": "The same search without the reverse question.",
+     "ru": "Тот же поиск без обратного вопроса."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "New searches apart",
+     "ru": "Новые отдельно"
+    },
+    "text": {
+     "en": "To rule out a lucky choice, new searches were counted apart. Another 347 searches had been set aside; their number was named secondary in advance.",
+     "ru": "Чтобы исключить удачный выбор, новые поиски посчитали отдельно. Ещё 347 были отложены, их число заранее назвали побочным."
+    },
+    "icon": "lock"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "pieces",
+     "label": {
+      "en": "324 searches",
+      "ru": "324 поиска соседа"
+     },
+     "role": "input"
+    },
+    {
+     "id": "base",
+     "icon": "search",
+     "label": {
+      "en": "One-way search",
+      "ru": "Поиск в одну сторону"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "ours",
+     "icon": "list",
+     "label": {
+      "en": "Search both ways",
+      "ru": "Поиск в обе стороны"
+     },
+     "role": "action"
+    },
+    {
+     "id": "cmp",
+     "icon": "compare",
+     "label": {
+      "en": "Neighbour in ten?",
+      "ru": "Сосед в десятке?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "new",
+     "icon": "lock",
+     "label": {
+      "en": "New searches only",
+      "ru": "Только новые поиски"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "+5.6; new +2.1",
+      "ru": "+5,6; новые +2,1"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "base"
+    ],
+    [
+     "in",
+     "ours"
+    ],
+    [
+     "base",
+     "cmp"
+    ],
+    [
+     "ours",
+     "cmp"
+    ],
+    [
+     "cmp",
+     "new"
+    ],
+    [
+     "cmp",
+     "res"
+    ],
+    [
+     "new",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "True neighbours choose each other; a piece of stock phrases is chosen by everyone.",
+    "ru": "Настоящие соседи выбирают друг друга, а кусок с ходовыми фразами выбирают все."
+   }
+  },
+  "yes_if": {
+   "en": "The gain is above zero even at the low end, both on all 324 searches and on the new ones alone.",
+   "ru": "Прибавка больше нуля даже по нижней границе, и на всех 324 поисках, и на одних новых."
+  },
+  "no_if": {
+   "en": "Even the high end on all searches is below 5 per 100.",
+   "ru": "Даже верхняя граница по всем поискам меньше 5 на 100."
+  },
+  "rule_timing": {
+   "en": "Put into this form later, when the result was known.",
+   "ru": "Приведено к этому виду потом, когда результат уже знали."
+  },
+  "result": {
+   "en": "Over all searches there were 5.6 more successful ones per 100, but only 2.1 on the new ones. For those the interval runs from −0.6 to 5.1, so zero is possible. On the searches set aside: 4.6.",
+   "ru": "По всем поискам прибавилось 5,6 удачных на 100, по одним новым только 2,1. Для новых разброс от −0,6 до 5,1, то есть возможен и ноль. На отложенных прибавка 4,6."
+  },
+  "chart": {
+   "metrics": [
+    "gain_dev",
+    "gain_new",
+    "gain_heldout"
+   ],
+   "axis": {
+    "en": "extra share of searches with the neighbour in the first ten",
+    "ru": "прибавка к доле поисков с соседом в десятке"
+   },
+   "zero": {
+    "en": "the reverse question gives nothing",
+    "ru": "обратный вопрос ничего не даёт"
+   },
+   "threshold": 0.05
+  },
+  "meaning": {
+   "en": "Reciprocity became one of the clues in the search through copies, other tablets with the same text (T7). It cannot count as a proven step on its own.",
+   "ru": "Взаимность стала одной из подсказок в поиске через копии, то есть другие таблички с тем же текстом (T7). Сама по себе доказанным улучшением она не считается."
+  },
+  "doubt": {
+   "en": "The clue was chosen on some of the same searches, which makes the gain look bigger. On the searches set aside it comes from touching pieces, not from pieces with a gap between them. There was no test on shuffled texts.",
+   "ru": "Подсказку выбирали на части этих же поисков, и это завышает прибавку. На отложенных её дают касающиеся куски, а не куски с промежутком. На перемешанных текстах не проверяли."
+  },
+  "lost": null
+ }
 }

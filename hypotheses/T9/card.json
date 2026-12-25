@@ -1,6 +1,7 @@
 {
  "id": "T9",
  "track": "joins",
+ "stage": "search",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
@@ -246,6 +247,220 @@
     "en": "not listed there",
     "ru": "на сайте нет"
    }
+  }
+ },
+ "page": {
+  "answer": {
+   "en": "No new join is confirmed: the search found real ones, but scholars already knew them.",
+   "ru": "Новых стыков не подтвердилось: поиск нашёл настоящие, но учёные их уже знали."
+  },
+  "why": {
+   "en": "Pieces of one broken tablet may lie under different numbers, and nobody has compared most of the possible pairs. The point of the whole project is to find such joins, pieces of one tablet, that nobody has recorded.",
+   "ru": "Куски одной разбитой таблички могут лежать под разными номерами, и большинство возможных пар никто не сравнивал. Ради этого всё и затеяно: найти стыки, то есть куски одной таблички, которых никто не записал."
+  },
+  "claim": {
+   "en": "Among the best pairs of a search through the whole database there is at least one real join that was not known before.",
+   "ru": "Среди лучших пар поиска по всей базе есть хотя бы один настоящий стык, о котором раньше не знали."
+  },
+  "goal": {
+   "kind": "new_joins",
+   "direction": "up",
+   "label": {
+    "en": "how many new joins are confirmed",
+    "ru": "сколько новых стыков подтверждено"
+   },
+   "before": null,
+   "after": {
+    "value": 0,
+    "metric": "new_joins",
+    "say": {
+     "en": "none: all three confirmed were known",
+     "ru": "ни одного: все три подтверждённых уже известны"
+    }
+   },
+   "target": {
+    "value": 1,
+    "metric": null,
+    "say": {
+     "en": "at least one",
+     "ru": "хотя бы один"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Searched the database",
+     "ru": "Обыскали базу"
+    },
+    "text": {
+     "en": "The program looked for partners for 19,943 pieces and got 154,638 pairs. Joins and copies already known to us were taken out.",
+     "ru": "Программа искала пару для 19 943 кусков и получила 154 638 пар. Уже известные нам стыки и копии убрали."
+    },
+    "icon": "search"
+   },
+   {
+    "title": {
+     "en": "Fixed the order",
+     "ru": "Закрепили порядок"
+    },
+    "text": {
+     "en": "We chose 60 main pairs and 30 further ones and fixed the list before asking anybody.",
+     "ru": "Выбрали 60 главных пар и ещё 30 и закрепили список до того, как спрашивать."
+    },
+    "icon": "lock"
+   },
+   {
+    "title": {
+     "en": "Asked the eBL site",
+     "ru": "Спросили сайт eBL"
+    },
+    "text": {
+     "en": "This library of cuneiform texts shows which pieces scholars have already joined. Random pairs were not put to it for comparison.",
+     "ru": "Эта библиотека клинописных текстов показывает, какие куски учёные уже соединили. Случайные пары для сравнения не проверяли."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Read 21 pairs",
+     "ru": "Прочли 21 пару"
+    },
+    "text": {
+     "en": "A language model looked for copies, that is other tablets with the same text, and answered \"possible\", \"rather a copy\" or \"rejected\". What exactly it was shown was not recorded. Its answers do not count as confirmation.",
+     "ru": "Языковая модель искала среди них копии, то есть другие таблички с тем же текстом, и отвечала «возможно», «скорее копия» или «отклонено». Что именно ей показали, не записано. Подтверждением её ответы не считали."
+    },
+    "icon": "judge"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "search",
+     "label": {
+      "en": "19,943 pieces",
+      "ru": "19 943 куска"
+     },
+     "role": "input"
+    },
+    {
+     "id": "pairs",
+     "icon": "list",
+     "label": {
+      "en": "154,638 pairs",
+      "ru": "154 638 пар"
+     },
+     "role": "action"
+    },
+    {
+     "id": "top",
+     "icon": "lock",
+     "label": {
+      "en": "90 pairs fixed",
+      "ru": "Закрепили 90 пар"
+     },
+     "role": "action"
+    },
+    {
+     "id": "site",
+     "icon": "compare",
+     "label": {
+      "en": "eBL site answers",
+      "ru": "Ответ сайта eBL"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "read",
+     "icon": "judge",
+     "label": {
+      "en": "Model reads 21 pairs",
+      "ru": "Модель читает 21 пару"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "3 joins, 0 new",
+      "ru": "3 стыка, новых 0"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "pairs"
+    ],
+    [
+     "pairs",
+     "top"
+    ],
+    [
+     "top",
+     "site"
+    ],
+    [
+     "top",
+     "read"
+    ],
+    [
+     "site",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A sieve over a sea of pieces; a few pairs remain, and we ask whether anybody knew them.",
+    "ru": "Сито над морем обломков: остаётся несколько пар, и мы спрашиваем, знал ли их кто-нибудь."
+   }
+  },
+  "yes_if": {
+   "en": "At least one join that was not known before is confirmed.",
+   "ru": "Подтверждён хотя бы один стык, которого раньше не знали."
+  },
+  "no_if": {
+   "en": "In the main list surely fewer than 2 pairs in 100 are confirmed.",
+   "ru": "В главном списке подтверждается заведомо меньше 2 пар из 100."
+  },
+  "rule_timing": {
+   "en": "Written before counting, but in private notes.",
+   "ru": "Записано до счёта, но в личных заметках."
+  },
+  "result": {
+   "en": "The site confirmed 3 pairs of 90, and all three were known. In the main list it is 1 of 60, about 2 in 100; the interval from 0 to 9 allows both an empty list and a useful one.",
+   "ru": "Сайт подтвердил 3 пары из 90, и все три уже известны. В главном списке это 1 из 60, около 2 на 100; интервал от 0 до 9 допускает и пустой список, и полезный."
+  },
+  "chart": {
+   "metrics": [
+    "confirmed_main",
+    "confirmed"
+   ],
+   "axis": {
+    "en": "share of pairs the site confirmed",
+    "ru": "доля пар, подтверждённых сайтом"
+   },
+   "zero": {
+    "en": "0: nothing confirmed",
+    "ru": "0: ничего не подтвердилось"
+   },
+   "threshold": 0.02
+  },
+  "meaning": {
+   "en": "The search does find real joins. But the site can confirm only what scholars already know, so a new join needs a specialist.",
+   "ru": "Поиск действительно находит настоящие стыки. Но сайт подтверждает лишь известное учёным, поэтому новый стык должен оценить специалист."
+  },
+  "doubt": {
+   "en": "A pair the site does not list may still be a join. The count was made before an error in reading the texts was corrected.",
+   "ru": "Пара, которой нет на сайте, всё же может быть стыком. Считали до исправления ошибки в чтении текстов."
+  },
+  "lost": {
+   "en": "The code is not published; the version of the site data, the language model and its task were not recorded.",
+   "ru": "Код не выложен; версия данных с сайта, языковая модель и её задание не записаны."
   }
  }
 }

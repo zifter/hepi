@@ -1,6 +1,7 @@
 {
  "id": "H4",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
@@ -274,5 +275,228 @@
     ]
    }
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "Not proven: training on real tablets gave no more than training on shuffled ones.",
+   "ru": "Не доказано: обучение на настоящих табличках дало столько же, сколько на перемешанных."
+  },
+  "why": {
+   "en": "A ready-made neural network has seen ordinary pictures, not cuneiform. If it could be taught to know a scribe's hand, it would better tell a join (pieces of one tablet) from a hard copy (another tablet of the same composition with no text in common).",
+   "ru": "Готовая нейросеть видела обычные картинки, а не клинопись. Если научить её узнавать руку писца, она лучше отличала бы стык (куски одной таблички) от трудной копии (другая табличка того же сочинения без общего текста)."
+  },
+  "claim": {
+   "en": "A network told correctly which signs come from one tablet separates joins better than the same network told at random.",
+   "ru": "Сеть, которой верно сказали, какие знаки с одной таблички, отличает стыки лучше такой же сети, которой это сказали наугад."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "in how many cases out of 100 a join ranks above a hard copy",
+    "ru": "в скольких случаях из 100 стык встаёт выше трудной копии"
+   },
+   "before": {
+    "value": 0.72,
+    "metric": "ready",
+    "say": {
+     "en": "72 for the ready-made network",
+     "ru": "72 у готовой сети"
+    }
+   },
+   "after": {
+    "value": 0.732,
+    "metric": "trained",
+    "say": {
+     "en": "73 after training",
+     "ru": "73 после обучения"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took the pairs",
+     "ru": "Взяли пары"
+    },
+    "text": {
+     "en": "124 joins and 89 hard copies.",
+     "ru": "124 стыка и 89 трудных копий."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Trained the network",
+     "ru": "Обучили сеть"
+    },
+    "text": {
+     "en": "A layer was added to the ready-made network. It learned to bring cut-outs of one sign from one tablet together and push those from different tablets apart.",
+     "ru": "К готовой сети добавили слой. Его учили сближать вырезки одного знака с одной таблички и отдалять вырезки с разных."
+    },
+    "icon": "train"
+   },
+   {
+    "title": {
+     "en": "Shuffled the labels",
+     "ru": "Перемешали метки"
+    },
+    "text": {
+     "en": "Trained the same network with tablets assigned to the cut-outs at random. It had no hand to learn from.",
+     "ru": "Обучили такую же сеть, но таблички вырезкам приписали случайно. Учиться руке ей было не на чем."
+    },
+    "icon": "shuffle"
+   },
+   {
+    "title": {
+     "en": "Compared the networks",
+     "ru": "Сравнили сети"
+    },
+    "text": {
+     "en": "Tested on tablets not shown during training. Pairs with too few signs in common got no score.",
+     "ru": "Проверяли на табличках, которых при обучении не показывали. Парам, где мало общих знаков, оценки не дали."
+    },
+    "icon": "compare"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "crops",
+     "icon": "photo",
+     "label": {
+      "en": "Cut-outs of signs",
+      "ru": "Вырезки знаков"
+     },
+     "role": "input"
+    },
+    {
+     "id": "ready",
+     "icon": "search",
+     "label": {
+      "en": "Ready-made network",
+      "ru": "Готовая сеть"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "true",
+     "icon": "train",
+     "label": {
+      "en": "Training: true labels",
+      "ru": "Обучение: верные метки"
+     },
+     "role": "action"
+    },
+    {
+     "id": "shuf",
+     "icon": "shuffle",
+     "label": {
+      "en": "Training: shuffled labels",
+      "ru": "Обучение: перемешанные метки"
+     },
+     "role": "control"
+    },
+    {
+     "id": "cmp",
+     "icon": "compare",
+     "label": {
+      "en": "Join above copy?",
+      "ru": "Стык выше копии?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "res",
+     "icon": "judge",
+     "label": {
+      "en": "Equal: 73 and 73",
+      "ru": "Поровну: 73 и 73"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "crops",
+     "ready"
+    ],
+    [
+     "crops",
+     "true"
+    ],
+    [
+     "crops",
+     "shuf"
+    ],
+    [
+     "ready",
+     "cmp"
+    ],
+    [
+     "true",
+     "cmp"
+    ],
+    [
+     "shuf",
+     "cmp"
+    ],
+    [
+     "cmp",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Two identical networks: one got correct labels for the signs, the other mixed-up ones.",
+    "ru": "Две одинаковые сети: одной дали верные подписи к знакам, другой перепутанные."
+   }
+  },
+  "yes_if": {
+   "en": "The advantage of true labels over shuffled ones is above zero even at its lower bound.",
+   "ru": "Преимущество верных меток над перемешанными больше нуля даже по нижней границе."
+  },
+  "no_if": {
+   "en": "Even the upper bound of the advantage is below 5 cases in 100. But with unchecked copies we call this \"not proven\", not \"fails\".",
+   "ru": "Даже верхняя граница преимущества меньше 5 случаев из 100. Но при непроверенных копиях это «не доказано», а не «не работает»."
+  },
+  "rule_timing": {
+   "en": "The rule was put into this form when the result was already known.",
+   "ru": "Правило приведено к этому виду, когда результат уже знали."
+  },
+  "result": {
+   "en": "Both networks rank the join higher in 73 cases out of 100. The difference is zero; allowing for chance, −3.9 to +4.0.",
+   "ru": "Обе сети ставят стык выше в 73 случаях из 100. Разница ноль, с учётом случайности от −3,9 до +4,0."
+  },
+  "chart": {
+   "metrics": [
+    "ready",
+    "trained",
+    "shuffled"
+   ],
+   "axis": {
+    "en": "cases out of 100 in which the join ranks above the hard copy",
+    "ru": "в скольких случаях из 100 стык оказался выше трудной копии"
+   },
+   "zero": {
+    "en": "50 is guessing",
+    "ru": "50 — угадывание"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "For now we use the ready-made network. A rise after training means nothing until it is compared with shuffled labels.",
+   "ru": "Пока берём готовую сеть. Рост после обучения ничего не значит, если не сравнить его с перемешанными метками."
+  },
+  "doubt": {
+   "en": "The hard copies were named by a rule; nobody looked at the pairs. So on 2026-12-25 the verdict changed from \"fails\" to \"not proven\"; the numbers are the same. There was little data to train on.",
+   "ru": "Трудные копии назначило правило, глазами пары никто не смотрел. Поэтому 25.12.2026 вывод сменили: было «не работает», стало «не доказано»; числа прежние. Данных для обучения мало."
+  },
+  "lost": {
+   "en": "The code is not published; the version of the photos, the random seed and the graphics card were not recorded.",
+   "ru": "Код не выложен; не записаны версия фотографий, начальное число генератора случайности и видеокарта."
+  }
+ }
 }

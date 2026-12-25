@@ -1,6 +1,7 @@
 {
  "id": "R5",
  "track": "joins",
+ "stage": "reading",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -254,5 +255,226 @@
  ],
  "picture": {
   "type": "forest"
+ },
+ "page": {
+  "answer": {
+   "en": "Not confirmed: the first success with two readings did not repeat on new pieces.",
+   "ru": "Не подтвердилось: первая удача с двумя чтениями не повторилась на новых кусках."
+  },
+  "why": {
+   "en": "Two programs read the same tablet photo differently and err in different places. Each finds neighbouring pieces where the other misses. We hoped to add up their strengths.",
+   "ru": "Одно и то же фото таблички две программы читают по-разному и ошибаются в разных местах. Каждая находит соседние куски там, где другая промахивается. Хотелось сложить их сильные стороны."
+  },
+  "claim": {
+   "en": "With two readings together the program puts the neighbour in the first ten answers more often than with the single reading of the eBL site, an open cuneiform database. A neighbour is another piece of the same tablet; such a pair is called a join.",
+   "ru": "По двум чтениям вместе программа чаще ставит соседа в первую десятку ответов, чем по одному чтению сайта eBL, открытой базы клинописи. Сосед — другой кусок той же таблички; такая пара называется стыком."
+  },
+  "goal": {
+   "kind": "found_in_ten",
+   "direction": "up",
+   "label": {
+    "en": "how many of 100 pieces found their neighbour in the first ten",
+    "ru": "сколько из 100 кусков нашли соседа в первой десятке"
+   },
+   "before": null,
+   "after": null,
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Merged two lists",
+     "ru": "Сложили два списка"
+    },
+    "text": {
+     "en": "A search with each reading gives its own list. A piece scores one divided by its place in each list, and the scores are added.",
+     "ru": "Поиск по каждому чтению даёт свой список. Кусок получает единицу, делённую на его место, в каждом списке; баллы складывают."
+    },
+    "icon": "list"
+   },
+   {
+    "title": {
+     "en": "Tried it out",
+     "ru": "Прикинули"
+    },
+    "text": {
+     "en": "On 193 pieces with a known neighbour this gave +6.2 hits per 100 searches. That was exploration, while the method was still being chosen.",
+     "ru": "На 193 кусках с известным соседом получили +6,2 удачи на 100 поисков. Это была разведка: способ ещё подбирали."
+    },
+    "icon": "search"
+   },
+   {
+    "title": {
+     "en": "Tested afresh",
+     "ru": "Проверили заново"
+    },
+    "text": {
+     "en": "The method was fixed and applied to another 257 pieces from 173 tablets.",
+     "ru": "Способ зафиксировали и взяли другие 257 кусков со 173 табличек."
+    },
+    "icon": "lock"
+   },
+   {
+    "title": {
+     "en": "Compared with one",
+     "ru": "Сравнили с одним"
+    },
+    "text": {
+     "en": "The same pieces were searched with the site's reading alone.",
+     "ru": "На тех же кусках искали только по чтению сайта."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Slipped in a wrong one",
+     "ru": "Подсунули чужое"
+    },
+    "text": {
+     "en": "As the second reading we used that of another tablet. If any second list helped, this result would rise too.",
+     "ru": "Вторым чтением взяли чтение чужой таблички. Если бы помогал любой второй список, вырос бы и этот результат."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "p",
+     "icon": "pieces",
+     "label": {
+      "en": "257 new pieces",
+      "ru": "257 новых кусков"
+     },
+     "role": "input"
+    },
+    {
+     "id": "two",
+     "icon": "list",
+     "label": {
+      "en": "Two readings merged",
+      "ru": "Два чтения вместе"
+     },
+     "role": "action"
+    },
+    {
+     "id": "one",
+     "icon": "text",
+     "label": {
+      "en": "The site's reading alone",
+      "ru": "Одно чтение сайта"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "al",
+     "icon": "shuffle",
+     "label": {
+      "en": "Site plus wrong reading",
+      "ru": "Сайт плюс чужое чтение"
+     },
+     "role": "control"
+    },
+    {
+     "id": "s",
+     "icon": "search",
+     "label": {
+      "en": "Search for neighbour",
+      "ru": "Поиск соседа"
+     },
+     "role": "action"
+    },
+    {
+     "id": "r",
+     "icon": "compare",
+     "label": {
+      "en": "Did the gain repeat?",
+      "ru": "Повторился ли прирост?"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "p",
+     "two"
+    ],
+    [
+     "p",
+     "one"
+    ],
+    [
+     "p",
+     "al"
+    ],
+    [
+     "two",
+     "s"
+    ],
+    [
+     "one",
+     "s"
+    ],
+    [
+     "al",
+     "s"
+    ],
+    [
+     "s",
+     "r"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Two imperfect readings of one photo are merged into one list, hoping their errors differ.",
+    "ru": "Два неточных чтения одного фото складывают в один список в надежде, что ошибки не совпадут."
+   }
+  },
+  "yes_if": {
+   "en": "On new pieces the lower end of the interval for the gain is above zero, and with a wrong reading the result clearly falls.",
+   "ru": "На новых кусках нижний край интервала прироста выше нуля, а с чужим чтением результат надёжно падает."
+  },
+  "no_if": {
+   "en": "On new pieces the lower end of the interval for the gain is not above zero.",
+   "ru": "На новых кусках нижний край интервала прироста не выше нуля."
+  },
+  "rule_timing": {
+   "en": "Written before counting, but in private notes, so nobody outside can check it.",
+   "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить."
+  },
+  "result": {
+   "en": "On new pieces there were 0.4 more hits per 100 searches instead of 6.2. The likely range is −3.1 to +3.9, so there may be no gain at all. A more exact count gave +1.2. With a wrong reading it got worse: −8.6.",
+   "ru": "На новых кусках прибавилось 0,4 удачи на 100 поисков вместо 6,2. Вероятный интервал — от −3,1 до +3,9: прироста могло и не быть. Более точный счёт дал +1,2. С чужим чтением стало хуже: −8,6."
+  },
+  "chart": {
+   "metrics": [
+    "explored",
+    "gain",
+    "exact",
+    "wrong"
+   ],
+   "axis": {
+    "en": "Extra hits per 100 searches (0.1 = 10)",
+    "ru": "Прирост удач на 100 поисков (0,1 = 10)"
+   },
+   "zero": {
+    "en": "0 means two readings are no better than one",
+    "ru": "0 — два чтения не лучше одного"
+   },
+   "threshold": 0
+  },
+  "meaning": {
+   "en": "For now there is no point in merging these two readings for search. And a gain found while exploring must not be accepted without a test on new pieces.",
+   "ru": "Складывать эти два чтения смысла пока нет. А прирост, найденный в разведке, нельзя принимать без проверки на новых кусках."
+  },
+  "doubt": {
+   "en": "45 pieces come from tablets already used in the exploration; without them it is +1.4 (−2.4 to +5.2), with the same conclusion. The numbers predate a fix in how two-language lines are parsed.",
+   "ru": "45 кусков взяты с табличек, уже бывших в разведке; без них +1,4 (от −2,4 до +5,2), вывод тот же. Числа посчитаны до исправления ошибки в разборе двуязычных строк."
+  },
+  "lost": {
+   "en": "The code is not published; the versions of the photos and readings were not recorded.",
+   "ru": "Код не выложен; версии фото и чтений не записаны."
+  }
  }
 }

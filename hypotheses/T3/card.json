@@ -1,6 +1,7 @@
 {
  "id": "T3",
  "track": "joins",
+ "stage": "search",
  "author": "zifter",
  "first_done": "2026-12-22",
  "status": "runs",
@@ -465,5 +466,226 @@
     ]
    }
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "Yes: several clues together find the neighbouring piece more often. The neural network added almost nothing.",
+   "ru": "Да: несколько подсказок вместе чаще находят соседний кусок. Нейросеть почти ничего не добавила."
+  },
+  "why": {
+   "en": "Tablets are broken, and their pieces lie in museums under different numbers. A join is two pieces of one tablet. To find one among 23,288 records, a person needs a short list, and matching signs alone often leave the right piece out of it.",
+   "ru": "Таблички разбиты, их куски лежат в музеях под разными номерами. Стык — это куски одной таблички. Чтобы найти его среди 23 288 записей, человеку нужен короткий список, а по одним общим знакам нужный кусок часто туда не попадает."
+  },
+  "claim": {
+   "en": "Several clues together with a neural network put the right piece among the first 50 more often than a search by shared signs.",
+   "ru": "Несколько подсказок вместе с нейросетью чаще ставят нужный кусок в первые 50, чем поиск по общим знакам."
+  },
+  "goal": {
+   "kind": "found_in_ten",
+   "direction": "up",
+   "label": {
+    "en": "how many searches out of 100 have the right piece among the first 50",
+    "ru": "в скольких поисках из 100 нужный кусок есть среди первых 50"
+   },
+   "before": {
+    "value": 0.582,
+    "metric": "sign_search",
+    "say": {
+     "en": "58.2 by shared signs",
+     "ru": "58,2 по общим знакам"
+    }
+   },
+   "after": {
+    "value": 0.717,
+    "metric": "with_encoder",
+    "say": {
+     "en": "71.7 with everything together",
+     "ru": "71,7 со всем вместе"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Known joins",
+     "ru": "Известные стыки"
+    },
+    "text": {
+     "en": "237 searches: a piece whose neighbour scholars have already named.",
+     "ru": "237 поисков: для каждого куска сосед уже известен учёным."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Adding up clues",
+     "ru": "Сложили подсказки"
+    },
+    "text": {
+     "en": "A program learned to weigh shared signs, shared words, likeness through other tablets, catalogue data and the answer of a neural network. It was always tested on tablets it had not learned from.",
+     "ru": "Программа училась взвешивать общие знаки и слова, сходство через другие таблички, данные каталога и ответ нейросети. Проверяли её на табличках, которых она при обучении не видела."
+    },
+    "icon": "train"
+   },
+   {
+    "title": {
+     "en": "Against sign search",
+     "ru": "Сравнили"
+    },
+    "text": {
+     "en": "The same searches by shared signs only.",
+     "ru": "Те же поиски по одним общим знакам."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Without editors’ additions",
+     "ru": "Убрали дописанное"
+    },
+    "text": {
+     "en": "Editors, the scholars who publish a tablet, sometimes fill in lost signs from the neighbour itself. Everything was counted again on surviving signs. There was no test on shuffled texts.",
+     "ru": "Издатели, то есть опубликовавшие текст учёные, иногда дописывают утраченное по самому соседу. Всё посчитали ещё раз по уцелевшим знакам. На перемешанных текстах не проверяли."
+    },
+    "icon": "text"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "pieces",
+     "label": {
+      "en": "237 known joins",
+      "ru": "237 поисков соседа"
+     },
+     "role": "input"
+    },
+    {
+     "id": "ours",
+     "icon": "train",
+     "label": {
+      "en": "All clues together",
+      "ru": "Все подсказки вместе"
+     },
+     "role": "action"
+    },
+    {
+     "id": "base",
+     "icon": "search",
+     "label": {
+      "en": "Shared signs only",
+      "ru": "Только общие знаки"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "clean",
+     "icon": "text",
+     "label": {
+      "en": "Surviving signs only",
+      "ru": "Только уцелевшие знаки"
+     },
+     "role": "control"
+    },
+    {
+     "id": "cmp",
+     "icon": "compare",
+     "label": {
+      "en": "Neighbour in first 50?",
+      "ru": "Сосед в первых 50?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "+13.5 per 100",
+      "ru": "+13,5 на 100"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "ours"
+    ],
+    [
+     "in",
+     "base"
+    ],
+    [
+     "in",
+     "clean"
+    ],
+    [
+     "ours",
+     "cmp"
+    ],
+    [
+     "base",
+     "cmp"
+    ],
+    [
+     "clean",
+     "cmp"
+    ],
+    [
+     "cmp",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Several weak clues point at one piece; one clue alone points at many.",
+    "ru": "Несколько слабых подсказок сходятся на одном куске, а одна указывает сразу на многие."
+   }
+  },
+  "yes_if": {
+   "en": "The gain is above zero even at the low end of the interval, with all signs and with surviving signs only.",
+   "ru": "Прибавка больше нуля даже по нижней границе, и на всех знаках, и на одних уцелевших."
+  },
+  "no_if": {
+   "en": "Even the high end of the gain is below 5 per 100.",
+   "ru": "Даже верхняя граница прибавки меньше 5 на 100."
+  },
+  "rule_timing": {
+   "en": "Written down after the main number was known, but before the check without additions.",
+   "ru": "Записано, когда главное число уже знали, но до проверки без дописанного."
+  },
+  "result": {
+   "en": "Per 100 searches there were 13.5 more successful ones. With another set of tablets the gain would probably lie between 8.7 and 18.8. Without editors’ additions it is 23.2; the network’s share of that is 1.3, which may be chance.",
+   "ru": "На 100 поисков прибавилось 13,5 удачных. С другим набором табличек вышло бы, вероятно, от 8,7 до 18,8. Без дописанного прибавка 23,2; из них сеть дала 1,3, и это может быть случайностью."
+  },
+  "chart": {
+   "metrics": [
+    "gain",
+    "clean",
+    "gain_encoder",
+    "clean_encoder"
+   ],
+   "axis": {
+    "en": "extra share of successful searches",
+    "ru": "прибавка к доле удачных поисков"
+   },
+   "zero": {
+    "en": "no better than before",
+    "ru": "не лучше прежнего"
+   },
+   "threshold": 0.05
+  },
+  "meaning": {
+   "en": "It pays to combine clues. The network can be left out.",
+   "ru": "Подсказки стоит складывать. Без нейросети можно обойтись."
+  },
+  "doubt": {
+   "en": "The clues were chosen on these same searches, so the gain may be too high. How much came from catalogue data was not measured separately. Before the check without additions the answer was “not proven”.",
+   "ru": "Подсказки выбирали на этих же поисках, поэтому прибавка может быть завышена. Долю данных каталога отдельно не измеряли. До проверки без дописанного вывод был «не доказано»."
+  },
+  "lost": null
+ }
 }

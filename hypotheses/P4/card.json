@@ -1,6 +1,7 @@
 {
  "id": "P4",
  "track": "joins",
+ "stage": "museum",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "needs data",
@@ -204,5 +205,219 @@
    },
    "link": "trap-bar"
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "Not known yet: not one of the 21 candidates is proven.",
+   "ru": "Пока неизвестно: ни один из 21 кандидата не доказан."
+  },
+  "why": {
+   "en": "The aim of the project is to find joins that nobody has recorded: two pieces of one tablet. Our searches left 21 pairs that we have not been able to rule out. That is not yet a find.",
+   "ru": "Цель проекта — находить никем не записанные стыки, то есть два куска одной таблички. После поисков осталась 21 пара, которую не удалось исключить. Но это ещё не находка."
+  },
+  "claim": {
+   "en": "At least one of our 21 candidates is a join that nobody has recorded.",
+   "ru": "Среди наших 21 кандидата есть хотя бы один стык, которого никто не записал."
+  },
+  "goal": {
+   "kind": "new_joins",
+   "direction": "up",
+   "label": {
+    "en": "how many new joins are confirmed",
+    "ru": "сколько новых стыков подтверждено"
+   },
+   "before": null,
+   "after": {
+    "value": 0,
+    "metric": "proven",
+    "say": {
+     "en": "0 of 21",
+     "ru": "0 из 21"
+    }
+   },
+   "target": {
+    "value": 1,
+    "metric": null,
+    "say": {
+     "en": "at least one",
+     "ru": "хотя бы один"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Collect candidates",
+     "ru": "Собрать кандидатов"
+    },
+    "text": {
+     "en": "17 pairs were studied one by one, 4 more came from a search among newly published pieces. The notes do not sum up which filters each pair passed.",
+     "ru": "17 пар разобрали по одной, ещё 4 дал поиск среди недавно изданных кусков. Какие отсевы прошла каждая пара, в записях не сведено."
+    },
+    "icon": "search"
+   },
+   {
+    "title": {
+     "en": "Look for objections",
+     "ru": "Искать возражения"
+    },
+    "text": {
+     "en": "We compared texts and photos. The notes do not say whether a person or a model did it.",
+     "ru": "Сравнили тексты и фото. Кто это делал, человек или модель, в записях не сказано."
+    },
+    "icon": "judge"
+   },
+   {
+    "title": {
+     "en": "Compare with known",
+     "ru": "Сверить с известными"
+    },
+    "text": {
+     "en": "Our own standard asks to place each measurement among known joins, copies (other tablets with the same text) and unrelated pairs. This has hardly been tested.",
+     "ru": "По нашему же стандарту каждый замер надо ставить рядом с известными стыками, копиями (другими табличками с тем же текстом) и чужими парами. Сам этот способ почти не испытан."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Wait for review",
+     "ru": "Ждать проверки"
+    },
+    "text": {
+     "en": "The pairs are not named until specialists have seen them. Chance has not been estimated.",
+     "ru": "Пары не называем, пока их не посмотрят специалисты. Случайность не оценивали."
+    },
+    "icon": "lock"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "search",
+     "label": {
+      "en": "Our searches",
+      "ru": "Наши поиски"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "list",
+     "label": {
+      "en": "21 candidates",
+      "ru": "21 кандидат"
+     },
+     "role": "input"
+    },
+    {
+     "id": "c",
+     "icon": "judge",
+     "label": {
+      "en": "Texts and photos",
+      "ru": "Тексты и фото"
+     },
+     "role": "action"
+    },
+    {
+     "id": "d",
+     "icon": "compare",
+     "label": {
+      "en": "Known joins and copies",
+      "ru": "Известные стыки и копии"
+     },
+     "role": "control"
+    },
+    {
+     "id": "e",
+     "icon": "scan3d",
+     "label": {
+      "en": "Specialist or 3D scan",
+      "ru": "Специалист или 3D-скан"
+     },
+     "role": "action"
+    },
+    {
+     "id": "f",
+     "icon": "count",
+     "label": {
+      "en": "Proven: 0",
+      "ru": "Доказано: 0"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "d",
+     "c"
+    ],
+    [
+     "c",
+     "e"
+    ],
+    [
+     "e",
+     "f"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Twenty-one questions waiting for a specialist.",
+    "ru": "Двадцать один вопрос ждёт специалиста."
+   }
+  },
+  "yes_if": {
+   "en": "A specialist confirms at least one pair, or its edges fit in 3D.",
+   "ru": "Специалист подтвердил хотя бы одну пару, или её края сошлись в 3D."
+  },
+  "no_if": {
+   "en": "All 21 are rejected.",
+   "ru": "Отвергнуты все 21."
+  },
+  "rule_timing": {
+   "en": "The threshold was put into this form after the count, when the result was known.",
+   "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
+  },
+  "result": {
+   "en": "0 of 21 are proven. Later checks weakened several, and at least one is probably in print already. This is the count of 24 December 2026: checks go on, and we have not counted again how many pairs are still open.",
+   "ru": "Доказано 0 из 21. Несколько пар ослабли после новых проверок, а по меньшей мере одна, вероятно, уже опубликована. Это счёт на 24 декабря 2026: проверки идут дальше, и сколько пар ещё открыто, мы не пересчитали."
+  },
+  "chart": {
+   "metrics": [
+    "proven",
+    "open"
+   ],
+   "axis": {
+    "en": "number of pairs",
+    "ru": "число пар"
+   },
+   "zero": {
+    "en": "0: no such pairs",
+    "ru": "0 — таких пар нет"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "The list of candidates is a request for help, not a result. Many pairs need photos of the edges, a 3D scan or a look at the originals.",
+   "ru": "Список кандидатов — просьба о помощи, а не результат. Многим парам нужны фото краёв, 3D-скан или осмотр оригиналов."
+  },
+  "doubt": {
+   "en": "Nobody outside the project has checked these pairs. The texts were compared before an error in reading them was corrected, and not again since.",
+   "ru": "Вне проекта эти пары никто не проверял. Тексты сравнивали до исправления ошибки чтения и с тех пор не пересматривали."
+  },
+  "lost": {
+   "en": "The pairs are withheld, and who judged them was not recorded.",
+   "ru": "Пары не названы, и не записано, кто их разбирал."
+  }
+ }
 }

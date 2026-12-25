@@ -1,6 +1,7 @@
 {
  "id": "T11",
  "track": "joins",
+ "stage": "sources",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "not portable yet",
@@ -268,6 +269,232 @@
     "en": "wrong target",
     "ru": "чужая цель"
    }
+  }
+ },
+ "page": {
+  "answer": {
+   "en": "We found no joins and stopped here, but this does not prove that there are none.",
+   "ru": "Стыков не нашли и на этом остановились, но это не доказывает, что их нет."
+  },
+  "why": {
+   "en": "Museums keep publishing pieces of broken tablets. Since our copy of the database was made, 15,635 have been added. The missing parts of the same tablets may have been known for a long time.",
+   "ru": "Музеи продолжают издавать обломки табличек. С тех пор как сделана наша копия базы, прибавилось 15 635. Недостающие части тех же табличек могли быть изданы давно."
+  },
+  "claim": {
+   "en": "Some new pieces belong to the same tablets as old ones (such a pair is called a join), and our search finds these pairs.",
+   "ru": "Часть новых обломков принадлежит тем же табличкам, что и старые (такая пара называется стыком), и наш поиск эти пары находит."
+  },
+  "goal": {
+   "kind": "new_joins",
+   "direction": "up",
+   "label": {
+    "en": "how many joins are found among the chosen pairs",
+    "ru": "сколько стыков нашлось среди отобранных пар"
+   },
+   "before": null,
+   "after": {
+    "value": 0,
+    "metric": "joins_found",
+    "say": {
+     "en": "0 of 17 pairs",
+     "ru": "0 из 17 пар"
+    }
+   },
+   "target": {
+    "value": 1,
+    "metric": null,
+    "say": {
+     "en": "at least one",
+     "ru": "хотя бы один"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Compared new and old",
+     "ru": "Сличили новые со старыми"
+    },
+    "text": {
+     "en": "For each of 15,635 new pieces the program looked for a partner among 23,288 older ones.",
+     "ru": "Для каждого из 15 635 новых обломков программа искала пару среди 23 288 старых."
+    },
+    "icon": "search"
+   },
+   {
+    "title": {
+     "en": "Kept the best",
+     "ru": "Оставили лучшие"
+    },
+    "text": {
+     "en": "For 150 pieces we asked for the full record; 55 had not arrived by the last count. 17 pairs passed the threshold.",
+     "ru": "Для 150 запросили полную запись; к последнему счёту 55 не пришли. Порог прошли 17 пар."
+    },
+    "icon": "list"
+   },
+   {
+    "title": {
+     "en": "Read 17 pairs",
+     "ru": "Прочли 17 пар"
+    },
+    "text": {
+     "en": "Each was read on its own: do the lines continue each other, or is it a copy, another tablet with the same text? The notes do not say whether a person or a language model read them.",
+     "ru": "Каждую читали отдельно: продолжают ли строки друг друга или это копия, другая табличка с тем же текстом. Кто читал, человек или языковая модель, в записях не сказано."
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "Checked the search",
+     "ru": "Проверили сам поиск"
+    },
+    "text": {
+     "en": "Where a partner is already known, it was in the first ten for 65 new pieces in 100. Another piece's partner, put in its place, got there in 0.4% of cases.",
+     "ru": "Там, где сосед уже известен, он попал в первую десятку у 65 новых кусков из 100. Подставленный чужой сосед попадал туда в 0,4% случаев."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "new",
+     "icon": "pieces",
+     "label": {
+      "en": "15,635 new pieces",
+      "ru": "15 635 новых"
+     },
+     "role": "input"
+    },
+    {
+     "id": "old",
+     "icon": "pieces",
+     "label": {
+      "en": "23,288 old pieces",
+      "ru": "23 288 старых"
+     },
+     "role": "input"
+    },
+    {
+     "id": "s",
+     "icon": "search",
+     "label": {
+      "en": "Search for partners",
+      "ru": "Поиск пары"
+     },
+     "role": "action"
+    },
+    {
+     "id": "known",
+     "icon": "compare",
+     "label": {
+      "en": "Partners already known",
+      "ru": "Уже известные соседи"
+     },
+     "role": "control"
+    },
+    {
+     "id": "wrong",
+     "icon": "shuffle",
+     "label": {
+      "en": "Another piece's partner",
+      "ru": "Чужой сосед"
+     },
+     "role": "control"
+    },
+    {
+     "id": "read",
+     "icon": "text",
+     "label": {
+      "en": "17 pairs read",
+      "ru": "Прочли 17 пар"
+     },
+     "role": "action"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "0 joins",
+      "ru": "Стыков 0"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "new",
+     "s"
+    ],
+    [
+     "old",
+     "s"
+    ],
+    [
+     "known",
+     "s"
+    ],
+    [
+     "wrong",
+     "s"
+    ],
+    [
+     "s",
+     "read"
+    ],
+    [
+     "read",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A fresh piece is tried against old incomplete tablets on a shelf.",
+    "ru": "Свежий обломок примеряют к старым неполным табличкам на полке."
+   }
+  },
+  "yes_if": {
+   "en": "At least one pair is a join, and the search finds more than half of the partners already known.",
+   "ru": "Хотя бы одна пара оказалась стыком, а уже известных соседей поиск находит больше чем в половине случаев."
+  },
+  "no_if": {
+   "en": "Surely fewer than 10 pairs in 100 are joins.",
+   "ru": "Стыков заведомо меньше 10 на 100 пар."
+  },
+  "rule_timing": {
+   "en": "Written before counting, but in private notes.",
+   "ru": "Записано до счёта, но в личных заметках."
+  },
+  "result": {
+   "en": "None of the 17 pairs is a join. With so few pairs the true share could be as high as 19.5 in 100, so by the rule the answer is \"not proven\". \"Closed\" is our decision to stop.",
+   "ru": "Из 17 пар ни одна не стык. При таком малом числе настоящая доля может доходить до 19,5 на 100, поэтому по правилу ответ «не доказано». «Закрыто» — это наше решение остановиться."
+  },
+  "chart": {
+   "metrics": [
+    "joins_found"
+   ],
+   "axis": {
+    "en": "share of joins among the chosen pairs",
+    "ru": "доля стыков среди отобранных пар"
+   },
+   "zero": {
+    "en": "0: no joins",
+    "ru": "0: стыков нет"
+   },
+   "threshold": 0.1
+  },
+  "meaning": {
+   "en": "New records do not mark which signs an editor restored. Because of this the search loses 8.4 successes in 100.",
+   "ru": "В новых записях не отмечено, какие знаки дописал издатель. Из-за этого поиск теряет 8,4 удачи на 100."
+  },
+  "doubt": {
+   "en": "Part of the records never arrived, and joins may have stayed there or below the threshold. The count was made before an error in reading the texts was corrected.",
+   "ru": "Часть записей так и не пришла: стыки могли остаться там или ниже порога. Считали до исправления ошибки в чтении текстов."
+  },
+  "lost": {
+   "en": "The list of 17 pairs is not published, and who read them was not recorded.",
+   "ru": "Список 17 пар не выложен, и кто их читал, не записано."
   }
  }
 }

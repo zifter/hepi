@@ -1,6 +1,7 @@
 {
  "id": "T1",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-22",
  "status": "partial",
@@ -347,5 +348,232 @@
    }
   },
   "limit": 50
+ },
+ "page": {
+  "answer": {
+   "en": "Yes: given a list of 50 pieces, a language model picks the right one about twice as often as a simple program.",
+   "ru": "Да: из списка в 50 кусков языковая модель выбирает нужный примерно вдвое чаще простой программы."
+  },
+  "why": {
+   "en": "Clay tablets broke, and their pieces lie under different museum numbers. A program can shortlist 50 similar pieces, but it rarely puts the right one first. The whole list then has to be read.",
+   "ru": "Глиняные таблички разбились, и их куски лежат в музеях под разными номерами. Программа умеет отобрать 50 похожих кусков, но нужный редко ставит первым. Дальше список надо читать."
+  },
+  "claim": {
+   "en": "A language model that reads all 50 pieces puts a piece of the same tablet (a join) first more often than a trained simple program does on the same lists.",
+   "ru": "Языковая модель, прочитав 50 кусков, чаще ставит первым кусок той же таблички (это и есть стык), чем обученная простая программа на тех же списках."
+  },
+  "goal": {
+   "kind": "found_first",
+   "direction": "up",
+   "label": {
+    "en": "how many lists out of 100 have the right piece in first place",
+    "ru": "в скольких списках из 100 нужный кусок стоит первым"
+   },
+   "before": {
+    "value": 0.291,
+    "metric": "simple_first",
+    "say": {
+     "en": "simple program: 16 of 55",
+     "ru": "простая программа: 16 из 55"
+    }
+   },
+   "after": {
+    "value": 0.6,
+    "metric": "agent_first",
+    "say": {
+     "en": "language model: 33 of 55",
+     "ru": "языковая модель: 33 из 55"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took 55 lists",
+     "ru": "Взяли 55 списков"
+    },
+    "text": {
+     "en": "Each has one piece with a known join and 50 candidates from a plain search, the right one among them. These tablets had been set aside and were not used for tuning.",
+     "ru": "В каждом: кусок с уже известным стыком и 50 кандидатов простого поиска, нужный среди них. Эти таблички отложили заранее, не для настройки."
+    },
+    "icon": "list"
+   },
+   {
+    "title": {
+     "en": "Asked the model",
+     "ru": "Спросили модель"
+    },
+    "text": {
+     "en": "It saw the texts, period and size, in random order, without museum numbers or scholars' notes. It was told that a join is there, and named its ten best.",
+     "ru": "Она видела тексты, эпоху и размеры, вперемешку, без музейных номеров и пометок учёных. Ей сказали, что стык в списке есть; она назвала десять лучших."
+    },
+    "icon": "judge"
+   },
+   {
+    "title": {
+     "en": "Compared with a program",
+     "ru": "Сравнили с программой"
+    },
+    "text": {
+     "en": "A simple program, trained on other tablets, ordered the same 55 lists.",
+     "ru": "Те же 55 списков упорядочила простая программа, обученная на других табличках."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Looked for hints",
+     "ru": "Искали подсказки"
+    },
+    "text": {
+     "en": "We removed the signs that editors had restored: 34 of 55 were right. Asked from memory, without a list, the model named the right piece once in 55.",
+     "ru": "Убрали знаки, дописанные издателями: верно 34 из 55. Без списка, по памяти, модель назвала нужный кусок один раз из 55."
+    },
+    "icon": "lock"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "list",
+     "label": {
+      "en": "55 lists of 50",
+      "ru": "55 списков по 50"
+     },
+     "role": "input"
+    },
+    {
+     "id": "llm",
+     "icon": "judge",
+     "label": {
+      "en": "Model reads the list",
+      "ru": "Модель читает список"
+     },
+     "role": "action"
+    },
+    {
+     "id": "simple",
+     "icon": "compare",
+     "label": {
+      "en": "Simple program orders it",
+      "ru": "Простая программа"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "bare",
+     "icon": "text",
+     "label": {
+      "en": "Without restored signs",
+      "ru": "Без дописанных знаков"
+     },
+     "role": "control"
+    },
+    {
+     "id": "mem",
+     "icon": "lock",
+     "label": {
+      "en": "From memory, no list",
+      "ru": "По памяти, без списка"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "Who is right first",
+      "ru": "Кто чаще прав"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "llm"
+    ],
+    [
+     "in",
+     "simple"
+    ],
+    [
+     "in",
+     "bare"
+    ],
+    [
+     "in",
+     "mem"
+    ],
+    [
+     "llm",
+     "res"
+    ],
+    [
+     "simple",
+     "res"
+    ],
+    [
+     "bare",
+     "res"
+    ],
+    [
+     "mem",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A reader picks from a row of pieces the one that continues the broken lines.",
+    "ru": "Читатель выбирает из ряда кусков тот, что продолжает оборванные строки."
+   }
+  },
+  "yes_if": {
+   "en": "The model's lead is above zero over the whole interval, it stays without the restored signs, and from memory the model names fewer than 10 in 100.",
+   "ru": "Перевес модели выше нуля на всём интервале, сохраняется без дописанных знаков, а по памяти она называет меньше 10 из 100."
+  },
+  "no_if": {
+   "en": "The lead is surely below 10 lists in 100.",
+   "ru": "Перевес заведомо меньше 10 списков из 100."
+  },
+  "rule_timing": {
+   "en": "Written before counting, but in private notes. An exact test stood there; here the interval replaces it.",
+   "ru": "Записано до счёта, но в личных заметках. Там стоял точный тест, здесь его заменяет интервал."
+  },
+  "result": {
+   "en": "Out of 100 such lists the model is right first in 60, the program in 29: 31 more. The interval runs from 14.5 to 45.5, so chance does not explain the lead.",
+   "ru": "На 100 списков модель сразу права в 60, программа в 29: на 31 больше. Интервал от 14,5 до 45,5: это не случайность."
+  },
+  "chart": {
+   "metrics": [
+    "agent_first",
+    "simple_first",
+    "search_first"
+   ],
+   "axis": {
+    "en": "share of lists with the right piece first",
+    "ru": "доля списков, где нужный кусок первый"
+   },
+   "zero": {
+    "en": "0: the right piece is never first",
+    "ru": "0: нужный кусок ни разу не первый"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "A model is useful as the last step, for reading a shortlist. The search before it is the weak place: the right piece gets into the 50 in only 49% of 243 cases.",
+   "ru": "Модель полезна на последнем шаге, когда надо прочесть короткий список. Слабое место раньше: нужный кусок попадает в эти 50 лишь в 49% из 243 случаев."
+  },
+  "doubt": {
+   "en": "The model knew that a join was in the list; in real work nobody knows that. It is also too sure of itself: when it stated 80% or more, 23 of 34 answers were right.",
+   "ru": "Модель знала, что стык в списке есть; в настоящей работе этого не знает никто. И она самоуверенна: при заявленных 80% и выше верны 23 ответа из 34."
+  },
+  "lost": {
+   "en": "The effort setting and program version were not kept, and a new run will not give the same answers word for word.",
+   "ru": "Не сохранены настройка усилия и версия программы; повтор не будет дословным."
+  }
  }
 }

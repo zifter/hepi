@@ -1,6 +1,7 @@
 {
  "id": "S2",
  "track": "joins",
+ "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -352,6 +353,232 @@
   "line": 0.3,
   "where": {
    "view": "edge"
+  }
+ },
+ "page": {
+  "answer": {
+   "en": "No: shape rebuilt from six views is too coarse to check a break.",
+   "ru": "Нет: форма, восстановленная по шести видам, слишком груба для проверки излома."
+  },
+  "why": {
+   "en": "To check whether two pieces fit, one needs the shape of the break. 3D scans are rare, but a museum photo often shows a piece from six sides. Shape taken from photos could replace a scan.",
+   "ru": "Чтобы проверить, подходят ли куски друг к другу, нужна форма излома. 3D-сканы редки, зато на музейном фото кусок часто снят с шести сторон. Форма по фото могла бы заменить скан."
+  },
+  "claim": {
+   "en": "Six views of a piece are enough to rebuild its break with an error of no more than 0.3 mm.",
+   "ru": "Шести видов куска хватает, чтобы восстановить излом с ошибкой не больше 0,3 мм."
+  },
+  "goal": {
+   "kind": "shape_error",
+   "direction": "down",
+   "label": {
+    "en": "typical error of the shape on a break, mm",
+    "ru": "типичная ошибка формы на изломе, мм"
+   },
+   "before": {
+    "value": 3.127,
+    "metric": "flat",
+    "say": {
+     "en": "3.1 mm if the break is taken as flat",
+     "ru": "3,1 мм, если считать излом плоским"
+    }
+   },
+   "after": {
+    "value": 0.725,
+    "metric": "error",
+    "say": {
+     "en": "0.73 mm from six views",
+     "ru": "0,73 мм по шести видам"
+    }
+   },
+   "target": {
+    "value": 0.3,
+    "metric": null,
+    "say": {
+     "en": "0.3 mm or less",
+     "ru": "0,3 мм или меньше"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took precise scans",
+     "ru": "Взяли точные сканы"
+    },
+    "text": {
+     "en": "42 scans of real tablets, 14 of them broken pieces with 56 edges.",
+     "ru": "42 скана настоящих табличек, из них 14 обломков с 56 краями."
+    },
+    "icon": "scan3d"
+   },
+   {
+    "title": {
+     "en": "Drew six views",
+     "ru": "Нарисовали шесть видов"
+    },
+    "text": {
+     "en": "A computer drew the six views from each scan. These are not museum photos.",
+     "ru": "Компьютер нарисовал шесть видов с каждого скана. Это не музейные фото."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Rebuilt the shape",
+     "ru": "Восстановили форму"
+    },
+    "text": {
+     "en": "We rebuilt it from the outlines, with and without a neural network that guesses depth, and measured the distance to the scan.",
+     "ru": "Восстановили её по силуэтам, с нейросетью, угадывающей глубину, и без неё, и измерили расхождение со сканом."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Compared with simpler",
+     "ru": "Сравнили с простым"
+    },
+    "text": {
+     "en": "We compared with a flat plate and with smooth edges of complete tablets. The interval comes from redrawing scans at random.",
+     "ru": "Сравнили с плоской пластиной и с гладкими краями целых табличек. Интервал получили, перевыбирая сканы наугад."
+    },
+    "icon": "compare"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "scan3d",
+     "label": {
+      "en": "42 real scans",
+      "ru": "42 настоящих скана"
+     },
+     "role": "input"
+    },
+    {
+     "id": "draw",
+     "icon": "photo",
+     "label": {
+      "en": "Six drawn views",
+      "ru": "Шесть нарисованных видов"
+     },
+     "role": "action"
+    },
+    {
+     "id": "our",
+     "icon": "measure",
+     "label": {
+      "en": "Shape from views",
+      "ru": "Форма по видам"
+     },
+     "role": "action"
+    },
+    {
+     "id": "base",
+     "icon": "compare",
+     "label": {
+      "en": "Break taken as flat",
+      "ru": "Излом считаем плоским"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "ctl",
+     "icon": "shuffle",
+     "label": {
+      "en": "Scans redrawn at random",
+      "ru": "Перевыбор сканов"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "Error is too large",
+      "ru": "Ошибка слишком велика"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "draw"
+    ],
+    [
+     "draw",
+     "our"
+    ],
+    [
+     "in",
+     "base"
+    ],
+    [
+     "our",
+     "res"
+    ],
+    [
+     "base",
+     "res"
+    ],
+    [
+     "res",
+     "ctl"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Shape rebuilt from six views is laid over the real break.",
+    "ru": "Форму по шести видам накладывают на настоящий излом."
+   }
+  },
+  "yes_if": {
+   "en": "The upper end of the interval of the error is 0.3 mm or less.",
+   "ru": "Верхний край интервала ошибки не больше 0,3 мм."
+  },
+  "no_if": {
+   "en": "Even the lower end of the interval is above 0.3 mm.",
+   "ru": "Даже нижний край интервала больше 0,3 мм."
+  },
+  "rule_timing": {
+   "en": "Put into this form later, when the result was already known.",
+   "ru": "Приведено к этому виду позже, когда результат уже знали."
+  },
+  "result": {
+   "en": "On breaks the typical error is 0.73 mm, more than twice what is needed. The interval runs from 0.55 to 1.02 mm: even its best end is too coarse. Outlines alone gave 0.66 mm. Smooth edges of complete tablets gave 0.26 mm, but there is nothing to fit there.",
+   "ru": "На изломах типичная ошибка 0,73 мм, это вдвое с лишним больше нужного. Интервал от 0,55 до 1,02 мм: даже лучший его край слишком груб. По одним силуэтам вышло 0,66 мм. На гладких краях целых табличек 0,26 мм, но там нечего подгонять."
+  },
+  "chart": {
+   "metrics": [
+    "error",
+    "outline_broken",
+    "complete"
+   ],
+   "axis": {
+    "en": "error of the shape, mm (less is better)",
+    "ru": "ошибка формы, мм (меньше — лучше)"
+   },
+   "zero": {
+    "en": "0 means the shape matches the scan exactly",
+    "ru": "0 — форма точно совпала со сканом"
+   },
+   "threshold": 0.3
+  },
+  "meaning": {
+   "en": "A break cannot be checked on such models; a real 3D scan is needed. Opposite views show the same outline, so six views are really three.",
+   "ru": "По таким моделям излом не проверить, нужен настоящий 3D-скан. У противоположных видов один контур, поэтому шесть видов на деле три."
+  },
+  "doubt": {
+   "en": "Which scans are broken pieces was judged by eye by one AI agent. The first version of the card mixed breaks with smooth edges; this was corrected, and the answer stayed the same. Real photos have more flaws than drawn views.",
+   "ru": "Какие сканы сняты с обломков, решил на глаз один ИИ-агент. Первая версия карточки смешивала изломы с гладкими краями; это исправили, ответ остался прежним. На настоящих фото помех больше, чем на нарисованных."
+  },
+  "lost": {
+   "en": "The code is not published; the random seed and the model that sorted the scans were not recorded.",
+   "ru": "Код не выложен; начальное число генератора случайностей и модель, отбиравшая обломки, не записаны."
   }
  }
 }

@@ -1,6 +1,7 @@
 {
  "id": "T6",
  "track": "joins",
+ "stage": "search",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "runs",
@@ -260,5 +261,222 @@
     ]
    }
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "No by the rule, but only just: the test is small, and one join decided it.",
+   "ru": "По правилу нет, но на самой границе: проверка маленькая, и всё решил один стык."
+  },
+  "why": {
+   "en": "Two pieces of one tablet (a join) may share no text. If other tablets preserve the whole text, they show where each piece belongs and how far apart the pieces stood.",
+   "ru": "У двух кусков одной таблички (стыка) может не быть общего текста. Если он целиком уцелел на других табличках, по ним видно, где место каждого куска и на сколько строк один ниже другого."
+  },
+  "claim": {
+   "en": "Finding the place of both pieces in the known text gives the right distance in lines more often than the older comparison by shared words.",
+   "ru": "Если найти место обоих кусков в известном тексте, расстояние между ними в строках выйдет верным чаще, чем при прежнем сравнении по общим словам."
+  },
+  "goal": {
+   "kind": "place_right",
+   "direction": "up",
+   "label": {
+    "en": "for how many joins out of 100 the distance in lines is right (a step towards a better search)",
+    "ru": "для скольких стыков из 100 расстояние в строках верно (шаг к лучшему поиску)"
+   },
+   "before": {
+    "value": 0.375,
+    "metric": "old",
+    "say": {
+     "en": "37.5 with the older way",
+     "ru": "37,5 прежним способом"
+    }
+   },
+   "after": {
+    "value": 0.325,
+    "metric": "new",
+    "say": {
+     "en": "32.5 with the new way",
+     "ru": "32,5 новым способом"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "40 known joins",
+     "ru": "40 известных стыков"
+    },
+    "text": {
+     "en": "The right distance was taken from the full text, with the signs that editors filled in.",
+     "ru": "Верное расстояние взяли из полного текста вместе с дописанными издателями знаками."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Learning on cuts",
+     "ru": "Обучение на разрезах"
+    },
+    "text": {
+     "en": "A program learned on tablets cut by the computer to place both pieces through other tablets with the same text. It sees surviving signs only.",
+     "ru": "На табличках, разрезанных компьютером, программа училась находить место кусков по другим табличкам с тем же текстом. Она видит только уцелевшие знаки."
+    },
+    "icon": "train"
+   },
+   {
+    "title": {
+     "en": "Against the older way",
+     "ru": "Сравнили"
+    },
+    "text": {
+     "en": "The older way looks for shared words in the lines of the two pieces.",
+     "ru": "Прежний способ ищет общие слова в строках двух кусков."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Chance",
+     "ru": "Случайность"
+    },
+    "text": {
+     "en": "For the main number there was no comparison with random guesses, only an interval. Random distances were tried only in a separate check of impossible positions.",
+     "ru": "Главное число со случайным угадыванием не сравнивали, есть только разброс. Случайные расстояния пробовали лишь в отдельной проверке невозможных положений."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "pieces",
+     "label": {
+      "en": "40 known joins",
+      "ru": "40 известных стыков"
+     },
+     "role": "input"
+    },
+    {
+     "id": "ours",
+     "icon": "text",
+     "label": {
+      "en": "Place in the text",
+      "ru": "Место в тексте"
+     },
+     "role": "action"
+    },
+    {
+     "id": "base",
+     "icon": "search",
+     "label": {
+      "en": "Shared words",
+      "ru": "Общие слова"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "cmp",
+     "icon": "measure",
+     "label": {
+      "en": "Right distance?",
+      "ru": "Расстояние верно?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "ctl",
+     "icon": "shuffle",
+     "label": {
+      "en": "Chance: not compared",
+      "ru": "Случайность: не сравнивали"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "13/40 against 15/40",
+      "ru": "13/40 против 15/40"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "ours"
+    ],
+    [
+     "in",
+     "base"
+    ],
+    [
+     "ours",
+     "cmp"
+    ],
+    [
+     "base",
+     "cmp"
+    ],
+    [
+     "ctl",
+     "cmp"
+    ],
+    [
+     "cmp",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A whole text works as a ruler: it shows how many lines lie between two pieces.",
+    "ru": "Целый текст работает как линейка: по нему видно, сколько строк между кусками."
+   }
+  },
+  "yes_if": {
+   "en": "The new way is right more often even at the low end of the interval.",
+   "ru": "Новый способ прав чаще даже по нижней границе."
+  },
+  "no_if": {
+   "en": "Even the high end of its gain is below 10 per 100.",
+   "ru": "Даже верхняя граница его прибавки меньше 10 на 100."
+  },
+  "rule_timing": {
+   "en": "Put into this form later, when the result was known.",
+   "ru": "Приведено к этому виду потом, когда результат уже знали."
+  },
+  "result": {
+   "en": "The new way was right for 13 joins of 40, the older one for 15. Per 100 joins that is 5 fewer; the interval runs from 18.6 fewer to 8.1 more.",
+   "ru": "Новый способ прав в 13 стыках из 40, прежний в 15. На 100 стыков это на 5 меньше; разброс от «на 18,6 меньше» до «на 8,1 больше»."
+  },
+  "chart": {
+   "metrics": [
+    "gain"
+   ],
+   "axis": {
+    "en": "new way minus older way, share of joins",
+    "ru": "новый способ минус прежний, доля стыков"
+   },
+   "zero": {
+    "en": "both ways are equally good",
+    "ru": "оба способа одинаковы"
+   },
+   "threshold": 0.1
+  },
+  "meaning": {
+   "en": "So far there is no reason to add this clue to the search. Rules against impossible positions did not help either: the first ten became slightly worse.",
+   "ru": "Пока нет причин добавлять эту подсказку в поиск. Правила против невозможных положений тоже не помогли: первая десятка стала чуть хуже."
+  },
+  "doubt": {
+   "en": "With 40 joins the answer rests on chance. After an error in reading the text was corrected, one join changed and turned “not proven” into “no”. A larger test is needed.",
+   "ru": "При 40 стыках ответ держится на случайности. Когда исправили ошибку в чтении текста, изменился один стык, и «не доказано» стало «нет». Нужна проверка больше."
+  },
+  "lost": {
+   "en": "The rules about impossible positions are not in the published code; their number was not recounted.",
+   "ru": "Правил о невозможных положениях нет в открытом коде, их число заново не посчитано."
+  }
+ }
 }

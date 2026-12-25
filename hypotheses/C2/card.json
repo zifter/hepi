@@ -1,6 +1,7 @@
 {
  "id": "C2",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
@@ -262,5 +263,210 @@
     ]
    }
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "Not proven: the look of the break added nothing noticeable, but the test pairs themselves were not checked by eye.",
+   "ru": "Не доказано: вид излома заметно не помог, но сами проверочные пары никто не просмотрел."
+  },
+  "why": {
+   "en": "It is hard to tell a join (pieces of one tablet) from a copy (a piece of another tablet with the same text). The break shows the inside of the clay: grain and impurities. They might give away a shared tablet.",
+   "ru": "Стык (куски одной таблички) трудно отличить от копии (куска другой таблички с тем же текстом). На изломе видно нутро глины: зерно и примеси. Они могли бы выдать общую табличку."
+  },
+  "claim": {
+   "en": "If the look of the break is added to writing and handwriting, the program will rank a join above a copy more often than without it.",
+   "ru": "Если к письму и почерку добавить вид излома, программа будет ставить стык выше копии чаще, чем без него."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "how many more times out of 100 a join is ranked above a copy once the break is added",
+    "ru": "на сколько раз из 100 чаще стык оказывается выше копии, если добавить излом"
+   },
+   "before": null,
+   "after": {
+    "value": 0.016,
+    "metric": "gain",
+    "say": {
+     "en": "+1.6, which may be chance",
+     "ru": "+1,6, но это может быть случайность"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took photos",
+     "ru": "Взяли фото"
+    },
+    "text": {
+     "en": "Real pieces with a visible break: 64 joins and 51 copies. A rule named the copies: if A is a copy of B, and B belongs with C, then A is a copy of C.",
+     "ru": "Настоящие куски с видимым изломом: 64 стыка и 51 копия. Копии назначило правило: если A копия B, а B из одной таблички с C, то A копия C."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Compared the breaks",
+     "ru": "Сличили изломы"
+    },
+    "text": {
+     "en": "A ready-made image network compared small cut-outs that show only the break.",
+     "ru": "Готовая нейросеть для картинок сравнила вырезки, где виден только излом."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Added to handwriting",
+     "ru": "Добавили к почерку"
+    },
+    "text": {
+     "en": "We compared the program with the break and without it on all 124 joins and 89 copies, including pairs where no break is visible.",
+     "ru": "Сравнили программу с изломом и без него на всех 124 стыках и 89 копиях, даже там, где излома не видно."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "A test without clay",
+     "ru": "Проверка без глины"
+    },
+    "text": {
+     "en": "We tried to separate the same pairs by the number of views in the photo alone. The interval comes from redrawing tablets at random.",
+     "ru": "Те же пары попробовали различить по одному числу видов на фото. Интервал получили, перевыбирая таблички наугад."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "photo",
+     "label": {
+      "en": "64 joins, 51 copies",
+      "ru": "64 стыка, 51 копия"
+     },
+     "role": "input"
+    },
+    {
+     "id": "base",
+     "icon": "compare",
+     "label": {
+      "en": "Writing and handwriting",
+      "ru": "Письмо и почерк"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "our",
+     "icon": "measure",
+     "label": {
+      "en": "The same plus break",
+      "ru": "То же и излом"
+     },
+     "role": "action"
+    },
+    {
+     "id": "ctl",
+     "icon": "count",
+     "label": {
+      "en": "Only number of views",
+      "ru": "Только число видов"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "judge",
+     "label": {
+      "en": "Gain not proven",
+      "ru": "Прибавка не доказана"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "base"
+    ],
+    [
+     "in",
+     "our"
+    ],
+    [
+     "in",
+     "ctl"
+    ],
+    [
+     "base",
+     "res"
+    ],
+    [
+     "our",
+     "res"
+    ],
+    [
+     "ctl",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "The inside of the clay as a fingerprint: the same grain on both sides of a break.",
+    "ru": "Нутро глины как отпечаток: по обе стороны излома одинаковое зерно."
+   }
+  },
+  "yes_if": {
+   "en": "The whole interval for the gain from the break lies above zero.",
+   "ru": "Весь интервал прибавки от излома лежит выше нуля."
+  },
+  "no_if": {
+   "en": "The upper end of the interval is below 5 times out of 100. This condition was met, but we do not count it as a failure while the copies are unchecked.",
+   "ru": "Верхний край интервала ниже 5 раз из 100. Это условие выполнено, но провалом мы его не считаем, пока копии не проверены."
+  },
+  "rule_timing": {
+   "en": "Put into this form later, when the result was already known.",
+   "ru": "Приведено к этому виду позже, когда результат уже знали."
+  },
+  "result": {
+   "en": "With the break, a join was ranked above a copy 1.6 times out of 100 more often. The interval runs from −0.9 to +4.1, so there may be no gain at all. The break alone was right 70 times out of 100, the number of views 69 (50 is guessing).",
+   "ru": "С изломом стык оказывался выше копии на 1,6 раза из 100 чаще. Интервал от −0,9 до +4,1: прибавки может и не быть. Один излом угадывал 70 раз из 100, одно число видов на фото 69 (50 — монетка)."
+  },
+  "chart": {
+   "metrics": [
+    "gain"
+   ],
+   "axis": {
+    "en": "change in the chance to rank a join above a copy",
+    "ru": "насколько изменился шанс поставить стык выше копии"
+   },
+   "zero": {
+    "en": "the break changes nothing",
+    "ru": "излом ничего не меняет"
+   },
+   "threshold": 0.05
+  },
+  "meaning": {
+   "en": "We do not use the break in the search yet. Any sign taken from photos must first be compared with the number of views.",
+   "ru": "Пока излом в поиске не используем. Любую примету с фото надо сначала сравнить с числом видов."
+  },
+  "doubt": {
+   "en": "Nobody looked at the copies one by one, so the verdict changed on 25 December 2026 from “does not work” to “not proven”. An error in photo scale has been corrected since; this was not recounted.",
+   "ru": "Копии поштучно никто не смотрел, поэтому 25 декабря 2026 вывод сменили с «не работает» на «не доказано». После исправления масштаба фото не пересчитывали."
+  },
+  "lost": {
+   "en": "The code is not published; the version of the photos and the random seed were not recorded.",
+   "ru": "Код не выложен; версия фотографий и начальное число генератора случайностей не записаны."
+  },
+  "elsewhere": {
+   "124": "the joins of H3",
+   "89": "the hard copies of H3"
+  }
+ }
 }

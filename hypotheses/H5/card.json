@@ -1,6 +1,7 @@
 {
  "id": "H5",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -267,5 +268,241 @@
    "ru": "разница ширины одинаковых слов, правее черты отброшено"
   },
   "line": 2.416
+ },
+ "page": {
+  "answer": {
+   "en": "No: the filter by word width loses more joins than we had allowed.",
+   "ru": "Нет: фильтр по ширине слов теряет больше стыков, чем мы себе разрешили."
+  },
+  "why": {
+   "en": "Many of the pairs found are copies: other tablets with the same text, while we want joins, pieces of one tablet. A ban by the width of single signs (H2) did not work. The same word written by one hand should have the same width, so we tried words.",
+   "ru": "Среди найденных пар много копий: это другие таблички с тем же текстом, а нужны стыки, куски одной таблички. Запрет по ширине отдельных знаков (H2) не подошёл. Одно и то же слово, написанное одной рукой, должно быть одинаковой ширины, поэтому попробовали слова."
+  },
+  "claim": {
+   "en": "If pairs whose identical words differ too much in width are dropped, some copies go, while no more than 5 joins in 100 are lost.",
+   "ru": "Если отбросить пары, где одинаковые слова слишком разной ширины, уйдёт часть копий, а стыков потеряется не больше 5 из 100."
+  },
+  "goal": {
+   "kind": "copies_removed",
+   "direction": "up",
+   "label": {
+    "en": "how many copies in 100 the filter removes by itself at an equal loss of joins",
+    "ru": "сколько копий из 100 фильтр убирает сам при одинаковой потере стыков"
+   },
+   "before": {
+    "value": 0.13,
+    "metric": null,
+    "say": {
+     "en": "13 with single signs",
+     "ru": "13 по отдельным знакам"
+    }
+   },
+   "after": {
+    "value": 0.14,
+    "metric": null,
+    "say": {
+     "en": "14 with words",
+     "ru": "14 по словам"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Set half aside",
+     "ru": "Отложили половину"
+    },
+    "text": {
+     "en": "The limit was chosen on one half of the data. The other was opened once: 100 joins, 134 copies, 304 unrelated pairs.",
+     "ru": "Порог подобрали на одной половине данных. Вторую открыли один раз: 100 стыков, 134 копии, 304 чужие пары."
+    },
+    "icon": "lock"
+   },
+   {
+    "title": {
+     "en": "Measured the words",
+     "ru": "Измерили слова"
+    },
+    "text": {
+     "en": "Found the same runs of two or three signs in the photos and compared their width.",
+     "ru": "На фото нашли одинаковые цепочки из двух-трёх знаков и сравнили их ширину."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Dropped the pairs",
+     "ru": "Отбросили лишние"
+    },
+    "text": {
+     "en": "Counted what the filter removed and compared it with the older measure by single signs.",
+     "ru": "Посчитали, кого убрал фильтр, и сравнили с прежней мерой по отдельным знакам."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Allowed for chance",
+     "ru": "Оценили случайность"
+    },
+    "text": {
+     "en": "The spread comes from redrawing the set of tablets many times.",
+     "ru": "Разброс считали, много раз меняя набор табличек."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "tune",
+     "icon": "lock",
+     "label": {
+      "en": "Half for the limit",
+      "ru": "Половина для порога"
+     },
+     "role": "input"
+    },
+    {
+     "id": "held",
+     "icon": "pieces",
+     "label": {
+      "en": "Half set aside",
+      "ru": "Отложенная половина"
+     },
+     "role": "input"
+    },
+    {
+     "id": "words",
+     "icon": "measure",
+     "label": {
+      "en": "Width of same words",
+      "ru": "Ширина одинаковых слов"
+     },
+     "role": "action"
+    },
+    {
+     "id": "signs",
+     "icon": "measure",
+     "label": {
+      "en": "Width of single signs",
+      "ru": "Ширина отдельных знаков"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "cmp",
+     "icon": "compare",
+     "label": {
+      "en": "What was dropped?",
+      "ru": "Кого отбросили?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "boot",
+     "icon": "shuffle",
+     "label": {
+      "en": "Redrawn sets of tablets",
+      "ru": "Другие наборы табличек"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "judge",
+     "label": {
+      "en": "7 in 100 lost",
+      "ru": "Потеряно 7 из 100"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "tune",
+     "words"
+    ],
+    [
+     "tune",
+     "signs"
+    ],
+    [
+     "held",
+     "words"
+    ],
+    [
+     "held",
+     "signs"
+    ],
+    [
+     "words",
+     "cmp"
+    ],
+    [
+     "signs",
+     "cmp"
+    ],
+    [
+     "cmp",
+     "boot"
+    ],
+    [
+     "boot",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "The same word on two pieces with a measuring line under it.",
+    "ru": "Одно и то же слово на двух кусках, под ним размерная линия."
+   }
+  },
+  "yes_if": {
+   "en": "No more than 5 joins in 100 lost, an upper bound of at most 10, and the filter really does remove copies.",
+   "ru": "Потеряно не больше 5 стыков из 100, верхняя граница не выше 10, и копии фильтр действительно убирает."
+  },
+  "no_if": {
+   "en": "More than 5 joins in 100 lost, or an upper bound above 10.",
+   "ru": "Потеряно больше 5 стыков из 100 или верхняя граница выше 10."
+  },
+  "rule_timing": {
+   "en": "The rule was written before counting, but in private notes: nobody outside can check that.",
+   "ru": "Правило записано до счёта, но в личных заметках: проверить это снаружи нельзя."
+  },
+  "result": {
+   "en": "The filter threw away 7 joins in 100; allowing for chance, 2.7 to 11.7. It removed 17 copies in 100 and 16 unrelated pairs. At an equal loss of joins, words are hardly better than signs: 14 copies against 13.",
+   "ru": "Фильтр выбросил 7 стыков из 100, с учётом случайности от 2,7 до 11,7. Копий ушло 17 из 100, чужих пар 16. При равной потере стыков слова почти не лучше знаков: 14 копий против 13."
+  },
+  "chart": {
+   "metrics": [
+    "loss",
+    "copies",
+    "strangers"
+   ],
+   "axis": {
+    "en": "pairs in 100 thrown away by the filter",
+    "ru": "сколько пар из 100 выбросил фильтр"
+   },
+   "zero": {
+    "en": "0 means nothing was thrown away",
+    "ru": "0 — не выброшено ничего"
+   },
+   "threshold": 0.05
+  },
+  "meaning": {
+   "en": "Pairs must not be dropped automatically by word width.",
+   "ru": "Автоматически отбрасывать пары по ширине слов нельзя."
+  },
+  "doubt": {
+   "en": "The allowed 5 in 100 is still inside the spread. Only 100 of 263 joins could be measured; for the rest the measure does not apply. The same pair of signs varies in width by 15% even within one piece. The count was not repeated after an error in reading the text was fixed.",
+   "ru": "Допустимые 5 из 100 ещё входят в разброс. Измерить удалось 100 стыков из 263: у остальных меру применить не к чему. Одно и то же сочетание знаков гуляет по ширине на 15% даже внутри куска. После исправления ошибки в чтении текста счёт не повторяли."
+  },
+  "lost": {
+   "en": "The code is not published; the version of the photos and the random seed were not recorded.",
+   "ru": "Код не выложен; версия фотографий и начальное число генератора случайности не записаны."
+  }
  }
 }

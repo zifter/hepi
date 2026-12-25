@@ -1,6 +1,7 @@
 {
  "id": "S5",
  "track": "joins",
+ "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-25",
  "status": "partial",
@@ -413,5 +414,229 @@
  "review": [],
  "picture": {
   "type": "forest"
+ },
+ "page": {
+  "answer": {
+   "en": "No: on the scans we have, traces of the stylus do not show whose tablet it is.",
+   "ru": "Нет: на имеющихся сканах следы палочки не выдают, чья это табличка."
+  },
+  "why": {
+   "en": "Scribes pressed signs into clay with a cut reed. Its fibres can leave fine grooves on one face of a wedge, like a fingerprint. Such a print could help to find pieces of one tablet.",
+   "ru": "Писец вдавливал знаки в глину срезанным тростником. Его волокна могут оставить на одной грани клина тонкие бороздки, как отпечаток пальца. По такому отпечатку можно было бы искать куски одной таблички."
+  },
+  "claim": {
+   "en": "By the left faces of the wedges, the front of a tablet finds its own back better than by the right faces, where no fibres are expected.",
+   "ru": "По левым граням клиньев лицо таблички находит свой оборот лучше, чем по правым, где волокон не ждут."
+  },
+  "goal": {
+   "kind": "own_vs_other",
+   "direction": "up",
+   "label": {
+    "en": "how many of 100 other tablets are rightly judged less alike than the tablet’s own other side",
+    "ru": "сколько из 100 чужих табличек программа верно считает менее похожими, чем своя другая сторона"
+   },
+   "before": {
+    "value": 0.619,
+    "metric": "right",
+    "say": {
+     "en": "62 by the right face, without fibres",
+     "ru": "62 по правой грани, без волокон"
+    }
+   },
+   "after": {
+    "value": 0.627,
+    "metric": "left",
+    "say": {
+     "en": "63 by the left face",
+     "ru": "63 по левой грани"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took 3D scans",
+     "ru": "Взяли 3D-сканы"
+    },
+    "text": {
+     "en": "300 scans of real tablets; 226 had enough clear wedges on both sides.",
+     "ru": "300 сканов настоящих табличек; у 226 хватило чётких клиньев на обеих сторонах."
+    },
+    "icon": "scan3d"
+   },
+   {
+    "title": {
+     "en": "Averaged the grooves",
+     "ru": "Усреднили бороздки"
+    },
+    "text": {
+     "en": "We took the average pattern of the left faces on the front and looked for a similar one among the backs.",
+     "ru": "Взяли средний рисунок левых граней на лице и искали похожий среди оборотов."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Compared with simpler",
+     "ru": "Сравнили с простым"
+    },
+    "text": {
+     "en": "The same was done by the right face, the size and shape of the wedge, and plain clay nearby.",
+     "ru": "То же сделали по правой грани, по размеру и форме клина и по чистой глине рядом."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Tested the test",
+     "ru": "Проверили саму проверку"
+    },
+    "text": {
+     "en": "The settings were chosen on 49 other scans. Then artificial grooves were drawn into the scans to see whether the method notices them.",
+     "ru": "Настройки выбрали на 49 других сканах. Потом врисовали в сканы искусственные бороздки: заметит ли их способ."
+    },
+    "icon": "lock"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "scan3d",
+     "label": {
+      "en": "226 real tablets",
+      "ru": "226 настоящих табличек"
+     },
+     "role": "input"
+    },
+    {
+     "id": "our",
+     "icon": "measure",
+     "label": {
+      "en": "Left face of wedges",
+      "ru": "Левая грань клиньев"
+     },
+     "role": "action"
+    },
+    {
+     "id": "base",
+     "icon": "compare",
+     "label": {
+      "en": "Right face, no fibres",
+      "ru": "Правая грань, без волокон"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "shp",
+     "icon": "compare",
+     "label": {
+      "en": "Only wedge shape",
+      "ru": "Только форма клина"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "ctl",
+     "icon": "lock",
+     "label": {
+      "en": "Artificial grooves drawn in",
+      "ru": "Врисованы искусственные бороздки"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "Left is no better",
+      "ru": "Левая не лучше"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "our"
+    ],
+    [
+     "in",
+     "base"
+    ],
+    [
+     "in",
+     "shp"
+    ],
+    [
+     "ctl",
+     "our"
+    ],
+    [
+     "our",
+     "res"
+    ],
+    [
+     "base",
+     "res"
+    ],
+    [
+     "shp",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A reed stylus leaves its fibres on one face of a wedge.",
+    "ru": "Тростниковая палочка оставляет волокна на одной грани клина."
+   }
+  },
+  "yes_if": {
+   "en": "The left face beats the right face, wedge shape, plain clay and its own mirrored and shifted copies; each interval of the difference lies above zero. The same holds among tablets with close numbers.",
+   "ru": "Левая грань обходит правую, форму клина, чистую глину и саму себя в зеркале и со сдвигом: каждый интервал разницы выше нуля. То же верно среди табличек с близкими номерами."
+  },
+  "no_if": {
+   "en": "The upper end of the interval of “left minus right” is below 10 out of 100.",
+   "ru": "Верхний край интервала «левая минус правая» ниже 10 из 100."
+  },
+  "rule_timing": {
+   "en": "The condition for “yes” was written before counting, but in private notes; the condition for “no” was added later, with the card.",
+   "ru": "Условие для «да» записано до счёта, но в личных заметках; условие для «нет» добавлено позже, вместе с карточкой."
+  },
+  "result": {
+   "en": "By the left face 63 of 100 other tablets were less alike than the own side, by the right face 62; 50 is a coin toss. The difference is 0.8, interval from −4 to +5.4: it may be zero. Wedge shape alone gave 64.",
+   "ru": "По левой грани менее похожими, чем своя сторона, оказались 63 чужие таблички из 100, по правой 62; 50 — монетка. Разница 0,8, интервал от −4 до +5,4: она может быть и нулевой. Одна форма клина дала 64."
+  },
+  "chart": {
+   "metrics": [
+    "left",
+    "right",
+    "shape",
+    "clay"
+   ],
+   "axis": {
+    "en": "share of other tablets less alike than the own side",
+    "ru": "доля чужих табличек, менее похожих, чем своя сторона"
+   },
+   "zero": {
+    "en": "0.5 is guessing",
+    "ru": "0,5 — угадывание"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "We do not use the stylus in the search. The fibres may still be there: the next try needs a scan with points 10–20 µm apart.",
+   "ru": "Палочку в поиске не используем. Сами волокна там могут быть: для новой попытки нужен скан с точками через 10–20 мкм."
+  },
+  "doubt": {
+   "en": "The method would miss very fine fibres: artificial grooves of 3 µm raised the result only to 67. Pieces that lay apart were not tested, only two sides of one scan.",
+   "ru": "Очень тонкие волокна способ пропустил бы: искусственные бороздки в 3 мкм подняли результат лишь до 67. Сравнивали две стороны одного скана, а не куски, лежавшие порознь."
+  },
+  "lost": {
+   "en": "The code is not published; the random seed was not recorded.",
+   "ru": "Код не выложен; начальное число генератора случайностей не записано."
+  }
  }
 }

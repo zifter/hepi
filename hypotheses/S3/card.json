@@ -1,6 +1,7 @@
 {
  "id": "S3",
  "track": "joins",
+ "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -275,5 +276,236 @@
  "review": [],
  "picture": {
   "type": "forest"
+ },
+ "page": {
+  "answer": {
+   "en": "Not proven: in a computer a precise scan tells the right break, but on real broken pieces this was not tested.",
+   "ru": "Не доказано: в компьютере точный скан узнаёт верный излом, но на настоящих обломках этого не проверяли."
+  },
+  "why": {
+   "en": "A break fits only its own other half, so it could settle whether two pieces are one tablet. Before scanning pieces in museums, we need to know how precise the scan must be.",
+   "ru": "Излом подходит только к своей второй половине, поэтому он мог бы решить, одна ли это табличка. Прежде чем сканировать куски в музеях, надо знать, какая нужна точность."
+  },
+  "claim": {
+   "en": "A scan with an error of 0.3 mm ranks the true break above a false one more than 80 times out of 100, on real pieces too and not only on ones broken by a computer.",
+   "ru": "Скан с ошибкой 0,3 мм ставит верный излом выше ложного чаще 80 раз из 100, причём на настоящих обломках, а не только на разломанных в компьютере."
+  },
+  "goal": {
+   "kind": "own_vs_other",
+   "direction": "up",
+   "label": {
+    "en": "how often out of 100 a true break is ranked above a false one (simulation)",
+    "ru": "сколько раз из 100 верный излом оказывается выше ложного (моделирование)"
+   },
+   "before": {
+    "value": 0.561,
+    "metric": "outline",
+    "say": {
+     "en": "56 by outlines alone",
+     "ru": "56 по одним контурам"
+    }
+   },
+   "after": {
+    "value": 0.904,
+    "metric": "at_03",
+    "say": {
+     "en": "90 with a scan error of 0.3 mm",
+     "ru": "90 при ошибке скана 0,3 мм"
+    }
+   },
+   "target": {
+    "value": 0.8,
+    "metric": null,
+    "say": {
+     "en": "above 80, on real pieces too",
+     "ru": "больше 80, и на настоящих обломках"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Broke scans virtually",
+     "ru": "Разломали сканы"
+    },
+    "text": {
+     "en": "A computer broke scans of real tablets: 168 true breaks with a shared edge of 12 mm. The cracks are invented by a program.",
+     "ru": "Компьютер разломал сканы настоящих табличек: 168 верных изломов с общим краем 12 мм. Трещины придумала программа."
+    },
+    "icon": "scan3d"
+   },
+   {
+    "title": {
+     "en": "Made false pairs",
+     "ru": "Собрали ложные пары"
+    },
+    "text": {
+     "en": "504 pairs of halves from different tablets, similar in size.",
+     "ru": "504 пары половинок от разных табличек, похожих по размеру."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Spoiled the scan",
+     "ru": "Испортили скан"
+    },
+    "text": {
+     "en": "Errors of 0.3, 0.5 and 0.8 mm were added to the shape, and the halves were fitted together.",
+     "ru": "В форму внесли ошибку 0,3, 0,5 и 0,8 мм и подогнали половинки друг к другу."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Compared with outlines",
+     "ru": "Сравнили с контурами"
+    },
+    "text": {
+     "en": "The same was done by outlines from six views. The interval comes from redrawing tablets at random. The test on real pieces was not done.",
+     "ru": "То же сделали по контурам с шести видов. Интервал получили, перевыбирая таблички наугад. Проверки на настоящих обломках не было."
+    },
+    "icon": "compare"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "scan3d",
+     "label": {
+      "en": "168 computer-made breaks",
+      "ru": "168 изломов в компьютере"
+     },
+     "role": "input"
+    },
+    {
+     "id": "fal",
+     "icon": "pieces",
+     "label": {
+      "en": "504 false pairs",
+      "ru": "504 ложные пары"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "our",
+     "icon": "measure",
+     "label": {
+      "en": "Fitting with scan error",
+      "ru": "Подгонка с ошибкой"
+     },
+     "role": "action"
+    },
+    {
+     "id": "base",
+     "icon": "compare",
+     "label": {
+      "en": "Only outlines",
+      "ru": "Только контуры"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "ctl",
+     "icon": "lock",
+     "label": {
+      "en": "Real pieces: not tested",
+      "ru": "Настоящие обломки: не проверено"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "Works in simulation only",
+      "ru": "Работает лишь в модели"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "our"
+    ],
+    [
+     "fal",
+     "our"
+    ],
+    [
+     "in",
+     "base"
+    ],
+    [
+     "fal",
+     "base"
+    ],
+    [
+     "our",
+     "res"
+    ],
+    [
+     "base",
+     "res"
+    ],
+    [
+     "ctl",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Two halves of a break fit like a key and a lock, until the scan becomes too coarse.",
+    "ru": "Две половины излома подходят, как ключ к замку, пока скан не слишком груб."
+   }
+  },
+  "yes_if": {
+   "en": "In the simulation the whole interval is above 80 out of 100, and on real pieces it is above 50.",
+   "ru": "В моделировании весь интервал выше 80 из 100, и на настоящих обломках он выше 50."
+  },
+  "no_if": {
+   "en": "In the simulation the upper end of the interval is below 80 out of 100.",
+   "ru": "В моделировании верхний край интервала ниже 80 из 100."
+  },
+  "rule_timing": {
+   "en": "Put into this form later, when the result was already known.",
+   "ru": "Приведено к этому виду позже, когда результат уже знали."
+  },
+  "result": {
+   "en": "In the simulation, with an error of 0.3 mm the true break won 90 times out of 100, interval from 88 to 93 (50 is a coin toss). At 0.5 mm it won 74 times, at 0.8 mm 61. There is no number for real pieces, so there is no “yes”.",
+   "ru": "В моделировании при ошибке 0,3 мм верный излом побеждал 90 раз из 100, интервал от 88 до 93 (50 — монетка). При 0,5 мм 74 раза, при 0,8 мм 61. Для настоящих обломков числа нет, поэтому нет и «да»."
+  },
+  "chart": {
+   "metrics": [
+    "at_03",
+    "at_05",
+    "at_08",
+    "outline"
+   ],
+   "axis": {
+    "en": "chance to rank a true break above a false one, simulation",
+    "ru": "шанс поставить верный излом выше ложного, моделирование"
+   },
+   "zero": {
+    "en": "0.5 is guessing",
+    "ru": "0,5 — угадывание"
+   },
+   "threshold": 0.8
+  },
+  "meaning": {
+   "en": "This gives a target for scanning: an error of no more than 0.3 mm. The next step is to scan real pieces already known to be joined.",
+   "ru": "Отсюда цель для съёмки: ошибка не больше 0,3 мм. Следующий шаг: отсканировать настоящие куски, про которые уже известно, что они из одной таблички."
+  },
+  "doubt": {
+   "en": "The cracks in the computer are simpler than real ones, so the numbers are too high.",
+   "ru": "Трещины в компьютере проще настоящих, поэтому числа завышены."
+  },
+  "lost": {
+   "en": "The code is not published; the random seed was not recorded.",
+   "ru": "Код не выложен; начальное число генератора случайностей не записано."
+  }
  }
 }

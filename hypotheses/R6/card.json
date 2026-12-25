@@ -1,6 +1,7 @@
 {
  "id": "R6",
  "track": "joins",
+ "stage": "reading",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -273,6 +274,239 @@
     "en": "site reading",
     "ru": "чтение сайта"
    }
+  }
+ },
+ "page": {
+  "answer": {
+   "en": "Yes, for copies: tablets with the same text were found more often.",
+   "ru": "Да, для копий: таблички с тем же текстом стали находиться чаще."
+  },
+  "why": {
+   "en": "Common signs occur on almost every tablet, while rare ones narrow the search at once. But the open program that reads photos does not know many rare signs and misses them.",
+   "ru": "Частые знаки есть почти на каждой табличке, а редкие сразу сужают поиск. Но открытая программа, читающая фото, многих редких знаков не знает и пропускает их."
+  },
+  "claim": {
+   "en": "If a program trained on rare signs is added to the photo reading, copies will stand higher in the list of answers than without it. A copy is another tablet with the same text, not a piece of the same one (that would be a join).",
+   "ru": "Если добавить к чтению фото программу, обученную редким знакам, копии будут стоять в списке ответов выше, чем без неё. Копия — другая табличка с тем же текстом, а не кусок той же (это был бы стык)."
+  },
+  "goal": {
+   "kind": "found_in_ten",
+   "direction": "up",
+   "label": {
+    "en": "how many of 100 pieces found their copy in the first ten",
+    "ru": "сколько из 100 кусков нашли свою копию в первой десятке"
+   },
+   "before": {
+    "value": 0.553,
+    "metric": "before",
+    "say": {
+     "en": "55.3 of 100 without the new program",
+     "ru": "55,3 из 100 без новой программы"
+    }
+   },
+   "after": {
+    "value": 0.641,
+    "metric": "after",
+    "say": {
+     "en": "64.1 of 100 with it",
+     "ru": "64,1 из 100 с ней"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took pieces with copies",
+     "ru": "Взяли куски с копиями"
+    },
+    "text": {
+     "en": "217 pieces from 211 tablets with a known copy.",
+     "ru": "217 кусков с 211 табличек, у которых известна копия."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Taught rare signs",
+     "ru": "Обучили редким знакам"
+    },
+    "text": {
+     "en": "The program learned to recognise signs from labelled pictures. None came from the tablets in the test.",
+     "ru": "Программа училась на размеченных картинках знаков; табличек из проверки там не было."
+    },
+    "icon": "train"
+   },
+   {
+    "title": {
+     "en": "Read twice",
+     "ru": "Прочитали дважды"
+    },
+    "text": {
+     "en": "The same photos were read with and without the new program, and each reading was used to search for the copy.",
+     "ru": "Те же фото прочитали с новой программой и без неё и по каждому чтению искали копию."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Scored",
+     "ru": "Посчитали баллы"
+    },
+    "text": {
+     "en": "A piece scored 1 if the copy was in the first ten, plus one divided by its place.",
+     "ru": "Кусок получал 1, если копия в первой десятке, плюс единицу, делённую на её место."
+    },
+    "icon": "count"
+   },
+   {
+    "title": {
+     "en": "Removed a hint",
+     "ru": "Исключили подсказку"
+    },
+    "text": {
+     "en": "The reading is aided by statistics on which signs usually follow each other. They might have memorised the copy, so all copies were removed and we counted again.",
+     "ru": "Чтению помогает статистика: какие знаки обычно идут подряд. Она могла запомнить копию, поэтому все копии убрали и повторили счёт."
+    },
+    "icon": "lock"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "p",
+     "icon": "photo",
+     "label": {
+      "en": "217 photos",
+      "ru": "217 фото"
+     },
+     "role": "input"
+    },
+    {
+     "id": "new",
+     "icon": "train",
+     "label": {
+      "en": "Reading with rare signs",
+      "ru": "Чтение с редкими знаками"
+     },
+     "role": "action"
+    },
+    {
+     "id": "old",
+     "icon": "text",
+     "label": {
+      "en": "Reading without them",
+      "ru": "Чтение без них"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "s",
+     "icon": "search",
+     "label": {
+      "en": "Search for copy",
+      "ru": "Поиск копии"
+     },
+     "role": "action"
+    },
+    {
+     "id": "c",
+     "icon": "lock",
+     "label": {
+      "en": "Copies removed from statistics",
+      "ru": "Копии убраны из статистики"
+     },
+     "role": "control"
+    },
+    {
+     "id": "r",
+     "icon": "compare",
+     "label": {
+      "en": "Copy ranked higher?",
+      "ru": "Копия стала выше?"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "p",
+     "new"
+    ],
+    [
+     "p",
+     "old"
+    ],
+    [
+     "new",
+     "s"
+    ],
+    [
+     "old",
+     "s"
+    ],
+    [
+     "s",
+     "r"
+    ],
+    [
+     "s",
+     "c"
+    ],
+    [
+     "c",
+     "r"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "One recognised rare sign leads to another tablet with the same text.",
+    "ru": "Один узнанный редкий знак выводит на другую табличку с тем же текстом."
+   }
+  },
+  "yes_if": {
+   "en": "The lower end of the interval for the gain in score is above zero, and the same holds with copies removed from the statistics.",
+   "ru": "Нижний край интервала прироста баллов выше нуля, и то же верно, когда копии убраны из статистики."
+  },
+  "no_if": {
+   "en": "The lower end of the interval for the gain in score is not above zero.",
+   "ru": "Нижний край интервала прироста баллов не выше нуля."
+  },
+  "rule_timing": {
+   "en": "Written before counting, but in private notes, so nobody outside can check it.",
+   "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить."
+  },
+  "result": {
+   "en": "The copy is in the first ten for 64.1 pieces of 100 instead of 55.3. The score rose by 0.128; the likely range, 0.066 to 0.190, is entirely above zero. With copies removed from the statistics it is +0.120.",
+   "ru": "Копия в первой десятке у 64,1 куска из 100 вместо 55,3. Балл вырос на 0,128; вероятный интервал — от 0,066 до 0,190, целиком выше нуля. Без копий в статистике +0,120."
+  },
+  "chart": {
+   "metrics": [
+    "gain",
+    "gain_clean"
+   ],
+   "axis": {
+    "en": "Gain in score per piece: hit in the first ten plus 1/place",
+    "ru": "Прирост балла на кусок: попадание в десятку плюс 1/место"
+   },
+   "zero": {
+    "en": "0 means rare signs did not help",
+    "ru": "0 — редкие знаки не помогли"
+   },
+   "threshold": 0
+  },
+  "meaning": {
+   "en": "It becomes easier to learn from a photo which text a fragment holds. This did not carry over to neighbouring pieces: see R7.",
+   "ru": "По фото легче узнать, какой текст на обломке. На поиск соседних кусков это не перенеслось: см. R7."
+  },
+  "doubt": {
+   "en": "An earlier attempt missed its condition (83.6% of signs right, 87% needed), and a new one was written for other pieces. The numbers predate a fix in how two-language lines are parsed.",
+   "ru": "Прежняя попытка не выполнила своё условие (верны 83,6% знаков при нужных 87%), и для других кусков записали новое. Числа посчитаны до исправления ошибки в разборе двуязычных строк."
+  },
+  "lost": {
+   "en": "The code is not published; data versions and the graphics card model were not recorded.",
+   "ru": "Код не выложен; версии данных и модель видеокарты не записаны."
   }
  }
 }

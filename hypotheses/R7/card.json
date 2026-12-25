@@ -1,6 +1,7 @@
 {
  "id": "R7",
  "track": "joins",
+ "stage": "reading",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -291,5 +292,242 @@
  ],
  "picture": {
   "type": "forest"
+ },
+ "page": {
+  "answer": {
+   "en": "Not proven: the whole gain came from photos where the neighbour is already glued to the piece.",
+   "ru": "Не доказано: весь прирост дали фото, на которых сосед уже приклеен к куску."
+  },
+  "why": {
+   "en": "A program that recognises rare signs on photos helped to find copies, that is, other tablets with the same text (R6). But to put a broken tablet together we need joins: pieces of one tablet.",
+   "ru": "Программа, узнающая редкие знаки на фото, помогла находить копии — другие таблички с тем же текстом (R6). Но чтобы собрать разбитую табличку, нужны стыки: куски одной таблички."
+  },
+  "claim": {
+   "en": "With the rare-sign reading the program puts the neighbouring piece of the same tablet in the first ten answers more often than with the reading of the eBL site, an open cuneiform database.",
+   "ru": "По чтению с редкими знаками программа чаще ставит соседний кусок той же таблички в первую десятку ответов, чем по чтению сайта eBL, открытой базы клинописи."
+  },
+  "goal": {
+   "kind": "found_in_ten",
+   "direction": "up",
+   "label": {
+    "en": "how many of 100 pieces found their neighbour in the first ten",
+    "ru": "сколько из 100 кусков нашли соседа в первой десятке"
+   },
+   "before": {
+    "value": 0.207,
+    "metric": null,
+    "say": {
+     "en": "20.7 of 100 with the site's reading",
+     "ru": "20,7 из 100 по чтению сайта"
+    }
+   },
+   "after": {
+    "value": 0.341,
+    "metric": null,
+    "say": {
+     "en": "34.1 of 100, but including photos that already show the neighbour",
+     "ru": "34,1 из 100, но вместе с фото, где сосед уже виден"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took known pairs",
+     "ru": "Взяли известные пары"
+    },
+    "text": {
+     "en": "208 pieces from 154 tablets with a known neighbour. These tablets were removed from the program's training.",
+     "ru": "208 кусков со 154 табличек, сосед известен. Из обучения эти таблички убрали."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Compared two readings",
+     "ru": "Сравнили два чтения"
+    },
+    "text": {
+     "en": "The same search was run with the site's reading and with the new rare-sign one.",
+     "ru": "Тот же поиск запускали по чтению сайта и по новому, с редкими знаками."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Removed a leak",
+     "ru": "Убрали утечку"
+    },
+    "text": {
+     "en": "After counting we noticed that large pieces are often photographed already glued, with the neighbour in the picture. We kept 96 searches without hints: the reading shares no sign triple with the neighbour's text.",
+     "ru": "После счёта заметили: крупные куски часто сняты уже склеенными, и сосед виден на фото. Оставили 96 поисков без подсказок: в чтении нет ни тройки знаков из его текста."
+    },
+    "icon": "lock"
+   },
+   {
+    "title": {
+     "en": "Split the photos",
+     "ru": "Разделили фото"
+    },
+    "text": {
+     "en": "An AI agent, not knowing the searches, marked which pieces were glued and which stood alone.",
+     "ru": "ИИ-агент, не зная поисков, отметил, где кусок склеен, а где снят один."
+    },
+    "icon": "photo"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "p",
+     "icon": "photo",
+     "label": {
+      "en": "208 photos",
+      "ru": "208 фото"
+     },
+     "role": "input"
+    },
+    {
+     "id": "new",
+     "icon": "train",
+     "label": {
+      "en": "Reading with rare signs",
+      "ru": "Чтение с редкими знаками"
+     },
+     "role": "action"
+    },
+    {
+     "id": "old",
+     "icon": "text",
+     "label": {
+      "en": "The site's reading",
+      "ru": "Чтение сайта"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "s",
+     "icon": "search",
+     "label": {
+      "en": "Search for neighbour",
+      "ru": "Поиск соседа"
+     },
+     "role": "action"
+    },
+    {
+     "id": "f",
+     "icon": "lock",
+     "label": {
+      "en": "96 without hints",
+      "ru": "96 без подсказок"
+     },
+     "role": "control"
+    },
+    {
+     "id": "g",
+     "icon": "photo",
+     "label": {
+      "en": "Glued or alone?",
+      "ru": "Склеен или один?"
+     },
+     "role": "control"
+    },
+    {
+     "id": "r",
+     "icon": "compare",
+     "label": {
+      "en": "Does the gain remain?",
+      "ru": "Прирост остался?"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "p",
+     "new"
+    ],
+    [
+     "p",
+     "old"
+    ],
+    [
+     "new",
+     "s"
+    ],
+    [
+     "old",
+     "s"
+    ],
+    [
+     "s",
+     "f"
+    ],
+    [
+     "s",
+     "g"
+    ],
+    [
+     "f",
+     "r"
+    ],
+    [
+     "g",
+     "r"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "The program \"finds\" the neighbour because it is already glued to the piece in the same picture.",
+    "ru": "Программа «находит» соседа, потому что он уже приклеен к куску на том же снимке."
+   }
+  },
+  "yes_if": {
+   "en": "The lower end of the interval for the gain is above zero both on all pieces and on those whose reading shows no trace of the neighbour.",
+   "ru": "Нижний край интервала прироста выше нуля и на всех кусках, и на тех, где соседа в чтении не видно."
+  },
+  "no_if": {
+   "en": "On all pieces the lower end is not above zero. If only the first condition holds, the answer is \"not proven\".",
+   "ru": "На всех кусках нижний край не выше нуля. Если выполнено только первое условие, ответ — «не доказано»."
+  },
+  "rule_timing": {
+   "en": "The first condition was written before counting, in private notes; the second was added afterwards, once the leak was found.",
+   "ru": "Первое условие записано до счёта, в личных заметках; второе добавлено после, когда нашли утечку."
+  },
+  "result": {
+   "en": "On all pieces, +13.5 hits per 100 searches (likely range 7.9 to 19.2). But without hints, with more exact scoring, the gain is 0 (−5.2 to +5.2). On glued photos it is +26.2, on ordinary ones −1.5.",
+   "ru": "На всех кусках +13,5 удачи на 100 поисков (вероятный интервал от 7,9 до 19,2). Но без подсказок, при более точном счёте, прирост 0 (от −5,2 до +5,2). На склеенных фото +26,2, на обычных −1,5."
+  },
+  "chart": {
+   "metrics": [
+    "gain",
+    "gain_strict",
+    "glued",
+    "ordinary"
+   ],
+   "axis": {
+    "en": "Extra hits per 100 searches (0.1 = 10)",
+    "ru": "Прирост удач на 100 поисков (0,1 = 10)"
+   },
+   "zero": {
+    "en": "0 means the new reading searches no better than the site's",
+    "ru": "0 — новое чтение ищет не лучше сайта"
+   },
+   "threshold": 0
+  },
+  "meaning": {
+   "en": "It is too early to search for new joins with this reading; the line is closed until a clearly more accurate one appears. Any test on photos must first remove pictures that already show the answer.",
+   "ru": "Искать стыки этим чтением рано: направление закрыли до появления более точного. А из любой проверки по фото надо убирать снимки, где ответ уже виден."
+  },
+  "doubt": {
+   "en": "At first this looked like a success: the written condition was met. The filter was chosen after counting; a gain of up to 5.2 per 100 is not ruled out. The numbers predate a fix in how two-language lines are parsed.",
+   "ru": "Сначала это выглядело успехом: записанное условие выполнено. Отсев выбран после счёта; прирост до 5,2 на 100 не исключён. Числа посчитаны до исправления ошибки в разборе двуязычных строк."
+  },
+  "lost": {
+   "en": "The code is not published; data versions and the AI model that looked at the photos were not recorded.",
+   "ru": "Код не выложен; не записаны версии данных и модель ИИ, смотревшая фото."
+  }
  }
 }

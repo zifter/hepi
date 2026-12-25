@@ -1,6 +1,7 @@
 {
  "id": "T10",
  "track": "joins",
+ "stage": "search",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
@@ -232,6 +233,231 @@
     "en": "not listed there",
     "ru": "на сайте нет"
    }
+  }
+ },
+ "page": {
+  "answer": {
+   "en": "No: four other ways to pick pairs gave almost nothing.",
+   "ru": "Нет: четыре других способа отбирать пары почти ничего не дали."
+  },
+  "why": {
+   "en": "We look for joins, pieces of one broken tablet. One search always looks in the same way and may miss some of them. Perhaps another way of picking pairs would show what it cannot see.",
+   "ru": "Мы ищем стыки, то есть куски одной разбитой таблички. Один поиск всегда смотрит одинаково и что-то может упускать. Вдруг другой способ отбирать пары покажет то, чего он не видит."
+  },
+  "claim": {
+   "en": "At least one of four other ways gives pairs that prove to be joins in more than 5 cases out of 100, more often than random pairs from the same work.",
+   "ru": "Хотя бы один из четырёх других способов даёт пары, которые оказываются стыками чаще чем в 5 случаях из 100 и чаще случайных пар из того же сочинения."
+  },
+  "goal": {
+   "kind": "new_joins",
+   "direction": "up",
+   "label": {
+    "en": "how many proposed pairs out of 100 are confirmed as joins",
+    "ru": "сколько из 100 предложенных пар подтвердились как стыки"
+   },
+   "before": {
+    "value": 0,
+    "metric": "control",
+    "say": {
+     "en": "random pairs: 0 of 40",
+     "ru": "случайные пары: 0 из 40"
+    }
+   },
+   "after": {
+    "value": 0.006,
+    "metric": "confirmed",
+    "say": {
+     "en": "four ways: 1 of 159",
+     "ru": "четыре способа: 1 из 159"
+    }
+   },
+   "target": {
+    "value": 0.05,
+    "metric": null,
+    "say": {
+     "en": "more than 5 in 100",
+     "ru": "больше 5 из 100"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Picked in four ways",
+     "ru": "Отобрали четырьмя способами"
+    },
+    "text": {
+     "en": "Lines of two pieces interlock along a third tablet with the same text; a piece suits a tablet already assembled from parts; two pieces choose each other first; a piece falls into a gap of a tablet.",
+     "ru": "Строки двух кусков смыкаются по третьей табличке с тем же текстом; кусок подходит к уже собранной табличке; два куска выбирают друг друга первыми; кусок ложится в пробел таблички."
+    },
+    "icon": "search"
+   },
+   {
+    "title": {
+     "en": "Fixed the lists",
+     "ru": "Закрепили списки"
+    },
+    "text": {
+     "en": "About 40 best pairs from each way, 159 checked in all, fixed before asking.",
+     "ru": "Примерно по 40 лучших пар от каждого, проверено 159; списки закрепили заранее."
+    },
+    "icon": "lock"
+   },
+   {
+    "title": {
+     "en": "Added random pairs",
+     "ru": "Добавили случайные"
+    },
+    "text": {
+     "en": "In 40 pairs the second piece was replaced by a random one from the same work: such pairs may also turn out to be joined.",
+     "ru": "В 40 парах второй кусок заменили случайным из того же сочинения: вдруг и такие часто соединены."
+    },
+    "icon": "shuffle"
+   },
+   {
+    "title": {
+     "en": "Asked the eBL site",
+     "ru": "Спросили сайт eBL"
+    },
+    "text": {
+     "en": "This library of cuneiform texts shows which pieces scholars have joined.",
+     "ru": "Эта библиотека клинописных текстов показывает, какие куски учёные соединили."
+    },
+    "icon": "compare"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "pieces",
+     "label": {
+      "en": "Pieces of the database",
+      "ru": "Куски из базы"
+     },
+     "role": "input"
+    },
+    {
+     "id": "four",
+     "icon": "search",
+     "label": {
+      "en": "Four ways, 159 pairs",
+      "ru": "Четыре способа, 159 пар"
+     },
+     "role": "action"
+    },
+    {
+     "id": "rnd",
+     "icon": "shuffle",
+     "label": {
+      "en": "40 random pairs",
+      "ru": "40 случайных пар"
+     },
+     "role": "control"
+    },
+    {
+     "id": "site",
+     "icon": "compare",
+     "label": {
+      "en": "eBL site answers",
+      "ru": "Ответ сайта eBL"
+     },
+     "role": "action"
+    },
+    {
+     "id": "r1",
+     "icon": "count",
+     "label": {
+      "en": "1 confirmed, known",
+      "ru": "Подтверждена 1, известная"
+     },
+     "role": "result"
+    },
+    {
+     "id": "r0",
+     "icon": "count",
+     "label": {
+      "en": "0 confirmed",
+      "ru": "Подтверждено 0"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "four"
+    ],
+    [
+     "in",
+     "rnd"
+    ],
+    [
+     "four",
+     "site"
+    ],
+    [
+     "rnd",
+     "site"
+    ],
+    [
+     "site",
+     "r1"
+    ],
+    [
+     "site",
+     "r0"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Four different hands draw pairs from one heap of pieces; a fifth draws at random.",
+    "ru": "Четыре разные руки тянут пары из одной кучи обломков, пятая тянет наугад."
+   }
+  },
+  "yes_if": {
+   "en": "Of all pairs from the four ways, surely more than 5 in 100 are confirmed.",
+   "ru": "Из всех пар четырёх способов подтверждается заведомо больше 5 из 100."
+  },
+  "no_if": {
+   "en": "Surely fewer than 5 in 100 are confirmed.",
+   "ru": "Подтверждается заведомо меньше 5 из 100."
+  },
+  "rule_timing": {
+   "en": "The lists were fixed before asking the site; the limit of 5 in 100 was set later, when the result was known.",
+   "ru": "Списки закрепили до ответа сайта, а порог в 5 из 100 поставили позже, когда результат уже знали."
+  },
+  "result": {
+   "en": "One pair of 159 was confirmed, and scholars already knew it: fewer than 1 in 100. The interval from 0 to 3.4 stays below the limit. Random pairs gave 0 of 40.",
+   "ru": "Подтвердилась одна пара из 159, и та уже известна учёным: меньше 1 на 100. Интервал от 0 до 3,4 целиком ниже порога. Случайные пары дали 0 из 40."
+  },
+  "chart": {
+   "metrics": [
+    "confirmed",
+    "control"
+   ],
+   "axis": {
+    "en": "share of pairs the site confirmed",
+    "ru": "доля пар, подтверждённых сайтом"
+   },
+   "zero": {
+    "en": "0: nothing confirmed",
+    "ru": "0: ничего не подтвердилось"
+   },
+   "threshold": 0.05
+  },
+  "meaning": {
+   "en": "There is no reason to replace the main search with one of these ways. The site is a poor judge of new pairs: it knows only joins already recorded.",
+   "ru": "Менять основной поиск на один из этих способов причин нет. А сайт плохо судит о новых парах: он знает только записанные стыки."
+  },
+  "doubt": {
+   "en": "The verdict is about the four ways together. Each alone has only about 40 pairs, so a difference of a few percent would not be seen. The count was made before an error in reading the texts was corrected.",
+   "ru": "Вывод сделан о четырёх способах вместе. По отдельности в каждом лишь около 40 пар, и разницу в несколько процентов тут не увидеть. Считали до исправления ошибки в чтении текстов."
+  },
+  "lost": {
+   "en": "The code is not published, and the version of the site data was not recorded.",
+   "ru": "Код не выложен, версия данных с сайта не записана."
   }
  }
 }

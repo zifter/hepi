@@ -1,6 +1,7 @@
 {
  "id": "S1",
  "track": "joins",
+ "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
@@ -229,6 +230,211 @@
   "xlabel": {
    "en": "misfit of the edges, smaller fits better",
    "ru": "несовпадение краёв, меньше значит лучше"
+  }
+ },
+ "page": {
+  "answer": {
+   "en": "Not proven: we saw no fit between edges on photos, but the test was too small.",
+   "ru": "Не доказано: по фото края не сошлись, но проверка была слишком мала."
+  },
+  "why": {
+   "en": "Two touching pieces of one tablet share one broken line. If the fit could be seen on ordinary museum photos, joins (pieces of one tablet) could be found without holding them in hand.",
+   "ru": "У двух касающихся кусков одной таблички общая линия излома. Если бы совпадение было видно на обычных музейных фото, стыки (куски одной таблички) можно было бы находить, не держа их в руках."
+  },
+  "claim": {
+   "en": "If two pieces are lined up by their rows of text, the gap between the ends of the writing is more even for a join (pieces of one tablet) than for pieces of different tablets.",
+   "ru": "Если совместить два куска по строкам, просвет между краями письма у стыка (кусков одной таблички) ровнее, чем у кусков разных табличек."
+  },
+  "goal": {
+   "kind": "own_vs_other",
+   "direction": "up",
+   "label": {
+    "en": "how often out of 100 a join is ranked above a pair from two different tablets",
+    "ru": "сколько раз из 100 стык оказывается выше пары из разных табличек"
+   },
+   "before": null,
+   "after": {
+    "value": 0.483,
+    "metric": "score",
+    "say": {
+     "en": "48, no better than a coin toss",
+     "ru": "48, не лучше монетки"
+    }
+   },
+   "target": {
+    "value": 0.6,
+    "metric": null,
+    "say": {
+     "en": "60 would already be useful",
+     "ru": "польза началась бы с 60"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took photos",
+     "ru": "Взяли фото"
+    },
+    "text": {
+     "en": "Real pieces: 17 joins, and only 9 of them touch.",
+     "ru": "Настоящие куски: 17 стыков, из них касаются друг друга только 9."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Measured the gap",
+     "ru": "Измерили просвет"
+    },
+    "text": {
+     "en": "We lined up the pieces by their lines of text and measured how even the gap is. The edge was taken where the recognised signs of each line end, not along the clay itself.",
+     "ru": "Совместили куски по строкам и измерили, насколько ровный просвет. Край брали там, где кончаются распознанные знаки строки, а не по самой глине."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Against false pairs",
+     "ru": "Против ложных пар"
+    },
+    "text": {
+     "en": "The same was done with 291 pairs of pieces from different tablets.",
+     "ru": "То же сделали с 291 парой кусков от разных табличек."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Estimated the luck",
+     "ru": "Оценили случайность"
+    },
+    "text": {
+     "en": "The interval comes from redrawing tablets at random. There was no separate test on tablets set aside.",
+     "ru": "Интервал получили, перевыбирая таблички наугад. Отдельной проверки на отложенных табличках не было."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "photo",
+     "label": {
+      "en": "Photos of 17 joins",
+      "ru": "Фото 17 стыков"
+     },
+     "role": "input"
+    },
+    {
+     "id": "base",
+     "icon": "pieces",
+     "label": {
+      "en": "291 false pairs",
+      "ru": "291 ложная пара"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "our",
+     "icon": "measure",
+     "label": {
+      "en": "Evenness of the gap",
+      "ru": "Ровность просвета"
+     },
+     "role": "action"
+    },
+    {
+     "id": "ctl",
+     "icon": "shuffle",
+     "label": {
+      "en": "Tablets redrawn at random",
+      "ru": "Перевыбор табличек"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "No difference seen",
+      "ru": "Разницы не видно"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "our"
+    ],
+    [
+     "base",
+     "our"
+    ],
+    [
+     "our",
+     "res"
+    ],
+    [
+     "res",
+     "ctl"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Two pieces are lined up by their lines of text, and the gap between them is measured.",
+    "ru": "Два куска совмещены по строкам, между ними измеряют просвет."
+   }
+  },
+  "yes_if": {
+   "en": "The whole interval lies above 50 out of 100.",
+   "ru": "Весь интервал лежит выше 50 из 100."
+  },
+  "no_if": {
+   "en": "The upper end of the interval is below 60 out of 100.",
+   "ru": "Верхний край интервала ниже 60 из 100."
+  },
+  "rule_timing": {
+   "en": "Put into this form later, when the result was already known.",
+   "ru": "Приведено к этому виду позже, когда результат уже знали."
+  },
+  "result": {
+   "en": "A join was ranked above a false pair 48 times out of 100; 50 is a coin toss. The interval runs from 33 to 63: both no use and a small use fit into it. The touching joins alone gave 43.",
+   "ru": "Стык оказывался выше ложной пары 48 раз из 100; 50 — монетка. Интервал от 33 до 63: в него помещается и полная бесполезность, и небольшая польза. У одних касающихся стыков вышло 43."
+  },
+  "chart": {
+   "metrics": [
+    "score",
+    "touching"
+   ],
+   "axis": {
+    "en": "chance to rank a join above a pair from different tablets",
+    "ru": "шанс поставить стык выше пары из разных табличек"
+   },
+   "zero": {
+    "en": "0.5 is guessing",
+    "ru": "0,5 — угадывание"
+   },
+   "threshold": 0.6
+  },
+  "meaning": {
+   "en": "We do not match edges on photos in this way. A photo from the front shows the outline, not the surface of the break.",
+   "ru": "Так подгонять края по фото мы не будем. Снимок спереди показывает контур, а не поверхность излома."
+  },
+  "doubt": {
+   "en": "Only nine touching joins. Photo scale was partly wrong and was not recounted. On 25 December 2026 the verdict changed from “does not work” to “not proven”, because a useful result still fits the interval.",
+   "ru": "Всего девять касающихся стыков. Масштаб части фото был ошибочным, пересчёта не было. 25 декабря 2026 вывод сменили с «не работает» на «не доказано»: полезный результат ещё помещается в интервал."
+  },
+  "lost": {
+   "en": "The code is not published; the version of the photos and the random seed were not recorded.",
+   "ru": "Код не выложен; версия фотографий и начальное число генератора случайностей не записаны."
+  },
+  "elsewhere": {
+   "17": "joins in data.csv: 9 touching and 8 with a gap",
+   "291": "strangers in data.csv"
   }
  }
 }

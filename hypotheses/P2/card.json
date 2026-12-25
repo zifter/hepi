@@ -1,6 +1,7 @@
 {
  "id": "P2",
  "track": "joins",
+ "stage": "sources",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
@@ -251,6 +252,220 @@
     "en": "no answer",
     "ru": "нет ответа"
    }
+  }
+ },
+ "page": {
+  "answer": {
+   "en": "Not proven: “possibly” does come true more often, but the same people often record the joins.",
+   "ru": "Не доказано: «возможно» и правда сбывается чаще, но стыки часто вносят те же люди."
+  },
+  "why": {
+   "en": "Next to a piece, editors sometimes write “possibly the same tablet” as another one. If such remarks come true, those pairs should be checked first, as likely joins: pieces of one tablet.",
+   "ru": "Издатели иногда пишут рядом с куском: «возможно, та же табличка», что и другой. Если такие догадки сбываются, эти пары стоит проверять первыми: вероятно, это стыки, то есть куски одной таблички."
+  },
+  "claim": {
+   "en": "Pairs marked “possibly” turn out to be joined today more often than pairs marked “certainly not”.",
+   "ru": "Пары с пометкой «возможно» сегодня соединены чаще, чем пары с пометкой «точно нет»."
+  },
+  "goal": {
+   "kind": "check",
+   "direction": "up",
+   "label": {
+    "en": "take a “possibly” and a “certainly not” pair at random: how often out of 100 the first is ahead (a tie counts half)",
+    "ru": "берём наугад пару «возможно» и пару «точно нет»: в скольких случаях из 100 первая впереди (ничья — половина)"
+   },
+   "before": null,
+   "after": {
+    "value": 0.584,
+    "metric": "score",
+    "say": {
+     "en": "58.4 of 100",
+     "ru": "58,4 из 100"
+    }
+   },
+   "target": {
+    "value": 0.5,
+    "metric": null,
+    "say": {
+     "en": "reliably above 50",
+     "ru": "надёжно больше 50"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Collect remarks",
+     "ru": "Собрать пометки"
+    },
+    "text": {
+     "en": "From old eBL records we took 249 “possible”, 62 “probable” and 59 “certainly not” pairs.",
+     "ru": "Из старых записей eBL взяли 249 пар «возможно», 62 «вероятно» и 59 «точно нет»."
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "Look at today",
+     "ru": "Что сегодня"
+    },
+    "text": {
+     "en": "For each pair we looked whether the eBL website now joins the pieces. Some pairs got no answer.",
+     "ru": "Для каждой пары посмотрели, соединены ли куски на сайте eBL сейчас. Для части пар ответа нет."
+    },
+    "icon": "search"
+   },
+   {
+    "title": {
+     "en": "Compare the shares",
+     "ru": "Сравнить доли"
+    },
+    "text": {
+     "en": "We compared “possible” with “certainly not”.",
+     "ru": "Сравнили «возможно» с «точно нет»."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Chance and authors",
+     "ru": "Случай и авторы"
+    },
+    "text": {
+     "en": "We worked out the margin of error over pairs. We did not separate joins entered by the authors of the remarks themselves.",
+     "ru": "Погрешность оценили по парам. Стыки, которые внесли сами авторы пометок, не отделили."
+    },
+    "icon": "count"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "text",
+     "label": {
+      "en": "249 “possibly”",
+      "ru": "249 «возможно»"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "text",
+     "label": {
+      "en": "59 “certainly not”",
+      "ru": "59 «точно нет»"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "c",
+     "icon": "search",
+     "label": {
+      "en": "eBL website today",
+      "ru": "Сайт eBL сегодня"
+     },
+     "role": "action"
+    },
+    {
+     "id": "d",
+     "icon": "compare",
+     "label": {
+      "en": "Compare the shares",
+      "ru": "Сравнить доли"
+     },
+     "role": "action"
+    },
+    {
+     "id": "e",
+     "icon": "lock",
+     "label": {
+      "en": "Independent? Not checked",
+      "ru": "Независимо? Не проверено"
+     },
+     "role": "control"
+    },
+    {
+     "id": "f",
+     "icon": "count",
+     "label": {
+      "en": "27.7% against 10.2%",
+      "ru": "27,7% против 10,2%"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "c"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "d",
+     "f"
+    ],
+    [
+     "d",
+     "e"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A pencilled guess in the margin, and what became of the pair later.",
+    "ru": "Догадка на полях и то, что стало с парой потом."
+   }
+  },
+  "yes_if": {
+   "en": "The whole margin is above 50, and this also holds for joins entered by other people.",
+   "ru": "Вся погрешность выше 50, и то же видно на стыках, которые внесли другие люди."
+  },
+  "no_if": {
+   "en": "The whole margin is below 55.",
+   "ru": "Вся погрешность ниже 55."
+  },
+  "rule_timing": {
+   "en": "The threshold was put into this form after the count, when the result was known.",
+   "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
+  },
+  "result": {
+   "en": "69 of 249 “possible” pairs are joined today (27.7%), and 6 of 59 “certainly not” pairs (10.2%). Among pairs with an answer the first is ahead in 58.4 cases of 100 (margin 52.0 to 64.5). The second condition was not checked.",
+   "ru": "Сегодня соединены 69 из 249 «возможных» пар (27,7%) и 6 из 59 «точно нет» (10,2%). Среди пар с ответом первая впереди в 58,4 случая из 100 (погрешность 52,0–64,5). Второе условие не проверили."
+  },
+  "chart": {
+   "metrics": [
+    "possible",
+    "certainly_not"
+   ],
+   "axis": {
+    "en": "share of pairs joined today",
+    "ru": "доля пар, соединённых сегодня"
+   },
+   "zero": {
+    "en": "0: none is joined",
+    "ru": "0 — не соединена ни одна"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "A remark is a good reason to look at a pair, but not evidence of a join.",
+   "ru": "Пометка — хороший повод посмотреть на пару, но не доказательство стыка."
+  },
+  "doubt": {
+   "en": "Those who write the remarks often enter the joins too. “Apart” on the website does not mean “disproved”. A second count found 64 joined pairs, not 69: some numbers were not matched.",
+   "ru": "Авторы пометок часто сами и вносят стыки. «Порознь» на сайте не значит «опровергнуто». Второй подсчёт дал 64 соединённые пары, а не 69: часть номеров не сопоставили."
+  },
+  "lost": {
+   "en": "The date of the website data was not recorded; the code is not published.",
+   "ru": "Не записано, на какую дату взяты данные сайта; код не выложен."
   }
  }
 }

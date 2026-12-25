@@ -1,6 +1,7 @@
 {
  "id": "S4",
  "track": "joins",
+ "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "needs data",
@@ -194,5 +195,218 @@
    },
    "link": "trap-scale"
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "Not proven: rough 3D models did not settle a single pair, and whether they hold even a faint signal is unknown.",
+   "ru": "Не доказано: грубые 3D-модели не решили ни одной пары, и есть ли в них хоть слабый сигнал, неизвестно."
+  },
+  "why": {
+   "en": "When two pieces look promising, one wants to put them together. The pieces lie in museums, but a rough 3D model can be made from photos of any piece. Could such a model decide?",
+   "ru": "Когда два куска кажутся подходящими, хочется их сложить. Сами куски в музеях, но грубую 3D-модель можно сделать по фото любого. Вдруг её хватит для ответа?"
+  },
+  "claim": {
+   "en": "On rough 3D models, a join (pieces of one tablet) fits together better than a copy (a piece of another tablet with the same composition).",
+   "ru": "На грубых 3D-моделях стык (куски одной таблички) сходится лучше, чем копия (кусок другой таблички с тем же сочинением)."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "how often out of 100 a join is ranked above a copy",
+    "ru": "сколько раз из 100 стык оказывается выше копии"
+   },
+   "before": null,
+   "after": {
+    "value": 0.53,
+    "metric": "score",
+    "say": {
+     "en": "53, almost a coin toss",
+     "ru": "53, почти монетка"
+    }
+   },
+   "target": {
+    "value": 0.8,
+    "metric": null,
+    "say": {
+     "en": "we ask for at least 80 to trust the answer",
+     "ru": "чтобы верить ответу, нужно не меньше 80"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took known pairs",
+     "ru": "Взяли известные пары"
+    },
+    "text": {
+     "en": "Photos of real pieces: 33 touching joins and 39 copies.",
+     "ru": "Фото настоящих кусков: 33 касающихся стыка и 39 копий."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Made rough models",
+     "ru": "Сделали грубые модели"
+    },
+    "text": {
+     "en": "A neural network guessed the depth of each face from its photo.",
+     "ru": "Нейросеть угадала глубину лицевой стороны каждого куска по фото."
+    },
+    "icon": "scan3d"
+   },
+   {
+    "title": {
+     "en": "Pushed them together",
+     "ru": "Сдвинули куски"
+    },
+    "text": {
+     "en": "The program tried possible positions and measured the gap between the edges of the faces.",
+     "ru": "Программа перебрала возможные положения и измерила просвет между краями лиц."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Joins against copies",
+     "ru": "Стыки против копий"
+    },
+    "text": {
+     "en": "We compared the gaps. The interval comes from redrawing tablets at random. There was no separate test on tablets set aside.",
+     "ru": "Сравнили просветы. Интервал получили, перевыбирая таблички наугад. Отдельной проверки на отложенных табличках не было."
+    },
+    "icon": "compare"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "photo",
+     "label": {
+      "en": "Photos of 33 joins",
+      "ru": "Фото 33 стыков"
+     },
+     "role": "input"
+    },
+    {
+     "id": "base",
+     "icon": "photo",
+     "label": {
+      "en": "Photos of 39 copies",
+      "ru": "Фото 39 копий"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "mod",
+     "icon": "scan3d",
+     "label": {
+      "en": "Rough 3D models",
+      "ru": "Грубые 3D-модели"
+     },
+     "role": "action"
+    },
+    {
+     "id": "our",
+     "icon": "measure",
+     "label": {
+      "en": "Gap between edges",
+      "ru": "Просвет между краями"
+     },
+     "role": "action"
+    },
+    {
+     "id": "ctl",
+     "icon": "shuffle",
+     "label": {
+      "en": "Tablets redrawn at random",
+      "ru": "Перевыбор табличек"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "judge",
+     "label": {
+      "en": "No pair settled",
+      "ru": "Ни одна не решена"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "mod"
+    ],
+    [
+     "base",
+     "mod"
+    ],
+    [
+     "mod",
+     "our"
+    ],
+    [
+     "our",
+     "res"
+    ],
+    [
+     "res",
+     "ctl"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Two rough models are pushed together on a screen, and the gap is measured.",
+    "ru": "Две грубые модели сдвигают на экране и измеряют просвет."
+   }
+  },
+  "yes_if": {
+   "en": "The whole interval lies above 50 out of 100.",
+   "ru": "Весь интервал лежит выше 50 из 100."
+  },
+  "no_if": {
+   "en": "The upper end of the interval is below 60 out of 100.",
+   "ru": "Верхний край интервала ниже 60 из 100."
+  },
+  "rule_timing": {
+   "en": "Put into this form later, when the result was already known.",
+   "ru": "Приведено к этому виду позже, когда результат уже знали."
+  },
+  "result": {
+   "en": "A join was ranked above a copy 53 times out of 100; 50 is a coin toss. The interval runs from 38 to 69: a weak signal is possible, but even the best end is below the 80 needed.",
+   "ru": "Стык оказывался выше копии 53 раза из 100; 50 — монетка. Интервал от 38 до 69: слабый сигнал возможен, но даже лучший край ниже нужных 80."
+  },
+  "chart": {
+   "metrics": [
+    "score"
+   ],
+   "axis": {
+    "en": "chance to rank a join above a copy",
+    "ru": "шанс поставить стык выше копии"
+   },
+   "zero": {
+    "en": "0.5 is guessing",
+    "ru": "0,5 — угадывание"
+   },
+   "threshold": 0.8
+  },
+  "meaning": {
+   "en": "Such models are good for showing pieces and for a rough check that they do not collide. They cannot decide whether a pair is a join.",
+   "ru": "Такие модели годятся, чтобы показать куски и грубо проверить, не сталкиваются ли они. Решать по ним, стык ли это, нельзя."
+  },
+  "doubt": {
+   "en": "The models are off by 0.49 mm on the face and 0.89 mm on the break. Photo scale was partly wrong and was not recounted. On 25 December 2026 the verdict changed from “does not work” to “not proven”. The copies were named by a rule, nobody checked them by eye.",
+   "ru": "Модели ошибаются на 0,49 мм на лице и на 0,89 мм на изломе. Масштаб части фото был ошибочным, пересчёта не было. 25 декабря 2026 вывод сменили с «не работает» на «не доказано». Копии назначило правило, глазами их не проверяли."
+  },
+  "lost": {
+   "en": "The scores of single pairs were not kept, so the number cannot be recounted; the code is not published.",
+   "ru": "Оценки отдельных пар не сохранились, поэтому число не пересчитать; код не выложен."
+  }
+ }
 }

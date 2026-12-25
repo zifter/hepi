@@ -1,6 +1,7 @@
 {
  "id": "T12",
  "track": "joins",
+ "stage": "sources",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -225,5 +226,231 @@
    },
    "link": "trap-bar"
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "No: not one join was confirmed in our lists, though the search may have missed some.",
+   "ru": "Нет: в наших списках не подтвердился ни один стык, хотя поиск мог что-то пропустить."
+  },
+  "why": {
+   "en": "New pieces of tablets often come from one museum box. So parts of one broken tablet may have been published almost together, with nobody noticing.",
+   "ru": "Новые обломки табличек часто приходят из одной музейной коробки. Значит, части одной разбитой таблички могли издать почти одновременно, и никто этого не заметил."
+  },
+  "claim": {
+   "en": "Some new pieces belong to one tablet (such a pair is called a join), and our search puts these pairs in its lists.",
+   "ru": "Часть новых обломков принадлежит одной табличке (такая пара называется стыком), и наш поиск выносит эти пары в список."
+  },
+  "goal": {
+   "kind": "new_joins",
+   "direction": "up",
+   "label": {
+    "en": "how many of the chosen pairs are confirmed as joins",
+    "ru": "сколько отобранных пар подтвердились как стыки"
+   },
+   "before": null,
+   "after": {
+    "value": 0,
+    "metric": "proven",
+    "say": {
+     "en": "0 of 619 pairs",
+     "ru": "0 из 619 пар"
+    }
+   },
+   "target": {
+    "value": 1,
+    "metric": null,
+    "say": {
+     "en": "at least one",
+     "ru": "хотя бы один"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Compared new with new",
+     "ru": "Сличили новые между собой"
+    },
+    "text": {
+     "en": "The program looked for pairs among 15,635 pieces that are not in our older copy of the database.",
+     "ru": "Программа искала пары среди 15 635 обломков, которых нет в нашей старой копии базы."
+    },
+    "icon": "search"
+   },
+   {
+    "title": {
+     "en": "Made three lists",
+     "ru": "Составили три списка"
+    },
+    "text": {
+     "en": "They hold 60, 158 and 407 of the best pairs. Six could not be checked, because a record did not open: 619 are left.",
+     "ru": "В них 60, 158 и 407 лучших пар. Шесть проверить не удалось, запись не открылась; осталось 619."
+    },
+    "icon": "list"
+   },
+   {
+    "title": {
+     "en": "Examined the pairs",
+     "ru": "Разобрали пары"
+    },
+    "text": {
+     "en": "We checked whether lines continue each other or it is a copy, another tablet with the same text. In the third list a program first sorted the literary pairs, and 93 pairs were read by eye. The notes do not say whether a person or a language model did it.",
+     "ru": "Смотрели, продолжают ли строки друг друга или это копия, другая табличка с тем же текстом. В третьем списке литературные пары сперва отсеяла программа, глазами прочли 93. Кто читал, человек или языковая модель, не записано."
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "Checked the search",
+     "ru": "Проверили сам поиск"
+    },
+    "text": {
+     "en": "Of 12 joins between new pieces that were already known, it put 7 in the first ten. A comparison with random pairs is not in the published record.",
+     "ru": "Из 12 уже известных стыков между новыми обломками в первую десятку попали 7. Сравнения со случайными парами в опубликованных записях нет."
+    },
+    "icon": "measure"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "pieces",
+     "label": {
+      "en": "15,635 new pieces",
+      "ru": "15 635 новых обломков"
+     },
+     "role": "input"
+    },
+    {
+     "id": "s",
+     "icon": "search",
+     "label": {
+      "en": "Search among themselves",
+      "ru": "Поиск между собой"
+     },
+     "role": "action"
+    },
+    {
+     "id": "l",
+     "icon": "list",
+     "label": {
+      "en": "Three lists, 619 pairs",
+      "ru": "Три списка, 619 пар"
+     },
+     "role": "action"
+    },
+    {
+     "id": "read",
+     "icon": "text",
+     "label": {
+      "en": "Pairs examined",
+      "ru": "Разбор пар"
+     },
+     "role": "action"
+    },
+    {
+     "id": "known",
+     "icon": "compare",
+     "label": {
+      "en": "12 known joins",
+      "ru": "12 известных стыков"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "0 confirmed",
+      "ru": "Подтверждено 0"
+     },
+     "role": "result"
+    },
+    {
+     "id": "found",
+     "icon": "count",
+     "label": {
+      "en": "7 of 12 found",
+      "ru": "Найдено 7 из 12"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "s"
+    ],
+    [
+     "known",
+     "s"
+    ],
+    [
+     "s",
+     "l"
+    ],
+    [
+     "l",
+     "read"
+    ],
+    [
+     "read",
+     "res"
+    ],
+    [
+     "s",
+     "found"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Pieces from one box are tried against each other: parts of one tablet, or the same text twice?",
+    "ru": "Обломки из одной коробки примеряют друг к другу: части одной таблички или один текст дважды?"
+   }
+  },
+  "yes_if": {
+   "en": "At least one pair is confirmed as a join, and the search surely finds more than half of the known joins.",
+   "ru": "Хотя бы одна пара подтверждена как стык, а известные стыки поиск находит заведомо чаще чем в половине случаев."
+  },
+  "no_if": {
+   "en": "Surely fewer than 2 pairs in 100 are confirmed.",
+   "ru": "Подтверждается заведомо меньше 2 пар из 100."
+  },
+  "rule_timing": {
+   "en": "Written before counting, but in private notes; it did not change when the third list was added.",
+   "ru": "Записано до счёта, но в личных заметках; с третьим списком правило не менялось."
+  },
+  "result": {
+   "en": "Not one of 619 pairs was confirmed. The interval goes up to 0.6 in 100: joins in these lists are rare or absent.",
+   "ru": "Из 619 пар не подтвердилась ни одна. Интервал доходит до 0,6 на 100: стыков в этих списках мало или нет совсем."
+  },
+  "chart": {
+   "metrics": [
+    "proven"
+   ],
+   "axis": {
+    "en": "share of pairs confirmed as joins",
+    "ru": "доля пар, подтверждённых как стыки"
+   },
+   "zero": {
+    "en": "0: nothing confirmed",
+    "ru": "0: ничего не подтвердилось"
+   },
+   "threshold": 0.02
+  },
+  "meaning": {
+   "en": "The program's score finds the same text, not the same tablet. We did not go further down the list: the other 1,100 pairs have lower scores.",
+   "ru": "Балл программы находит тот же текст, а не ту же табличку. Дальше по списку не пошли: у остальных 1100 пар балл ниже."
+  },
+  "doubt": {
+   "en": "The answer is about the lists, not about all new pieces: the search missed 5 of 12 known joins, and the sorting program loses about 40% of joins whose pieces touch. Unconfirmed does not mean refuted. Before the third list the verdict was \"not proven\". The count was made before an error in reading the texts was corrected.",
+   "ru": "Вывод о списках, а не обо всех новых обломках: поиск пропустил 5 из 12 известных стыков, а отсев теряет около 40% тех, где куски касаются. Не подтверждено не значит опровергнуто. До третьего списка вывод был «не доказано». Считали до исправления ошибки в чтении текстов."
+  },
+  "lost": {
+   "en": "The lists are not published, and who read the pairs was not recorded.",
+   "ru": "Списки не выложены, и кто читал пары, не записано."
+  }
+ }
 }

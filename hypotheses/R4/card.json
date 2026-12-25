@@ -1,6 +1,7 @@
 {
  "id": "R4",
  "track": "joins",
+ "stage": "reading",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
@@ -208,5 +209,224 @@
  ],
  "picture": {
   "type": "forest"
+ },
+ "page": {
+  "answer": {
+   "en": "No noticeable benefit: repairing machine readings from adjacent signs hardly helped to find neighbouring pieces.",
+   "ru": "Заметной пользы нет: исправление машинного чтения по соседним знакам почти не помогло найти соседние куски."
+  },
+  "why": {
+   "en": "The eBL site, an open cuneiform database, reads signs from photos by machine and is often wrong. Many errors are alike, and the right sign can be guessed from those around it, like a letter in a misspelt word. Then photos would not need to be read again.",
+   "ru": "Сайт eBL, открытая база клинописи, читает знаки с фото программой и часто ошибается. Многие ошибки однотипны, и верный знак можно угадать по соседним, как букву в слове с опечаткой. Тогда фото заново читать не пришлось бы."
+  },
+  "claim": {
+   "en": "With the repaired reading the program puts the neighbour in the first ten answers more often than with the unrepaired one. A neighbour is another piece of the same tablet; such a pair is called a join.",
+   "ru": "По исправленному чтению программа чаще ставит соседа в первую десятку ответов, чем по неисправленному. Сосед — другой кусок той же таблички; такая пара называется стыком."
+  },
+  "goal": {
+   "kind": "found_in_ten",
+   "direction": "up",
+   "label": {
+    "en": "how many of 100 pieces found their neighbour in the first ten",
+    "ru": "сколько из 100 кусков нашли соседа в первой десятке"
+   },
+   "before": null,
+   "after": null,
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took fresh pieces",
+     "ru": "Взяли новые куски"
+    },
+    "text": {
+     "en": "367 pieces with a known neighbour whose readings had not been tested before. For reference we also counted all 648.",
+     "ru": "367 кусков с известным соседом, чьи чтения раньше в проверках не участвовали. Для справки посчитали и все 648."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Repaired without photos",
+     "ru": "Исправили без фото"
+    },
+    "text": {
+     "en": "A language model replaced doubtful signs. It is not a chatbot but statistics on which signs usually follow each other. It also used which signs the reading often confuses.",
+     "ru": "Языковая модель заменяла сомнительные знаки. Это не чат-бот, а статистика: какие знаки обычно идут подряд. Ещё она учитывала, какие знаки чтение часто путает."
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "Fixed the setting first",
+     "ru": "Выбрали настройку заранее"
+    },
+    "text": {
+     "en": "We tried 9 variants on 200 other pieces and kept one.",
+     "ru": "Перебрали 9 вариантов на 200 других кусках и оставили один."
+    },
+    "icon": "lock"
+   },
+   {
+    "title": {
+     "en": "Compared the search",
+     "ru": "Сравнили поиск"
+    },
+    "text": {
+     "en": "The same program searched with the reading before and after repair.",
+     "ru": "Одна программа искала соседа по чтению до и после исправления."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Removed hints",
+     "ru": "Убрали подсказки"
+    },
+    "text": {
+     "en": "We counted separately the 239 searches whose reading shares no sign triple with the neighbour's text, because a piece may have been photographed already glued to it.",
+     "ru": "Отдельно посчитали 239 поисков, где в чтении нет ни одной тройки знаков из текста соседа: кусок могли снять уже склеенным с ним."
+    },
+    "icon": "search"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "p",
+     "icon": "text",
+     "label": {
+      "en": "367 site readings",
+      "ru": "367 чтений сайта"
+     },
+     "role": "input"
+    },
+    {
+     "id": "fix",
+     "icon": "train",
+     "label": {
+      "en": "Repair from adjacent signs",
+      "ru": "Исправление по соседним знакам"
+     },
+     "role": "action"
+    },
+    {
+     "id": "old",
+     "icon": "text",
+     "label": {
+      "en": "Reading left as is",
+      "ru": "Чтение без исправлений"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "s",
+     "icon": "search",
+     "label": {
+      "en": "The same search",
+      "ru": "Тот же поиск"
+     },
+     "role": "action"
+    },
+    {
+     "id": "f",
+     "icon": "lock",
+     "label": {
+      "en": "239 without hints",
+      "ru": "239 без подсказок"
+     },
+     "role": "control"
+    },
+    {
+     "id": "r",
+     "icon": "compare",
+     "label": {
+      "en": "More hits?",
+      "ru": "Стало ли больше удач?"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "p",
+     "fix"
+    ],
+    [
+     "p",
+     "old"
+    ],
+    [
+     "fix",
+     "s"
+    ],
+    [
+     "old",
+     "s"
+    ],
+    [
+     "s",
+     "r"
+    ],
+    [
+     "s",
+     "f"
+    ],
+    [
+     "f",
+     "r"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "The program mends a line like a misspelt word, without looking at the tablet.",
+    "ru": "Программа чинит строку, как опечатку в слове, не глядя на табличку."
+   }
+  },
+  "yes_if": {
+   "en": "On the 367 fresh pieces the lower end of the interval for the gain is above zero.",
+   "ru": "На 367 новых кусках нижний край интервала прироста выше нуля."
+  },
+  "no_if": {
+   "en": "The lower end of the interval for the gain is not above zero.",
+   "ru": "Нижний край интервала прироста не выше нуля."
+  },
+  "rule_timing": {
+   "en": "Written before counting, but in private notes, so nobody outside can check it.",
+   "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить."
+  },
+  "result": {
+   "en": "Per 100 searches there were 1.1 more hits. The likely range is −1.9 to +4.0: there may be no gain at all, and 5 or more is unlikely. Without hints it is +0.8.",
+   "ru": "На 100 поисков прибавилось 1,1 удачных. Вероятный интервал — от −1,9 до +4,0: прироста могло и не быть, а 5 и больше маловероятны. Без подсказок +0,8."
+  },
+  "chart": {
+   "metrics": [
+    "gain",
+    "gain_strict"
+   ],
+   "axis": {
+    "en": "Extra hits per 100 searches (0.1 = 10)",
+    "ru": "Прирост удач на 100 поисков (0,1 = 10)"
+   },
+   "zero": {
+    "en": "0 means the repair changes nothing",
+    "ru": "0 — исправление ничего не меняет"
+   },
+   "threshold": 0
+  },
+  "meaning": {
+   "en": "No cheap way around the photo was found. A possible explanation: guessing brings back common signs, while rare ones give the neighbour away.",
+   "ru": "Дешёвого пути в обход фото не нашлось. Возможное объяснение: угадывание возвращает частые знаки, а соседа выдают редкие."
+  },
+  "doubt": {
+   "en": "Only one setting was tested; another might behave differently. A small benefit is not ruled out. The numbers predate a fix in how two-language lines are parsed.",
+   "ru": "Проверена одна настройка; другая могла бы сработать иначе. Небольшая польза не исключена. Числа посчитаны до исправления ошибки в разборе двуязычных строк."
+  },
+  "lost": {
+   "en": "The code is not published; the versions of the photos and readings were not recorded.",
+   "ru": "Код не выложен; версии фото и чтений не записаны."
+  }
  }
 }

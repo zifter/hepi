@@ -1,6 +1,7 @@
 {
  "id": "T4",
  "track": "joins",
+ "stage": "search",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "runs",
@@ -310,5 +311,227 @@
     ]
    }
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "No: almost the whole gain came from what editors had filled in.",
+   "ru": "Нет: почти всю прибавку давало то, что дописали издатели."
+  },
+  "why": {
+   "en": "When a tablet breaks from top to bottom, a line starts on one piece and ends on the other. It seemed that this continuation could point to a join, that is, to two pieces of one tablet.",
+   "ru": "Если табличка раскололась сверху вниз, строка начинается на одном куске, а кончается на другом. Казалось, что по такому продолжению легче узнать стык, то есть куски одной таблички."
+  },
+  "claim": {
+   "en": "If a search also looks at how the lines of two pieces continue each other, the right piece comes first more often, even without the signs that editors filled in.",
+   "ru": "Если поиск учитывает, как строки двух кусков продолжают друг друга, нужный кусок чаще оказывается первым, даже без дописанных издателями знаков."
+  },
+  "goal": {
+   "kind": "found_first",
+   "direction": "up",
+   "label": {
+    "en": "in how many more searches out of 100 the right piece comes first",
+    "ru": "на сколько поисков из 100 больше нужный кусок стоит первым"
+   },
+   "before": null,
+   "after": {
+    "value": 0.007,
+    "metric": "gain_clean",
+    "say": {
+     "en": "0.7 more, on surviving signs",
+     "ru": "прибавка 0,7 по уцелевшим знакам"
+    }
+   },
+   "target": {
+    "value": 0.05,
+    "metric": null,
+    "say": {
+     "en": "a gain of 5 would matter",
+     "ru": "важной считали прибавку 5"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Known joins",
+     "ru": "Известные стыки"
+    },
+    "text": {
+     "en": "237 searches for a piece whose neighbour is already known.",
+     "ru": "237 поисков куска, сосед которого уже известен."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Lines side by side",
+     "ru": "Приложили строки"
+    },
+    "text": {
+     "en": "The program laid the lines of two pieces side by side and noted how many match and whether they complete each other. The search received this as an extra clue.",
+     "ru": "Программа прикладывала строки двух кусков друг к другу: сколько совпало, дополняют ли они друг друга. Это стало новой подсказкой для поиска."
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "With and without",
+     "ru": "Сравнили"
+    },
+    "text": {
+     "en": "The same search without this clue.",
+     "ru": "Тот же поиск без этой подсказки."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Only surviving signs",
+     "ru": "Только уцелевшее"
+    },
+    "text": {
+     "en": "The clue was counted again from surviving signs. An editor, the scholar who published the text, may have written the end of a line from the neighbour: then the answer is already in the question. There was no test on shuffled lines.",
+     "ru": "Подсказку пересчитали по уцелевшим знакам. Издатель, то есть опубликовавший текст учёный, мог дописать конец строки по соседу, и тогда ответ уже лежит в вопросе. На перемешанных строках не проверяли."
+    },
+    "icon": "lock"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "pieces",
+     "label": {
+      "en": "237 searches",
+      "ru": "237 поисков соседа"
+     },
+     "role": "input"
+    },
+    {
+     "id": "base",
+     "icon": "search",
+     "label": {
+      "en": "Search without lines",
+      "ru": "Поиск без строк"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "ours",
+     "icon": "text",
+     "label": {
+      "en": "Search plus lines",
+      "ru": "Поиск плюс строки"
+     },
+     "role": "action"
+    },
+    {
+     "id": "clean",
+     "icon": "lock",
+     "label": {
+      "en": "Lines, surviving signs",
+      "ru": "Строки, только уцелевшее"
+     },
+     "role": "control"
+    },
+    {
+     "id": "cmp",
+     "icon": "compare",
+     "label": {
+      "en": "Neighbour first?",
+      "ru": "Сосед первый?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "+5.6, then +0.7",
+      "ru": "+5,6, затем +0,7"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "base"
+    ],
+    [
+     "in",
+     "ours"
+    ],
+    [
+     "in",
+     "clean"
+    ],
+    [
+     "base",
+     "cmp"
+    ],
+    [
+     "ours",
+     "cmp"
+    ],
+    [
+     "clean",
+     "cmp"
+    ],
+    [
+     "cmp",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "An editor wrote the lost start of a line from the neighbour; a program then “finds” the neighbour by it.",
+    "ru": "Издатель дописал начало строки по соседу, а потом программа по нему же «находит» соседа."
+   }
+  },
+  "yes_if": {
+   "en": "On surviving signs the gain is above zero even at the low end.",
+   "ru": "По уцелевшим знакам прибавка больше нуля даже по нижней границе."
+  },
+  "no_if": {
+   "en": "On surviving signs even the high end is below 5 per 100.",
+   "ru": "По уцелевшим знакам даже верхняя граница меньше 5 на 100."
+  },
+  "rule_timing": {
+   "en": "Put into this form later, when the result was known.",
+   "ru": "Приведено к этому виду потом, когда результат уже знали."
+  },
+  "result": {
+   "en": "With the additions, 5.6 more searches out of 100 put the right piece first. Without them only 0.7. The interval runs from −0.4 to 1.9: there may be no gain at all, and a useful one is very unlikely.",
+   "ru": "С дописанными знаками на 100 поисков прибавилось 5,6 удачных, без них только 0,7. Возможный разброс от −0,4 до 1,9: пользы может не быть совсем, а важная для нас прибавка почти исключена."
+  },
+  "chart": {
+   "metrics": [
+    "gain_all",
+    "gain_clean"
+   ],
+   "axis": {
+    "en": "extra share of searches with the right piece first",
+    "ru": "прибавка к доле поисков, где нужный кусок первый"
+   },
+   "zero": {
+    "en": "the clue gives nothing",
+    "ru": "подсказка ничего не даёт"
+   },
+   "threshold": 0.05
+  },
+  "meaning": {
+   "en": "This way of comparing lines does not help the search. Any clue from the text must be checked without editors’ additions.",
+   "ru": "Такое сравнение строк поиску не помогает. Любую подсказку из текста надо проверять без дописанного издателями."
+  },
+  "doubt": {
+   "en": "This tested one way of comparing lines, on the same searches on which the clues were chosen. The order in which the program receives them shifts the number a little.",
+   "ru": "Проверен один способ сравнивать строки, и на тех же поисках, где выбирали подсказки. Порядок, в котором программа их получает, немного сдвигает число."
+  },
+  "lost": {
+   "en": "The order of the clues in the first count was not written down.",
+   "ru": "Порядок подсказок в первом счёте не записан."
+  }
+ }
 }

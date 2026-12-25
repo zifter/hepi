@@ -1,6 +1,7 @@
 {
  "id": "P3",
  "track": "joins",
+ "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "needs data",
@@ -212,5 +213,226 @@
    },
    "link": "trap-bar"
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "No: all four pairs were rejected, each for its own reason.",
+   "ru": "Нет: все четыре пары отвергнуты, каждая по своей причине."
+  },
+  "why": {
+   "en": "A join is two pieces of one tablet. Our programs return long lists, and some pairs in them look convincing. Before calling such a pair a find, we have to look for something that rules it out.",
+   "ru": "Стык — это два куска одной таблички. Программы выдают длинные списки, и некоторые пары в них выглядят убедительно. Прежде чем назвать пару находкой, надо поискать то, что её исключает."
+  },
+  "claim": {
+   "en": "At least one of our four most promising pairs is a join.",
+   "ru": "Хотя бы одна из четырёх многообещающих пар — стык."
+  },
+  "goal": {
+   "kind": "new_joins",
+   "direction": "up",
+   "label": {
+    "en": "how many of the four pairs are joins",
+    "ru": "сколько из четырёх пар оказались стыками"
+   },
+   "before": null,
+   "after": {
+    "value": 0,
+    "metric": "joins",
+    "say": {
+     "en": "0 of 4",
+     "ru": "0 из 4"
+    }
+   },
+   "target": {
+    "value": 1,
+    "metric": null,
+    "say": {
+     "en": "at least one",
+     "ru": "хотя бы одна"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Four pairs",
+     "ru": "Четыре пары"
+    },
+    "text": {
+     "en": "We took four pairs from our lists. Each looked good because of the text, the line spacing or the handwriting.",
+     "ru": "Взяли четыре пары из наших списков. Каждая привлекла текстом, шагом строк или почерком."
+    },
+    "icon": "list"
+   },
+   {
+    "title": {
+     "en": "Line by line",
+     "ru": "Построчно"
+    },
+    "text": {
+     "en": "We compared the texts: were these copies, that is, different tablets with the same text?",
+     "ru": "Сравнили тексты: не копии ли это, то есть разные таблички с одним текстом?"
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "Clay and edges",
+     "ru": "Глина и края"
+    },
+    "text": {
+     "en": "From photos we checked whether the bodies overlap and whether edges and columns agree.",
+     "ru": "По фото проверили, не заходят ли тела кусков друг на друга и сходятся ли края и колонки."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "One contradiction",
+     "ru": "Одно противоречие"
+    },
+    "text": {
+     "en": "One firm contradiction was enough to reject a pair. There was no comparison group and no estimate of chance.",
+     "ru": "Для отказа хватало одного твёрдого противоречия. Группы сравнения и оценки случайности не было."
+    },
+    "icon": "judge"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "list",
+     "label": {
+      "en": "4 promising pairs",
+      "ru": "4 многообещающие пары"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "text",
+     "label": {
+      "en": "Texts: copies?",
+      "ru": "Тексты: не копии?"
+     },
+     "role": "control"
+    },
+    {
+     "id": "c",
+     "icon": "measure",
+     "label": {
+      "en": "Do the bodies fit?",
+      "ru": "Тела помещаются?"
+     },
+     "role": "control"
+    },
+    {
+     "id": "d",
+     "icon": "compare",
+     "label": {
+      "en": "Edges and columns agree?",
+      "ru": "Края и колонки сходятся?"
+     },
+     "role": "control"
+    },
+    {
+     "id": "e",
+     "icon": "judge",
+     "label": {
+      "en": "One contradiction rejects",
+      "ru": "Одно противоречие — отказ"
+     },
+     "role": "action"
+    },
+    {
+     "id": "f",
+     "icon": "count",
+     "label": {
+      "en": "Joins: 0 of 4",
+      "ru": "Стыков: 0 из 4"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "a",
+     "d"
+    ],
+    [
+     "b",
+     "e"
+    ],
+    [
+     "c",
+     "e"
+    ],
+    [
+     "d",
+     "e"
+    ],
+    [
+     "e",
+     "f"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "The text fits, but the clay does not.",
+    "ru": "Текст подходит, а глина — нет."
+   }
+  },
+  "yes_if": {
+   "en": "At least one pair passes every check.",
+   "ru": "Хотя бы одна пара выдержала все проверки."
+  },
+  "no_if": {
+   "en": "None does.",
+   "ru": "Не выдержала ни одна."
+  },
+  "rule_timing": {
+   "en": "The threshold was put into this form after the count, when the result was known.",
+   "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
+  },
+  "result": {
+   "en": "0 of 4. The first pair turned out to be copies. In the second, one body would fill a place where the other has intact clay. In the third the columns disagree. In the fourth a column would have to be about 53 cm tall.",
+   "ru": "0 из 4. Первая пара оказалась копиями. Во второй один кусок занял бы место, где у другого целая глина. В третьей не сходятся колонки. В четвёртой колонка была бы высотой около 53 см."
+  },
+  "chart": {
+   "metrics": [
+    "joins"
+   ],
+   "axis": {
+    "en": "joins among the four pairs",
+    "ru": "стыков среди четырёх пар"
+   },
+   "zero": {
+    "en": "0: all rejected",
+    "ru": "0 — все отвергнуты"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "Check bodies, edges and columns first, and only then text and handwriting: this saves time on false pairs.",
+   "ru": "Сначала стоит проверять тела, края и колонки и только потом текст и письмо: так меньше времени уходит на ложные пары."
+  },
+  "doubt": {
+   "en": "For the second pair the overlap was computed only once. The texts were not compared again after a reading error was corrected. No outside specialist has seen the refusals.",
+   "ru": "Для второй пары наложение считали один раз. После исправления ошибки чтения тексты заново не сравнивали. Отказы не видел ни один внешний специалист."
+  },
+  "lost": {
+   "en": "Who read the texts and photos, a person or a model, was not recorded; the pairs are not named.",
+   "ru": "Не записано, кто читал тексты и фото, человек или модель; пары не названы."
+  }
+ }
 }

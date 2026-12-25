@@ -1,6 +1,7 @@
 {
  "id": "K5",
  "track": "joins",
+ "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "needs data",
@@ -228,5 +229,223 @@
    },
    "link": "trap-bar"
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "Not proven: eight pairs are too few, and the answers were visible.",
+   "ru": "Не доказано: восьми пар мало, а ответы были видны."
+  },
+  "why": {
+   "en": "To accept a join (two pieces of one tablet), specialists weigh the text, the handwriting, the clay and the shape together. We collect the same in a “dossier”, but first it has to be tried on pairs with a known answer.",
+   "ru": "Чтобы признать стык (два куска одной таблички), специалисты смотрят вместе на текст, почерк, глину и форму. Мы собираем то же в «досье», но сначала его надо испытать на парах с известным ответом."
+  },
+  "claim": {
+   "en": "A full dossier speaks for joins more often than for hard copies: different tablets of one work with no text in common.",
+   "ru": "Полное досье чаще говорит за стыки, чем за трудные копии — разные таблички одного сочинения без общего текста."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "what share of joins handwriting recognises",
+    "ru": "какую долю стыков узнаёт почерк"
+   },
+   "before": null,
+   "after": {
+    "value": 0.5,
+    "metric": "hand",
+    "say": {
+     "en": "2 of 4",
+     "ru": "2 из 4"
+    }
+   },
+   "target": {
+    "value": 0.5,
+    "metric": null,
+    "say": {
+     "en": "reliably more than half",
+     "ru": "надёжно больше половины"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Draw the pairs",
+     "ru": "Жребий"
+    },
+    "text": {
+     "en": "Before any measuring we drew 4 known joins and 4 hard copies at random.",
+     "ru": "До замеров жребием выбрали 4 известных стыка и 4 трудные копии."
+    },
+    "icon": "shuffle"
+   },
+   {
+    "title": {
+     "en": "Build dossiers",
+     "ru": "Собрать досье"
+    },
+    "text": {
+     "en": "For each pair we measured writing, clay and shape and compared the text line by line.",
+     "ru": "По каждой паре измерили письмо, глину и форму, а текст сравнили построчно."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "For or against",
+     "ru": "За или против"
+    },
+    "text": {
+     "en": "Each part was summed up as for, against or undecided. The notes do not say whether a person or a model did this.",
+     "ru": "По каждой части записали: за, против или не решает. Кто судил, человек или модель, в записях не сказано."
+    },
+    "icon": "judge"
+   },
+   {
+    "title": {
+     "en": "Joins against copies",
+     "ru": "Стыки против копий"
+    },
+    "text": {
+     "en": "We compared the answers for joins and copies. Chance was not excluded: the judge could see the right answers.",
+     "ru": "Сравнили ответы у стыков и копий. Случайность и подсказку не исключили: правильные ответы были видны."
+    },
+    "icon": "compare"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "shuffle",
+     "label": {
+      "en": "Random draw",
+      "ru": "Жребий"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "pieces",
+     "label": {
+      "en": "4 joins",
+      "ru": "4 стыка"
+     },
+     "role": "input"
+    },
+    {
+     "id": "c",
+     "icon": "pieces",
+     "label": {
+      "en": "4 hard copies",
+      "ru": "4 трудные копии"
+     },
+     "role": "control"
+    },
+    {
+     "id": "d",
+     "icon": "measure",
+     "label": {
+      "en": "Dossier",
+      "ru": "Досье"
+     },
+     "role": "action"
+    },
+    {
+     "id": "e",
+     "icon": "judge",
+     "label": {
+      "en": "For or against",
+      "ru": "За или против"
+     },
+     "role": "action"
+    },
+    {
+     "id": "f",
+     "icon": "count",
+     "label": {
+      "en": "Handwriting: 2 of 4",
+      "ru": "Почерк: 2 из 4"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "b",
+     "d"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "d",
+     "e"
+    ],
+    [
+     "e",
+     "f"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "One folder of evidence, eight pairs, and a judge without a blindfold.",
+    "ru": "Одна папка доводов, восемь пар и судья без повязки."
+   }
+  },
+  "yes_if": {
+   "en": "Handwriting reliably recognises more than half of the joins, and the judge does not know the answers.",
+   "ru": "Почерк надёжно узнаёт больше половины стыков, а судья не знает ответов."
+  },
+  "no_if": {
+   "en": "Reliably fewer than half.",
+   "ru": "Надёжно меньше половины."
+  },
+  "rule_timing": {
+   "en": "The threshold was put into this form after the count, when the result was known.",
+   "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
+  },
+  "result": {
+   "en": "Handwriting recognised 2 joins of 4. With so few pairs the true share could be anywhere from 6.8% to 93.2%. The text spoke for all 4 joins and against 3 of the 4 copies.",
+   "ru": "Почерк узнал 2 стыка из 4. При таком числе пар настоящая доля может быть любой от 6,8% до 93,2%. Текст высказался за все 4 стыка и против 3 копий из 4."
+  },
+  "chart": {
+   "metrics": [
+    "hand",
+    "text"
+   ],
+   "axis": {
+    "en": "share of the four joins recognised",
+    "ru": "доля узнанных стыков из четырёх"
+   },
+   "zero": {
+    "en": "0.5: half of the joins",
+    "ru": "0,5 — половина стыков"
+   },
+   "threshold": 0.5
+  },
+  "meaning": {
+   "en": "A dossier helps to show arguments, but does not yet decide. It needs a larger test with a judge who does not know the answers.",
+   "ru": "Досье помогает показать доводы, но пока ничего не решает. Нужна проверка больше и с судьёй, который не знает ответов."
+  },
+  "doubt": {
+   "en": "Our two write-ups on handwriting disagree: a later one records a false “for” on a copy. The text part was not recounted after a reading error was corrected.",
+   "ru": "Две наши записи о почерке расходятся: в более поздней отмечено ложное «за» у копии. Текстовую часть после исправления ошибки чтения не пересчитали."
+  },
+  "lost": {
+   "en": "Who judged and with what instructions was not recorded; the code is not published.",
+   "ru": "Не записано, кто и по какой инструкции судил; код не выложен."
+  }
+ }
 }

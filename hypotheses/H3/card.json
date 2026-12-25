@@ -1,6 +1,7 @@
 {
  "id": "H3",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
@@ -299,6 +300,254 @@
   "xlabel": {
    "en": "difference between the two pieces, smaller is more alike",
    "ru": "различие двух кусков, меньше значит похожее"
+  }
+ },
+ "page": {
+  "answer": {
+   "en": "No: writing helps, but falls short of the level at which it could be trusted to choose.",
+   "ru": "Нет: почерк помогает, но до уровня, на котором ему можно доверить отбор, не дотянул."
+  },
+  "why": {
+   "en": "Pieces of one composition may share no words at all. The text then cannot tell a join (pieces of one tablet) from a hard copy (another tablet with a different part of the same composition). What is left is the scribe's hand and the clay.",
+   "ru": "Бывает, что куски одного сочинения не имеют ни одного общего слова. Текст тогда не подскажет, стык это (куски одной таблички) или трудная копия (другая табличка с другим местом того же сочинения). Остаются рука писца и глина."
+  },
+  "claim": {
+   "en": "From the writing in photos, the program ranks a join above a hard copy in at least 80 cases out of 100.",
+   "ru": "По почерку на фото программа ставит стык выше трудной копии не реже чем в 80 случаях из 100."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "in how many cases out of 100 a join ranks above a hard copy",
+    "ru": "в скольких случаях из 100 стык встаёт выше трудной копии"
+   },
+   "before": {
+    "value": 0.52,
+    "metric": "text",
+    "say": {
+     "en": "52 with text alone",
+     "ru": "52 по одному тексту"
+    }
+   },
+   "after": {
+    "value": 0.704,
+    "metric": "score",
+    "say": {
+     "en": "70 with the writing",
+     "ru": "70 по почерку"
+    }
+   },
+   "target": {
+    "value": 0.8,
+    "metric": null,
+    "say": {
+     "en": "80, set in advance",
+     "ru": "80, назначено заранее"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took the pairs",
+     "ru": "Взяли пары"
+    },
+    "text": {
+     "en": "124 joins and 89 hard copies.",
+     "ru": "124 стыка и 89 трудных копий."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Compared the writing",
+     "ru": "Сравнили письмо"
+    },
+    "text": {
+     "en": "Measured sign size and letter shapes from photos. A ready-made neural network compared cut-outs of the same signs.",
+     "ru": "По фото измерили размер знаков и начертание. Готовая нейросеть сравнила вырезки с одинаковыми знаками."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Compared with simpler clues",
+     "ru": "Сравнили с простым"
+    },
+    "text": {
+     "en": "Scored the same pairs by text alone and by photo conditions alone.",
+     "ru": "Те же пары оценили только по тексту и только по условиям съёмки."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Looked for giveaways",
+     "ru": "Искали подсказки"
+    },
+    "text": {
+     "en": "Showed the network clay without signs: if it still guesses right, writing is not the whole story. The spread was counted by tablet.",
+     "ru": "Показали сети глину без знаков: если она угадывает и так, дело не только в почерке. Разброс считали по табличкам."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "pairs",
+     "icon": "pieces",
+     "label": {
+      "en": "124 joins, 89 copies",
+      "ru": "124 стыка, 89 копий"
+     },
+     "role": "input"
+    },
+    {
+     "id": "hand",
+     "icon": "photo",
+     "label": {
+      "en": "Writing and network",
+      "ru": "Почерк и нейросеть"
+     },
+     "role": "action"
+    },
+    {
+     "id": "text",
+     "icon": "text",
+     "label": {
+      "en": "Text only",
+      "ru": "Только текст"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "photo",
+     "icon": "photo",
+     "label": {
+      "en": "Photo conditions only",
+      "ru": "Только съёмка"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "blank",
+     "icon": "shuffle",
+     "label": {
+      "en": "Clay without signs",
+      "ru": "Глина без знаков"
+     },
+     "role": "control"
+    },
+    {
+     "id": "cmp",
+     "icon": "compare",
+     "label": {
+      "en": "Join above copy?",
+      "ru": "Стык выше копии?"
+     },
+     "role": "action"
+    },
+    {
+     "id": "res",
+     "icon": "judge",
+     "label": {
+      "en": "70, target 80",
+      "ru": "70 при цели 80"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "pairs",
+     "hand"
+    ],
+    [
+     "pairs",
+     "text"
+    ],
+    [
+     "pairs",
+     "photo"
+    ],
+    [
+     "pairs",
+     "blank"
+    ],
+    [
+     "hand",
+     "cmp"
+    ],
+    [
+     "text",
+     "cmp"
+    ],
+    [
+     "photo",
+     "cmp"
+    ],
+    [
+     "blank",
+     "cmp"
+    ],
+    [
+     "cmp",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Three pieces of one composition with no words in common: whose writing matches?",
+    "ru": "Три куска одного сочинения без общих слов: чей почерк совпадёт?"
+   }
+  },
+  "yes_if": {
+   "en": "At least 80 cases in 100, a lower bound of at least 65, and writing reliably better than photo conditions.",
+   "ru": "Не меньше 80 случаев из 100, нижняя граница не ниже 65, и почерк надёжно лучше съёмки."
+  },
+  "no_if": {
+   "en": "Even the upper bound is below 80.",
+   "ru": "Даже верхняя граница ниже 80."
+  },
+  "rule_timing": {
+   "en": "The rule was written before counting, but in private notes: nobody outside can check that.",
+   "ru": "Правило записано до счёта, но в личных заметках: проверить это снаружи нельзя."
+  },
+  "result": {
+   "en": "The join came out higher in 70 cases out of 100; allowing for chance, 63 to 77. The target of 80 was missed, but this beats guessing, and photo conditions alone give 52.",
+   "ru": "Стык оказался выше в 70 случаях из 100, с учётом случайности от 63 до 77. Цель 80 не достигнута, но это лучше угадывания, а съёмка одна даёт 52."
+  },
+  "chart": {
+   "metrics": [
+    "score",
+    "text",
+    "photo",
+    "blank"
+   ],
+   "axis": {
+    "en": "cases out of 100 in which the join ranks above the hard copy",
+    "ru": "в скольких случаях из 100 стык оказался выше трудной копии"
+   },
+   "zero": {
+    "en": "50 is guessing",
+    "ru": "50 — угадывание"
+   },
+   "threshold": 0.8
+  },
+  "meaning": {
+   "en": "Writing is one argument where the text is silent. It cannot decide a pair or shorten a list.",
+   "ru": "Почерк — один из доводов там, где текст молчит. Решить судьбу пары или сократить список он не может."
+  },
+  "doubt": {
+   "en": "The hard copies were named by a rule (\"a copy of one piece of a tablet is a copy of the other\"); nobody checked them by eye. Clay without signs gives 60, so part of the signal is not writing. Photo conditions and text were counted before the photo scale was fixed. The verdict used to be \"holds\": it judged the difference, not the target.",
+   "ru": "Трудные копии назначило правило («копия одного куска таблички — копия и другого»), глазами их никто не проверял. Глина без знаков даёт 60, значит, часть сигнала не от почерка. Съёмку и текст считали до исправления масштаба фото. Раньше вывод был «подтвердилось»: судили о самом различии, а не о цели."
+  },
+  "lost": {
+   "en": "The code is not published; the version of the photos and the random seed were not recorded.",
+   "ru": "Код не выложен; версия фотографий и начальное число генератора случайности не записаны."
   }
  }
 }

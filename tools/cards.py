@@ -259,6 +259,108 @@ def made_with_problems(i, c):
     return out
 
 
+# ---------- the words of the page ----------
+PAGE = ("answer", "why", "claim", "yes_if", "no_if", "rule_timing", "result", "meaning", "doubt")
+SIZES = ("base", "train", "tune", "test", "counts")  # searched among, learned from, tuned on, tested on, the result in whole numbers
+GOALS = ("found_in_ten", "found_first", "join_vs_copy", "own_vs_other", "copies_removed", "pairs_right", "place_right", "false_pairs", "text_restored", "piece_named", "signs_read", "shape_error", "new_joins", "check")
+STAGES = ("sources", "reading", "search", "copies", "eyes", "museum", "text")  # where in the work a question stands; "text": naming and restoring a text
+ICONS = ("pieces", "photo", "text", "search", "list", "compare", "shuffle", "judge", "scan3d", "measure", "train", "count", "lock")
+NODES = ("input", "action", "baseline", "control", "result")
+NUMBER = re.compile(r"(?<![\w.])[+−-]?\d+(?:\.\d+)?")
+
+
+def figures(text, lang="en"):
+    """The numbers in a text, without signs: `15,635` and `15 635` are one number, `0,4` is 0.4 in Russian. Dates and names such as T13 or K.5246 are left out."""
+    text = re.sub(r"\d{1,2} [^\W\d]+ 20\d\d|\d\d\.\d\d\.20\d\d|\d{4}-\d\d-\d\d|\b[A-Za-z]+[.-]?\d+(?:[.,]\d+)*", " ", text)
+    text = re.sub(r"(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))" if lang == "ru" else r"(?<=\d),(?=\d{3}(?!\d))", "", text)
+    text = re.sub(r"(?<=\d),(?=\d)", ".", text) if lang == "ru" else text
+    return [x.lstrip("+−-") for x in NUMBER.findall(text)]
+
+
+def strings(x):
+    if isinstance(x, dict):
+        return [s for k, v in x.items() if k not in ("page", "ru", "picture", "made_with", "sources") for s in strings(v)]
+    return [s for v in x for s in strings(v)] if isinstance(x, list) else [str(x)] if isinstance(x, (str, int, float)) else []
+
+
+def same(shown, value):
+    """Is `shown` this value, or the value out of 100, rounded to the digits that are shown? One step in the last digit is allowed for a half."""
+    step = 10.0 ** -len(shown.partition(".")[2])
+    return any(abs(float(shown) - k * abs(value)) <= 0.5 * step + 1e-6 for k in (1, 100))
+
+
+def page_texts(p):
+    """[(where, pair)] of everything a reader sees."""
+    out = [(k, p[k]) for k in PAGE] + [("lost", p["lost"])] * bool(p.get("lost")) + [("goal", p["goal"]["label"]), ("scene", p["scene"]["idea"])]
+    out += [(f"goal: {k}", p["goal"][k]["say"]) for k in ("before", "after", "target") if p["goal"].get(k)]
+    out += [(f"step {n + 1}", s[k]) for n, s in enumerate(p["steps"]) for k in ("title", "text")]
+    out += [(f"sizes: {k}", p["sizes"][k]["text"]) for k in SIZES]
+    return out + [("flow", x["label"]) for x in p["flow"]["nodes"]] + [("chart", p["chart"][k]) for k in ("axis", "zero")]
+
+
+def page_problems(c, text):
+    """The page says in plain words what the card and HYPOTHESES.md say in numbers: every number on it must come from there."""
+    p, m, out = c.get("page"), c["metrics"], []
+    if not isinstance(p, dict):
+        return ["page is missing: the words for the web page, see hypotheses/README.md"]
+    out += [f"page: {k} missing in English or Russian" for k in PAGE if not pair(p.get(k))]
+    z = p.get("sizes") or {}
+    no = [k for k in SIZES if not pair((z.get(k) or {}).get("text")) or not (z.get(k) or {}).get("source")]
+    if no:
+        out.append(f"page: sizes: a text in English and Russian and its source are missing for {', '.join(no)}")
+    if out:
+        return out
+    g, f = p["goal"], p["flow"]
+    if g["kind"] not in GOALS or g["direction"] not in ("up", "down"):
+        out.append(f"page: goal: kind must be one of {', '.join(GOALS)}; direction up or down")
+    if c.get("stage") not in STAGES:
+        out.append(f"stage must be one of {', '.join(STAGES)}")
+    if not 3 <= len(p["steps"]) <= 5 or any(s["icon"] not in ICONS for s in p["steps"] + f["nodes"]):
+        out.append(f"page: 3 to 5 steps, each with an icon from {', '.join(ICONS)}")
+    ids = [x["id"] for x in f["nodes"]]
+    if len(set(ids)) != len(ids) or any(x["role"] not in NODES for x in f["nodes"]) or any(e not in ids for pair_ in f["edges"] for e in pair_):
+        out.append(f"page: flow: unknown node, or a role not in {', '.join(NODES)}")
+    elif sorted(ids) != sorted(ordered(ids, f["edges"])):
+        out.append("page: flow: the arrows run in a circle")
+    if any(k not in m or m[k]["value"] is None for k in p["chart"]["metrics"]):
+        out.append("page: chart: a metric that is not in the card or has no number")
+    known = [v for x in m.values() for v in (x.get("value"), x.get("low"), x.get("high")) if v is not None]
+    known += [v for b in c.get("before", []) for x in b["numbers"].values() for v in x if v is not None] + [r["value"] for k in ("success", "failure", "controls") for r in c["rule"][k]]
+    source = {float(x) for s in [text, *strings(c)] for x in figures(s)} | {float(x) for x in p.get("elsewhere", {})}  # {number: where it comes from}
+    source |= {float(x) for k in SIZES for x in figures(z[k]["text"]["en"])}  # each of them names its own source
+    for k in ("before", "after", "target"):
+        x = g.get(k)
+        if x and x.get("metric") and (x["metric"] not in m or m[x["metric"]]["value"] != x["value"]):
+            out.append(f"page: goal: {k} is not the number of the metric {x['metric']}")
+        if x and not x.get("metric") and not any(abs(abs(x["value"]) - abs(v)) < 1e-9 or abs(abs(x["value"]) - abs(v) / 100) < 1e-9 for v in [*known, *source]):
+            out.append(f"page: goal: {k}: {x['value']} is neither in the card nor in HYPOTHESES.md")
+    for where, t in page_texts(p):
+        if not pair(t):
+            out.append(f"page: {where} missing in English or Russian")
+            continue
+        got = {l: figures(t[l], l) for l in ("en", "ru")}
+        for l, xs in got.items():
+            free = [x for x in xs if not (float(x) <= 12 and "." not in x or x in ("50", "100")) and not any(same(x, v) for v in known) and not any(same(x, v) for v in source)]
+            out += [f"page: {where}: {x} is neither in the card nor in HYPOTHESES.md" for x in free if l == "en" or x not in got["en"]]
+        a, b = ({float(x) for x in got[l] if (float(x) > 12 or "." in x) and x not in ("50", "100")} for l in ("en", "ru"))
+        if a != b:
+            out.append(f"page: {where}: English and Russian give different numbers: {sorted(a ^ b)}")
+    x = m[c["plan"]["measure"]]
+    v = x["value"]
+    parts = [int(a) / int(b) for a, b in re.findall(r"(\d+) of (?:the )?([1-9]\d*)", p["result"]["en"])]
+    if v and not any(abs(v - q) < 0.006 for q in parts) and not in_log(x, p["result"]["en"]) and not any(same(x, v) for x in figures(p["result"]["en"] + " " + p["answer"]["en"])):
+        out.append("page: result does not give the deciding number")
+    return out
+
+
+def ordered(ids, edges):
+    """The nodes in an order that follows the arrows; shorter than `ids` if there is a circle."""
+    out, left = [], list(ids)
+    while ready := [i for i in left if not any(b == i and a in left for a, b in edges)]:
+        out, left = out + ready, [i for i in left if i not in ready]
+    return out
+
+
 def problems(i, c, log=None, root=ROOT, text=None):
     """Everything wrong with one card."""
     out = []
@@ -354,6 +456,7 @@ def problems(i, c, log=None, root=ROOT, text=None):
                 if x.get("value") is not None and not x.get("from_table") and not in_log(x, entry(text, i)):
                     out.append(f"metric {k}: {x.get('shown', x['value'])} is not in the entry of HYPOTHESES.md")
             out += ["HYPOTHESES.md: " + x for x in wrong_intervals(c, entry(text, i))]
+            out += page_problems(c, entry(text, i))
     except (KeyError, TypeError, ValueError, AttributeError) as e:
         out.append(f"card is not complete: {type(e).__name__} {e}")
     return out

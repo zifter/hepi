@@ -1,6 +1,7 @@
 {
  "id": "K3",
  "track": "joins",
+ "stage": "copies",
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "runs",
@@ -378,5 +379,231 @@
     ]
    }
   }
- ]
+ ],
+ "page": {
+  "answer": {
+   "en": "No: the check loses more than half of the true joins.",
+   "ru": "Нет: такая проверка теряет больше половины настоящих стыков."
+  },
+  "why": {
+   "en": "Editors are convinced when a line breaks off on one piece and runs on across the other. If a program could see this, it would separate joins (pieces of one tablet) from copies (other tablets with the same text).",
+   "ru": "Издателей убеждает, когда строка обрывается на одном куске и продолжается на другом. Если бы это видела программа, она отделяла бы стыки (куски одной таблички) от копий (других табличек с тем же текстом)."
+  },
+  "claim": {
+   "en": "A program can check that lines run on from piece to piece and still keep at least 90 of 100 touching joins.",
+   "ru": "Программа может проверить, что строки переходят с куска на кусок, и сохранить не меньше 90 из 100 касающихся стыков."
+  },
+  "goal": {
+   "kind": "join_vs_copy",
+   "direction": "up",
+   "label": {
+    "en": "how many of 100 touching joins pass the check",
+    "ru": "сколько из 100 касающихся стыков проходят проверку"
+   },
+   "before": null,
+   "after": {
+    "value": 0.421,
+    "metric": "kept",
+    "say": {
+     "en": "42.1 with the soft rule",
+     "ru": "42,1 по мягкому правилу"
+    }
+   },
+   "target": {
+    "value": 0.9,
+    "metric": null,
+    "say": {
+     "en": "at least 90",
+     "ru": "не меньше 90"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Known pairs",
+     "ru": "Известные пары"
+    },
+    "text": {
+     "en": "We took 254 touching joins, 281 joins with a gap and 450 copies.",
+     "ru": "Взяли 254 касающихся стыка, 281 стык с промежутком и 450 копий."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Lay on one text",
+     "ru": "Уложить на текст"
+    },
+    "text": {
+     "en": "The program laid the lines of both pieces on the full text and looked at which places survive on each.",
+     "ru": "Программа уложила строки обоих кусков на полный текст и посмотрела, какие места уцелели на каждом."
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "Two rules",
+     "ru": "Два правила"
+    },
+    "text": {
+     "en": "Strict: at least two lines in a row run on, and almost nothing repeats. Soft: lines run on, or almost no place survives on both pieces.",
+     "ru": "Строгое: продолжаются хотя бы две строки подряд, и повторов почти нет. Мягкое: либо строки продолжаются, либо на кусках почти нет общих мест."
+    },
+    "icon": "judge"
+   },
+   {
+    "title": {
+     "en": "The other half",
+     "ru": "Другая половина"
+    },
+    "text": {
+     "en": "The rule was chosen on one half of the tablets and counted on the other. The same rule was run on copies; the margin of error is over tablets.",
+     "ru": "Правило выбрали на одной половине табличек, посчитали на другой. Его же применили к копиям; погрешность оценили по табличкам."
+    },
+    "icon": "compare"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "pieces",
+     "label": {
+      "en": "Known joins",
+      "ru": "Известные стыки"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "pieces",
+     "label": {
+      "en": "Known copies",
+      "ru": "Известные копии"
+     },
+     "role": "control"
+    },
+    {
+     "id": "c",
+     "icon": "text",
+     "label": {
+      "en": "Lay on full text",
+      "ru": "Укладка на текст"
+     },
+     "role": "action"
+    },
+    {
+     "id": "d",
+     "icon": "judge",
+     "label": {
+      "en": "Soft rule",
+      "ru": "Мягкое правило"
+     },
+     "role": "action"
+    },
+    {
+     "id": "e",
+     "icon": "judge",
+     "label": {
+      "en": "Strict rule",
+      "ru": "Строгое правило"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "f",
+     "icon": "count",
+     "label": {
+      "en": "Joins kept: 42.1%",
+      "ru": "Стыков осталось: 42,1%"
+     },
+     "role": "result"
+    },
+    {
+     "id": "g",
+     "icon": "count",
+     "label": {
+      "en": "Copies passed: 9.3%",
+      "ru": "Копий прошло: 9,3%"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "c"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "c",
+     "e"
+    ],
+    [
+     "d",
+     "f"
+    ],
+    [
+     "d",
+     "g"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A line breaks off on one piece and runs on across the other.",
+    "ru": "Строка обрывается на одном куске и продолжается на другом."
+   }
+  },
+  "yes_if": {
+   "en": "The whole margin is above 90 joins of 100, and reliably fewer than 20 copies pass.",
+   "ru": "Вся погрешность выше 90 стыков из 100, а копий надёжно проходит меньше 20."
+  },
+  "no_if": {
+   "en": "The whole margin is below 90.",
+   "ru": "Вся погрешность ниже 90."
+  },
+  "rule_timing": {
+   "en": "The threshold was put into this form after the count, when the result was known.",
+   "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
+  },
+  "result": {
+   "en": "The soft rule kept 42.1 of 100 touching joins (margin 31.0 to 53.2) and let through 9.3 copies. The strict one kept only 9.5 joins and let through 2.4 copies. Even the upper end is far from 90.",
+   "ru": "Мягкое правило сохранило 42,1 из 100 касающихся стыков (погрешность 31,0–53,2) и пропустило 9,3 копии. Строгое — всего 9,5 стыка и 2,4 копии. Даже верхняя граница далека от 90."
+  },
+  "chart": {
+   "metrics": [
+    "kept",
+    "copies",
+    "strict",
+    "strict_copies"
+   ],
+   "axis": {
+    "en": "share of pairs that pass the check",
+    "ru": "доля пар, прошедших проверку"
+   },
+   "zero": {
+    "en": "0: no pair passed",
+    "ru": "0 — не прошла ни одна пара"
+   },
+   "threshold": 0.9
+  },
+  "meaning": {
+   "en": "If lines do run on, that is a good argument for a pair. If they do not, the pair must not be thrown out: most joins do not show it.",
+   "ru": "Если строки продолжаются, это хороший довод за пару. Если нет, выбрасывать её нельзя: у большинства стыков этого не видно."
+  },
+  "doubt": {
+   "en": "The number depends on the list of joins: 42 for joins named in notes, 61 for joins listed on the eBL website. Archival documents were not tested.",
+   "ru": "Число зависит от списка стыков: 42 для названных в заметках, 61 для перечисленных на сайте eBL. Архивные документы не проверяли."
+  },
+  "lost": null
+ }
 }
