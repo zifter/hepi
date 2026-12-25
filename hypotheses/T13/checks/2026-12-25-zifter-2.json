@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-25",
+ "by": "zifter",
+ "result": "match",
+ "scope": "table",
+ "verdict": "not proven",
+ "numbers": {
+  "gain": [
+   0.07,
+   0.035,
+   0.104
+  ],
+  "gain_triples": [
+   0.093,
+   0.055,
+   0.129
+  ],
+  "babylonian": [
+   0.374,
+   0.323,
+   0.423
+  ],
+  "simple": [
+   0.303,
+   0.257,
+   0.35
+  ],
+  "hittite": [
+   0.384,
+   0.332,
+   0.434
+  ],
+  "gain_hittite": [
+   0.011,
+   -0.017,
+   0.041
+  ],
+  "only_queries": [
+   0.169,
+   0.132,
+   0.209
+  ],
+  "all_shuffled": [
+   0.067,
+   0.045,
+   0.093
+  ],
+  "foreign": [
+   0.002,
+   0.0,
+   0.006
+  ],
+  "cuts": [
+   0.05,
+   -0.014,
+   0.113
+  ]
+ },
+ "commit": "84d9b9b964ea0fd138dfa42069a6af8944bb062a",
+ "data_md5": {
+  "T13/data.csv": "61ec9097127d9402fa4d64451ad0385f"
+ },
+ "data_sha256": "7ace31819df6b636",
+ "code_sha256": "cc2c0ac7bc1bdf97",
+ "at": "12:21:03",
+ "rule_sha256": "9379b334c690f1dd459f20ed663f35f1949ecb23a06868e8071b8ecf947efde9",
+ "same_code": true,
+ "new_data": false,
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "seconds": 0.2,
+ "note": "The table comes from a full run with the corrected parser on the same day, made before this commit. The run was interrupted; its last two steps were run again in the same folder."
+}

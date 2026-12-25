@@ -1,0 +1,78 @@
+{
+ "date": "2026-12-25",
+ "by": "zifter",
+ "result": "match",
+ "scope": "table",
+ "verdict": "holds",
+ "numbers": {
+  "gain": [
+   0.075,
+   0.045,
+   0.109
+  ],
+  "place": [
+   0.896,
+   0.855,
+   0.934
+  ],
+  "known_right": [
+   0.991,
+   0.963,
+   1.0
+  ],
+  "false_known": [
+   0.003,
+   0.0,
+   0.008
+  ],
+  "program": [
+   0.903,
+   0.869,
+   0.936
+  ],
+  "measure": [
+   0.828,
+   0.786,
+   0.873
+  ],
+  "shuffled": [
+   0.061,
+   0.034,
+   0.092
+  ],
+  "ebl_program": [
+   0.475,
+   0.344,
+   0.607
+  ],
+  "ebl_measure": [
+   0.41,
+   0.279,
+   0.541
+  ],
+  "ebl_gain": [
+   0.066,
+   0.016,
+   0.131
+  ],
+  "ebl_place": [
+   0.571,
+   0.4,
+   0.743
+  ]
+ },
+ "commit": "3bbba6e6709dd39698f10618b73579b00d5c9b5f",
+ "data_md5": {
+  "I1/data.csv": "40f8355cf2627d460648544b70a32f07"
+ },
+ "data_sha256": "b959794a29ebe7f1",
+ "code_sha256": "cd066bb95851fb4e",
+ "at": "11:28:34",
+ "rule_sha256": "578097d07f643e7387e828fe651c9d9047f3fc9b61e2cf76082f5abde04dbcc3",
+ "same_code": true,
+ "new_data": false,
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "seconds": 0.2,
+ "note": "The table comes from a full run with the corrected parser on the same day, made before this commit."
+}

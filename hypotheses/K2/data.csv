@@ -1,797 +1,793 @@
 group,kind,shared_text,log_size
-388,"copy, inferred",0.02186,3.178
-107,"copy, inferred",0,2.773
-260,"copy, inferred",0.03772,4.605
-70,"copy, inferred",0.3806,3.784
-211,"copy, inferred",0.2082,3.434
-314,join,0.1209,4.812
-267,"join, no text of its own",0.7986,3.135
-52,"join, no text of its own",0,2.197
-97,"copy, named by scholars",0.4799,5.858
-10,"join, no text of its own",0.9042,4.205
-119,join,0.09032,4.369
-99,join,0,3.497
-52,"copy, inferred",0.5035,2.773
-111,"copy, named by scholars",0.5175,3.738
-263,"copy, named by scholars",0.1054,5.187
-280,join,0.05365,4.29
-370,"join, no text of its own",0.05634,2.708
-298,"copy, inferred",0.1114,4.443
-326,join,0.05557,4.094
-394,join,0.0746,3.178
-346,"join, no text of its own",0.8606,4.127
-165,"copy, named by scholars",0.2146,3.97
-70,"join, no text of its own",0,1.946
-157,"copy, inferred",0,2.197
-22,join,0.0536,2.833
-274,"copy, inferred",0.02894,4.771
-289,join,0,3.219
-61,"join, no text of its own",0.1441,3.045
-239,join,0.04066,4.304
-357,"join, no text of its own",0.1357,2.639
-235,"copy, named by scholars",0.2486,4.174
-337,"join, no text of its own",0.394,2.996
-246,"copy, inferred",0,3.434
-252,"copy, named by scholars",0.5839,3.135
-224,join,0.0854,4.868
-274,"copy, inferred",0.05516,4.605
-57,"copy, inferred",0.05709,4.317
-145,"copy, named by scholars",0.8946,6.435
-52,join,0.2405,2.773
-56,join,0.1027,3.045
-70,"copy, inferred",0.2015,1.946
-248,"join, no text of its own",0,2.773
-38,"copy, inferred",0.04432,3.784
-216,"copy, named by scholars",0.7242,4.431
-120,"copy, inferred",0.03209,2.89
-29,"copy, named by scholars",0.2234,4.29
-260,"copy, inferred",0.1198,4.605
-137,"copy, inferred",0.06071,4.159
-400,join,0.314,4.477
-122,join,0,2.89
-7,"join, no text of its own",0.8393,4.934
-335,join,0.05554,4.043
-120,"copy, inferred",0.0635,4.605
-10,join,0.03083,4.205
-323,"copy, inferred",0,2.079
-38,"copy, inferred",0,2.303
-314,join,0.02084,4.454
-56,join,0.03137,3.784
-314,join,0.125,4.394
-120,"copy, inferred",0.09542,5.557
-283,"copy, named by scholars",0.4649,4.234
-56,join,0.05618,3.045
-114,"join, no text of its own",0.7968,3.296
-376,join,0.06089,3.829
-174,"join, no text of its own",0.5641,4.06
-9,"join, no text of its own",0,2.565
-123,join,0.3074,3.689
-84,"copy, named by scholars",0,4.963
-259,join,0.1793,4.419
-52,"copy, inferred",0.06052,2.197
-313,join,0,4.174
-21,"copy, inferred",0.1616,4.443
-174,"copy, inferred",0.1443,4.89
-137,"copy, inferred",0.05567,3.497
-282,"copy, named by scholars",0.2301,4.754
-223,"copy, named by scholars",0.5975,3.135
-337,"copy, inferred",0.2719,2.996
-1,"copy, inferred",0.02498,5.182
-164,join,0,3.401
-71,"copy, named by scholars",0.3144,3.807
-44,"copy, named by scholars",0.8003,3.434
-382,join,0.1014,3.401
-59,join,0.3316,5.333
-52,"copy, inferred",0,2.197
-107,"copy, inferred",0.04748,4.942
-308,"copy, named by scholars",0.2858,4.718
-52,"join, no text of its own",0.1514,2.197
-243,"copy, inferred",0.3645,4.06
-364,"copy, inferred",0.2575,4.431
-322,"copy, named by scholars",0.6552,3.871
-134,"copy, named by scholars",0.2758,4.898
-353,join,0,3.829
-314,"copy, named by scholars",0.5507,5.136
-348,"copy, inferred",0.2695,4.836
-342,"copy, named by scholars",0.7164,3.526
-318,join,0.03909,3.784
-34,"join, no text of its own",0,2.565
-365,"copy, named by scholars",0.2827,4.745
-359,"join, no text of its own",0,2.197
-242,join,0.03936,4.585
-52,"copy, inferred",0.1688,3.761
-219,"copy, inferred",0.05768,2.079
-242,"copy, inferred",0.6163,3.091
-292,join,0,3.714
-195,"join, no text of its own",0.1779,2.485
-265,join,0.2587,3.296
-46,join,0.04194,3.258
-160,"copy, inferred",0.1663,4.605
-131,"copy, named by scholars",0.4347,4.407
-214,"copy, named by scholars",0.5761,3.466
-70,"join, no text of its own",0.2015,1.946
-252,"copy, named by scholars",0.05765,3.135
-286,join,0.08683,4.554
-164,"copy, inferred",0.05407,3.401
-314,"copy, inferred",0.2316,4.771
-381,join,0.1782,3.497
-32,join,0.6592,4.143
-80,join,0.0799,3.932
-77,"copy, inferred",0.1428,2.833
-380,"join, no text of its own",0,2.079
-59,join,0.1551,6.061
-269,"copy, inferred",0,4.369
-189,join,0.5464,2.485
-97,"copy, named by scholars",0.3344,4.86
-64,"join, no text of its own",0.4115,3.497
-168,"join, no text of its own",0.09328,2.565
-52,"copy, inferred",0.2741,2.197
-140,join,0.03167,3.497
-380,join,0.08944,2.639
-241,"copy, named by scholars",0.3983,4.159
-304,"copy, named by scholars",0.3341,4.111
-49,"copy, inferred",0.02839,4.585
-163,join,0.1146,3.258
-22,join,0.0282,3.584
-163,join,0.01761,3.434
-319,join,0.1827,4.5
-22,join,0.2004,4.22
-120,"copy, inferred",0.08326,2.89
-314,join,0.1071,4.394
-313,join,0,3.638
-140,"join, no text of its own",0.3054,1.946
-79,join,0,3.332
-395,"copy, named by scholars",0.8831,6.495
-40,"copy, inferred",0.7579,3.784
-339,"copy, named by scholars",0.2409,4.443
-3,"join, no text of its own",0,2.197
-61,"join, no text of its own",0.09174,3.045
-169,"copy, named by scholars",0.4809,5.656
-399,"copy, named by scholars",0.2793,5.598
-273,"join, no text of its own",0.1284,2.944
-158,"copy, inferred",0.3601,4.82
-341,join,0.09693,3.912
-105,"copy, named by scholars",0.5232,4.682
-184,join,0,2.833
-306,"join, no text of its own",0.2409,2.303
-56,join,0.008381,4.111
-52,"copy, inferred",0.172,4.977
-8,"copy, named by scholars",0.4224,3.951
-56,join,0,3.091
-59,"copy, named by scholars",0.3851,4.477
-130,"join, no text of its own",0,1.792
-314,join,0.2116,4.394
-166,"copy, inferred",0.2173,3.807
-90,"copy, named by scholars",0.6686,3.367
-295,"copy, inferred",0.135,4.043
-259,"copy, inferred",0.141,4.419
-284,join,0.1517,4.007
-153,"copy, named by scholars",0.7457,3.497
-52,join,0.4412,4.977
-332,"copy, inferred",0,4.344
-314,"copy, inferred",0.009785,4.812
-28,"copy, named by scholars",0.2688,4.605
-265,join,0.189,4.787
-296,join,0.1673,3.401
-314,join,0.0499,4.605
-163,join,0.09845,3.258
-92,"copy, named by scholars",0.09351,4.127
-40,"join, no text of its own",0.7177,3.784
-197,"copy, named by scholars",0.5536,3.135
-231,"copy, named by scholars",0.2264,4.762
-179,"copy, named by scholars",0.2529,3.892
-72,"join, no text of its own",0,1.946
-371,join,0.04239,4.078
-338,"copy, inferred",0,3.258
-44,"copy, named by scholars",0.489,3.434
-18,"copy, named by scholars",0.2404,5.204
-115,"copy, named by scholars",0.2044,4.094
-61,"copy, inferred",0.07017,3.689
-192,"join, no text of its own",0.1698,3.332
-9,"join, no text of its own",0,2.485
-171,"copy, inferred",0.4486,4.143
-380,"join, no text of its own",0,2.079
-371,"join, no text of its own",0.06376,2.197
-318,join,0,3.497
-180,"copy, named by scholars",0.4128,3.829
-70,join,0.4316,3.784
-311,"copy, named by scholars",0.2107,6.973
-200,"join, no text of its own",0.7644,3.638
-60,join,0,3.584
-120,"copy, inferred",0.03209,2.89
-305,"copy, named by scholars",0.213,5.878
-242,"copy, inferred",0.5209,2.833
-299,"copy, named by scholars",0.6842,3.332
-17,"copy, named by scholars",0.5488,4.691
-94,join,0.1076,3.367
-221,"copy, named by scholars",0.277,4.369
-314,join,0.02874,4.454
-191,"copy, named by scholars",0.6957,2.565
-320,"copy, named by scholars",0.1718,4.796
-70,"join, no text of its own",0.4168,2.303
-48,"copy, inferred",0.03333,3.497
-151,"copy, named by scholars",0.2535,4.111
-120,"copy, inferred",0.1479,4.771
-38,"copy, inferred",0.5258,3.219
-356,"join, no text of its own",0,2.944
-150,"copy, inferred",0.1078,3.091
-356,join,0.04708,3.638
-272,join,0,3.611
-102,join,0,2.708
-256,"copy, inferred",0,3.434
-242,"join, no text of its own",0,2.833
-249,"copy, named by scholars",0.6036,6.178
-20,join,0.1319,3.761
-52,join,0.06229,2.773
-85,join,0.02517,3.761
-186,"copy, inferred",0,3.951
-297,"copy, inferred",0.04359,3.638
-129,"copy, named by scholars",0.3249,4.812
-226,join,0.05023,5.182
-146,"copy, inferred",0.282,2.89
-89,"copy, named by scholars",0.6227,4.331
-96,"copy, inferred",0.4284,4.19
-266,"copy, inferred",0.1904,5.252
-260,"copy, inferred",0.2059,4.812
-314,join,0.01186,4.605
-397,join,0.3859,3.526
-387,"join, no text of its own",0.5173,3.526
-47,"copy, named by scholars",0.1864,5.991
-314,join,0.02084,4.533
-163,join,0,3.296
-275,"copy, named by scholars",0.4397,4.431
-163,join,0.125,3.664
-35,join,0,2.773
-133,"copy, named by scholars",0.2618,4.86
-314,join,0.0482,4.771
-11,"join, no text of its own",0,1.792
-317,"copy, named by scholars",0.3551,6.096
-226,join,0.1037,5.182
-258,"copy, named by scholars",0.7976,3.664
-184,join,0.1759,2.833
-136,"join, no text of its own",0,3.434
-240,"copy, named by scholars",0.4681,6.082
-308,"copy, named by scholars",0.2073,5.182
-83,"copy, inferred",0.5601,2.079
-138,"copy, named by scholars",0.5338,3.829
-284,"copy, inferred",0,4.007
-174,join,0.414,6.084
-384,join,0.2186,4.127
-38,"copy, inferred",0.5258,3.219
-184,join,0,2.639
-96,"join, no text of its own",0.887,4.19
-314,join,0.232,4.771
-184,join,0.05627,2.639
-120,"copy, inferred",0.08923,4.533
-399,"copy, named by scholars",0.2425,4.934
-378,"copy, named by scholars",0.4196,3.555
-156,"copy, named by scholars",0.3296,5.043
-123,join,0.1195,3.178
-318,"copy, inferred",0,3.219
-370,"join, no text of its own",0,2.708
-366,"join, no text of its own",0,2.197
-225,"join, no text of its own",0.3351,2.398
-174,join,0.2033,6.084
-208,join,0.02784,3.611
-372,"join, no text of its own",0,2.773
-280,join,0.2791,4.29
-318,join,0,3.219
-348,join,0.3701,4.836
-120,"copy, inferred",0.2492,2.89
-384,"copy, inferred",0.01866,3.829
-242,join,0.1547,5.056
-293,"copy, named by scholars",0.498,3.989
-392,"copy, inferred",0.3349,3.401
-52,"copy, inferred",0.5817,3.761
-70,"copy, inferred",0.2015,1.946
-365,"copy, inferred",0.0298,4.605
-1,"copy, inferred",0.06092,5.209
-198,"copy, named by scholars",0.469,3.738
-236,join,0,3.584
-372,join,0.03904,2.833
-351,join,0,3.178
-208,"copy, inferred",0.05925,3.611
-163,join,0.02274,3.258
-140,"copy, named by scholars",0.117,1.946
-157,"join, no text of its own",0.1395,2.197
-260,"copy, inferred",0.04409,5.136
-264,"join, no text of its own",0,3.258
-110,"copy, named by scholars",0.7404,3.555
-364,join,0.06141,4.431
-31,"copy, named by scholars",0.2851,3.912
-72,"join, no text of its own",0,2.485
-314,"copy, inferred",0.06559,4.454
-184,join,0,2.639
-189,join,0,2.485
-161,"copy, inferred",0.7527,3.829
-22,"copy, inferred",0.2236,2.833
-184,join,0,3.258
-113,join,0.04993,4.575
-144,"copy, named by scholars",0.3007,4.691
-226,join,0.1886,5.565
-39,"copy, inferred",0.01241,4.22
-396,join,0.1176,5.583
-381,join,0.1911,3.332
-248,"join, no text of its own",0,2.773
-141,"copy, named by scholars",0.1766,6.232
-310,"copy, inferred",0.1701,2.89
-29,"copy, named by scholars",0.3433,4.29
-314,join,0.02881,4.605
-277,"join, no text of its own",0.7319,3.178
-317,"copy, named by scholars",0.252,5.964
-329,join,0.1095,3.332
-22,join,0.08512,2.833
-102,join,0,3.871
-286,"copy, inferred",0.2135,5.17
-120,"copy, inferred",0,2.89
-126,"copy, named by scholars",0.3312,5.864
-163,join,0.01761,3.434
-274,"copy, inferred",0.01168,5.03
-184,join,0.1168,3.091
-314,join,0.02105,4.454
-185,"copy, inferred",0.6156,3.258
-314,join,0.06451,4.454
-56,join,0,4.111
-368,"join, no text of its own",0,2.398
-374,"copy, inferred",0.1149,4.605
-279,"copy, named by scholars",0.4409,4.094
-42,"copy, named by scholars",0.4191,5.323
-384,join,0.1316,4.317
-371,join,0.02868,2.996
-321,join,0.1568,3.951
-313,join,0,3.638
-38,"copy, inferred",0,3.219
-283,"copy, named by scholars",0.5145,3.932
-202,join,0.3721,3.091
-184,join,0.01962,3.045
-74,"copy, named by scholars",0.5356,3.367
-184,join,0,2.833
-140,"join, no text of its own",0,1.946
-207,"copy, named by scholars",0.2088,5.004
-59,"copy, inferred",0.1827,5.505
-374,"copy, inferred",0.07936,4.605
-307,join,0.1889,4.745
-174,"copy, inferred",0.2168,4.06
-209,"copy, inferred",0.05258,3.434
-152,"copy, inferred",0.3065,2.079
-33,"copy, named by scholars",0.3948,4.564
-386,"join, no text of its own",0,2.944
-342,"copy, inferred",0.7172,5.17
-52,"copy, inferred",0.1741,2.773
-242,join,0,4.585
-23,"copy, inferred",0.1453,3.638
-367,join,0.104,4.06
-325,"copy, named by scholars",0.2627,3.738
-150,"copy, inferred",0.1874,2.639
-108,"copy, named by scholars",0.4889,4.477
-204,"copy, inferred",0.05306,4.605
-314,join,0.04407,4.771
-290,"copy, named by scholars",0.1585,5.969
-45,"copy, inferred",0.1942,3.951
-149,"copy, named by scholars",0.414,3.761
-335,"copy, inferred",0.01696,4.043
-56,join,0,3.091
-250,"copy, named by scholars",0.4774,4.19
-242,join,0.1249,3.091
-371,"join, no text of its own",0.06376,2.197
-359,"join, no text of its own",0,2.197
-390,"copy, named by scholars",0.3114,5.298
-324,"copy, named by scholars",0.3057,4.575
-67,"copy, inferred",0.5601,2.079
-26,join,0.1114,4.174
-124,"copy, inferred",0.1087,3.296
-163,join,0,3.045
-352,join,0,2.944
-52,"join, no text of its own",0.8646,3.761
-331,"join, no text of its own",0,3.526
-401,join,0.03154,2.708
-125,"copy, inferred",0.1053,3.951
-56,join,0,3.091
-125,"copy, inferred",0.09149,3.738
-314,join,0.03981,4.394
-380,join,0,2.639
-147,"join, no text of its own",0,2.565
-56,join,0.01916,4.19
-40,"copy, inferred",0.1737,3.784
-276,"copy, named by scholars",0.1755,4.443
-163,join,0.05965,3.045
-104,"copy, named by scholars",0.6572,2.398
-7,"join, no text of its own",0.9369,5.46
-70,"join, no text of its own",0.8711,3.784
-364,"copy, inferred",0,4.143
-280,join,0.07025,4.357
-56,join,0.05469,3.045
-267,"join, no text of its own",0,2.485
-203,"copy, inferred",0.01006,4.143
-381,join,0.1257,3.332
-291,"copy, named by scholars",0.4208,5.165
-344,join,0.2673,4.92
-360,join,0.1515,5.298
-254,"copy, named by scholars",0.4706,3.434
-295,"copy, inferred",0.2417,3.951
-50,"copy, named by scholars",0.6905,3.258
-70,"join, no text of its own",0.2015,1.946
-230,"copy, inferred",0,3.091
-314,join,0.1325,4.454
-257,"copy, named by scholars",0.6047,3.497
-208,"copy, inferred",0,3.611
-30,join,0,2.996
-56,join,0,3.045
-97,"copy, named by scholars",0.2619,5.778
-215,"copy, inferred",0.697,2.89
-48,"copy, inferred",0,3.497
-253,"copy, named by scholars",0.2997,4.357
-183,"copy, named by scholars",0.3078,4.963
-140,"join, no text of its own",0.8894,3.497
-203,"copy, inferred",0.08961,4.635
-404,"copy, named by scholars",0.3852,4.787
-234,"copy, named by scholars",0.2577,6.349
-349,"copy, named by scholars",0.4382,4.477
-173,join,0.04816,4.331
-23,"join, no text of its own",0.8723,3.638
-318,"copy, inferred",0,3.497
-373,join,0,3.434
-314,join,0.2106,4.605
-14,"copy, inferred",0.05473,3.638
-218,"copy, named by scholars",0.2948,4.644
-260,join,0.2849,4.92
-88,"join, no text of its own",0.2074,2.639
-258,"copy, named by scholars",0.1562,6.303
-128,"copy, named by scholars",0.1804,5.927
-358,"copy, named by scholars",0.1527,5.268
-312,"join, no text of its own",0,3.258
-4,join,0.1234,2.708
-166,join,0.07384,3.807
-351,join,0.04217,3.178
-335,"copy, inferred",0.0282,3.951
-288,"copy, inferred",0.04221,3.434
-70,"join, no text of its own",0.9946,7.873
-225,"join, no text of its own",0,2.303
-160,"copy, named by scholars",0.2102,6.417
-285,"copy, inferred",0,2.639
-59,join,0.3001,5.829
-260,"copy, named by scholars",0.1181,5.953
-178,"copy, named by scholars",0.5321,5.389
-5,"copy, named by scholars",0.6725,3.555
-217,join,0.1592,3.091
-72,"join, no text of its own",0,1.946
-70,"join, no text of its own",0.4168,2.303
-61,"copy, inferred",0.4633,2.565
-10,"join, no text of its own",0.8885,4.477
-178,"copy, named by scholars",0.5683,5.707
-381,join,0.0728,2.944
-268,"copy, inferred",0.1237,4.92
-173,join,0.08908,3.584
-135,"join, no text of its own",0.7085,3.989
-59,"join, no text of its own",0.8426,5.333
-309,"copy, named by scholars",0.8097,3.401
-52,join,0,2.773
-82,"copy, named by scholars",0.5313,3.761
-7,join,0.008611,4.934
-143,"copy, named by scholars",0.1814,5.004
-347,"copy, named by scholars",0.3634,5.056
-163,join,0,3.045
-187,"copy, named by scholars",0.2878,5.063
-222,join,0.3958,5.58
-285,"copy, inferred",0.2412,3.091
-135,"copy, named by scholars",0.1985,4.787
-81,"copy, named by scholars",0.539,3.296
-189,"join, no text of its own",0.7039,4.443
-349,"copy, named by scholars",0.6259,4.984
-213,"join, no text of its own",0,2.565
-123,"copy, inferred",0.03569,3.178
-314,"copy, inferred",0.1016,4.394
-107,"copy, inferred",0.229,3.761
-190,"copy, named by scholars",0.2211,4.812
-56,join,0.02423,3.784
-167,"copy, inferred",0.1174,3.434
-314,"copy, inferred",0.01151,4.92
-43,"copy, named by scholars",0.3914,4.605
+75,join,0.2849,4.92
+145,"join, no text of its own",0.1492,3.332
+351,join,0.1325,4.454
+154,"join, no text of its own",0,2.398
+239,"join, no text of its own",0,2.944
+170,"copy, named by scholars",0.1814,5.004
+294,"copy, named by scholars",0.3552,5.501
+237,"copy, named by scholars",0.4376,4.942
+322,"copy, inferred",0.05708,4.317
+16,"copy, inferred",0.7579,3.784
+245,"join, no text of its own",0,2.565
+165,"copy, named by scholars",0.4611,3.434
+216,"copy, named by scholars",0.2404,5.204
+405,join,0.01761,3.434
+111,"join, no text of its own",0.09334,2.565
+378,"copy, inferred",0.1657,2.89
+213,"copy, named by scholars",0.2758,4.898
+90,"copy, named by scholars",0.172,4.489
+269,"copy, named by scholars",0.1985,4.787
+167,"copy, named by scholars",0.2793,5.598
+18,"join, no text of its own",0.1357,2.639
+275,"copy, inferred",0.322,5.209
+145,"join, no text of its own",0.1698,3.332
+60,"join, no text of its own",0,2.197
+344,"join, no text of its own",0.05768,2.079
+21,"join, no text of its own",0,3.045
+162,"copy, named by scholars",0.117,1.946
+329,"copy, named by scholars",0.2234,4.29
+365,"copy, named by scholars",0.3748,4.454
+382,"join, no text of its own",0.8711,3.784
+165,"copy, named by scholars",0.489,3.434
+160,"copy, named by scholars",0.5145,3.932
+178,"copy, named by scholars",0.3908,5.004
+188,"copy, named by scholars",0.346,3.332
+235,join,0,3.401
+262,join,0.03083,4.205
+378,"copy, inferred",0.08923,4.533
+310,"copy, named by scholars",0.1864,5.991
+401,"copy, named by scholars",0.2146,3.97
+138,"join, no text of its own",0,2.197
+132,join,0.1808,5.081
+376,"copy, inferred",0.08615,4.691
+121,"copy, inferred",0.1114,4.443
+267,join,0.6592,4.143
+189,"join, no text of its own",0,3.434
+279,join,0.1271,4.078
+375,join,0,2.996
+169,"copy, named by scholars",0.2856,3.829
+398,"join, no text of its own",0,2.639
+162,"copy, inferred",0.03167,3.497
+118,join,0.1521,2.708
+8,"copy, named by scholars",0.2146,6.847
+351,join,0.02271,4.533
+3,join,0.1793,4.419
+148,"copy, named by scholars",0.3426,3.807
+49,"copy, named by scholars",0.2688,4.605
+45,"copy, named by scholars",0.1534,5.938
+85,"copy, inferred",0.1942,3.951
+378,"copy, inferred",0.1183,2.89
+151,join,0.09698,3.638
+242,"join, no text of its own",0,1.946
+23,"copy, inferred",0,3.497
+88,join,0.05022,5.182
+317,"copy, named by scholars",0.1442,6.526
+5,join,0.2307,3.434
+84,"copy, named by scholars",0.5357,3.367
+66,join,0,3.714
+172,"copy, inferred",0.188,2.079
+301,"copy, named by scholars",0.4289,3.367
+146,join,0,3.584
+190,join,0,2.833
+190,join,0.02818,3.584
+174,"join, no text of its own",0,2.079
+231,"copy, named by scholars",0.5488,4.691
+276,"copy, inferred",0,4.143
+228,join,0,3.714
+70,"copy, inferred",0.4633,2.565
+217,"copy, named by scholars",0.4128,3.829
+259,join,0.09157,2.833
+190,join,0.05364,2.833
+92,"join, no text of its own",0.394,2.996
+119,join,0,2.833
+210,"join, no text of its own",0.4293,2.303
+23,"join, no text of its own",0.7202,3.497
+363,"copy, named by scholars",0.5761,3.466
+233,"copy, named by scholars",0.8946,6.435
+311,join,0.07989,3.932
+44,"copy, named by scholars",0.1759,4.443
+135,"copy, inferred",0.2174,3.807
+146,join,0,3.584
+324,"copy, named by scholars",0.5313,3.761
+296,join,0,4.111
+36,"copy, inferred",0,3.258
+382,"copy, inferred",0,2.303
+73,join,0.1944,4.554
+330,"copy, inferred",0.1237,4.92
+124,"copy, named by scholars",0.4706,2.89
+119,join,0,2.833
+302,"copy, named by scholars",0.1842,3.932
+200,"copy, named by scholars",0.5829,3.135
+24,"copy, named by scholars",0.6047,3.497
+368,"copy, inferred",0.01722,4.025
+296,join,0.1683,3.784
+96,"copy, named by scholars",0.2771,4.369
+316,"copy, named by scholars",0.4248,4.691
+405,join,0.1249,3.664
+91,"copy, named by scholars",0.1549,4.779
+60,"copy, inferred",0.2741,2.197
+385,"copy, named by scholars",0.2044,4.094
+182,"copy, named by scholars",0.3311,5.864
+102,join,0.02961,2.89
+136,"copy, inferred",0.3471,5.1
+321,"copy, named by scholars",0.498,3.989
+70,"join, no text of its own",0.09174,3.045
+222,"copy, named by scholars",0.2073,5.182
+251,"join, no text of its own",0,2.944
+350,"copy, named by scholars",0.2102,6.417
+387,"copy, inferred",0.0124,4.22
+155,"join, no text of its own",0,2.773
+232,"copy, named by scholars",0.3936,4.205
+56,"copy, inferred",0.04749,4.942
+78,"copy, inferred",0,3.497
+35,"join, no text of its own",0,1.792
+325,"copy, named by scholars",0.6195,3.689
+308,join,0.02185,3.178
+327,join,0,3.434
+240,"copy, named by scholars",0.3825,5.591
+378,"copy, inferred",0,2.89
+403,join,0.04238,4.078
+207,"copy, inferred",0,3.951
+234,"copy, inferred",0.1827,5.505
+405,join,0.09834,3.258
+114,"copy, named by scholars",0.4681,6.082
+1,"copy, named by scholars",0.4409,4.094
+211,join,0,3.367
+382,"join, no text of its own",0,1.946
+351,"copy, inferred",0.09397,4.533
+38,"copy, named by scholars",0.2447,3.367
+383,"copy, inferred",0.05259,3.434
+60,join,0,2.773
+382,"join, no text of its own",0.4168,2.303
+336,join,0.1179,5.561
+230,join,0.01238,3.714
+257,"copy, inferred",0.1078,3.091
+226,"copy, named by scholars",0.2211,4.812
+300,"copy, named by scholars",0.6957,2.565
+362,"copy, named by scholars",0.3947,4.564
+395,"copy, inferred",0.05126,3.638
+252,"copy, named by scholars",0.539,3.296
+125,"copy, inferred",0.1395,2.197
+406,"join, no text of its own",0.887,4.19
+354,"copy, inferred",0.2135,5.17
+134,"copy, inferred",0.1174,3.434
+289,"copy, inferred",0.04432,3.784
+153,"copy, inferred",0.1904,5.252
+349,"copy, inferred",0.1087,3.296
+315,join,0.01343,4.466
+175,"copy, inferred",0.2417,3.951
+371,join,0.5464,2.485
+234,"copy, named by scholars",0.3851,4.477
+359,join,0.02516,3.761
+382,"copy, inferred",0.06118,1.946
+209,"join, no text of its own",0.2074,2.639
+351,"copy, inferred",0.2554,4.92
+83,"copy, named by scholars",0.3144,3.807
+351,join,0.232,4.771
+6,"copy, named by scholars",0.1793,6.016
+254,"copy, named by scholars",0.3881,5.858
+136,"copy, inferred",0.0612,4.06
+403,join,0.0287,2.996
+405,join,0,3.045
+14,"copy, inferred",0.1251,4.605
+192,"copy, named by scholars",0.2581,5.247
+140,"copy, named by scholars",0.7114,2.708
+369,"copy, inferred",0.01722,4.025
+136,join,0.4038,4.06
+292,join,0,2.944
+112,"copy, inferred",0.04221,3.434
+289,"join, no text of its own",0.3302,3.219
+48,join,0,4.369
+378,"copy, inferred",0.05628,4.812
+62,"join, no text of its own",0.7371,3.296
+47,"copy, named by scholars",0.5707,3.738
+136,join,0.2033,6.084
+407,"copy, named by scholars",0.3852,4.787
+127,"copy, named by scholars",0.1395,6.663
+305,"copy, inferred",0,3.434
+378,"copy, inferred",0.0635,4.605
+142,"copy, named by scholars",0.1527,5.268
+157,"join, no text of its own",0,2.197
+276,"join, no text of its own",0.6938,4.143
+296,join,0.03139,3.784
+104,"copy, inferred",0.2766,4.82
+314,join,0,3.584
+159,"join, no text of its own",0,3.258
+219,"copy, inferred",0.5601,2.079
+225,"copy, inferred",0.06127,4.533
+339,"copy, named by scholars",0.4347,4.407
+277,"copy, named by scholars",0.2543,6.096
+61,join,0.1515,5.298
+296,join,0.01916,4.19
+17,"copy, named by scholars",0.4118,3.871
+149,"copy, inferred",0.4486,4.143
+236,"copy, named by scholars",0.6982,4.344
+125,"copy, inferred",0,2.197
+351,join,0.03981,4.394
+39,"copy, named by scholars",0.2088,5.004
+163,"copy, named by scholars",0.4774,4.19
+146,join,0.0615,3.989
+147,"copy, inferred",0.05305,4.605
+125,"copy, inferred",0,2.197
+31,"copy, inferred",0.1453,3.638
+378,"copy, inferred",0,2.89
+251,join,0.04708,3.638
+331,"copy, named by scholars",0.1804,5.927
+156,"copy, named by scholars",0.4195,3.555
+256,"copy, named by scholars",0.2264,4.762
+55,join,0.1319,3.761
+246,"copy, inferred",0,4.369
+60,join,0.2405,2.773
+351,join,0.0499,4.605
+65,join,0.08956,3.332
+4,"copy, named by scholars",0.1054,5.187
+259,join,0.1195,3.178
+234,"join, no text of its own",0.8426,5.333
+262,"join, no text of its own",0.8885,4.477
+60,join,0.08378,3.761
+378,"join, no text of its own",0.08323,2.89
+275,"join, no text of its own",0.9361,5.1
+351,join,0.1209,4.812
+380,join,0.06568,4.344
+394,"copy, inferred",0.02498,5.182
+351,"copy, inferred",0.08936,4.394
+60,"join, no text of its own",0.8646,3.761
+87,"copy, inferred",0.3809,3.526
+22,"copy, named by scholars",0.4974,3.611
+202,join,0.1906,4.143
+56,"copy, inferred",0,2.197
+137,"join, no text of its own",0.2409,2.303
+375,join,0,2.996
+117,"join, no text of its own",0.7986,3.135
+230,"join, no text of its own",0.1284,2.944
+287,"copy, named by scholars",0.3497,4.883
+170,"copy, named by scholars",0.3367,5.063
+174,"join, no text of its own",0,2.079
+57,"copy, inferred",0,3.829
+41,"copy, inferred",0.05567,3.497
+234,join,0.1317,5.829
+201,"copy, inferred",0.1073,3.951
+234,join,0.3009,5.829
+133,join,0.1827,3.135
+41,"copy, inferred",0.06071,4.159
+296,join,0.02424,3.784
+13,"copy, named by scholars",0.4237,4.205
+64,"join, no text of its own",0,2.944
+7,"join, no text of its own",0.1779,2.485
+80,"copy, inferred",0.1427,2.833
+281,"copy, named by scholars",0.6356,3.466
+16,"join, no text of its own",0.7177,3.784
+334,"copy, named by scholars",0.05765,3.135
+136,join,0.414,6.084
+304,join,0,2.996
+238,"join, no text of its own",0.7649,3.091
+319,"join, no text of its own",0.8606,4.127
+136,join,0.3412,6.365
+351,join,0.0491,4.394
+243,join,0.2587,3.296
+296,join,0,3.091
+296,join,0,3.045
+87,"join, no text of its own",0,3.526
+75,"copy, inferred",0.2059,4.812
+88,join,0.1037,5.182
+313,join,0,4.369
+289,"copy, inferred",0.5259,3.219
+355,join,0,2.708
+60,"copy, inferred",0,2.197
+119,join,0,3.258
+405,join,0,3.258
+157,"join, no text of its own",0,3.091
+259,join,0,2.833
+98,"copy, named by scholars",0.5536,3.135
+381,"copy, named by scholars",0.6905,3.258
+260,"copy, named by scholars",0.4711,3.434
+377,join,0,3.584
+258,"copy, named by scholars",0.2627,3.738
+351,join,0.125,4.394
+196,join,0,3.332
+14,"copy, inferred",0.1149,4.605
+296,join,0.08846,3.045
+212,"copy, inferred",0.3645,4.06
+379,"copy, named by scholars",0.1663,5.62
+150,join,0.01289,3.807
+56,"copy, inferred",0,2.773
+372,"copy, inferred",0.05473,3.638
+5,"copy, named by scholars",0.3249,4.812
+94,"copy, inferred",0,4.143
+351,"copy, inferred",0.06559,4.454
+146,join,0.04675,3.989
+58,"join, no text of its own",0,3.258
+405,join,0.01897,3.045
+405,join,0,3.296
+94,"copy, inferred",0.2575,4.431
+171,join,0.02252,3.401
+179,"copy, named by scholars",0.3983,4.159
+125,"join, no text of its own",0.1395,2.197
+210,"join, no text of its own",0,2.303
+269,"join, no text of its own",0.7085,3.989
+308,"copy, inferred",0.02185,3.178
+360,"copy, inferred",0.07879,4.477
+323,"copy, inferred",0,3.638
+268,join,0.08539,4.868
+351,"copy, inferred",0.008892,4.394
+225,"copy, inferred",0.02894,4.771
+227,"copy, named by scholars",0.2686,5.081
+351,join,0.02874,4.454
+328,"join, no text of its own",0.8393,4.934
+369,join,0.05643,4.025
+190,join,0.2004,4.22
+109,join,0.07091,3.497
+136,"copy, inferred",0.01516,5.1
+284,"copy, inferred",0.1053,3.951
+161,"copy, inferred",0.1078,3.091
+123,join,0.0298,5.273
+290,join,0.189,4.745
+60,"join, no text of its own",0.1514,2.197
+304,join,0,2.996
+88,"copy, inferred",0.09538,6.275
+5,"copy, named by scholars",0.5278,4.304
+340,"copy, named by scholars",0.7404,3.555
+382,join,0.4316,3.784
+277,"copy, named by scholars",0.252,5.964
+70,"copy, inferred",0.07019,3.689
+351,join,0.02104,4.454
+351,join,0.02084,4.533
+345,"join, no text of its own",0.3192,2.89
+254,"copy, named by scholars",0.2107,6.972
+177,"copy, named by scholars",0.2996,4.357
+130,"copy, inferred",0.1616,4.443
+28,join,0.04856,3.497
+119,join,0,2.639
+400,join,0.03154,2.708
+75,"copy, inferred",0.1561,4.771
+81,join,0.0278,3.611
+388,"copy, named by scholars",0.334,4.111
+190,join,0.0851,2.833
+403,"join, no text of its own",0.0638,2.197
+171,"copy, inferred",0,4.007
+257,"copy, inferred",0.1874,2.639
+31,"join, no text of its own",0.8374,3.638
+15,"copy, named by scholars",0.2371,3.912
+54,join,0,2.89
+276,"copy, inferred",0.05419,4.143
+391,"copy, inferred",0.02945,3.871
+75,"copy, named by scholars",0.1181,5.953
+208,"join, no text of its own",0.09192,2.303
+375,join,0.09694,3.912
+141,"copy, named by scholars",0.2305,5.056
+218,join,0,3.584
+162,"join, no text of its own",0.8428,4.159
+223,"join, no text of its own",0.7644,3.638
+40,join,0.1034,3.466
+172,"join, no text of its own",0.188,2.079
+353,"copy, named by scholars",0.6553,3.871
+5,"copy, named by scholars",0.6638,4.691
+42,"copy, named by scholars",0.6527,4.585
+382,"copy, inferred",0.3806,3.784
+283,join,0.06715,3.526
+369,"copy, inferred",0.0282,3.951
+60,join,0.4355,4.977
+373,"join, no text of its own",0,2.398
+210,join,0.3984,3.497
+351,join,0.04782,4.533
+116,"copy, inferred",0.5601,2.079
+109,"copy, inferred",0,3.497
+292,join,0.07281,2.944
+68,"copy, inferred",0.7577,3.871
+193,"copy, named by scholars",0.3078,4.963
+307,join,0.2476,3.638
+238,"join, no text of its own",0,2.833
+109,"copy, inferred",0.01767,3.784
+215,join,0.211,3.135
+168,join,0,2.996
+351,join,0.05981,5.136
+229,join,0,3.714
+199,"join, no text of its own",0.7319,3.178
+235,"copy, named by scholars",0.1556,5.649
+9,"copy, named by scholars",0.6986,2.485
+351,join,0.01021,4.812
+60,join,0.0623,2.773
+161,"copy, inferred",0.1874,2.639
+382,"join, no text of its own",0.2015,1.946
+304,join,0.1039,4.06
+93,"copy, named by scholars",0.4283,4.5
+43,"copy, inferred",0.2694,4.836
+238,join,0,3.091
+146,join,0,3.584
+341,"copy, inferred",0.7171,5.17
+283,join,0,3.178
+202,join,0.2127,4.143
+37,"copy, named by scholars",0.1624,4.796
+117,"copy, inferred",0,2.485
+100,join,0.1874,2.639
+107,"join, no text of its own",0,2.565
+119,join,0.1169,3.091
+403,"join, no text of its own",0,2.197
+345,"copy, inferred",0.282,2.89
+103,join,0.1827,4.5
+296,join,0.05469,3.045
+299,"copy, named by scholars",0.5233,4.682
+351,"copy, inferred",0.01151,4.92
+405,join,0.05965,3.045
+30,"copy, named by scholars",0.3372,4.762
+210,"join, no text of its own",0.3351,2.398
+174,join,0.05205,2.833
+348,"copy, named by scholars",0.2587,6.347
+343,"copy, named by scholars",0.158,6.186
+298,"copy, inferred",0.04359,3.638
+222,"copy, named by scholars",0.2858,4.718
+300,"copy, named by scholars",0.5843,4.382
+50,join,0.1592,3.091
+165,"copy, named by scholars",0.1432,2.565
+126,join,0.1014,3.401
+351,"copy, inferred",0.2316,4.771
+63,join,0.02532,4.127
+71,"copy, named by scholars",0.2617,4.86
+351,join,0.06235,4.454
+334,"copy, named by scholars",0.5838,3.135
+335,"copy, named by scholars",0.6842,3.332
+20,join,0.2673,4.92
+356,join,0,3.829
+225,"copy, inferred",0.01168,5.03
+119,join,0.05619,2.639
+351,join,0.02084,4.454
+292,join,0.2551,2.944
+354,join,0.08682,4.554
+351,join,0.04407,4.771
+346,"copy, named by scholars",0.09351,4.127
+109,join,0.0391,3.784
+32,"copy, named by scholars",0.4683,4.82
+26,"copy, named by scholars",0.2139,4.543
+367,"join, no text of its own",0,2.833
+81,"copy, inferred",0,3.611
+66,"copy, inferred",0.4028,3.714
+405,join,0.02263,3.258
+175,"copy, inferred",0.1372,4.025
+271,"copy, inferred",0.2695,4.575
+351,join,0.1014,4.533
+403,"join, no text of its own",0.0638,2.197
+297,join,0.2106,4.779
+351,join,0.08571,4.394
+378,"copy, inferred",0.1479,4.771
+351,"copy, inferred",0.009785,4.812
+241,"join, no text of its own",0,2.773
+136,"join, no text of its own",0.5642,4.06
+242,"join, no text of its own",0,1.946
+402,join,0.1096,3.332
+181,"copy, named by scholars",0.6036,6.178
+351,join,0.01156,4.394
+378,"copy, inferred",0.0321,2.89
+352,"copy, named by scholars",0.5339,3.829
+355,join,0,2.708
+75,"copy, inferred",0.04408,5.136
+109,"copy, inferred",0,3.219
+211,"join, no text of its own",0.5896,3.434
+113,"copy, named by scholars",0.8831,6.495
+205,join,0.1673,3.401
+16,"copy, inferred",0.1737,3.784
+338,"copy, inferred",0,4.344
 247,"join, no text of its own",0.9254,4.234
-68,join,0.1862,3.611
-154,"copy, named by scholars",0.4376,4.942
-123,"copy, inferred",0,2.833
-192,join,0.03527,3.466
-294,"copy, named by scholars",0.3526,4.875
-267,"copy, inferred",0.1988,2.485
-270,"copy, inferred",0,3.401
-314,"copy, inferred",0.2554,4.92
-118,join,0.211,3.135
-318,join,0.02025,3.219
-265,join,0.3689,3.296
-389,join,0.06069,2.833
-174,"copy, inferred",0.06116,4.06
-229,"copy, named by scholars",0.4705,2.89
-59,join,0.1308,5.829
-391,"copy, named by scholars",0.6195,3.689
-188,"copy, inferred",0.1874,2.639
-251,"join, no text of its own",0,2.833
-61,"join, no text of its own",0,2.565
-57,"copy, inferred",0.05212,4.127
-146,"copy, named by scholars",0.3127,4.369
-249,"copy, named by scholars",0.6652,4.043
-330,join,0.09021,3.951
-203,"copy, inferred",0,4.143
-65,"copy, named by scholars",0.3748,4.454
-158,"copy, inferred",0.2765,4.82
-61,"copy, inferred",0.04135,3.045
-174,join,0.04237,4.89
-330,"copy, inferred",0.08598,3.951
-301,"join, no text of its own",0.09192,2.303
-342,"copy, named by scholars",0.3771,4.094
-232,"copy, named by scholars",0.44,3.784
-127,"copy, named by scholars",0.1835,5.308
-215,join,0.1103,2.89
-260,"copy, inferred",0.1577,4.454
-58,"copy, named by scholars",0.1337,4.477
-95,join,0.01343,4.466
-228,"copy, inferred",0.01696,4.043
-132,join,0.07289,4.585
-398,join,0.01289,3.807
-281,"join, no text of its own",0,2.398
-140,"join, no text of its own",0.5457,1.946
-336,"copy, named by scholars",0.2686,5.081
-173,join,0,3.584
-262,"copy, named by scholars",0.1663,5.62
-273,join,0.1243,4.043
-70,"copy, inferred",0,2.303
-152,"join, no text of its own",0.188,2.079
-10,"copy, inferred",0,4.205
-181,join,0,2.708
-109,"copy, inferred",0.02945,3.871
-226,"copy, inferred",0.09538,6.275
-367,join,0,2.996
-86,"copy, inferred",0,3.829
-375,"copy, named by scholars",0.5557,3.045
-69,join,0.07433,4.89
-212,join,0.1521,2.708
-12,join,0.1159,4.111
-143,"copy, named by scholars",0.3367,5.063
-123,join,0.09159,2.833
-123,join,0,3.178
-274,"copy, inferred",0.0308,4.454
-52,"join, no text of its own",0.06052,2.197
-63,"copy, named by scholars",0.3553,5.501
-230,"copy, inferred",0,2.639
-271,join,0.2753,4.533
-116,"copy, named by scholars",0.1535,5.938
-52,"join, no text of its own",0,2.197
-163,join,0.01896,3.045
-357,"copy, named by scholars",0.3974,3.367
-380,"join, no text of its own",0,2.079
-52,"copy, inferred",0,2.773
-191,"copy, named by scholars",0.889,4.357
-245,"copy, named by scholars",0.3243,5.063
-226,"copy, inferred",0.1164,5.565
-129,"copy, named by scholars",0.5278,4.304
-316,"copy, named by scholars",0.3938,6.178
-188,"copy, inferred",0.1078,3.091
-59,join,0.225,5.333
-327,join,0,4.369
-341,join,0,2.996
-142,"copy, inferred",0.07878,4.477
-201,join,0.08472,5.22
-117,join,0.02979,5.273
-54,join,0.1874,2.639
-194,join,0.1808,5.081
-273,join,0.01239,3.714
-345,"copy, named by scholars",0.2581,5.247
-70,"copy, inferred",0.06117,1.946
-106,"copy, inferred",0,3.638
-274,"copy, inferred",0.06127,4.533
-377,join,0.2476,3.638
-202,"join, no text of its own",0,3.045
-192,"join, no text of its own",0.1492,3.332
-356,"join, no text of its own",0,2.944
-313,join,0.06153,3.989
-19,join,0.09691,3.638
-24,"copy, named by scholars",0.1395,6.663
-314,join,0.05983,5.136
-313,join,0,3.638
-44,"copy, named by scholars",0.4611,3.434
-175,"join, no text of its own",0,3.135
-351,join,0.06716,3.526
-25,"copy, inferred",0.25,4.644
-203,"copy, inferred",0.05415,4.143
-155,"copy, named by scholars",0.6527,4.585
-70,"copy, inferred",0,2.303
-267,"join, no text of its own",0.1988,2.485
-129,join,0.2307,3.434
-278,join,0.03625,4.605
-372,"join, no text of its own",0,2.773
-403,"copy, named by scholars",0.2447,3.367
-242,"join, no text of its own",0.7649,3.091
-120,"join, no text of its own",0.08326,2.89
-61,join,0.06786,3.689
-220,"copy, named by scholars",0.2834,3.784
-162,join,0.2166,4.771
-201,"copy, inferred",0.08614,4.691
-120,"copy, inferred",0,2.89
-388,join,0.02186,3.178
-202,"join, no text of its own",0.05985,3.045
-22,join,0,2.833
-379,"copy, named by scholars",0.172,4.489
-371,join,0,2.996
-374,join,0.2458,4.605
-314,"copy, inferred",0.008891,4.394
-225,"join, no text of its own",0.4293,2.303
-174,join,0.4039,4.06
-51,join,0.0296,2.89
-174,"copy, inferred",0.01516,5.094
-70,"join, no text of its own",0,2.303
-120,"copy, inferred",0.05628,4.812
-340,"copy, inferred",0.6247,4.369
-260,"copy, inferred",0.1561,4.771
-233,"copy, named by scholars",0.6986,2.485
-112,"copy, inferred",0.02534,4.779
-163,join,0,3.296
-121,join,0.02683,4.419
-341,join,0,2.996
-328,join,0.06567,4.344
-13,join,0,3.367
-98,"copy, named by scholars",0.5298,4.477
-314,join,0.0491,4.394
-244,join,0.03697,3.932
-314,"copy, inferred",0.09398,4.533
-314,join,0.03874,4.533
-331,"copy, inferred",0.3809,3.526
-70,"join, no text of its own",0,1.946
-75,join,0,4.369
-383,"copy, named by scholars",0.4118,3.871
-243,"copy, inferred",0.2405,2.996
-139,"copy, named by scholars",0.1841,3.932
-354,"copy, named by scholars",0.346,3.332
-300,"copy, inferred",0.322,5.209
-315,join,0.02532,4.127
-170,join,0,3.714
-159,"copy, named by scholars",0.3372,4.762
-174,"copy, inferred",0.3503,5.094
-311,"copy, named by scholars",0.3881,5.858
-199,"copy, named by scholars",0.5521,3.97
-318,"copy, inferred",0.01766,3.784
-16,join,0.04856,3.497
-318,join,0.0208,3.219
-123,"copy, inferred",0.03852,3.689
-232,"copy, named by scholars",0.1793,6.016
-91,"copy, named by scholars",0.5829,3.135
-15,"join, no text of its own",0,2.833
-78,"copy, named by scholars",0.2659,3.912
-148,"copy, named by scholars",0.6356,3.466
-261,"copy, named by scholars",0.6255,5.472
-73,"join, no text of its own",0.2611,2.565
-314,join,0.04782,4.533
-76,"copy, named by scholars",0.2856,3.829
-22,join,0.2563,3.584
-66,"copy, inferred",0.05126,3.638
-334,"copy, named by scholars",0.4248,4.691
-314,join,0.1014,4.533
-393,"copy, named by scholars",0.2077,4.043
-55,"copy, named by scholars",0.1584,6.184
-405,"copy, named by scholars",0.2304,5.056
-191,"copy, named by scholars",0.5843,4.382
-210,"join, no text of its own",0,2.398
-174,join,0.2193,4.06
-359,"join, no text of its own",0,3.091
-381,join,0.2552,2.944
-350,"join, no text of its own",0,2.773
-54,"join, no text of its own",0.5909,2.639
-205,"copy, named by scholars",0.6982,4.344
-6,"copy, named by scholars",0.3781,4.605
-72,"join, no text of its own",0,2.485
-53,join,0,3.367
-381,join,0,2.944
-184,join,0,3.045
-204,"copy, named by scholars",0.4344,5.17
-302,"copy, named by scholars",0.4255,3.584
-363,"copy, named by scholars",0.4929,3.714
-38,"join, no text of its own",0.3302,3.219
-36,join,0.03225,2.89
-102,join,0,2.708
-140,"join, no text of its own",0.8428,4.159
-177,"join, no text of its own",0.1581,2.485
-2,"join, no text of its own",0,2.639
-87,join,0.02208,3.638
-219,"join, no text of its own",0.05768,2.079
-225,"join, no text of its own",0,2.303
-273,"join, no text of its own",0.04684,2.944
-227,"copy, named by scholars",0.3886,5.004
-317,"copy, named by scholars",0.2543,6.096
-314,join,0.02271,4.533
-361,"copy, named by scholars",0.4235,4.205
-201,"copy, inferred",0.03427,4.431
-364,join,0.008881,4.635
-370,join,0.1827,3.135
-228,"copy, inferred",0.0513,3.951
-314,join,0.06236,4.454
-83,"join, no text of its own",0,2.079
-385,"join, no text of its own",0.7371,3.296
-146,"join, no text of its own",0.3192,2.89
-176,"copy, named by scholars",0.3918,4.317
-182,"copy, named by scholars",0.3715,5.537
-137,"copy, inferred",0,1.946
-273,join,0,3.714
-314,join,0.01021,4.812
-287,join,0.2856,4.159
-93,join,0.2448,3.401
-255,"copy, named by scholars",0.07449,4.543
-298,"copy, inferred",0.2873,2.485
-56,join,0.1681,3.784
-100,join,0,3.714
-174,join,0.3412,6.365
-314,join,0.01156,4.394
-300,"copy, inferred",0.2511,6.365
-184,join,0,2.639
-103,"copy, named by scholars",0.4711,3.434
-170,"copy, inferred",0.4028,3.714
-203,"join, no text of its own",0.6938,4.143
-367,join,0,2.996
-405,"copy, named by scholars",0.3213,5.056
-225,"join, no text of its own",0.08585,2.398
-333,"copy, named by scholars",0.3427,3.807
-225,join,0.3982,3.497
-303,"copy, named by scholars",0.7114,2.708
-72,"join, no text of its own",0,1.946
-380,join,0.05205,2.833
-140,"copy, inferred",0.03167,3.497
-362,join,0.1944,4.554
-206,join,0.1034,3.466
-53,join,0,3.367
-48,"join, no text of its own",0.7202,3.497
-120,"copy, inferred",0.1657,2.89
-314,join,0.08571,4.394
-248,join,0,2.944
-235,"copy, named by scholars",0.4961,3.611
-52,join,0.08383,3.761
-101,"copy, named by scholars",0.214,4.543
-371,"join, no text of its own",0,2.197
-318,join,0.07094,3.497
-284,join,0.02252,3.401
-402,"copy, named by scholars",0.429,3.367
-157,"copy, inferred",0,2.197
-163,join,0,3.258
-274,"copy, inferred",0.1502,5.03
-242,join,0,3.091
-196,join,0.08953,3.332
-72,join,0.2014,3.466
-355,"copy, named by scholars",0.4683,4.82
-374,"copy, inferred",0.1251,4.605
-62,"copy, inferred",0,3.497
-237,"join, no text of its own",0,2.944
-343,"copy, named by scholars",0.2146,6.847
-172,"copy, named by scholars",0.1442,6.526
-260,"copy, inferred",0.09764,4.533
-300,"join, no text of its own",0.9355,5.094
-56,join,0.08845,3.045
-313,join,0.04679,3.989
-163,join,0,3.296
-193,"copy, named by scholars",0.491,3.871
-54,"join, no text of its own",0.8216,3.091
-120,"copy, inferred",0.1183,2.89
-189,"copy, inferred",0.2275,2.485
-238,"copy, inferred",0,3.892
-56,join,0,3.091
-384,join,0.168,4.127
-160,"copy, named by scholars",0.3119,6.098
-123,join,0,2.833
-152,"copy, inferred",0.188,2.079
-163,join,0,3.045
-77,"copy, inferred",0.1424,5.22
-164,"copy, named by scholars",0.1556,5.649
-369,"copy, named by scholars",0.6336,3.178
-41,"copy, named by scholars",0.3936,4.205
-182,"copy, named by scholars",0.3826,5.591
-273,"join, no text of its own",0.2085,2.944
-9,"join, no text of its own",0,2.485
-53,"join, no text of its own",0.5896,3.434
-107,"copy, inferred",0,2.197
-219,"copy, inferred",0,2.079
-27,"copy, named by scholars",0.1549,4.779
-267,"copy, inferred",0,2.485
-129,"copy, named by scholars",0.6638,4.691
-123,join,0,2.833
-44,"copy, named by scholars",0.1432,2.565
-157,"copy, inferred",0.1395,2.197
-364,join,0.04448,4.431
-52,"copy, inferred",0.01598,3.761
-37,"copy, inferred",0,2.197
-314,"copy, inferred",0.08936,4.394
+377,join,0.08907,3.584
+399,"copy, named by scholars",0.2529,3.892
+403,join,0,2.996
+408,"join, no text of its own",0.7968,3.296
+292,join,0.1257,3.332
+376,join,0.08474,5.22
+56,"copy, inferred",0.229,3.761
+183,"join, no text of its own",0,1.792
+94,join,0.06141,4.431
+100,"join, no text of its own",0.8216,3.091
+347,"copy, named by scholars",0.2535,4.111
+94,join,0.00888,4.635
+174,"join, no text of its own",0,2.079
+117,"join, no text of its own",0,2.485
+75,"copy, inferred",0.1198,4.605
+318,join,0,3.367
+328,"join, no text of its own",0.9369,5.46
+261,join,0.02209,3.638
+351,join,0.04819,4.771
+204,join,0.2791,4.29
+382,"join, no text of its own",0,2.303
+74,"copy, inferred",0.2082,3.434
+70,"join, no text of its own",0.1441,3.045
+351,join,0.02881,4.605
+351,"copy, named by scholars",0.5507,5.136
+145,join,0.03527,3.466
+245,"join, no text of its own",0,2.485
+278,join,0,2.773
+70,join,0.06786,3.689
+93,"copy, named by scholars",0.6324,4.997
+88,join,0.1886,5.565
+141,"copy, named by scholars",0.3213,5.056
+136,join,0.04237,4.89
+21,"join, no text of its own",0.05985,3.045
+378,"copy, inferred",0.09542,5.557
+162,"join, no text of its own",0.8894,3.497
+128,"copy, named by scholars",0.4707,3.434
+277,"copy, named by scholars",0.3551,6.096
+376,"copy, inferred",0.03364,4.454
+167,"copy, named by scholars",0.2425,4.934
+72,"copy, inferred",0.6247,4.369
+47,"copy, named by scholars",0.2948,4.644
+135,join,0.07387,3.807
+76,"copy, inferred",0,3.892
+211,join,0,3.367
+253,join,0.09033,4.369
+81,"copy, inferred",0.05922,3.611
+109,join,0.02027,3.219
+14,join,0.2458,4.605
+406,"copy, inferred",0.4284,4.19
+272,"copy, named by scholars",0.5175,3.738
+121,"copy, inferred",0.2873,2.485
+190,join,0.2563,3.584
+162,"join, no text of its own",0.5457,1.946
+332,join,0,3.497
+276,"copy, inferred",0.08963,4.635
+371,join,0,2.485
+382,"join, no text of its own",0,1.946
+147,"copy, named by scholars",0.4344,5.17
+144,"copy, named by scholars",0.3344,4.86
+201,join,0.09022,3.951
+190,"copy, inferred",0.2236,2.833
+210,"join, no text of its own",0.08585,2.398
+320,join,0.04066,4.304
+296,join,0,3.091
+371,"copy, inferred",0.2276,2.485
+234,join,0.1551,6.061
+119,join,0,3.045
+377,join,0.04816,4.331
+105,"copy, inferred",0,3.401
+164,"copy, named by scholars",0.8097,3.401
+198,"join, no text of its own",0,2.398
+51,"copy, inferred",0.2412,3.091
+3,"copy, inferred",0.1411,4.419
+158,"copy, named by scholars",0.3782,4.605
+351,join,0.2107,4.605
+296,join,0.008386,4.111
+235,"copy, inferred",0.05407,3.401
+89,"join, no text of its own",0.5173,3.526
+195,"copy, inferred",0,2.197
+88,"copy, inferred",0.1164,5.565
+109,join,0,3.219
+405,join,0,3.045
+288,"copy, named by scholars",0.5557,3.045
+115,"copy, named by scholars",0.1835,5.308
+293,join,0.3165,4.466
+75,"copy, inferred",0.1577,4.454
+82,"join, no text of its own",0,2.833
+364,"copy, named by scholars",0.2409,4.443
+230,join,0,3.714
+174,join,0,2.639
+186,join,0.04993,4.575
+34,"copy, named by scholars",0.4255,3.584
+351,join,0.06451,4.454
+350,"copy, named by scholars",0.3119,6.098
+368,"copy, inferred",0.05128,3.951
+389,join,0.05558,4.127
+342,join,0.05964,3.871
+280,join,0,2.708
+394,"copy, inferred",0.06092,5.209
+122,"copy, named by scholars",0.6255,5.472
+109,join,0,3.497
+378,"copy, inferred",0.0321,2.89
+306,"copy, named by scholars",0.7457,3.497
+242,join,0.2014,3.466
+322,"copy, inferred",0.05071,4.143
+264,"copy, inferred",0,2.079
+197,"copy, named by scholars",0.3918,4.317
+263,"copy, named by scholars",0.1562,6.304
+309,"copy, named by scholars",0.6724,3.555
+303,"copy, named by scholars",0.07451,4.543
+162,"join, no text of its own",0,1.946
+184,"copy, inferred",0.1701,2.89
+59,"copy, named by scholars",0.225,4.511
+187,"copy, inferred",0.3349,3.401
+60,"copy, inferred",0.1688,3.761
+300,"copy, named by scholars",0.889,4.357
+242,"join, no text of its own",0,1.946
+119,join,0,2.639
+69,"copy, named by scholars",0.4208,5.165
+25,"copy, named by scholars",0.2827,4.745
+104,"copy, inferred",0.3601,4.82
+405,join,0.1147,3.258
+273,join,0,3.219
+225,"copy, inferred",0.1502,5.03
+312,join,0.1862,3.611
+386,"join, no text of its own",0,2.773
+351,join,0.01186,4.605
+282,join,0.1103,2.89
+350,"copy, inferred",0.1663,4.605
+259,join,0,3.178
+143,"copy, named by scholars",0.4397,4.431
+181,"copy, named by scholars",0.6652,4.043
+225,"copy, inferred",0.03081,4.454
+295,"copy, named by scholars",0.4929,3.714
+234,join,0.3344,5.333
+14,"copy, inferred",0.07936,4.605
+51,"copy, inferred",0,2.639
+180,"copy, named by scholars",0.5975,3.135
+185,"copy, named by scholars",0,4.963
+396,join,0.2753,4.533
+265,"copy, named by scholars",0.2878,5.063
+240,"copy, named by scholars",0.3726,5.533
+6,"copy, named by scholars",0.44,3.784
+92,"copy, inferred",0.2719,2.996
+173,"copy, named by scholars",0.419,5.323
+382,"join, no text of its own",0.4168,2.303
+203,"join, no text of its own",0.2611,2.565
+259,join,0,2.833
+238,join,0,4.585
+238,"copy, inferred",0.6163,3.091
+75,"copy, inferred",0.09764,4.533
+378,"copy, inferred",0.2491,2.89
+382,"join, no text of its own",0.9946,7.873
+77,"copy, named by scholars",0.4906,4.522
+382,"copy, inferred",0.2015,1.946
+25,"copy, inferred",0.0298,4.605
+67,join,0.03624,4.605
+357,join,0.04191,3.258
+225,"copy, inferred",0.05516,4.605
+243,join,0.189,4.787
+152,"copy, named by scholars",0.176,6.232
+80,"copy, inferred",0.1424,5.22
+19,"copy, named by scholars",0.4223,3.951
+259,join,0.3074,3.689
+245,"join, no text of its own",0,2.485
+371,"join, no text of its own",0.7035,4.443
+275,"copy, inferred",0.2511,6.365
+106,"copy, inferred",0.02845,4.585
+146,join,0,4.174
+155,join,0.03905,2.833
+136,"copy, inferred",0.143,4.89
+33,join,0.1076,3.367
+70,"join, no text of its own",0,2.565
+242,"join, no text of its own",0,2.485
+60,"join, no text of its own",0,2.197
+242,"join, no text of its own",0,2.485
+221,"copy, named by scholars",0.3007,4.691
+243,join,0.3688,3.296
+136,"copy, inferred",0.2168,4.06
+238,join,0.03936,4.585
+361,"copy, named by scholars",0.7239,4.431
+119,join,0.01963,3.045
+404,"copy, named by scholars",0.3938,6.178
+249,"copy, named by scholars",0.6226,4.331
+351,"copy, inferred",0.1016,4.394
+276,"copy, inferred",0.01006,4.143
+370,"copy, named by scholars",0.6336,3.178
+108,"copy, named by scholars",0.4911,3.871
+165,"copy, named by scholars",0.8003,3.434
+131,"copy, named by scholars",0.3913,4.605
+241,"join, no text of its own",0,2.773
+289,"copy, inferred",0,2.303
+133,"join, no text of its own",0,2.708
+166,"copy, named by scholars",0.5321,5.389
+405,join,0,3.296
+136,join,0.2193,4.06
+244,join,0.1567,3.951
+27,"copy, named by scholars",0.5298,4.477
+119,join,0,2.639
+79,"copy, named by scholars",0.2301,4.754
+210,"join, no text of its own",0,2.303
+204,join,0.07024,4.357
+358,"join, no text of its own",0.1581,2.485
+43,join,0.3701,4.836
+10,"copy, inferred",0.6157,3.258
+52,"copy, named by scholars",0.2658,3.912
+174,join,0.08944,2.639
+234,join,0.225,5.333
+224,"copy, named by scholars",0.469,3.738
+238,"copy, inferred",0.5209,2.833
+191,join,0.03697,3.932
+162,"join, no text of its own",0.3054,1.946
+291,join,0.02684,4.419
+255,join,0.07289,4.585
+384,"copy, named by scholars",0.6572,2.398
+329,"copy, named by scholars",0.3433,4.29
+144,"copy, named by scholars",0.2619,5.778
+214,join,0.2856,4.159
+155,"join, no text of its own",0,2.773
+337,join,0.07433,4.89
+176,"copy, named by scholars",0.1585,5.969
+206,join,0.06069,2.833
+382,"join, no text of its own",0.2015,1.946
+162,join,0.03167,3.497
+390,"copy, named by scholars",0.4778,4.5
+144,"copy, named by scholars",0.48,5.858
+266,"join, no text of its own",0.4115,3.497
+23,"copy, inferred",0.03333,3.497
+285,"copy, named by scholars",0.1337,4.477
+274,"copy, named by scholars",0.4139,3.761
+270,join,0.07457,3.178
+100,"join, no text of its own",0.5909,2.639
+250,"copy, named by scholars",0.2851,3.912
+345,"copy, named by scholars",0.3127,4.369
+230,"join, no text of its own",0.04681,2.944
+120,"copy, named by scholars",0.213,5.878
+378,"copy, inferred",0.08323,2.89
+397,"copy, inferred",0,2.639
+172,"copy, inferred",0.3065,2.079
+117,"join, no text of its own",0.1988,2.485
+18,"copy, named by scholars",0.3972,3.367
+296,join,0,3.091
+230,"join, no text of its own",0.2085,2.944
+204,join,0.05365,4.29
+341,"copy, named by scholars",0.767,3.332
+283,join,0.04218,3.178
+60,"copy, inferred",0.5035,2.773
+326,"copy, named by scholars",0.3296,5.043
+11,"copy, named by scholars",0.2077,4.043
+397,"copy, inferred",0,3.091
+296,join,0,3.091
+263,"copy, named by scholars",0.7976,3.664
+220,join,0.3859,3.526
+296,join,0.1027,3.045
+29,"copy, named by scholars",0.3114,5.298
+251,"join, no text of its own",0,2.944
+241,join,0,2.944
+405,join,0,3.045
+110,"join, no text of its own",0,3.135
+133,"join, no text of its own",0.0563,2.708
+405,join,0,3.296
+282,"copy, inferred",0.6969,2.89
+230,join,0.1243,4.043
+393,"join, no text of its own",0,2.565
+366,"copy, named by scholars",0.3057,4.575
+202,"copy, inferred",0.01865,3.829
+292,join,0.1911,3.332
+212,"copy, inferred",0.2405,2.996
+109,join,0.02081,3.219
+194,"copy, named by scholars",0.6686,3.367
+374,"copy, named by scholars",0.4809,5.656
+344,"copy, inferred",0.05768,2.079
+60,"join, no text of its own",0.06052,2.197
+351,join,0.2116,4.394
+382,"copy, inferred",0,2.303
+46,"join, no text of its own",0,2.565
+60,"copy, inferred",0.01598,3.761
+355,join,0,3.871
+289,"copy, inferred",0.5259,3.219
+99,"join, no text of its own",0,2.197
+2,join,0.1159,4.111
+41,"copy, inferred",0,1.946
+248,join,0.03226,2.89
+202,join,0.1316,4.317
+171,join,0.1517,4.007
+284,"copy, inferred",0.09148,3.738
+75,"copy, inferred",0.03773,4.605
+160,"copy, named by scholars",0.4649,4.234
+289,"copy, inferred",0,3.219
+296,join,0.05618,3.045
+129,join,0.2448,3.401
+341,"copy, named by scholars",0.3771,4.094
+344,"copy, inferred",0,2.079
+405,join,0.01761,3.434
+12,join,0,2.944
+119,join,0.176,2.833
+157,"join, no text of its own",0,2.197
+292,join,0.1782,3.497
+238,join,0.1547,5.056
+333,"copy, named by scholars",0.3715,5.056
+94,join,0.04448,4.431
+382,"copy, inferred",0.2015,1.946
+97,join,0.1234,2.708
+262,"copy, inferred",0,4.205
+238,join,0.1249,3.091
+262,"join, no text of its own",0.9042,4.205
+70,"copy, inferred",0.04136,3.045
+139,"copy, named by scholars",0.3243,5.063
+166,"copy, named by scholars",0.5683,5.707
+60,"copy, inferred",0,2.773
+351,join,0.03874,4.533
+117,"copy, inferred",0.1988,2.485
+392,join,0.3958,5.58
+328,join,0.008611,4.934
+95,"copy, named by scholars",0.2833,3.784
+21,join,0.372,3.091
+101,join,0,3.611
+219,"join, no text of its own",0,2.079
+53,"copy, inferred",0,3.434
+86,"copy, named by scholars",0.5521,3.97
+286,"copy, inferred",0.02534,4.779
+351,join,0.1071,4.394

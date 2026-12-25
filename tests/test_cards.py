@@ -96,6 +96,60 @@ class Rules(unittest.TestCase):
         self.assertEqual(why([], "2026-02-01"), ["never"])
 
 
+class LogTables(unittest.TestCase):
+    def test_a_row_speaks_of_its_own_entry(self):
+        text = "Both.\n| T7 | gain | 1 |\n| T13 | gain | 2 |"
+        self.assertEqual(C.own_rows("T7", text), "Both.\n| T7 | gain | 1 |")
+        c = card("T7")
+        m = next(x for x in c["metrics"].values() if x.get("low") is not None)
+        row = f"| T7 | gain | {m['value']:.3f} [0.900; 0.990] |"
+        self.assertTrue(C.wrong_intervals(c, C.own_rows("T7", row), earlier=True))
+        self.assertFalse(C.wrong_intervals(c, C.own_rows("T7", row.replace("T7", "T6")), earlier=True))
+
+
+class MadeWith(unittest.TestCase):
+    now = {"claude-opus": "claude-opus-9"}
+
+    def why(self, c, done=()):
+        return [r[0] for r in C.model_reasons(c, list(done), self.now)]
+
+    def test_an_old_model_asks_for_another_count(self):
+        c = card("T1")
+        for m in c["made_with"]["llm"]:
+            m.update(model="claude-opus-9", effort="high", program_version="1.0")
+        self.assertEqual(self.why(c), [])
+        c["made_with"]["llm"][0]["model"] = "claude-opus-8"
+        self.assertEqual(self.why(c), ["old model"])
+        self.assertEqual(C.verdict(c), "holds")
+        self.assertEqual(self.why(c, [dict(llm=dict(model="claude-opus-9", effort="high", program_version="2"))]), [])
+        c["made_with"]["llm"][0]["effort"] = C.NOT_RECORDED
+        self.assertEqual(self.why(c), ["old model", "no version"])
+        self.assertEqual(self.why(card("T7")), [])
+
+    def test_a_new_entry_records_everything(self):
+        c = card("T1")
+        self.assertEqual(C.made_with_problems("T1", c), [])
+        self.assertTrue(any("effort must be recorded" in x for x in C.made_with_problems("T99", c)))
+        c["made_with"]["llm"] = []
+        self.assertTrue(any("names no language model" in x for x in C.made_with_problems("T1", c)))
+        del c["made_with"]
+        self.assertTrue(C.made_with_problems("T1", c))
+
+    def test_another_model_is_a_new_test(self):
+        c = card("T1")
+        c["made_with"]["llm"][0]["effort"] = "high"
+        same = dict(model="claude-opus-5-6", effort="high", program="Claude Code", program_version="1")
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "mine.csv"
+            head, *rest = (C.CARDS / "T1" / "data.csv").read_text().splitlines()
+            f.write_text("\n".join([head, *rest[:20]]) + "\n")
+            self.assertEqual(verify.check("T1", c, answers=f, llm=same)["result"], "mismatch")
+            self.assertEqual(verify.check("T1", c, answers=f, llm=same | {"effort": "low"})["result"], "other model")
+        done = dict(date="2026-12-31", by="x", result="other model", scope="answers", commit="", data_sha256="", code_sha256="", rule_sha256="", numbers={})
+        self.assertTrue(C.check_problems("2026-12-31-x.json", done, c))
+        self.assertEqual(C.check_problems("2026-12-31-x.json", done | {"llm": same}, c), [])
+
+
 class Recorded(unittest.TestCase):
     def test_plan_before_result(self):
         with tempfile.TemporaryDirectory() as d:

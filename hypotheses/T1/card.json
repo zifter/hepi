@@ -257,11 +257,67 @@
   "memory_gb": 2,
   "tokens": "55 calls of a large model for the main test || 55 вызовов большой модели на главный опыт"
  },
+ "made_with": {
+  "programs": {
+   "Python": "not recorded",
+   "numpy": "not recorded"
+  },
+  "programs_from": "not recorded",
+  "data": [
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   }
+  ],
+  "seed": "in the code",
+  "hardware": null,
+  "llm": [
+   {
+    "role": "judge",
+    "used": "yes",
+    "model": "claude-opus-5-6",
+    "asked_as": "opus",
+    "effort": "not recorded",
+    "program": "Claude Code",
+    "program_version": "not recorded",
+    "prompt": "src/agent.py",
+    "prompt_sha256": "9a6f87ddc75a83ab",
+    "tools": "none",
+    "calls": 110,
+    "date": "2026-12-22",
+    "fallback": "no",
+    "note": {
+     "en": "55 calls for the main test and 55 for the control without restored signs. The answers that were kept name this model and no other.",
+     "ru": "55 вызовов на главный опыт и 55 на контроль без восстановленных знаков. В сохранённых ответах названа эта модель и никакая другая."
+    }
+   },
+   {
+    "role": "judge",
+    "used": "yes",
+    "model": "not recorded",
+    "asked_as": "opus",
+    "effort": "not recorded",
+    "program": "Claude Code",
+    "program_version": "not recorded",
+    "prompt": "src/stress.py",
+    "prompt_sha256": "not recorded",
+    "tools": "none",
+    "calls": 55,
+    "date": "2026-12-22",
+    "fallback": "not recorded",
+    "note": {
+     "en": "The control from memory. The name \"opus\" was asked for; which version answered was not kept.",
+     "ru": "Контроль на память. Запрошено имя «opus»; какая версия ответила, не сохранено."
+    }
+   }
+  ]
+ },
  "full": {
   "steps": [],
   "note": {
-   "en": "The simple model runs from the open data (rerank_simple.py). The agent has to be asked again: agent.py test 55 opus, which costs tokens and never gives exactly the same answers.",
-   "ru": "Простая модель считается из открытых данных (rerank_simple.py). Агента надо спрашивать заново: agent.py test 55 opus. Это стоит токенов, и ответы не совпадут дословно."
+   "en": "The simple model runs from the open data (rerank_simple.py). The agent has to be asked again: agent.py test 55 MODEL EFFORT, which costs tokens and never gives exactly the same answers.",
+   "ru": "Простая модель считается из открытых данных (rerank_simple.py). Агента надо спрашивать заново: agent.py test 55 MODEL EFFORT. Это стоит токенов, и ответы не совпадут дословно."
   }
  },
  "code": [

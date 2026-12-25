@@ -1,0 +1,86 @@
+{
+ "date": "2026-12-25",
+ "by": "zifter",
+ "result": "match",
+ "scope": "table",
+ "verdict": "holds",
+ "numbers": {
+  "gain_copies": [
+   0.07,
+   0.065,
+   0.075
+  ],
+  "gain_closest": [
+   0.104,
+   0.099,
+   0.109
+  ],
+  "sure_right": [
+   0.959,
+   0.951,
+   0.967
+  ],
+  "sure_gain": [
+   0.038,
+   0.035,
+   0.042
+  ],
+  "calibration": [
+   0.008,
+   null,
+   null
+  ],
+  "program": [
+   0.325,
+   0.318,
+   0.333
+  ],
+  "no_copies": [
+   0.255,
+   0.249,
+   0.262
+  ],
+  "closest": [
+   0.222,
+   0.215,
+   0.229
+  ],
+  "common": [
+   0.065,
+   0.062,
+   0.069
+  ],
+  "sure_share": [
+   0.112,
+   0.107,
+   0.117
+  ],
+  "one_copy": [
+   0.93,
+   0.887,
+   0.971
+  ],
+  "strict": [
+   0.322,
+   0.314,
+   0.33
+  ]
+ },
+ "commit": "3bbba6e6709dd39698f10618b73579b00d5c9b5f",
+ "data_md5": {
+  "G1/data.csv": "6b8ca40c3c948f762e51eecb91e57856",
+  "G1/answers.csv": "1b88cfd670374a70693f0b3d1f95dc0d",
+  "G1/sure.csv": "aacc72a78897085ef9f4648d8ef3be7a",
+  "G1/bins.csv": "a47885cf351b35b4a11e1ebf7d63fc65"
+ },
+ "data_sha256": "6157416cd64738d3",
+ "code_sha256": "8b4fa9104a877b4f",
+ "at": "11:28:39",
+ "rule_sha256": "2cc777c5322432fa51ac0d3569c88b1788a84715a8fd442fb70bd96444008280",
+ "same_code": true,
+ "new_data": false,
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "seconds": 4.8,
+ "note": "The table comes from a full run with the corrected parser on the same day, made before this commit."
+}

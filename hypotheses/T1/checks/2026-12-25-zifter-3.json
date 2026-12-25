@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-25",
+ "by": "zifter",
+ "result": "match",
+ "scope": "table",
+ "verdict": "holds",
+ "numbers": {
+  "agent_first": [
+   0.6,
+   0.473,
+   0.727
+  ],
+  "simple_first": [
+   0.291,
+   0.182,
+   0.418
+  ],
+  "search_first": [
+   0.2,
+   0.091,
+   0.309
+  ],
+  "gain_first": [
+   0.309,
+   0.145,
+   0.455
+  ],
+  "agent_top10": [
+   0.964,
+   0.909,
+   1.0
+  ],
+  "clean_gain": [
+   0.327,
+   0.164,
+   0.473
+  ],
+  "from_memory": [
+   0.018,
+   0.0,
+   0.055
+  ]
+ },
+ "commit": "e2247c835eeaed0b0481c90c18d53bb6d319f23d",
+ "data_md5": {
+  "T1/data.csv": "ef8a68dbc8d372e2c55785130336c371"
+ },
+ "data_sha256": "be85cfbc178e4a39",
+ "code_sha256": "a184d5c8cb6ff66d",
+ "at": "11:32:04",
+ "rule_sha256": "379f94b47fd2048209c5599a1c49750045848723887076afe65cf866f0d163f8",
+ "same_code": true,
+ "new_data": false,
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "programs": {
+  "Python": "3.13.18",
+  "numpy": "2.5.5"
+ },
+ "seconds": 0.0,
+ "note": "The scripts now save effort, program version and prompt checksum; the table and the question to the model did not change."
+}

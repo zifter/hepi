@@ -158,6 +158,50 @@
   "download_gb": 2.3,
   "memory_gb": 1
  },
+ "made_with": {
+  "programs": {
+   "Python": "3.13",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0"
+  },
+  "programs_from": "working copy",
+  "data": [
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   },
+   {
+    "name": "Newer signs and joins from the eBL site",
+    "version": "not recorded",
+    "md5": "not recorded"
+   }
+  ],
+  "seed": "not recorded",
+  "hardware": null,
+  "llm": [
+   {
+    "role": "reads texts",
+    "used": "not recorded",
+    "model": "not recorded",
+    "asked_as": "not recorded",
+    "effort": "not recorded",
+    "program": "not recorded",
+    "program_version": "not recorded",
+    "prompt": "not recorded",
+    "prompt_sha256": "not recorded",
+    "tools": "not recorded",
+    "calls": "not recorded",
+    "date": "2026-12-24",
+    "fallback": "not recorded",
+    "note": {
+     "en": "Pairs were read by eye, 93 in the third list. The notes do not say who read them, a person or a model.",
+     "ru": "Пары разбирали глазами, в третьем списке 93. Кто читал, человек или модель, в записях не сказано."
+    }
+   }
+  ]
+ },
  "full": {
   "steps": [],
   "note": {
@@ -172,5 +216,14 @@
    "url": "https://zenodo.org/records/10018951"
   }
  ],
- "review": []
+ "review": [
+  {
+   "reason": "old text",
+   "note": {
+    "en": "Counted on the text as it was read before 2026-12-25. An error in reading two-language lines was corrected then; this entry has not been counted again, and how much would change is not known.",
+    "ru": "Посчитано по тексту, как он читался до 2026-12-25. Тогда исправлена ошибка в чтении двуязычных строк; эта запись заново не посчитана, насколько изменились бы числа, неизвестно."
+   },
+   "link": "trap-bar"
+  }
+ ]
 }

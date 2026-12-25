@@ -34,6 +34,25 @@ python verify.py --stale         # what is due for another look, and why
 4. Count. Write `data.csv` and the numbers. Do not touch the hypothesis, `h0`, the measure or the rule.
 5. `verdict` is what the rule gives; `python verify.py <ID>` prints it. Add the entry to HYPOTHESES.md (`python tools/cards.py log <ID>` prints its row), then run `python tools/build_site.py`.
 
+## Made with
+
+| Field | What |
+| --- | --- |
+| `programs`, `programs_from` | versions, and where they come from: `check` (a recorded full run), `working copy` (installed then, not written down with the run) or `not recorded` |
+| `data` | `name`, `version`, `md5` of every dataset |
+| `seed`, `hardware` | the random seed; hardware in both languages if it changes the numbers, otherwise `null` |
+| `llm` | one item for each job of a language model, an empty list if there was none |
+
+An item of `llm`: `role` (`judge`, `reads photos`, `reads texts`, `parses`), `used` (`yes`, or `not recorded` if the notes do not say who read), `model` (the exact identifier that answered), `asked_as`, `effort`, `program`, `program_version`, `prompt` (the file), `prompt_sha256`, `tools`, `calls`, `date`, `fallback` (did another model answer), `note`. For an old entry write `not recorded` where you do not know. A new entry may not.
+
+To repeat a test with a language model, ask it yourself, put the answers into a table like `data.csv`, and record them:
+
+```bash
+python verify.py T1 --answers my-answers.csv --model claude-opus-5-6 --effort high --program "Claude Code 1.2.3" --record
+```
+
+With the same model and effort this is a repeat. With another one, or if the card does not know its own, it is recorded as a new test with another model. A new model in [tools/models.json](../tools/models.json) makes `python verify.py --stale` list the entries that used an older one.
+
 ## Conditions
 
 A condition is data, not code: `{"metric": "gain", "bound": "ci_low", "op": ">", "value": 0}`. The bound is `value`, `ci_low` or `ci_high`; the comparison is `>`, `>=`, `<` or `<=`. A number that was not measured meets no condition.

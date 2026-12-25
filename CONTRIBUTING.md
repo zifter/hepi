@@ -55,6 +55,8 @@ Automatic checks run on every PR: tests on made-up data, links, a ban on photos 
 
 The checks also recompute every verdict from its numbers and rule, and compare the rule with the one in your draft. The reviewer runs `python verify.py <ID>` as well.
 
+A new card must say what it was made with (`made_with`): versions, data with md5, seed, and for a language model its exact name, effort, program version, prompt and number of calls. Write this down **while** the test runs. [Fields](hypotheses/README.md#made-with), [why](METHOD.md#what-it-was-made-with).
+
 Then a maintainer reads the PR. We merge negative results. We do not merge results without a rule written in advance, unless they are marked *exploratory*.
 
 By opening a PR you agree that your code is published under [MIT](LICENSE), and that text and tables are published under CC BY-NC-SA 4.0. Do not add anything you may not share.

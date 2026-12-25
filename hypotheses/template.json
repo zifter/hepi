@@ -164,6 +164,23 @@
   "memory_gb": 8,
   "minutes": 5
  },
+ "made_with": {
+  "programs": {
+   "Python": "",
+   "numpy": ""
+  },
+  "programs_from": "check",
+  "data": [
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   }
+  ],
+  "seed": "",
+  "hardware": null,
+  "llm": []
+ },
  "full": {
   "steps": [],
   "note": {

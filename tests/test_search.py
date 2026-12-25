@@ -95,6 +95,16 @@ class Parts(unittest.TestCase):
         toks, _ = parse.read_line("s1 [s2] s3# <s4>", False)
         self.assertEqual([t[2] for t in toks], [0, 2, 1, 3])
 
+    def test_bar_between_languages(self):
+        import parse
+
+        flags = lambda line: [t[2] for t in parse.read_line(line, False)[0]]
+        # a lone bar divides two languages: what is restored after it stays restored
+        self.assertEqual(flags("s1 | [s2 s3] s4"), flags("s1 [s2 s3] s4"))
+        self.assertEqual(flags("s1 | [s2 s3] s4"), [0, 2, 2, 0])
+        # inside a word the bars mark one compound sign
+        self.assertEqual(len(flags("s1 |KA×GAR| s2")), 3)
+
     def test_comments_are_removed(self):
         import common
 

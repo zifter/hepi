@@ -39,6 +39,7 @@ Estimate first whether your data can show the effect at all. With 55 queries, a 
 
 - Get tier 1 with `python src/fetch.py`. Ask your user before you download more than 1 GB.
 - Try the whole path on a small sample first: `python src/sample.py 1500 sample`, then set `JOINS_DATA=sample` and `JOINS_WORK=sample-work`. Scores on a sample mean nothing.
+- Write down what you count with while you count: package versions, md5 of the data, seed. If you ask a language model, save with every answer the model that really answered, the effort, the version of the program and the checksum of the prompt. These go into [`made_with`](../../../hypotheses/README.md#made-with).
 - Look at 20 cases with your own eyes before you trust a number.
 
 ## 5. Try to disprove it

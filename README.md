@@ -93,9 +93,9 @@ Results of track 1, except where the row says otherwise.
 
 | | Result | Details |
 | --- | --- | --- |
-| Works | **Search that knows the composition** puts a known partner in the first ten results for 47% of queries. A plain search does it for 34%. | [T7](HYPOTHESES.md#t7) |
+| Works | **Search that knows the composition** puts a known partner in the first ten results for 46% of queries. A plain search does it for 34%. | [T7](HYPOTHESES.md#t7) |
 | Works | **An agent that reads the shortlist** puts the right piece first in 33 of 55 cases. A trained simple model does it in 16 of 55. | [T1](HYPOTHESES.md#t1) |
-| Works, track 3 | **Filling gaps from copies.** The program is sure about one gap in ten and right in 96.6% of those. In the other nine it should stay silent. | [G1](HYPOTHESES.md#g1) |
+| Works, track 3 | **Filling gaps from copies.** The program is sure about one gap in nine and right in 95.9% of those. In the other eight it should stay silent. | [G1](HYPOTHESES.md#g1) |
 | Works in part, track 2 | **Naming the text** of a small piece: 90% on literary pieces from CDLI. On eBL it is not proven. | [I1](HYPOTHESES.md#i1) |
 | Short of the target | **Handwriting on photos** separates joins from hard copies a little: 0.704, and we asked for 0.80. Good for one argument, not for a decision. | [H3](HYPOTHESES.md#h3), [K4](HYPOTHESES.md#k4) |
 | Does not work | **Telling a join from a copy.** Many tablets carry the same text. When a query has both a known join and a known copy, the copy ranks higher in about half of the cases. | [K1](HYPOTHESES.md#k1) |
@@ -148,7 +148,7 @@ python src/final.py half                    # a check on the tuning half
 
 The whole block took **about 8 minutes** on an Apple silicon Mac with two threads: 45 seconds for the download, 6 minutes for the search. The packages add about 200 MB on disk. The last command should print `strict ... top-10 0.491` and `baseline ... top-10 0.377`, as in [results](results/README.md).
 
-To reproduce the held-out number of T7, continue with `final.py train`, `feats.py test` and `final.py heldout`, or let `python verify.py T7 --full` do all of it and compare. That half is spent: use it to check our number, never to choose a method. The plain search and the simple rival of T1 are `baseline.py` and `rerank_simple.py`; `agent.py test 55 opus`, `score.py opus` and `stress.py` need the `claude` command line tool and cost tokens.
+To reproduce the held-out number of T7, continue with `final.py train`, `feats.py test` and `final.py heldout`, or let `python verify.py T7 --full` do all of it and compare. That half is spent: use it to check our number, never to choose a method. The plain search and the simple rival of T1 are `baseline.py` and `rerank_simple.py`; `agent.py test 55 MODEL EFFORT`, `score.py MODEL EFFORT` and `stress.py` need the `claude` command line tool and cost tokens.
 
 Data comes in four tiers, and only the first is needed to start. Sizes, licences and authors: [SOURCES.md](SOURCES.md).
 

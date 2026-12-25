@@ -10,8 +10,8 @@
   "ru": "Отложенные данные"
  },
  "result": {
-  "en": "top-10 +0.135 [0.086; 0.184]",
-  "ru": "первые 10: +0.135 [0.086; 0.184]"
+  "en": "top-10 +0.124 [0.078; 0.168]",
+  "ru": "первые 10: +0.124 [0.078; 0.168]"
  },
  "observation": {
   "en": "Two pieces of one tablet often share no text, but both stand close together in the same composition, known from other copies.",
@@ -116,9 +116,9 @@
     "en": "Gain in the first ten",
     "ru": "Прирост в первой десятке"
    },
-   "value": 0.135,
-   "low": 0.086,
-   "high": 0.184,
+   "value": 0.124,
+   "low": 0.078,
+   "high": 0.168,
    "compute": {
     "file": "data.csv",
     "kind": "top_gain",
@@ -132,9 +132,9 @@
     "en": "New search, first ten",
     "ru": "Новый поиск, первые 10"
    },
-   "value": 0.473,
-   "low": 0.398,
-   "high": 0.544,
+   "value": 0.461,
+   "low": 0.392,
+   "high": 0.532,
    "compute": {
     "file": "data.csv",
     "kind": "top",
@@ -148,8 +148,8 @@
     "ru": "Простой поиск, первые 10"
    },
    "value": 0.337,
-   "low": 0.271,
-   "high": 0.404,
+   "low": 0.274,
+   "high": 0.399,
    "compute": {
     "file": "data.csv",
     "kind": "top",
@@ -162,9 +162,9 @@
     "en": "Gain with no restorations at all",
     "ru": "Прирост совсем без восстановлений"
    },
-   "value": 0.081,
-   "low": 0.04,
-   "high": 0.12,
+   "value": 0.075,
+   "low": 0.036,
+   "high": 0.117,
    "compute": {
     "file": "data.csv",
     "kind": "top_gain",
@@ -179,12 +179,12 @@
   "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. Правило и контрольная сумма модели сохранены до того, как открыли отложенную половину."
  },
  "conclusion": {
-  "en": "The strongest result here: 47% against 34% of partners in the first ten.",
-  "ru": "Самый сильный результат: 47% партнёров в первой десятке против 34%."
+  "en": "The strongest result here: 46% against 34% of partners in the first ten.",
+  "ru": "Самый сильный результат: 46% партнёров в первой десятке против 34%."
  },
  "weak": {
-  "en": "It does not separate copies from joins. 347 queries were counted instead of the expected 349, and nobody knows why.",
-  "ru": "Он не отличает копии от стыков. Запросов вышло 347 вместо ожидаемых 349, почему, неизвестно."
+  "en": "It does not separate copies from joins. 347 queries were counted instead of the expected 349, and nobody knows why. This is a second count on the held-out half, after a correction of our parser; only the first count, +0.135, was a fresh test.",
+  "ru": "Он не отличает копии от стыков. Запросов вышло 347 вместо ожидаемых 349, почему, неизвестно. Это второй счёт на отложенной половине, после исправления разбора текста; свежей проверкой был только первый, +0.135."
  },
  "learned": {
   "en": "The composition is a map: two pieces can be neighbours without sharing a word.",
@@ -199,6 +199,25 @@
   "download_gb": 0.074,
   "memory_gb": 8,
   "minutes": 13
+ },
+ "made_with": {
+  "programs": {
+   "Python": "3.13.18",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0"
+  },
+  "programs_from": "check",
+  "data": [
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   }
+  ],
+  "seed": "in the code",
+  "hardware": null,
+  "llm": []
  },
  "full": {
   "steps": [
@@ -310,5 +329,37 @@
     "ru": "Два куска одной таблички без общих уцелевших знаков: на нижнем начала строк, на верхнем концы. Прямое сравнение ничего не найдёт. В других копиях того же заклинания строки целые, и по ним видно, что куски соседние."
    }
   }
- }
+ },
+ "before": [
+  {
+   "date": "2026-12-25",
+   "why": {
+    "en": "A lone bar between two languages was read as part of a sign, so some restored signs counted as surviving. The text of 577 of 23,288 pieces changed.",
+    "ru": "Одиночная черта между двумя языками читалась как часть знака, и часть восстановленных знаков считалась уцелевшими. Изменился текст 577 кусков из 23 288."
+   },
+   "verdict": "holds",
+   "numbers": {
+    "gain": [
+     0.135,
+     0.086,
+     0.184
+    ],
+    "strict": [
+     0.473,
+     0.398,
+     0.544
+    ],
+    "baseline": [
+     0.337,
+     0.271,
+     0.404
+    ],
+    "gain_clean": [
+     0.081,
+     0.04,
+     0.12
+    ]
+   }
+  }
+ ]
 }

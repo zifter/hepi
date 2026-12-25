@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-25",
+ "by": "zifter",
+ "result": "match",
+ "scope": "table",
+ "verdict": "fails",
+ "numbers": {
+  "best": [
+   0.718,
+   0.695,
+   0.74
+  ],
+  "before": [
+   0.661,
+   0.637,
+   0.682
+  ],
+  "gain": [
+   0.057,
+   0.041,
+   0.074
+  ],
+  "gain_size": [
+   0.049,
+   0.03,
+   0.068
+  ],
+  "gain_joined": [
+   0.039,
+   0.021,
+   0.058
+  ],
+  "same_text": [
+   0.411,
+   0.37,
+   0.449
+  ],
+  "other_text": [
+   0.728,
+   0.706,
+   0.751
+  ],
+  "by_hand": [
+   0.472,
+   0.449,
+   0.498
+  ],
+  "size": [
+   0.52,
+   0.499,
+   0.541
+  ],
+  "shuffled": [
+   0.511,
+   0.488,
+   0.533
+  ]
+ },
+ "commit": "3bbba6e6709dd39698f10618b73579b00d5c9b5f",
+ "data_md5": {
+  "K6/data.csv": "1f8916a2412e2c30425cdca72c0a9b2e"
+ },
+ "data_sha256": "a040293a560d9afe",
+ "code_sha256": "3cfa2af0e0a27b37",
+ "at": "11:28:34",
+ "rule_sha256": "71b336568bbd78b096faa85bdcfc5dabb932a1a9d272f16dd03de93e5e50acbd",
+ "same_code": true,
+ "new_data": false,
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "seconds": 0.3,
+ "note": "The table comes from a full run with the corrected parser on the same day, made before this commit. The last step then ran in two processes, now in one."
+}

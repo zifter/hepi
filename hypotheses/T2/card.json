@@ -183,6 +183,43 @@
   "memory_gb": 1,
   "tokens": "56 calls of a large model || 56 вызовов большой модели"
  },
+ "made_with": {
+  "programs": {
+   "Python": "3.13",
+   "numpy": "2.5.5"
+  },
+  "programs_from": "working copy",
+  "data": [
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   }
+  ],
+  "seed": "not recorded",
+  "hardware": null,
+  "llm": [
+   {
+    "role": "judge",
+    "used": "yes",
+    "model": "not recorded",
+    "asked_as": "opus",
+    "effort": "not recorded",
+    "program": "Claude Code",
+    "program_version": "not recorded",
+    "prompt": "not published",
+    "prompt_sha256": "934b0f2c7e840005",
+    "tools": "none",
+    "calls": 56,
+    "date": "2026-12-22",
+    "fallback": "not recorded",
+    "note": {
+     "en": "The name \"opus\" was asked for; which version answered was not kept.",
+     "ru": "Запрошено имя «opus»; какая версия ответила, не сохранено."
+    }
+   }
+  ]
+ },
  "full": {
   "steps": [],
   "note": {

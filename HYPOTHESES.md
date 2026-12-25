@@ -8,7 +8,7 @@ A cuneiform tablet often survives as several pieces with different museum number
 
 ## What works best
 
-1. **Text search that knows the composition** ([T7](#t7)). On a held-out half used once, a known join is in the first ten results for 47.3% of queries, against 33.7% for the baseline: +0.135 [0.086; 0.184]. It finds candidates. It does not tell a join from a copy.
+1. **Text search that knows the composition** ([T7](#t7)). On a held-out half, a known join is in the first ten results for 46.1% of queries, against 33.7% for the baseline: +0.124 [0.078; 0.168]. The first count, on the half nobody had opened, gave +0.135; this is the second, after [a correction](#trap-bar). It finds candidates. It does not tell a join from a copy.
 2. **An agent that reads the shortlist** ([T1](#t1)). When the right piece is already among 50 candidates, an agent puts it first in 33 of 55 cases, against 16 of 55 for a trained simple model (p = 0.0009). About half of all queries never get that far.
 3. **Handwriting measured on photos** ([H3](#h3)). For different tablets of the same composition with no shared text, text alone is a coin toss (0.520). Adding writing and handwriting gives +0.159 [0.073; 0.243]. This is tuning data only, it missed our own target of 0.80, and it did not help on pairs that scholars had rejected ([K4](#k4)).
 
@@ -30,7 +30,7 @@ A cuneiform tablet often survives as several pieces with different museum number
 
 ## Check an entry
 
-Each entry has [a card](hypotheses/README.md) with its rule and, where possible, an anonymous table. `python verify.py <ID>` recounts the numbers and applies the rule. On 2026-12-25 we compared every verdict with its rule and changed five: T6, S1, S4 and K4 to *not proven*, H3 to *fails*; the entries say why. T3 changed to *holds* the same day, when its missing control was counted. In H3 one side number comes out slightly different. "Closed" is a decision to stop, not an outcome of a rule.
+Each entry has [a card](hypotheses/README.md) with its rule and, where possible, an anonymous table. `python verify.py <ID>` recounts the numbers and applies the rule. On 2026-12-25 we compared every verdict with its rule and changed five: T6, S1, S4 and K4 to *not proven*, H3 to *fails*; the entries say why. T3 changed to *holds* the same day, when its missing control was counted. After [an error in reading the text](#trap-bar) was corrected, the entries that run from the open data were counted again: T6 went back to *fails*, K1 from *fails* to *not proven*. In H3 one side number comes out slightly different. "Closed" is a decision to stop, not an outcome of a rule.
 
 ## Summary
 
@@ -38,17 +38,17 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | --- | --- | --- | --- | --- |
 | [T1](#t1) | Can an agent pick the join from 50 candidates? | Held-out | 33/55 first, simple model 16/55 | holds |
 | [T2](#t2) | Can an agent also say "no join here"? | Tuning | 16/28 right, 5/28 false alarms | not proven |
-| [T3](#t3) | Do combined text signals and a neural encoder improve search? | Tuning | top-50 +0.135, and +0.215 without restorations; the encoder adds nothing there | holds |
-| [T4](#t4) | Does line layout help? | Tuning | +0.052, then +0.013 without restorations | fails |
-| [T5](#t5) | Does it help if two pieces rank each other highly? | Tuning, then held-out side number | +0.050 on tuning, +0.046 held-out | not proven |
-| [T6](#t6) | Does the place in the composition identify the partner? | Tuning | right shift 0.35, older method 0.38 | not proven |
-| [T7](#t7) | Does search through the same composition beat the baseline? | Held-out | top-10 +0.135 [0.086; 0.184] | holds |
+| [T3](#t3) | Do combined text signals and a neural encoder improve search? | Tuning | top-50 +0.135, and +0.232 without restorations; the encoder adds nothing there | holds |
+| [T4](#t4) | Does line layout help? | Tuning | +0.056, then +0.007 without restorations | fails |
+| [T5](#t5) | Does it help if two pieces rank each other highly? | Tuning, then held-out side number | +0.056 on tuning, +0.046 held-out | not proven |
+| [T6](#t6) | Does the place in the composition identify the partner? | Tuning | right shift 0.33, older method 0.38 | fails |
+| [T7](#t7) | Does search through the same composition beat the baseline? | Held-out | top-10 +0.124 [0.078; 0.168] | holds |
 | [T8](#t8) | Does retraining on more known joins help? | Tuning | +0.046 [0.009; 0.088] | not proven |
 | [T9](#t9) | Does a whole-database search find new joins? | Fresh check | 3 confirmed, all already known | not proven |
 | [T10](#t10) | Is any of four other ways to pick pairs better? | Fresh check | 1 confirmed of 159, already known | fails |
 | [T11](#t11) | Do newly published fragments join older ones? | Case work | 17 pairs passed, 0 joins | closed |
 | [T12](#t12) | Do newly published fragments join each other? | Case work | 619 pairs in three lists, 0 confirmed joins | fails |
-| [T13](#t13) | Does a search trained on Babylonian joins find joins in another language? | Held-out | top-10 0.385 against 0.303; a control fails by the first rule | not proven |
+| [T13](#t13) | Does a search trained on Babylonian joins find joins in another language? | Held-out | top-10 0.374 against 0.303; a control fails by the first rule | not proven |
 | [R1](#r1) | Can we search with automatic sign readings from photos? | Tuning | top-10 0.146, wrong reading 0.009 | holds |
 | [R2](#r2) | Does training on automatic readings help? | Tuning | +0.021 [−0.011; 0.054] | fails |
 | [R3](#r3) | Does a more accurate reading improve search? | Fresh check | +0.005 [−0.052; 0.064] | fails |
@@ -73,18 +73,18 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [S3](#s3) | Would a precise scan settle a break? | Simulation | 0.904 at 0.3 mm error | not proven |
 | [S4](#s4) | Do approximate 3D models settle single pairs? | Tuning | 0.53 [0.38; 0.69] | not proven |
 | [S5](#s5) | Do reed fibres of the stylus show whose tablet it is, on the 3D scans we have? | Held-out | left face 0.627, right face 0.619 | fails |
-| [K1](#k1) | Does text search rank joins above copies? | Held-out | copy ranked higher in 48–58% | fails |
+| [K1](#k1) | Does text search rank joins above copies? | Held-out | copy ranked higher in 53.5% | not proven |
 | [K2](#k2) | Does shared surviving text reveal a copy? | Tuning | 0.858; 0.577 when nothing is shared | holds |
 | [K3](#k3) | Can "the lines continue each other" be automated? | Tuning | soft rule keeps 42% of touching joins, strict rule 9.5% | fails |
 | [K4](#k4) | Do our tools agree with scholars' "not a join"? | Tuning | 0.651, piece size alone 0.650 | not proven |
 | [K5](#k5) | Does a full dossier separate joins from hard copies? | Case work | handwriting found 2 of 4 joins | not proven |
-| [K6](#k6) | Join, or another piece of the same composition? | Tuning | 0.717 right, a coin toss is 0.5, we needed 0.80 | fails |
+| [K6](#k6) | Join, or another piece of the same composition? | Tuning | 0.718 right, a coin toss is 0.5, we needed 0.80 | fails |
 | [P1](#p1) | Are foreign museum numbers on photos unrecorded joins? | Case work | 62 numbers, no new join | closed |
 | [P2](#p2) | Does a scholar's "possibly a join" predict one? | Tuning | 69 of 249 are joined today | not proven |
 | [P3](#p3) | Four promising pairs | Case work | all four rejected | closed |
 | [P4](#p4) | Are our own candidates joins? | Case work | 21 candidates, none proven | not proven |
 | [I1](#i1) | Can a program name the text and the line of a small literary piece? | Held-out | CDLI 90.3%, older measure 82.8%; eBL not proven | holds |
-| [G1](#g1) | Can copies of a text fill a gap, and can the program tell when it is right? | Held-out | 32.4% right; the sure tenth of the answers 96.8% | holds |
+| [G1](#g1) | Can copies of a text fill a gap, and can the program tell when it is right? | Held-out | 32.5% right; the sure ninth of the answers 95.9% | holds |
 
 *Holds* does not mean "ready to find joins". R1, R6, H1, H6, C4, K2, I1 and G1 hold only within the limits given in their entries.
 
@@ -116,8 +116,9 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 ### T3. Do combined text signals and a neural encoder improve search?
 
 - **Compared:** 237 queries. Sign search alone, a combination of signals, and the combination plus an encoder trained with a [contrastive goal](LITERATURE.md#oord2018representation).
-- **Result (tuning):** top-50 0.582, 0.696 and 0.717. Everything together over sign search +0.135 [0.086; 0.186], the combination alone +0.114 [0.062; 0.165]. The encoder alone was weaker than plain search (0.392) and adds +0.021 [0.000; 0.044] to the combination.
-- **Control:** the same on surviving signs only, with an encoder trained without restored signs. Sign search falls to 0.350, everything together to 0.565: **+0.215** [0.146; 0.285]. The combination alone gives +0.211 [0.143; 0.278], the encoder adds +0.004 [−0.022; 0.028]. All cross-validated by tablet group.
+- **Result (tuning):** top-50 0.582, 0.696 and 0.717. Everything together over sign search +0.135 [0.087; 0.188], the combination alone +0.114 [0.064; 0.165]. The encoder alone was weaker than plain search (0.392) and adds +0.021 [0.000; 0.043] to the combination.
+- **Control:** the same on surviving signs only, with an encoder trained without restored signs. Sign search falls to 0.350, everything together to 0.582: **+0.232** [0.162; 0.303]. The combination alone gives +0.219 [0.153; 0.286], the encoder adds +0.013 [−0.013; 0.042]. All cross-validated by tablet group.
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Both encoders were trained again. Was, on surviving signs only: +0.215 [0.146; 0.285]. The main number is the same.
 - **Verdict: holds.** **Verdict changed on 2026-12-25**, was "not proven": the control had never been run. The rule was fixed before the control was counted, but after the main number was known. It judges everything together: the gain belongs to the combined signals. We see no use for the encoder.
 - **Weak point:** the signals were chosen on these same queries. [T7](#t7) is the test on held-out tablets.
 - **Code:** [combine.py](src/combine.py), [encoder.py](src/encoder.py).
@@ -126,9 +127,10 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 ### T4. Does the layout of lines help?
 
 - **Compared:** 237 queries, combined search with and without line layout, 6 variants tried.
-- **Result (tuning):** first place +0.052 [0.023; 0.080].
-- **Control:** the same test on surviving signs only: +0.013 [0.000; 0.025].
-- **First count:** +0.055 and 0.000 [−0.010; 0.011]. The features are the same in both counts. The order in which the model got them was not written down, and it matters a little: five other orders gave 0.008 to 0.011.
+- **Result (tuning):** first place +0.056 [0.026; 0.090].
+- **Control:** the same test on surviving signs only: +0.007 [−0.004; 0.019].
+- **Order of the features:** the first count of all gave +0.055 and 0.000 [−0.010; 0.011], from the same features. The order in which the model got them was not written down, and it matters a little: five other orders gave 0.008 to 0.011, before the text was corrected.
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: +0.052 [0.023; 0.080], and +0.013 [0.000; 0.025] on surviving signs.
 - **Verdict: fails.** Whatever is left without restored signs is at most half of the 0.05 that would matter.
 - **Weak point:** see [restored text](#trap-restored). The features were chosen on these same queries.
 - **Code:** [layout.py](src/layout.py), [combine.py](src/combine.py).
@@ -137,9 +139,10 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 ### T5. Does it help if two pieces rank each other highly?
 
 - **Compared:** baseline against baseline plus reciprocity, with copies left among the candidates.
-- **Result:** tuning, 324 queries: top-10 +0.050 [0.019; 0.082], but on newly added queries only +0.019 [−0.009; 0.050]. Held-out, 347 queries: 0.337 → 0.383, +0.046 [0.011; 0.082].
+- **Result:** tuning, 324 queries: top-10 +0.056 [0.025; 0.088], but on newly added queries only +0.021 [−0.006; 0.051]. Held-out, 347 queries: 0.337 → 0.383, +0.046 [0.009; 0.082].
 - **Repeated:** the tuning numbers come from the published code. The first script gave the same gain, and +0.021 on the new queries.
 - **Control:** old and new queries reported separately. An earlier +0.085 was inflated by choosing the feature on the same data.
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: +0.050 [0.019; 0.082], new queries +0.019 [−0.009; 0.050], held-out +0.046.
 - **Verdict: not proven** as a claim of its own. The held-out number is encouraging, but the written rule named it a side number.
 - **Weak point:** in the held-out half the gain comes from touching joins, not from joins with a gap.
 - **Code:** [reciprocal.py](src/reciprocal.py) for the tuning half; the `reciprocal` set in [final.py](src/final.py) for the held-out half.
@@ -148,10 +151,11 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 ### T6. Does the place in the composition identify the partner?
 
 - **Compared:** the predicted line shift between two pieces on 40 real joins, and "physically impossible" rules.
-- **Result (tuning):** right shift 0.35 [0.19; 0.51], against 0.38 for the older method. The physical rules scored 0.696 and lowered top-10 by 0.008.
+- **Result (tuning):** right shift 0.325 [0.167; 0.488], against 0.375 for the older method. The physical rules scored 0.696 and lowered top-10 by 0.008.
 - **Control:** random shifts scored 0.603 on the physical rules.
-- **Verdict: not proven.** **Verdict changed on 2026-12-25**, was "fails": the difference is −0.025 [−0.171; 0.119], so 40 joins cannot rule out a gain of ten points.
-- **Repeated:** rewritten for this repository and run from the open data, both methods are right on the same number of joins, 14 and 15 of 40. The physical rules are not part of that code.
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 14 of 40 right, a difference of −0.025 [−0.171; 0.119]. Now 13 of 40: one join decided the verdict. With other random draws of the interval, 489 of 500 give *fails* and 11 *not proven*. A larger test is still needed.
+- **Verdict: fails**, by a hair. **Verdict changed twice on 2026-12-25**: from "fails" to "not proven", when it was compared with its rule, and back after the recount. The difference is −0.050 [−0.186; 0.081]; the rule says *fails* when the upper end is below 0.10.
+- **Repeated:** rewritten for this repository and run from the open data, both methods first gave the same as before, 14 and 15 of 40. The physical rules are not part of that code.
 - **Weak point:** few joins with a known shift.
 - **Code:** [shift.py](src/shift.py), [place.py](src/place.py).
 
@@ -159,10 +163,11 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 ### T7. Does search through the same composition beat the baseline?
 
 - **Compared:** 347 queries from 136 groups. The "strict" model counts a restored sign only if it survives in at least two unrelated pieces.
-- **Result (held-out, one run):** top-10 0.337 → 0.473 [0.398; 0.544], +0.135 [0.086; 0.184]. Using no restorations at all: +0.081 [0.040; 0.120].
-- **Control:** rule and model checksum were committed before the half was opened. The tuning result was similar (0.460).
+- **Result (held-out):** top-10 0.337 → 0.461 [0.392; 0.532], +0.124 [0.078; 0.168]. Using no restorations at all: +0.075 [0.036; 0.117].
+- **Control:** rule and model checksum were committed before the half was opened. The tuning result was similar (0.465).
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 0.473 [0.398; 0.544], a gain of +0.135 [0.086; 0.184], in the one run on a half that nobody had opened. Now the model is trained again on the corrected text and that half is counted a second time. Nothing else was changed or chosen, but only the first run was a fresh test.
 - **Verdict: holds.** This is our strongest result.
-- **Correction:** 19 of 617 earlier pairs turned out to have the partner's text in the record. Without them, top-10 is 0.458 and the gain is +0.142 [0.095; 0.190].
+- **Correction:** 19 of 617 earlier pairs turned out to have the partner's text in the record. Without them, top-10 is 0.458 and the gain is +0.142 [0.095; 0.190], counted before the error below was corrected.
 - **Weak point:** it does not separate copies ([K1](#k1)). We expected 349 queries and got 347; the difference was never explained. The queries of T1 came from the same half. That half is now spent.
 - **Code:** [final.py](src/final.py), [feats.py](src/feats.py), [strict.py](src/strict.py); how to run it: [README](README.md#reproduce-the-best-result); numbers: [results](results/README.md).
 
@@ -174,6 +179,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** separating the causes. New examples alone gave +0.003 [−0.022; 0.031]; the gain came from larger [boosted decision trees](LITERATURE.md#friedman2001greedy).
 - **Verdict: not proven.** The planned independent check could not run: of 109 downloaded pieces, 108 had no text and the last one leaked.
 - **Weak point:** cross-validation only.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="t9"></a>
@@ -184,6 +190,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** calibration where a join is known to exist: 5 of 21 right at p ≥ 0.2, 0.24 [0.11; 0.45]. For new pairs it is probably lower.
 - **Verdict: not proven.** The search finds real joins, but no new one.
 - **Weak point:** a pair the site does not list may still be a join. Only 21 pairs were examined closely.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="t10"></a>
@@ -194,6 +201,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** 40 pairs with a random partner from the same composition: 0/40.
 - **Verdict: fails** to show an advantage.
 - **Weak point:** this test cannot see a difference of a few percent.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="t11"></a>
@@ -204,6 +212,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** a known partner reached the top 10 for 65–67% of new pieces (n = 46–51), a wrong one for 0.4%. The new records do not mark restored signs; that costs −0.084 [−0.124; −0.046] in top-10 (513 queries).
 - **Verdict: closed**, no good new pairs.
 - **Weak point:** at the last count, 55 of 150 full records had not been downloaded.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="t12"></a>
@@ -214,16 +223,18 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** 7 of 12 known new–new joins reached the top 10. For 596 older pieces in the same format: 78% [73; 82].
 - **Verdict: fails.** **Verdict changed on 2026-12-25**, was "not proven", when the third list was finished. The rule asks whether at least 2 pairs in 100 are joins. This speaks about the lists, not about the fragments.
 - **Weak point:** the soft rule that chose literary pairs for reading loses about 40% of touching joins, and nobody has measured it on archival documents. The control is almost all from Kuyunjik (Nineveh), the third list mostly is not. The first-batch numbers were not recounted independently.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="t13"></a>
 ### T13. Does a search trained on Babylonian joins find joins in another language?
 
 - **Compared:** 748 queries from 283 joined Hittite tablets among 21,141 pieces (TLHdig 0.4). The search of [T7](#t7) sees places in lists and how rare a run of signs is, never the words. Signs in `[ ]` and lines that run over two pieces were left out. The rule was written before counting, in private notes.
-- **Result (held-out), top-10, every tablet counted once:** trained on Babylonian joins 0.385 [0.334; 0.434], simple search 0.303 [0.257; 0.350], shared triples @triples@. Gain +0.082 [0.046; 0.116] over simple search, +0.105 [0.067; 0.142] over triples. Trained on Hittite joins: 0.384 [0.332; 0.434], no better (−0.001 [−0.028; 0.028]).
-- **Control that failed:** with the signs of the queries shuffled, the search should stay below 0.10. It reached 0.171 [0.133; 0.211].
-- **The same control, corrected:** only the queries had been shuffled, and among whole texts they found each other. With every piece shuffled: 0.068 [0.045; 0.094], under the same limit. This version was written after the first numbers and before this count.
-- **Other controls:** partner of another tablet 0.002 [0.000; 0.006]. Real joins minus whole tablets cut by the computer: +0.065 [0.000; 0.128].
+- **Result (held-out), top-10, every tablet counted once:** trained on Babylonian joins 0.374 [0.323; 0.423], simple search 0.303 [0.257; 0.350], shared triples 0.280 [0.236; 0.326]. Gain +0.070 [0.035; 0.104] over simple search, +0.093 [0.055; 0.129] over triples. Trained on Hittite joins: 0.384 [0.332; 0.434], not clearly better (+0.011 [−0.017; 0.041]).
+- **Control that failed:** with the signs of the queries shuffled, the search should stay below 0.10. It reached 0.169 [0.132; 0.209].
+- **The same control, corrected:** only the queries had been shuffled, and among whole texts they found each other. With every piece shuffled: 0.067 [0.045; 0.093], under the same limit. This version was written after the first numbers and before this count.
+- **Other controls:** partner of another tablet 0.002 [0.000; 0.006]. Real joins minus whole tablets cut by the computer: +0.050 [−0.014; 0.113].
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 0.385 [0.334; 0.434], a gain of +0.082 [0.046; 0.116]. The Hittite texts are read by other code and did not change; the search was trained again on the corrected Babylonian text. This is a second count on the held-out part, with nothing else changed or chosen. Both verdicts stay.
 - **Verdict by the first rule: not proven.** By the corrected rule, which does not replace the first: holds. Exploratory either way.
 - **Weak point:** the pieces were edited after they had been joined. A cut tablet has the same leak, so the cuts cannot rule it out. Only 15 tablets were edited in pieces before the join.
 - **Not used:** 257 more joined tablets are set aside for one later test.
@@ -239,6 +250,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** another tablet's reading gives 0.007. **Correction:** after removing every query whose reading shares even one triple with the target, 219 remain: 0.146 against 0.009, +0.137 [0.088; 0.190].
 - **Verdict: holds, weakly.** It missed our usefulness rule of at least half the text result.
 - **Weak point:** only 22% of the sign triples are read correctly.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="r2"></a>
@@ -249,6 +261,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** another tablet's reading passed the confidence threshold as often as the right one (14 and 10 of 282).
 - **Verdict: fails** both conditions written in advance.
 - **Weak point:** three single variants had intervals above zero, but choosing one after scoring is not allowed.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="r3"></a>
@@ -259,6 +272,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** without any visible target (115 queries): −0.009 [−0.070; 0.062].
 - **Verdict: fails.**
 - **Weak point:** many queries came from tablets used before. Likely cause: the new reading finds fewer rare signs, and search depends on them.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="r4"></a>
@@ -269,6 +283,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** without any visible target (239 queries): +0.008 [−0.022; 0.040].
 - **Verdict: fails.**
 - **Weak point:** one setting, chosen on 200 tuning pieces.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="r5"></a>
@@ -280,6 +295,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Verdict: fails.** The first gain did not repeat.
 - **Correction:** a side gain in top-50 (+0.047) was not confirmed by exact scoring: +0.031 [−0.007; 0.068].
 - **Weak point:** 45 queries shared tablets with the exploratory set; without them, +0.014 [−0.024; 0.052].
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="r6"></a>
@@ -290,6 +306,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** with all copies removed from the language model: +0.120 [0.059; 0.182].
 - **Verdict: holds, for copies only.**
 - **Weak point:** an earlier attempt missed its own condition (0.836 of signs right, 0.87 required), so a new rule was written for other pieces.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="r7"></a>
@@ -300,6 +317,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** many photos show the piece already glued to its partner. With no shared triple (96 queries, exact scoring): 0.000 [−0.052; 0.052]. On glued photos +0.262, on ordinary ones −0.015.
 - **Verdict: closed** until a clearly more accurate reading appears.
 - **Weak point:** the leak filters were chosen after scoring. Two separate filters gave different sizes, but both shrink towards zero as the queries get cleaner.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="r8"></a>
@@ -310,6 +328,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** with the site's reading, 0.00 [0; 0.07] and 0.02 [0; 0.05].
 - **Verdict: closed.** The list would be mostly false pairs.
 - **Weak point:** the estimate rests on 11 correct first places, and it predates the leak recheck.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 ## Handwriting and wedges
@@ -323,6 +342,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Verdict: holds, weakly.**
 - **Correction:** these numbers replace an earlier test on 24 joins. A later [scale fix](#trap-scale) moved a closely related score from 0.686 to 0.675; the conclusion did not change.
 - **Weak point:** these copies were chosen by shared text, so text alone separates them far better (0.970).
+- **Not recounted:** text alone: counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="h2"></a>
@@ -343,6 +363,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** photo conditions 0.515; the gain over them is +0.189 [0.084; 0.307]. For pairs photographed the same way: 0.684 [0.57; 0.79]. Cut-outs **without signs** still give 0.600, so part of the signal is clay or photography.
 - **Verdict: fails, measured by the target of 0.80 that we wrote in advance.** The upper end is 0.77, so no held-out test was run. **The difference itself is there:** it beats a coin and it beats photo conditions. That is enough for one argument among several, not enough to decide a pair or to filter a list. **Verdict changed on 2026-12-25**, was "holds": it had judged the difference, not the target.
 - **Weak point:** no independent check. See also [K4](#k4).
+- **Not recounted:** text alone, and the gain over it: counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="h4"></a>
@@ -363,6 +384,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Control:** at an equal loss of joins, 14% of copies rejected against 13% for the older single-sign measure.
 - **Verdict: fails.** The rule allowed a 5% loss of joins, with an upper bound of 10%.
 - **Weak point:** the same sign pair varies by 15% (median) within one piece, partly because of box errors. Only 100 of 263 joins could be measured.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="h6"></a>
@@ -491,9 +513,10 @@ A reed stylus can leave fine grooves on one face of a wedge ([Fiorillo and Surdi
 ### K1. Does text search rank joins above copies?
 
 - **Compared:** 127 held-out queries with both a known join and a known copy.
-- **Result (held-out):** the copy ranks higher in 48–58% of cases, depending on the model. For the strict model: 0.583 [0.483; 0.694].
-- **Control:** the plain baseline: 0.535 [0.436; 0.647].
-- **Verdict: fails.** On tuning data one model had looked better (0.404); that did not carry over.
+- **Result (held-out):** for the strict model the copy ranks higher in 0.535 [0.439; 0.635] of the cases, 68 of 127.
+- **Control:** the plain baseline: 0.559 [0.455; 0.659].
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 0.583 [0.483; 0.694], 74 of 127. The rule says *fails* when the lower end is above 0.45 and *holds* when the upper end is below 0.50. The lower end is now 0.439, just under the mark: 6 queries decided. Other draws of the interval do not change this answer. A coin toss still fits the data, so nobody should read this as good news for the search.
+- **Verdict: not proven.** **Verdict changed on 2026-12-25**, was "fails". On tuning data one model had looked better (0.404); that did not carry over.
 - **Weak point:** a side number in the final test.
 - **Code:** [final.py](src/final.py), numbers: [results](results/README.md).
 
@@ -501,8 +524,9 @@ A reed stylus can leave fine grooves on one face of a wedge ([Fiorillo and Surdi
 ### K2. Does a lot of shared surviving text reveal a copy?
 
 - **Compared:** known joins against 199 copies named in scholars' notes, then against 201 inferred copies whose pieces share no text.
-- **Result (tuning):** 0.858 [0.81; 0.90] on the first set, 0.577 [0.52; 0.64] on the second.
-- **Control:** pieces of equal size: 0.811.
+- **Result (tuning):** 0.858 [0.813; 0.896] on the first set, 0.577 [0.513; 0.639] on the second.
+- **Control:** pieces of equal size: 0.815.
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 0.858 and 0.577 as well, and 0.811 for the control.
 - **Verdict: holds, but only when the copies overlap.** Different tablets with different parts of one composition look like joins.
 - **Weak point:** the second case is the one that matters most for new finds.
 - **Code:** [not_copy.py](src/not_copy.py).
@@ -511,9 +535,10 @@ A reed stylus can leave fine grooves on one face of a wedge ([Fiorillo and Surdi
 ### K3. Can "the lines continue each other" be automated?
 
 - **Compared:** the rule on joins and copies known from the notes in the open snapshot: 254 touching joins, 281 joins with a gap, 450 copies. The rule was chosen on one half, the numbers are from the other.
-- **Result (tuning):** the soft rule keeps 42% [32; 53] of touching joins, 50% [40; 59] of joins with a gap and 9% [5; 13] of copies. The strict rule keeps 9.5% [4.6; 15.1] of touching joins and 2% of copies.
+- **Result (tuning):** the soft rule keeps 42% [31; 53] of touching joins, 50% [41; 59] of joins with a gap and 9% [5; 15] of copies. The strict rule keeps 9.5% [4.5; 15.3] of touching joins and 2% of copies.
 - **Control:** known copies.
 - **First count:** 61% of touching joins, 57% with a gap and 11% of copies for the soft rule, 12.5% and 1.5% for the strict one. It took *touching* and *gap* from the eBL website, which we cannot pass on. The program is the same, the joins are not: among the first pairs, the 47 that the notes call touching also passed less often, 40%.
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). The same pairs of the first kind pass; the strict rule now lets through 2.4% of the copies, was 2.0%.
 - **Verdict: fails** as an automatic filter. Either way most real joins, or a large part of them, are lost.
 - **Weak point:** the answer depends on where the known joins come from. The soft rule breaks on archival documents, where stock phrases look like copies, and no known archival joins were available to measure it.
 - **Code:** [continues.py](src/continues.py).
@@ -526,6 +551,7 @@ A reed stylus can leave fine grooves on one face of a wedge ([Fiorillo and Surdi
 - **Control:** the size of the piece alone: 0.650 [0.55; 0.74]. Pairs photographed the same way, writing + network: 0.543.
 - **Verdict: not proven.** **Verdict changed on 2026-12-25**, was "fails": on the hardest real cases our tools showed no gain over piece size, +0.002 [−0.135; 0.141], but 42 pairs could not have shown a real one.
 - **Weak point:** 42 pairs, and wide intervals.
+- **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="k5"></a>
@@ -536,15 +562,17 @@ A reed stylus can leave fine grooves on one face of a wedge ([Fiorillo and Surdi
 - **Control:** the 8 pairs are themselves the control. A later note does record a false handwriting signal on one of the control copies.
 - **Verdict: not proven.** The test was not blind: the answers were visible in the notes.
 - **Weak point:** eight pairs. Our two write-ups of the handwriting part do not agree.
+- **Not recounted:** the text part of the dossiers: counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 <a id="k6"></a>
 ### K6. Join, or another piece of the same composition?
 
 - **Compared:** each joined Hittite piece against all pieces of other tablets with the same CTH number, the number of the composition. 1,192 queries, 435 tablets, 217 compositions. Measure: how often the join stands above the rival; 0.5 is a coin toss.
-- **Result (tuning, folds that never split a composition):** the best of eight variants reaches 0.717 [0.694; 0.739]; we needed 0.80. The search from [T13](#t13) has 0.662 [0.638; 0.683], so training on exactly this question adds +0.055 [0.038; 0.072].
-- **Where it fails:** rivals that repeat the text 0.415 [0.374; 0.455], rivals without shared text 0.726 [0.704; 0.749]. Only about 5% of the rivals repeat the text. A rule that simply punishes shared text gets 0.472 [0.449; 0.498] over all.
-- **Controls:** size of the piece alone 0.520 [0.499; 0.541]; trained on shuffled answers 0.511 [0.488; 0.533]; the gain among rivals of the same size +0.051 [0.030; 0.071], among pieces of glued tablets +0.038 [0.019; 0.056].
+- **Result (tuning, folds that never split a composition):** the best of eight variants reaches 0.718 [0.695; 0.740]; we needed 0.80. The search from [T13](#t13) has 0.661 [0.637; 0.682], so training on exactly this question adds +0.057 [0.041; 0.074].
+- **Where it fails:** rivals that repeat the text 0.411 [0.370; 0.449], rivals without shared text 0.728 [0.706; 0.751]. Only about 5% of the rivals repeat the text. A rule that simply punishes shared text gets 0.472 [0.449; 0.498] over all.
+- **Controls:** size of the piece alone 0.520 [0.499; 0.541]; trained on shuffled answers 0.511 [0.488; 0.533]; the gain among rivals of the same size +0.049 [0.030; 0.068], among pieces of glued tablets +0.039 [0.021; 0.058].
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 0.717 [0.694; 0.739] against 0.662. The search it starts from was trained again on the corrected text.
 - **Verdict: fails.** The test part was not used: 0.80 is too far away.
 - **Weak point:** the variant was chosen on these same tablets; three more were trained only to see which signal helps. The data hold no handwriting and no find-spots.
 - **Code:** `python verify.py K6 --full`, from two open files. The first count gave 0.717 [0.695; 0.738] against 0.663.
@@ -589,6 +617,8 @@ Museum numbers are left out here on purpose: a rejected pair is a judgement, and
 
 **Weak point:** for pair 2 the overlap of the bodies was computed once and not recalculated.
 
+**Not recounted:** the comparison of the texts: counted before [an error in reading the text](#trap-bar) was corrected.
+
 <a id="p4"></a>
 ### P4. Are our own candidates joins?
 
@@ -598,6 +628,7 @@ Museum numbers are left out here on purpose: a rejected pair is a judgement, and
 - **Control:** our own standard asks for each measurement to be placed among known joins, hard copies and strangers. See [K5](#k5) for how little that has been tested.
 - **Verdict: not proven.** Many need photos of the edges, a 3D scan or a look at the originals.
 - **Weak point:** nobody outside the project has reviewed them.
+- **Not recounted:** the comparison of the texts: counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
 
 ## Naming the text
@@ -608,11 +639,12 @@ Museum numbers are left out here on purpose: a rejected pair is a judgement, and
 Earlier work: [Simonjetz and others 2024](LITERATURE.md#simonjetz2024reconstruction). We add the order of the lines, the place in the text, and the answer "I do not know this text".
 
 - **Compared:** pieces of 5 lines and up to 5 signs, cut by the computer from tablets that are already identified, against the measure used by eBL. Labels and restored signs are hidden.
-- **Result (held-out), CDLI literary pieces with a line on another tablet (267):** right text in first place 0.903 [0.865; 0.936] against 0.828, gain +0.075 [0.045; 0.109]. The line is right to within 2 in 0.896 [0.855; 0.934] of the named pieces.
-- **"I know this text":** right in 0.990 of the cases, but said for only a third of the known texts. With the text removed from the collection, it is said in 0.003.
+- **Result (held-out), CDLI literary pieces with a line on another tablet (267):** right text in first place 0.903 [0.869; 0.936] against 0.828, gain +0.075 [0.045; 0.109]. The line is right to within 2 in 0.896 [0.855; 0.934] of the named pieces.
+- **"I know this text":** right in 0.991 of the cases, but said for only a third of the known texts. With the text removed from the collection, it is said in 0.003.
 - **Control:** signs shuffled: 0.061.
-- **On eBL: not proven.** 0.468 [0.354; 0.597] against 0.403, gain +0.065 [0.016; 0.129], 62 pieces. The line is right in 0.571, and we asked for 0.85.
+- **On eBL: not proven.** 0.475 [0.344; 0.607] against 0.410, gain +0.066 [0.016; 0.131], 61 pieces. The line is right in 0.571, and we asked for 0.85.
 - **Repeated:** the published code, run from the two open files, finds the same share of texts and lines as the first count.
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). CDLI: the same. eBL: 0.468 against 0.403 before, on 62 pieces.
 - **Verdict: holds**, for literary pieces in CDLI only.
 - **Weak point:** pieces cut by a computer are cleaner than real ones, and every text here could already be identified by somebody. eBL has 6,285 labelled lines, CDLI 85,328.
 - **Code:** [manuscripts.py](src/manuscripts.py), [identify.py](src/identify.py).
@@ -622,13 +654,14 @@ Earlier work: [Simonjetz and others 2024](LITERATURE.md#simonjetz2024reconstruct
 <a id="g1"></a>
 ### G1. Can copies fill a gap, and does the program know when it is right?
 
-- **Compared:** 21,239 hidden places of 1 to 10 surviving signs on 5,493 tablets. The program sees lines like this one on other tablets and a language model. Rivals: the same model without copies, and the closest copy alone. Restored signs are never used.
-- **Result (held-out):** every hidden sign right in 0.324 [0.316; 0.332]. Without copies 0.255, closest copy 0.221, commonest sign after this neighbour 0.065. Gain +0.069 [0.064; 0.074] over the model and +0.103 [0.098; 0.108] over the closest copy.
-- **Sure answers (stated chance 0.9 or more):** 10.2% of the places, right in **0.968** [0.960; 0.975]. That is +0.033 [0.029; 0.036] more places than without copies. The stated chance is off by 0.008 on average.
-- **Control:** known pieces of the same tablet and near-identical records are never used as copies. With a stricter filter: 0.321 [0.313; 0.329].
+- **Compared:** 21,271 hidden places of 1 to 10 surviving signs on 5,494 tablets. The program sees lines like this one on other tablets and a language model. Rivals: the same model without copies, and the closest copy alone. Restored signs are never used.
+- **Result (held-out):** every hidden sign right in 0.325 [0.318; 0.333]. Without copies 0.255, closest copy 0.222, commonest sign after this neighbour 0.065. Gain +0.070 [0.065; 0.075] over the model and +0.104 [0.099; 0.109] over the closest copy.
+- **Sure answers (stated chance 0.9 or more):** 11.2% of the places, right in **0.959** [0.951; 0.967]. That is +0.038 [0.035; 0.042] more places than without copies. The stated chance is off by 0.008 on average.
+- **Control:** known pieces of the same tablet and near-identical records are never used as copies. With a stricter filter: 0.322 [0.314; 0.330].
 - **Repeated:** the numbers come from the published code and two open files. The first count (21,108 places, 0.322, sure answers 0.966) also knew joins from the eBL website and texts from ORACC. Without them some tablets are divided differently between the halves.
-- **Verdict: holds** for the sure tenth. The other nine tenths need a person.
-- **Weak point:** tested on signs that survive, with their number given. Real losses may be harder. Three quarters of the sure answers are phrases found on five or more tablets; with a single tablet behind the answer 0.922 are right. Editors may have read worn signs with the copies in hand.
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 0.324 [0.316; 0.332]; 10.2% of the places with a sure answer, right in 0.968 [0.960; 0.975]. The program now says "sure" a little more often and is right a little less often.
+- **Verdict: holds** for the sure ninth. The other eight ninths need a person.
+- **Weak point:** tested on signs that survive, with their number given. Real losses may be harder. Three quarters of the sure answers are phrases found on five or more tablets; with a single tablet behind the answer 0.930 are right. Editors may have read worn signs with the copies in hand.
 - **An error:** in K.5246 the program was sure of *lip-pa-liš*, because the only copy, K.2451, has it. The tablet has *ip-pa-lis*. Copies differ, and the difference is what a scholar wants to know.
 - **Code:** [manuscripts.py](src/manuscripts.py), [gaps.py](src/gaps.py), [fill.py](src/fill.py).
 
@@ -656,6 +689,9 @@ If you test something here, check these first.
 13. **Incomplete labels.** In 186 site answers, 59 pairs belonged to one tablet, and 38 of them were missing from our labels. Seven of our "copies" are joined on the site.
 14. **The same tablets in both halves.** 628 pieces fell into both the tuning and the held-out half, almost all through copies. We excluded the overlap before the final test.
 15. **More correct signs is not better search.** Correct triples doubled in [R3](#r3), but search did not improve, probably because rare signs matter most.
+
+<a id="trap-bar"></a>
+16. **A bar read as part of a sign.** In lines with two languages the editors put a lone bar ` | ` between them. Our parser took it for the start of a compound sign such as `|KA×GAR|`, glued the word after it together, and let restored signs in it pass as surviving. It changed the text of 577 of 23,288 pieces. We found it on 2026-12-25 and counted T3 to T7, T13, K1, K2, K3, K6, I1 and G1 again; each says what it was before. The largest shift was in K1, five points. Entries that we cannot run in full are marked "not recounted". *Rule:* after a change in reading the text, everything that stands on it is counted again.
 
 ## Data still untouched
 
