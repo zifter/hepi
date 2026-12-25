@@ -4,7 +4,7 @@
 
 | Question | Best answer so far | Limit | What would settle it |
 | --- | --- | --- | --- |
-| Do copies help? | Yes, a little: 0.322 of the hidden places right, 0.254 without copies ([G1](../HYPOTHESES.md#g1)) | Hidden signs, not real losses | Places that a later join has filled |
+| Do copies help? | Yes, a little: 0.324 of the hidden places right, 0.255 without copies ([G1](../HYPOTHESES.md#g1)) | Hidden signs, not real losses | Places that a later join has filled |
 | Does the program know when it is right? | Yes: sure about one place in ten, and right in 96.6% of those | Mostly stock phrases. With one tablet behind the answer, 0.921 | A test on rare texts only |
 | How long may the gap be? | Not known in general: the number of lost signs was given | Long gaps mostly come back wrong | A program that also finds the length |
 

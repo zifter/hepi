@@ -50,6 +50,7 @@ A condition is data, not code: `{"metric": "gain", "bound": "ci_low", "op": ">",
 | `auc` | chance that a `positive` pair has a smaller value than a `negative` one | `column`, `positive`, `negative`, `higher`, `bins` |
 | `auc_gain` | the same minus the same for `over` | and `over` |
 | `mean`, `median`, `mean_gain` | average, middle value, average difference | `column`, `over` |
+| `calibration` | average gap between a stated chance and the share right; a row is a group of answers | `column`, `over`, `weight` |
 | `above` | share of rows above `limit` | `column`, `limit` |
 | `is` | share of rows with one of `words` | `column`, `words` |
 

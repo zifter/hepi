@@ -105,7 +105,7 @@ python verify.py H1          # recount the numbers of H1 and apply its rule, sec
 python verify.py --stale     # what is due for another look, and why
 ```
 
-Eight entries run from the open data ([T3](HYPOTHESES.md#t3) to [T7](HYPOTHESES.md#t7), [K1](HYPOTHESES.md#k1) to [K3](HYPOTHESES.md#k3)), 31 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
+Ten entries run from the open data ([T3](HYPOTHESES.md#t3) to [T7](HYPOTHESES.md#t7), [K1](HYPOTHESES.md#k1) to [K3](HYPOTHESES.md#k3), [G1](HYPOTHESES.md#g1), [I1](HYPOTHESES.md#i1)), 29 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
 
 ## Open questions
 

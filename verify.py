@@ -105,6 +105,9 @@ def count(spec, path):
         x = col(t, spec["column"])
     elif kind == "mean_gain":
         x = col(t, spec["column"]) - col(t, spec["over"])
+    elif kind == "calibration":  # rows are bins: stated chance, share right, number of answers
+        n = col(t, spec["weight"])
+        return [float(np.average(np.abs(col(t, spec["column"]) - col(t, spec["over"])), weights=n)), None, None]
     elif kind == "above":  # share of rows with a value above a limit
         x = np.where(np.isfinite(col(t, spec["column"])), col(t, spec["column"]) > spec["limit"], np.nan)
     elif kind == "is":  # share of rows with a certain word
@@ -132,7 +135,8 @@ def count(spec, path):
 def where(i, file, full):
     """The saved table, or the one that a full run has just written."""
     owner, name = file.split("/") if "/" in file else (i, file)
-    return WORK / "results" / f"{owner}.csv" if full else C.CARDS / owner / name
+    run = f"{owner}.csv" if name == "data.csv" else f"{owner}-{name}"  # data.csv of G1 is G1.csv, sure.csv is G1-sure.csv
+    return WORK / "results" / run if full else C.CARDS / owner / name
 
 
 def compare(card, got, full=False):
@@ -157,6 +161,7 @@ def missing(card):
     out = []
     if not (DATA / SNAPSHOT).is_file():
         out.append("the eBL text snapshot (74 MB): python src/fetch.py")
+    out += [how for f, how in card["needs"].get("files", {}).items() if not (DATA / f).is_file()]
     for name, file in card["needs"].get("packages", {}).items():
         if importlib.util.find_spec(name) is None:
             out.append(f"the package {name}: pip install -r {file}")
