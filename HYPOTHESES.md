@@ -148,7 +148,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Compared:** the predicted line shift between two pieces on 40 real joins, and "physically impossible" rules.
 - **Result (tuning):** right shift 0.35 [0.19; 0.51], against 0.38 for the older method. The physical rules scored 0.696 and lowered top-10 by 0.008.
 - **Control:** random shifts scored 0.603 on the physical rules.
-- **Verdict: not proven.** **Verdict changed on 2026-12-25**, was "fails": the difference is −0.025 [−0.178; 0.125], so 40 joins cannot rule out a gain of ten points.
+- **Verdict: not proven.** **Verdict changed on 2026-12-25**, was "fails": the difference is −0.025 [−0.171; 0.119], so 40 joins cannot rule out a gain of ten points.
 - **Repeated:** rewritten for this repository and run from the open data, both methods are right on the same number of joins, 14 and 15 of 40. The physical rules are not part of that code.
 - **Weak point:** few joins with a known shift.
 - **Code:** [shift.py](src/shift.py), [place.py](src/place.py).
