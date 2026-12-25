@@ -57,6 +57,14 @@ The level is computed too.
 
 It checks the order, the arithmetic and that nothing is left out. It cannot tell whether the data are right, whether this is the right measure, or whether an explanation was forgotten. That is what reviewers are for.
 
+## Is the pair already known?
+
+Every pair that a method puts forward goes through `python known.py A B` before anyone hears of it, and its output goes into the PR. For a list, use `python known.py --file pairs.csv`. It searches [joins stated by others](known-joins/README.md) and always names the source.
+
+- **"Not found in these sources" is the strongest answer it gives.** The list is incomplete, so a person still opens the eBL pages of both pieces.
+- **An empty field is not an answer.** The `joins` field of the eBL snapshot of 2023 is empty for all 23,288 pieces. We took that for "no join known" and overlooked an old one.
+- **Use it after the search, never inside it.** Training on the list, or choosing settings with it, spoils every later test.
+
 ## Background
 
 Claims must be open to refutation: Popper, *The Logic of Scientific Discovery* ([edition of 2005](https://doi.org/10.4324/9780203994627)). Rule first: [Wagenmakers and others 2012](https://doi.org/10.1177/1745691612463078), [Nosek and others 2018](https://doi.org/10.1073/pnas.1708274114). Small tests mislead: [Button and others 2013](https://doi.org/10.1038/nrn3475). Many tries produce false finds: [Simmons and others 2011](https://doi.org/10.1177/0956797611417632), [Benjamini and Hochberg 1995](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x). We checked these records in Crossref and have not read the works in full for this page.

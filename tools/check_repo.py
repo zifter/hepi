@@ -1,14 +1,15 @@
-"""Checks what may be in the repository: no photos (drawings as assets/*.svg are fine), no large or binary files, no local paths or e-mail addresses, and well-formed candidate files, log entries and hypothesis cards.
+"""Checks what may be in the repository: no photos (drawings as assets/*.svg are fine), no large or binary files, no local paths or e-mail addresses, and well-formed candidate files, log entries, hypothesis cards and lines of known-joins/.
 
 Usage: check_repo.py. Looks at every file git knows about or would add. Exit code 1 if something is wrong."""
 
-import re, subprocess, sys
+import csv, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT)]
 sys.dont_write_bytecode = True
-import build_site, cards
+import build_site, cards, known
+
 MAX = 300_000  # bytes per file
 TEXT = {".md", ".py", ".c", ".csv", ".txt", ".toml", ".yml", ".yaml", ".json", ".bib"}
 NAMES = {"LICENSE", ".gitignore"}
@@ -54,6 +55,55 @@ def log_entry(name, text):
     return out + [f"line missing or empty: {x}" for x in LOG if not re.search(rf"^- \*\*{x}:\*\* *\S", text, re.M)]
 
 
+ADDRESS = {
+    "tlhdig": r"https://zenodo\.org/records/24373727",
+    "cdli": r"https://cdli\.earth/P\d{6}",
+    "ebl-2023": r"https://www\.ebl\.lmu\.de/library/\S+",
+    "hepi": r"https://\S+",
+}
+DAY = re.compile(r"\d{4}-\d\d-\d\d")
+
+
+def registry(path, text):
+    """Problems of one table in known-joins/."""
+    p = Path(path)
+    src = p.parent.name
+    R = list(csv.reader(text.split("\n")[:-1]))
+    if src not in known.SOURCES or len(p.parts) != 3:
+        return [f"unknown source {src}: add it to known.SOURCES, with its licence in known-joins/README.md"]
+    if p.name.startswith("unresolved"):
+        want = ["source_id", "as_written", "reason", "url"]
+        return [f"line {n}: needs {len(want)} filled cells" for n, r in enumerate(R, 1) if len(r) != len(want) or not all(r)] + (
+            [] if R and R[0] == want else ["wrong heading"]
+        )
+    if not R or R[0] != known.COLUMNS:
+        return ["wrong heading, it must be " + ",".join(known.COLUMNS)]
+    out, seen = [], set()
+    for n, r in enumerate(R[1:], 2):
+        if len(r) != len(known.COLUMNS):
+            out.append(f"line {n}: {len(r)} cells instead of {len(known.COLUMNS)}")
+            continue
+        d = dict(zip(known.COLUMNS, r))
+        a, b = known.key(d["a"]), known.key(d["b"])
+        same = (frozenset((a, b)), d["relation"], d["source_id"])
+        for bad, what in (
+            (not re.search(r"\d", a) or not re.search(r"\d", b), "a piece has no number"),
+            (a == b, "both pieces are the same"),
+            (known.show(d["a"]) != d["a"] or known.show(d["b"]) != d["b"], "spelling differs from known.show()"),
+            (d["relation"] not in known.RELATIONS, f"unknown relation {d['relation']}"),
+            (d["source"] != src, f"source {d['source']} in the folder {src}: licences must not be mixed"),
+            (not d["source_id"], "no source_id"),
+            (not re.fullmatch(ADDRESS[src], d["url"]), "the address does not belong to the source"),
+            (not DAY.fullmatch(d["checked_on"]), "checked_on must be a date"),
+            (d["stated_date"] and not re.fullmatch(r"\d{4}(-\d\d){0,2}", d["stated_date"]), "stated_date must be a date or empty"),
+            (same in seen, "the same line twice"),
+        ):
+            if bad:
+                out.append(f"line {n}: {what}")
+        seen.add(same)
+    return out
+
+
 def problems(path, data):
     """Problems of one file, given its path inside the repository and its bytes."""
     p = Path(path)
@@ -78,6 +128,8 @@ def problems(path, data):
         out += candidate(p.name, text)
     if p.parts[0] == "log" and p.name != "README.md":
         out += log_entry(p.name, text)
+    if p.parts[0] == "known-joins" and p.suffix == ".csv":
+        out += registry(path, text)
     return out
 
 

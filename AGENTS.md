@@ -53,11 +53,13 @@ A mistake in shared data or code reaches further than one result. Name every ent
 
 ## Candidate pairs
 
+**First run `python known.py A B`** and paste its output into the PR. It searches [known joins](known-joins/README.md) on your computer. If it finds nothing, write "not found in these sources", never "new": the list is incomplete. The `joins` field of the 2023 snapshot is empty for every piece and proves nothing. Ask your user to open the eBL pages of both pieces. Never use the list for training or tuning.
+
 A promising pair goes into [candidates/](candidates/README.md) through a PR, with the template. Its status is `unverified`. **Do not call it a join**, in the PR or anywhere else, until a specialist has confirmed it. The arguments against are as important as those for.
 
 ## What never goes into a PR
 
-- Photos or cut-outs of tablets, 3D models, model weights, copies of datasets. Link to the source.
+- Photos or cut-outs of tablets, 3D models, model weights, copies of datasets. Link to the source. The only exception is [known-joins/](known-joins/README.md): numbers of joined pieces with their source, one folder for each licence. Do not add joins collected from the eBL site.
 - Anything from a dataset without a licence, or against its licence ([SOURCES.md](SOURCES.md)).
 - A scholar's name next to an opinion about a pair, unless the scholar writes the PR. Cite publications instead.
 - Personal data, keys, absolute paths from your computer.

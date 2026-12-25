@@ -4,7 +4,7 @@ Articles and books are in [LITERATURE.md](LITERATURE.md). This page is about dat
 
 What the data is, who made it, what you may do with it, and how much you must download. A credit here does not mean that the authors know or support this project.
 
-**You need only tier 1 to start.** `python src/fetch.py` downloads it and nothing else. `python src/fetch.py --list` shows everything. This repository holds no copies of any dataset.
+**You need only tier 1 to start.** `python src/fetch.py` downloads it and nothing else. `python src/fetch.py --list` shows everything. This repository holds no copies of any dataset. The one thing taken over is [a list of known joins](known-joins/README.md): numbers of pieces, the kind of link and the address of the record, in one folder for each licence.
 
 | Tier | Download | Needed for | Command |
 | --- | --- | --- | --- |
@@ -22,7 +22,8 @@ Checked on 2026-12-25 unless marked otherwise. **Licences below are our reading,
 - Y. Cobanoglu, *Transliterated Fragments of the Electronic Babylonian Literature Project (eBL)*, [Zenodo 10018951](https://zenodo.org/records/10018951). Paper: Y. Cobanoglu, J. Laasonen, F. Simonjetz, I. Khait, S. Cohen, Z. Földi, A. Hätinen, A. Heinrich, T. Mitto, G. Rozzi, L. Sáenz, E. Jiménez, *Transliterated Cuneiform Tablets of the Electronic Babylonian Library Platform*, JOHD 2024, [doi:10.5334/johd.148](https://doi.org/10.5334/johd.148).
 - `fragments.json`, 73,854,507 bytes, md5 `71538e2d86c8ba6d47f499892bb3e5d3`. 23,288 fragments with text and scholars' remarks.
 - **Licence: the two sources disagree.** The Zenodo record says CC BY 4.0. The paper says CC BY-NC-SA 4.0 for the same file. We follow the stricter one: credit the authors, no commercial use, same licence for derived data.
-- Known joins and copies are extracted from the remarks by [labels.py](src/labels.py). The lists stay on your computer.
+- **The field `joins` is empty for all 23,288 pieces.** It does not mean that no join is known. Joins are named only in the remarks.
+- Known joins and copies are extracted from the remarks by [labels.py](src/labels.py). These lists, with their halves for tests, stay on your computer. The joins named in the remarks, numbers only, are in [known-joins/ebl-2023/](known-joins/README.md) under CC BY-NC-SA 4.0.
 
 ### Newer eBL signs and joins: not available from us yet
 
@@ -32,10 +33,10 @@ Two later collections were used for R1, T5 to T12 and P2: the signs of 40,259 fr
 
 | Item | Authors | Size | Licence | Checksum |
 | --- | --- | --- | --- | --- |
-| `cdli` [catalogue and texts](https://github.com/cdli-gh/data), last update August 2022 | Cuneiform Digital Library Initiative | 242 MB | No licence file in the repository. The [CDLI terms](https://cdli.earth/terms-of-use) allow copying and reuse of texts "according to common and fair academic practice" and ask for a mention of CDLI. They do not mention the catalogue. Images: non-commercial only | sha256 from Git LFS |
+| `cdli` [catalogue and texts](https://github.com/cdli-gh/data), last update August 2022 | Cuneiform Digital Library Initiative | 242 MB | No licence file in the repository. The [CDLI terms](https://cdli.earth/terms-of-use) allow copying and reuse of texts "according to common and fair academic practice" and ask for a mention of CDLI. **They do not mention the catalogue.** From it we pass on only the numbers of joined pieces, the kind of link and the address of the record, in [known-joins/cdli/](known-joins/README.md), and name CDLI as the source. Images: non-commercial only | sha256 from Git LFS |
 | `oracc` [project archives](https://oracc.museum.upenn.edu/) | the authors of each ORACC project | 1.8 GB, 144 projects | **Not verified page by page.** The default is reported to be CC BY-SA 3.0; single projects differ. Check the project you use. On 2026-12-25 some programs refused the certificate of the site | none given |
 | `cuneiml` [Zenodo 10806319](https://zenodo.org/records/10806319), v1.2 | D. Chen, A. Agarwal, T. Berg-Kirkpatrick, J. Myerston | 205 MB | CC BY 4.0 | md5 `fb11e8d06d9f03030f4b19def7621034` |
-| `tlhdig` *Thesaurus Linguarum Hethaeorum digitalis (TLHdig) Beta Version 0.4*, [Zenodo 24373727](https://zenodo.org/records/24373727), used in T13 and K6 | G. Müller, D. Prechel, E. Rieken, D. Schwemer | 79 MB | **The two sources disagree:** the record says CC BY 4.0, the website CC BY-SA 4.0. We follow the stricter one: credit the authors, same licence for derived data | md5 `a31a1ac9808ac77432466a910ed85969` |
+| `tlhdig` *Thesaurus Linguarum Hethaeorum digitalis (TLHdig) Beta Version 0.4*, [Zenodo 24373727](https://zenodo.org/records/24373727), used in T13 and K6 | G. Müller, D. Prechel, E. Rieken, D. Schwemer | 79 MB | **The two sources disagree:** the record says CC BY 4.0, the website CC BY-SA 4.0. We follow the stricter one: credit the authors, same licence for derived data. The joins from the file headers are in [known-joins/tlhdig/](known-joins/README.md) under CC BY-SA 4.0 | md5 `a31a1ac9808ac77432466a910ed85969` |
 | `evacun` [Zenodo 17220688](https://zenodo.org/records/17220688), v0.1 | A. Anderson | 15 MB | CC0 | md5 per file, in the record |
 
 ## Tier 3: photos
