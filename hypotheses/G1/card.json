@@ -10,8 +10,8 @@
   "ru": "Отложенные данные"
  },
  "result": {
-  "en": "32.4% right; the sure tenth of the answers 96.8%",
-  "ru": "верно 32.4%; среди уверенной десятой части 96.8%"
+  "en": "32.5% right; the sure ninth of the answers 95.9%",
+  "ru": "верно 32.5%; среди уверенной девятой части 95.9%"
  },
  "observation": {
   "en": "Many texts were copied again and again. What is broken off on one tablet often survives on another.",
@@ -59,8 +59,8 @@
     "ru": "Ответ взят с куска той же таблички или с её второй записи."
    },
    "how": {
-    "en": "Known pieces of one tablet and near-identical records are never used as copies. With a stricter filter 0.321 instead of 0.324. Unknown pieces of the same tablet may remain.",
-    "ru": "Известные куски одной таблички и почти одинаковые записи копиями не служат. С более строгим отсевом 0.321 вместо 0.324. Неизвестные куски той же таблички могли остаться."
+    "en": "Known pieces of one tablet and near-identical records are never used as copies. With a stricter filter 0.322 instead of 0.325. Unknown pieces of the same tablet may remain.",
+    "ru": "Известные куски одной таблички и почти одинаковые записи копиями не служат. С более строгим отсевом 0.322 вместо 0.325. Неизвестные куски той же таблички могли остаться."
    },
    "metric": "strict"
   },
@@ -78,8 +78,8 @@
  ],
  "plan": {
   "data": {
-   "en": "21,239 hidden gaps of 1 to 10 surviving signs on 5,493 tablets, inside a line or at a real break. Signs in [ ] are never used, neither as question nor as answer.",
-   "ru": "21 239 спрятанных мест по 1–10 уцелевших знаков на 5 493 табличках, внутри строки или у настоящего излома. Знаки в [ ] не используются нигде: ни в вопросе, ни в ответе."
+   "en": "21,271 hidden gaps of 1 to 10 surviving signs on 5,494 tablets, inside a line or at a real break. Signs in [ ] are never used, neither as question nor as answer.",
+   "ru": "21 271 спрятанных мест по 1–10 уцелевших знаков на 5 494 табличках, внутри строки или у настоящего излома. Знаки в [ ] не используются нигде: ни в вопросе, ни в ответе."
   },
   "unit": {
    "en": "tablet",
@@ -150,9 +150,9 @@
     "en": "Gain over the same language model without copies",
     "ru": "Прибавка к той же языковой модели без копий"
    },
-   "value": 0.069,
-   "low": 0.064,
-   "high": 0.074,
+   "value": 0.07,
+   "low": 0.065,
+   "high": 0.075,
    "compute": {
     "file": "data.csv",
     "kind": "mean_gain",
@@ -165,9 +165,9 @@
     "en": "Gain over the closest copy",
     "ru": "Прибавка к ближайшей копии"
    },
-   "value": 0.103,
-   "low": 0.098,
-   "high": 0.108,
+   "value": 0.104,
+   "low": 0.099,
+   "high": 0.109,
    "compute": {
     "file": "data.csv",
     "kind": "mean_gain",
@@ -180,9 +180,9 @@
     "en": "Right among sure answers (stated chance 0.9 or more)",
     "ru": "Верно среди уверенных ответов (уверенность от 0.9)"
    },
-   "value": 0.968,
-   "low": 0.96,
-   "high": 0.975,
+   "value": 0.959,
+   "low": 0.951,
+   "high": 0.967,
    "compute": {
     "file": "answers.csv",
     "kind": "mean",
@@ -194,9 +194,9 @@
     "en": "Share of sure answers, minus the same without copies",
     "ru": "Доля уверенных ответов минус то же без копий"
    },
-   "value": 0.033,
-   "low": 0.029,
-   "high": 0.036,
+   "value": 0.038,
+   "low": 0.035,
+   "high": 0.042,
    "compute": {
     "file": "sure.csv",
     "kind": "mean_gain",
@@ -225,9 +225,9 @@
     "en": "Every hidden sign right, with copies",
     "ru": "Все спрятанные знаки верны, с копиями"
    },
-   "value": 0.324,
-   "low": 0.316,
-   "high": 0.332,
+   "value": 0.325,
+   "low": 0.318,
+   "high": 0.333,
    "compute": {
     "file": "data.csv",
     "kind": "mean",
@@ -240,7 +240,7 @@
     "ru": "То же, одна языковая модель"
    },
    "value": 0.255,
-   "low": 0.248,
+   "low": 0.249,
    "high": 0.262,
    "compute": {
     "file": "data.csv",
@@ -253,8 +253,8 @@
     "en": "The same, closest copy alone",
     "ru": "То же, одна ближайшая копия"
    },
-   "value": 0.221,
-   "low": 0.214,
+   "value": 0.222,
+   "low": 0.215,
    "high": 0.229,
    "compute": {
     "file": "data.csv",
@@ -281,24 +281,24 @@
     "en": "Share of gaps with a sure answer",
     "ru": "Доля пробелов с уверенным ответом"
    },
-   "value": 0.102,
-   "low": 0.097,
-   "high": 0.107,
+   "value": 0.112,
+   "low": 0.107,
+   "high": 0.117,
    "compute": {
     "file": "sure.csv",
     "kind": "mean",
     "column": "sure"
    },
-   "shown": "10.2%"
+   "shown": "11.2%"
   },
   "one_copy": {
    "label": {
     "en": "Right among sure answers that rest on one tablet",
     "ru": "Верно среди уверенных ответов, где опора одна табличка"
    },
-   "value": 0.922,
-   "low": 0.872,
-   "high": 0.966,
+   "value": 0.93,
+   "low": 0.887,
+   "high": 0.971,
    "compute": {
     "file": "answers.csv",
     "kind": "mean",
@@ -313,9 +313,9 @@
     "en": "Every sign right, near-duplicate tablets also removed",
     "ru": "Все знаки верны, почти одинаковые таблички тоже убраны"
    },
-   "value": 0.321,
-   "low": 0.313,
-   "high": 0.329,
+   "value": 0.322,
+   "low": 0.314,
+   "high": 0.33,
    "compute": {
     "file": "sure.csv",
     "kind": "mean",
@@ -328,8 +328,8 @@
   "ru": "Условия успеха записаны до счёта на отложенных табличках, но в личных заметках: снаружи это не проверить. Условия провала добавлены вместе с карточкой. 2026-12-25 проверка посчитана заново опубликованным кодом, правило то же."
  },
  "conclusion": {
-  "en": "Copies help, and the program knows when it knows: it is sure about one gap in ten and then right in 96.8%. For the other nine it should stay silent. The gain is modest, and long gaps stay hard: 4 to 10 signs inside a line come back whole in 11.9%.",
-  "ru": "Копии помогают, и программа знает, когда знает: она уверена в одном пробеле из десяти и тогда права в 96.8%. В остальных девяти ей лучше молчать. Прибавка скромная, а длинные пробелы трудны: 4–10 знаков внутри строки целиком угаданы в 11.9%."
+  "en": "Copies help, and the program knows when it knows: it is sure about one gap in nine and then right in 95.9%. For the other eight it should stay silent. The gain is modest, and long gaps stay hard: 4 to 10 signs inside a line come back whole in 11.9%.",
+  "ru": "Копии помогают, и программа знает, когда знает: она уверена в одном пробеле из девяти и тогда права в 95.9%. В остальных восьми ей лучше молчать. Прибавка скромная, а длинные пробелы трудны: 4–10 знаков внутри строки целиком угаданы в 11.9%."
  },
  "weak": {
   "en": "Tested on signs that survive; real losses may be harder. The number of lost signs was given. Editors may have read worn signs with the copies in hand, which flatters the match.",
@@ -419,7 +419,7 @@
      "hidden": "ip",
      "after": "-pa-lis-ma",
      "answer": "lip",
-     "sure": 0.92,
+     "sure": 0.9,
      "right": false,
      "copy": "K.2451",
      "copy_before": "šar-ra za-nin-šu₂ ki-niš ",
@@ -433,9 +433,71 @@
     "url": "https://zenodo.org/records/10018951"
    },
    "caption": {
-    "en": "Both answers were called sure. The first is a stock phrase. The second is wrong because the only copy has another form of the verb. We picked these two for clarity from a random draw.",
-    "ru": "Оба ответа программа назвала уверенными. Первый: стандартный оборот. Второй неверен, потому что в единственной копии другая форма глагола. Эти два выбраны для наглядности из случайной выборки."
+    "en": "Both answers were called sure. The first is a stock phrase. The second is wrong because the only copy has another form of the verb. We picked these two for clarity from a random draw. The first comes from the first count.",
+    "ru": "Оба ответа программа назвала уверенными. Первый: стандартный оборот. Второй неверен, потому что в единственной копии другая форма глагола. Эти два выбраны для наглядности из случайной выборки. Первый взят из первого счёта."
    }
   }
- }
+ },
+ "before": [
+  {
+   "date": "2026-12-25",
+   "why": {
+    "en": "A lone bar between two languages was read as part of a sign, so some restored signs counted as surviving. The text of 577 of 23,288 pieces changed.",
+    "ru": "Одиночная черта между двумя языками читалась как часть знака, и часть восстановленных знаков считалась уцелевшими. Изменился текст 577 кусков из 23 288."
+   },
+   "verdict": "holds",
+   "numbers": {
+    "gain_copies": [
+     0.069,
+     0.064,
+     0.074
+    ],
+    "gain_closest": [
+     0.103,
+     0.098,
+     0.108
+    ],
+    "sure_right": [
+     0.968,
+     0.96,
+     0.975
+    ],
+    "sure_gain": [
+     0.033,
+     0.029,
+     0.036
+    ],
+    "program": [
+     0.324,
+     0.316,
+     0.332
+    ],
+    "no_copies": [
+     0.255,
+     0.248,
+     0.262
+    ],
+    "closest": [
+     0.221,
+     0.214,
+     0.229
+    ],
+    "sure_share": [
+     0.102,
+     0.097,
+     0.107
+    ],
+    "one_copy": [
+     0.922,
+     0.872,
+     0.966
+    ],
+    "strict": [
+     0.321,
+     0.313,
+     0.329
+    ]
+   }
+  }
+ ]
 }

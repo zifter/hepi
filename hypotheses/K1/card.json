@@ -4,14 +4,14 @@
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "runs",
- "verdict": "fails",
+ "verdict": "not proven",
  "evidence": {
   "en": "Held-out",
   "ru": "Отложенные данные"
  },
  "result": {
-  "en": "copy ranked higher in 48–58%",
-  "ru": "копия выше в 48–58% случаев"
+  "en": "copy ranked higher in 53.5%",
+  "ru": "копия выше в 53.5% случаев"
  },
  "observation": {
   "en": "Search finds similar text, and a copy of a text is similar too.",
@@ -98,9 +98,9 @@
     "en": "Copy ranked above the join, new search",
     "ru": "Копия выше стыка, новый поиск"
    },
-   "value": 0.583,
-   "low": 0.483,
-   "high": 0.694,
+   "value": 0.535,
+   "low": 0.439,
+   "high": 0.635,
    "compute": {
     "file": "T7/data.csv",
     "kind": "mean",
@@ -115,9 +115,9 @@
     "en": "The same, plain search",
     "ru": "То же, простой поиск"
    },
-   "value": 0.535,
-   "low": 0.436,
-   "high": 0.647,
+   "value": 0.559,
+   "low": 0.455,
+   "high": 0.659,
    "compute": {
     "file": "T7/data.csv",
     "kind": "mean",
@@ -133,12 +133,12 @@
   "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
  },
  "conclusion": {
-  "en": "A high place in the list does not mean the same tablet.",
-  "ru": "Высокое место в списке не значит, что это та же табличка."
+  "en": "The search is not shown to put joins above copies: it looks like a coin toss. The rule no longer says \"fails\", because the lower end, 0.439, is just under the mark of 0.45. This is not good news for the search.",
+  "ru": "Не показано, что поиск ставит стыки выше копий: похоже на монетку. «Не подтвердилось» правило больше не даёт: нижняя граница 0.439 чуть ниже порога 0.45. Для поиска это не хорошая новость."
  },
  "weak": {
-  "en": "A side number of the final test.",
-  "ru": "Побочное число итоговой проверки."
+  "en": "A side number of the final test, and close to the mark: before the correction of our parser the copy stood higher in 74 of 127 cases, now in 68.",
+  "ru": "Побочное число итоговой проверки, и близко к порогу: до исправления разбора текста копия стояла выше в 74 случаях из 127, теперь в 68."
  },
  "learned": {
   "en": "Finding the text and finding the tablet are different tasks.",
@@ -208,5 +208,27 @@
   "where": {
    "has_join_and_copy": "1"
   }
- }
+ },
+ "before": [
+  {
+   "date": "2026-12-25",
+   "why": {
+    "en": "A lone bar between two languages was read as part of a sign, so some restored signs counted as surviving. The text of 577 of 23,288 pieces changed.",
+    "ru": "Одиночная черта между двумя языками читалась как часть знака, и часть восстановленных знаков считалась уцелевшими. Изменился текст 577 кусков из 23 288."
+   },
+   "verdict": "fails",
+   "numbers": {
+    "above": [
+     0.583,
+     0.483,
+     0.694
+    ],
+    "baseline": [
+     0.535,
+     0.436,
+     0.647
+    ]
+   }
+  }
+ ]
 }

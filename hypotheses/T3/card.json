@@ -10,8 +10,8 @@
   "ru": "Данные настройки"
  },
  "result": {
-  "en": "top-50 +0.135, and +0.215 without restorations; the encoder adds nothing there",
-  "ru": "первые 50: +0.135, без восстановлений +0.215; сеть там ничего не добавляет"
+  "en": "top-50 +0.135, and +0.232 without restorations; the encoder adds nothing there",
+  "ru": "первые 50: +0.135, без восстановлений +0.232; сеть там ничего не добавляет"
  },
  "observation": {
   "en": "Each signal of the text sees something else: signs, words, neighbours, a trained encoder.",
@@ -106,8 +106,8 @@
     "ru": "Поиск по знакам, первые 50"
    },
    "value": 0.582,
-   "low": 0.498,
-   "high": 0.665,
+   "low": 0.496,
+   "high": 0.662,
    "compute": {
     "file": "data.csv",
     "kind": "top",
@@ -121,8 +121,8 @@
     "ru": "Сводные признаки, первые 50"
    },
    "value": 0.696,
-   "low": 0.616,
-   "high": 0.766,
+   "low": 0.622,
+   "high": 0.769,
    "compute": {
     "file": "data.csv",
     "kind": "top",
@@ -136,7 +136,7 @@
     "ru": "Сводные признаки и сеть, первые 50"
    },
    "value": 0.717,
-   "low": 0.644,
+   "low": 0.643,
    "high": 0.787,
    "compute": {
     "file": "data.csv",
@@ -152,8 +152,8 @@
     "ru": "Одна сеть, первые 50"
    },
    "value": 0.392,
-   "low": 0.306,
-   "high": 0.477,
+   "low": 0.308,
+   "high": 0.479,
    "compute": {
     "file": "data.csv",
     "kind": "top",
@@ -168,8 +168,8 @@
     "ru": "Прирост всего вместе к поиску по знакам, первые 50"
    },
    "value": 0.135,
-   "low": 0.086,
-   "high": 0.186,
+   "low": 0.087,
+   "high": 0.188,
    "compute": {
     "file": "data.csv",
     "kind": "top_gain",
@@ -185,7 +185,7 @@
     "ru": "Прирост одной сводки, первые 50"
    },
    "value": 0.114,
-   "low": 0.062,
+   "low": 0.064,
    "high": 0.165,
    "compute": {
     "file": "data.csv",
@@ -217,9 +217,9 @@
     "en": "The same gain on surviving signs only",
     "ru": "Тот же прирост только на уцелевших знаках"
    },
-   "value": 0.215,
-   "low": 0.146,
-   "high": 0.285,
+   "value": 0.232,
+   "low": 0.162,
+   "high": 0.303,
    "compute": {
     "file": "data.csv",
     "kind": "top_gain",
@@ -235,8 +235,8 @@
     "ru": "Только уцелевшие знаки: поиск по знакам, первые 50"
    },
    "value": 0.35,
-   "low": 0.268,
-   "high": 0.427,
+   "low": 0.274,
+   "high": 0.429,
    "compute": {
     "file": "data.csv",
     "kind": "top",
@@ -249,9 +249,9 @@
     "en": "Surviving signs only: everything together, first 50",
     "ru": "Только уцелевшие знаки: всё вместе, первые 50"
    },
-   "value": 0.565,
-   "low": 0.48,
-   "high": 0.647,
+   "value": 0.582,
+   "low": 0.496,
+   "high": 0.665,
    "compute": {
     "file": "data.csv",
     "kind": "top",
@@ -265,9 +265,9 @@
     "en": "Surviving signs only: gain of the combination alone",
     "ru": "Только уцелевшие знаки: прирост одной сводки"
    },
-   "value": 0.211,
-   "low": 0.143,
-   "high": 0.278,
+   "value": 0.219,
+   "low": 0.153,
+   "high": 0.286,
    "compute": {
     "file": "data.csv",
     "kind": "top_gain",
@@ -281,9 +281,9 @@
     "en": "Surviving signs only: what the encoder adds",
     "ru": "Только уцелевшие знаки: сколько добавляет сеть"
    },
-   "value": 0.004,
-   "low": -0.022,
-   "high": 0.028,
+   "value": 0.013,
+   "low": -0.013,
+   "high": 0.042,
    "compute": {
     "file": "data.csv",
     "kind": "top_gain",
@@ -299,16 +299,16 @@
   "ru": "Правило приведено к этому виду позже, когда результат уже был известен. Первая версия карточки судила только о сети, хотя вопрос называет обе части; исправлено 2026-12-25. Контроль без восстановленных знаков посчитан в тот же день, уже после того, как правило было записано."
  },
  "conclusion": {
-  "en": "The combined signals find more partners than sign search, also without restored signs. That is their work, not the encoder’s: without restored signs it adds 0.004 [−0.022; 0.028].",
-  "ru": "Сводные признаки находят больше партнёров, чем поиск по знакам, в том числе без восстановленных знаков. Это заслуга признаков, а не сети: без восстановленных знаков она добавляет 0.004 [−0.022; 0.028]."
+  "en": "The combined signals find more partners than sign search, also without restored signs. That is their work, not the encoder’s: without restored signs it adds 0.013 [−0.013; 0.042].",
+  "ru": "Сводные признаки находят больше партнёров, чем поиск по знакам, в том числе без восстановленных знаков. Это заслуга признаков, а не сети: без восстановленных знаков она добавляет 0.013 [−0.013; 0.042]."
  },
  "weak": {
   "en": "Tuning data: the signals were chosen on these same queries. The rule judges everything together, so it says nothing in favour of the encoder.",
   "ru": "Данные настройки: признаки выбраны на этих же запросах. Правило судит обо всём вместе и ничего не говорит в пользу сети."
  },
  "learned": {
-  "en": "Restored signs lift every method: without them sign search falls from 0.582 to 0.350, everything together from 0.717 to 0.565.",
-  "ru": "Восстановленные знаки помогают любому способу: без них поиск по знакам падает с 0.582 до 0.350, всё вместе с 0.717 до 0.565."
+  "en": "Restored signs lift every method: without them sign search falls from 0.582 to 0.350, everything together from 0.717 to 0.582.",
+  "ru": "Восстановленные знаки помогают любому способу: без них поиск по знакам падает с 0.582 до 0.350, всё вместе с 0.717 до 0.582."
  },
  "look": {
   "en": "The main number again (gain of everything together over sign search, first 50), and the same answer from the rule.",
@@ -375,5 +375,72 @@
     "ru": "одна сеть"
    }
   }
- }
+ },
+ "before": [
+  {
+   "date": "2026-12-25",
+   "why": {
+    "en": "A lone bar between two languages was read as part of a sign, so some restored signs counted as surviving. The text of 577 of 23,288 pieces changed.",
+    "ru": "Одиночная черта между двумя языками читалась как часть знака, и часть восстановленных знаков считалась уцелевшими. Изменился текст 577 кусков из 23 288."
+   },
+   "verdict": "holds",
+   "numbers": {
+    "sign_search": [
+     0.582,
+     0.498,
+     0.665
+    ],
+    "combined": [
+     0.696,
+     0.616,
+     0.766
+    ],
+    "with_encoder": [
+     0.717,
+     0.644,
+     0.787
+    ],
+    "encoder": [
+     0.392,
+     0.306,
+     0.477
+    ],
+    "gain": [
+     0.135,
+     0.086,
+     0.186
+    ],
+    "gain_combined": [
+     0.114,
+     0.062,
+     0.165
+    ],
+    "clean": [
+     0.215,
+     0.146,
+     0.285
+    ],
+    "clean_sign_search": [
+     0.35,
+     0.268,
+     0.427
+    ],
+    "clean_with_encoder": [
+     0.565,
+     0.48,
+     0.647
+    ],
+    "clean_combined": [
+     0.211,
+     0.143,
+     0.278
+    ],
+    "clean_encoder": [
+     0.004,
+     -0.022,
+     0.028
+    ]
+   }
+  }
+ ]
 }

@@ -196,6 +196,14 @@
     "ru": "Посчитано до исправления ошибки в масштабе фото."
    },
    "link": "trap-scale"
+  },
+  {
+   "reason": "old text",
+   "note": {
+    "en": "One part (text alone) rests on the text as it was read before 2026-12-25, when an error in two-language lines was corrected. It has not been counted again.",
+    "ru": "Одна часть («один текст») опирается на текст, как он читался до 2026-12-25, когда исправлена ошибка в двуязычных строках. Заново она не посчитана."
+   },
+   "link": "trap-bar"
   }
  ],
  "picture": {

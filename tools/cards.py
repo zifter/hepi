@@ -27,9 +27,9 @@ VERDICTS = ("holds", "fails", "not proven")
 LEVELS = ("exploratory", "preregistered", "independently repeated")
 BOUNDS = {"value": 0, "ci_low": 1, "ci_high": 2}
 OPS = {">": lambda a, b: a > b, ">=": lambda a, b: a >= b, "<": lambda a, b: a < b, "<=": lambda a, b: a <= b}
-REASONS = ("changed", "mismatch", "trap", "weak test", "new data", "never", "old")  # in this order of importance
+REASONS = ("changed", "mismatch", "old text", "trap", "weak test", "new data", "never", "old")  # in this order of importance
 STEPS = ("observation", "question", "hypothesis", "if_true", "if_false", "h0", "h1", "conclusion", "weak", "learned", "look")
-HAND = ("mismatch", "trap", "weak test", "new data")  # reasons a person may write into "review"
+HAND = ("mismatch", "old text", "trap", "weak test", "new data")  # reasons a person may write into "review"
 RUN = re.compile(r"src/[a-z0-9_]+\.py( [a-z0-9_]+)*")  # the only commands a card may name
 OLD_CARDS = set(  # written before cards existed: only these may disagree with their own rule, and only if the difference is explained
     "T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 R1 R2 R3 R4 R5 R6 R7 R8 H1 H2 H3 H4 H5 H6 H7 C1 C2 C3 C4 S1 S2 S3 S4 K1 K2 K3 K4 K5 P1 P2 P3 P4".split()
@@ -170,19 +170,23 @@ def in_log(m, text):
 INTERVAL = re.compile(r"([+−-]?\d*\.?\d+)(%?)(?: mm)? \[([+−-]?\d*\.?\d+); ([+−-]?\d*\.?\d+)\]")
 
 
-def wrong_intervals(c, text):
-    """Intervals in prose that belong to a number of this card but have other ends. One step in the last written digit is allowed for rounding."""
-    seen, known = {}, [x for x in c["metrics"].values() if x.get("low") is not None and x.get("high") is not None]
+def wrong_intervals(c, text, earlier=False):
+    """Intervals in prose that belong to a number of this card but have other ends. One step in the last written digit is allowed for rounding.
+    With `earlier`, numbers of an earlier count are right too: a log note keeps the numbers of its time."""
+    seen, known = {}, [(k, x) for k, x in c["metrics"].items() if x.get("low") is not None and x.get("high") is not None]
+    if earlier:
+        old = [(k, v) for b in c.get("before", []) for k, v in b["numbers"].items()]
+        known += [(k, dict(value=v, low=lo, high=hi)) for k, (v, lo, hi) in old if lo is not None and hi is not None]
     for m in INTERVAL.finditer(text):
         raw = [m[1], m[3], m[4]]
         step = [10.0 ** -len(x.partition(".")[2]) for x in raw]
         want = [float(x.replace("−", "-")) for x in raw]
         ends = [
-            [abs(k * x[z] - w) <= s * r + 1e-9 for z, w, s, r in zip(("value", "low", "high"), want, step, (0.5, 1, 1))]
-            for x in known
+            (name, [abs(k * x[z] - w) <= s * r + 1e-9 for z, w, s, r in zip(("value", "low", "high"), want, step, (0.5, 1, 1))])
+            for name, x in known
             for k in [100 if m[2] or max(map(abs, want)) > 1.5 and abs(x["value"]) <= 1 else 1]
         ]
-        for j, e in enumerate(ends):
+        for j, e in ends:
             if e[0]:
                 seen.setdefault(j, []).append((all(e), m[0]))
     # the same value may also stand there for another sample, so one right interval is enough
@@ -210,6 +214,9 @@ def problems(i, c, log=None, root=ROOT, text=None):
             out.append("unknown track")
         if c["status"] not in STATUS:
             out.append("unknown status")
+        for b in c.get("before", []):  # numbers of an earlier count, kept beside the new ones
+            if not pair(b.get("why")) or not b.get("date") or b.get("verdict") not in VERDICTS + ("closed",) or not set(b.get("numbers", {})) <= set(c["metrics"]):
+                out.append("before: needs a date, a reason, the old verdict and old numbers of known metrics")
         for r in c["rivals"]:
             if not pair(r["what"]) or not pair(r["how"]) or r.get("metric") and r["metric"] not in c["metrics"]:
                 out.append("a rival explanation needs 'what', 'how' it was checked, and a known metric or null")
@@ -352,7 +359,7 @@ def all_problems():
         about = [(n, t) for n, t in notes if re.search(rf"\b{i}\b", t)]
         day = about[-1][0][:10] if about else ""  # older notes keep the numbers of their day; two notes of one day may tell a correction
         if day and all(isinstance(x, dict) for x in c["metrics"].values()):
-            out += [f"log/{day}: {i}: {x}" for x in wrong_intervals(c, "\n".join(t for n, t in about if n.startswith(day)))]
+            out += [f"log/{day}: {i}: {x}" for x in wrong_intervals(c, "\n".join(t for n, t in about if n.startswith(day)), earlier=True)]
         for p in sorted((CARDS / i / "checks").glob("*.json")):
             out += [f"{p.relative_to(ROOT)}: {x}" for x in check_problems(p.name, json.loads(p.read_text(encoding="utf8")), c)]
     return out

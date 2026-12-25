@@ -14,7 +14,7 @@ One row per query or pair, for 44 entries, is in [hypotheses/](../hypotheses/REA
 - **Rows of the T7 tables:** *baseline* is the plain search. *reciprocal* also asks whether the query is a good result for the candidate. *strict* is the method we stand by: it does not count restorations that a partner could have supplied. *all restorations* counts them all and is too good to be true. *no restorations* ignores them all.
 - **Intervals** come from resampling whole tablets, not single queries.
 - **"copy ranked above join"** is the share of queries where a known copy stands before the known join. Lower is better, and 0.5 is no better than a coin.
-- **19 of the 617 answer pairs** in the held-out half have a leak: the catalogue entry of one piece names the other. Without them the strict top-10 is 0.458. This check was made with a script that is not published yet.
+- **19 of the 617 answer pairs** in the held-out half have a leak: the catalogue entry of one piece names the other. Without them the strict top-10 was 0.458, counted before [an error in reading the text](../HYPOTHESES.md#trap-bar) was corrected. The two T7 tables were counted again after that. This check was made with a script that is not published yet.
 
 ## Licence
 

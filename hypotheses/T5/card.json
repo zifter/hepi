@@ -10,8 +10,8 @@
   "ru": "Настройка, затем побочное число на отложенных"
  },
  "result": {
-  "en": "+0.050 on tuning, +0.046 held-out",
-  "ru": "+0.050 на настройке, +0.046 на отложенных"
+  "en": "+0.056 on tuning, +0.046 held-out",
+  "ru": "+0.056 на настройке, +0.046 на отложенных"
  },
  "observation": {
   "en": "A true pair should look good from both sides. A piece with a common text looks good to everybody.",
@@ -105,9 +105,9 @@
     "en": "Gain, tuning data, first ten",
     "ru": "Прирост на данных настройки, первые 10"
    },
-   "value": 0.05,
-   "low": 0.019,
-   "high": 0.082,
+   "value": 0.056,
+   "low": 0.025,
+   "high": 0.088,
    "compute": {
     "file": "data.csv",
     "kind": "top_gain",
@@ -129,9 +129,9 @@
     "en": "Gain, new queries only",
     "ru": "Прирост только на новых запросах"
    },
-   "value": 0.019,
-   "low": -0.009,
-   "high": 0.05,
+   "value": 0.021,
+   "low": -0.006,
+   "high": 0.051,
    "compute": {
     "file": "data.csv",
     "kind": "top_gain",
@@ -157,7 +157,7 @@
     "ru": "Прирост на отложенных данных (побочное число)"
    },
    "value": 0.046,
-   "low": 0.011,
+   "low": 0.009,
    "high": 0.082,
    "compute": {
     "file": "T7/data.csv",
@@ -236,5 +236,32 @@
  "review": [],
  "picture": {
   "type": "forest"
- }
+ },
+ "before": [
+  {
+   "date": "2026-12-25",
+   "why": {
+    "en": "A lone bar between two languages was read as part of a sign, so some restored signs counted as surviving. The text of 577 of 23,288 pieces changed.",
+    "ru": "Одиночная черта между двумя языками читалась как часть знака, и часть восстановленных знаков считалась уцелевшими. Изменился текст 577 кусков из 23 288."
+   },
+   "verdict": "not proven",
+   "numbers": {
+    "gain_dev": [
+     0.05,
+     0.019,
+     0.082
+    ],
+    "gain_new": [
+     0.019,
+     -0.009,
+     0.05
+    ],
+    "gain_heldout": [
+     0.046,
+     0.011,
+     0.082
+    ]
+   }
+  }
+ ]
 }

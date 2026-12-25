@@ -85,7 +85,7 @@ Results of track 1, except where the row says otherwise.
 
 | | Result | Details |
 | --- | --- | --- |
-| Works | **Search that knows the composition** puts a known partner in the first ten results for 47% of queries. A plain search does it for 34%. | [T7](HYPOTHESES.md#t7) |
+| Works | **Search that knows the composition** puts a known partner in the first ten results for 46% of queries. A plain search does it for 34%. | [T7](HYPOTHESES.md#t7) |
 | Works | **An agent that reads the shortlist** puts the right piece first in 33 of 55 cases. A trained simple model does it in 16 of 55. | [T1](HYPOTHESES.md#t1) |
 | Works, track 3 | **Filling gaps from copies.** The program is sure about one gap in ten and right in 96.6% of those. In the other nine it should stay silent. | [G1](HYPOTHESES.md#g1) |
 | Works in part, track 2 | **Naming the text** of a small piece: 90% on literary pieces from CDLI. On eBL it is not proven. | [I1](HYPOTHESES.md#i1) |

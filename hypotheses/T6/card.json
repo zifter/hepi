@@ -4,14 +4,14 @@
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "runs",
- "verdict": "not proven",
+ "verdict": "fails",
  "evidence": {
   "en": "Tuning",
   "ru": "Данные настройки"
  },
  "result": {
-  "en": "right shift 0.35, older method 0.38",
-  "ru": "верный сдвиг 0.35, старый способ 0.38"
+  "en": "right shift 0.33, older method 0.38",
+  "ru": "верный сдвиг 0.33, старый способ 0.38"
  },
  "observation": {
   "en": "If we know where in a composition each piece stands, we know how far apart they are.",
@@ -98,9 +98,9 @@
     "en": "New method right",
     "ru": "Новый способ прав"
    },
-   "value": 0.35,
-   "low": 0.189,
-   "high": 0.512,
+   "value": 0.325,
+   "low": 0.167,
+   "high": 0.488,
    "compute": {
     "file": "data.csv",
     "kind": "mean",
@@ -121,7 +121,6 @@
     "kind": "mean",
     "column": "older_method_right"
    },
-   "shown": "0.38",
    "tolerance": 0.03
   },
   "gain": {
@@ -129,9 +128,9 @@
     "en": "Difference",
     "ru": "Разница"
    },
-   "value": -0.025,
-   "low": -0.171,
-   "high": 0.119,
+   "value": -0.05,
+   "low": -0.186,
+   "high": 0.081,
    "compute": {
     "file": "data.csv",
     "kind": "mean_gain",
@@ -156,12 +155,12 @@
   "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
  },
  "conclusion": {
-  "en": "No gain was seen, but with 40 joins a real gain of ten points could have been missed. The rules about impossible positions were no help either: they lowered the first ten slightly.",
-  "ru": "Прироста не видно, но на 40 стыках можно было не заметить и настоящий прирост в десять пунктов. Правила о невозможных положениях тоже не помогли: первая десятка с ними стала чуть хуже."
+  "en": "By the rule, no gain worth having: the upper end is 0.081 and the mark is 0.10. It is close: one join of 40 changed after a correction of our parser, and that turned the verdict. The rules about impossible positions were no help either: they lowered the first ten slightly.",
+  "ru": "По правилу стоящего прироста нет: верхняя граница 0.081 при пороге 0.10. Это близко к порогу: после исправления разбора текста изменился один стык из 40, и он перевернул вывод. Правила о невозможных положениях тоже не помогли: первая десятка с ними стала чуть хуже."
  },
  "weak": {
-  "en": "Few joins with a known shift.",
-  "ru": "Мало стыков с известным сдвигом."
+  "en": "Few joins with a known shift. With other random draws of the interval, 11 of 500 give \"not proven\". The number for impossible positions was not counted again.",
+  "ru": "Мало стыков с известным сдвигом. При других случайных выборках для интервала 11 из 500 дают «не доказано». Число о невозможных положениях заново не посчитано."
  },
  "learned": {
   "en": "A test this small cannot close the question.",
@@ -212,13 +211,35 @@
   {
    "reason": "weak test",
    "note": {
-    "en": "Only 40 joins; a gain of ten points would often be missed.",
-    "ru": "Всего 40 стыков; прирост в десять пунктов легко пропустить."
+    "en": "The verdict turned on one join of 40.",
+    "ru": "Вывод решил один стык из 40."
    },
    "link": ""
   }
  ],
  "picture": {
   "type": "forest"
- }
+ },
+ "before": [
+  {
+   "date": "2026-12-25",
+   "why": {
+    "en": "A lone bar between two languages was read as part of a sign, so some restored signs counted as surviving. The text of 577 of 23,288 pieces changed.",
+    "ru": "Одиночная черта между двумя языками читалась как часть знака, и часть восстановленных знаков считалась уцелевшими. Изменился текст 577 кусков из 23 288."
+   },
+   "verdict": "not proven",
+   "numbers": {
+    "new": [
+     0.35,
+     0.189,
+     0.512
+    ],
+    "gain": [
+     -0.025,
+     -0.171,
+     0.119
+    ]
+   }
+  }
+ ]
 }

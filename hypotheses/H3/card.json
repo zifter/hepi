@@ -238,7 +238,16 @@
    "url": "https://zenodo.org/records/10018951"
   }
  ],
- "review": [],
+ "review": [
+  {
+   "reason": "old text",
+   "note": {
+    "en": "One part (text alone, and the gain over it) rests on the text as it was read before 2026-12-25, when an error in two-language lines was corrected. It has not been counted again.",
+    "ru": "Одна часть («один текст» и прирост к нему) опирается на текст, как он читался до 2026-12-25, когда исправлена ошибка в двуязычных строках. Заново она не посчитана."
+   },
+   "link": "trap-bar"
+  }
+ ],
  "picture": {
   "type": "dist",
   "column": "writing_and_network",

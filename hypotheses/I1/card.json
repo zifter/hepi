@@ -78,8 +78,8 @@
  ],
  "plan": {
   "data": {
-   "en": "Pieces of 5 lines and up to 5 signs, cut by the computer from tablets that are already identified: 359 literary ones from CDLI (267 with a line on another tablet) and 306 from eBL (62). Four noise limits and two models of confidence were tried on the other half of the tablets.",
-   "ru": "Обломки в 5 строк и до 5 знаков, вырезанные компьютером из уже узнанных табличек: 359 литературных из CDLI (у 267 хоть одна строка есть на другой табличке) и 306 из eBL (у 62). На другой половине табличек испробованы четыре порога шума и две модели уверенности."
+   "en": "Pieces of 5 lines and up to 5 signs, cut by the computer from tablets that are already identified: 359 literary ones from CDLI (267 with a line on another tablet) and 310 from eBL (62). Four noise limits and two models of confidence were tried on the other half of the tablets.",
+   "ru": "Обломки в 5 строк и до 5 знаков, вырезанные компьютером из уже узнанных табличек: 359 литературных из CDLI (у 267 хоть одна строка есть на другой табличке) и 310 из eBL (у 62). На другой половине табличек испробованы четыре порога шума и две модели уверенности."
   },
   "unit": {
    "en": "tablet",
@@ -180,8 +180,8 @@
     "en": "CDLI: right when it claims to know the text",
     "ru": "CDLI: верно, когда программа говорит, что знает текст"
    },
-   "value": 0.99,
-   "low": 0.971,
+   "value": 0.991,
+   "low": 0.963,
    "high": 1.0,
    "compute": {
     "file": "data.csv",
@@ -215,7 +215,7 @@
     "ru": "CDLI: верный текст на первом месте"
    },
    "value": 0.903,
-   "low": 0.865,
+   "low": 0.869,
    "high": 0.936,
    "compute": {
     "file": "data.csv",
@@ -233,8 +233,8 @@
     "ru": "CDLI: то же с мерой eBL"
    },
    "value": 0.828,
-   "low": 0.783,
-   "high": 0.869,
+   "low": 0.786,
+   "high": 0.873,
    "compute": {
     "file": "data.csv",
     "kind": "mean",
@@ -252,7 +252,7 @@
    },
    "value": 0.061,
    "low": 0.034,
-   "high": 0.088,
+   "high": 0.092,
    "compute": {
     "file": "data.csv",
     "kind": "mean",
@@ -268,9 +268,9 @@
     "en": "eBL: right text in first place",
     "ru": "eBL: верный текст на первом месте"
    },
-   "value": 0.468,
-   "low": 0.354,
-   "high": 0.597,
+   "value": 0.475,
+   "low": 0.344,
+   "high": 0.607,
    "compute": {
     "file": "data.csv",
     "kind": "mean",
@@ -286,9 +286,9 @@
     "en": "eBL: the same with the eBL measure",
     "ru": "eBL: то же с мерой eBL"
    },
-   "value": 0.403,
-   "low": 0.29,
-   "high": 0.532,
+   "value": 0.41,
+   "low": 0.279,
+   "high": 0.541,
    "compute": {
     "file": "data.csv",
     "kind": "mean",
@@ -304,9 +304,9 @@
     "en": "eBL: gain over the eBL measure",
     "ru": "eBL: прибавка к мере eBL"
    },
-   "value": 0.065,
+   "value": 0.066,
    "low": 0.016,
-   "high": 0.129,
+   "high": 0.131,
    "compute": {
     "file": "data.csv",
     "kind": "mean_gain",
@@ -341,8 +341,8 @@
   "ru": "Условия успеха записаны до счёта на отложенных табличках, но в личных заметках: снаружи это не проверить. Условия провала добавлены вместе с карточкой. Для eBL заданы те же границы, одна из них не взята, поэтому там ничего не утверждаем."
  },
  "conclusion": {
-  "en": "It works for literary pieces in CDLI, and only there. On eBL it is not proven: 46.8% against 40.3%, and the line is right in 57.1% where we asked for 85%. Only 62 of the 306 eBL pieces have a line on another labelled tablet.",
-  "ru": "Работает на литературных обломках из CDLI, и только там. На eBL не доказано: 46.8% против 40.3%, а строка верна в 57.1% при пороге 85%. Лишь у 62 из 306 обломков eBL хоть одна строка есть на другой размеченной табличке."
+  "en": "It works for literary pieces in CDLI, and only there. On eBL it is not proven: 47.5% against 41.0%, and the line is right in 57.1% where we asked for 85%. Only 61 of the 310 eBL pieces have a line on another labelled tablet.",
+  "ru": "Работает на литературных обломках из CDLI, и только там. На eBL не доказано: 47.5% против 41.0%, а строка верна в 57.1% при пороге 85%. Лишь у 61 из 310 обломков eBL хоть одна строка есть на другой размеченной табличке."
  },
  "weak": {
   "en": "The pieces are cut by a computer, real ones are more worn. All of them come from texts that somebody could already identify. \"I know\" was said for only a third of the known texts.",
@@ -407,13 +407,60 @@
   {
    "reason": "weak test",
    "note": {
-    "en": "The eBL part rests on 62 pieces: a gain between 0.02 and 0.13.",
-    "ru": "Часть про eBL держится на 62 обломках: прибавка от 0.02 до 0.13."
+    "en": "The eBL part rests on 61 pieces: a gain between 0.02 and 0.13.",
+    "ru": "Часть про eBL держится на 61 обломках: прибавка от 0.02 до 0.13."
    },
    "link": ""
   }
  ],
  "picture": {
   "type": "forest"
- }
+ },
+ "before": [
+  {
+   "date": "2026-12-25",
+   "why": {
+    "en": "A lone bar between two languages was read as part of a sign, so some restored signs counted as surviving. The text of 577 of 23,288 pieces changed.",
+    "ru": "Одиночная черта между двумя языками читалась как часть знака, и часть восстановленных знаков считалась уцелевшими. Изменился текст 577 кусков из 23 288."
+   },
+   "verdict": "holds",
+   "numbers": {
+    "known_right": [
+     0.99,
+     0.971,
+     1.0
+    ],
+    "program": [
+     0.903,
+     0.865,
+     0.936
+    ],
+    "measure": [
+     0.828,
+     0.783,
+     0.869
+    ],
+    "shuffled": [
+     0.061,
+     0.034,
+     0.088
+    ],
+    "ebl_program": [
+     0.468,
+     0.354,
+     0.597
+    ],
+    "ebl_measure": [
+     0.403,
+     0.29,
+     0.532
+    ],
+    "ebl_gain": [
+     0.065,
+     0.016,
+     0.129
+    ]
+   }
+  }
+ ]
 }

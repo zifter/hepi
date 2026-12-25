@@ -16,6 +16,7 @@ def read_line(txt, lost):
     """Characters of a line -> signs. lost: a [ was left open on the previous line. Returns (signs, lost)."""
     txt = re.sub(r"@(?:bib|url|i|akk|sux)\{[^}]*\}(?:\{[^}]*\})?", " ", txt)
     txt = re.sub(r"\(\$_+\$\)|\$_+\$", " ", txt)
+    txt = re.sub(r"(?<!\S)\|(?!\S)", " ", txt)  # a lone bar only divides two languages; inside a word it marks a compound sign
     toks = []
     cur = []
     word = 0

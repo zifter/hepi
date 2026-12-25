@@ -4,10 +4,10 @@
 
 | Question | Best answer so far | Limit | What would settle it |
 | --- | --- | --- | --- |
-| Can search bring the partner into a short list? | Yes, in part. Top-10 is 47.3% against 33.7% for the baseline ([T7](../HYPOTHESES.md#t7)) | The held-out half is spent | Joins that neither the models nor we have seen |
+| Can search bring the partner into a short list? | Yes, in part. Top-10 is 46.1% against 33.7% for the baseline ([T7](../HYPOTHESES.md#t7)) | The held-out half is spent | Joins that neither the models nor we have seen |
 | Can an agent pick the partner from the list? | Yes, 33 of 55 against 16 of 55 ([T1](../HYPOTHESES.md#t1)) | Only if the partner is in the list. The agent was told that it is | An independent repeat |
 | Can it say "no partner here"? | Not proven: 16 of 28 right, 5 false alarms ([T2](../HYPOTHESES.md#t2)) | Very small sample | A threshold checked on tablets it was not chosen on |
-| **Join or copy?** | Search cannot tell: the copy ranks higher in 48–58% ([K1](../HYPOTHESES.md#k1)). Shared surviving text gives a copy away ([K2](../HYPOTHESES.md#k2)) | Close to a coin toss when the pieces share no text (0.577) | Any signal that beats hard copies |
+| **Join or copy?** | Not shown: the copy ranks higher in 53.5% ([K1](../HYPOTHESES.md#k1)). Shared surviving text gives a copy away ([K2](../HYPOTHESES.md#k2)) | Close to a coin toss when the pieces share no text (0.577) | Any signal that beats hard copies |
 | Join, or another piece of the same composition? | 0.717 right on Hittite tablets, a coin toss is 0.5 ([K6](../HYPOTHESES.md#k6)) | Tuning data, below our target of 0.80 | Something beyond the text: handwriting, find-spots, shape |
 | Does the search work in another language? | It gains on Hittite tablets, 0.385 against 0.303, but a control failed as first written ([T13](../HYPOTHESES.md#t13)) | The pieces were edited after they had been joined | Hittite pieces edited before their join |
 | Do the lines continue each other? | A strict rule keeps 9.5% of touching joins, a soft one 42% ([K3](../HYPOTHESES.md#k3)) | The soft rule breaks on archival documents | A better rule, also tested on archival joins |

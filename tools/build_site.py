@@ -156,6 +156,9 @@ def one(i, c):
         d[k] = two(c[k])
     for k in ("data", "unit", "power"):
         d[k] = two(c["plan"][k])
+    if c.get("before"):
+        old = lambda b: [[names[k], *v, *C.numbers(c)[k]] for k, v in b["numbers"].items() if v[0] != c["metrics"][k]["value"]]
+        d["before"] = [dict(date=b["date"], why=two(b["why"]), verdict=b["verdict"], numbers=old(b)) for b in c["before"]]
     if c.get("second_rule"):
         s = c["second_rule"]
         d["second"] = dict(note=two(s["note"]), verdict=s["verdict"], rule={k: [cond(r) for r in s[k]] for k in ("success", "controls", "failure")})
