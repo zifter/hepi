@@ -638,6 +638,7 @@ function body(h){const B={s:['script','программа'],p:['person','чел�
 const PARTS={tlhdig:8,cdli:32,'ebl-2023':8,hepi:1},KN={},askedK={};
 const REL=[['join','стык'],['same tablet, with a gap','одна табличка, с промежутком'],['same tablet, contact not stated','одна табличка, касание не указано'],['only suggested','только предположение'],['rejected','отвергнут']];
 const SRC={tlhdig:['TLHdig 0.4','TLHdig 0.4'],cdli:['CDLI catalogue, 2022','каталог CDLI, 2022'],'ebl-2023':['remark in the eBL snapshot, 2023','пометка в снимке eBL, 2023'],hepi:['entry in this repository','запись в этом репозитории']};
+const DOUBT=[['We doubt this link: the same place of the text survives on both pieces, so they look like two tablets.','Мы сомневаемся в этой связи: одно и то же место текста уцелело на обоих кусках, поэтому это похоже на две таблички.'],['We doubt this link: the source also says the opposite.','Мы сомневаемся в этой связи: тот же источник говорит и обратное.'],['We doubt this link: our program read it out of a list in a remark, and that reading is in doubt.','Мы сомневаемся в этой связи: её вычитала из списка в пометке наша программа, и такое чтение сомнительно.']];
 const LINK={tlhdig:()=>'https://zenodo.org/records/24373727',cdli:i=>'https://cdli.earth/'+i.split(' ')[0],'ebl-2023':i=>'https://www.ebl.lmu.de/library/'+encodeURIComponent(i.split(' ')[0]),hepi:i=>REPO+i};
 function KNOWN(s,i,d){KN[s+'-'+i]=d}
 function tidyNo(s){s=s.replace(/\s+/g,' ').replace(/^[ ;:+]+|[ ;:+]+$/g,'').replace(/^(?:Bu|Th|Ki)\.? ?(?=(?:1[89])?\d\d-)/i,'');
@@ -652,6 +653,7 @@ const loadK=(s,i)=>{const f=s+'-'+i;return KN[f]?1:askedK[f]||(askedK[f]=new Pro
 /* everything stated about one piece: [[source, other piece, relation, record]] */
 async function said(k){const S=Object.entries(PARTS).map(([s,n])=>[s,partOf(k,n)]);await Promise.all(S.map(([s,i])=>loadK(s,i)));
  let name='';const out=[];for(const [s,i] of S){const d=KN[s+'-'+i],r=d&&Object.hasOwn(d,k)&&d[k];if(r){name=name||r[0];r.slice(1).forEach(x=>out.push([s,...x]))}}return {name,out}}
+const doubts=(a,b,i)=>((KN['hepi-0']||{})['!']||{})[[keyNo(a),keyNo(b)].sort().join('|')]?.filter(x=>i===undefined?!x[1]:!x[1]||x[1]===i).map(x=>`<br><span class="sm">${t(DOUBT[x[0]])} <a href="${REPO+x[2]}">${t(['Why','Почему'])}</a></span>`).join('')||'';
 let lastK='',askK=0;
 async function find(q){lastK=q;const my=++askK,k=keyNo(q),F=$('#found');if(!/\d/.test(k)){F.innerHTML=q?`<p>${t(['Please type a museum number, such as K.6765.','Введите музейный номер, например K.6765.'])}</p>`:'';return}
  F.innerHTML=`<p>${t(['Searching…','Ищем…'])}</p>`;
@@ -663,7 +665,7 @@ async function find(q){lastK=q;const my=++askK,k=keyNo(q),F=$('#found');if(!/\d/
  if(my!==askK)return;
  const near=new Set(me.out.filter(x=>x[2]<3).map(x=>keyNo(x[1]))),far=[...seen].filter(([j])=>j!==k&&!near.has(j)).map(x=>x[1]),nm=me.name||q.trim();
  const go=b=>`<a href="#known" data-num="${esc(b)}">${esc(b)}</a>`;
- F.innerHTML=me.out.length?`<h3>${esc(nm)}</h3><ul>${me.out.map(([s,b,r,i])=>`<li>${go(b)}: <strong>${t(REL[r])}</strong><br><span class="sm"><a href="${esc(LINK[s](i))}">${t(SRC[s])}</a>, ${esc(i)}</span></li>`).join('')}</ul>${far.length?`<p>${t(['On the same tablet through these pieces','На той же табличке через эти куски'])}: ${far.map(go).join(', ')}${cut?' …':''}</p>`:''}<p class="sm">${t(['Other sources may know more. Open the','Другие источники могут знать больше. Откройте'])} <a href="https://www.ebl.lmu.de/library/${encodeURIComponent(nm)}">${t(['eBL page','страницу eBL'])}</a>.</p>`
+ F.innerHTML=me.out.length?`<h3>${esc(nm)}</h3><ul>${me.out.map(([s,b,r,i])=>`<li>${go(b)}: <strong>${t(REL[r])}</strong><br><span class="sm"><a href="${esc(LINK[s](i))}">${t(SRC[s])}</a>, ${esc(i)}</span>${doubts(nm,b,i)}</li>`).join('')}</ul>${far.length?`<p>${t(['On the same tablet through these pieces','На той же табличке через эти куски'])}: ${far.map(go).join(', ')}${cut?' …':''}</p>${far.map(b=>[b,doubts(nm,b)]).filter(x=>x[1]).map(([b,d])=>`<p>${go(b)}${d}</p>`).join('')}`:''}<p class="sm">${t(['Other sources may know more. Open the','Другие источники могут знать больше. Откройте'])} <a href="https://www.ebl.lmu.de/library/${encodeURIComponent(nm)}">${t(['eBL page','страницу eBL'])}</a>.</p>`
  :`<h3>${esc(nm)}</h3><p>${t(['Not found in these sources. That does not mean that the piece has no join: the list is incomplete. Look at its page in','В этих источниках не нашли. Это не значит, что стыка нет: список неполон. Посмотрите страницу в'])} <a href="https://www.ebl.lmu.de/library/${encodeURIComponent(nm)}">eBL</a> ${t(['and in','и в'])} <a href="https://cdli.earth/">CDLI</a>.</p>`}
 $('#find').addEventListener('submit',e=>{e.preventDefault();find($('#num').value)});
 $('#found').addEventListener('click',e=>{const a=e.target.closest('[data-num]');if(!a)return;e.preventDefault();$('#num').value=a.dataset.num;find(a.dataset.num)});

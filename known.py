@@ -22,6 +22,12 @@ REG = ROOT / "known-joins"
 COLUMNS = ["a", "b", "relation", "source", "source_id", "url", "stated_by", "stated_date", "checked_on"]
 SAME = ("join", "same tablet (gap)", "same tablet (unspecified)")  # stated as one tablet
 RELATIONS = SAME + ("suggested", "rejected")
+STATUS = {  # known-joins/contradicted.csv: our own marks, the lines of the sources stay as they are
+    "text contradicts": "the same place of the text survives on both pieces, so they look like two tablets",
+    "source disagrees with itself": "the source also says the opposite",
+    "our reading in doubt": "our program read this link out of a list in a remark, and that reading is in doubt",
+}
+MARKS = ["a", "b", "status", "source_id", "evidence", "checked_on"]
 SOURCES = {"tlhdig": "TLHdig 0.4", "cdli": "CDLI catalogue, 2022", "ebl-2023": "eBL snapshot, 2023", "hepi": "named in hepi"}
 EBL = {
     "K",
@@ -90,6 +96,12 @@ def rows():
             yield from csv.DictReader(h)
 
 
+def marks():
+    """Every line of contradicted.csv as a dict. An empty source_id: the mark is for the pair, whoever states it."""
+    with open(REG / "contradicted.csv", encoding="utf8", newline="") as h:
+        return list(csv.DictReader(h))
+
+
 def own_records(folder):
     """({key: spelling} of the pieces with a record here, lines in the form of the registry). One level of files, no subfolders."""
     have, out = {}, []
@@ -119,6 +131,9 @@ class Registry:
     def __init__(self, records=None):
         self.by, self.name, self.up = collections.defaultdict(list), {}, {}
         self.have, own = own_records(records) if records else (None, [])
+        self.mark = collections.defaultdict(list)
+        for m in marks():
+            self.mark[frozenset((key(m["a"]), key(m["b"])))].append(m)
         first = {}  # one record of CDLI or TLHdig describes one object, also when it lists the pieces under two sets of numbers
         for r in [*rows(), *own]:
             a, b = key(r["a"]), key(r["b"])
@@ -162,6 +177,11 @@ class Registry:
         return dict(verdict="same" if same else "suggested" if "suggested" in kinds else "rejected" if "rejected" in kinds else "none",
                     lines=lines, direct=bool(kinds & set(SAME)), disputed="rejected" in kinds and same)  # fmt: skip
 
+    def doubts(self, a, b, source_id=None):
+        """Our marks for a pair; with source_id those for this line of the registry."""
+        L = self.mark.get(frozenset((key(a), key(b))), [])
+        return [m for m in L if source_id is None or m["source_id"] in ("", source_id)]
+
     def path(self, a, b):
         """The shortest chain of stated links from a to b; [] if they are linked only by standing in one record under different numbers."""
         a, b = key(a), key(b)
@@ -182,9 +202,15 @@ class Registry:
         return []
 
 
-def line(r):
+def doubt(m):
+    return f"DOUBTED BY US, {m['status']}: {STATUS[m['status']]}. See {m['evidence']}"
+
+
+def line(r, R=None):
     extra = "".join(f", {x}" for x in (r.get("stated_by"), r.get("stated_date"), r.get("note")) if x)
-    return f"  {r['a']} and {r['b']}: {r['relation'].upper()}, {SOURCES.get(r['source'], r['source'])}, {r['source_id']}{extra}\n      {r['url']}"
+    return f"  {r['a']} and {r['b']}: {r['relation'].upper()}, {SOURCES.get(r['source'], r['source'])}, {r['source_id']}{extra}\n      {r['url']}" + "".join(
+        f"\n      {doubt(m)}" for m in (R.doubts(r["a"], r["b"], r["source_id"]) if R else ())
+    )
 
 
 def piece(R, s):
@@ -195,7 +221,7 @@ def piece(R, s):
     if mates:
         print(f"  Stated to be one tablet with: {', '.join(R.name.get(x, x) for x in mates)}")
     for r in L:
-        print(line(r))
+        print(line(r, R))
     for r in R.open.get(k, []):
         print(f'  Not understood, please read it yourself: "{r["as_written"]}" ({r["reason"]})\n      {r["url"]}')
     hit = {r["source"] for r in L}
@@ -242,7 +268,7 @@ def both(R, a, b):
         if not p["direct"]:
             way = R.path(a, b)
             print(
-                "\n".join(map(line, way)) if way else "  one source record lists both, under different sets of numbers: see the lines above"
+                "\n".join(line(r, R) for r in way) if way else "  one source record lists both, under different sets of numbers: see the lines above"
             )
     elif p["verdict"] == "suggested":
         print("ALREADY SUGGESTED by someone, not stated as certain")
@@ -254,8 +280,11 @@ def both(R, a, b):
         )
     if p["disputed"]:
         print("  THE SOURCES DISAGREE: at least one of them rejects this pair")
+    if not p["lines"]:  # otherwise the marks stand under the lines
+        for m in R.doubts(a, b):
+            print("  " + doubt(m))
     for r in p["lines"]:
-        print(line(r))
+        print(line(r, R))
     return p["verdict"] != "none"
 
 

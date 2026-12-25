@@ -64,11 +64,42 @@ ADDRESS = {
 DAY = re.compile(r"\d{4}-\d\d-\d\d")
 
 
+def marks(R):
+    """Problems of known-joins/contradicted.csv: every mark needs evidence and a link that is really in the list."""
+    if not R or R[0] != known.MARKS:
+        return ["wrong heading, it must be " + ",".join(known.MARKS)]
+    out, reg, seen = [], known.Registry(), set()
+    for n, r in enumerate(R[1:], 2):
+        if len(r) != len(known.MARKS):
+            out.append(f"line {n}: {len(r)} cells instead of {len(known.MARKS)}")
+            continue
+        d = dict(zip(known.MARKS, r))
+        p = reg.pair(d["a"], d["b"])
+        file, _, place = d["evidence"].partition("#")
+        page = ROOT / file
+        heads = re.findall(r"^#+ (.*)$", page.read_text(encoding="utf8"), re.M) if page.is_file() else []
+        same = (frozenset((known.key(d["a"]), known.key(d["b"]))), d["status"], d["source_id"])
+        for bad, what in (
+            (d["status"] not in known.STATUS, f"unknown status {d['status']}"),
+            (place not in {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in heads}, "the evidence must be a heading in this repository"),
+            (p["verdict"] == "none", "the registry has no such link"),
+            (d["source_id"] and d["source_id"] not in {x["source_id"] for x in p["lines"]}, "no line of this pair has this source_id"),
+            (not DAY.fullmatch(d["checked_on"]), "checked_on must be a date"),
+            (same in seen, "the same line twice"),
+        ):
+            if bad:
+                out.append(f"line {n}: {what}")
+        seen.add(same)
+    return out
+
+
 def registry(path, text):
     """Problems of one table in known-joins/."""
     p = Path(path)
     src = p.parent.name
     R = list(csv.reader(text.split("\n")[:-1]))
+    if p.name == "contradicted.csv":
+        return marks(R)
     if src not in known.SOURCES or len(p.parts) != 3:
         return [f"unknown source {src}: add it to known.SOURCES, with its licence in known-joins/README.md"]
     if p.name.startswith("unresolved"):
