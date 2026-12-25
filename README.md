@@ -16,7 +16,7 @@ Thousands of clay tablets from Mesopotamia survive as pieces, scattered over mus
   </picture>
 </a>
 
-[Walk through the process, try to tell a join from a copy, and open any of the 44 hypotheses](https://zifter.github.io/hepi/) (English and Russian).
+[Walk through the process, try to tell a join from a copy, and open any of the 47 hypotheses](https://zifter.github.io/hepi/) (English and Russian).
 
 How we look for pieces of the same tablet (track 1, joins):
 
@@ -71,9 +71,9 @@ All five are open to everyone.
 
 | Track | Question | Status |
 | --- | --- | --- |
-| 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 44 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
-| 2. Identify a fragment | Which composition is it, and which part of it? | **Open.** Not measured on its own. A related number: plain sign search finds a known copy in the first ten results for 90.5% of 703 queries ([table](results/plain-search.csv)), but it was never asked to name the composition or the line |
-| 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open.** Test it by hiding signs that survive |
+| 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 45 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
+| 2. Identify a fragment | Which composition is it, and which part of it? | **Open, first test done.** Works on literary pieces from CDLI, not proven on eBL: [I1](HYPOTHESES.md#i1) |
+| 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open, first test done.** Copies help, and one gap in ten is filled reliably: [G1](HYPOTHESES.md#g1) |
 | 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open** |
 | 5. Undeciphered scripts | Can the same methods help with proto-Elamite? | **Open.** First test done on artificially broken tablets. The write-up will come as a pull request |
 
@@ -81,18 +81,20 @@ What is known and what would settle each question: [one page per track](tracks/R
 
 ## What works and what does not
 
-These are results of track 1.
+Results of track 1, except where the row says otherwise.
 
 | | Result | Details |
 | --- | --- | --- |
 | Works | **Search that knows the composition** puts a known partner in the first ten results for 47% of queries. A plain search does it for 34%. | [T7](HYPOTHESES.md#t7) |
 | Works | **An agent that reads the shortlist** puts the right piece first in 33 of 55 cases. A trained simple model does it in 16 of 55. | [T1](HYPOTHESES.md#t1) |
+| Works, track 3 | **Filling gaps from copies.** The program is sure about one gap in ten and right in 96.6% of those. In the other nine it should stay silent. | [G1](HYPOTHESES.md#g1) |
+| Works in part, track 2 | **Naming the text** of a small piece: 90% on literary pieces from CDLI. On eBL it is not proven. | [I1](HYPOTHESES.md#i1) |
 | Short of the target | **Handwriting on photos** separates joins from hard copies a little: 0.704, and we asked for 0.80. Good for one argument, not for a decision. | [H3](HYPOTHESES.md#h3), [K4](HYPOTHESES.md#k4) |
 | Does not work | **Telling a join from a copy.** Many tablets carry the same text. When a query has both a known join and a known copy, the copy ranks higher in about half of the cases. | [K1](HYPOTHESES.md#k1) |
-| Does not work | **3D shape from photos** (too coarse for a break), clay colour, and a network trained to know the scribe. | [S2](HYPOTHESES.md#s2), [C1](HYPOTHESES.md#c1), [H4](HYPOTHESES.md#h4) |
+| Does not work | **3D shape from photos** (too coarse for a break), fibres of the stylus on 3D scans, clay colour, and a network trained to know the scribe. | [S2](HYPOTHESES.md#s2), [S5](HYPOTHESES.md#s5), [C1](HYPOTHESES.md#c1), [H4](HYPOTHESES.md#h4) |
 | Not shown | **Matching broken edges on photos.** We saw no signal, but the test was too small to rule one out. | [S1](HYPOTHESES.md#s1) |
 
-Of the 44 tests, 8 hold, 15 fail, 15 are not proven and 6 are closed. All of them, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or as [cards with pictures](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
+Of the 47 tests, 10 hold, 16 fail, 15 are not proven and 6 are closed. All of them, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or as [cards with pictures](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
 
 ## Check any of them yourself
 
@@ -103,11 +105,11 @@ python verify.py H1          # recount the numbers of H1 and apply its rule, sec
 python verify.py --stale     # what is due for another look, and why
 ```
 
-Three entries run from the open data ([T7](HYPOTHESES.md#t7), [K1](HYPOTHESES.md#k1), [K2](HYPOTHESES.md#k2)), 33 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
+Three entries run from the open data ([T7](HYPOTHESES.md#t7), [K1](HYPOTHESES.md#k1), [K2](HYPOTHESES.md#k2)), 36 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
 
 ## Open questions
 
-Tracks 2, 3 and 4 are open as a whole: a fair first test with a simple baseline would be a real contribution. In track 1, these come next. Each of these can be done with the first data tier (74 MB) unless it says otherwise.
+Track 4 is open as a whole: a fair first test with a simple baseline would be a real contribution. Tracks 2 and 3 have one test each, and their pages say what comes next: [identify](tracks/identify.md), [restore](tracks/restore.md). In track 1, these come next. Each of these can be done with the first data tier (74 MB) unless it says otherwise.
 
 1. **Join or copy?** Find any signal in the text that ranks a join above a copy when the two pieces share no surviving text ([K2](HYPOTHESES.md#k2)). This is the main obstacle.
 2. **"No partner here."** Agents are told that a partner exists. Can one learn to say no, with a threshold checked on tablets it was not chosen on ([T2](HYPOTHESES.md#t2))?

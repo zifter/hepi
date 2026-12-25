@@ -4,7 +4,7 @@ A catalogue of every question this project has tested, including the ones that f
 
 A cuneiform tablet often survives as several pieces with different museum numbers. We look for pieces of **the same tablet** (a *join*) among tens of thousands of fragments. **We have not proven a single new join.** Pairs our search found that turned out to be real were already known to scholars.
 
-**Counts:** 44 entries: 9 holds, 18 fails, 11 not proven, 6 closed.
+**Counts:** 47 entries: 10 holds, 16 fails, 15 not proven, 6 closed.
 
 ## What works best
 
@@ -71,6 +71,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [S2](#s2) | Do six photo views give enough 3D shape? | Tuning | error 0.66–0.73 mm on broken edges, 0.2–0.3 needed | fails |
 | [S3](#s3) | Would a precise scan settle a break? | Simulation | 0.904 at 0.3 mm error | not proven |
 | [S4](#s4) | Do approximate 3D models settle single pairs? | Tuning | 0.53 [0.38; 0.69] | not proven |
+| [S5](#s5) | Do reed fibres of the stylus show whose tablet it is, on the 3D scans we have? | Held-out | left face 0.627, right face 0.619 | fails |
 | [K1](#k1) | Does text search rank joins above copies? | Held-out | copy ranked higher in 48–58% | fails |
 | [K2](#k2) | Does shared surviving text reveal a copy? | Tuning | 0.858; 0.577 when nothing is shared | holds |
 | [K3](#k3) | Can "the lines continue each other" be automated? | Tuning | strict rule keeps 12.5% of touching joins | fails |
@@ -80,8 +81,10 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [P2](#p2) | Does a scholar's "possibly a join" predict one? | Tuning | 69 of 249 are joined today | not proven |
 | [P3](#p3) | Four promising pairs | Case work | all four rejected | closed |
 | [P4](#p4) | Are our own candidates joins? | Case work | 21 candidates, none proven | not proven |
+| [I1](#i1) | Can a program name the text and the line of a small literary piece? | Held-out | CDLI 90.3%, older measure 82.8%; eBL not proven | holds |
+| [G1](#g1) | Can copies of a text fill a gap, and can the program tell when it is right? | Held-out | 32.2% right; the sure tenth of the answers 96.6% | holds |
 
-*Holds* does not mean "ready to find joins". R1, R6, H1, H3, H6, C4 and K2 hold only within the limits given in their entries.
+*Holds* does not mean "ready to find joins". R1, R6, H1, H6, C4, K2, I1 and G1 hold only within the limits given in their entries.
 
 ---
 
@@ -450,6 +453,20 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Weak point:** error of 0.49 mm on the face and 0.89 mm on the break.
 - **Code:** not published.
 
+<a id="s5"></a>
+### S5. Do reed fibres of the stylus show whose tablet it is?
+
+A reed stylus can leave fine grooves on one face of a wedge ([Fiorillo and Surdi 2024](LITERATURE.md#fiorillo2024immeasurable)).
+
+- **Compared:** the average pattern across the left faces of wedges, front of a tablet against its back, among strangers with a similar scan and similar wedges. 226 tablets of HeiCuBeDa. 0.5 is a coin toss.
+- **Result (held-out):** left face 0.627 [0.593; 0.661]. **Right face, where no fibres are expected: 0.619** [0.583; 0.654]. Difference 0.008 [−0.040; 0.054].
+- **Controls:** size and shape of the wedge alone 0.638, so the left face adds nothing to it: −0.011 [−0.060; 0.036]. Plain clay 0.517. Only strangers with close numbers: −0.014 [−0.067; 0.041].
+- **Test of the test:** grooves of 3, 10 and 30 µm drawn into the same scans give 0.671, 0.794 and 0.944.
+- **Verdict: fails** on these scans. That does not say the fibres are not there.
+- **Weak point:** grooves of 3 µm or less would be missed. Next: a scan with points 10–20 µm apart. On modern test wedges some grooves can be seen.
+- **Correction:** the script used a wider filter than the plan unless told otherwise, and then gives 0.631 and 0.624. The numbers above use the planned filter.
+- **Code:** not published.
+
 ## Copies against joins
 
 <a id="k1"></a>
@@ -550,6 +567,36 @@ Museum numbers are left out here on purpose: a rejected pair is a judgement, and
 - **Control:** our own standard asks for each measurement to be placed among known joins, hard copies and strangers. See [K5](#k5) for how little that has been tested.
 - **Verdict: not proven.** Many need photos of the edges, a 3D scan or a look at the originals.
 - **Weak point:** nobody outside the project has reviewed them.
+- **Code:** not published.
+
+## Naming the text
+
+<a id="i1"></a>
+### I1. Can a program name the text and the line of a small literary piece?
+
+Earlier work: [Simonjetz and others 2024](LITERATURE.md#simonjetz2024reconstruction). We add the order of the lines, the place in the text, and the answer "I do not know this text".
+
+- **Compared:** pieces of 5 lines and up to 5 signs, cut by the computer from tablets that are already identified, against the measure used by eBL. Labels and restored signs are hidden.
+- **Result (held-out), CDLI literary pieces with a line on another tablet (267):** right text in first place 0.903 [0.865; 0.936] against 0.828, gain +0.075 [0.045; 0.109]. The line is right to within 2 in 0.896 [0.859; 0.934] of the named pieces.
+- **"I know this text":** right in 0.991 of the cases, but said for only a third of the known texts. With the text removed from the collection, it is said in 0.003.
+- **Control:** signs shuffled: 0.065.
+- **On eBL: not proven.** 0.468 [0.339; 0.597] against 0.403, gain +0.065 [0.016; 0.129], 62 pieces. The line is right in 0.571, and we asked for 0.85.
+- **Verdict: holds**, for literary pieces in CDLI only.
+- **Weak point:** pieces cut by a computer are cleaner than real ones, and every text here could already be identified by somebody. eBL has 6,285 labelled lines, CDLI 85,328.
+- **Code:** not published.
+
+## Filling gaps
+
+<a id="g1"></a>
+### G1. Can copies fill a gap, and does the program know when it is right?
+
+- **Compared:** 21,108 hidden places of 1 to 10 surviving signs on 5,500 tablets. The program sees lines like this one on other tablets and a language model. Rivals: the same model without copies, and the closest copy alone. Restored signs are never used.
+- **Result (held-out):** every hidden sign right in 0.322 [0.314; 0.330]. Without copies 0.254, closest copy 0.215, commonest sign after this neighbour 0.064. Gain +0.068 [0.063; 0.072] over the model and +0.106 [0.101; 0.112] over the closest copy.
+- **Sure answers (stated chance 0.9 or more):** 10.4% of the places, right in **0.966** [0.958; 0.973]. That is +0.033 [0.030; 0.036] more places than without copies. The stated chance is off by 0.008 on average.
+- **Control:** known pieces of the same tablet and near-identical records are never used as copies. With a stricter filter: 0.318 [0.311; 0.326].
+- **Verdict: holds** for the sure tenth. The other nine tenths need a person.
+- **Weak point:** tested on signs that survive, with their number given. Real losses may be harder. Three quarters of the sure answers are phrases found on five or more tablets; with a single tablet behind the answer 0.921 are right. Editors may have read worn signs with the copies in hand.
+- **An error:** in K.5246 the program was sure of *lip-pa-liš*, because the only copy, K.2451, has it. The tablet has *ip-pa-lis*. Copies differ, and the difference is what a scholar wants to know.
 - **Code:** not published.
 
 ---

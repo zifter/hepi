@@ -2,9 +2,13 @@
 
 **Question:** which composition is it, and which part of it?
 
-**Known:** nothing measured on its own. A related number: plain sign search finds a known copy in the first ten results for 90.5% of 703 queries ([table](../results/plain-search.csv)). It was never asked to name the composition or the line.
+| Question | Best answer so far | Limit | What would settle it |
+| --- | --- | --- | --- |
+| Which text is it? | On literary pieces from CDLI the right one comes first in 0.903, the measure of eBL gives 0.828 ([I1](../HYPOTHESES.md#i1)) | On eBL not proven: 0.468 against 0.403, 62 pieces | More labelled lines for eBL |
+| Which line? | Right to within 2 in 0.896 on CDLI | 0.571 on eBL, we asked for 0.85 | The same |
+| Can it say "I do not know this text"? | Yes: 0.003 false claims when the text was removed | It claims to know only a third of the known texts | Real pieces that nobody has identified, judged by a specialist |
 
-**First useful contribution:** a fair test set and a simple baseline.
+**Rules that we learned**
 
 - Remove the fragment's own label and every remark that names the text.
 - Keep all pieces of one tablet in one half.

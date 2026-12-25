@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-25",
+ "by": "zifter",
+ "result": "match",
+ "scope": "table",
+ "verdict": "fails",
+ "numbers": {
+  "gain_right": [
+   0.008,
+   -0.04,
+   0.054
+  ],
+  "gain_shape": [
+   -0.011,
+   -0.06,
+   0.036
+  ],
+  "gain_clay": [
+   0.11,
+   0.058,
+   0.162
+  ],
+  "gain_mirror": [
+   0.197,
+   0.14,
+   0.251
+  ],
+  "gain_shift": [
+   0.23,
+   0.168,
+   0.29
+  ],
+  "left": [
+   0.627,
+   0.593,
+   0.661
+  ],
+  "right": [
+   0.619,
+   0.583,
+   0.654
+  ],
+  "clay": [
+   0.517,
+   0.48,
+   0.557
+  ],
+  "shape": [
+   0.638,
+   0.596,
+   0.681
+  ],
+  "near": [
+   -0.014,
+   -0.067,
+   0.041
+  ],
+  "drawn3": [
+   0.671,
+   0.635,
+   0.704
+  ],
+  "drawn10": [
+   0.794,
+   0.763,
+   0.823
+  ],
+  "drawn30": [
+   0.944,
+   0.93,
+   0.956
+  ]
+ },
+ "commit": "ec5ef1b0e22da05d2f30cf2e703f19d7c45fc3a9 with local changes",
+ "data_md5": {
+  "S5/data.csv": "02cbaafad12bb21ece6d7e1f57d40a18"
+ },
+ "data_sha256": "43a21525ad5d8f05",
+ "code_sha256": "e3b0c44298fc1c14",
+ "at": "02:01:28",
+ "rule_sha256": "f5f0a255d9625af512f41c6a01ec2ff11dc668852d3362334351d3b7f79250ca",
+ "same_code": true,
+ "new_data": false,
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "seconds": 0.2,
+ "note": ""
+}

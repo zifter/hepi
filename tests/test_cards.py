@@ -46,6 +46,12 @@ class Rules(unittest.TestCase):
         c["metrics"]["gain"]["value"] = 0.15
         self.assertTrue(any("not in the entry" in x for x in C.problems("T7", c, C.catalogue(text), text=text)))
 
+    def test_intervals_in_prose(self):
+        c = dict(metrics=dict(a=dict(value=0.135, low=0.088, high=0.184), b=dict(value=-0.014, low=-0.067, high=0.041)))
+        self.assertEqual(C.wrong_intervals(c, "+0.135 [0.088; 0.184], 13.5% [8.8; 18.4], −0.014 [−0.067; 0.041], 0.14 [0.09; 0.18]"), [])
+        self.assertEqual(C.wrong_intervals(c, "another number: 0.222 [0.1; 0.3]"), [])
+        self.assertEqual(len(C.wrong_intervals(c, "+0.135 [0.086; 0.187]")), 1)
+
     def test_all_cards(self):
         self.assertEqual(C.all_problems(), [])
         self.assertEqual(build_site.OUT.read_text(encoding="utf8"), build_site.text())

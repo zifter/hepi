@@ -39,6 +39,8 @@ def picture(i, card):
     out = {"type": p["type"]}
     if p.get("example"):
         out["example"] = dict(p["example"], caption=two(p["example"]["caption"]))
+    if p.get("gap"):  # a line with a hidden place, the answer of the program and the copy behind it
+        out["gap"] = dict(p["gap"], caption=two(p["gap"]["caption"]))
     if p["type"] == "forest":  # drawn from the metrics
         return out
     R = [r for r in rows(i, p.get("file", "data.csv")) if all(r[k] == v for k, v in (p.get("where") or {}).items())]
