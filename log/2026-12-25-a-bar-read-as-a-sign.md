@@ -8,7 +8,7 @@
 - **Verdict:** K1 changes from "fails" to "not proven", T6 from "not proven" to "fails". T3, T4, T5, T7, T13, K2, K3, K6, G1 and I1 keep theirs
 - **Next step:** count the entries marked "not recounted" when their code is published
 
-A lone bar divides two languages in one line. Our parser took it for the start of a compound sign, glued the next word together, and let restored signs in it pass as surviving. The text of 577 of 23,288 pieces changed. The correction is one line in `src/parse.py`, with a test.
+A lone bar divides two languages in one line. Our parser took it for the start of a compound sign, glued the next word together, and let restored signs in it pass as surviving. The text of 736 of 23,288 pieces changed. The correction is one line in `src/parse.py`, with a test.
 
 Both changed verdicts are close to their mark. T6 turned on one join of 40: with other random draws of the interval, 11 of 500 say "not proven". K1 turned on 6 queries of 127; its lower end is 0.439 and the mark is 0.45. Neither is evidence of much.
 
@@ -44,3 +44,5 @@ The held-out half of T7 is now counted a second time, with a model trained again
 T13 was interrupted near the end. We ran its last two steps again in the same folder with the same code; the steps before them had finished.
 
 While counting, K6 once stopped for ever: it copied a process that had already used OpenMP. [hit_pairs.py](../src/hit_pairs.py) now counts its variants one after the other. No other script copies a process this way.
+
+**Correction, 2026-12-25.** This entry and the cards first said that the text of 577 pieces changed. Reading the snapshot with both versions of the parser gives 736. The recounted numbers were made with the corrected parser and do not change.
