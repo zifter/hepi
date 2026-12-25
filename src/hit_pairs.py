@@ -6,10 +6,9 @@
 A fragment is asked about each of its joins against all fragments of other tablets with the same CTH number. Measure: share of right orderings,
 ties count one half, so 0.5 is a coin toss."""
 
-import collections, csv, json, multiprocessing, pickle, sys, time
+import collections, csv, json, pickle, sys, time
 import numpy as np, scipy.sparse as sp
 from hit_read import OUTER, WORK
-from common import JOBS
 from hit_pieces import runs, triples
 from hit_simple import Tfidf, ci
 from hit_tasks import DRAWER
@@ -264,14 +263,12 @@ def measure(D, X, S, I, P, say=print, name=""):
     return out
 
 
-def fold_scores(job):
-    n, g = job
-    D, J, f = SHARED
+def fold_scores(D, J, f, n, g):
     o = {}
     for k in range(5):
         m = fit(D, [x for x in J if f[x["q"]] != k], g, np.random.default_rng(k) if "shuffled" in n else None)
         o.update(scores(D, [x["q"] for x in D["X"] if f[x["q"]] == k], m))
-    return n, o
+    return o
 
 
 def compare():
@@ -284,10 +281,8 @@ def compare():
     print("queries", len(J), "tablets", len({x["tablet"] for x in J}), "compositions", len({x["cth"] for x in J}))
     col = lambda n: {q: v[:, NAMES.index(n)] for q, v in D["F"].items()}
     M = {"simple": col("cos13"), "b": D["b"], "size": col("n_cand"), "v1": {q: hand(D, q) for q in D["F"]}}
-    global SHARED
-    SHARED = D, J, f
-    with multiprocessing.get_context("fork").Pool(JOBS) as p:
-        M.update(p.imap(fold_scores, {**VARIANTS, "shuffled": VARIANTS["v6"]}.items()))
+    # one after the other: a forked copy of a process that has already used OpenMP can wait for ever
+    M.update({n: fold_scores(D, J, f, n, g) for n, g in {**VARIANTS, "shuffled": VARIANTS["v6"]}.items()})
     A = {n: measure(D, J, s, I, P, name=n) for n, s in M.items()}
     # columns: the answer against all rivals; for the search b and the best variant also against each kind of rival
     cols = {n: A[n]["all"] for n in M}
