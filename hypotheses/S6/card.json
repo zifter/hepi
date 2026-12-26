@@ -4,15 +4,15 @@
  "stage": "eyes",
  "author": "zifter",
  "first_done": "2026-12-26",
- "status": "planned",
- "verdict": "not proven",
+ "status": "partial",
+ "verdict": "holds",
  "evidence": {
-  "en": "not counted yet",
-  "ru": "ещё не считали"
+  "en": "Fresh check",
+  "ru": "Свежая проверка"
  },
  "result": {
-  "en": "not counted yet",
-  "ru": "ещё не считали"
+  "en": "signs +0.048 [0.035; 0.062] against the next best, MoGe-2",
+  "ru": "знаки +0.048 [0.035; 0.062] против ближайшей соперницы, MoGe-2"
  },
  "observation": {
   "en": "A network turns one photo of a tablet into a relief. In our search on five tablets and then on eight others Marigold V2 followed the signs best and MoGe-2 came second. On 42 scans with drawn light MoGe-2 was slightly ahead.",
@@ -180,9 +180,9 @@
     "en": "signs: Marigold V2 minus MoGe-2",
     "ru": "знаки: Marigold V2 минус MoGe-2"
    },
-   "value": null,
-   "low": null,
-   "high": null,
+   "value": 0.048,
+   "low": 0.035,
+   "high": 0.062,
    "compute": {
     "file": "data.csv",
     "kind": "mean_gain",
@@ -195,9 +195,9 @@
     "en": "signs: Marigold V2 minus Depth Anything V2 Small",
     "ru": "знаки: Marigold V2 минус Depth Anything V2 Small"
    },
-   "value": null,
-   "low": null,
-   "high": null,
+   "value": 0.143,
+   "low": 0.116,
+   "high": 0.17,
    "compute": {
     "file": "data.csv",
     "kind": "mean_gain",
@@ -210,9 +210,9 @@
     "en": "signs: Marigold V2 minus Depth Anything V2 Large",
     "ru": "знаки: Marigold V2 минус Depth Anything V2 Large"
    },
-   "value": null,
-   "low": null,
-   "high": null,
+   "value": 0.069,
+   "low": 0.05,
+   "high": 0.088,
    "compute": {
     "file": "data.csv",
     "kind": "mean_gain",
@@ -225,9 +225,9 @@
     "en": "signs: Marigold V2 minus Depth Anything 3",
     "ru": "знаки: Marigold V2 минус Depth Anything 3"
    },
-   "value": null,
-   "low": null,
-   "high": null,
+   "value": 0.103,
+   "low": 0.086,
+   "high": 0.119,
    "compute": {
     "file": "data.csv",
     "kind": "mean_gain",
@@ -240,9 +240,9 @@
     "en": "signs: the right tablet minus another one",
     "ru": "знаки: своя табличка минус чужая"
    },
-   "value": null,
-   "low": null,
-   "high": null,
+   "value": 0.66,
+   "low": 0.628,
+   "high": 0.689,
    "compute": {
     "file": "data.csv",
     "kind": "mean_gain",
@@ -255,9 +255,9 @@
     "en": "shape: error of Marigold V2 minus error of MoGe-2, mm",
     "ru": "форма: ошибка Marigold V2 минус ошибка MoGe-2, мм"
    },
-   "value": null,
-   "low": null,
-   "high": null,
+   "value": -0.128,
+   "low": -0.229,
+   "high": -0.051,
    "compute": {
     "file": "data.csv",
     "kind": "mean_gain",
@@ -270,9 +270,9 @@
     "en": "signs without our recipe: Marigold V2 minus MoGe-2",
     "ru": "знаки без нашего рецепта: Marigold V2 минус MoGe-2"
    },
-   "value": null,
-   "low": null,
-   "high": null,
+   "value": 0.047,
+   "low": 0.022,
+   "high": 0.086,
    "compute": {
     "file": "data.csv",
     "kind": "mean_gain",
@@ -282,20 +282,20 @@
   }
  },
  "conclusion": {
-  "en": "not counted yet",
-  "ru": "ещё не считали"
+  "en": "On 45 new tablets the fine relief by Marigold V2 is closer to the scan than by each of the four other networks, by at least 0.02 on average. Its shape is not worse than that of MoGe-2. This does not say that its shape is the best: Depth Anything V2 Small and Large show no clear difference there.",
+  "ru": "На 45 новых табличках мелкий рельеф у Marigold V2 ближе к скану, чем у каждой из четырёх других сетей, в среднем не меньше чем на 0.02. Форма у неё не хуже, чем у MoGe-2. Это не значит, что форма у неё лучшая: с Depth Anything V2 Small и Large ясной разницы нет."
  },
  "weak": {
-  "en": "Outlines and the fit of photo to scan come from the scan, and only the front is measured. The measure does not tell signs from chips and scratches. The networks run at different resolutions. The limit of 0.6 also drops tablets whose photo fits: broken, worn, or with a large empty field. Whether the networks have seen photos of CDLI or these scans is unknown.",
-  "ru": "Силуэты и совмещение снимка со сканом берутся со скана, измеряется только лицо. Мера не отличает знаки от сколов и царапин. Сети работают в разном разрешении. Порог 0.6 отбрасывает и верно совмещённые таблички: сколотые, стёртые, с большим пустым полем. Видели ли сети фото CDLI или эти сканы, неизвестно."
+  "en": "Outlines and the fit of photo to scan come from the scan, and only the front is measured. The measure does not tell signs from chips and scratches. The networks run at different resolutions. The limit of 0.6 also drops tablets whose photo fits: broken, worn, or with a large empty field. Whether the networks have seen photos of CDLI or these scans is unknown. A few tablets make up much of the difference in shape and of the difference without the recipe: on HS 1084 the shape of MoGe-2 is off by 2.2 mm, and the measure without the recipe gives 0 for four networks.",
+  "ru": "Силуэты и совмещение снимка со сканом берутся со скана, измеряется только лицо. Мера не отличает знаки от сколов и царапин. Сети работают в разном разрешении. Порог 0.6 отбрасывает и верно совмещённые таблички: сколотые, стёртые, с большим пустым полем. Видели ли сети фото CDLI или эти сканы, неизвестно. Разница по форме и разница без рецепта во многом набраны на нескольких табличках: на HS 1084 форма у MoGe-2 ошибается на 2.2 мм, а мера без рецепта даёт четырём сетям 0."
  },
  "learned": {
-  "en": "not counted yet",
-  "ru": "ещё не считали"
+  "en": "The order of the search held on new tablets. Networks differ much more in the signs than in the shape. MoGe-2 is second by the signs, but on a few tablets its shape is far off.",
+  "ru": "Порядок из разведки подтвердился на новых табличках. По знакам сети различаются гораздо сильнее, чем по форме. MoGe-2 вторая по знакам, но на нескольких табличках сильно ошибается в форме."
  },
  "look": {
-  "en": "The page with the exploratory results shows all pictures and tables.",
-  "ru": "На странице с разведочными результатами есть все картинки и таблицы."
+  "en": "The page of the comparison shows every tablet as a dot, and the pictures and 3D models of the search.",
+  "ru": "На странице сравнения каждая табличка показана точкой, там же картинки и 3D-модели разведки."
  },
  "needs": {
   "tier": 4,
@@ -372,8 +372,8 @@
    "ru": "Какая сеть лучше восстанавливает рельеф таблички?"
   },
   "answer": {
-   "en": "Not tested to the end. So far Marigold V2 is ahead by the signs, and by shape we see no difference from the next best. That was a search, so there is no verdict yet.",
-   "ru": "До конца не проверено. Пока по знакам впереди Marigold V2, а по форме разницы со следующей не видно. Это была разведка, поэтому вывода ещё нет."
+   "en": "Marigold V2, by the signs. On 45 new tablets it was closer to the 3D scan than each of four other networks. In shape it is not worse than MoGe-2, but Depth Anything V2 Small does about as well.",
+   "ru": "По знакам — Marigold V2. На 45 новых табличках она ближе к 3D-скану, чем каждая из четырёх других сетей. По форме она не хуже MoGe-2, но Depth Anything V2 Small справляется примерно так же."
   },
   "why": {
    "en": "There are photos of most tablets and 3D scans of few. If a network can restore the relief from a photo, a tablet can be turned in the hand on the screen. We need to know which network to trust.",
@@ -390,8 +390,22 @@
     "en": "how closely the fine relief, mostly the signs, follows the 3D scan, from 0 to 1",
     "ru": "насколько мелкий рельеф, в основном знаки, совпадает с 3D-сканом, от 0 до 1"
    },
-   "before": null,
-   "after": null,
+   "before": {
+    "value": 0.702,
+    "metric": null,
+    "say": {
+     "en": "0.702 with MoGe-2, the next best",
+     "ru": "0,702 у MoGe-2, ближайшей соперницы"
+    }
+   },
+   "after": {
+    "value": 0.75,
+    "metric": null,
+    "say": {
+     "en": "0.750 with Marigold V2",
+     "ru": "0,750 у Marigold V2"
+    }
+   },
    "target": null
   },
   "steps": [
@@ -530,35 +544,40 @@
    "ru": "Хотя бы против одной из четырёх интервал разницы кончается ниже 0,02: Marigold V2 не лучше или лучше на неважную малость."
   },
   "rule_timing": {
-   "en": "A critic has read this rule and we corrected it. No network has run on the new tablets yet. When the rule was written, the exploratory numbers were known.",
-   "ru": "Критик прочёл это правило, и мы его исправили. На новых табличках сети ещё не запускали. Когда правило писали, разведочные числа были уже известны."
+   "en": "The rule, the list of tablets and the checksums were put into a public draft before any network ran on the new tablets. When the rule was written, the exploratory numbers were known.",
+   "ru": "Правило, список табличек и контрольные суммы выложены в открытый черновик до запуска сетей на новых табличках. Когда правило писали, разведочные числа были уже известны."
   },
   "result": {
-   "en": "This test has not been counted yet. What we have is a search: five networks on five tablets, then on eight others.",
-   "ru": "Эту проверку ещё не считали. Есть разведка: пять сетей на пяти табличках, затем на восьми других."
+   "en": "Marigold V2 is ahead of MoGe-2 by 0.048 [0.035; 0.062], on 39 of 45 tablets. Ahead of Depth Anything V2 Large by 0.069, of Depth Anything 3 by 0.103, of V2 Small by 0.143. Its error of the shape is 0.128 mm smaller than that of MoGe-2 on average, but a few tablets make up much of that.",
+   "ru": "Marigold V2 впереди MoGe-2 на 0,048 [0,035; 0,062], на 39 из 45 табличек. Впереди Depth Anything V2 Large на 0,069, Depth Anything 3 на 0,103, V2 Small на 0,143. Ошибка формы у неё в среднем на 0,128 мм меньше, чем у MoGe-2, но во многом это заслуга нескольких табличек."
   },
   "see": {
    "url": "../depth-networks.html",
    "text": {
-    "en": "The results so far, with pictures and 3D models",
-    "ru": "Что уже вышло: картинки, таблицы и 3D-модели"
+    "en": "All networks, all tablets, pictures and 3D models",
+    "ru": "Все сети, все таблички, картинки и 3D-модели"
    }
   },
   "chart": {
-   "metrics": [],
+   "metrics": [
+    "gain",
+    "gain_large",
+    "gain_da3",
+    "gain_small"
+   ],
    "axis": {
-    "en": "",
-    "ru": ""
+    "en": "how much closer to the scan the signs by Marigold V2 are, on a scale from 0 to 100",
+    "ru": "насколько знаки у Marigold V2 ближе к скану, по шкале от 0 до 100"
    },
    "zero": {
-    "en": "",
-    "ru": ""
+    "en": "0: no better than the other network",
+    "ru": "0: не лучше другой сети"
    },
-   "threshold": null
+   "threshold": 0.02
   },
   "meaning": {
-   "en": "Until this is counted we use Marigold V2, and Depth Anything V2 Large for quick drafts and small computers.",
-   "ru": "Пока это не посчитано, пользуемся Marigold V2, а Depth Anything V2 Large берём для быстрых черновиков и слабых машин."
+   "en": "For 3D models from photos we use Marigold V2, and Depth Anything V2 Large for quick drafts. The model shows the signs well, but it is not a measurement: the surface is off by 0.286 mm even when the outlines come from a scan.",
+   "ru": "Для 3D-моделей по фото берём Marigold V2, а для быстрых черновиков Depth Anything V2 Large. Знаки модель передаёт хорошо, но измерять по ней нельзя: поверхность ошибается на 0,286 мм, даже когда силуэты взяты со скана."
   },
   "doubt": {
    "en": "Our assembly was first made for Marigold V2 and may suit it better. The outlines come from the scan, which a real case does not have.",
@@ -589,17 +608,17 @@
    },
    "test": {
     "text": {
-     "en": "45 new tablets, planned",
-     "ru": "45 новых табличек, задумано"
+     "en": "45 new tablets",
+     "ru": "45 новых табличек"
     },
     "source": "plans/depth-networks.md"
    },
    "counts": {
     "text": {
-     "en": "Not counted yet",
-     "ru": "Ещё не считали"
+     "en": "ahead of the next best network on 39 of 45 tablets",
+     "ru": "впереди ближайшей соперницы на 39 из 45 табличек"
     },
-    "source": "card.json S6: status"
+    "source": "hypotheses/S6/data.csv"
    }
   }
  },

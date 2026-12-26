@@ -1,11 +1,11 @@
-# Rule and tablets of S6 fixed before the count
+# Which depth network restores the relief best: tested on 45 new tablets
 
 - **Date:** 2026-12-26
 - **Who:** @zifter, with an AI agent
-- **Kind:** question
+- **Kind:** test
 - **Track:** reassemble
-- **Result against comparison:** none
-- **Verdict:** none
-- **Next step:** the five networks run on the 45 tablets and the count is done once
+- **Result against comparison:** signs, Marigold V2 minus MoGe-2 +0.048 [0.035; 0.062]; minus Depth Anything V2 Large +0.069 [0.050; 0.088]; minus Depth Anything 3 +0.103 [0.086; 0.119]; minus V2 Small +0.143 [0.116; 0.170]. Shape against MoGe-2 −0.128 [−0.229; −0.051] mm
+- **Verdict:** holds
+- **Next step:** the same with outlines taken from the photo, as in a real case
 
-A critic asked for eleven changes, read the corrected rule and said "go". The [plan](../plans/depth-networks.md) now names the 45 tablets, three more that are counted outside the verdict, and the checksums of the lists and of the counting program. A reviewer of the code said "go" on one condition, which is met: the programs are fixed by checksums too. No network has run on these tablets. The [earlier entry](2026-12-26-depth-networks.md) spoke of 30 tablets; it is 45, so that the condition on the shape can be met more surely.
+The rule, the 45 tablets and the checksums of inputs, programs and weights stood in the draft pull request before any network ran. A critic asked for eleven changes and said "go"; a reviewer of the code said "go" on one condition, which was met. Then one run and one count. In shape Marigold V2 is not worse than MoGe-2, but it is not shown to be better than V2 Small or V2 Large. The [earlier entry](2026-12-26-depth-networks.md) spoke of 30 tablets; it became 45, so that the condition on the shape could be met more surely.

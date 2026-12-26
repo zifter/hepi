@@ -1,10 +1,11 @@
-"""docs/depth-networks.html: which depth network restores the relief of a tablet best. All numbers come from results/depth-networks.csv, all pictures from
-docs/media.json. Called by tools/build_site.py. The hypothesis itself, with its rule for the next test, is S6."""
+"""docs/depth-networks.html: which depth network restores the relief of a tablet best. The numbers of the test come from
+hypotheses/S6 (card.json, data.csv), those of the search from results/depth-networks.csv, all pictures from docs/media.json. Called by tools/build_site.py."""
 
 import csv, json, re
 from collections import defaultdict
 from html import escape
 from pathlib import Path
+from statistics import median
 
 from draw import both, n, tx
 
@@ -26,11 +27,11 @@ STRIP = ("v2-small", "v2-large", "da3", "moge2", "marigold")  # order of the pic
 FINAL = ("v2-large", "moge2", "marigold")  # the same for the new tablets
 # licence of the weights, commercial use, gigabytes, time
 FACTS = {
-    "marigold": ("Apache-2.0", True, "46", ("6 photos in 78 s, two runs", "6 снимков за 78 с, два запуска")),
+    "marigold": ("Apache-2.0", True, "46", ("48 photos in 435 s, two runs", "48 снимков за 435 с, два запуска")),
     "moge2": ("CC BY-NC-SA 4.0", False, "1.3", ("48 photos in 20 s", "48 снимков за 20 с")),
-    "v2-large": ("CC BY-NC 4.0", False, "1.3", ("49 photos in 23 s", "49 снимков за 23 с")),
-    "da3": ("Apache-2.0", True, "1.3", ("48 photos in 23 s", "48 снимков за 23 с")),
-    "v2-small": ("Apache-2.0", True, "0.1", ("48 photos in 4 s", "48 снимков за 4 с")),
+    "v2-large": ("CC BY-NC 4.0", False, "1.3", ("48 photos in 24 s", "48 снимков за 24 с")),
+    "da3": ("Apache-2.0", True, "1.3", ("48 photos in 24 s", "48 снимков за 24 с")),
+    "v2-small": ("Apache-2.0", True, "0.1", ("48 photos in 2 s", "48 снимков за 2 с")),
 }
 IMG = "im" "g"  # check_repo.py refuses this tag in a program; in the finished page it checks each picture against docs/media.json
 
@@ -127,10 +128,84 @@ def facts():
     return f'<div class="scroll"><table class="facts"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
+# ---------- the test on 45 new tablets ----------
+COLUMN = {"marigold": "marigold", "moge2": "moge2", "v2-large": "large", "da3": "da3", "v2-small": "small"}  # network: column of hypotheses/S6/data.csv
+GAIN = {"moge2": "gain", "v2-large": "gain_large", "da3": "gain_da3", "v2-small": "gain_small"}
+
+
+def rows_of(path):
+    with open(ROOT / path, encoding="utf8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def dots(D, end, title, top, better):
+    """One row for each network: a dot for each tablet, a bar at the average."""
+    X = lambda v: 20 + v / top * 322
+    out, y = tx(8, 18, *title, "rl", mid=False), 48
+    for k in range(5):
+        v = top * k / 4
+        out += f'<path class="grid" d="M{n(X(v))} 32V262"/>' + tx(X(v), 280, *num(v, 2 if top < 2 else 1), "m")
+    for net, c in COLUMN.items():
+        v = [float(r[c + end]) for r in D]
+        out += f'<g class="{"mine" if net == "marigold" else ""}">' + tx(26, y, NAME[net], NAME[net], "over", mid=False)
+        out += "".join(f'<circle class="dot" cx="{n(X(x))}" cy="{n(y + 15 + (i % 3 - 1) * 4)}" r="3.5"/>' for i, x in enumerate(v))
+        out += f'<path class="avg" d="M{n(X(sum(v) / len(v)))} {y + 5}v20"/></g>'
+        y += 44
+    return f'<svg class="cmp" viewBox="0 0 360 304" role="img" aria-label="{escape(title[0])}">{out}{tx(180, 299, *better, "m")}</svg>'
+
+
+def gains(m):
+    """How far Marigold V2 is ahead of each of the others, with intervals."""
+    X = lambda v: 20 + v / 0.2 * 322
+    title = ("Marigold V2 is ahead in the signs by", "По знакам Marigold V2 впереди на")
+    out, y = tx(8, 18, *title, "rl", mid=False), 48
+    for v in (0, 0.05, 0.1, 0.15, 0.2):
+        out += f'<path class="{"zero" if not v else "grid"}" d="M{n(X(v))} 32V214"/>' + tx(X(v), 232, *num(v), "m")
+    out += f'<path class="need" d="M{n(X(0.02))} 32V214"/>'
+    for net, k in GAIN.items():
+        v, lo, hi = (m[k][z] for z in ("value", "low", "high"))
+        t = [f"{NAME[net]}: +{x}" for x in num(v, 3)]
+        out += tx(26, y, *t, "over", mid=False) + f'<path class="span" d="M{n(X(lo))} {y + 14}H{n(X(hi))}"/><circle class="mg" cx="{n(X(v))}" cy="{y + 14}" r="6"/>'
+        y += 44
+    return f'<svg class="cmp" viewBox="0 0 360 240" role="img" aria-label="{escape(title[0])}">{out}</svg>'
+
+
+def tested(D):
+    avg = {(k, e): sum(float(r[c + e]) for r in D) / len(D) for k, c in COLUMN.items() for e in ("", "_mm", "_depth", "_raw")}
+    best = {"": max, "_mm": min, "_raw": max}
+    body = ""
+    for k, c in COLUMN.items():
+        cells = ""
+        for e in ("", "_mm", "median", "_depth", "_raw"):
+            v = median(float(r[c + "_mm"]) for r in D) if e == "median" else avg[k, e]
+            top = e in best and v == best[e](avg[z, e] for z in COLUMN)
+            cells += f"<td>{'<b>' * top}{both(num(v, 2 if e == '_depth' else 3))}{'</b>' * top}</td>"
+        body += f"<tr><th scope=row>{NAME[k]}</th>{cells}</tr>"
+    flat = [sum(float(r[c]) for r in D) / len(D) for c in ("outlines", "outlines_mm")]
+    body += f"<tr><th scope=row>{both(('No network: outlines only', 'Без сети: одни силуэты'))}</th>" + "".join(f"<td>{both(num(v, 3))}</td>" for v in flat) + f"<td>{both(num(median(float(r['outlines_mm']) for r in D), 3))}</td><td></td><td></td></tr>"
+    names = (("Network", "Сеть"), ("Signs, 1 = as in the scan", "Знаки, 1 = как на скане"), ("Error of the shape, mm: average", "Ошибка формы, мм: средняя"), ("Error of the shape, mm: median", "Ошибка формы, мм: медиана"), ("Depth of the signs, 1 = as in the scan", "Глубина знаков, 1 = как на скане"), ("Signs without our recipe", "Знаки без нашего рецепта"))
+    return f'<div class="scroll"><table><thead><tr>{"".join(f"<th scope=col>{both(x)}</th>" for x in names)}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def groups(D):
+    """Small and large tablets, and the three that stand outside the verdict."""
+    size = {r["group"]: float(r["short_side_cm"]) for r in rows_of("results/depth-networks-sizes.csv")}
+    mid = median(size[r["group"]] for r in D)
+    parts = [((f"{len(R)} {a} tablets, {x} {num(mid, 1)[0]} cm", f"{len(R)} {b}, {y} {num(mid, 1)[1]} см"), R) for R, a, b, x, y in (
+        ([r for r in D if size[r["group"]] <= mid], "small", "мелкие", "up to", "до"), ([r for r in D if size[r["group"]] > mid], "larger", "крупнее", "over", "больше"))]
+    parts += [((r["group"] + ", outside", r["group"] + ", вне вывода"), [r]) for r in rows_of("results/depth-networks-outside.csv")]
+    body = "".join(
+        f"<tr><th scope=row>{both(t)}</th>" + "".join("<td>{}<br><small>{}</small></td>".format(both(num(sum(float(r[c]) for r in R) / len(R))), both([x + u for x, u in zip(num(sum(float(r[c + "_mm"]) for r in R) / len(R)), (" mm", " мм"))])) for c in COLUMN.values()) + "</tr>"
+        for t, R in parts)
+    head = f"<th scope=col>{both(('Signs, and the error of the shape', 'Знаки и ошибка формы'))}</th>" + "".join(f"<th scope=col>{NAME[k]}</th>" for k in COLUMN)
+    return f'<div class="scroll"><table class="facts"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
 STYLE = """
 main{max-width:980px}
 .scroll{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:.9375rem}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);line-height:1.4}thead th{color:var(--muted);font-weight:500;font-size:.875rem}tbody th{font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}.cmp{width:100%;height:auto}.cmp .v2{fill:var(--bg);stroke:var(--ink);stroke-width:2}.cmp .mg{fill:var(--accent)}.cmp .mo{fill:var(--clay2);stroke:var(--ink);stroke-width:1.5}.cmp .ci{stroke:var(--clay2);stroke-width:3}
+.cmp .over{paint-order:stroke;stroke:var(--bg);stroke-width:5px}#test p+p,#test .two+p{margin-top:14px}.cmp .dot{fill:var(--edge);opacity:.45}.cmp .mine .dot{fill:var(--accent)}.cmp .avg{stroke:var(--ink);stroke-width:4;fill:none}.cmp .span{stroke:var(--accent);stroke-width:3;fill:none}.cmp .zero{stroke:var(--ink);stroke-width:1.5}.cmp .need{stroke:var(--wait);stroke-width:1.5;stroke-dasharray:4 4}
 .lg{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;font-size:.9375rem}.lg+p{margin-top:12px}.lg svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
 .tab{margin-top:28px}.tab h3 small{font-weight:400;margin-left:8px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}.g3 img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#1b1416;border-radius:8px}.g3 figcaption{margin-top:5px;font-size:.875rem;line-height:1.4}.g3 b{display:block;color:var(--ink)}
@@ -147,6 +222,11 @@ TITLE = ("Which network restores the relief of a tablet best?", "Какая се
 
 def html():
     R = table()
+    card = json.loads((ROOT / "hypotheses/S6/card.json").read_text(encoding="utf8"))
+    M, D = card["metrics"], rows_of("hypotheses/S6/data.csv")
+    ahead = {k: sum(float(r["marigold"]) > float(r[c]) for r in D) for k, c in COLUMN.items()}
+    sure = {k: [num(M[k][z], 3) for z in ("value", "low", "high")] for k in M}
+    T = {(k, e): num(sum(float(r[c + e]) for r in D) / len(D), 3) for k, c in COLUMN.items() for e in ("", "_mm")}
     one = lambda net, kind="recipe", c="": R["photo, new", net, kind, c]
     new = lambda net, q, kind="recipe", c="": mean(one(net, kind, c), q)
     mg, mo, v2 = (one(k) for k in ("marigold", "moge2", "v2-large"))
@@ -172,7 +252,7 @@ def html():
     bar = "".join(f'<button type="button" data-v="{k}">{both((en, ru))}</button>' for k, en, ru in views)
     credit = f'{escape(photo["author"])}, <a href="{photo["licence_url"]}">CC BY-NC-SA 4.0</a>, {both(("from", "из"))} <a href="{photo["source"]}">eBL, Sm.922</a>. '
     out = f"""<!DOCTYPE html>
-<!-- Generated by tools/depth_page.py from results/depth-networks.csv. Do not edit. -->
+<!-- Generated by tools/depth_page.py from hypotheses/S6 and results/depth-networks*.csv. Do not edit. -->
 <html lang="en" data-en="{TITLE[0]}" data-ru="{TITLE[1]}">
 <head>
 <meta charset="utf-8">
@@ -191,13 +271,24 @@ def html():
 <header><a class="brand" href="index.html">hepi</a><a class="all" href="h/S6.html">← {both(("Hypothesis S6", "Гипотеза S6"))}</a><div class="seg" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ru" lang="ru">Русский</button></div></header>
 <main>
 <div class="top"><p class="id"><a href="h/S6.html">S6</a> <span class="kind">{both(("3D from one photo", "3D по одному снимку"))}</span></p><h1>{both(TITLE)}</h1>
-<p class="ans"><b class="v v-planned">{both(("Exploratory", "Разведка"))}</b> {both((
-    f"In our search Marigold V2 followed the signs on real photos best. On eight tablets with a 3D scan it scored {s[0]}, MoGe-2 {sm[0]}, Depth Anything V2 Large {sv[0]} (1 is full agreement with the scan). In shape we see no difference between these three: {u[0]} to {um[0]} mm of error. It was a search, not a test.",
-    f"В нашей разведке знаки на настоящих фото лучше всех передавала Marigold V2. На восьми табличках с 3D-сканом у неё {s[1]}, у MoGe-2 {sm[1]}, у Depth Anything V2 Large {sv[1]} (1 — полное совпадение со сканом). По форме разницы между этими тремя не видно: ошибка от {u[1]} до {um[1]} мм. Это поиск, а не проверка."))}</p></div>
+<p class="ans"><b class="v v-holds"><i aria-hidden="true">✓</i> {both(("Holds", "Подтвердилось"))}</b> {both((
+    f"Marigold V2, by the signs. On 45 new tablets the agreement of its signs with the 3D scan is {T['marigold', ''][0]}, for MoGe-2 {T['moge2', ''][0]}, for Depth Anything V2 Large {T['v2-large', ''][0]} (1 is full agreement). In shape it is not the only good one: it is off by {T['marigold', '_mm'][0]} mm, the small Depth Anything V2 Small by {T['v2-small', '_mm'][0]} mm.",
+    f"По знакам — Marigold V2. На 45 новых табличках сходство её знаков с 3D-сканом {T['marigold', ''][1]}, у MoGe-2 {T['moge2', ''][1]}, у Depth Anything V2 Large {T['v2-large', ''][1]} (1 — полное совпадение). По форме хороша не только она: ошибка {T['marigold', '_mm'][1]} мм, а у маленькой Depth Anything V2 Small {T['v2-small', '_mm'][1]} мм."))}</p></div>
 <section>{h2("What we use", "Чем пользуемся")}
-{p("Marigold V2 is our main network. Depth Anything V2 Large also works: take it for quick drafts and small computers. MoGe-2 is as light and did a little better in this search, but it was added later and still needs a real test.", "Основная сеть у нас Marigold V2. Можно и через Depth Anything V2 Large: она годится для быстрых черновиков и слабых машин. MoGe-2 такая же лёгкая и в этой разведке вышла чуть лучше, но её добавили позже, и ей ещё нужна настоящая проверка.")}
+{p("Marigold V2 is our main network. Depth Anything V2 Large also works: take it for quick drafts and small computers. MoGe-2 is as light and follows the signs a little better, but on a few tablets its shape is far off. For commercial work only Marigold V2, Depth Anything 3 and V2 Small are allowed.", "Основная сеть у нас Marigold V2. Можно и через Depth Anything V2 Large: она годится для быстрых черновиков и слабых машин. MoGe-2 такая же лёгкая и знаки передаёт чуть лучше, но на нескольких табличках сильно ошибается в форме. Для коммерческой работы разрешены только Marigold V2, Depth Anything 3 и V2 Small.")}
 {facts()}
 {p("Time: one measurement on one Mac (M5 Max, 64 GB). Marigold V2 needs two runs, for slopes and for depth, and we read it from the disk layer by layer.", "Время: один замер на одном маке (M5 Max, 64 ГБ). Marigold V2 запускаем дважды, для наклонов и для глубины, и читаем с диска по слоям.", "sm")}</section>
+<section id="test">{h2("The test: 45 new tablets", "Проверка: 45 новых табличек")}
+{p("Tablets drawn by lot, none of them used before. One photo of the front, five networks, one recipe. The rule and the list stood in a public draft before any network ran.", "Таблички выбраны жребием, ни одну мы раньше не трогали. Один снимок лица, пять сетей, один рецепт. Правило и список лежали в открытом черновике до запуска сетей.")}
+<div class="two">{dots(D, "", ("Signs: agreement with the scan", "Знаки: сходство со сканом"), 1, ("further right is better", "чем правее, тем лучше"))}{dots(D, "_mm", ("Shape: error, mm", "Форма: ошибка, мм"), 2.4, ("further left is better", "чем левее, тем лучше"))}</div>
+{p("A dot is a tablet, the bar is the average.", "Точка — табличка, черта — среднее.", "sm")}
+{tested(D)}
+<div class="two">{gains(M)}<div>
+{p(f"The line is the 95% interval. The dashed line is 0.02, the smallest difference that matters to us. All four intervals lie beyond it. Marigold V2 is ahead of MoGe-2 on {ahead['moge2']} of 45 tablets, of V2 Large on {ahead['v2-large']}, of Depth Anything 3 on {ahead['da3']}, of V2 Small on {ahead['v2-small']}.", f"Линия — интервал 95%. Пунктир — 0,02, наименьшая разница, которая для нас важна. Все четыре интервала лежат за ним. Marigold V2 впереди MoGe-2 на {ahead['moge2']} из 45 табличек, V2 Large на {ahead['v2-large']}, Depth Anything 3 на {ahead['da3']}, V2 Small на {ahead['v2-small']}.")}
+{p(f"In shape Marigold V2 is not worse than MoGe-2: its error is smaller by {sure['shape_loss'][0][0][1:]} mm [{sure['shape_loss'][2][0][1:]}; {sure['shape_loss'][1][0][1:]}]. A few tablets make up much of that. Against V2 Large and V2 Small the test shows no clear difference in shape.", f"По форме Marigold V2 не хуже MoGe-2: ошибка меньше на {sure['shape_loss'][0][1][1:]} мм [{sure['shape_loss'][2][1][1:]}; {sure['shape_loss'][1][1][1:]}]. Во многом это заслуга нескольких табличек. С V2 Large и V2 Small ясной разницы по форме проверка не показала.")}</div></div>
+{p(f"Is it the network or our recipe? Without the recipe Marigold V2 is ahead of MoGe-2 too, by {sure['gain_raw'][0][0]} [{sure['gain_raw'][1][0]}; {sure['gain_raw'][2][0]}], so the network itself is more exact. One tablet, HS 1084, raises this number; without it the lead is 0.029 [0.020; 0.038].", f"Дело в сети или в нашем рецепте? Без рецепта Marigold V2 тоже впереди MoGe-2, на {sure['gain_raw'][0][1]} [{sure['gain_raw'][1][1]}; {sure['gain_raw'][2][1]}], значит, точнее сама сеть. Одна табличка, HS 1084, завышает это число; без неё отрыв 0,029 [0,020; 0,038].")}
+{groups(D)}
+{p("Three tablets stand outside the verdict: the photo fits the scan by eye, but not by the limit we had set. This was decided before the networks ran.", "Три таблички в вывод не входят: на глаз снимок совмещён со сканом верно, но до заданного порога не дотянул. Так решили до запуска сетей.", "sm")}</section>
 <section id="sm922">{h2("One tablet, two networks", "Одна табличка, две сети")}
 {p("Sm.922 from Nineveh, British Museum. One photo with six views, one program, only the network differs. This is a show, not a proof: there is no 3D scan of Sm.922, so nobody can say here which model is closer to the truth. It does not count in any conclusion.", "Sm.922 из Ниневии, Британский музей. Один снимок с шестью видами и одна программа, разная только сеть. Это показ, а не доказательство: 3D-скана Sm.922 нет, и сказать по ней, какая модель ближе к правде, нельзя. Ни в один вывод она не входит.")}
 <div class="sm922"><figure><a href="depth-networks/sm922-photo.webp"><{IMG} loading="lazy" src="depth-networks/sm922-photo.webp" width="1201" height="2400" alt="Sm.922, photo with six views"></a><figcaption>{both(("The photo", "Снимок"))}</figcaption></figure>
@@ -207,8 +298,8 @@ def html():
 <ul class="points"><li><span class="swatch"></span> {both(("Blue: here the program set the height itself, for example a least thickness of 2 mm. The photo may show the place, but the network did not decide its height. Not everything that is made up is marked.", "Синее: здесь высоту задала сама программа, например наименьшую толщину 2 мм. На снимке это место может быть видно, но его высоту определила не сеть. Отмечено не всё, что программа додумала."))}</li>
 <li>{both(("The program for Sm.922 was adjusted with Marigold V2, so a part of the difference may come from that.", "Сборку Sm.922 настраивали с Marigold V2, поэтому часть разницы может идти от настройки."))}</li></ul>
 <p class="sm">{both(("Photo:", "Снимок:"))} {credit}{both(("Changed: we made the photo smaller and built 3D models from it. The models are under the same licence, not under MIT.", "Изменено: снимок уменьшен, по нему собраны 3D-модели. Модели выходят под той же лицензией, не под MIT."))}</p></section>
-<section id="new">{h2("Eight tablets, one assembly for all", "Восемь табличек, одна сборка для всех")}
-{p("These eight have a real 3D scan, so here it can be measured. One recipe turns the answer of each network into a model; two numbers of it were chosen for each network in the same way, on five other tablets. All eight are shown, none was left out.", "У этих восьми есть настоящий 3D-скан, поэтому здесь можно измерить. Один и тот же рецепт превращает ответ каждой сети в модель; два числа в нём для каждой сети подобрали одинаково, на пяти других табличках. Показаны все восемь, без отбора.")}
+<section id="new">{h2("The search before it: eight tablets with pictures", "Разведка до проверки: восемь табличек с картинками")}
+{p("On these eight we chose the networks and the settings, so they do not count in the verdict. One recipe turns the answer of each network into a model; two numbers of it were chosen for each network in the same way, on five other tablets. All eight are shown, none was left out.", "На этих восьми мы выбирали сети и настройки, поэтому в вывод они не входят. Один и тот же рецепт превращает ответ каждой сети в модель; два числа в нём для каждой сети подобрали одинаково, на пяти других табличках. Показаны все восемь, без отбора.")}
 <div class="two">{compare(pts("pattern"), ("Signs: agreement with the scan", "Знаки: сходство со сканом"), 1, ("further right is better", "чем правее, тем лучше"))}{compare(pts("shape"), ("Shape: error, mm", "Форма: ошибка, мм"), 0.8, ("further left is better", "чем левее, тем лучше"))}</div>
 <p class="lg">{"".join(f'<span><svg viewBox="0 0 14 14" class="cmp">{mark(k, 7, 7)}</svg>{NAME[k]}</span>' for k in FINAL)}</p>
 {ranking(R, "photo, new", order("photo, new"))}
@@ -226,19 +317,20 @@ def html():
 {ranking(R, drawn, order(drawn))}</section>
 <section id="doubt">{h2("Why you may doubt it", "Почему этому можно не верить")}
 <ul class="points">
-<li>{both(("Everything here is a search, not a test. On the five tablets and the 42 scans we were choosing, and the eight tablets have been counted three times, with different networks and recipes.", "Всё здесь поиск, а не проверка. На пяти табличках и 42 сканах мы выбирали, а восемь табличек считали три раза, с разными сетями и рецептами."))}</li>
-<li>{both((f"First count: one rule was written before it, in private notes, so an outsider cannot check that. It compared Marigold V2 with our first recipe for V2 Large, where the assembly differed too: signs {e[0]} against {first[0]}, better on 8 of 8, shape {d[0]} against {start[0]} mm. The rule was met. No critic had looked at it before the count.", f"Первый счёт: правило записано до него, но в личных заметках, со стороны это не проверить. Оно сравнивало Marigold V2 с нашим первым рецептом для V2 Large, где отличалась и сборка: знаки {e[1]} против {first[1]}, лучше на 8 из 8, форма {d[1]} против {start[1]} мм. Правило выполнено. Критик до счёта его не смотрел."))}</li>
+<li>{both(("Only the 45 tablets are a test. On the five tablets and the 42 scans we were choosing, and the eight tablets have been counted three times, with different networks and recipes.", "Проверка здесь только на 45 табличках. На пяти табличках и 42 сканах мы выбирали, а восемь табличек считали три раза, с разными сетями и рецептами."))}</li>
+<li>{both(("On HS 1084 the overall shape fits the scan for no network. MoGe-2 is off by 2.2 mm there, and the measure without our recipe gives 0 for all but Marigold V2.", "На HS 1084 общая форма не совпала со сканом ни у одной сети. MoGe-2 ошибается там на 2,2 мм, а мера без нашего рецепта даёт 0 всем, кроме Marigold V2."))}</li>
+<li>{both((f"On the eight, first count: one rule was written before it, in private notes, so an outsider cannot check that. It compared Marigold V2 with our first recipe for V2 Large, where the assembly differed too: signs {e[0]} against {first[0]}, better on 8 of 8, shape {d[0]} against {start[0]} mm. The rule was met. No critic had looked at it before the count.", f"Восемь табличек, первый счёт: правило записано до него, но в личных заметках, со стороны это не проверить. Оно сравнивало Marigold V2 с нашим первым рецептом для V2 Large, где отличалась и сборка: знаки {e[1]} против {first[1]}, лучше на 8 из 8, форма {d[1]} против {start[1]} мм. Правило выполнено. Критик до счёта его не смотрел."))}</li>
 <li>{both((f"Second count, by a reviewer: one assembly for both, signs {e[0]} against {ev[0]}, shape {d[0]} against {dv[0]} mm. The third is the table above. There Marigold V2 has {s[0]} instead of {e[0]}, although the network and the tablets are the same: we chose the settings again on the five other tablets, and now the program makes the signs of Marigold V2 deeper. With the earlier settings its lead over MoGe-2 would be {lead[0]}, too small to tell from chance; its lead over V2 Large stays, {wins(old, v2, 'pattern')} of 8.", f"Второй счёт, его провёл ревьюер: одна сборка для обеих, знаки {e[1]} против {ev[1]}, форма {d[1]} против {dv[1]} мм. Третий — таблица выше. Там у Marigold V2 {s[1]}, а не {e[1]}, хотя сеть и таблички те же: мы заново подобрали настройки на пяти других табличках, и теперь программа делает знаки Marigold V2 глубже. С прежними настройками отрыв от MoGe-2 был бы {lead[1]}, его не отличить от случайного; отрыв от V2 Large остаётся, {wins(old, v2, 'pattern')} из 8."))}</li>
 <li>{both((f"The assembly was first made for Marigold V2 and may suit it. Marigold V2 and MoGe-2 give two answers, so for them we chose from 54 tries, for the others from 27. For Marigold V2 this changes nothing: with depth alone it gets no less, {alone[0][0]}. MoGe-2 with depth alone gets {alone[1][0]} and is no longer ahead of V2 Large.", f"Сборку сначала сделали под Marigold V2, и она может ей подходить лучше. У Marigold V2 и MoGe-2 по два ответа, поэтому для них мы выбирали из 54 проб, для остальных из 27. Для Marigold V2 это ничего не меняет: с одной глубиной у неё не меньше, {alone[0][1]}. У MoGe-2 с одной глубиной {alone[1][1]}, и V2 Large она уже не обходит."))}</li>
 <li>{both(("In our first draft the slopes of MoGe-2 were read with the wrong sign, which made it look worse. A verifier found it, and those numbers were counted again.", "В первом черновике наклоны MoGe-2 читались с неверным знаком, и она выглядела хуже. Это нашёл проверяющий, эти числа пересчитаны."))}</li>
 <li>{both(("The outlines, the edge and the fit of photo to scan came from the scan, and only the front was measured. With outlines from photos the error of the shape on five tablets was about 0.6 mm.", "Силуэты, край и совмещение снимка со сканом взяты со скана, измерено только лицо. С силуэтами по фото ошибка формы на пяти табличках была около 0,6 мм."))}</li>
 <li>{both((f"Single wrong points of the scan, about 1%, are smoothed out. Without that the signs on the eight tablets are {raw[0][0]} for Marigold V2 and {raw[1][0]} for MoGe-2, the same order.", f"Отдельные сбойные точки скана, около 1%, сглажены. Без этого знаки на восьми табличках: {raw[0][1]} у Marigold V2 и {raw[1][1]} у MoGe-2, порядок тот же."))}</li>
 <li>{both(("A ninth tablet, HS 898, was left out before the count: its photo did not fit the scan well enough, 0.31, and we ask for 0.6.", "Девятую табличку, HS 898, исключили до счёта: снимок плохо совместился со сканом, 0,31 при пороге 0,6."))}</li></ul>
-<p><a href="h/S6.html">{both(("What a real test needs is written in S6", "Что нужно для настоящей проверки, записано в S6"))}</a>.</p></section>
+<p><a href="h/S6.html">{both(("The rule and the verdict are in S6", "Правило и вывод записаны в S6"))}</a>.</p></section>
 <section id="run">{h2("Run it yourself", "Запустить самому")}
 {p("Cut the views out on black, 0.05 mm per pixel (or give --mm), and put them into depth/photos in the data folder: my-tablet.png (front), my-tablet-side.png, my-tablet-end.png. Run a network, then the assembly. For another network write v2-large, moge2, da3 or v2-small instead of marigold.", "Вырежьте виды на чёрном фоне, 0,05 мм на пиксель (или укажите --mm), и положите в depth/photos в папке данных: my-tablet.png (лицо), my-tablet-side.png (сбоку), my-tablet-end.png (с торца). Запустите сеть, затем сборку. Для другой сети напишите v2-large, moge2, da3 или v2-small вместо marigold.")}
 {"".join(f'<div class="cmd"><code>{c}</code><button type="button" data-copy="{c}">{both(("Copy", "Копировать"))}</button></div>' for c in ("pip install -r requirements-depth.txt", "python src/depth_nets.py --net marigold my-tablet", "python src/relief.py build my-tablet --net marigold"))}
-<p class="sm"><a href="{REPO}src/depth_nets.py">depth_nets.py</a>, <a href="{REPO}src/relief.py">relief.py</a>, <a href="{REPO}results/depth-networks.csv">{both(("all numbers", "все числа"))}</a>. {both(("Photos are laid over scans by", "Снимки со сканами совмещает"))} <a href="{REPO}src/photo_on_scan.py">photo_on_scan.py</a>.</p></section>
+<p class="sm"><a href="{REPO}src/depth_nets.py">depth_nets.py</a>, <a href="{REPO}src/relief.py">relief.py</a>, {both(("numbers:", "числа:"))} <a href="{REPO}hypotheses/S6/data.csv">{both(("the test", "проверка"))}</a>, <a href="{REPO}results/depth-networks.csv">{both(("the search", "разведка"))}</a>. {both(("Photos are laid over scans by", "Снимки со сканами совмещает"))} <a href="{REPO}src/photo_on_scan.py">photo_on_scan.py</a>.</p></section>
 <section id="sources">{h2("Sources and licences", "Источники и лицензии")}
 <ul class="points"><li>{both(("3D scans:", "3D-сканы:"))} H. Mara, <a href="https://doi.org/10.11588/data/IE8CCN">HeiCuBeDa Hilprecht</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> {both(("by our reading of the record; its exact wording is being checked.", "по нашему прочтению записи; её точная формулировка уточняется."))} {both(("Our pictures of the scans are under the same licence.", "Наши картинки со сканов под той же лицензией."))}</li>
 <li>{both(("Reliefs of the networks on HS tablets were computed from photos of", "Рельефы сетей по табличкам HS посчитаны по снимкам"))} <a href="https://cdli.earth">CDLI</a>. {both(("The photos themselves are not here: their", "Самих снимков здесь нет: их"))} <a href="https://cdli.earth/terms-of-use">{both(("terms", "условия"))}</a> {both(("allow only non-commercial use. Each tablet has a link to its page.", "разрешают только некоммерческое использование. У каждой таблички есть ссылка на её страницу."))} {both(("Our own part of these reliefs is under CC BY-SA 4.0, like the scans that gave the outline; MIT does not cover them.", "Свою часть этих рельефов мы отдаём под CC BY-SA 4.0, как и сканы, с которых взят контур; MIT на них не распространяется."))} {both(("The tablets are in the Hilprecht Collection, Jena.", "Таблички хранятся в собрании Хильпрехта, Йена."))}</li>
