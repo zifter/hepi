@@ -60,8 +60,8 @@
     "ru": "Сеть видит глину, а не письмо."
    },
    "how": {
-    "en": "Cut-outs without signs: 0.600, so partly true.",
-    "ru": "Вырезки без знаков: 0.600, значит, отчасти так."
+    "en": "Cut-outs without signs: 0.604, so partly true.",
+    "ru": "Вырезки без знаков: 0.604, значит, отчасти так."
    },
    "metric": "blank"
   }
@@ -172,7 +172,7 @@
     "en": "Cut-outs without signs",
     "ru": "Вырезки без знаков"
    },
-   "value": 0.6,
+   "value": 0.604,
    "low": 0.512,
    "high": 0.684,
    "compute": {
