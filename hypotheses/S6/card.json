@@ -368,8 +368,8 @@
    "ru": "Какая сеть лучше восстанавливает рельеф таблички?"
   },
   "answer": {
-   "en": "Not tested to the end. So far Marigold V2 is ahead by the signs, and by shape it is equal to the next best. That was a search, so there is no verdict yet.",
-   "ru": "До конца не проверено. Пока по знакам впереди Marigold V2, а по форме она наравне со следующей. Это была разведка, поэтому вывода ещё нет."
+   "en": "Not tested to the end. So far Marigold V2 is ahead by the signs, and by shape we see no difference from the next best. That was a search, so there is no verdict yet.",
+   "ru": "До конца не проверено. Пока по знакам впереди Marigold V2, а по форме разницы со следующей не видно. Это была разведка, поэтому вывода ещё нет."
   },
   "why": {
    "en": "There are photos of most tablets and 3D scans of few. If a network can restore the relief from a photo, a tablet can be turned in the hand on the screen. We need to know which network to trust.",
