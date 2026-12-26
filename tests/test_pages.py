@@ -18,6 +18,18 @@ def wrong(change):
     return C.page_problems(c, LOG)
 
 
+class Planned(unittest.TestCase):
+    def test_no_verdict_before_the_count(self):
+        """A planned test shows that it is planned, claims no number and links to what was seen before."""
+        for i, c in CARDS.items():
+            if c["status"] == "planned":
+                h = (ROOT / f"docs/h/{i}.html").read_text(encoding="utf8")
+                self.assertIn("v-planned", h)
+                self.assertNotIn("v-not", h.split("<main>")[1])
+                self.assertTrue(all(m["value"] is None for m in c["metrics"].values()), i)
+        self.assertIn("../depth-networks.html", (ROOT / "docs/h/S6.html").read_text(encoding="utf8"))
+
+
 class Texts(unittest.TestCase):
     def test_a_good_page(self):
         self.assertEqual(wrong(lambda c: None), [])

@@ -1,0 +1,305 @@
+{
+ "note": "The only photos, pictures of tablets and 3D models in this repository. The MIT licence does not cover them. Any other file is refused by tools/check_repo.py.",
+ "files": [
+  {
+   "file": "depth-networks/sm922-photo.webp",
+   "sha256": "8a93fb4c23605949a293b1b7b5ea0963d08cb9cdb9ccb31858d9232516c54d9d",
+   "what": "photo of Sm.922 with six views",
+   "author": "Ashurbanipal Library Project, © The Trustees of the British Museum",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "source": "https://www.ebl.lmu.de/library/Sm.922",
+   "changes": "made smaller"
+  },
+  {
+   "file": "depth-networks/sm922-surface.webp",
+   "sha256": "47b954573790d6a74912c6b6a47997a35f6493dccc2741319c6ebef800469e40",
+   "what": "the six views of the same photo, cut out, for the surface of the 3D models",
+   "author": "Ashurbanipal Library Project, © The Trustees of the British Museum",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "source": "https://www.ebl.lmu.de/library/Sm.922",
+   "changes": "cut out, rearranged, colours balanced, made smaller"
+  },
+  {
+   "file": "depth-networks/sm922-v2-large.bin",
+   "sha256": "93066e22f4435a7b40ea7703e3c74f3c13e4a74debfeb28a38ef317941cd8790",
+   "what": "3D model of Sm.922 made with Depth Anything V2 Large",
+   "author": "Ashurbanipal Library Project, © The Trustees of the British Museum; model: hepi",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "source": "https://www.ebl.lmu.de/library/Sm.922",
+   "changes": "a 3D model was built from the photo"
+  },
+  {
+   "file": "depth-networks/sm922-marigold.bin",
+   "sha256": "a19dd039959b058456d0c46c47c847d6e27e12715011d8756a341aaacd661de9",
+   "what": "3D model of Sm.922 made with Marigold V2",
+   "author": "Ashurbanipal Library Project, © The Trustees of the British Museum; model: hepi",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "source": "https://www.ebl.lmu.de/library/Sm.922",
+   "changes": "a 3D model was built from the photo"
+  },
+  {
+   "file": "depth-networks/hs768-scan.webp",
+   "sha256": "967152be736b42d05e47a0ab019cf772f9094cba65afbf10e530f7873332f1ed",
+   "what": "drawing of the 3D scan of HS 768, front",
+   "author": "Hubert Mara, HeiCuBeDa Hilprecht, Heidelberg University; Hilprecht Collection, Jena",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://doi.org/10.11588/data/IE8CCN",
+   "changes": "height map lit by a program, single wrong points smoothed"
+  },
+  {
+   "file": "depth-networks/hs768-nets.webp",
+   "sha256": "483551462b0e098e4b03de8d18e09942b2ed1d7d14df353adf86e53743e02bb8",
+   "what": "reliefs of HS 768 computed by depth networks, without the photo",
+   "author": "hepi, from a photo of CDLI and the outline of the scan by Hubert Mara (HeiCuBeDa, CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0 for our part and for the outline of the scan; the photo it was computed from is under the terms of CDLI, https://cdli.earth/terms-of-use, which allow only non-commercial use",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://cdli.earth/P020432",
+   "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  },
+  {
+   "file": "depth-networks/hs785-scan.webp",
+   "sha256": "0250d6c6db456353fae903fbdeb575b970484f0d09802ce5c8e19f814478fc76",
+   "what": "drawing of the 3D scan of HS 785, front",
+   "author": "Hubert Mara, HeiCuBeDa Hilprecht, Heidelberg University; Hilprecht Collection, Jena",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://doi.org/10.11588/data/IE8CCN",
+   "changes": "height map lit by a program, single wrong points smoothed"
+  },
+  {
+   "file": "depth-networks/hs785-nets.webp",
+   "sha256": "658163e32d88d3256b6a8db50dd47b7de152ea43d7fe95382d34b5e657ab02aa",
+   "what": "reliefs of HS 785 computed by depth networks, without the photo",
+   "author": "hepi, from a photo of CDLI and the outline of the scan by Hubert Mara (HeiCuBeDa, CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0 for our part and for the outline of the scan; the photo it was computed from is under the terms of CDLI, https://cdli.earth/terms-of-use, which allow only non-commercial use",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://cdli.earth/P020449",
+   "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  },
+  {
+   "file": "depth-networks/hs810-scan.webp",
+   "sha256": "4ac4fbfcc44d9d2bc762e950e477fbea431d86972c05b4aad402d429ff456ced",
+   "what": "drawing of the 3D scan of HS 810, front",
+   "author": "Hubert Mara, HeiCuBeDa Hilprecht, Heidelberg University; Hilprecht Collection, Jena",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://doi.org/10.11588/data/IE8CCN",
+   "changes": "height map lit by a program, single wrong points smoothed"
+  },
+  {
+   "file": "depth-networks/hs810-nets.webp",
+   "sha256": "81fb5fd93fe8bc8e9bbbd5c191cc4bb8eb11340e8bacfb17d5a118daf281258f",
+   "what": "reliefs of HS 810 computed by depth networks, without the photo",
+   "author": "hepi, from a photo of CDLI and the outline of the scan by Hubert Mara (HeiCuBeDa, CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0 for our part and for the outline of the scan; the photo it was computed from is under the terms of CDLI, https://cdli.earth/terms-of-use, which allow only non-commercial use",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://cdli.earth/P020474",
+   "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  },
+  {
+   "file": "depth-networks/hs796-scan.webp",
+   "sha256": "5af935e736bf5ee8ca12924bce9796b1a59413b5dc7c70468a3adffd91fdb536",
+   "what": "drawing of the 3D scan of HS 796, front",
+   "author": "Hubert Mara, HeiCuBeDa Hilprecht, Heidelberg University; Hilprecht Collection, Jena",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://doi.org/10.11588/data/IE8CCN",
+   "changes": "height map lit by a program, single wrong points smoothed"
+  },
+  {
+   "file": "depth-networks/hs796-nets.webp",
+   "sha256": "46e4a5bcd9e87fb5607610cad05555e3ff44be3d89366cd05a4514a44f7b1eff",
+   "what": "reliefs of HS 796 computed by depth networks, without the photo",
+   "author": "hepi, from a photo of CDLI and the outline of the scan by Hubert Mara (HeiCuBeDa, CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0 for our part and for the outline of the scan; the photo it was computed from is under the terms of CDLI, https://cdli.earth/terms-of-use, which allow only non-commercial use",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://cdli.earth/P020460",
+   "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  },
+  {
+   "file": "depth-networks/hs788-scan.webp",
+   "sha256": "66d52ead687e799b180a5531fd4afd6efbdfe648041b6d332284e0c290eee201",
+   "what": "drawing of the 3D scan of HS 788, front",
+   "author": "Hubert Mara, HeiCuBeDa Hilprecht, Heidelberg University; Hilprecht Collection, Jena",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://doi.org/10.11588/data/IE8CCN",
+   "changes": "height map lit by a program, single wrong points smoothed"
+  },
+  {
+   "file": "depth-networks/hs788-nets.webp",
+   "sha256": "a0cdb126ec63dff58d9cad5920fcf8ea90fb11b300471fb0a370f2afd78b9e2c",
+   "what": "reliefs of HS 788 computed by depth networks, without the photo",
+   "author": "hepi, from a photo of CDLI and the outline of the scan by Hubert Mara (HeiCuBeDa, CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0 for our part and for the outline of the scan; the photo it was computed from is under the terms of CDLI, https://cdli.earth/terms-of-use, which allow only non-commercial use",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://cdli.earth/P020452",
+   "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  },
+  {
+   "file": "depth-networks/hs798-scan.webp",
+   "sha256": "b31fd303fd743552163f4037ba4259e6b081c82a48f90e406947f05c8f740bb2",
+   "what": "drawing of the 3D scan of HS 798, front",
+   "author": "Hubert Mara, HeiCuBeDa Hilprecht, Heidelberg University; Hilprecht Collection, Jena",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://doi.org/10.11588/data/IE8CCN",
+   "changes": "height map lit by a program, single wrong points smoothed"
+  },
+  {
+   "file": "depth-networks/hs798-nets.webp",
+   "sha256": "c2edbb829a4cd4e1c845328d9ee7bdc9ea66ea1c1c3abf6f8d2159f01c114134",
+   "what": "reliefs of HS 798 computed by depth networks, without the photo",
+   "author": "hepi, from a photo of CDLI and the outline of the scan by Hubert Mara (HeiCuBeDa, CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0 for our part and for the outline of the scan; the photo it was computed from is under the terms of CDLI, https://cdli.earth/terms-of-use, which allow only non-commercial use",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://cdli.earth/P020462",
+   "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  },
+  {
+   "file": "depth-networks/hs827-scan.webp",
+   "sha256": "065fa2fe360afd55467f129e3493e099bbb6c69036dae3ea9f47cc8718198452",
+   "what": "drawing of the 3D scan of HS 827, front",
+   "author": "Hubert Mara, HeiCuBeDa Hilprecht, Heidelberg University; Hilprecht Collection, Jena",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://doi.org/10.11588/data/IE8CCN",
+   "changes": "height map lit by a program, single wrong points smoothed"
+  },
+  {
+   "file": "depth-networks/hs827-nets.webp",
+   "sha256": "87c411e9b2aeaa73d10c0edafe4671496799044d6347ddeb09cf03dddc2391bf",
+   "what": "reliefs of HS 827 computed by depth networks, without the photo",
+   "author": "hepi, from a photo of CDLI and the outline of the scan by Hubert Mara (HeiCuBeDa, CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0 for our part and for the outline of the scan; the photo it was computed from is under the terms of CDLI, https://cdli.earth/terms-of-use, which allow only non-commercial use",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://cdli.earth/P020491",
+   "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  },
+  {
+   "file": "depth-networks/hs907-scan.webp",
+   "sha256": "7b5a021a3f04f56984a594f177f720ed1393c045bbbf2d9fa1113694ef7bfa24",
+   "what": "drawing of the 3D scan of HS 907, front",
+   "author": "Hubert Mara, HeiCuBeDa Hilprecht, Heidelberg University; Hilprecht Collection, Jena",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://doi.org/10.11588/data/IE8CCN",
+   "changes": "height map lit by a program, single wrong points smoothed"
+  },
+  {
+   "file": "depth-networks/hs907-nets.webp",
+   "sha256": "225d3c1633297bb241257a9b07a379b4cefad043735de8c16188cae54a2eb954",
+   "what": "reliefs of HS 907 computed by depth networks, without the photo",
+   "author": "hepi, from a photo of CDLI and the outline of the scan by Hubert Mara (HeiCuBeDa, CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0 for our part and for the outline of the scan; the photo it was computed from is under the terms of CDLI, https://cdli.earth/terms-of-use, which allow only non-commercial use",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://cdli.earth/P020571",
+   "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  },
+  {
+   "file": "depth-networks/hs916-scan.webp",
+   "sha256": "40867de637a0f349069f2c570844173c7717960dee0c86cb7db180d5c58b9c30",
+   "what": "drawing of the 3D scan of HS 916, front",
+   "author": "Hubert Mara, HeiCuBeDa Hilprecht, Heidelberg University; Hilprecht Collection, Jena",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://doi.org/10.11588/data/IE8CCN",
+   "changes": "height map lit by a program, single wrong points smoothed"
+  },
+  {
+   "file": "depth-networks/hs916-nets.webp",
+   "sha256": "7c86fd651c50ba663d6e60ab011bc018b7cd78f801803090896792669d0571e0",
+   "what": "reliefs of HS 916 computed by depth networks, without the photo",
+   "author": "hepi, from a photo of CDLI and the outline of the scan by Hubert Mara (HeiCuBeDa, CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0 for our part and for the outline of the scan; the photo it was computed from is under the terms of CDLI, https://cdli.earth/terms-of-use, which allow only non-commercial use",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://cdli.earth/P020580",
+   "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  },
+  {
+   "file": "depth-networks/hs917-scan.webp",
+   "sha256": "0503fb45634c554da46176ad39eec16e30923ad1bbb993d19e9856662311c828",
+   "what": "drawing of the 3D scan of HS 917, front",
+   "author": "Hubert Mara, HeiCuBeDa Hilprecht, Heidelberg University; Hilprecht Collection, Jena",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://doi.org/10.11588/data/IE8CCN",
+   "changes": "height map lit by a program, single wrong points smoothed"
+  },
+  {
+   "file": "depth-networks/hs917-nets.webp",
+   "sha256": "fb2718cfa227562a494cf49dc914be76f872f22f88492f249eed31ee8329e215",
+   "what": "reliefs of HS 917 computed by depth networks, without the photo",
+   "author": "hepi, from a photo of CDLI and the outline of the scan by Hubert Mara (HeiCuBeDa, CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0 for our part and for the outline of the scan; the photo it was computed from is under the terms of CDLI, https://cdli.earth/terms-of-use, which allow only non-commercial use",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://cdli.earth/P020581",
+   "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  },
+  {
+   "file": "depth-networks/hs929-scan.webp",
+   "sha256": "7b1905c28e12b3c76063eec9840f4eee53d829295ae3527ecddcd7526b225aca",
+   "what": "drawing of the 3D scan of HS 929, front",
+   "author": "Hubert Mara, HeiCuBeDa Hilprecht, Heidelberg University; Hilprecht Collection, Jena",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://doi.org/10.11588/data/IE8CCN",
+   "changes": "height map lit by a program, single wrong points smoothed"
+  },
+  {
+   "file": "depth-networks/hs929-nets.webp",
+   "sha256": "78d917f40b15f45d858e03cccaec3bab5ebcbe7ccdfa877b6a99f61ceeebd8dc",
+   "what": "reliefs of HS 929 computed by depth networks, without the photo",
+   "author": "hepi, from a photo of CDLI and the outline of the scan by Hubert Mara (HeiCuBeDa, CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0 for our part and for the outline of the scan; the photo it was computed from is under the terms of CDLI, https://cdli.earth/terms-of-use, which allow only non-commercial use",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://cdli.earth/P020593",
+   "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  },
+  {
+   "file": "depth-networks/hs811-scan.webp",
+   "sha256": "c06dee531232f13a895afc6ed761b49f1e8213a173b35941268074a4905a4c11",
+   "what": "drawing of the 3D scan of HS 811, front",
+   "author": "Hubert Mara, HeiCuBeDa Hilprecht, Heidelberg University; Hilprecht Collection, Jena",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://doi.org/10.11588/data/IE8CCN",
+   "changes": "height map lit by a program, single wrong points smoothed"
+  },
+  {
+   "file": "depth-networks/hs811-nets.webp",
+   "sha256": "abf4a65346d6ca83fe558e18e3f1f8e3c7cf96d091c2b15545e0a64efb954318",
+   "what": "reliefs of HS 811 computed by depth networks, without the photo",
+   "author": "hepi, from a photo of CDLI and the outline of the scan by Hubert Mara (HeiCuBeDa, CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0 for our part and for the outline of the scan; the photo it was computed from is under the terms of CDLI, https://cdli.earth/terms-of-use, which allow only non-commercial use",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://cdli.earth/P020475",
+   "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  },
+  {
+   "file": "depth-networks/hs911-scan.webp",
+   "sha256": "07a6f001e94b49625173331b523eca929cc40c051b7c0daaca52df207019de9f",
+   "what": "drawing of the 3D scan of HS 911, front",
+   "author": "Hubert Mara, HeiCuBeDa Hilprecht, Heidelberg University; Hilprecht Collection, Jena",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://doi.org/10.11588/data/IE8CCN",
+   "changes": "height map lit by a program, single wrong points smoothed"
+  },
+  {
+   "file": "depth-networks/hs911-nets.webp",
+   "sha256": "4512dea16e1a3dc053f44893f8d73eb97378db38c1526b3063e4b58dd08f94b7",
+   "what": "reliefs of HS 911 computed by depth networks, without the photo",
+   "author": "hepi, from a photo of CDLI and the outline of the scan by Hubert Mara (HeiCuBeDa, CC BY-SA 4.0)",
+   "licence": "CC BY-SA 4.0 for our part and for the outline of the scan; the photo it was computed from is under the terms of CDLI, https://cdli.earth/terms-of-use, which allow only non-commercial use",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://cdli.earth/P020575",
+   "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  }
+ ]
+}

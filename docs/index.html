@@ -157,7 +157,7 @@ svg text.m{fill:var(--muted)}svg text.a{fill:var(--accent);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px 6px;list-style:none}
 .chip{display:inline-flex;align-items:center;gap:4px;border:1.5px solid currentColor;border-radius:7px;padding:4px 7px;min-height:32px;font-size:var(--sm);font-weight:700;text-decoration:none;line-height:1.2}
 .chip:hover{background:var(--clay)}.key .chip{min-height:0;padding:2px 6px;margin-right:6px}
-.v-holds{color:var(--good)}.v-fails{color:var(--bad)}.v-notproven{color:var(--wait)}.v-closed{color:var(--muted)}
+.v-holds{color:var(--good)}.v-fails{color:var(--bad)}.v-notproven{color:var(--wait)}.v-closed,.v-planned{color:var(--muted)}
 .aside{border:2px dashed var(--edge);border-radius:12px;padding:14px;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 .aside p{font-size:var(--sm);color:var(--muted)}
 .filters{display:flex;flex-wrap:wrap;gap:14px 16px;margin-bottom:16px}
@@ -282,7 +282,7 @@ const TRACKS=[
 {status:'has',n:['Joins','Стыки'],q:['Which fragments belong to the same tablet? 47 entries in the catalogue, no new join proven. The process below shows this track.','Какие обломки от одной таблички? В каталоге 47 записей, новых доказанных стыков нет. Процесс ниже показывает это направление.']},
 {status:'has',n:['Identify a fragment','Узнать обломок'],q:['Which composition is it, and which part of it? A first test works on literary pieces from CDLI; on eBL it is not proven.','Из какого он произведения и из какого места? Первая проверка удалась на литературных обломках из CDLI, на eBL не доказано.'],test:['allow the answer "unknown composition" and measure it.','разрешить ответ «произведение неизвестно» и измерить его.']},
 {status:'has',n:['Restore lost text','Восстановить утраченный текст'],q:['What stood in the gap, judging by copies of the same text? In a first test the program was sure about one gap in nine, and right in 95.9% of those.','Что стояло в пробеле, если судить по копиям того же текста? В первой проверке программа была уверена в одном пробеле из девяти и там права в 95.9%.'],test:['hide signs that survive and ask for them back.','спрятать уцелевшие знаки и попросить их вернуть.']},
-{status:'open',n:['Reassemble a tablet','Собрать табличку'],q:['Where does each known piece go, and what is still missing?','Где место каждого известного куска и чего ещё не хватает?'],test:['hide the position of one joined piece and predict it.','скрыть место одного из соединённых кусков и предсказать его.']},
+{status:'open',n:['Reassemble a tablet','Собрать табличку'],q:['Where does each known piece go, and what is still missing? 3D models from photos: <a href="depth-networks.html">five networks compared</a>.','Где место каждого известного куска и чего ещё не хватает? 3D-модели по фото: <a href="depth-networks.html">сравнили пять сетей</a>.'],test:['hide the position of one joined piece and predict it.','скрыть место одного из соединённых кусков и предсказать его.']},
 {status:'running',n:['Undeciphered scripts','Непрочитанные письменности'],q:['Can the same methods help with proto-Elamite? Nobody can check a reading here, so we claim no meaning.','Помогут ли те же способы с протоэламской? Проверить чтение здесь некому, поэтому о смысле мы ничего не утверждаем.']}];
 const T={
 skip:['Skip to the process','К процессу'],navl:['Sections','Разделы'],
@@ -488,8 +488,8 @@ function drawLoop(){const c=cases[cs];$('#loop').innerHTML=stages.map((s,i)=>`<l
 function drawTracks(){$('#tracklist').innerHTML=TRACKS.map(k=>`<li class="${k.status}"><h3>${t(k.n)}</h3><p>${t(k.q)}${k.test?` <span style="color:var(--muted)">${t(T.tcheck)}: ${t(k.test)}</span>`:''}</p><p class="st">${t(STATUS[k.status])}</p></li>`).join('')}
 
 /* ---------- hypotheses, from cards.js; each has its own page in h/ ---------- */
-const V={holds:['Holds','Подтвердилось'],fails:['Fails','Не подтвердилось'],'not proven':['Not proven','Не доказано'],closed:['Closed','Закрыто']};
-const MARK={holds:'✓',fails:'✕','not proven':'?',closed:'–'};
+const V={holds:['Holds','Подтвердилось'],fails:['Fails','Не подтвердилось'],'not proven':['Not proven','Не доказано'],closed:['Closed','Закрыто'],planned:['Planned','Задумано']};
+const MARK={holds:'✓',fails:'✕','not proven':'?',closed:'–',planned:'…'};
 const S={runs:['Runs from open data','Считается из открытых данных'],partial:['Last step only','Только последний шаг'],'needs data':['Needs data we cannot share','Нужны данные, которые нельзя выложить'],'not portable yet':['Not published yet','Ещё не выложено'],planned:['Planned','Задумано']};
 const DUE={changed:['data, code or rule changed','изменились данные, код или правило'],mismatch:['last check did not match','последняя проверка не совпала'],'old text':['counted before an error was corrected','посчитано до исправления ошибки'],trap:['touched by a known trap','задета известной ловушкой'],'weak test':['test may be too weak','проверка могла быть слишком слабой'],'new data':['new data or method','новые данные или метод'],'old model':['a newer language model exists','есть новее языковая модель'],'no version':['model version not recorded','версия модели не записана'],never:['never rechecked','не перепроверялась'],old:['checked long ago','давно не проверяли']};
 const LLM={2:['Used','Использована'],1:['Not recorded who read','Не записано, кто читал'],0:['Not used','Не использована']};
@@ -509,7 +509,7 @@ const due=h=>h.checked&&Date.now()-Date.parse(h.checked+'T00:00:00Z')>OLD_AFTER*
 const chips=k=>`<ul class="chips">${HYP.filter(h=>h.stage===k).map(h=>`<li><a class="chip ${vc(h.verdict)}" href="${page(h.id)}" title="${te(h.title)}" aria-label="${h.id}. ${te(h.title)} ${t(V[h.verdict])}"><span aria-hidden="true">${MARK[h.verdict]}</span>${h.id}</a></li>`).join('')}</ul>`;
 function drawStages(){
  $('#vkey').innerHTML=Object.keys(V).filter(v=>HYP.some(h=>h.verdict===v)).map(v=>`<li><span class="chip ${vc(v)}"><span aria-hidden="true">${MARK[v]}</span></span>${t(V[v])}</li>`).join('');
- $('#stages').innerHTML=STAGES.map(([k,n,x])=>{const a=HYP.filter(h=>h.stage===k),g=a.filter(h=>h.verdict==='holds').length,stop=k==='museum';
+ $('#stages').innerHTML=STAGES.map(([k,n,x])=>{const a=HYP.filter(h=>h.stage===k&&h.verdict!=='planned'),g=a.filter(h=>h.verdict==='holds').length,stop=k==='museum';
   return `<li${stop?' class="stop"':''}><h4>${t(n)}</h4><p>${t(x)}</p>${chips(k)}<p class="tally">${stop?t(['We are stuck here: no new join has been proven yet.','Здесь мы стоим: ни один новый стык пока не доказан.']):t([`Holds: ${g}\u00a0of\u00a0${a.length}`,`Подтвердилось: ${g}\u00a0из\u00a0${a.length}`])}</p></li>`}).join('');
  $('#aside').innerHTML=`<div><h4>${t(ASIDE[1])}</h4><p>${t(ASIDE[2])}</p></div>${chips(ASIDE[0])}`}
 

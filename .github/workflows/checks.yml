@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: No photos, large files or local paths; candidate files are complete
+      - name: No photos or large files outside docs/media.json, no local paths; candidate files are complete
         run: python3 tools/check_repo.py
       - name: Rules of new hypotheses were recorded before the result and have not changed
         run: python3 tools/cards.py prereg
@@ -40,7 +40,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
-      - run: pip install -r requirements.txt
+      - name: Install what the tests need, with opencv for tests/test_relief.py
+        run: pip install -r requirements.txt "$(grep '^opencv' requirements-depth.txt)"
       - name: The whole search on made-up tablets
         run: python -m unittest discover -s tests -v
       - name: Every saved table gives the published numbers

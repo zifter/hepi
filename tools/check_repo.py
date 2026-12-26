@@ -1,8 +1,8 @@
-"""Checks what may be in the repository: no photos (drawings as assets/*.svg are fine), no large or binary files, no local paths or e-mail addresses, and well-formed candidate files, log entries, hypothesis cards and lines of known-joins/.
+"""Checks what may be in the repository: no photos (drawings as assets/*.svg are fine), no large or binary files except those named in docs/media.json, no local paths or e-mail addresses, and well-formed candidate files, log entries, hypothesis cards and lines of known-joins/.
 
 Usage: check_repo.py. Looks at every file git knows about or would add. Exit code 1 if something is wrong."""
 
-import csv, re, subprocess, sys
+import csv, hashlib, json, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,6 +11,11 @@ sys.dont_write_bytecode = True
 import build_site, cards, known
 
 MAX = 300_000  # bytes per file
+# The only photos, pictures and 3D models allowed here: each file is named with its checksum, licence, author and source. Another file, or another
+# picture under a listed name, is refused. Only the maintainer adds a line, after reading the licence at the source.
+MEDIA = ROOT / "docs/media.json"
+MEDIA_TYPES, MEDIA_MAX = {".webp", ".bin"}, 1_000_000
+MEDIA_FIELDS = ("file", "sha256", "what", "author", "licence", "licence_url", "source", "changes")
 TEXT = {".md", ".py", ".c", ".csv", ".txt", ".toml", ".yml", ".yaml", ".json", ".bib"}
 NAMES = {"LICENSE", ".gitignore"}
 PAGE = {".html", ".css", ".js"}  # only in docs/, for GitHub Pages
@@ -135,9 +140,43 @@ def registry(path, text):
     return out
 
 
-def problems(path, data):
+def media():
+    """{path inside the repository: line of docs/media.json}"""
+    return {f"docs/{x['file']}": x for x in json.loads(MEDIA.read_text(encoding="utf8"))["files"]}
+
+
+def media_problems(path, data, line):
+    """Problems of a listed photo, picture or model."""
+    p = Path(path)
+    out = [f"docs/media.json: {k} missing" for k in MEDIA_FIELDS if not str(line.get(k) or "").strip()]
+    if p.suffix not in MEDIA_TYPES or p.parts[:2] != ("docs", "depth-networks"):
+        out.append(f"a listed file must be {' or '.join(sorted(MEDIA_TYPES))} in docs/depth-networks/")
+    if len(data) > MEDIA_MAX:
+        out.append(f"larger than {MEDIA_MAX // 1000} kB")
+    if hashlib.sha256(data).hexdigest() != line.get("sha256"):
+        out.append("not the file whose licence was checked: the checksum in docs/media.json differs")
+    if not all(str(line.get(k, "")).startswith("https://") for k in ("licence_url", "source")):
+        out.append("docs/media.json: licence_url and source must be links")
+    return out
+
+
+def without_listed(path, text, listed):
+    """A page without its links to listed pictures: any other picture is still found."""
+    here = Path(path).parent
+
+    def one(m):
+        src = re.findall(r"""[\s"'/]((?:[\w-]+-)?src(?:set)?)\s*=\s*["']?([^"'\s>]*)""", m[0], re.I)
+        return "" if len(src) == 1 and src[0][0].lower() == "src" and (here / src[0][1]).as_posix() in listed else m[0]
+
+    return re.sub(r"<im[g]\b[^>]*>", one, text)
+
+
+def problems(path, data, listed=None):
     """Problems of one file, given its path inside the repository and its bytes."""
     p = Path(path)
+    listed = media() if listed is None else listed
+    if path in listed:
+        return media_problems(path, data, listed[path])
     out = []
     if len(data) > MAX:
         out.append(f"larger than {MAX // 1000} kB")
@@ -153,6 +192,8 @@ def problems(path, data):
         out.append("binary content")
     if drawing and re.search(r"<script|<foreignObject|\bon\w+\s*=|href=[\"'](?!#)", text, re.I):
         out.append("a drawing may not contain scripts or outside links")
+    if page:
+        text = without_listed(path, text, listed)
     for n, line in enumerate(text.split("\n"), 1):
         out += [f"line {n}: {what}" for what, rx in BAD.items() if rx.search(line)]
     if p.parts[0] == "candidates" and p.suffix == ".md" and p.name != "README.md":
@@ -180,6 +221,10 @@ if __name__ == "__main__":
         n += 1
         for x in problems(f, p.read_bytes()):
             print(f"{f}: {x}")
+            bad += 1
+    for f in media():
+        if f not in files:
+            print(f"docs/media.json: {f} is not there")
             bad += 1
     for x in cards.all_problems():
         print(x)

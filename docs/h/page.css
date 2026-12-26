@@ -31,7 +31,7 @@ h3{font-size:1.0625rem;font-weight:700;line-height:1.35}
 .id{font-weight:750;color:var(--accent)}.kind{font-weight:450;color:var(--muted);margin-left:8px;font-size:.9375rem}
 .ans{font-size:1.1875rem;line-height:1.5}
 .v{display:inline-block;border:2px solid currentColor;border-radius:8px;padding:1px 10px;margin-right:8px;font-size:1rem;white-space:nowrap}.v i{font-style:normal}
-.v-holds{color:var(--good)}.v-fails{color:var(--bad)}.v-not-proven{color:var(--wait)}.v-closed{color:var(--muted)}
+.v-holds{color:var(--good)}.v-fails{color:var(--bad)}.v-not-proven{color:var(--wait)}.v-closed,.v-planned{color:var(--muted)}
 .goal{background:var(--tint);border-radius:12px;padding:18px 20px;margin-top:28px}
 .goal h2{font-size:.9375rem;font-weight:650;color:var(--muted);margin-bottom:4px}
 .metric{font-weight:680;font-size:1.125rem;line-height:1.4}.metric small{font-weight:400;display:block}

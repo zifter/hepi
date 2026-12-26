@@ -507,6 +507,21 @@ A reed stylus can leave fine grooves on one face of a wedge ([Fiorillo and Surdi
 - **Correction:** the script used a wider filter than the plan unless told otherwise, and then gives 0.631 and 0.624. The numbers above use the planned filter.
 - **Code:** not published.
 
+<a id="s6"></a>
+### S6. Which depth network restores the relief of a tablet best?
+
+**Planned: not counted, no verdict, not in the counts above.** What follows was a search. [Pictures, tables and 3D models](https://zifter.github.io/hepi/depth-networks.html).
+
+- **First round (tuning), five networks:** the output is stretched to fit the scan. Agreement of the fine relief with the scan, on 5 photos: Marigold V2 0.784, MoGe-2 0.750, Depth Anything 3 0.678, Depth Anything V2 Large 0.665, V2 Small 0.500; brightness instead of a network 0.149. **In shape the first two are equal:** 0.532 and 0.530 mm. On 42 scans with drawn light the four large networks lie between 0.77 and 0.84, MoGe-2 slightly ahead (0.840 against 0.829).
+- **Eight other tablets, one recipe for all five networks,** two numbers of it chosen for each in the same way on the 5 tuning tablets. Signs: Marigold V2 0.774, MoGe-2 0.735, V2 Large 0.710, Depth Anything 3 0.663, V2 Small 0.566. Shape: 0.319, 0.333, 0.328, 0.393 and 0.316 mm. Marigold V2 minus MoGe-2: signs +0.039 [0.018; 0.058], better on 7 of 8; shape −0.014 [−0.080; 0.052], a tie. The two rounds use different measures: do not compare their numbers.
+- **This was the third count on these eight.** MoGe-2, Depth Anything 3 and V2 Small were added when the results of the other two were known. The first count had a rule, private and never read by a critic: Marigold V2 against our first recipe for V2 Large, so the network and the assembly differed, 0.753 against 0.604, 8 of 8, shape 0.333 against 0.376 mm; the rule was met. The second, by a reviewer, gave both one assembly: 0.753 against 0.709, 8 of 8, shape 0.333 and 0.329 mm. Marigold V2 rose from 0.753 to 0.774 because its gain was chosen again (2.2 instead of 1.3), not because the network changed. With the earlier recipe its lead over MoGe-2 is +0.018 [−0.004; 0.039], a tie.
+- **Controls:** outlines alone 0.159 and 0.429 mm; for Marigold V2 the answer for another tablet 0.035, a mirrored answer 0.085.
+- **An error on the way:** the slopes of MoGe-2 were first read with the wrong sign (0.740 and 0.817 instead of 0.750 and 0.840). A verifier found it; the eight tablets were never counted with it.
+- **Weak points:** outlines, edge and the fit of photo to scan come from the scan; only the front is measured. With outlines from photos the shape was off by about 0.6 mm on the 5 tuning tablets. The recipe was first made for Marigold V2 and may suit it; Marigold V2 and MoGe-2 give two outputs, so they had 54 tries against 27. With depth alone Marigold V2 has the same 0.775, MoGe-2 0.700, no longer ahead of V2 Large.
+- **What we use:** Marigold V2; V2 Large for quick drafts and small computers.
+- **Next:** 45 new tablets, all five networks with the recipes as they are; a critic has read the rule: [plan](plans/depth-networks.md).
+- **Code:** [depth_nets.py](src/depth_nets.py), [relief.py](src/relief.py), [numbers](results/depth-networks.csv). Laying photos over scans: [photo_on_scan.py](src/photo_on_scan.py).
+
 ## Copies against joins
 
 <a id="k1"></a>
