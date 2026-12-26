@@ -5,7 +5,7 @@
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
- "verdict": "fails",
+ "verdict": "not proven",
  "evidence": {
   "en": "Held-out",
   "ru": "Отложенные данные"
@@ -96,15 +96,9 @@
   "failure": [
    {
     "metric": "loss",
-    "bound": "value",
+    "bound": "ci_low",
     "op": ">",
     "value": 0.05
-   },
-   {
-    "metric": "loss",
-    "bound": "ci_high",
-    "op": ">",
-    "value": 0.1
    }
   ],
   "controls": []
@@ -165,12 +159,12 @@
   }
  },
  "rule_note": {
-  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked.",
-  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить."
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked. The condition for \"fails\" was added later. On 2026-12-26 it was corrected, with the result known: any miss of the condition on lost joins, even by chance, counted as \"fails\". Now the whole interval of the loss must lie above 5%. Before that the verdict was \"fails\".",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. Условие для «не подтвердилось» добавлено позже. 2026-12-26 оно исправлено, когда результат уже был известен: провалом считалось любое нарушение условия о потере стыков, даже случайное. Теперь выше 5% должен лежать весь интервал потери. До этого вывод был «не подтвердилось»."
  },
  "conclusion": {
-  "en": "It loses too many true joins.",
-  "ru": "Теряет слишком много настоящих стыков."
+  "en": "That it spares joins is not proven, so we do not use the filter.",
+  "ru": "Что фильтр щадит стыки, не доказано, поэтому им не пользуемся."
  },
  "weak": {
   "en": "The same sign pair varies by 15% within one piece, and only 100 of 263 joins could be measured.",
@@ -275,12 +269,12 @@
    "ru": "Отсеет ли ширина одинаковых слов копии, не задев стыков?"
   },
   "answer": {
-   "en": "The filter threw away 7 joins of 100, where we allowed 5; at an equal loss it removes hardly more copies than the older one.",
-   "ru": "Фильтр выбросил 7 стыков из 100 при допустимых 5, а при равной потере убирает почти столько же копий, сколько прежний."
+   "en": "The filter threw away 7 joins of 100, where we allowed 5, and that may be chance; at an equal loss it removes hardly more copies than the older one.",
+   "ru": "Фильтр выбросил 7 стыков из 100 при допустимых 5, и это может быть случайностью; при равной потере он убирает почти столько же копий, сколько прежний."
   },
   "why": {
-   "en": "Many of the pairs found are copies: other tablets with the same text, while we want joins, pieces of one tablet. A ban by the width of single signs (H2) threw away too many joins. The same word written by one hand should have the same width, so we tried words.",
-   "ru": "Среди найденных пар много копий: это другие таблички с тем же текстом, а нужны стыки, куски одной таблички. Запрет по ширине отдельных знаков (H2) выбрасывал слишком много стыков. Одно и то же слово, написанное одной рукой, должно быть одинаковой ширины, поэтому попробовали слова."
+   "en": "Many of the pairs found are copies: other tablets with the same text, while we want joins, pieces of one tablet. A ban by the width of single signs (H2) was not shown to spare joins. The same word written by one hand should have the same width, so we tried words.",
+   "ru": "Среди найденных пар много копий: это другие таблички с тем же текстом, а нужны стыки, куски одной таблички. Что запрет по ширине отдельных знаков (H2) щадит стыки, доказать не удалось. Одно и то же слово, написанное одной рукой, должно быть одинаковой ширины, поэтому попробовали слова."
   },
   "claim": {
    "en": "A filter by the width of identical words (runs of two or three signs) that allows for how many such words the pieces share loses no more than 5 joins in 100 and removes at least 10 copies in 100 more than the older filter (by single signs and without such an allowance).",
@@ -484,12 +478,12 @@
    "ru": "По плану, записанному до счёта: потеряно не больше 5 стыков из 100 при верхней границе не выше 10; копий ушло хотя бы на 10 из 100 больше, чем у прежнего фильтра, и этот перевес больше нуля даже по нижней границе."
   },
   "no_if": {
-   "en": "The plan had no separate condition for “no”. In the card “no” means more than 5 joins in 100 lost, or an upper bound above 10.",
-   "ru": "Отдельного условия для «нет» в плане не было. В карточке «нет» — это потеря больше 5 стыков из 100 или верхняя граница выше 10."
+   "en": "The plan had no separate condition for “no”. In the card “no” means that surely more than 5 joins in 100 are lost: the whole interval lies above 5.",
+   "ru": "Отдельного условия для «нет» в плане не было. В карточке «нет» значит, что потеряно заведомо больше 5 стыков из 100: весь интервал лежит выше 5."
   },
   "rule_timing": {
-   "en": "The conditions for “yes” were written before counting, but in private notes: nobody outside can check that. The condition for “no” was added later.",
-   "ru": "Условия для «да» записаны до счёта, но в личных заметках: проверить это снаружи нельзя. Условие для «нет» добавили позже."
+   "en": "The conditions for “yes” were written before counting, but in private notes: nobody outside can check that. The condition for “no” was added later. It was corrected later still, when the result was known.",
+   "ru": "Условия для «да» записаны до счёта, но в личных заметках: проверить это снаружи нельзя. Условие для «нет» добавили позже. Потом его исправили, уже зная результат."
   },
   "result": {
    "en": "The filter threw away 7 joins of 100; allowing for chance, 2.7 to 11.7 in 100. We allowed 5, with an upper bound of 10: this condition was not met. It removed 23 of 134 copies, the older filter 9: here the plan was met, but the gain was bought by losing more joins, 7 against 3. Once the loss is evened out, almost nothing is left of it: 19 copies against 18. Of 304 unrelated pairs the new filter removed 48, the older one 44.",
@@ -512,12 +506,12 @@
    "threshold": 0.05
   },
   "meaning": {
-   "en": "Pairs must not be dropped automatically by word width. That words do better than single signs was not shown either.",
-   "ru": "Автоматически отбрасывать пары по ширине слов нельзя. Что слова лучше отдельных знаков, тоже не показано."
+   "en": "Pairs must not be dropped automatically by word width: the condition for that was not met. That words do better than single signs was not shown either.",
+   "ru": "Автоматически отбрасывать пары по ширине слов нельзя: условие для этого не выполнено. Что слова лучше отдельных знаков, тоже не показано."
   },
   "doubt": {
-   "en": "The allowed 5 in 100 is still inside the spread, so the failure is not beyond dispute. Copies have about four times as many words in common as joins, and the measure makes use of that: without it words tell copies no better than signs. Only 100 of 263 joins could be measured. The same pair of signs varies in width by 15% even within one piece. The count was not repeated after an error in reading the text was fixed.",
-   "ru": "Допустимые 5 из 100 ещё входят в разброс, так что провал не бесспорный. У копий общих слов раза в четыре больше, чем у стыков, и мера этим пользуется: без этого слова отличают копии не лучше знаков. Измерить удалось 100 стыков из 263. Одно и то же сочетание знаков даже внутри куска гуляет по ширине на 15%. После исправления ошибки в чтении текста счёт не повторяли."
+   "en": "The allowed 5 in 100 is still inside the spread, so the test was too small to decide. Copies have about four times as many words in common as joins, and the measure makes use of that: without it words tell copies no better than signs. Only 100 of 263 joins could be measured. The same pair of signs varies in width by 15% even within one piece. The count was not repeated after an error in reading the text was fixed.",
+   "ru": "Допустимые 5 из 100 ещё входят в разброс: проверка была слишком мала, чтобы решить. У копий общих слов раза в четыре больше, чем у стыков, и мера этим пользуется: без этого слова отличают копии не лучше знаков. Измерить удалось 100 стыков из 263. Одно и то же сочетание знаков даже внутри куска гуляет по ширине на 15%. После исправления ошибки в чтении текста счёт не повторяли."
   },
   "lost": {
    "en": "The code is not published; the version of the photos was not recorded.",

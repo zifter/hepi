@@ -5,7 +5,7 @@
  "author": "zifter",
  "first_done": "2026-12-23",
  "status": "partial",
- "verdict": "fails",
+ "verdict": "not proven",
  "evidence": {
   "en": "Tuning",
   "ru": "Данные настройки"
@@ -90,7 +90,7 @@
   "failure": [
    {
     "metric": "loss",
-    "bound": "value",
+    "bound": "ci_low",
     "op": ">",
     "value": 0.05
    }
@@ -141,16 +141,16 @@
   }
  },
  "rule_note": {
-  "en": "The rule was put into this form later, after the result was known.",
-  "ru": "Правило приведено к этому виду позже, когда результат уже был известен."
+  "en": "The rule was put into this form later, after the result was known. On 2026-12-26 the condition for \"fails\" was corrected, with the result known: it judged the middle value alone, and now the whole interval must lie above 5%. The conditions for success are unchanged and are not met. Before that the verdict was \"fails\".",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен. 2026-12-26 условие для «не подтвердилось» исправлено, когда результат уже был известен: оно смотрело только на среднее, а теперь выше 5% должен лежать весь интервал. Условия успеха прежние и не выполнены. До этого вывод был «не подтвердилось»."
  },
  "conclusion": {
-  "en": "The ban was withdrawn.",
-  "ru": "Запрет снят."
+  "en": "The ban was withdrawn: that it spares joins is not proven. That it loses too many is not proven either.",
+  "ru": "Запрет снят: что он щадит стыки, не доказано. Что теряет слишком много, тоже не доказано."
  },
  "weak": {
-  "en": "Measured before the scale fix, which can only have made widths look more different.",
-  "ru": "Измерено до исправления масштаба, который мог лишь увеличить кажущуюся разницу."
+  "en": "Measured before the scale fix. After it the difference in width grew for 48 of the 117 joins and shrank for 69.",
+  "ru": "Измерено до исправления масштаба. После него разница в ширине выросла у 48 стыков из 117 и уменьшилась у 69."
  },
  "learned": {
   "en": "Zero losses in 22 still allow a loss of 15%.",
@@ -205,8 +205,8 @@
   {
    "reason": "weak test",
    "note": {
-    "en": "The verdict rests on the middle value: the interval, 3.6% to 14.1%, still includes the allowed 5%.",
-    "ru": "Вывод держится на среднем значении: в интервал от 3,6% до 14,1% допустимые 5% ещё входят."
+    "en": "The interval, 3.6% to 14.1%, includes the allowed 5%: this test cannot decide either way.",
+    "ru": "В интервал от 3,6% до 14,1% входят допустимые 5%: ни «да», ни «нет» эта проверка не решает."
    },
    "link": ""
   },
@@ -245,8 +245,8 @@
    "ru": "Если знаки на 40% шире, точно ли это другая табличка?"
   },
   "answer": {
-   "en": "The ban threw away 9 real joins of 117, where we allowed 5 at most; but such a difference may still be chance.",
-   "ru": "Запрет выбросил 9 настоящих стыков из 117, а допускали не больше 5; но такая разница может быть и случайной."
+   "en": "The ban threw away 9 real joins of 117, where we allowed 5 in 100, but such a difference may be chance.",
+   "ru": "Запрет выбросил 9 настоящих стыков из 117, а допускали 5 из 100, но такая разница может быть случайной."
   },
   "why": {
    "en": "The program suggests far more pairs than a person can check by eye. A simple ban that clears away the wrong ones would help. But it must not lose joins (pieces of one tablet) along with copies (other tablets with the same text).",
@@ -411,12 +411,12 @@
    "ru": "Потеряно не больше 5 стыков из 100, а верхняя граница не выше 10."
   },
   "no_if": {
-   "en": "More than 5 joins in 100 are lost. The rule looks at the number itself, not at its spread.",
-   "ru": "Потеряно больше 5 стыков из 100. Правило смотрит на само число, а не на его разброс."
+   "en": "Surely more than 5 joins in 100 are lost: the whole interval lies above 5.",
+   "ru": "Потеряно заведомо больше 5 стыков из 100: весь интервал лежит выше 5."
   },
   "rule_timing": {
-   "en": "The rule was put into this form when the result was already known.",
-   "ru": "Правило приведено к этому виду, когда результат уже знали."
+   "en": "The rule was put into this form when the result was already known. The condition for “no” was corrected later: before, the middle value alone decided.",
+   "ru": "Правило приведено к этому виду, когда результат уже знали. Условие для «нет» исправили ещё позже: раньше решало одно среднее число."
   },
   "result": {
    "en": "The ban threw away 9 of 117 joins, or 7.7 in 100; allowing for chance, 3.6 to 14.1. We allowed 5. It removed 20 of 95 copies, or 21 in 100.",
@@ -438,12 +438,12 @@
    "threshold": 0.05
   },
   "meaning": {
-   "en": "The ban was withdrawn. A large difference in width counts against a join but does not rule it out.",
-   "ru": "Запрет сняли. Большая разница в ширине говорит против стыка, но сама пару не закрывает."
+   "en": "We do not use the ban. A large difference in width counts against a join but does not rule it out.",
+   "ru": "Запретом не пользуемся. Большая разница в ширине говорит против стыка, но сама пару не закрывает."
   },
   "doubt": {
-   "en": "The failure is not beyond dispute: the allowed 5 in 100 is still inside the spread. Without the pieces that came out far larger in the photo than in the museum catalogue (probably a wrong scale) the ban lost 2 joins of 80, and the condition would have been met. After the photo scale was fixed, nearly the same count gave 6 of 118. The first test, 0 losses in 22 joins, was too small, and 18 of those joins are in the new test too.",
-   "ru": "Провал не бесспорный: допустимые 5 из 100 ещё входят в разброс. Без кусков, которые на фото вышли намного больше, чем в каталоге музея (видимо, неверный масштаб), запрет потерял 2 стыка из 80, и условие было бы выполнено. После исправления масштаба почти такой же счёт дал 6 из 118. Первая проверка, 0 потерь из 22, была слишком мала, и 18 тех стыков вошли и в новую."
+   "en": "The allowed 5 in 100 is inside the spread, so the test was too small to decide. Without the pieces that came out far larger in the photo than in the museum catalogue (probably a wrong scale) the ban lost 2 joins of 80, and the condition would have been met. After the photo scale was fixed, nearly the same count gave 6 of 118. The first test, 0 losses in 22 joins, was too small, and 18 of those joins are in the new test too.",
+   "ru": "Допустимые 5 из 100 входят в разброс: проверка была слишком мала, чтобы решить. Без кусков, которые на фото вышли намного больше, чем в каталоге музея (видимо, неверный масштаб), запрет потерял 2 стыка из 80, и условие было бы выполнено. После исправления масштаба почти такой же счёт дал 6 из 118. Первая проверка, 0 потерь из 22, была слишком мала, и 18 тех стыков вошли и в новую."
   },
   "lost": {
    "en": "The code is not published; the version of the photos was not recorded.",
