@@ -4,7 +4,7 @@ A catalogue of every question this project has tested, including the ones that f
 
 A cuneiform tablet often survives as several pieces with different museum numbers. We look for pieces of **the same tablet** (a *join*) among tens of thousands of fragments. **We have not proven a single new join.** Pairs our search found that turned out to be real were already known to scholars.
 
-**Counts:** 51 entries: 13 holds, 12 fails, 20 not proven, 6 closed.
+**Counts:** 52 entries: 14 holds, 12 fails, 20 not proven, 6 closed.
 
 ## What works best
 
@@ -75,6 +75,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [S5](#s5) | Do reed fibres of the stylus show whose tablet it is, on the 3D scans we have? | Held-out | left face 0.627, right face 0.619 | fails |
 | [S6](#s6) | Which depth network restores the relief of a tablet best? | Fresh check | signs +0.048 [0.035; 0.062] against the next best, MoGe-2 | holds |
 | [S7](#s7) | Are tablets from one spot of a dig alike in size? | Held-out | 0.576 [0.543; 0.610], a weak link, not enough to name the place | holds |
+| [S8](#s8) | Can one piece tell how large its tablet was? | Held-out | on exact scans the volume cuts the size error by 13.3% [10.9; 15.7]; too little on scans spoiled like photo models | holds |
 | [K1](#k1) | Does text search rank joins above copies? | Held-out | copy ranked higher in 53.5% | not proven |
 | [K2](#k2) | Does shared surviving text reveal a copy? | Tuning | 0.858; 0.577 when nothing is shared | holds |
 | [K3](#k3) | Can "the lines continue each other" be automated? | Tuning | soft rule keeps 42% of touching joins, strict rule 9.5% | fails |
@@ -88,7 +89,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [I1](#i1) | Can a program name the text and the line of a small literary piece? | Held-out | CDLI 90.3%, older measure 82.8%; eBL not proven | holds |
 | [G1](#g1) | Can copies of a text fill a gap, and can the program tell when it is right? | Held-out | 32.5% right; the sure ninth of the answers 95.9% | holds |
 
-*Holds* does not mean "ready to find joins". R1, R6, H1, H6, C4, K2, I1 and G1 hold only within the limits given in their entries.
+*Holds* does not mean "ready to find joins". R1, R6, H1, H6, C4, S8, K2, I1 and G1 hold only within the limits given in their entries.
 
 ---
 
@@ -554,6 +555,26 @@ A reed stylus can leave fine grooves on one face of a wedge ([Fiorillo and Surdi
 - **Departure from our order:** no code reviewer read the code between the two halves. The critic had read it before the count, a verifier recounted everything afterwards with their own code, and a code reviewer read the published version last. That does not replace the missing step.
 - **For later tests:** allow for neighbouring museum numbers wherever the claim is "alike because found together".
 - **Code:** [same_lot.py](src/same_lot.py). Rule and reviews: [plan](plans/same-place.md).
+
+<a id="s8"></a>
+### S8. Can one piece tell how large its tablet was?
+
+The full question: from one piece, can the size of the whole tablet and the place of the piece on it be found better than from its thickness and size?
+
+- **Compared:** the same program with four sets of clues: nothing; thickness and size of the piece; also its old edges; also its volume, which is the run of the thickness and the curve of both faces.
+- **Data:** exact 3D scans of 445 nearly whole tablets, cut by a computer into 12 pieces each, with uneven slanting breaks. Tuning: 269 tablets, 3,228 pieces. Held out: 176 tablets, 2,112 pieces; the verdict comes from the first count on them.
+- **Error in the size, held out:** 23.2% knowing nothing, 16.1% with thickness and size of the piece, 13.3% with the old edges, 11.5% with the volume. **Error in the place,** in parts of the tablet: 0.304 with thickness and size, 0.063 with the edges, 0.049 with the volume.
+- **What the volume adds to the edges:** the error in size falls by **13.3%** [10.9; 15.7], in place by **22.7%** [20.1; 25.0]. All clues against thickness and size: 28.4% [25.3; 31.5] and 83.9% [82.9; 84.9]. We asked for 10% each time. By the rule it holds, on exact scans.
+- **The edges do most of the work:** added to thickness and size of the piece, they take 79.2% [77.8; 80.5] off the error in place and 17.4% [15.0; 19.9] off the error in size.
+- **But only edges marked without a mistake.** With one side in ten named wrongly the edges make the size worse: 17.6% against 16.1%, a change of −9.2% [−13.4; −5.3]. The error in place rises to 0.112, still far below the 0.304 without edges. All clues together then take 7.1% [2.9; 11.2] off the size, not proven. The wrong edges of this check can be recognised by the program, so real mistakes may do more harm.
+- **Fragile.** With another model (extra trees), counted after the result was known, the volume takes 8.5% [6.6; 10.3] off the size and 16.7% [14.8; 18.5] off the place: not proven. The verifier's own run of extra trees gave 7.7% [5.9; 9.5] for the size, which the rule calls fails.
+- **Too little on scans spoiled like models made from photos.** Mild errors (0.3–0.6 mm): 8.2% [6.2; 10.2] and 18.0% [15.9; 20.2], not proven. Strict (0.5–1.0 mm, bent faces): 2.6% [1.0; 4.2] and 10.2% [8.3; 12.3], the rule says fails. These are simulated errors; no real photo model was tried.
+- **Finding pieces of one tablet that do not touch:** the chance that the own far piece looks more alike than a stranger. Against pieces of tablets of the same format the volume adds 0.003 [−0.004; 0.009], with mild errors 0.005 [−0.002; 0.011], with strict ones −0.006 [−0.014; 0.002]: no use seen. Against tablets of any format it adds 0.025 [0.014; 0.035] on exact scans, 0.031 [0.021; 0.042] with mild errors and 0.000 [−0.008; 0.008] with strict ones.
+- **Where it is weak:** on pieces under 15% of the tablet the size is wrong by 22.9% [20.6; 25.4], and the edges give the place with an error of 0.115 [0.104; 0.127]. On the 16 tablets over 100 mm the size is wrong by 26.4% [21.2; 32.3]; without them the volume takes 14.3% [11.6; 16.8] and 21.8% [19.2; 24.4] off. On the 46 pieces without any old edge the place is wrong by 0.180 [0.155; 0.205]; the volume takes 53.5% [47.0; 60.3] off that, and 4.6% [−6.9; 15.6] off the size, which is no clear gain.
+- **Controls on the tuning tablets:** the volume takes 10.7% [8.8; 12.7] and 14.2% [12.2; 16.3] off; with tablets of similar size kept apart 11.9% [10.5; 13.3] and 16.2% [14.5; 17.9]; with periods kept apart 9.6% [7.7; 11.4] and 14.1% [12.2; 15.9]; with mixed-up answers 0.2% [−0.5; 0.8] and 0.1% [−0.3; 0.4].
+- **Weak point:** the pieces are artificial. The tablets are small, and none is from Nineveh. The held-out scans had served other tests before (S5), but not this question.
+- **Lesson:** the old edges of a piece tell more about its place than the curve of the clay, but a wrong edge does harm.
+- **Code:** [src/whole_cut.py](src/whole_cut.py), [src/whole_size.py](src/whole_size.py). Plan: [whole-from-fragment](plans/whole-from-fragment.md).
 
 ## Copies against joins
 

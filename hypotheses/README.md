@@ -9,7 +9,7 @@ One folder for each question. The card is the single source for the web page, fo
 | `<ID>/checks/<date>-<account>.json` | one file for each time somebody counted it again. Never edited, never deleted |
 | `<ID>/checks/<date>-<account>-added-<name>-<mode>.json` | one file for each count [with new material](#new-material) |
 
-The tables come from the eBL data and are published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The tables of T13 and K6 come from TLHdig (G. Müller, D. Prechel, E. Rieken, D. Schwemer) and are published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The tables come from the eBL data and are published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The tables of T13 and K6 come from TLHdig (G. Müller, D. Prechel, E. Rieken, D. Schwemer) and are published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). So are the tables of S6 and S8, derived from HeiCuBeDa: Mara, Hubert, 2019, "HeiCuBeDa Hilprecht - Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection", [https://doi.org/10.11588/data/IE8CCN](https://doi.org/10.11588/data/IE8CCN), heiDATA, V2.
 
 ## Check one
 
@@ -152,6 +152,7 @@ If a rule had to be changed after a result, the old one stays in `rule` and deci
 | `auc` | chance that a `positive` pair has a smaller value than a `negative` one | `column`, `positive`, `negative`, `higher`, `bins` |
 | `auc_gain` | the same minus the same for `over` | and `over` |
 | `mean`, `median`, `mean_gain` | average, middle value, average difference | `column`, `over` |
+| `mean_drop` | by what share the average of `column` is smaller than the average of `over`; 0.1 is a tenth less | `column`, `over` |
 | `calibration` | average gap between a stated chance and the share right; a row is a group of answers | `column`, `over`, `weight` |
 | `above` | share of rows above `limit` | `column`, `limit` |
 | `is` | share of rows with one of `words` | `column`, `words` |
