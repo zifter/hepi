@@ -9,3 +9,5 @@
 - **Next step:** the same with outlines taken from the photo, as in a real case
 
 The rule, the 45 tablets and the checksums of inputs, programs and weights stood in the draft pull request before any network ran. A critic asked for eleven changes and said "go"; a reviewer of the code said "go" on one condition, which was met. Then one run and one count. In shape Marigold V2 is not worse than MoGe-2, but it is not shown to be better than V2 Small or V2 Large. The [earlier entry](2026-12-26-depth-networks.md) spoke of 30 tablets; it became 45, so that the condition on the shape could be met more surely.
+
+**The verifier** repeated the numbers and said "go", with corrections of the text. With an assembly of their own the lead over MoGe-2 is smaller, +0.027 [0.017; 0.038]. They also found that the measure without the recipe is wrong on HS 1084; the corrected one, for later tests, is [relief_raw.py](../src/relief_raw.py).

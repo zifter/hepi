@@ -282,16 +282,16 @@
   }
  },
  "conclusion": {
-  "en": "On 45 new tablets the fine relief by Marigold V2 is closer to the scan than by each of the four other networks, by at least 0.02 on average. Its shape is not worse than that of MoGe-2. This does not say that its shape is the best: Depth Anything V2 Small and Large show no clear difference there.",
-  "ru": "На 45 новых табличках мелкий рельеф у Marigold V2 ближе к скану, чем у каждой из четырёх других сетей, в среднем не меньше чем на 0.02. Форма у неё не хуже, чем у MoGe-2. Это не значит, что форма у неё лучшая: с Depth Anything V2 Small и Large ясной разницы нет."
+  "en": "On 45 new tablets the fine relief by Marigold V2 with our recipe is closer to the scan than by each of the four other networks. The lead over MoGe-2 is small: 0.048 in our count, 0.027 [0.017; 0.038] when the verifier assembled the models with their own code. Its shape is not worse than that of MoGe-2. This does not say that its shape is the best: Depth Anything V2 Small and Large show no clear difference there.",
+  "ru": "На 45 новых табличках мелкий рельеф у Marigold V2 с нашим рецептом ближе к скану, чем у каждой из четырёх других сетей. Отрыв от MoGe-2 небольшой: 0.048 в нашем счёте и 0.027 [0.017; 0.038], когда верификатор собрал модели своим кодом. Форма у неё не хуже, чем у MoGe-2. Это не значит, что форма у неё лучшая: с Depth Anything V2 Small и Large ясной разницы нет."
  },
  "weak": {
-  "en": "Outlines and the fit of photo to scan come from the scan, and only the front is measured. The measure does not tell signs from chips and scratches. The networks run at different resolutions. The limit of 0.6 also drops tablets whose photo fits: broken, worn, or with a large empty field. Whether the networks have seen photos of CDLI or these scans is unknown. A few tablets make up much of the difference in shape and of the difference without the recipe: on HS 1084 the shape of MoGe-2 is off by 2.2 mm, and the measure without the recipe gives 0 for four networks.",
-  "ru": "Силуэты и совмещение снимка со сканом берутся со скана, измеряется только лицо. Мера не отличает знаки от сколов и царапин. Сети работают в разном разрешении. Порог 0.6 отбрасывает и верно совмещённые таблички: сколотые, стёртые, с большим пустым полем. Видели ли сети фото CDLI или эти сканы, неизвестно. Разница по форме и разница без рецепта во многом набраны на нескольких табличках: на HS 1084 форма у MoGe-2 ошибается на 2.2 мм, а мера без рецепта даёт четырём сетям 0."
+  "en": "Outlines and the fit of photo to scan come from the scan, and only the front is measured. The measure does not tell signs from chips and scratches. The networks run at different resolutions. The limit of 0.6 also drops tablets whose photo fits: broken, worn, or with a large empty field. Whether the networks have seen photos of CDLI or these scans is unknown. A few tablets make up much of the difference in shape: on HS 1084 the shape of MoGe-2 is off by 2.2 mm. The measure without the recipe is wrong on HS 1084: it gives 0 for four networks, because it sets a negative scale to zero. Corrected after the count, the difference without the recipe is 0.028 [0.019; 0.038].",
+  "ru": "Силуэты и совмещение снимка со сканом берутся со скана, измеряется только лицо. Мера не отличает знаки от сколов и царапин. Сети работают в разном разрешении. Порог 0.6 отбрасывает и верно совмещённые таблички: сколотые, стёртые, с большим пустым полем. Видели ли сети фото CDLI или эти сканы, неизвестно. Разница по форме во многом набрана на нескольких табличках: на HS 1084 форма у MoGe-2 ошибается на 2.2 мм. Мера без рецепта на HS 1084 ошибается сама: она даёт четырём сетям 0, потому что заменяет отрицательный масштаб нулём. С поправкой, сделанной после счёта, разница без рецепта 0.028 [0.019; 0.038]."
  },
  "learned": {
-  "en": "The order of the search held on new tablets. Networks differ much more in the signs than in the shape. MoGe-2 is second by the signs, but on a few tablets its shape is far off.",
-  "ru": "Порядок из разведки подтвердился на новых табличках. По знакам сети различаются гораздо сильнее, чем по форме. MoGe-2 вторая по знакам, но на нескольких табличках сильно ошибается в форме."
+  "en": "The order of the search by the signs held on new tablets. MoGe-2 is second by the signs, but on a few tablets its shape is far off.",
+  "ru": "Порядок сетей по знакам из разведки подтвердился на новых табличках. MoGe-2 вторая по знакам, но на нескольких табличках сильно ошибается в форме."
  },
  "look": {
   "en": "The page of the comparison shows every tablet as a dot, and the pictures and 3D models of the search.",
@@ -372,8 +372,8 @@
    "ru": "Какая сеть лучше восстанавливает рельеф таблички?"
   },
   "answer": {
-   "en": "Marigold V2, by the signs. On 45 new tablets it was closer to the 3D scan than each of four other networks. In shape it is not worse than MoGe-2, but Depth Anything V2 Small does about as well.",
-   "ru": "По знакам — Marigold V2. На 45 новых табличках она ближе к 3D-скану, чем каждая из четырёх других сетей. По форме она не хуже MoGe-2, но Depth Anything V2 Small справляется примерно так же."
+   "en": "Marigold V2, by the signs. On 45 new tablets it was closer to the 3D scan than each of four other networks. The lead over MoGe-2 is small. In shape it is not the best: it is not worse than MoGe-2, but Depth Anything V2 Small does about as well.",
+   "ru": "По знакам — Marigold V2. На 45 новых табличках она ближе к 3D-скану, чем каждая из четырёх других сетей. Отрыв от MoGe-2 небольшой. По форме она не лучшая: не хуже MoGe-2, но Depth Anything V2 Small справляется примерно так же."
   },
   "why": {
    "en": "There are photos of most tablets and 3D scans of few. If a network can restore the relief from a photo, a tablet can be turned in the hand on the screen. We need to know which network to trust.",
@@ -384,7 +384,7 @@
    "ru": "На новых табличках мелкий рельеф, в основном знаки, у Marigold V2 с нашим рецептом ближе к 3D-скану, чем у каждой из четырёх сетей с тем же семейством рецептов: Depth Anything V2 Small и Large, Depth Anything 3 и MoGe-2. И форма у неё не хуже, чем у MoGe-2, больше чем на 0,05 мм."
   },
   "goal": {
-   "kind": "shape_error",
+   "kind": "relief",
    "direction": "up",
    "label": {
     "en": "how closely the fine relief, mostly the signs, follows the 3D scan, from 0 to 1",
@@ -576,8 +576,8 @@
    "threshold": 0.02
   },
   "meaning": {
-   "en": "For 3D models from photos we use Marigold V2, and Depth Anything V2 Large for quick drafts. The model shows the signs well, but it is not a measurement: the surface is off by 0.286 mm even when the outlines come from a scan.",
-   "ru": "Для 3D-моделей по фото берём Marigold V2, а для быстрых черновиков Depth Anything V2 Large. Знаки модель передаёт хорошо, но измерять по ней нельзя: поверхность ошибается на 0,286 мм, даже когда силуэты взяты со скана."
+   "en": "For 3D models from photos we use Marigold V2, and Depth Anything V2 Large for quick drafts. The model shows the signs well, but it is not a measurement: on the average tablet half of the surface is off by more than 0.286 mm, even when the outlines come from a scan.",
+   "ru": "Для 3D-моделей по фото берём Marigold V2, а для быстрых черновиков Depth Anything V2 Large. Знаки модель передаёт хорошо, но измерять по ней нельзя: на средней табличке половина поверхности ошибается больше чем на 0,286 мм, даже когда силуэты взяты со скана."
   },
   "doubt": {
    "en": "Our assembly was first made for Marigold V2 and may suit it better. The outlines come from the scan, which a real case does not have.",
@@ -717,6 +717,43 @@
     }
    ],
    "saw": "25ea9dbf5737656c"
+  },
+  "verifier": {
+   "by": "zifter, verifier session",
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program": "Claude Code",
+   "program_version": "2.1.355",
+   "date": "2026-12-26",
+   "decision": "go",
+   "numbers": {
+    "gain": 0.048
+   },
+   "verdict": "holds",
+   "findings": [
+    {
+     "what": "With an assembly and a measure of their own, from the answers of the networks, the verifier got +0.027 [0.017; 0.038] against MoGe-2 instead of +0.048. The sign is the same, the verdict too; the cause was not found",
+     "answer": "Written into the conclusion, HYPOTHESES.md and the page"
+    },
+    {
+     "what": "On HS 1084 the measure without the recipe is wrong: it sets a negative scale to zero and gives 0 to four networks, although they have fine relief. So 0.047 is too high; corrected, 0.028 [0.019; 0.038]",
+     "answer": "Stated wherever the number stands. The table and the program of this count stay as they were; src/relief_raw.py holds a corrected measure for later tests"
+    },
+    {
+     "what": "“By at least 0.02” against MoGe-2 depends on the assembly",
+     "answer": "Removed from the conclusion, and said in HYPOTHESES.md"
+    },
+    {
+     "what": "“Networks differ much more in the signs than in the shape” compares different units, and the error of the shape differs by half",
+     "answer": "The sentence is removed from what was learned"
+    },
+    {
+     "what": "“Off by 0.286 mm” is the average of medians, not the error of every point; and the page called the numbers of the signs a precision of the shape",
+     "answer": "Both are reworded"
+    }
+   ],
+   "saw": "8d431ae4f317d2b0"
   }
  }
 }

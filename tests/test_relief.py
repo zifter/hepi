@@ -8,7 +8,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 try:
-    import relief
+    import relief, relief_raw
 except ImportError:
     if os.environ.get("CI"):  # there a skipped test would look like a passed one
         raise
@@ -44,6 +44,18 @@ class Slopes(unittest.TestCase):
 
     def test_every_network_has_a_recipe(self):
         self.assertEqual(set(relief.SETTINGS["equal"]), set(relief.NETS))
+
+    def test_raw_pattern_with_an_overall_shape_the_other_way(self):
+        """Right signs on a surface that bends the wrong way: `fit` gives 0, as on HS 1084 in S6; relief_raw gives the agreement of the signs."""
+        y, x = np.mgrid[:400, :400] * relief.PIXEL
+        m = np.ones(x.shape, bool)
+        signs, bend = 0.1 * np.sin(6 * x) * np.sin(6 * y), 0.15 * np.cos(2 * np.pi * x / x.max())
+        T, o = signs - bend, signs + bend
+        self.assertEqual(relief.fit(o, T, m, T)["pattern"], 0)
+        self.assertGreater(relief_raw.pattern(o, T, m), 0.9)
+        self.assertAlmostEqual(relief_raw.pattern(5 * o + 3, T, m), relief_raw.pattern(o, T, m), 6)
+        self.assertLess(relief_raw.pattern(-signs, signs, m), -0.9)
+        self.assertIsNone(relief_raw.pattern(np.ones(m.shape), T, m))
 
 
 if __name__ == "__main__":

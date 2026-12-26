@@ -319,7 +319,7 @@ def made_with_problems(i, c):
 # ---------- the words of the page ----------
 PAGE = ("title", "answer", "why", "claim", "yes_if", "no_if", "rule_timing", "result", "meaning", "doubt")
 SIZES = ("base", "train", "tune", "test", "counts")  # searched among, learned from, tuned on, tested on, the result in whole numbers
-GOALS = ("found_in_ten", "found_first", "join_vs_copy", "own_vs_other", "copies_removed", "pairs_right", "place_right", "false_pairs", "text_restored", "piece_named", "signs_read", "shape_error", "new_joins", "check")
+GOALS = ("found_in_ten", "found_first", "join_vs_copy", "own_vs_other", "copies_removed", "pairs_right", "place_right", "false_pairs", "text_restored", "piece_named", "signs_read", "shape_error", "relief", "new_joins", "check")
 STAGES = ("sources", "reading", "search", "copies", "eyes", "museum", "text")  # where in the work a question stands; "text": naming and restoring a text
 ICONS = ("pieces", "photo", "text", "search", "list", "compare", "shuffle", "judge", "scan3d", "measure", "train", "count", "lock")
 NODES = ("input", "action", "baseline", "control", "result")

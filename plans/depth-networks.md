@@ -1,6 +1,6 @@
 # Which depth network restores the relief of a tablet best
 
-Status: counted once on 2026-12-26, *holds*; the verifier is still to come
+Status: counted once on 2026-12-26, *holds*; a verifier said "go"
 
 The rule is in the card, where a script can check it: [hypotheses/S6/card.json](../hypotheses/S6/card.json). A critic read it, it was corrected, and the critic said "go" on 2026-12-26. It was registered in [a public draft pull request](https://github.com/zifter/hepi/pull/17) before any network ran on the new tablets.
 
@@ -67,11 +67,11 @@ All on 2026-12-26, after a critic (Claude Opus 5.6) and before any network ran o
 
 ## Reviewers
 
-The critic (Claude Opus 5.6, 2026-12-26) asked for eleven changes, read the corrected rule and the list, and said "go". The code reviewer (Claude Opus 5.6, 2026-12-26) said "go" on one condition: the programs and the recipes must be fixed by checksums too. That is done. The verifier is still to come. The exploratory rounds had no critic before the count.
+The critic (Claude Opus 5.6, 2026-12-26) asked for eleven changes, read the corrected rule and the list, and said "go". The code reviewer (Claude Opus 5.6, 2026-12-26) said "go" on one condition: the programs and the recipes must be fixed by checksums too. That is done. The verifier (Claude Opus 5.6, 2026-12-26) repeated the numbers from the table and from the answers of the networks with their own code and said "go"; the words were corrected. The exploratory rounds had no critic before the count.
 
 ## Result
 
-Holds, by `verify.py`. Signs, Marigold V2 minus MoGe-2 +0.048 [0.035; 0.062], minus V2 Large +0.069 [0.050; 0.088], minus Depth Anything 3 +0.103 [0.086; 0.119], minus V2 Small +0.143 [0.116; 0.170]. Shape against MoGe-2 −0.128 [−0.229; −0.051] mm. The right tablet minus another one +0.660 [0.628; 0.689]. Without the recipe +0.047 [0.022; 0.086]. The draft pull request was opened at 12:36 UTC, the networks started at 12:46, the count ended at 12:56. The checksums were the same before and after; no tablet was replaced, no run was repaired. By the table above we recommend Marigold V2 for models from photos and V2 Large for drafts. Everything else: [S6](../HYPOTHESES.md#s6) and [the page](https://zifter.github.io/hepi/depth-networks.html).
+Holds, by `verify.py`. Signs, Marigold V2 minus MoGe-2 +0.048 [0.035; 0.062], minus V2 Large +0.069 [0.050; 0.088], minus Depth Anything 3 +0.103 [0.086; 0.119], minus V2 Small +0.143 [0.116; 0.170]. Shape against MoGe-2 −0.128 [−0.229; −0.051] mm. The right tablet minus another one +0.660 [0.628; 0.689]. Without the recipe +0.047 [0.022; 0.086]; the measure is wrong on HS 1084, corrected after the count +0.028 [0.019; 0.038]. The draft pull request was opened at 12:36 UTC, the networks started at 12:46, the count ended at 12:56. The checksums were the same before and after; no tablet was replaced, no run was repaired. By the table above we recommend Marigold V2 for models from photos and V2 Large for drafts. Everything else: [S6](../HYPOTHESES.md#s6) and [the page](https://zifter.github.io/hepi/depth-networks.html).
 
 ## Sources used
 
