@@ -4,7 +4,7 @@ A catalogue of every question this project has tested, including the ones that f
 
 A cuneiform tablet often survives as several pieces with different museum numbers. We look for pieces of **the same tablet** (a *join*) among tens of thousands of fragments. **We have not proven a single new join.** Pairs our search found that turned out to be real were already known to scholars.
 
-**Counts:** 49 entries: 11 holds, 16 fails, 16 not proven, 6 closed.
+**Counts:** 49 entries: 11 holds, 12 fails, 20 not proven, 6 closed.
 
 ## What works best
 
@@ -30,7 +30,7 @@ A cuneiform tablet often survives as several pieces with different museum number
 
 ## Check an entry
 
-Each entry has [a card](hypotheses/README.md) with its rule and, where possible, an anonymous table. `python verify.py <ID>` recounts the numbers and applies the rule. On 2026-12-25 we compared every verdict with its rule and changed five: T6, S1, S4 and K4 to *not proven*, H3 to *fails*; the entries say why. T3 changed to *holds* the same day, when its missing control was counted. After [an error in reading the text](#trap-bar) was corrected, the entries that run from the open data were counted again: T6 went back to *fails*, K1 from *fails* to *not proven*. In H3 one side number comes out slightly different. "Closed" is a decision to stop, not an outcome of a rule.
+Each entry has [a card](hypotheses/README.md) with its rule and, where possible, an anonymous table. `python verify.py <ID>` recounts the numbers and applies the rule. On 2026-12-25 we compared every verdict with its rule and changed five: T6, S1, S4 and K4 to *not proven*, H3 to *fails*; the entries say why. T3 changed to *holds* the same day, when its missing control was counted. After [an error in reading the text](#trap-bar) was corrected, the entries that run from the open data were counted again: T6 went back to *fails*, K1 from *fails* to *not proven*. On 2026-12-26 an audit found four more tests that were too small to say *fails*, or whose rule answered another question: H2, H5, R2 and T12 are now *not proven*. Their conditions for *fails* were corrected after the results were known; no number changed. In H3 one side number comes out slightly different. "Closed" is a decision to stop, not an outcome of a rule.
 
 ## Summary
 
@@ -47,10 +47,10 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [T9](#t9) | Does a whole-database search find new joins? | Fresh check | 3 confirmed, all already known | not proven |
 | [T10](#t10) | Is any of four other ways to pick pairs better? | Fresh check | 1 confirmed of 159, already known | fails |
 | [T11](#t11) | Do newly published fragments join older ones? | Case work | 17 pairs passed, 0 joins | closed |
-| [T12](#t12) | Do newly published fragments join each other? | Case work | 619 pairs in three lists, 0 confirmed joins | fails |
+| [T12](#t12) | Do newly published fragments join each other? | Case work | 619 pairs in three lists, 0 confirmed joins | not proven |
 | [T13](#t13) | Does a search trained on Babylonian joins find joins in another language? | Held-out | top-10 0.374 against 0.303; a control fails by the first rule | not proven |
 | [R1](#r1) | Can we search with automatic sign readings from photos? | Tuning | top-10 0.146, wrong reading 0.009 | holds |
-| [R2](#r2) | Does training on automatic readings help? | Tuning | +0.021 [−0.011; 0.054] | fails |
+| [R2](#r2) | Does training on automatic readings help? | Tuning | +0.021 [−0.011; 0.054] | not proven |
 | [R3](#r3) | Does a more accurate reading improve search? | Fresh check | +0.005 [−0.052; 0.064] | fails |
 | [R4](#r4) | Can a language model repair readings without the photo? | Fresh check | +0.011 [−0.019; 0.040] | fails |
 | [R5](#r5) | Are two readings better than one? | Fresh check | +0.062 exploratory, then +0.004 | fails |
@@ -58,10 +58,10 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [R7](#r7) | Does the same classifier help find joins? | Fresh check | +0.135, then 0.000 without the leak | closed |
 | [R8](#r8) | Can we mass-search fragments that have no text? | Tuning | about 7% right in the top 1% | closed |
 | [H1](#h1) | Do letter size and handwriting separate joins from ordinary copies? | Tuning | 0.694 [0.62; 0.76] | holds |
-| [H2](#h2) | Can a large difference in sign width rule out a join? | Tuning | rejects 7.7% of real joins | fails |
+| [H2](#h2) | Can a large difference in sign width rule out a join? | Tuning | rejects 7.7% of real joins | not proven |
 | [H3](#h3) | Does handwriting separate joins from hard copies well enough to use? | Tuning | 0.704 [0.63; 0.77]: a real difference, target 0.80 missed | fails |
 | [H4](#h4) | Can a network learn the scribe's hand? | Tuning | 0.732, shuffled labels 0.731 | not proven |
-| [H5](#h5) | Does the width of identical words filter out copies? | Held-out | loses 7.0% of joins, limit 5% | fails |
+| [H5](#h5) | Does the width of identical words filter out copies? | Held-out | loses 7.0% of joins, limit 5% | not proven |
 | [H6](#h6) | Do wedge shapes identify a tablet in modern clay? | Tuning | 0.876 [0.82; 0.93] | holds |
 | [H7](#h7) | Do wedge shapes identify an ancient tablet? | Tuning | 0.820, rejected marks 0.717 | not proven |
 | [C1](#c1) | Does clay colour help? | Tuning | nothing added; joins can differ in colour | fails |
@@ -221,7 +221,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Compared:** the same 15,635 fragments among themselves, in three lists of 60, 158 and 407 pairs. In the third, six pairs could not be counted because a record was not available, and 93 were read by eye.
 - **Result (case work):** 0 confirmed joins in 619 pairs, at most 0.006 at the upper end. One pair of the third list reached the photos and was rejected there. Four candidates of the first list are counted in [P4](#p4).
 - **Control:** 7 of 12 known new–new joins reached the top 10. For 596 older pieces in the same format: 78% [73; 82].
-- **Verdict: fails.** **Verdict changed on 2026-12-25**, was "not proven", when the third list was finished. The rule asks whether at least 2 pairs in 100 are joins. This speaks about the lists, not about the fragments.
+- **Verdict: not proven.** **Verdict changed twice**: on 2026-12-25 from "not proven" to "fails", when the third list was finished, and back on 2026-12-26. The old rule asked whether at least 2 pairs in 100 are joins. That speaks about the lists, not about the fragments, and the control of the search was not passed.
 - **Weak point:** the soft rule that chose literary pairs for reading loses about 40% of touching joins, and nobody has measured it on archival documents. The control is almost all from Kuyunjik (Nineveh), the third list mostly is not. The first-batch numbers were not recounted independently.
 - **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
@@ -259,7 +259,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Compared:** previous and new model on the same 282 queries, 4 variants.
 - **Result (tuning, nested):** 0.202 → 0.223, +0.021 [−0.011; 0.054]. On the 219 strict queries: +0.023 [−0.013; 0.058].
 - **Control:** another tablet's reading passed the confidence threshold as often as the right one (14 and 10 of 282).
-- **Verdict: fails** both conditions written in advance.
+- **Verdict: not proven.** **Verdict changed on 2026-12-26**, was "fails": both conditions for success, written in advance, were missed, but the upper end, 0.054, still allows a gain of 0.05, the smallest that matters.
 - **Weak point:** three single variants had intervals above zero, but choosing one after scoring is not allowed.
 - **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
@@ -351,7 +351,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Compared:** a ban on pairs whose identical signs differ in width by more than 40%.
 - **Result (tuning):** the first test lost 0 of 22 joins. The larger one lost 9 of 117, 7.7% [3.6; 14.1].
 - **Control:** in the first test the ban removed 30% of strangers and 38% of copies.
-- **Verdict: fails.** The ban was withdrawn.
+- **Verdict: not proven.** **Verdict changed on 2026-12-26**, was "fails": the allowed 5% is inside the interval, so the test was too small to decide. The ban stays withdrawn.
 - **Weak point:** measured before the scale fix.
 - **Code:** not published.
 
@@ -382,7 +382,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Compared:** 100 joins, 134 copies and 304 strangers with measurable shared sign sequences.
 - **Result (held-out half, one run):** rejected 7.0% [2.7; 11.7] of joins, 17.2% [9.2; 26.6] of copies and 15.8% [11.3; 20.1] of strangers.
 - **Control:** at an equal loss of joins, 14% of copies rejected against 13% for the older single-sign measure.
-- **Verdict: fails.** The rule allowed a 5% loss of joins, with an upper bound of 10%.
+- **Verdict: not proven.** **Verdict changed on 2026-12-26**, was "fails": the rule allowed a 5% loss of joins, with an upper bound of 10%. That was not met, but 5% is inside the interval. We do not use the filter.
 - **Weak point:** the same sign pair varies by 15% (median) within one piece, partly because of box errors. Only 100 of 263 joins could be measured.
 - **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.

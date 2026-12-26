@@ -5,7 +5,7 @@
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
- "verdict": "fails",
+ "verdict": "not proven",
  "evidence": {
   "en": "Case work",
   "ru": "Разбор вручную"
@@ -83,10 +83,10 @@
   ],
   "failure": [
    {
-    "metric": "proven",
+    "metric": "known_found",
     "bound": "ci_high",
     "op": "<",
-    "value": 0.02
+    "value": 0.5
    }
   ],
   "controls": [
@@ -135,12 +135,12 @@
   }
  },
  "rule_note": {
-  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked. The third list was finished on 2026-12-25, and the rule stayed the same.",
-  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. Третий список закончен 2026-12-25, правило то же."
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked. The third list was finished on 2026-12-25, and the rule stayed the same. On 2026-12-26 the condition for \"fails\" was corrected, with the result known. It asked whether fewer than 2 pairs in 100 of our lists are joins; that speaks about the lists, while the hypothesis speaks about the fragments and the search. Now \"fails\" means that the search surely finds fewer than half of the known joins. Before that the verdict was \"fails\".",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. Третий список закончен 2026-12-25, правило то же. 2026-12-26 условие для «не подтвердилось» исправлено, когда результат уже был известен. Оно спрашивало, меньше ли 2 стыков на 100 пар в наших списках; это о списках, а гипотеза об обломках и о поиске. Теперь «не подтвердилось» значит, что поиск заведомо находит меньше половины известных стыков. До этого вывод был «не подтвердилось»."
  },
  "conclusion": {
-  "en": "The lists hold few joins or none: fewer than 1 pair in 100 at the upper end. This speaks about the lists, not about the fragments. The search missed 5 of 12 known joins, so others may exist.",
-  "ru": "В списках стыков мало или нет совсем: по верхней границе меньше 1 пары из 100. Это сказано о списках, а не об обломках. Из 12 известных стыков поиск пропустил 5, так что другие могут существовать."
+  "en": "The lists hold few joins or none: fewer than 1 pair in 100 at the upper end. Whether new fragments join each other is not decided: the search missed 5 of 12 known joins, so others may exist.",
+  "ru": "В списках стыков мало или нет совсем: по верхней границе меньше 1 пары из 100. Стыкуются ли новые обломки между собой, не решено: из 12 известных стыков поиск пропустил 5, так что другие могут существовать."
  },
  "weak": {
   "en": "The soft rule that chose pairs of literary texts for reading loses about 40% of touching joins. For archival documents nobody has measured it. A pair without a confirmed join is not proven to be wrong: candidates from the first list are still open (P4).",
@@ -151,8 +151,8 @@
   "ru": "Балл находит тот же текст, а не ту же табличку. На этом остановились: у остальных 1100 пар балл ниже."
  },
  "look": {
-  "en": "0 of 619 and 7 of 12, and \"fails\" from the rule. The table holds only our outcome for each pair.",
-  "ru": "0 из 619 и 7 из 12, по правилу «не подтверждено». В таблице только наш итог по каждой паре."
+  "en": "0 of 619 and 7 of 12, and \"not proven\" from the rule. The table holds only our outcome for each pair.",
+  "ru": "0 из 619 и 7 из 12, по правилу «не доказано». В таблице только наш итог по каждой паре."
  },
  "needs": {
   "tier": 2,
@@ -229,20 +229,20 @@
  ],
  "page": {
   "title": {
-   "en": "Do our lists of new pieces contain unnoticed joins?",
-   "ru": "Есть ли незамеченные стыки в наших списках новых обломков?"
+   "en": "Do newly published pieces hold unnoticed joins?",
+   "ru": "Есть ли незамеченные стыки среди новых обломков?"
   },
   "answer": {
-   "en": "Not one of 619 pairs was confirmed as a new join. But this is only about our lists: of 12 joins between new pieces that were already known, 2 got into the queue from which the lists were taken.",
-   "ru": "Ни одна из 619 пар не подтвердилась как новый стык. Но это сказано только о наших списках: из 12 уже известных стыков между новыми обломками в очередь, из которой взяты списки, попали 2."
+   "en": "Not one of 619 pairs was confirmed, but the search could have missed joins. Of 12 already known ones, 2 got into the queue from which the lists were taken.",
+   "ru": "Ни одна из 619 пар не подтвердилась, но поиск мог стыки и пропустить. Из 12 уже известных в очередь, из которой взяты списки, попали 2."
   },
   "why": {
    "en": "When both pieces of a broken tablet are missing from our older copy of the database, a search among the old pieces cannot bring them together. So the new ones also have to be compared with each other.",
    "ru": "Если обоих кусков разбитой таблички не было в нашей старой копии базы, поиск среди старых кусков их не сведёт. Поэтому новые обломки надо сличать и между собой."
   },
   "claim": {
-   "en": "Of the pairs of new pieces that our search puts in its lists, at least 2 in 100 can be confirmed as joins (pieces of one tablet) that nobody has recorded.",
-   "ru": "Из пар новых обломков, которые поиск вынес в списки, хотя бы 2 на 100 удастся подтвердить как стыки (куски одной таблички), никем ещё не записанные."
+   "en": "Among the newly published pieces there are joins (pieces of one tablet) that nobody has recorded, and our search brings them into its lists.",
+   "ru": "Среди недавно изданных обломков есть стыки (куски одной таблички), никем ещё не записанные, и наш поиск выносит их в свои списки."
   },
   "goal": {
    "kind": "new_joins",
@@ -261,11 +261,11 @@
     }
    },
    "target": {
-    "value": 0.02,
+    "value": 1,
     "metric": null,
     "say": {
-     "en": "at least 2 in 100",
-     "ru": "хотя бы 2 на 100"
+     "en": "at least one",
+     "ru": "хотя бы один"
     }
    }
   },
@@ -432,38 +432,42 @@
    "ru": "Хотя бы одна пара подтверждена как стык, которого никто не записал, а известные стыки поиск ставит в первую десятку заведомо чаще чем в половине случаев."
   },
   "no_if": {
-   "en": "Surely fewer than 2 pairs in 100 are confirmed.",
-   "ru": "Подтверждается заведомо меньше 2 пар из 100."
+   "en": "The search surely finds fewer than half of the known joins: then it does not bring joins into its lists.",
+   "ru": "Поиск заведомо находит меньше половины известных стыков: тогда он не выносит стыки в свои списки."
   },
   "rule_timing": {
-   "en": "How to choose and examine the pairs was written before each list, in private notes. The limits for “yes” and “no” came with the card: after the first two lists, before the third was finished.",
-   "ru": "Как отбирать и разбирать пары, записывали перед каждым списком, в личных заметках. Границы для «да» и «нет» появились вместе с карточкой: после первых двух списков, но до конца третьего."
+   "en": "How to choose and examine the pairs was written before each list, in private notes. The limits for “yes” and “no” came with the card: after the first two lists, before the third was finished. The condition for “no” was replaced later, when the result was known: the old one spoke only about the lists.",
+   "ru": "Как отбирать и разбирать пары, записывали перед каждым списком, в личных заметках. Границы для «да» и «нет» появились вместе с карточкой: после первых двух списков, но до конца третьего. Условие для «нет» потом заменили, уже зная результат: прежнее говорило только о списках."
   },
   "result": {
-   "en": "Not one of 619 pairs was confirmed as a new join, and the interval goes up to 0.6 in 100. The check of the search was not passed: 7 of 12 is too few cases to be sure that it finds more than half.",
-   "ru": "Ни одна из 619 пар не подтвердилась как новый стык, интервал доходит до 0,6 на 100. Проверка самого поиска не пройдена: 7 из 12 слишком мало, чтобы уверенно говорить о большей половине."
+   "en": "Not one of 619 pairs was confirmed as a new join, and the interval goes up to 0.6 in 100. The check of the search was not passed: it found 7 of 12 known joins, too few cases to be sure that it finds more than half.",
+   "ru": "Ни одна из 619 пар не подтвердилась как новый стык, интервал доходит до 0,6 на 100. Проверка самого поиска не пройдена: он нашёл 7 известных стыков из 12, а по 12 случаям нельзя уверенно сказать, что он находит больше половины."
   },
   "chart": {
    "metrics": [
-    "proven"
+    "proven",
+    "known_found"
    ],
    "axis": {
-    "en": "share of pairs confirmed as new joins",
-    "ru": "доля пар, подтверждённых как новые стыки"
+    "en": "out of 100: pairs of the lists confirmed as new joins; known joins found by the search",
+    "ru": "из 100: пар из списков, подтверждённых как новые стыки; известных стыков, найденных поиском"
    },
    "zero": {
-    "en": "0: nothing confirmed",
-    "ru": "0: ничего не подтвердилось"
+    "en": "0: none",
+    "ru": "0: ни одного"
    },
-   "threshold": 0.02
+   "threshold": 0.5,
+   "threshold_for": [
+    "known_found"
+   ]
   },
   "meaning": {
    "en": "The program's score finds the same text, not the same tablet. We did not go further down the queue: the other 1,100 pairs have lower scores.",
    "ru": "Балл программы находит тот же текст, а не ту же табличку. Дальше по очереди не пошли: у остальных 1 100 пар балл ниже."
   },
   "doubt": {
-   "en": "The sorting also loses real joins. Of those whose pieces touch, the rule of the second list misses most and the rule of the third about 40%; for the first list this was not measured. Of the 3 recorded joins that turned up in the lists it recognised one. So “not confirmed” does not mean “refuted”: four pairs of the first list are neither. Before the third list the verdict was “not proven”.",
-   "ru": "Отсев теряет и настоящие стыки. Из тех, где куски касаются, правило второго списка не узнаёт большинство, правило третьего около 40%; для первого списка этого не измеряли. Из 3 уже записанных стыков, которые нашлись в списках, он узнал один. Поэтому «не подтверждено» не значит «опровергнуто»: с четырьмя парами первого списка не ясно ни то, ни другое. До третьего списка вывод был «не доказано»."
+   "en": "The sorting also loses real joins. Of those whose pieces touch, the rule of the second list misses most and the rule of the third about 40%; for the first list this was not measured. Of the 3 recorded joins that turned up in the lists it recognised one. So “not confirmed” does not mean “refuted”: four pairs of the first list are neither.",
+   "ru": "Отсев теряет и настоящие стыки. Из тех, где куски касаются, правило второго списка не узнаёт большинство, правило третьего около 40%; для первого списка этого не измеряли. Из 3 уже записанных стыков, которые нашлись в списках, он узнал один. Поэтому «не подтверждено» не значит «опровергнуто»: с четырьмя парами первого списка не ясно ни то, ни другое."
   },
   "lost": {
    "en": "The lists are not published; who read the pairs and what came of the check with wrong partners was not recorded.",

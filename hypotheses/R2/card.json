@@ -5,7 +5,7 @@
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
- "verdict": "fails",
+ "verdict": "not proven",
  "evidence": {
   "en": "Tuning",
   "ru": "Данные настройки"
@@ -91,9 +91,9 @@
   "failure": [
    {
     "metric": "gain",
-    "bound": "ci_low",
-    "op": "<=",
-    "value": 0
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
    }
   ],
   "controls": []
@@ -153,20 +153,20 @@
   }
  },
  "rule_note": {
-  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked.",
-  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить."
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked. On 2026-12-26 the condition for \"fails\" was corrected, with the result known: a lower end at or below zero was enough, so a test too small to tell counted as \"fails\". Now the upper end must lie below 0.05, the smallest gain that matters. The conditions for success are unchanged and are not met. Before that the verdict was \"fails\".",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. 2026-12-26 условие для «не подтвердилось» исправлено, когда результат уже был известен: хватало нижнего края не выше нуля, и слишком малая проверка засчитывалась как провал. Теперь верхний край должен быть ниже 0.05, наименьшей важной прибавки. Условия успеха прежние и не выполнены. До этого вывод был «не подтвердилось»."
  },
  "conclusion": {
-  "en": "Both conditions written in advance were missed.",
-  "ru": "Оба заранее записанных условия не выполнены."
+  "en": "Both conditions for success were missed, but a gain that matters is not ruled out.",
+  "ru": "Оба условия успеха не выполнены, но заметная прибавка не исключена."
  },
  "weak": {
   "en": "The interval still allows a gain of five points: this shows no success, not that there is no effect.",
   "ru": "Интервал допускает прирост в пять пунктов: успеха нет, но и отсутствие эффекта не показано."
  },
  "learned": {
-  "en": "Learning from faulty readings does not replace better readings.",
-  "ru": "Обучение на плохих чтениях не заменяет хороших чтений."
+  "en": "A test of 282 searches cannot tell a small gain from none.",
+  "ru": "Проверка на 282 поисках не отличает малую прибавку от нулевой."
  },
  "look": {
   "en": "The main number again (gain, first ten), and the same answer from the rule.",
@@ -255,8 +255,8 @@
    "ru": "Лучше ли ищет программа, переученная на машинных чтениях фото?"
   },
   "answer": {
-   "en": "Hardly better: the retrained program found the neighbour in 63 of 282 searches, the old one in 57, and such a difference can be chance.",
-   "ru": "Почти не лучше: переученная программа нашла соседа в 63 поисках из 282, прежняя — в 57, и такая разница бывает случайной."
+   "en": "The retrained program found the neighbour in 63 of 282 searches, the old one in 57, and such a difference can be chance.",
+   "ru": "Переученная программа нашла соседа в 63 поисках из 282, прежняя — в 57, и такая разница бывает случайной."
   },
   "why": {
    "en": "The search program learned from scholars' clean texts. Many fragments have only a machine reading of the photo, full of errors. Perhaps it should learn from such readings.",
@@ -467,12 +467,12 @@
    "ru": "Выполнены оба условия: нижний край интервала прибавки выше нуля, и новая программа находит не меньше 29,3 соседа на 100 поисков (половина результата по тексту учёных)."
   },
   "no_if": {
-   "en": "The lower end of the interval for the gain is not above zero.",
-   "ru": "Нижний край интервала прибавки не выше нуля."
+   "en": "The upper end of the interval for the gain is below 5 per 100: a gain that matters is ruled out.",
+   "ru": "Верхний край интервала прибавки ниже 5 на 100: заметная прибавка исключена."
   },
   "rule_timing": {
-   "en": "Written before counting, but in private notes, so nobody outside can check it.",
-   "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить."
+   "en": "Written before counting, but in private notes, so nobody outside can check it. The condition for “no” was corrected later, when the result was known.",
+   "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить. Условие для «нет» исправлено позже, когда результат уже знали."
   },
   "result": {
    "en": "63 hits instead of 57 in 282 searches: 13 gained, 7 lost. That is +2.1 per 100 searches, with a likely range of −1.1 to +5.4, so there may be no gain at all. Without hints 37 instead of 32 in 219 searches, +2.3. Neither condition for a \"yes\" was met.",
@@ -498,8 +498,8 @@
    "ru": "Нужного переучивание не дало: 63 удачи из 282, а не 83. Что дали чтения, а что таблица ошибок, эта проверка не разделяет. Верить уверенности программы тоже нельзя: она была уверена в 14 случаях из 282 с чужим чтением и в 10 со своим."
   },
   "doubt": {
-   "en": "The rule says \"no\" because the lower end is not above zero. But a gain of up to 5.4 per 100 is not ruled out, so \"not proven\" would be more exact. Three of the four variants on their own came out above zero, but choosing one after counting is not allowed.",
-   "ru": "Правило говорит «нет», потому что нижний край не выше нуля. Но прибавка до 5,4 на 100 не исключена, и точнее было бы «не доказано». Три варианта из четырёх поодиночке дали прибавку выше нуля, но выбирать после счёта нельзя."
+   "en": "A gain of up to 5.4 per 100 is not ruled out. Three of the four variants on their own came out above zero, but choosing one after counting is not allowed.",
+   "ru": "Прибавка до 5,4 на 100 не исключена. Три варианта из четырёх поодиночке дали прибавку выше нуля, но выбирать после счёта нельзя."
   },
   "lost": {
    "en": "The code is not published; the versions of the photos and readings were not recorded.",

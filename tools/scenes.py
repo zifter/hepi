@@ -350,8 +350,8 @@ scene(
     "T12",
     _new(True, "new pieces", "новые обломки", False),
     _new(False, "new pieces", "новые обломки", False),
-    ("Two new pieces fit together, and the lines run on: one tablet.", "Два новых обломка складываются, и строки продолжаются: это одна табличка."),
-    ("Both pieces hold the same place of a text. They come from two tablets.", "На обоих обломках одно и то же место текста. Они от двух разных табличек."),
+    ("Among the pairs in our lists there is one whose lines run on: one tablet, and nobody has recorded it.", "Среди пар в наших списках есть такая, где строки продолжаются: это одна табличка, и никто её не записал."),
+    ("Our lists hold only pairs like this one: the same place of a text on two tablets.", "В наших списках только такие пары: одно и то же место текста на двух разных табличках."),
 )
 
 
