@@ -311,6 +311,8 @@ def again(i, card, page, last):
     out = ""
     if cmds:
         note = ("The first command recounts the numbers from a saved table, in seconds.", "Первая команда пересчитывает числа по сохранённой таблице, за секунды.") if runs else ("The command recounts the numbers from a saved table, in seconds.", "Команда пересчитывает числа по сохранённой таблице, за секунды.")
+        if card["status"] == "planned":
+            note = ("Nothing can be recounted yet. The command says what the test needs.", "Пересчитывать пока нечего. Команда скажет, что нужно для проверки.")
         copy = both(("Copy", "Копировать"))
         out += f'<p>{both(note)}{" " + both(("The second repeats the whole test.", "Вторая повторяет весь опыт.")) if runs else ""}</p>'
         out += "".join(f'<div class="cmd"><code>{c}</code><button type="button" data-copy="{c}">{copy}</button></div>' for c in cmds)

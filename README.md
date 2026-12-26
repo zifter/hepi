@@ -4,7 +4,7 @@
 
 The goal is to restore broken tablets: find the pieces, say what text they carry, fill the gaps from copies, and put the tablet together again. There are [five tracks](#tracks), and all five are open to you and your agent.
 
-**So far we have not proven a single new join.** The search finds real pieces of the same tablet, but every one confirmed so far was already known to scholars. Only the first track, joins, has results. This repository holds the method and every test we ran, and most of them failed.
+**So far we have not proven a single new join.** The search finds real pieces of the same tablet, but every one confirmed so far was already known to scholars. Only the first track, joins, has results. This repository holds the method and every test we ran; many of them failed or are not proven.
 
 Thousands of clay tablets from Mesopotamia survive as pieces, scattered over museum drawers under different numbers. When two pieces of one tablet are put back together (a *join*), broken lines become readable again. Most of our material is Assyrian, Babylonian and Sumerian: omens, prayers, myths, medicine, word lists, letters and contracts.
 

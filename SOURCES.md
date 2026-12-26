@@ -85,7 +85,9 @@ There are **no tablet photos** in this tier. The museums own them, and most may 
 | --- | --- | --- |
 | Photo of Sm.922, and two 3D models we built from it | photo: Ashurbanipal Library Project, © The Trustees of the British Museum, from [eBL](https://www.ebl.lmu.de/library/Sm.922), where the licence stands beside the photo (read on 2026-12-26) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the models too |
 | Drawings of the 3D scans of 13 tablets, HS 768 to HS 929 | H. Mara, [HeiCuBeDa Hilprecht](https://doi.org/10.11588/data/IE8CCN); Hilprecht Collection, Jena | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the drawings too |
-| Reliefs of the same 13 tablets as the networks saw them, without the photo and its colour | computed by us from photos of [CDLI](https://cdli.earth), with the outline of the scan | non-commercial only: the [CDLI terms](https://cdli.earth/terms-of-use) ask for that. They say nothing about computed reliefs. The photos themselves are not here |
+| Reliefs of the same 13 tablets as the networks saw them, without the photo and its colour | computed by us from photos of [CDLI](https://cdli.earth), with the outline of the scan | our part: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), like the scans. The photos they were computed from are under the [CDLI terms](https://cdli.earth/terms-of-use), which allow only non-commercial use and say nothing about computed reliefs. The photos themselves are not here |
+
+**Licence of HeiCuBeDa:** CC BY-SA 4.0 by our reading of the heiDATA record (version 2, 2026-12-25); DataCite only says "Custom terms specific to this dataset". The exact words of the record are being checked.
 
 ## Datasets we know of but did not use
 

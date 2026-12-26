@@ -1,12 +1,13 @@
 """S6: from the output of a depth network to the front of a tablet in millimetres, and how far that is from a 3D scan.
 
-  relief.py build NAME --net marigold|v2-large [--mm 0.05]   the front as a height map, NAME.npy, and as a 3D surface, NAME.obj
-  relief.py score NAME ... --net marigold|v2-large           the same with outlines from a scan, and its errors against that scan
-  relief.py fit NAME ... --net NET                           raw output of any network, stretched to fit the scan: a comparison of networks only,
-                                                             also for `plane` and `brightness`, which are no networks
+  relief.py build NAME --net NET [--mm 0.05]    the front as a height map, NAME.npy, and as a 3D surface, NAME.obj
+  relief.py score NAME ... --net NET            the same with outlines from a scan, and its errors against that scan
+  relief.py fit NAME ... --net NET              raw output of the network, stretched to fit the scan: a comparison of networks without our recipe,
+                                                also for `plane` and `brightness`, which are no networks
 
-A network gives no millimetres and bends the large shape. So the large shape (over 5 mm) comes from the outlines, and only the small relief, the
-wedges, comes from the network. That needs a recipe, and only `marigold` and `v2-large` have one. `v2-large-first` is the recipe of the first test.
+A network gives no millimetres and bends the large shape. So the large shape comes from the outlines, and only the small relief, the wedges, comes from
+the network. One recipe serves all five networks; two numbers of each were chosen in the same way on five tuning tablets. `--settings` takes older
+recipes: `earlier`, with other numbers, for marigold and v2-large, and `first`, the recipe of the first test, for v2-large.
 
 Before: depth_nets.py --net NET NAME. Inputs in JOINS_DATA/depth:
   photos/NAME.png       the front, cut out on black; --mm is the size of its pixel in millimetres
@@ -14,7 +15,7 @@ Before: depth_nets.py --net NET NAME. Inputs in JOINS_DATA/depth:
   photos/NAME-end.png   build: the tablet from its lower or upper edge, front up, the same edge on the left
   scans/NAME.npy        score, fit: height of the scan in millimetres, 0.1 mm per pixel, lying exactly on the photo, minus infinity outside
 Output of `build`: JOINS_WORK/depth/relief-NET/. Needs numpy, scipy and opencv, no graphics card.
-With outlines from photos expect an error of the shape of about 0.6 mm, not the 0.33 mm of the test, where they came from the scan."""
+With outlines from photos expect an error of the shape of about 0.6 mm, not the 0.32 mm of the test, where they came from the scan."""
 
 import argparse
 import cv2, numpy as np
@@ -47,10 +48,17 @@ def depth(net, name, shape):
 
 
 def slopes(net, name, mask):
-    """Height in millimetres from the directions of the surface: a slope has no unknown scale. Poisson equation, solved with cosines."""
-    n = np.load(WORK / f"depth/{net}/{name}-normals.npy").astype("f4")
+    return heights(np.load(WORK / f"depth/{net}/{name}-normals.npy"), mask)
+
+
+def heights(n, mask):
+    """Height in millimetres from the directions of the surface (x to the right, y down, z to the camera): a slope has no unknown scale.
+    Poisson equation, solved with cosines."""
+    n = n.astype("f4")
     n = np.stack([resize(n[..., k], mask.shape) for k in range(3)], -1)
     n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6)
+    if np.median(n[..., 2][mask]) < 0.5:
+        raise SystemExit("these directions do not look at the camera: z must count towards it")
     z = np.maximum(n[..., 2], 0.25)
     p, q = (np.where(mask, -n[..., k] / z, 0) * PIXEL for k in (0, 1))
     f, (h, w) = np.zeros(mask.shape), mask.shape
@@ -74,34 +82,46 @@ def hollow(z, m, g):
     return np.where(m, np.minimum(q.max(1)[:, None], q.max(0)[None]) - z, 0)
 
 
-def recipe(hull, m, g, small, dent, gain):
-    return smooth(hull - dent, m, 5 / g) + gain * (small - smooth(small, m, 5 / g))
+def recipe(hull, m, g, small, deep, gain, border):
+    """small: the wedges, deep: the hollows, both from the network; gain: millimetres in one unit; border between large and small in mm."""
+    return smooth(hull - hollow(gain * deep, m, g), m, border / g) + gain * (small - smooth(small, m, border / g))
 
 
-def marigold(hull, m, g, normals, depth):
+def first(hull, m, g, small, deep, gain, border):
+    d = gain * (small - smooth(small, m, border / g))
+    return smooth(hull, m, border / g) + np.where(d > 0, 0.5 * np.tanh(d / 0.5), d)
+
+
+# (gain, border). `equal`: 27 pairs tried for each output of each network on the tuning tablets, aim: agreement of the signs minus error of the shape in mm
+SETTINGS = {
+    "equal": {"marigold": (2.2069, 5), "moge2": (2.1536, 3), "v2-large": (0.073616, 5), "da3": (44.782, 8), "v2-small": (5.4012, 5)},
+    "earlier": {"marigold": (1.3, 5), "v2-large": (0.07, 5)},
+    "first": {"v2-large": (0.10, 3)},
+}
+SLOPES = ("marigold", "moge2")  # these also give the direction of the surface, and with it millimetres
+
+
+def in_mm(d, s, m, g):
+    """Depth in millimetres, by the slopes of the same network: no scan is needed."""
     inner = nd.distance_transform_edt(m) > 1.5 / g
-    a, b = ((z - smooth(z, m, 3 / g))[inner] for z in (depth, normals))
-    mm = max((a * b).sum() / (a * a).sum(), 0)  # millimetres in one unit of depth, from the slopes of the same network
-    return recipe(hull, m, g, normals, hollow(1.3 * mm * depth, m, g), 1.3)  # 1.3: its slopes are too gentle
-
-
-def v2_large(hull, m, g, depth):
-    z = 0.07 * depth  # millimetres in one unit, the best on five tuning tablets
-    return recipe(hull, m, g, z, hollow(z, m, g), 1.0)
-
-
-def v2_large_first(hull, m, g, depth):
-    d = 0.10 * (depth - smooth(depth, m, 3 / g))
-    return smooth(hull, m, 3 / g) + np.where(d > 0, 0.5 * np.tanh(d / 0.5), d)
+    a, b = ((z - smooth(z, m, 3 / g))[inner] for z in (d, s))
+    return d * max((a * b).sum() / (a * a).sum(), 0)
 
 
 def maps(net, name, mask):
-    if net == "marigold":
-        return dict(normals=slopes(net, name, mask), depth=depth(net, name, mask.shape))
-    return dict(depth=depth("v2-large", name, mask.shape))
+    d = depth(net, name, mask.shape)
+    if net not in SLOPES:
+        return dict(small=d, deep=d)
+    s = slopes(net, name, mask)
+    return dict(small=s, deep=in_mm(d, s, mask, PIXEL))
 
 
-RECIPES = {"marigold": marigold, "v2-large": v2_large, "v2-large-first": v2_large_first}
+def maker(net, settings="equal"):
+    gain, border = SETTINGS[settings][net]
+    how = first if settings == "first" else recipe
+    if settings == "earlier" and net in SLOPES:  # it found the millimetres on the coarser cells of the body
+        return lambda hull, m, g, small, deep: how(hull, m, g, small, in_mm(deep, small, m, g), gain, border)
+    return lambda hull, m, g, small, deep: how(hull, m, g, small, deep, gain, border)
 
 
 def body(mask, rows, cols, thick, make, **D):
@@ -181,7 +201,7 @@ def fit(o, T, m, raw):
 
 
 # ---------- commands ----------
-def from_scan(name, net, control=None, other=None):
+def from_scan(name, net, control=None, other=None, settings="equal"):
     """Controls: `outlines` without a network, `stranger` with the network's answer for another tablet, `mirror` with its answer turned left to right."""
     T, m, raw = scan(name)
     top, D = T[m].max(), {}
@@ -189,7 +209,7 @@ def from_scan(name, net, control=None, other=None):
         D = maps(net, other if control == "stranger" else name, m)
     if control == "mirror":
         D = {k: v[:, ::-1] for k, v in D.items()}
-    make = RECIPES[net] if D else lambda hull, m, g: hull
+    make = maker(net, settings) if D else lambda hull, m, g: hull
     Z = body(m, T.max(1) - top, T.max(0) - top, min(top - T[m].min() + 1, 60), make, **D)
     return dict(measure(Z, T, m), pattern_raw=measure(Z, raw, m)["pattern"])
 
@@ -208,7 +228,7 @@ def reach(path, across, length, mm):
     return x - x.max(), thick
 
 
-def build(name, net, mm):
+def build(name, net, mm, settings="equal"):
     P = DATA / "depth/photos"
     im = cv2.imread(str(P / f"{name}.png"), cv2.IMREAD_GRAYSCALE)
     if im is None:
@@ -218,7 +238,7 @@ def build(name, net, mm):
     rows, a = reach(P / f"{name}-side.png", True, np.ptp(np.flatnonzero(m.any(1))) + 1, mm)
     cols, b = reach(P / f"{name}-end.png", False, np.ptp(np.flatnonzero(m.any(0))) + 1, mm)
     full = lambda x, some: np.interp(np.arange(len(some)), np.flatnonzero(some)[0] + np.arange(len(x)), x)
-    Z = body(m, full(rows, m.any(1)), full(cols, m.any(0)), max(a, b) + 1, RECIPES[net], **maps(net, name, m))
+    Z = body(m, full(rows, m.any(1)), full(cols, m.any(0)), max(a, b) + 1, maker(net, settings), **maps(net, name, m))
     out = WORK / f"depth/relief-{net}"
     out.mkdir(parents=True, exist_ok=True)
     np.save(out / f"{name}.npy", Z.astype("f4"))
@@ -243,18 +263,21 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("what", choices=("build", "score", "fit"))
     ap.add_argument("names", nargs="+")
-    ap.add_argument("--net", default="marigold", choices=(*NETS, "v2-large-first", "plane", "brightness"), help="plane and brightness: only for `fit`")
+    ap.add_argument("--net", default="marigold", choices=(*NETS, "plane", "brightness"), help="plane and brightness: only for `fit`")
     ap.add_argument("--control", choices=("outlines", "stranger", "mirror"), help="for `score`; the stranger is the next tablet of the list")
+    ap.add_argument("--settings", default="equal", choices=SETTINGS)
     ap.add_argument("--mm", type=float, default=0.05, help="size of a photo pixel in millimetres")
     a = ap.parse_args()
-    if a.what != "fit" and a.net not in RECIPES:
-        raise SystemExit(f"there is no recipe for {a.net}, only for marigold and v2-large; `fit` compares its raw output")
+    if a.what != "fit" and a.net not in SETTINGS[a.settings]:
+        raise SystemExit(f"there is no recipe `{a.settings}` for {a.net}, only for {', '.join(SETTINGS[a.settings])}")
+    if a.control == "stranger" and len(set(a.names)) < 2:
+        raise SystemExit("the stranger needs at least two different names")
     if a.what == "build":
         for name in a.names:
-            build(name, a.net, a.mm)
+            build(name, a.net, a.mm, a.settings)
     elif a.what == "score":
         after = dict(zip(a.names, a.names[1:] + a.names[:1]))
-        show([(name, from_scan(name, a.net, a.control, after[name])) for name in a.names])
+        show([(name, from_scan(name, a.net, a.control, after[name], a.settings)) for name in a.names])
     else:
         for kind in ("depth", "normals"):
             rows = []

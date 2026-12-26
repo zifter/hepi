@@ -42,6 +42,12 @@ class Repo(unittest.TestCase):
         self.assertFalse(page(b"depth-networks/a.webp"))
         self.assertTrue(page(b"depth-networks/b.webp"))
         self.assertTrue(page(b"https://example.org/depth-networks/a.webp"))
+        good = b'src="depth-networks/a.webp"'
+        whole = lambda inside: check_repo.problems("docs/x.html", b"<im" + b"g " + inside + b">", {name: line})
+        self.assertFalse(whole(good))
+        self.assertTrue(whole(b"data-" + good + b' src="https://example.org/b.jpg"'))  # a listed name in another attribute
+        self.assertTrue(whole(good + b' srcset="https://example.org/b.jpg"'))  # another picture beside the listed one
+        self.assertTrue(whole(b'src="https://example.org/b.jpg" ' + good))
 
     def test_the_list_itself(self):
         files = check_repo.media()

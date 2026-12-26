@@ -2,8 +2,8 @@
 
 Usage: depth_nets.py --net marigold|v2-large|v2-small|da3|moge2 [name ...]
 
-  marigold   Marigold V2, depth and normals. Our choice: Apache-2.0, but 42 GB of weights and about 80 s for six photos on an Apple M5 Max
-  v2-large   Depth Anything V2 Large. For quick drafts and small computers: 1.3 GB, 0.5 s a photo. Its weights are CC BY-NC 4.0: no commercial use
+  marigold   Marigold V2, depth and normals. Our choice: Apache-2.0, but 46 GB of weights and about 80 s for six photos (one measurement, Apple M5 Max)
+  v2-large   Depth Anything V2 Large. For quick drafts and small computers: 1.3 GB, about 0.5 s a photo. Its weights are CC BY-NC 4.0: no commercial use
   v2-small   Depth Anything V2 Small, Apache-2.0
   da3        Depth Anything 3, DA3MONO-LARGE, Apache-2.0
   moge2      MoGe-2, depth and normals. Its weights are CC BY-NC-SA 4.0: no commercial use
@@ -81,7 +81,7 @@ def quick(net):
 
     def run(x):
         o = m.infer(x.to(DEV), resolution_level=9, apply_mask=False, use_fp16=False)
-        return -o["depth"], o["normal"]
+        return -o["depth"], o["normal"] * torch.tensor([1.0, 1.0, -1.0], device=o["normal"].device)  # MoGe counts z away from the camera
 
     return 1036, run
 

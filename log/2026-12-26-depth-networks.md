@@ -4,7 +4,7 @@
 - **Who:** @zifter, with an AI agent
 - **Kind:** question
 - **Track:** reassemble
-- **Result against comparison:** exploratory. Agreement of the fine relief with 3D scans: Marigold V2 0.753, Depth Anything V2 Large 0.709 on 8 new tablets, better on 8 of 8; shape 0.333 and 0.329 mm, a tie. Before that, five networks on 5 tuning tablets: Marigold V2 0.784, MoGe-2 0.740, equal in shape
+- **Result against comparison:** exploratory. Agreement of the fine relief with 3D scans on 8 tablets, one recipe for all: Marigold V2 0.774, MoGe-2 0.735, Depth Anything V2 Large 0.710, Depth Anything 3 0.663, V2 Small 0.566; in shape the first three are equal. Before that, raw outputs on 5 tuning tablets: Marigold V2 0.784, MoGe-2 0.750. The two rounds use different measures: do not compare their numbers
 - **Verdict:** exploratory
 - **Next step:** a critic for the rule of [S6](../HYPOTHESES.md#s6), then 30 new tablets with all five networks
 

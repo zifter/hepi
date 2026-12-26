@@ -163,7 +163,12 @@ def media_problems(path, data, line):
 def without_listed(path, text, listed):
     """A page without its links to listed pictures: any other picture is still found."""
     here = Path(path).parent
-    return re.sub(r"<im[g]\b[^>]*?\bsrc=\"([^\"]+)\"[^>]*>", lambda m: "" if (here / m[1]).as_posix() in listed else m[0], text)
+
+    def one(m):
+        src = re.findall(r"""[\s"'/]((?:[\w-]+-)?src(?:set)?)\s*=\s*["']?([^"'\s>]*)""", m[0], re.I)
+        return "" if len(src) == 1 and src[0][0].lower() == "src" and (here / src[0][1]).as_posix() in listed else m[0]
+
+    return re.sub(r"<im[g]\b[^>]*>", one, text)
 
 
 def problems(path, data, listed=None):

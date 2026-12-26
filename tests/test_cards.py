@@ -96,6 +96,42 @@ class Rules(unittest.TestCase):
         self.assertEqual(why([], "2026-02-01"), ["never"])
 
 
+class Planned(unittest.TestCase):
+    """What has been counted cannot hide behind the word "planned"."""
+
+    def wrong(self, change=None, log=None, table="group,marigold\n", check=False):
+        c = card("S6")
+        if change:
+            change(c)
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for f in c["code"]:
+                (root / f).parent.mkdir(parents=True, exist_ok=True)
+                (root / f).write_text("")
+            (root / "hypotheses/S6/checks").mkdir(parents=True)
+            (root / "hypotheses/S6/data.csv").write_text(table)
+            if check:
+                (root / "hypotheses/S6/checks/2026-12-26-x.json").write_text(json.dumps(dict(date="2026-12-26", result="match")))
+            return C.problems("S6", c, log or {}, root)
+
+    def test_nothing_counted(self):
+        self.assertEqual(self.wrong(), [])
+
+    def test_rows_in_the_table(self):
+        self.assertTrue(any("rows" in x for x in self.wrong(table="group,marigold\n1,0.5\n")))
+
+    def test_a_recorded_check(self):
+        self.assertTrue(any("recorded checks" in x for x in self.wrong(check=True)))
+
+    def test_a_row_in_the_summary(self):
+        self.assertTrue(any("summary table" in x for x in self.wrong(log={"S6": ("q", "e", "r", "fails")})))
+
+    def test_numbers_in_words(self):
+        for k in ("result", "conclusion"):
+            self.assertTrue(any("nothing else" in x for x in self.wrong(lambda c: c[k].update(en="0.99 against 0.10"))), k)
+        self.assertTrue(self.wrong(lambda c: c["metrics"]["gain"].update(value=0.1)))
+
+
 class LogTables(unittest.TestCase):
     def test_a_row_speaks_of_its_own_entry(self):
         text = "Both.\n| T7 | gain | 1 |\n| T13 | gain | 2 |"
