@@ -100,7 +100,13 @@ class Planned(unittest.TestCase):
     """What has been counted cannot hide behind the word "planned"."""
 
     def wrong(self, change=None, log=None, table="group,marigold\n", check=False):
-        c = card("S6")
+        c = card("S6")  # as it was before its count
+        c.update(status="planned", verdict="not proven", result=dict(C.PLANNED), conclusion=dict(C.PLANNED))
+        c.pop("reviewers", None)  # they saw the real code, here it is empty files
+        for m in c["metrics"].values():
+            m.update(value=None, low=None, high=None)
+        for k in ("answer", "result"):
+            c["page"][k] = dict(C.PLANNED)
         if change:
             change(c)
         with tempfile.TemporaryDirectory() as d:

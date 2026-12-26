@@ -30,6 +30,7 @@ GOAL = {
     "piece_named": ("Naming the composition", "Узнать сочинение"),
     "signs_read": ("Signs read correctly", "Верно прочитанные знаки"),
     "shape_error": ("Precision of the shape", "Точность формы"),
+    "relief": ("Precision of the relief", "Точность рельефа"),
     "new_joins": ("New confirmed joins", "Новые подтверждённые стыки"),
     "check": ("Checking data or a method", "Проверка данных или метода"),
 }

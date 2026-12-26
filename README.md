@@ -82,7 +82,7 @@ All five are open to everyone.
 | 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 47 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
 | 2. Identify a fragment | Which composition is it, and which part of it? | **Open, first test done.** Works on literary pieces from CDLI, not proven on eBL: [I1](HYPOTHESES.md#i1) |
 | 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open, first test done.** Copies help, and one gap in ten is filled reliably: [G1](HYPOTHESES.md#g1) |
-| 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open.** For 3D models from photos we recommend Marigold V2; Depth Anything V2 Large also works: [comparison](https://zifter.github.io/hepi/depth-networks.html) |
+| 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open.** For 3D models from photos we recommend Marigold V2, the best of five networks by the signs on 45 new tablets; Depth Anything V2 Large also works, for drafts: [comparison](https://zifter.github.io/hepi/depth-networks.html) |
 | 5. Undeciphered scripts | Can the same methods help with proto-Elamite? | **Open.** First test done on artificially broken tablets. The write-up will come as a pull request |
 
 What is known and what would settle each question: [one page per track](tracks/README.md). Rules for each track: [AGENTS.md](AGENTS.md#tracks).
@@ -103,7 +103,7 @@ Results of track 1, except where the row says otherwise.
 | Not shown | **Matching broken edges on photos.** We saw no signal, but the test was too small to rule one out. | [S1](HYPOTHESES.md#s1) |
 | Not shown | **A network trained to know the scribe**, and the material of the break. Neither helped, but the copies they were tested on had not been checked by eye. | [H4](HYPOTHESES.md#h4), [C2](HYPOTHESES.md#c2) |
 
-Of the 49 tests, 11 hold, 12 fail, 20 are not proven and 6 are closed. All of them, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or with [a page and drawings for each](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
+Of the 50 tests, 12 hold, 12 fail, 20 are not proven and 6 are closed. All of them, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or with [a page and drawings for each](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
 
 ## Check any of them yourself
 
