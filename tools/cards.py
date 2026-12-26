@@ -30,7 +30,7 @@ STATUS = {
 }
 VERDICTS = ("holds", "fails", "not proven")
 LEVELS = ("exploratory", "preregistered", "independently repeated")
-FEWEST = 30  # new tablets behind every deciding number of a test with new material; with fewer there is no verdict. A proposal of the code review, to be confirmed
+FEWEST = 30  # new tablets behind every deciding number of a test with new material; with fewer there is no verdict. Proposed by the code review, confirmed by @zifter on 2026-12-26
 ACCOUNT = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})")  # a name on GitHub; it becomes part of a file name
 BOUNDS = {"value": 0, "ci_low": 1, "ci_high": 2}
 OPS = {">": lambda a, b: a > b, ">=": lambda a, b: a >= b, "<": lambda a, b: a < b, "<=": lambda a, b: a <= b}

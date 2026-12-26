@@ -6,7 +6,7 @@
 - **Track:** all
 - **Result against comparison:** none; tried on made-up tablets and on a small sample of the snapshot
 - **Verdict:** none
-- **Next step:** a person confirms the smallest number of new tablets (30 is proposed); then the first real addition
+- **Next step:** the first real addition. The smallest number of new tablets, 30, was confirmed by @zifter on 2026-12-26
 
 `python verify.py ID --add FOLDER --to train|test|search` counts T7, K1, K2, I1 or G1 again. How it works and what it guards: [hypotheses/README.md](../hypotheses/README.md#new-material).
 
