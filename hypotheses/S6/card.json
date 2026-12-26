@@ -660,6 +660,40 @@
     }
    ],
    "saw": "64be738a86c8d98b90f49abff7135065ea7f28988e29fc9a6ca42c487c68398e"
+  },
+  "code": {
+   "by": "zifter, code review session",
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program": "Claude Code",
+   "program_version": "2.1.355",
+   "date": "2026-12-26",
+   "decision": "go",
+   "ran": "The counting program and verify.py on made-up tables of 45 rows with known outcomes and on the eight tablets of the search; refusals on changed lists, inputs and recipes; photo_on_scan.py on HS 798 and 898. No network ran on the new tablets",
+   "findings": [
+    {
+     "what": "When it starts, the counting program checks the lists and the inputs, but not the programs and the recipes: a changed scale of MoGe-2 went through",
+     "answer": "freeze.json now holds the checksums of the programs and recipes too, 115 in all; the program refuses to run if one differs"
+    },
+    {
+     "what": "The step that writes the table checks nothing",
+     "answer": "The plan fixes the order of the commands: the check runs again after the count and before the table is written"
+    },
+    {
+     "what": "The program asks only whether the two files with “go” exist",
+     "answer": "The files were made after both had said go"
+    },
+    {
+     "what": "Near a limit the interval of the counting program and that of verify.py differ by up to 0.0015",
+     "answer": "Only verify.py decides, as the plan says"
+    },
+    {
+     "what": "There are no checksums of the weights of the networks",
+     "answer": "Added to the plan, with the revisions"
+    }
+   ],
+   "saw": "25ea9dbf5737656c"
   }
  }
 }

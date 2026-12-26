@@ -36,19 +36,20 @@ HS 1113, 1095, 1067, 1165, 803, 921, 861, 1318, 1176, 1254, 1111, 804, 850, 1316
 
 **Outside the verdict, in rows of their own:** every tablet below the limit whose photo lies rightly on the scan by eye: HS 1029 (0.531), 1038 (0.509) and 1259 (0.534). The fourth, HS 801 (0.063), lies wrongly and is not counted.
 
-The counting program is not in this repository. These checksums (SHA-256) show later that nothing was changed. `freeze.json` holds the checksums of the lists, of the log of the lot and of the 96 files that go in; `many.json` holds the two numbers of each recipe, the same as `SETTINGS["equal"]` in [relief.py](../src/relief.py).
+The counting program is not in this repository. These checksums (SHA-256) show later that nothing was changed. `freeze.json` holds 115 checksums: the lists, the log of the lot, the 96 files that go in and the 16 programs and tables that the count depends on; the counting program compares them before and after the count. `weights.json` holds the checksums of the weights of the networks; their revisions are those in [depth_nets.py](../src/depth_nets.py); `many.json` holds the two numbers of each recipe, the same as `SETTINGS["equal"]` in [relief.py](../src/relief.py).
 
     a6154fce0a2dcc8fc59a1b0a182fc4b1de0741f82dbb504766f71ff9ed8168f2  list.json
     316514aead70de92aa5362e59461bc068eaef3fd5f0e51fe4c6f7521c6813ab7  extra.json
-    8c806af8e98ceb8430a5004da8d8f70c3e87b7bc851c056cdd08a945376cb1e9  freeze.json
+    a03c3cae6891934503fd41313f95bd00e16d3785abfb6aa951ea54beb9cd3ced  freeze.json
     23fc670dcc3a9284121f1d669003559fbc533431f62fc2c91cb78424193da75c  many30.py
     bdafad90ee474a21f5e5a3ecfe2fb93631f21183ac575e23f68124390965bb70  many.py
     9cf96f789d84dc638b14a39f06ef95b5ccf066d7ffa8298a510bf2987a01738d  many.json
+    7acb3577cc92d358cbad854d7e2393d386b8a4429e22db7d76350a4272299f8e  weights.json
 
 ## What must be done first
 
 1. The card without numbers in a draft pull request, and its registration.
-2. A code reviewer says "go". Then the networks run, the count is done once, `data.csv` is written, `verify.py` gives the verdict, and a verifier checks it.
+2. The networks run, the count is done once, `data.csv` is written, `verify.py` gives the verdict, and a verifier checks it.
 
 ## What each outcome will change
 
@@ -66,7 +67,7 @@ All on 2026-12-26, after a critic (Claude Opus 5.6) and before any network ran o
 
 ## Reviewers
 
-The critic (Claude Opus 5.6, 2026-12-26) asked for eleven changes, read the corrected rule and the list, and said "go". The code reviewer and the verifier are still to come. The exploratory rounds had no critic before the count.
+The critic (Claude Opus 5.6, 2026-12-26) asked for eleven changes, read the corrected rule and the list, and said "go". The code reviewer (Claude Opus 5.6, 2026-12-26) said "go" on one condition: the programs and the recipes must be fixed by checksums too. That is done. The verifier is still to come. The exploratory rounds had no critic before the count.
 
 ## Result
 
