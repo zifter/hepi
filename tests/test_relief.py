@@ -1,6 +1,6 @@
-"""relief.py: heights from the directions of the surface, on shapes that are known. Skipped without opencv, which only S6 needs."""
+"""relief.py: heights from the directions of the surface, on shapes that are known. Skipped without opencv, which only S6 needs, but never in CI."""
 
-import subprocess, sys, unittest
+import os, subprocess, sys, unittest
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +10,8 @@ sys.path.insert(0, str(ROOT / "src"))
 try:
     import relief
 except ImportError:
+    if os.environ.get("CI"):  # there a skipped test would look like a passed one
+        raise
     relief = None
 
 

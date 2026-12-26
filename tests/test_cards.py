@@ -129,6 +129,9 @@ class Planned(unittest.TestCase):
     def test_numbers_in_words(self):
         for k in ("result", "conclusion"):
             self.assertTrue(any("nothing else" in x for x in self.wrong(lambda c: c[k].update(en="0.99 against 0.10"))), k)
+        for k in ("answer", "result"):
+            for l, t in (("en", "It holds: 0.99 against 0.10"), ("ru", "Лучше на 8 из 8")):
+                self.assertTrue(any("may not give numbers" in x for x in self.wrong(lambda c: c["page"][k].update({l: t}))), (k, l))
         self.assertTrue(self.wrong(lambda c: c["metrics"]["gain"].update(value=0.1)))
 
 

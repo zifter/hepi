@@ -558,6 +558,8 @@ def problems(i, c, log=None, root=ROOT, text=None):
                 out.append("a planned test may not stand in the summary table of HYPOTHESES.md")
             if any(c[k] != PLANNED for k in ("result", "conclusion")):
                 out.append(f"result and conclusion of a planned test must say '{PLANNED['en']}' and nothing else")
+            if any(re.search(r"(?<![\w-])\d", t) for k in ("answer", "result") for t in c.get("page", {}).get(k, {}).values()):
+                out.append("the answer and the result on the page of a planned test may not give numbers")
         if log is not None and c["status"] != "planned":
             if i not in log:
                 out.append("no entry in HYPOTHESES.md")
