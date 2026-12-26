@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: No photos, large files or local paths; candidate files are complete
+      - name: No photos or large files outside docs/media.json, no local paths; candidate files are complete
         run: python3 tools/check_repo.py
       - name: Rules of new hypotheses were recorded before the result and have not changed
         run: python3 tools/cards.py prereg

@@ -226,7 +226,7 @@ def check(i, card, full=False, answers=None, llm=None):
         run_steps(card)
     got, md5 = {}, {}
     for k, m in card["metrics"].items():
-        if m.get("compute"):
+        if m.get("compute") and card["status"] != "planned":  # the table of a planned test is still empty
             own = answers and m["compute"]["file"] == "data.csv"
             p = Path(answers) if own else where(i, m["compute"]["file"], full)
             if p.is_file():

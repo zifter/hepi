@@ -8,6 +8,7 @@ Tables of numbers only: no texts, no photos, no fragment numbers.
 | [t7-dev-half.csv](t7-dev-half.csv) | the same method checked on one half of the tuning half, 159 queries from 67 tablets | Yes, all numbers are the same |
 | [plain-search.csv](plain-search.csv) | plain sign search, held-out half | Yes, all numbers are the same |
 | [t1-agent.csv](t1-agent.csv) | [T1](../HYPOTHESES.md#t1): the right piece in the first 1, 3 and 10 of 50, for 55 queries | In part. The two rivals were computed again. The agent was **not** asked again: we scored its stored answers |
+| [depth-networks.csv](depth-networks.csv) | [S6](../HYPOTHESES.md#s6), exploratory: five depth networks on 42 scans with drawn light and on 5 photos, two of them on 8 new photos. `D`, `T` and `N` number the tablets of the three rounds | The networks and the measures: yes, with [depth_nets.py](../src/depth_nets.py) and [relief.py](../src/relief.py). Laying photos over scans: not published |
 
 One row per query or pair, for 44 entries, is in [hypotheses/](../hypotheses/README.md).
 
@@ -18,4 +19,4 @@ One row per query or pair, for 44 entries, is in [hypotheses/](../hypotheses/REA
 
 ## Licence
 
-These tables are derived from the eBL text snapshot ([SOURCES.md](../SOURCES.md#tier-1-start)). They are published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), not under the MIT licence of the code. The same goes for the list of halves in [splits](../splits/heldout-sha256.txt). Please credit the electronic Babylonian Library and the authors of the snapshot.
+`depth-networks.csv` is derived from HeiCuBeDa (H. Mara) and is published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The other tables are derived from the eBL text snapshot ([SOURCES.md](../SOURCES.md#tier-1-start)). They are published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), not under the MIT licence of the code. The same goes for the list of halves in [splits](../splits/heldout-sha256.txt). Please credit the electronic Babylonian Library and the authors of the snapshot.

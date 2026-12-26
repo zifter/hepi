@@ -185,6 +185,8 @@ def model_reasons(card, done, now=None):
 def stale(card, i, done, today=None):
     """[(reason, note, link)], the most important first. Age is only added if `today` is given: the page counts it in the browser."""
     last, out = (done or [None])[-1], []
+    if card["status"] == "planned":
+        return out  # nothing has been counted, so nothing can be old
     if last:
         data, code = files(card, i)
         for what, now in (("data_sha256", digest(data)), ("code_sha256", digest(code)), ("rule_sha256", rule_hash(card))):

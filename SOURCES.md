@@ -41,7 +41,7 @@ Two later collections were used for R1, T5 to T12 and P2: the signs of 40,259 fr
 
 ## Tier 3: photos
 
-There are **no tablet photos** in this tier. The museums own them, and we may not pass them on.
+There are **no tablet photos** in this tier. The museums own them, and most may not be passed on. We may show only photos whose licence allows it, and those are named one by one in [docs/media.json](docs/media.json): see [pictures on our page](#pictures-on-our-page).
 
 | Item | Authors | Size | Licence | md5 |
 | --- | --- | --- | --- | --- |
@@ -77,6 +77,16 @@ There are **no tablet photos** in this tier. The museums own them, and we may no
 | 9 | 34.7 | `42f5f61a2d33f093e230708a1687bab4` | 19 | 14.9 | `78c81c352256a7fa955f1110dfbe7e6e` |
 | 10 | 27.1 | `611b9d886649711873e83f4c3cf7f018` | 20 | 9.0 | `9d9484a6e9f527606fab3031ca80fa7a` |
 
+## Pictures on our page
+
+[docs/depth-networks/](docs/depth-networks) holds the only photos and 3D models of this repository. **The MIT licence does not cover them.** Author, licence, source and checksum of each file: [docs/media.json](docs/media.json).
+
+| What | Author | Licence |
+| --- | --- | --- |
+| Photo of Sm.922, and two 3D models we built from it | photo: Ashurbanipal Library Project, © The Trustees of the British Museum, from [eBL](https://www.ebl.lmu.de/library/Sm.922), where the licence stands beside the photo (read on 2026-12-26) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the models too |
+| Drawings of the 3D scans of 13 tablets, HS 768 to HS 929 | H. Mara, [HeiCuBeDa Hilprecht](https://doi.org/10.11588/data/IE8CCN); Hilprecht Collection, Jena | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the drawings too |
+| Reliefs of the same 13 tablets as the networks saw them, without the photo and its colour | computed by us from photos of [CDLI](https://cdli.earth), with the outline of the scan | non-commercial only: the [CDLI terms](https://cdli.earth/terms-of-use) ask for that. They say nothing about computed reliefs. The photos themselves are not here |
+
 ## Datasets we know of but did not use
 
 | Dataset | Authors | Licence | Why it is here |
@@ -98,8 +108,11 @@ Nothing here is copied into this repository. "Not published" means that the test
 | `detector`, [Zenodo 17395154](https://zenodo.org/records/17395154), see tier 3 | W. Che | CC BY 4.0 | finding signs on photos: [R3](HYPOTHESES.md#r3), handwriting. Not published |
 | [vit_small_patch14_dinov2.lvd142m](https://huggingface.co/timm/vit_small_patch14_dinov2.lvd142m) | Meta AI, packed by timm | Apache-2.0 | handwriting and clay: [H3](HYPOTHESES.md#h3), [H4](HYPOTHESES.md#h4), [C2](HYPOTHESES.md#c2). Not published |
 | [deit3_small_patch16_224.fb_in22k_ft_in1k](https://huggingface.co/timm/deit3_small_patch16_224.fb_in22k_ft_in1k) | Meta AI, packed by timm | Apache-2.0 | start of the rare-sign classifier: [R6](HYPOTHESES.md#r6). Our trained version learned from `sign-images`, which is **non-commercial**. Not published |
-| [Depth-Anything-V2-Small-hf](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf) | Depth Anything team | Apache-2.0 | depth from a photo: [S2](HYPOTHESES.md#s2). Not published |
-| [Depth-Anything-V2-Large-hf](https://huggingface.co/depth-anything/Depth-Anything-V2-Large-hf) | Depth Anything team | **CC BY-NC 4.0** | only to compare with the small one |
+| [Depth-Anything-V2-Small-hf](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf) | Depth Anything team | Apache-2.0 | depth from a photo: [S2](HYPOTHESES.md#s2), not published; compared in [S6](HYPOTHESES.md#s6) |
+| [Depth-Anything-V2-Large-hf](https://huggingface.co/depth-anything/Depth-Anything-V2-Large-hf) | Depth Anything team | **CC BY-NC 4.0** | relief from a photo, for quick drafts: [S6](HYPOTHESES.md#s6), [depth_nets.py](src/depth_nets.py) |
+| [Marigold V2](https://huggingface.co/huawei-bayerlab/marigold-v2-0), on top of [Qwen-Image-Edit-2509](https://huggingface.co/Qwen/Qwen-Image-Edit-2509) | I. Pavlovic and others; Qwen team | Apache-2.0, both | relief from a photo, our main network: [S6](HYPOTHESES.md#s6), [depth_nets.py](src/depth_nets.py) |
+| [DA3MONO-LARGE](https://huggingface.co/depth-anything/DA3MONO-LARGE), Depth Anything 3 | Depth Anything team | Apache-2.0 | compared in [S6](HYPOTHESES.md#s6) |
+| [moge-2-vitl-normal](https://huggingface.co/microsoft/moge-2-vitl-normal), MoGe-2 | R. Wang and others, Microsoft | **CC BY-NC-SA 4.0**, code MIT | compared in [S6](HYPOTHESES.md#s6) |
 | Claude Opus, through [Claude Code](https://claude.com/claude-code) | Anthropic | terms of the service, no weights | reading the shortlist: [agent.py](src/agent.py), [stress.py](src/stress.py) |
 | [cuneiform-stoicheia](https://huggingface.co/Ericu950/cuneiform-stoicheia), [code](https://github.com/ericu9500/cuneiform-stoicheia) | Ericu950 | **CC BY-NC-SA 4.0**, code MIT | restores signs. Studied, never run |
 | [hitit-cuneiform-ocr](https://huggingface.co/savastakan/hitit-cuneiform-ocr) | savastakan | Apache-2.0 | reads Hittite. Studied, never run |

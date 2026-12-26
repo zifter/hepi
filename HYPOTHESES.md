@@ -507,6 +507,20 @@ A reed stylus can leave fine grooves on one face of a wedge ([Fiorillo and Surdi
 - **Correction:** the script used a wider filter than the plan unless told otherwise, and then gives 0.631 and 0.624. The numbers above use the planned filter.
 - **Code:** not published.
 
+<a id="s6"></a>
+### S6. Which depth network restores the relief of a tablet best?
+
+**Planned: not counted, no verdict, not in the counts above.** What follows was a search. [Pictures, tables and 3D models](https://zifter.github.io/hepi/depth-networks.html).
+
+- **First round (tuning), five networks:** the output is stretched to fit the scan. Agreement of the fine relief with the scan, on 5 photos: Marigold V2 0.784, MoGe-2 0.740, Depth Anything 3 0.678, Depth Anything V2 Large 0.665, V2 Small 0.500; brightness instead of a network 0.149. **In shape the first two are equal:** 0.532 and 0.528 mm. On 42 scans with drawn light the four large networks lie between 0.77 and 0.83.
+- **Second round, two networks on 8 new tablets, one assembly for both:** Marigold V2 0.753, V2 Large 0.709, better on 8 of 8, +0.044 [0.032; 0.058]. Shape 0.333 and 0.329 mm, better on 4 of 8: a tie. This was counted after the test below, on the same tablets; the scale for V2 Large (0.07) had been chosen on the 5 tuning tablets.
+- **The rule written before that round** was private and compared two recipes, so the network and the assembly differed: 0.753 against 0.604, 8 of 8; shape 0.333 against 0.376 mm. The rule was met. There was no critic before the count, so this is no entry with a verdict.
+- **Controls:** outlines alone 0.159 and 0.429 mm; the answer for another tablet 0.063; a mirrored answer 0.109.
+- **Weak points:** outlines, edge and the fit of photo to scan come from the scan; only the front is measured. With outlines from photos the shape was off by about 0.6 mm on the 5 tuning tablets. MoGe-2 and Depth Anything 3 were not tried on new tablets.
+- **What we use:** Marigold V2; V2 Large for quick drafts and small computers.
+- **Next:** 30 new tablets, all five networks in one assembly, after a critic: [plan](plans/depth-networks.md).
+- **Code:** [depth_nets.py](src/depth_nets.py), [relief.py](src/relief.py), [numbers](results/depth-networks.csv). Laying photos over scans is not published.
+
 ## Copies against joins
 
 <a id="k1"></a>

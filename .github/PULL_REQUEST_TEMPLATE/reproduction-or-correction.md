@@ -18,4 +18,4 @@
 - [ ] I kept the old number visible and said what replaced it
 - [ ] For a repeat: I added the file that `python verify.py <ID> --record` wrote, and ran `python tools/build_site.py`
 - [ ] I added one file to log/
-- [ ] No photos, datasets, keys, personal data or paths from my computer
+- [ ] No photos except those listed with a licence in docs/media.json, no datasets, keys, personal data or paths from my computer

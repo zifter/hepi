@@ -1,6 +1,6 @@
 """The repository checks catch what they should."""
 
-import sys, unittest
+import hashlib, sys, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,6 +24,31 @@ class Repo(unittest.TestCase):
         self.assertFalse(check_repo.problems("docs/index.html", b"<p>x</p>"))
         self.assertTrue(check_repo.problems("index.html", b"<p>x</p>"))
         self.assertFalse(check_repo.problems("a.md", b"!" + b"[x](assets/a.svg)"))
+
+    def test_only_listed_pictures(self):
+        photo, name = b"RIFF\x00\xff a photo", "docs/depth-networks/a.webp"
+        line = {k: "x" for k in check_repo.MEDIA_FIELDS} | dict(sha256=hashlib.sha256(photo).hexdigest(), licence_url="https://a", source="https://b")
+        ok = lambda path, data, line=line: not check_repo.problems(path, data, {name: line})
+        self.assertTrue(ok(name, photo))
+        self.assertFalse(ok("docs/depth-networks/b.webp", photo))  # the same photo, not in the list
+        self.assertFalse(ok(name, photo + b"!"))  # another photo under a listed name
+        self.assertFalse(check_repo.problems(name, photo, {}) == [])
+        for k in check_repo.MEDIA_FIELDS:
+            self.assertFalse(ok(name, photo, line | {k: ""}), k)
+        big = b"\xff" * (check_repo.MEDIA_MAX + 1)
+        self.assertFalse(ok(name, big, line | dict(sha256=hashlib.sha256(big).hexdigest())))
+        self.assertTrue(check_repo.problems("photos/a.jpg", photo, {"photos/a.jpg": line}))  # the list opens one folder and two file types only
+        page = lambda src: check_repo.problems("docs/x.html", b'<im' + b'g alt="" src="' + src + b'">', {name: line})
+        self.assertFalse(page(b"depth-networks/a.webp"))
+        self.assertTrue(page(b"depth-networks/b.webp"))
+        self.assertTrue(page(b"https://example.org/depth-networks/a.webp"))
+
+    def test_the_list_itself(self):
+        files = check_repo.media()
+        self.assertTrue(files)
+        for f, line in files.items():
+            self.assertEqual(check_repo.problems(f, (ROOT / f).read_bytes()), [], f)
+            self.assertFalse("cdli" in line["source"] and "photo" in line["what"] and "without the photo" not in line["what"], f)  # no photos from CDLI
 
     def test_private_data(self):
         self.assertTrue(check_repo.problems("a.md", b"see " + b"/Us" + b"ers/me/x"))

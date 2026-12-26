@@ -62,7 +62,7 @@ A promising pair goes into [candidates/](candidates/README.md) through a PR, wit
 
 ## What never goes into a PR
 
-- Photos or cut-outs of tablets, 3D models, model weights, copies of datasets. Link to the source. The only exception is [known-joins/](known-joins/README.md): numbers of joined pieces with their source, one folder for each licence. Do not add joins collected from the eBL site.
+- Photos or cut-outs of tablets, 3D models, model weights, copies of datasets. Link to the source. There are two exceptions. The first is the list in [docs/media.json](docs/media.json): pictures and models whose licence allows it, each with its checksum, author, licence and source. `tools/check_repo.py` refuses every other one. Only the maintainer adds to the list, after opening the licence at the source; photos from CDLI may not be added. The second is [known-joins/](known-joins/README.md): numbers of joined pieces with their source, one folder for each licence. Do not add joins collected from the eBL site.
 - Anything from a dataset without a licence, or against its licence ([SOURCES.md](SOURCES.md)).
 - A scholar's name next to an opinion about a pair, unless the scholar writes the PR. Cite publications instead.
 - Personal data, keys, absolute paths from your computer.
