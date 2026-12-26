@@ -16,7 +16,7 @@ Thousands of clay tablets from Mesopotamia survive as pieces, scattered over mus
   </picture>
 </a>
 
-[Walk through the process, try to tell a join from a copy, and read a page about each of the 49 hypotheses](https://zifter.github.io/hepi/) (English and Russian).
+[Walk through the process, try to tell a join from a copy, and read a page about each of the 50 hypotheses](https://zifter.github.io/hepi/) (English and Russian).
 
 How we look for pieces of the same tablet (track 1, joins):
 
@@ -79,7 +79,7 @@ All five are open to everyone.
 
 | Track | Question | Status |
 | --- | --- | --- |
-| 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 47 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
+| 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 48 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
 | 2. Identify a fragment | Which composition is it, and which part of it? | **Open, first test done.** Works on literary pieces from CDLI, not proven on eBL: [I1](HYPOTHESES.md#i1) |
 | 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open, first test done.** Copies help, and one gap in ten is filled reliably: [G1](HYPOTHESES.md#g1) |
 | 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open** |
@@ -98,12 +98,13 @@ Results of track 1, except where the row says otherwise.
 | Works, track 3 | **Filling gaps from copies.** The program is sure about one gap in nine and right in 95.9% of those. In the other eight it should stay silent. | [G1](HYPOTHESES.md#g1) |
 | Works in part, track 2 | **Naming the text** of a small piece: 90% on literary pieces from CDLI. On eBL it is not proven. | [I1](HYPOTHESES.md#i1) |
 | Short of the target | **Handwriting on photos** separates joins from hard copies a little: 0.704, and we asked for 0.80. Good for one argument, not for a decision. | [H3](HYPOTHESES.md#h3), [K4](HYPOTHESES.md#k4) |
+| Works on exact 3D scans, pieces cut by a computer | **The size of the whole tablet from one piece.** The curve of the clay cuts the error by 13.3% beyond what the old edges tell. The gain is fragile, and too small on scans spoiled like models made from photos. | [S8](HYPOTHESES.md#s8) |
 | Does not work | **Telling a join from a copy.** Many tablets carry the same text. When a query has both a known join and a known copy, the copy ranks higher in about half of the cases. | [K1](HYPOTHESES.md#k1) |
 | Does not work | **3D shape from photos** (too coarse for a break), fibres of the stylus on 3D scans, and clay colour. | [S2](HYPOTHESES.md#s2), [S5](HYPOTHESES.md#s5), [C1](HYPOTHESES.md#c1) |
 | Not shown | **Matching broken edges on photos.** We saw no signal, but the test was too small to rule one out. | [S1](HYPOTHESES.md#s1) |
 | Not shown | **A network trained to know the scribe**, and the material of the break. Neither helped, but the copies they were tested on had not been checked by eye. | [H4](HYPOTHESES.md#h4), [C2](HYPOTHESES.md#c2) |
 
-Of the 49 tests, 11 hold, 12 fail, 20 are not proven and 6 are closed. All of them, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or with [a page and drawings for each](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
+Of the 50 tests, 12 hold, 12 fail, 20 are not proven and 6 are closed. All of them, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or with [a page and drawings for each](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
 
 ## Check any of them yourself
 
@@ -114,7 +115,7 @@ python verify.py H1          # recount the numbers of H1 and apply its rule, sec
 python verify.py --stale     # what is due for another look, and why
 ```
 
-Twelve entries run from the open data ([T3](HYPOTHESES.md#t3) to [T7](HYPOTHESES.md#t7), [T13](HYPOTHESES.md#t13), [K1](HYPOTHESES.md#k1) to [K3](HYPOTHESES.md#k3), [K6](HYPOTHESES.md#k6), [G1](HYPOTHESES.md#g1), [I1](HYPOTHESES.md#i1)), 29 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
+Twelve entries run from the open data ([T3](HYPOTHESES.md#t3) to [T7](HYPOTHESES.md#t7), [T13](HYPOTHESES.md#t13), [K1](HYPOTHESES.md#k1) to [K3](HYPOTHESES.md#k3), [K6](HYPOTHESES.md#k6), [G1](HYPOTHESES.md#g1), [I1](HYPOTHESES.md#i1)), 30 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
 
 ## Open questions
 

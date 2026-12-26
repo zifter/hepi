@@ -1,0 +1,982 @@
+scan,strangers,group,thickness,with_edges,with_volume
+exact,same format,t001,0.7444,0.7333,0.6972
+exact,same format,t002,0.3689,0.4800,0.4389
+exact,same format,t003,1.0000,1.0000,1.0000
+exact,same format,t005,0.7286,0.7286,0.7286
+exact,same format,t006,0.7200,0.8000,0.6800
+exact,same format,t008,0.6818,0.7364,0.7273
+exact,same format,t009,0.9667,0.9333,0.9333
+exact,same format,t010,0.7200,0.8050,0.7850
+exact,same format,t011,0.8750,0.8750,0.8542
+exact,same format,t012,0.8200,0.7900,0.7800
+exact,same format,t013,0.7889,0.7667,0.8111
+exact,same format,t014,0.9000,0.9000,0.9000
+exact,same format,t015,0.7143,0.7000,0.6714
+exact,same format,t016,0.6778,0.6667,0.6778
+exact,same format,t017,0.4667,0.4667,0.4667
+exact,same format,t018,0.7375,0.7375,0.7375
+exact,same format,t019,0.7000,0.7500,0.7500
+exact,same format,t020,0.4100,0.4100,0.4100
+exact,same format,t021,0.6500,0.7000,0.7000
+exact,same format,t022,0.7667,0.7500,0.7667
+exact,same format,t023,0.8889,0.8778,0.9000
+exact,same format,t024,0.9500,0.9500,0.9500
+exact,same format,t025,0.7857,0.8143,0.8000
+exact,same format,t026,0.8000,0.8500,0.8500
+exact,same format,t027,0.4556,0.4656,0.4344
+exact,same format,t028,0.6571,0.6000,0.6286
+exact,same format,t029,0.3690,0.4074,0.3523
+exact,same format,t030,0.5556,0.5556,0.5778
+exact,same format,t031,0.5733,0.6200,0.7067
+exact,same format,t032,0.7429,0.7857,0.7429
+exact,same format,t033,0.6889,0.7000,0.6333
+exact,same format,t035,0.6036,0.6299,0.6530
+exact,same format,t036,0.6143,0.6286,0.6429
+exact,same format,t037,0.5862,0.5844,0.5511
+exact,same format,t038,0.7800,0.7800,0.7400
+exact,same format,t039,0.6000,0.5889,0.5778
+exact,same format,t040,1.0000,1.0000,1.0000
+exact,same format,t041,0.7000,0.7000,0.6750
+exact,same format,t042,0.6714,0.6714,0.6857
+exact,same format,t043,0.5708,0.5833,0.7167
+exact,same format,t044,0.2889,0.3716,0.2889
+exact,same format,t045,0.3000,0.3000,0.4000
+exact,same format,t046,0.4500,0.4250,0.4500
+exact,same format,t047,0.6429,0.6714,0.6429
+exact,same format,t048,0.7500,0.7250,0.7375
+exact,same format,t049,0.7333,0.7667,0.8667
+exact,same format,t050,0.7500,0.7500,0.8000
+exact,same format,t052,0.7800,0.7600,0.7200
+exact,same format,t053,0.5000,0.4000,0.5000
+exact,same format,t054,0.6875,0.6875,0.7000
+exact,same format,t055,0.5889,0.6111,0.6222
+exact,same format,t056,0.3750,0.3750,0.4000
+exact,same format,t057,0.5714,0.5714,0.6000
+exact,same format,t058,0.3045,0.2955,0.3136
+exact,same format,t059,0.2974,0.3126,0.2974
+exact,same format,t060,0.4000,0.3889,0.2556
+exact,same format,t061,0.7125,0.7525,0.7525
+exact,same format,t062,0.8724,0.8192,0.8396
+exact,same format,t063,0.7262,0.7333,0.7262
+exact,same format,t065,0.6810,0.7048,0.6798
+exact,same format,t066,0.7500,0.7500,0.7500
+exact,same format,t067,0.7750,0.7750,0.7750
+exact,same format,t068,0.7250,0.7125,0.7250
+exact,same format,t069,0.8167,0.8500,0.8333
+exact,same format,t070,0.5750,0.5750,0.6000
+exact,same format,t071,1.0000,0.9500,0.8500
+exact,same format,t072,0.9000,0.9000,0.9333
+exact,same format,t073,0.6917,0.7250,0.7917
+exact,same format,t074,0.4875,0.5500,0.5250
+exact,same format,t075,0.7200,0.7400,0.7400
+exact,same format,t077,0.6500,0.7250,0.7250
+exact,same format,t078,0.6875,0.6125,0.6125
+exact,same format,t079,0.7167,0.6833,0.7333
+exact,same format,t080,0.9667,0.9500,0.9333
+exact,same format,t081,0.8000,0.7833,0.8667
+exact,same format,t082,0.7111,0.7556,0.7667
+exact,same format,t084,0.5233,0.5700,0.5267
+exact,same format,t085,0.6286,0.5857,0.5857
+exact,same format,t086,0.8125,0.7833,0.8333
+exact,same format,t087,0.7043,0.6368,0.7225
+exact,same format,t088,0.2500,0.4000,0.4222
+exact,same format,t090,0.8300,0.8500,0.8300
+exact,same format,t091,0.8657,0.8657,0.8657
+exact,same format,t092,0.6250,0.6417,0.6667
+exact,same format,t093,0.8339,0.8214,0.8589
+exact,same format,t094,0.6306,0.5944,0.6056
+exact,same format,t095,0.4979,0.5000,0.5250
+exact,same format,t096,0.6389,0.6472,0.6472
+exact,same format,t097,0.6071,0.6091,0.6172
+exact,same format,t098,0.5437,0.5938,0.6438
+exact,same format,t099,0.2000,0.2000,0.2000
+exact,same format,t100,0.5375,0.6125,0.5500
+exact,same format,t101,0.7357,0.7571,0.7071
+exact,same format,t102,0.4143,0.4000,0.4286
+exact,same format,t103,0.7083,0.7083,0.7417
+exact,same format,t104,0.9250,0.9250,0.9250
+exact,same format,t105,0.8800,0.9000,0.8800
+exact,same format,t107,0.7833,0.7500,0.7167
+exact,same format,t108,0.7333,0.7333,0.7667
+exact,same format,t109,0.7000,0.7000,0.7000
+exact,same format,t110,0.7200,0.7200,0.7000
+exact,same format,t112,0.5400,0.5300,0.5100
+exact,same format,t113,0.5857,0.5571,0.5286
+exact,same format,t114,0.3600,0.3400,0.3400
+exact,same format,t115,0.5667,0.5889,0.5778
+exact,same format,t116,0.6833,0.6833,0.7333
+exact,same format,t117,0.4000,0.4000,0.4000
+exact,same format,t118,0.4952,0.4595,0.4774
+exact,same format,t119,0.9000,0.8333,0.8667
+exact,same format,t120,0.4778,0.5111,0.5111
+exact,same format,t121,0.7250,0.7375,0.7625
+exact,same format,t123,0.2250,0.2750,0.2500
+exact,same format,t124,0.6571,0.6429,0.6000
+exact,same format,t125,0.7000,0.7000,0.6571
+exact,same format,t126,0.9500,1.0000,0.9500
+exact,same format,t127,0.4778,0.4778,0.5000
+exact,same format,t128,0.5043,0.5043,0.5129
+exact,same format,t129,0.8500,0.8000,0.8000
+exact,same format,t130,0.7500,0.7000,0.7167
+exact,same format,t131,0.8750,0.8750,0.8750
+exact,same format,t132,0.7667,0.7778,0.7778
+exact,same format,t133,0.2333,0.2333,0.2333
+exact,same format,t134,0.4607,0.4429,0.4750
+exact,same format,t135,0.4188,0.4625,0.4375
+exact,same format,t137,1.0000,1.0000,1.0000
+exact,same format,t138,0.7357,0.8214,0.6786
+exact,same format,t140,0.7743,0.7743,0.7743
+exact,same format,t141,0.5600,0.6800,0.6800
+exact,same format,t142,0.6875,0.7500,0.7500
+exact,same format,t143,0.4667,0.5000,0.5556
+exact,same format,t144,0.4667,0.4667,0.5000
+exact,same format,t145,0.7254,0.7397,0.8143
+exact,same format,t146,0.6000,0.5857,0.6429
+exact,same format,t147,0.7786,0.6714,0.7143
+exact,same format,t150,0.5800,0.5600,0.5800
+exact,same format,t151,0.8750,0.8750,0.8750
+exact,same format,t152,0.4000,0.4111,0.4111
+exact,same format,t153,0.4700,0.4400,0.4800
+exact,same format,t154,0.5000,0.4625,0.5250
+exact,same format,t155,0.6500,0.6750,0.7000
+exact,same format,t156,0.6500,0.6333,0.6167
+exact,same format,t157,0.9000,1.0000,0.9333
+exact,same format,t158,0.3545,0.3364,0.3636
+exact,same format,t160,0.7200,0.7300,0.7000
+exact,same format,t161,0.5583,0.5698,0.5292
+exact,same format,t162,0.5778,0.5444,0.5333
+exact,same format,t163,0.4619,0.4119,0.4119
+exact,same format,t164,0.5500,0.5600,0.6200
+exact,same format,t165,0.7381,0.7143,0.6667
+exact,same format,t166,0.4500,0.4500,0.4500
+exact,same format,t167,0.6750,0.6750,0.7375
+exact,same format,t168,0.5481,0.5593,0.5275
+exact,same format,t169,0.6833,0.5500,0.5167
+exact,same format,t170,0.7500,0.7500,0.7500
+exact,same format,t171,0.6833,0.6833,0.7167
+exact,same format,t172,0.4000,0.4542,0.4125
+exact,same format,t173,0.7333,0.7152,0.7303
+exact,same format,t174,0.3187,0.3187,0.3187
+exact,same format,t175,0.5571,0.6000,0.6286
+exact,same format,t176,1.0000,1.0000,1.0000
+exact,any,t001,0.9000,0.8667,0.8083
+exact,any,t002,0.7000,0.7500,0.8333
+exact,any,t003,0.9889,0.9556,0.9778
+exact,any,t004,0.5833,0.6833,0.6417
+exact,any,t005,0.6286,0.6286,0.6571
+exact,any,t006,0.8400,0.8400,0.8000
+exact,any,t007,0.9250,0.9000,0.9250
+exact,any,t008,0.7273,0.7182,0.7455
+exact,any,t009,0.9000,0.9667,0.9333
+exact,any,t010,0.7818,0.7727,0.7909
+exact,any,t011,0.9000,0.9000,0.8833
+exact,any,t012,0.7300,0.7100,0.7800
+exact,any,t013,0.7889,0.8000,0.7889
+exact,any,t014,1.0000,1.0000,1.0000
+exact,any,t015,0.8000,0.7286,0.7143
+exact,any,t016,0.7222,0.8444,0.8333
+exact,any,t017,0.6667,0.7333,0.7000
+exact,any,t018,0.9000,0.8375,0.8750
+exact,any,t019,0.8500,0.9500,0.9000
+exact,any,t020,0.4600,0.4400,0.2400
+exact,any,t021,0.5500,0.7500,0.8000
+exact,any,t022,0.9000,0.9000,0.9000
+exact,any,t023,0.9333,0.9000,0.8778
+exact,any,t024,1.0000,1.0000,1.0000
+exact,any,t025,0.7429,0.7286,0.7857
+exact,any,t026,0.8500,0.8000,0.7000
+exact,any,t027,0.5200,0.5800,0.5900
+exact,any,t028,0.6857,0.6714,0.7857
+exact,any,t029,0.5083,0.5000,0.4917
+exact,any,t030,0.5556,0.5778,0.6000
+exact,any,t031,0.6250,0.7083,0.8083
+exact,any,t032,0.8857,0.8000,0.7857
+exact,any,t033,0.7333,0.7778,0.7889
+exact,any,t035,0.6500,0.6400,0.7000
+exact,any,t036,0.6286,0.6857,0.7429
+exact,any,t037,0.5667,0.5833,0.7167
+exact,any,t038,0.9000,0.9200,0.8000
+exact,any,t039,0.5333,0.5667,0.5111
+exact,any,t040,1.0000,1.0000,1.0000
+exact,any,t041,0.7750,0.8250,0.9000
+exact,any,t042,0.7000,0.7714,0.8571
+exact,any,t043,0.5500,0.6000,0.7125
+exact,any,t044,0.5111,0.6222,0.6556
+exact,any,t045,0.6000,0.6000,0.5500
+exact,any,t046,0.5500,0.6000,0.5750
+exact,any,t047,0.4857,0.5000,0.5571
+exact,any,t048,0.8000,0.8375,0.7625
+exact,any,t049,0.7833,0.8500,0.9333
+exact,any,t050,0.6000,0.6250,0.8000
+exact,any,t051,0.7833,0.7833,0.7611
+exact,any,t052,0.8400,0.7000,0.7400
+exact,any,t053,0.5500,0.7000,0.7500
+exact,any,t054,0.7750,0.7375,0.7875
+exact,any,t055,0.5222,0.5111,0.4667
+exact,any,t056,0.5000,0.5750,0.5750
+exact,any,t057,0.5857,0.7143,0.7143
+exact,any,t058,0.5636,0.4636,0.4909
+exact,any,t059,0.4636,0.5364,0.6182
+exact,any,t060,0.5222,0.6000,0.6667
+exact,any,t061,0.9000,0.8800,0.9000
+exact,any,t062,0.8364,0.8545,0.9091
+exact,any,t063,0.8167,0.8750,0.9083
+exact,any,t064,0.6506,0.6961,0.6961
+exact,any,t065,0.8500,0.8667,0.8750
+exact,any,t066,0.7250,0.7583,0.8333
+exact,any,t067,0.5583,0.5667,0.6000
+exact,any,t068,0.7667,0.8333,0.8083
+exact,any,t069,0.9000,0.8333,0.8833
+exact,any,t070,0.3500,0.4500,0.5000
+exact,any,t071,0.9500,0.9000,0.8000
+exact,any,t072,0.9333,1.0000,1.0000
+exact,any,t073,0.5333,0.6667,0.6000
+exact,any,t074,0.6375,0.7375,0.7375
+exact,any,t075,0.6200,0.6200,0.6600
+exact,any,t077,0.6500,0.7000,0.8250
+exact,any,t078,0.7750,0.7250,0.6750
+exact,any,t079,0.6735,0.7163,0.7306
+exact,any,t080,0.9167,0.9417,0.9083
+exact,any,t081,0.8333,0.9333,0.9500
+exact,any,t082,0.6778,0.7667,0.6667
+exact,any,t084,0.7000,0.7500,0.8000
+exact,any,t085,0.8429,0.8429,0.8286
+exact,any,t086,0.6500,0.7250,0.7583
+exact,any,t087,0.7182,0.7636,0.7818
+exact,any,t088,0.6667,0.6917,0.7250
+exact,any,t090,0.9400,0.9000,0.9400
+exact,any,t091,0.8200,0.8100,0.8000
+exact,any,t092,0.6833,0.7250,0.7417
+exact,any,t093,0.8455,0.9000,0.9273
+exact,any,t094,0.6364,0.7273,0.7364
+exact,any,t095,0.6250,0.6083,0.7500
+exact,any,t096,0.7750,0.8583,0.8333
+exact,any,t097,0.6167,0.6583,0.6500
+exact,any,t098,0.6300,0.5400,0.7000
+exact,any,t099,0.2000,0.1000,0.5000
+exact,any,t100,0.6333,0.6222,0.7111
+exact,any,t101,0.7143,0.7571,0.6143
+exact,any,t102,0.7500,0.8000,0.8200
+exact,any,t103,0.5833,0.6083,0.7250
+exact,any,t104,0.8000,0.8250,0.8250
+exact,any,t105,0.9800,1.0000,1.0000
+exact,any,t107,0.7167,0.7333,0.6833
+exact,any,t108,0.6333,0.7333,0.8000
+exact,any,t109,0.5000,0.5000,0.6500
+exact,any,t110,0.7400,0.7600,0.7400
+exact,any,t112,0.7200,0.7800,0.7400
+exact,any,t113,0.6714,0.6429,0.4857
+exact,any,t114,0.5200,0.5600,0.6400
+exact,any,t115,0.7833,0.7667,0.8333
+exact,any,t116,0.7333,0.8333,0.8333
+exact,any,t117,0.5000,0.5500,0.5900
+exact,any,t118,0.6800,0.6500,0.6700
+exact,any,t119,0.8500,0.9000,0.9667
+exact,any,t120,0.4571,0.5286,0.5143
+exact,any,t121,0.7750,0.7625,0.8375
+exact,any,t123,0.1750,0.2000,0.1250
+exact,any,t124,0.7857,0.7143,0.8429
+exact,any,t125,0.5286,0.5143,0.5143
+exact,any,t126,1.0000,1.0000,1.0000
+exact,any,t127,0.5111,0.4667,0.3556
+exact,any,t128,0.6000,0.6600,0.8300
+exact,any,t129,0.8000,0.9000,0.9500
+exact,any,t130,0.8333,0.6167,0.7167
+exact,any,t131,0.9250,0.8500,0.8250
+exact,any,t132,0.7778,0.8333,0.8984
+exact,any,t133,0.2000,0.2333,0.3333
+exact,any,t134,0.4714,0.5000,0.4429
+exact,any,t135,0.5500,0.5125,0.5625
+exact,any,t137,0.9400,0.9400,0.9000
+exact,any,t138,0.8167,0.8167,0.7667
+exact,any,t139,0.6354,0.6688,0.6750
+exact,any,t140,0.7000,0.6818,0.7000
+exact,any,t141,0.7389,0.7778,0.7278
+exact,any,t142,0.7500,0.6833,0.6667
+exact,any,t143,0.5333,0.6111,0.6222
+exact,any,t144,0.5000,0.5667,0.7333
+exact,any,t145,0.6286,0.7000,0.7857
+exact,any,t146,0.7429,0.7286,0.7714
+exact,any,t147,0.7625,0.7625,0.8500
+exact,any,t149,0.9429,0.9000,0.8857
+exact,any,t150,0.7738,0.7571,0.6881
+exact,any,t151,0.9300,0.9300,0.8300
+exact,any,t152,0.6556,0.7222,0.7556
+exact,any,t153,0.4000,0.3600,0.4300
+exact,any,t154,0.4375,0.5125,0.6875
+exact,any,t155,0.7500,0.7250,0.7500
+exact,any,t156,0.6333,0.6667,0.6500
+exact,any,t157,0.8667,0.9000,0.9333
+exact,any,t158,0.4727,0.5273,0.6273
+exact,any,t160,0.8100,0.7900,0.7500
+exact,any,t161,0.4500,0.4500,0.5250
+exact,any,t162,0.5818,0.5455,0.5909
+exact,any,t163,0.5583,0.5583,0.6500
+exact,any,t164,0.6000,0.5500,0.7200
+exact,any,t165,0.7200,0.7400,0.8300
+exact,any,t166,0.4500,0.5000,0.5500
+exact,any,t167,0.7500,0.7375,0.8750
+exact,any,t168,0.7111,0.7000,0.7333
+exact,any,t169,0.6857,0.5429,0.4857
+exact,any,t170,0.7125,0.7000,0.7500
+exact,any,t171,0.6500,0.7000,0.8333
+exact,any,t172,0.5875,0.6500,0.6625
+exact,any,t173,0.7000,0.7091,0.8455
+exact,any,t174,0.6083,0.5417,0.5667
+exact,any,t175,0.7143,0.7143,0.7286
+exact,any,t176,0.8714,0.9286,0.9571
+soft,same format,t001,0.7083,0.6833,0.6833
+soft,same format,t002,0.3667,0.3485,0.3889
+soft,same format,t003,1.0000,0.9167,1.0000
+soft,same format,t005,0.7000,0.6714,0.6571
+soft,same format,t006,0.3400,0.3400,0.3800
+soft,same format,t008,0.5182,0.6000,0.5909
+soft,same format,t009,0.7667,0.6667,0.7000
+soft,same format,t010,0.5437,0.7875,0.6375
+soft,same format,t011,0.5750,0.5750,0.6083
+soft,same format,t012,0.6100,0.6100,0.5800
+soft,same format,t013,0.6111,0.6000,0.5778
+soft,same format,t014,0.9250,0.9000,0.9250
+soft,same format,t015,0.6429,0.6286,0.6000
+soft,same format,t016,0.4778,0.4556,0.4333
+soft,same format,t017,0.7333,0.7333,0.7333
+soft,same format,t018,0.7375,0.7000,0.7500
+soft,same format,t019,0.8000,0.8000,0.8500
+soft,same format,t020,0.3700,0.4300,0.3700
+soft,same format,t021,0.9000,0.9000,0.8500
+soft,same format,t022,0.7500,0.7333,0.7333
+soft,same format,t023,0.6111,0.6000,0.6444
+soft,same format,t024,0.9000,0.9000,0.9000
+soft,same format,t025,0.6571,0.6857,0.6429
+soft,same format,t026,0.6750,0.7500,0.7000
+soft,same format,t027,0.5400,0.5300,0.5400
+soft,same format,t028,0.5857,0.5714,0.5714
+soft,same format,t029,0.4583,0.5104,0.4604
+soft,same format,t030,0.6000,0.6333,0.6333
+soft,same format,t031,0.6727,0.6364,0.6636
+soft,same format,t032,0.8429,0.8714,0.8429
+soft,same format,t033,0.5222,0.4889,0.5222
+soft,same format,t035,0.4444,0.3016,0.3730
+soft,same format,t036,0.3857,0.4000,0.3857
+soft,same format,t037,0.4917,0.5250,0.5250
+soft,same format,t038,0.4000,0.3800,0.3600
+soft,same format,t039,0.3667,0.3667,0.3778
+soft,same format,t040,0.6500,0.6500,0.6500
+soft,same format,t041,0.4750,0.4500,0.5500
+soft,same format,t042,0.5000,0.4857,0.5000
+soft,same format,t043,0.4875,0.4625,0.4875
+soft,same format,t044,0.1236,0.1625,0.1236
+soft,same format,t045,0.7000,0.6500,0.7000
+soft,same format,t046,0.7000,0.7250,0.7250
+soft,same format,t047,0.5857,0.6000,0.6000
+soft,same format,t048,0.8250,0.7750,0.7875
+soft,same format,t049,0.6000,0.5833,0.5667
+soft,same format,t050,0.4500,0.4500,0.5250
+soft,same format,t052,0.8800,0.8800,0.8800
+soft,same format,t053,0.5500,0.5500,0.5500
+soft,same format,t054,0.4906,0.4875,0.5563
+soft,same format,t055,0.7889,0.7889,0.7667
+soft,same format,t056,0.3250,0.3000,0.3250
+soft,same format,t057,0.6143,0.6286,0.6429
+soft,same format,t058,0.2727,0.2909,0.3091
+soft,same format,t059,0.4497,0.3620,0.4497
+soft,same format,t060,0.5222,0.3222,0.4556
+soft,same format,t061,0.6400,0.7100,0.7150
+soft,same format,t062,0.8247,0.7463,0.8095
+soft,same format,t063,0.7667,0.7000,0.7333
+soft,same format,t065,0.6667,0.6417,0.6000
+soft,same format,t066,0.5833,0.5833,0.5833
+soft,same format,t067,0.9600,0.8200,0.8800
+soft,same format,t068,0.6989,0.7056,0.7156
+soft,same format,t069,0.6000,0.6500,0.6667
+soft,same format,t070,0.7000,0.6750,0.6250
+soft,same format,t071,0.5500,0.5500,0.5000
+soft,same format,t072,0.6000,0.6333,0.6333
+soft,same format,t073,0.6630,0.7000,0.6630
+soft,same format,t074,0.4500,0.4167,0.5000
+soft,same format,t075,0.6000,0.6300,0.6000
+soft,same format,t077,0.5000,0.5000,0.4750
+soft,same format,t078,0.7750,0.7125,0.8000
+soft,same format,t079,0.7286,0.7000,0.6857
+soft,same format,t080,0.6833,0.6833,0.6833
+soft,same format,t081,0.9333,0.9167,0.9333
+soft,same format,t082,0.5889,0.5556,0.5889
+soft,same format,t084,0.4700,0.4750,0.5750
+soft,same format,t085,0.6286,0.6429,0.6000
+soft,same format,t086,0.7125,0.7333,0.7083
+soft,same format,t087,0.8775,0.8606,0.8082
+soft,same format,t088,0.7444,0.9500,0.8944
+soft,same format,t090,0.3400,0.3200,0.3200
+soft,same format,t091,0.7319,0.7142,0.7253
+soft,same format,t092,0.4583,0.4333,0.4417
+soft,same format,t093,0.8330,0.8527,0.8295
+soft,same format,t094,0.4806,0.4583,0.4583
+soft,same format,t095,0.7125,0.7479,0.7292
+soft,same format,t096,0.6472,0.6139,0.6639
+soft,same format,t097,0.5593,0.5494,0.5938
+soft,same format,t098,0.4125,0.4375,0.3167
+soft,same format,t099,0.2000,0.2000,0.2000
+soft,same format,t100,0.7429,0.7286,0.7714
+soft,same format,t101,0.6286,0.6571,0.6643
+soft,same format,t102,0.5625,0.5500,0.5750
+soft,same format,t103,0.8250,0.8250,0.8083
+soft,same format,t104,0.7000,0.7000,0.7000
+soft,same format,t105,0.7111,0.7111,0.6911
+soft,same format,t107,0.6667,0.6500,0.6667
+soft,same format,t108,0.8667,0.9000,0.9000
+soft,same format,t109,0.4000,0.4500,0.4500
+soft,same format,t110,0.7800,0.7600,0.7800
+soft,same format,t112,0.5867,0.5167,0.5667
+soft,same format,t113,0.4786,0.5250,0.4643
+soft,same format,t114,0.3000,0.2800,0.2800
+soft,same format,t115,0.6333,0.6111,0.6333
+soft,same format,t116,0.6000,0.6500,0.6333
+soft,same format,t117,0.6343,0.5602,0.6343
+soft,same format,t118,0.6510,0.6198,0.6354
+soft,same format,t119,0.7500,0.7500,0.7333
+soft,same format,t120,0.3083,0.3083,0.3083
+soft,same format,t121,0.6625,0.6375,0.6500
+soft,same format,t123,0.1000,0.1000,0.0750
+soft,same format,t124,0.5857,0.6000,0.5714
+soft,same format,t125,0.6714,0.6857,0.6857
+soft,same format,t126,0.9000,0.9500,0.8500
+soft,same format,t127,0.3111,0.2889,0.3000
+soft,same format,t128,0.4629,0.4629,0.4329
+soft,same format,t129,0.6500,0.7000,0.5500
+soft,same format,t130,0.6667,0.6667,0.6333
+soft,same format,t131,0.6000,0.5000,0.5750
+soft,same format,t132,0.5111,0.4889,0.5111
+soft,same format,t133,0.4667,0.4667,0.5000
+soft,same format,t134,0.5107,0.4643,0.4929
+soft,same format,t135,0.4286,0.4571,0.4286
+soft,same format,t137,0.8600,0.8600,0.8400
+soft,same format,t138,0.3798,0.5298,0.5060
+soft,same format,t140,0.7048,0.6492,0.7048
+soft,same format,t141,0.6400,0.6800,0.6400
+soft,same format,t142,0.5278,0.3194,0.3611
+soft,same format,t143,0.6625,0.6750,0.6250
+soft,same format,t144,0.4667,0.4000,0.4000
+soft,same format,t145,0.5429,0.5429,0.5429
+soft,same format,t146,0.5857,0.6143,0.6000
+soft,same format,t147,0.7357,0.6286,0.6643
+soft,same format,t149,0.5714,0.5714,0.5714
+soft,same format,t150,0.8250,0.8042,0.8250
+soft,same format,t151,0.9286,0.7857,0.8571
+soft,same format,t152,0.5333,0.5667,0.5000
+soft,same format,t153,0.5600,0.6300,0.5500
+soft,same format,t154,0.4250,0.4250,0.5000
+soft,same format,t155,0.8250,0.8250,0.8250
+soft,same format,t156,0.5167,0.5000,0.4833
+soft,same format,t157,0.8333,0.8333,0.8333
+soft,same format,t158,0.5500,0.5200,0.5500
+soft,same format,t160,0.4100,0.4100,0.4200
+soft,same format,t161,0.2317,0.3702,0.3905
+soft,same format,t162,0.6000,0.5667,0.5778
+soft,same format,t163,0.3912,0.3054,0.3769
+soft,same format,t164,0.6700,0.7400,0.7500
+soft,same format,t165,0.8148,0.8333,0.7926
+soft,same format,t166,0.2500,0.2500,0.2500
+soft,same format,t167,0.6500,0.6375,0.6875
+soft,same format,t168,0.8071,0.7095,0.7905
+soft,same format,t169,0.5000,0.5000,0.5000
+soft,same format,t170,0.5750,0.6250,0.6000
+soft,same format,t171,0.6667,0.6333,0.6333
+soft,same format,t172,0.6708,0.7458,0.6958
+soft,same format,t173,0.6364,0.5379,0.5833
+soft,same format,t174,0.2917,0.2083,0.2917
+soft,same format,t175,0.7857,0.7286,0.7714
+soft,same format,t176,0.7917,0.7917,0.7500
+soft,any,t001,0.8583,0.8000,0.7750
+soft,any,t002,0.6583,0.7000,0.7500
+soft,any,t003,0.9407,0.8444,0.7889
+soft,any,t004,0.6917,0.7833,0.7333
+soft,any,t005,0.7571,0.7857,0.7857
+soft,any,t006,0.7200,0.6600,0.7400
+soft,any,t007,0.8750,0.9500,1.0000
+soft,any,t008,0.5909,0.6273,0.7182
+soft,any,t009,0.6667,0.6667,0.7333
+soft,any,t010,0.7636,0.8182,0.8364
+soft,any,t011,0.7167,0.7500,0.6833
+soft,any,t012,0.6200,0.6300,0.6900
+soft,any,t013,0.5667,0.5333,0.6333
+soft,any,t014,0.8750,0.9250,0.9000
+soft,any,t015,0.3143,0.3571,0.4286
+soft,any,t016,0.5556,0.6889,0.6778
+soft,any,t017,0.6333,0.6333,0.5000
+soft,any,t018,0.7750,0.8500,0.7750
+soft,any,t019,0.9000,0.9500,0.9000
+soft,any,t020,0.2800,0.2800,0.2800
+soft,any,t021,0.8500,1.0000,1.0000
+soft,any,t022,0.8000,0.8167,0.7833
+soft,any,t023,0.7444,0.8111,0.8778
+soft,any,t024,0.9000,0.9500,0.9500
+soft,any,t025,0.6429,0.7143,0.6714
+soft,any,t026,0.6000,0.5500,0.6000
+soft,any,t027,0.4400,0.5100,0.5100
+soft,any,t028,0.4857,0.4429,0.5143
+soft,any,t029,0.4667,0.4750,0.5000
+soft,any,t030,0.6000,0.5444,0.5889
+soft,any,t031,0.7500,0.7833,0.8250
+soft,any,t032,0.7429,0.7714,0.7714
+soft,any,t033,0.5778,0.5667,0.5778
+soft,any,t035,0.6000,0.6200,0.6700
+soft,any,t036,0.5429,0.5286,0.5286
+soft,any,t037,0.4500,0.4667,0.4583
+soft,any,t038,0.6600,0.6600,0.7000
+soft,any,t039,0.3222,0.3111,0.3444
+soft,any,t040,0.8000,0.9000,0.9000
+soft,any,t041,0.6250,0.7000,0.8000
+soft,any,t042,0.7286,0.7286,0.7857
+soft,any,t043,0.5875,0.6000,0.6500
+soft,any,t044,0.2444,0.3444,0.4333
+soft,any,t045,0.6500,0.7500,0.9000
+soft,any,t046,0.7250,0.7500,0.7000
+soft,any,t047,0.4714,0.4857,0.5857
+soft,any,t048,0.5125,0.5375,0.6125
+soft,any,t049,0.7000,0.7833,0.9000
+soft,any,t050,0.3750,0.4500,0.4000
+soft,any,t051,0.6667,0.6333,0.5667
+soft,any,t052,0.8800,0.8600,0.8800
+soft,any,t053,0.6000,0.5000,0.5000
+soft,any,t054,0.6125,0.6375,0.6875
+soft,any,t055,0.8444,0.8333,0.7556
+soft,any,t056,0.3500,0.3750,0.4000
+soft,any,t057,0.7286,0.7286,0.7571
+soft,any,t058,0.4727,0.4636,0.4636
+soft,any,t059,0.5091,0.5636,0.6091
+soft,any,t060,0.6889,0.7333,0.7000
+soft,any,t061,0.8500,0.8600,0.8000
+soft,any,t062,0.7909,0.8000,0.8000
+soft,any,t063,0.8250,0.8417,0.8917
+soft,any,t064,0.7429,0.7286,0.6786
+soft,any,t065,0.8833,0.9333,0.9000
+soft,any,t066,0.7167,0.7333,0.7750
+soft,any,t067,0.4917,0.5000,0.5917
+soft,any,t068,0.6000,0.6417,0.6250
+soft,any,t069,0.7000,0.6167,0.6667
+soft,any,t070,0.6250,0.7750,0.6500
+soft,any,t071,0.9000,0.7500,0.8000
+soft,any,t072,0.5333,0.6333,0.7000
+soft,any,t073,0.7333,0.9000,0.8333
+soft,any,t074,0.7375,0.7750,0.7000
+soft,any,t075,0.6700,0.6700,0.6500
+soft,any,t077,0.4750,0.4500,0.8000
+soft,any,t078,0.8375,0.8000,0.7250
+soft,any,t079,0.6429,0.6571,0.5714
+soft,any,t080,0.8917,0.8667,0.9167
+soft,any,t081,0.8333,0.9000,0.9500
+soft,any,t082,0.6889,0.6556,0.6778
+soft,any,t084,0.7300,0.7500,0.7700
+soft,any,t085,0.7571,0.6857,0.6143
+soft,any,t086,0.7167,0.7917,0.8083
+soft,any,t087,0.8636,0.8091,0.8818
+soft,any,t088,0.7167,0.6417,0.8167
+soft,any,t090,0.4600,0.4600,0.5000
+soft,any,t091,0.8700,0.8400,0.8200
+soft,any,t092,0.6667,0.6750,0.6667
+soft,any,t093,0.9273,0.9091,0.9091
+soft,any,t094,0.4545,0.5364,0.6000
+soft,any,t095,0.8167,0.8667,0.8583
+soft,any,t096,0.6583,0.7167,0.6333
+soft,any,t097,0.6667,0.7000,0.7500
+soft,any,t098,0.6200,0.6200,0.6900
+soft,any,t099,0.1000,0.1000,0.2000
+soft,any,t100,0.7333,0.7222,0.7667
+soft,any,t101,0.5286,0.4857,0.5571
+soft,any,t102,0.6400,0.6800,0.7000
+soft,any,t103,0.6667,0.6667,0.7583
+soft,any,t104,0.7250,0.7750,0.8250
+soft,any,t105,0.7400,0.7600,0.7400
+soft,any,t107,0.6333,0.6333,0.6833
+soft,any,t108,0.8000,0.8333,0.9333
+soft,any,t109,0.5500,0.5000,0.6500
+soft,any,t110,0.9000,0.9200,0.9200
+soft,any,t112,0.6600,0.7400,0.7800
+soft,any,t113,0.5714,0.5429,0.4571
+soft,any,t114,0.5600,0.5400,0.6000
+soft,any,t115,0.7333,0.7167,0.7250
+soft,any,t116,0.6500,0.6500,0.6667
+soft,any,t117,0.4700,0.4300,0.5700
+soft,any,t118,0.4600,0.4400,0.5300
+soft,any,t119,0.7000,0.7667,0.8000
+soft,any,t120,0.6571,0.6571,0.6857
+soft,any,t121,0.7375,0.7125,0.8000
+soft,any,t123,0.0250,0.0250,0.0250
+soft,any,t124,0.6286,0.7000,0.7429
+soft,any,t125,0.6571,0.5857,0.6714
+soft,any,t126,0.7500,0.7500,0.8000
+soft,any,t127,0.5667,0.5222,0.5778
+soft,any,t128,0.5000,0.5100,0.5300
+soft,any,t129,0.5000,0.6000,0.8500
+soft,any,t130,0.6667,0.5667,0.6833
+soft,any,t131,0.7750,0.8500,0.9500
+soft,any,t132,0.6778,0.7000,0.6667
+soft,any,t133,0.6000,0.6000,0.7333
+soft,any,t134,0.4714,0.4857,0.4857
+soft,any,t135,0.2875,0.2750,0.3625
+soft,any,t137,0.8200,0.8000,0.9400
+soft,any,t138,0.6333,0.6583,0.6167
+soft,any,t139,0.4667,0.5500,0.6271
+soft,any,t140,0.7727,0.7364,0.7273
+soft,any,t141,0.7250,0.7667,0.7583
+soft,any,t142,0.6167,0.5917,0.7417
+soft,any,t143,0.7333,0.7889,0.7556
+soft,any,t144,0.5000,0.5000,0.5000
+soft,any,t145,0.6000,0.6000,0.6857
+soft,any,t146,0.5429,0.5143,0.6286
+soft,any,t147,0.9125,0.8500,0.8625
+soft,any,t149,0.9429,0.9571,0.8571
+soft,any,t150,0.9667,0.9167,0.9167
+soft,any,t151,0.8300,0.7600,0.7600
+soft,any,t152,0.8333,0.8556,0.9222
+soft,any,t153,0.6500,0.5800,0.6400
+soft,any,t154,0.5625,0.6500,0.7625
+soft,any,t155,0.7750,0.7500,0.8000
+soft,any,t156,0.5333,0.4167,0.4500
+soft,any,t157,0.8667,0.7667,0.8667
+soft,any,t158,0.5000,0.4727,0.6000
+soft,any,t160,0.4200,0.4200,0.4400
+soft,any,t161,0.5333,0.4833,0.5083
+soft,any,t162,0.5545,0.5455,0.6273
+soft,any,t163,0.5667,0.6167,0.7500
+soft,any,t164,0.6000,0.6500,0.5800
+soft,any,t165,0.7000,0.7300,0.7500
+soft,any,t166,0.1500,0.1000,0.2000
+soft,any,t167,0.6875,0.7125,0.7250
+soft,any,t168,0.7222,0.7333,0.7889
+soft,any,t169,0.5143,0.5286,0.6000
+soft,any,t170,0.7125,0.6750,0.7500
+soft,any,t171,0.6667,0.6667,0.7000
+soft,any,t172,0.4750,0.5250,0.5875
+soft,any,t173,0.5091,0.6455,0.8091
+soft,any,t174,0.5167,0.5417,0.5417
+soft,any,t175,0.8429,0.8143,0.7286
+soft,any,t176,0.7571,0.7571,0.7143
+hard,same format,t001,0.4611,0.5639,0.5750
+hard,same format,t002,0.4322,0.5111,0.5672
+hard,same format,t003,0.7143,0.6476,0.6762
+hard,same format,t005,0.6143,0.6000,0.6286
+hard,same format,t006,0.3600,0.3600,0.3600
+hard,same format,t007,0.6667,0.6667,0.5000
+hard,same format,t008,0.6000,0.6091,0.5909
+hard,same format,t009,0.5667,0.5333,0.4667
+hard,same format,t010,0.5550,0.6650,0.6450
+hard,same format,t011,0.7042,0.7042,0.6792
+hard,same format,t012,0.6800,0.6900,0.6900
+hard,same format,t013,0.6667,0.6556,0.6556
+hard,same format,t014,0.8250,0.8000,0.7750
+hard,same format,t015,0.5571,0.6143,0.5286
+hard,same format,t016,0.7444,0.7556,0.6889
+hard,same format,t017,0.7000,0.7000,0.6667
+hard,same format,t018,0.5000,0.4875,0.5000
+hard,same format,t019,0.3500,0.3500,0.4500
+hard,same format,t020,0.7700,0.7500,0.7100
+hard,same format,t021,0.7000,0.6500,0.6500
+hard,same format,t022,0.7167,0.6667,0.6667
+hard,same format,t023,0.6444,0.6111,0.6000
+hard,same format,t024,0.9000,0.8000,0.8500
+hard,same format,t025,0.5143,0.5000,0.4857
+hard,same format,t026,0.7250,0.7500,0.6750
+hard,same format,t027,0.6000,0.6300,0.6300
+hard,same format,t028,0.4714,0.4000,0.3857
+hard,same format,t029,0.3826,0.4875,0.5000
+hard,same format,t030,0.5444,0.6111,0.6333
+hard,same format,t031,0.7020,0.6475,0.6152
+hard,same format,t032,0.7571,0.7571,0.7714
+hard,same format,t033,0.7444,0.8000,0.7556
+hard,same format,t035,0.5692,0.5972,0.5833
+hard,same format,t036,0.5286,0.5571,0.5714
+hard,same format,t037,0.4800,0.5198,0.5282
+hard,same format,t038,0.5200,0.4800,0.4800
+hard,same format,t039,0.5111,0.4333,0.4222
+hard,same format,t040,0.4000,0.4000,0.3000
+hard,same format,t041,0.5000,0.4500,0.5250
+hard,same format,t042,0.4429,0.4714,0.4857
+hard,same format,t043,0.7458,0.7417,0.7292
+hard,same format,t044,0.5958,0.6236,0.6347
+hard,same format,t045,0.9000,0.8500,0.8500
+hard,same format,t046,0.7500,0.7250,0.6750
+hard,same format,t047,0.5429,0.5429,0.5143
+hard,same format,t048,0.5625,0.5250,0.5125
+hard,same format,t049,0.6000,0.6000,0.6000
+hard,same format,t050,0.6750,0.7000,0.6750
+hard,same format,t052,0.7200,0.7400,0.8200
+hard,same format,t053,1.0000,1.0000,0.8000
+hard,same format,t054,0.5625,0.5875,0.6125
+hard,same format,t055,0.4111,0.4222,0.3889
+hard,same format,t056,0.7250,0.7000,0.6250
+hard,same format,t057,0.5000,0.4714,0.4714
+hard,same format,t058,0.3303,0.3530,0.3576
+hard,same format,t059,0.4541,0.4070,0.4903
+hard,same format,t060,0.1556,0.1333,0.1444
+hard,same format,t061,0.5350,0.5625,0.5750
+hard,same format,t062,0.8435,0.7071,0.7002
+hard,same format,t063,0.6659,0.6881,0.6583
+hard,same format,t065,0.6750,0.6833,0.6583
+hard,same format,t066,0.7500,0.5000,0.5000
+hard,same format,t067,0.5400,0.5400,0.4800
+hard,same format,t068,0.5000,0.4778,0.4889
+hard,same format,t069,0.9000,0.9333,0.9000
+hard,same format,t070,0.8000,0.8250,0.8250
+hard,same format,t071,0.6000,0.6500,0.6000
+hard,same format,t072,0.6000,0.6667,0.6000
+hard,same format,t073,0.4333,0.5333,0.6000
+hard,same format,t074,0.3667,0.4333,0.4333
+hard,same format,t075,0.7100,0.7100,0.7300
+hard,same format,t077,0.5000,0.5250,0.5000
+hard,same format,t078,0.5500,0.4875,0.5125
+hard,same format,t079,0.8167,0.7833,0.8167
+hard,same format,t080,0.9800,0.9800,0.9800
+hard,same format,t081,0.8167,0.8500,0.8500
+hard,same format,t082,0.7667,0.7333,0.7000
+hard,same format,t084,0.5917,0.5883,0.5883
+hard,same format,t085,0.4429,0.4429,0.4429
+hard,same format,t086,0.7604,0.7500,0.7396
+hard,same format,t087,0.7883,0.7974,0.7805
+hard,same format,t088,0.5407,0.5796,0.5796
+hard,same format,t090,0.8400,0.7900,0.7900
+hard,same format,t091,0.7309,0.7988,0.7738
+hard,same format,t092,0.5731,0.5315,0.6398
+hard,same format,t093,0.5921,0.6243,0.6149
+hard,same format,t094,0.8143,0.7393,0.7714
+hard,same format,t095,0.5479,0.5375,0.4958
+hard,same format,t096,0.5000,0.5028,0.5167
+hard,same format,t097,0.4044,0.4056,0.4533
+hard,same format,t098,0.6538,0.6677,0.6427
+hard,same format,t099,0.3000,0.3000,0.3000
+hard,same format,t100,0.4833,0.4333,0.4167
+hard,same format,t101,0.5286,0.5857,0.5143
+hard,same format,t102,0.6000,0.5714,0.5857
+hard,same format,t103,0.4917,0.5083,0.5417
+hard,same format,t104,0.8250,0.8250,0.7750
+hard,same format,t105,0.9000,0.8800,0.8800
+hard,same format,t107,0.5833,0.5667,0.5000
+hard,same format,t108,0.9000,0.9000,0.9000
+hard,same format,t109,0.6000,0.7000,0.6000
+hard,same format,t110,0.3200,0.3000,0.3200
+hard,same format,t112,0.5800,0.6000,0.5300
+hard,same format,t113,0.3000,0.3143,0.3571
+hard,same format,t114,0.2800,0.2400,0.3200
+hard,same format,t115,0.3000,0.3000,0.3111
+hard,same format,t116,0.7500,0.7500,0.7500
+hard,same format,t117,0.4833,0.4333,0.4333
+hard,same format,t118,0.4369,0.4369,0.4369
+hard,same format,t119,0.6333,0.6000,0.6333
+hard,same format,t120,0.5556,0.5556,0.5056
+hard,same format,t121,0.6000,0.6125,0.6750
+hard,same format,t123,0.3000,0.3250,0.3000
+hard,same format,t124,0.5571,0.5714,0.5143
+hard,same format,t125,0.8714,0.8429,0.8000
+hard,same format,t126,0.7500,0.8000,0.8000
+hard,same format,t127,0.4556,0.4667,0.4444
+hard,same format,t128,0.4886,0.4986,0.4543
+hard,same format,t129,0.3500,0.3500,0.3000
+hard,same format,t130,0.6667,0.6500,0.5667
+hard,same format,t131,0.6250,0.6500,0.6250
+hard,same format,t132,0.7000,0.6889,0.7556
+hard,same format,t133,0.2000,0.2000,0.2000
+hard,same format,t134,0.6929,0.6429,0.6643
+hard,same format,t135,0.4781,0.5625,0.5250
+hard,same format,t137,0.7400,0.7000,0.8000
+hard,same format,t138,0.4048,0.4048,0.4048
+hard,same format,t140,0.6605,0.7363,0.7522
+hard,same format,t141,0.4400,0.3200,0.4000
+hard,same format,t142,0.4500,0.3500,0.5000
+hard,same format,t143,0.3333,0.2889,0.3000
+hard,same format,t144,0.2667,0.3000,0.2667
+hard,same format,t145,0.7000,0.6857,0.7000
+hard,same format,t146,0.5429,0.5286,0.5286
+hard,same format,t147,0.4643,0.4357,0.3643
+hard,same format,t149,1.0000,1.0000,1.0000
+hard,same format,t150,0.5694,0.6250,0.5500
+hard,same format,t151,1.0000,0.8750,0.8750
+hard,same format,t152,0.2778,0.2667,0.2667
+hard,same format,t153,0.6200,0.6300,0.6200
+hard,same format,t154,0.2250,0.2375,0.2375
+hard,same format,t155,0.3250,0.3000,0.2750
+hard,same format,t156,0.6667,0.5833,0.5667
+hard,same format,t157,0.7333,0.6667,0.6333
+hard,same format,t158,0.4727,0.4545,0.4636
+hard,same format,t160,0.5700,0.5300,0.5000
+hard,same format,t161,0.3750,0.4115,0.4083
+hard,same format,t162,0.6778,0.6306,0.6417
+hard,same format,t163,0.4762,0.5095,0.4595
+hard,same format,t164,0.6000,0.6000,0.6400
+hard,same format,t165,0.6012,0.6369,0.4881
+hard,same format,t166,0.9000,0.9000,0.8000
+hard,same format,t167,0.5750,0.5125,0.6125
+hard,same format,t168,0.6510,0.6878,0.6388
+hard,same format,t169,0.5733,0.5533,0.7000
+hard,same format,t170,0.8100,0.8500,0.8200
+hard,same format,t171,0.4976,0.5143,0.5143
+hard,same format,t172,0.2292,0.2375,0.2375
+hard,same format,t173,0.7121,0.6818,0.7576
+hard,same format,t174,0.3750,0.4375,0.5000
+hard,same format,t175,0.5000,0.5429,0.5286
+hard,same format,t176,0.9250,0.8750,0.9500
+hard,any,t001,0.7583,0.6917,0.6167
+hard,any,t002,0.7333,0.6917,0.7000
+hard,any,t003,0.9222,0.9000,0.9667
+hard,any,t004,0.5333,0.6083,0.5917
+hard,any,t005,0.6000,0.6143,0.6143
+hard,any,t006,0.4800,0.4200,0.4400
+hard,any,t007,0.7000,0.6500,0.6500
+hard,any,t008,0.6455,0.6636,0.6273
+hard,any,t009,0.5333,0.5333,0.4333
+hard,any,t010,0.7273,0.7909,0.8545
+hard,any,t011,0.6500,0.6167,0.4667
+hard,any,t012,0.6200,0.6700,0.6700
+hard,any,t013,0.5778,0.5778,0.6000
+hard,any,t014,0.8500,0.9000,0.9000
+hard,any,t015,0.6857,0.7000,0.7286
+hard,any,t016,0.6889,0.7444,0.7222
+hard,any,t017,0.7000,0.7333,0.7667
+hard,any,t018,0.6750,0.7000,0.7000
+hard,any,t019,0.4500,0.4500,0.4500
+hard,any,t020,0.6200,0.5800,0.6000
+hard,any,t021,0.6000,0.7000,0.3500
+hard,any,t022,0.8000,0.7667,0.8333
+hard,any,t023,0.6667,0.6778,0.7111
+hard,any,t024,0.7500,0.8500,0.8000
+hard,any,t025,0.6286,0.6857,0.7429
+hard,any,t026,0.7750,0.6750,0.6750
+hard,any,t027,0.6600,0.6800,0.6500
+hard,any,t028,0.5571,0.6143,0.6714
+hard,any,t029,0.5000,0.4833,0.4750
+hard,any,t030,0.6111,0.5667,0.6000
+hard,any,t031,0.7083,0.7417,0.8167
+hard,any,t032,0.7714,0.7429,0.7571
+hard,any,t033,0.6111,0.6444,0.6111
+hard,any,t035,0.6300,0.6400,0.6300
+hard,any,t036,0.5000,0.5571,0.5429
+hard,any,t037,0.3750,0.4000,0.4250
+hard,any,t038,0.5800,0.6000,0.6400
+hard,any,t039,0.4778,0.5111,0.5000
+hard,any,t040,0.5000,0.6000,0.5500
+hard,any,t041,0.4000,0.4500,0.3750
+hard,any,t042,0.3429,0.3429,0.3286
+hard,any,t043,0.6500,0.7125,0.7875
+hard,any,t044,0.6222,0.6111,0.6444
+hard,any,t045,0.9500,0.9500,0.9500
+hard,any,t046,0.7500,0.7500,0.6750
+hard,any,t047,0.5286,0.5714,0.5857
+hard,any,t048,0.4625,0.4750,0.5375
+hard,any,t049,0.4833,0.5000,0.4500
+hard,any,t050,0.5750,0.6500,0.6500
+hard,any,t051,0.5125,0.4375,0.4375
+hard,any,t052,0.8000,0.7000,0.7400
+hard,any,t053,0.9500,0.9500,1.0000
+hard,any,t054,0.7625,0.7875,0.7125
+hard,any,t055,0.5333,0.5556,0.5000
+hard,any,t056,0.7750,0.7250,0.7500
+hard,any,t057,0.4571,0.4714,0.4857
+hard,any,t058,0.5091,0.5818,0.5636
+hard,any,t059,0.5818,0.5545,0.5364
+hard,any,t060,0.3444,0.3222,0.3333
+hard,any,t061,0.7900,0.8100,0.8200
+hard,any,t062,0.6818,0.7545,0.7909
+hard,any,t063,0.7333,0.7333,0.7833
+hard,any,t064,0.5750,0.6167,0.6000
+hard,any,t065,0.7917,0.8333,0.8000
+hard,any,t066,0.6333,0.7083,0.6917
+hard,any,t067,0.5583,0.6333,0.7000
+hard,any,t068,0.6333,0.6833,0.7083
+hard,any,t069,0.8833,0.8833,0.8833
+hard,any,t070,0.7250,0.7500,0.7250
+hard,any,t071,0.5500,0.6000,0.7000
+hard,any,t072,0.6667,0.6000,0.6333
+hard,any,t073,0.6000,0.6000,0.5667
+hard,any,t074,0.5750,0.6250,0.6125
+hard,any,t075,0.6800,0.7200,0.7100
+hard,any,t077,0.5250,0.5250,0.4250
+hard,any,t078,0.6000,0.5125,0.5625
+hard,any,t079,0.7143,0.7000,0.7286
+hard,any,t080,0.8750,0.9167,0.8917
+hard,any,t081,0.7833,0.7833,0.8500
+hard,any,t082,0.7889,0.8333,0.7778
+hard,any,t084,0.7200,0.7300,0.7500
+hard,any,t085,0.6857,0.6714,0.6429
+hard,any,t086,0.5917,0.6333,0.5833
+hard,any,t087,0.9000,0.8727,0.8727
+hard,any,t088,0.6667,0.6417,0.7167
+hard,any,t090,0.9400,0.9600,0.9600
+hard,any,t091,0.7700,0.7500,0.7800
+hard,any,t092,0.5750,0.5750,0.5500
+hard,any,t093,0.8091,0.8364,0.9091
+hard,any,t094,0.6091,0.6182,0.6000
+hard,any,t095,0.6500,0.7000,0.7333
+hard,any,t096,0.6917,0.6833,0.6750
+hard,any,t097,0.5167,0.5417,0.5417
+hard,any,t098,0.7300,0.7000,0.7500
+hard,any,t099,0.0000,0.0000,0.0000
+hard,any,t100,0.6889,0.6667,0.6000
+hard,any,t101,0.7714,0.7429,0.6714
+hard,any,t102,0.6900,0.7000,0.7200
+hard,any,t103,0.4250,0.4417,0.4667
+hard,any,t104,0.6500,0.6250,0.6750
+hard,any,t105,1.0000,1.0000,0.9800
+hard,any,t107,0.5833,0.5833,0.6333
+hard,any,t108,0.8333,0.8333,0.9667
+hard,any,t109,0.3000,0.4500,0.5000
+hard,any,t110,0.4600,0.5000,0.5400
+hard,any,t112,0.6800,0.6800,0.7000
+hard,any,t113,0.2857,0.2571,0.2429
+hard,any,t114,0.4800,0.4800,0.4600
+hard,any,t115,0.6333,0.6833,0.6500
+hard,any,t116,0.6667,0.6667,0.7167
+hard,any,t117,0.4900,0.5500,0.5700
+hard,any,t118,0.4300,0.4200,0.4800
+hard,any,t119,0.6000,0.6833,0.6000
+hard,any,t120,0.6571,0.6714,0.6714
+hard,any,t121,0.5125,0.5875,0.6500
+hard,any,t123,0.2500,0.2750,0.2250
+hard,any,t124,0.4429,0.5143,0.5286
+hard,any,t125,0.8571,0.7571,0.6714
+hard,any,t126,0.7000,0.6500,0.6000
+hard,any,t127,0.4111,0.4222,0.4333
+hard,any,t128,0.5100,0.5500,0.4700
+hard,any,t129,0.4000,0.4500,0.4500
+hard,any,t130,0.8333,0.8167,0.8833
+hard,any,t131,0.8000,0.7500,0.7500
+hard,any,t132,0.7222,0.7556,0.7333
+hard,any,t133,0.3000,0.2333,0.2333
+hard,any,t134,0.7571,0.7286,0.7143
+hard,any,t135,0.5250,0.5250,0.5375
+hard,any,t137,0.8800,0.8400,0.7800
+hard,any,t138,0.6917,0.7167,0.6250
+hard,any,t139,0.8083,0.8271,0.8167
+hard,any,t140,0.5818,0.6364,0.6000
+hard,any,t141,0.8250,0.8333,0.7750
+hard,any,t142,0.7083,0.6083,0.6833
+hard,any,t143,0.4444,0.4778,0.4667
+hard,any,t144,0.4000,0.4333,0.3667
+hard,any,t145,0.7000,0.7286,0.7429
+hard,any,t146,0.4857,0.5143,0.5143
+hard,any,t147,0.6500,0.6625,0.6000
+hard,any,t149,0.8571,0.8571,0.8571
+hard,any,t150,0.8167,0.7667,0.7500
+hard,any,t151,0.9500,0.8900,0.8600
+hard,any,t152,0.5222,0.5333,0.6000
+hard,any,t153,0.5700,0.5800,0.5500
+hard,any,t154,0.2750,0.3250,0.3500
+hard,any,t155,0.6750,0.6750,0.6750
+hard,any,t156,0.5333,0.5500,0.5167
+hard,any,t157,0.7333,0.7667,0.7333
+hard,any,t158,0.5727,0.5909,0.6364
+hard,any,t160,0.5500,0.5100,0.5600
+hard,any,t161,0.4500,0.4500,0.4667
+hard,any,t162,0.5091,0.5909,0.5909
+hard,any,t163,0.4500,0.4667,0.5917
+hard,any,t164,0.4800,0.5100,0.5300
+hard,any,t165,0.6300,0.6300,0.7000
+hard,any,t166,0.8500,0.8000,0.7500
+hard,any,t167,0.6625,0.7125,0.6875
+hard,any,t168,0.5667,0.5333,0.4778
+hard,any,t169,0.6143,0.6143,0.6286
+hard,any,t170,0.7250,0.6875,0.7250
+hard,any,t171,0.5667,0.6000,0.6000
+hard,any,t172,0.3250,0.3000,0.3000
+hard,any,t173,0.5909,0.6182,0.7000
+hard,any,t174,0.6750,0.6833,0.6750
+hard,any,t175,0.5429,0.5286,0.5714
+hard,any,t176,0.8286,0.8429,0.8571

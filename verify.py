@@ -80,6 +80,14 @@ def count(spec, path):
     group = np.array(t["group"] if "group" in t else [str(i) for i in range(len(keep))])
     rng = np.random.default_rng(0)
     kind = spec["kind"]
+    if kind == "mean_drop":  # by what share the average error of `column` is smaller than that of `over`
+        x, y = col(t, spec["column"]), col(t, spec["over"])
+        keep &= np.isfinite(x) & np.isfinite(y)
+        g, at = np.unique(group[keep], return_inverse=True)
+        n = np.bincount(at) if spec.get("per") == "group" else 1  # every group counts once, however many rows it has
+        a, b = (np.bincount(at, z[keep]) / n for z in (x, y))
+        w = weights(g, rng)
+        return [float(1 - a.sum() / b.sum()), *interval(1 - (w @ a) / (w @ b))]
     if kind in ("auc", "auc_gain"):  # lower = more like a join
         K = np.array(t["kind"], object)
         a, b = (keep & np.isin(K, spec[z]) for z in ("positive", "negative"))

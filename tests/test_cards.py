@@ -265,6 +265,9 @@ class Counting(unittest.TestCase):
         self.assertEqual(self.count(t, kind="auc", column="a", positive="join", negative="copy")[0], 1)
         self.assertEqual(self.count(t, kind="auc", column="a", positive="join", negative="copy", higher=True)[0], 0)
         self.assertEqual(self.count(t, kind="mean", column="a", where={"kind": "copy"})[0], 35)
+        self.assertAlmostEqual(self.count(t, kind="mean_drop", column="a", over="b")[0], 1 - 73 / 77)  # all rows
+        self.assertAlmostEqual(self.count(t, kind="mean_drop", column="a", over="b", per="group")[0], 1 - 71.5 / 65.5)  # each group once
+        self.assertEqual(self.count(t, kind="mean_drop", column="a", over="a"), [0, 0, 0])
         lo, hi = self.count(t, kind="above", column="a", limit=100, interval="exact")[1:]
         self.assertEqual(lo, 0)
         self.assertAlmostEqual(hi, 1 - 0.025 ** (1 / 4), 6)  # nothing seen in 4 does not mean nothing there

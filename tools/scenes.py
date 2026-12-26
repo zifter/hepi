@@ -768,6 +768,30 @@ scene(
 )
 
 
+def _s8(good):
+    """A tablet in four pieces; from one of them the outline of the whole is guessed (broken line). Below, the piece from the side: it thins towards its old edges."""
+    x, y, w, h = 14, 30, 58, 58
+    out = tx(x + 60, 18, "the tablet, in pieces", "табличка в кусках", "m")
+    out += piece(x, y, w, h, ("xxx", "xxx"), r=3, b=5) + piece(x + w + 5, y, w, h, ("xxx", "xxx"), l=3, b=6, seed=2, cls="cp")
+    out += piece(x, y + h + 5, w, h, ("xxx", "xxx"), r=4, t=5, seed=3, cls="cp") + piece(x + w + 5, y + h + 5, w, h, ("xxx", "xxx"), l=4, t=6, seed=4, cls="cp")
+    out += arrow(144, 88, 176, 88)
+    X, Y, W2, H2 = (196, 30, 121, 121) if good else (178, 26, 176, 98)
+    out += tx(266, 18, "the guessed whole", "угаданное целое", "m")
+    out += piece(196, 30, w, h, ("xxx", "xxx"), r=3, b=5)
+    out += f'<rect class="hair" fill="none" stroke-dasharray="6 5" x="{X}" y="{Y}" width="{W2}" height="{H2}" rx="7"/>'
+    out += '<path class="cl" d="M14 184q4 -13 26 -15l32 -2l-4 8l5 9l-4 8l3 7l-32 -2q-22 -2 -26 -13z"/>' + tx(84, 178, "the piece from the side:", "кусок сбоку:", "m", mid=False)
+    return out + tx(84, 195, "thinner towards its old edge", "к старому краю он тоньше", "m", mid=False)
+
+
+scene(
+    "S8",
+    _s8(True),
+    _s8(False),
+    ("One piece is enough: the guessed outline (broken line) has the right size, and the piece sits in its own corner.", "Хватает одного куска: угаданный контур (пунктир) верного размера, и кусок стоит в своём углу."),
+    ("The guessed outline has the wrong size and the wrong shape, and the piece is not in its corner.", "Угаданный контур не того размера и не той формы, и кусок стоит не в своём углу."),
+)
+
+
 # ---------- copies, the rest ----------
 def _k1(good):
     out = piece(14, 58, 80, 84, ("xxxx", "xxxx", "xxxx"), r=5, s=12) + label(54, 164, "we look for its neighbour", "ищем её соседа", 110) + arrow(104, 100, 142, 100)

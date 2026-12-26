@@ -1,0 +1,1581 @@
+{
+ "id": "S8",
+ "track": "joins",
+ "stage": "museum",
+ "author": "zifter",
+ "first_done": "2026-12-26",
+ "status": "partial",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Held-out",
+  "ru": "Отложенная часть"
+ },
+ "result": {
+  "en": "on exact scans the volume cuts the size error by 13.3% [10.9; 15.7]; too little on scans spoiled like photo models",
+  "ru": "на точных сканах объём уменьшает ошибку размера на 13.3% [10.9; 15.7]; на сканах с порчей как у моделей по фото этого мало"
+ },
+ "observation": {
+  "en": "A tablet is a cushion of clay: thick in the middle, thin towards the edges. A piece with a bit of this curve may tell how large the whole was.",
+  "ru": "Табличка похожа на подушку: толстая в середине, тонкая к краям. Кусок с частью этого изгиба может подсказать, каким было целое."
+ },
+ "question": {
+  "en": "Can one piece tell how large its tablet was?",
+  "ru": "Можно ли по одному куску узнать размер целой таблички?"
+ },
+ "hypothesis": {
+  "en": "For computer-cut pieces of nearly whole tablets on exact 3D scans, thickness, size of the piece, old edges, and the run of the thickness and the curve of both faces together give a smaller error of the tablet's size and of the piece's place than thickness and size of the piece alone, by at least 10%; and the volume (run of the thickness and curve) takes at least 10% off what is left once the old edges are known.",
+  "ru": "Для вырезанных компьютером кусков почти целых табличек на точных 3D-сканах толщина, величина куска, старые края, ход толщины и изгиб обеих граней вместе дают ошибку размера таблички и места куска хотя бы на 10% меньше, чем одни толщина и величина куска; и сам объём (ход толщины и изгиб) снимает не меньше 10% ошибки, оставшейся, когда старые края уже известны."
+ },
+ "if_true": {
+  "en": "Both errors fall when the edges are added, and fall again when the volume is added.",
+  "ru": "Обе ошибки падают, когда добавлены края, и ещё раз, когда добавлен объём."
+ },
+ "if_false": {
+  "en": "The volume changes nothing once the edges are known.",
+  "ru": "Когда края известны, объём ничего не меняет."
+ },
+ "h0": {
+  "en": "The volume adds nothing to thickness, size of the piece and old edges.",
+  "ru": "К толщине, величине куска и старым краям объём ничего не добавляет."
+ },
+ "h1": {
+  "en": "The volume takes at least a tenth off both errors.",
+  "ru": "Объём снимает хотя бы десятую часть обеих ошибок."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The old edges do all the work, not the volume.",
+    "ru": "Всё делают старые края, а не объём."
+   },
+   "how": {
+    "en": "The volume is judged only by what it adds to the edges.",
+    "ru": "Объём судится только по тому, что он добавляет к краям."
+   },
+   "metric": "edges_place"
+  },
+  {
+   "what": {
+    "en": "Tablets of one archive have standard sizes, and the model remembers them.",
+    "ru": "У табличек одного архива стандартные размеры, и модель их просто запомнила."
+   },
+   "how": {
+    "en": "On the tuning tablets, tablets of similar size were kept apart from those that taught the model: 11.9%. With periods kept apart it is 9.6%, just below the limit.",
+    "ru": "На табличках настройки похожие по размеру отделены от тех, на которых модель училась: 11.9%. Если врозь держать периоды, выходит 9.6%, чуть ниже порога."
+   },
+   "metric": "apart_size"
+  },
+  {
+   "what": {
+    "en": "The gain belongs to one kind of model.",
+    "ru": "Прибавка держится на одном виде модели."
+   },
+   "how": {
+    "en": "Counted again with another model, after the result was known. The gain is smaller, and the rule would not be met.",
+    "ru": "Посчитано ещё раз с другой моделью, когда итог уже был известен. Прибавка меньше, и правило не выполнено бы."
+   },
+   "metric": "other_size"
+  },
+  {
+   "what": {
+    "en": "The computer's cut gives the size away.",
+    "ru": "Размер выдаёт сам компьютерный разрез."
+   },
+   "how": {
+    "en": "The breaks are uneven and slanting, the pieces are chosen by area and not by share, and each is turned at random. With mixed-up answers the gain of the volume is gone.",
+    "ru": "Изломы неровные и наклонные, куски выбираются по площади, а не по доле, каждый повёрнут случайно. Если перемешать ответы, прибавка объёма исчезает."
+   },
+   "metric": "mixed_size"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "445 nearly whole tablets of the Hilprecht Collection, 12 pieces cut from each. Tuning: 269 tablets, 3,228 pieces. Held out: 176 tablets, 2,112 pieces.",
+   "ru": "445 почти целых табличек собрания Хильпрехта, из каждой вырезано 12 кусков. Настройка: 269 табличек, 3 228 кусков. Отложено: 176 табличек, 2 112 кусков."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "volume_size",
+  "smallest_effect": 0.1,
+  "variants": 7,
+  "variants_planned": 7,
+  "correction": "",
+  "power": {
+   "en": "Worked out on the tuning tablets before the held-out ones were counted, for the two conditions on the volume: if it truly takes off 5%, failure comes out in 0.99 of the cases; at 10% success in 0.38; at 15% success almost always.",
+   "ru": "Посчитано по табличкам настройки до счёта на отложенных, для двух условий на объём: если он на деле снимает 5%, провал выходит в 0.99 случаев; при 10% успех в 0.38; при 15% успех почти всегда."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "all_size",
+    "bound": "ci_low",
+    "op": ">=",
+    "value": 0.1
+   },
+   {
+    "metric": "all_place",
+    "bound": "ci_low",
+    "op": ">=",
+    "value": 0.1
+   },
+   {
+    "metric": "volume_size",
+    "bound": "value",
+    "op": ">=",
+    "value": 0.1
+   },
+   {
+    "metric": "volume_size",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "volume_place",
+    "bound": "value",
+    "op": ">=",
+    "value": 0.1
+   },
+   {
+    "metric": "volume_place",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "all_size",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.1
+   },
+   {
+    "metric": "all_place",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.1
+   },
+   {
+    "metric": "volume_size",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.1
+   },
+   {
+    "metric": "volume_place",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.1
+   }
+  ],
+  "controls": []
+ },
+ "rule_written": "before",
+ "rule_note": {
+  "en": "The rule was written before the count, but in private notes: from outside this cannot be checked. A critic read its first draft before the count; the limit for the volume was then raised from 5% to 10%, and the critic read the final rule only after the count. It was put into this form after the count, without a change. The same rule was applied to scans with added errors, to ask about models made from photos; that answer is separate and does not touch the verdict.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. Критик до счёта прочитал первый черновик; после этого порог для объёма подняли с 5% до 10%, а окончательное правило критик прочитал уже после счёта. В этот вид оно приведено после счёта, без изменений. То же правило применено к сканам с добавленной ошибкой, чтобы спросить о моделях по фото; этот ответ отдельный и вердикта не касается."
+ },
+ "prereg": null,
+ "metrics": {
+  "volume_size": {
+   "label": {
+    "en": "What the volume adds, size",
+    "ru": "Прибавка объёма, размер"
+   },
+   "value": 0.133,
+   "low": 0.109,
+   "high": 0.157,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "size_volume",
+    "over": "size_edges",
+    "where": {
+     "data": "held-out",
+     "scan": "exact"
+    }
+   }
+  },
+  "volume_place": {
+   "label": {
+    "en": "What the volume adds, place",
+    "ru": "Прибавка объёма, место"
+   },
+   "value": 0.227,
+   "low": 0.201,
+   "high": 0.25,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "place_volume",
+    "over": "place_edges",
+    "where": {
+     "data": "held-out",
+     "scan": "exact"
+    }
+   }
+  },
+  "all_size": {
+   "label": {
+    "en": "All clues against thickness and size of the piece, size",
+    "ru": "Все признаки против толщины и величины куска, размер"
+   },
+   "value": 0.284,
+   "low": 0.253,
+   "high": 0.315,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "size_volume",
+    "over": "size_simple",
+    "where": {
+     "data": "held-out",
+     "scan": "exact"
+    }
+   }
+  },
+  "all_place": {
+   "label": {
+    "en": "All clues against thickness and size of the piece, place",
+    "ru": "Все признаки против толщины и величины куска, место"
+   },
+   "value": 0.839,
+   "low": 0.829,
+   "high": 0.849,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "place_volume",
+    "over": "place_simple",
+    "where": {
+     "data": "held-out",
+     "scan": "exact"
+    }
+   }
+  },
+  "edges_place": {
+   "label": {
+    "en": "What the old edges add to thickness and size, place",
+    "ru": "Что старые края добавляют к толщине и величине, место"
+   },
+   "value": 0.792,
+   "low": 0.778,
+   "high": 0.805,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "place_edges",
+    "over": "place_simple",
+    "where": {
+     "data": "held-out",
+     "scan": "exact"
+    }
+   }
+  },
+  "edges_size": {
+   "label": {
+    "en": "What the old edges add to thickness and size, size",
+    "ru": "Что старые края добавляют к толщине и величине, размер"
+   },
+   "value": 0.174,
+   "low": 0.15,
+   "high": 0.199,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "size_edges",
+    "over": "size_simple",
+    "where": {
+     "data": "held-out",
+     "scan": "exact"
+    }
+   }
+  },
+  "other_size": {
+   "label": {
+    "en": "The volume with another model, size (after the count)",
+    "ru": "Прибавка объёма с другой моделью, размер (после счёта)"
+   },
+   "value": 0.085,
+   "low": 0.066,
+   "high": 0.103,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "size_volume",
+    "over": "size_edges",
+    "where": {
+     "data": "held-out",
+     "scan": "exact, other model"
+    }
+   }
+  },
+  "other_place": {
+   "label": {
+    "en": "The volume with another model, place (after the count)",
+    "ru": "Прибавка объёма с другой моделью, место (после счёта)"
+   },
+   "value": 0.167,
+   "low": 0.148,
+   "high": 0.185,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "place_volume",
+    "over": "place_edges",
+    "where": {
+     "data": "held-out",
+     "scan": "exact, other model"
+    }
+   }
+  },
+  "soft_size": {
+   "label": {
+    "en": "The volume with mild photo errors, size",
+    "ru": "Прибавка объёма при мягкой порче, размер"
+   },
+   "value": 0.082,
+   "low": 0.062,
+   "high": 0.102,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "size_volume",
+    "over": "size_edges",
+    "where": {
+     "data": "held-out",
+     "scan": "soft"
+    }
+   }
+  },
+  "soft_place": {
+   "label": {
+    "en": "The volume with mild photo errors, place",
+    "ru": "Прибавка объёма при мягкой порче, место"
+   },
+   "value": 0.18,
+   "low": 0.159,
+   "high": 0.202,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "place_volume",
+    "over": "place_edges",
+    "where": {
+     "data": "held-out",
+     "scan": "soft"
+    }
+   }
+  },
+  "hard_size": {
+   "label": {
+    "en": "The volume with strict photo errors, size",
+    "ru": "Прибавка объёма при строгой порче, размер"
+   },
+   "value": 0.026,
+   "low": 0.01,
+   "high": 0.042,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "size_volume",
+    "over": "size_edges",
+    "where": {
+     "data": "held-out",
+     "scan": "hard"
+    }
+   }
+  },
+  "hard_place": {
+   "label": {
+    "en": "The volume with strict photo errors, place",
+    "ru": "Прибавка объёма при строгой порче, место"
+   },
+   "value": 0.102,
+   "low": 0.083,
+   "high": 0.123,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "place_volume",
+    "over": "place_edges",
+    "where": {
+     "data": "held-out",
+     "scan": "hard"
+    }
+   }
+  },
+  "err_none": {
+   "label": {
+    "en": "Error of the size, knowing nothing",
+    "ru": "Ошибка размера, если не знать ничего"
+   },
+   "value": 0.232,
+   "low": 0.206,
+   "high": 0.26,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "size_none",
+    "where": {
+     "data": "held-out",
+     "scan": "exact"
+    }
+   }
+  },
+  "err_simple": {
+   "label": {
+    "en": "Error of the size, thickness and size of the piece",
+    "ru": "Ошибка размера, толщина и величина куска"
+   },
+   "value": 0.161,
+   "low": 0.147,
+   "high": 0.175,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "size_simple",
+    "where": {
+     "data": "held-out",
+     "scan": "exact"
+    }
+   }
+  },
+  "err_edges": {
+   "label": {
+    "en": "Error of the size, with the old edges",
+    "ru": "Ошибка размера, со старыми краями"
+   },
+   "value": 0.133,
+   "low": 0.121,
+   "high": 0.145,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "size_edges",
+    "where": {
+     "data": "held-out",
+     "scan": "exact"
+    }
+   }
+  },
+  "err_volume": {
+   "label": {
+    "en": "Error of the size, with the volume",
+    "ru": "Ошибка размера, с объёмом"
+   },
+   "value": 0.115,
+   "low": 0.105,
+   "high": 0.127,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "size_volume",
+    "where": {
+     "data": "held-out",
+     "scan": "exact"
+    }
+   }
+  },
+  "place_simple": {
+   "label": {
+    "en": "Error of the place, thickness and size of the piece",
+    "ru": "Ошибка места, толщина и величина куска"
+   },
+   "value": 0.304,
+   "low": 0.299,
+   "high": 0.309,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "place_simple",
+    "where": {
+     "data": "held-out",
+     "scan": "exact"
+    }
+   }
+  },
+  "place_edges": {
+   "label": {
+    "en": "Error of the place, with the old edges",
+    "ru": "Ошибка места, со старыми краями"
+   },
+   "value": 0.063,
+   "low": 0.059,
+   "high": 0.068,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "place_edges",
+    "where": {
+     "data": "held-out",
+     "scan": "exact"
+    }
+   }
+  },
+  "place_volume": {
+   "label": {
+    "en": "Error of the place, with the volume",
+    "ru": "Ошибка места, с объёмом"
+   },
+   "value": 0.049,
+   "low": 0.046,
+   "high": 0.052,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "place_volume",
+    "where": {
+     "data": "held-out",
+     "scan": "exact"
+    }
+   }
+  },
+  "small_size": {
+   "label": {
+    "en": "Error of the size, pieces under 15% of the tablet",
+    "ru": "Ошибка размера, куски меньше 15% таблички"
+   },
+   "value": 0.229,
+   "low": 0.206,
+   "high": 0.254,
+   "compute": {
+    "file": "pieces.csv",
+    "kind": "mean",
+    "column": "size_volume",
+    "where": {
+     "small": "1"
+    },
+    "per": "group"
+   }
+  },
+  "long_size": {
+   "label": {
+    "en": "Error of the size, tablets over 100 mm",
+    "ru": "Ошибка размера, таблички длиннее 100 мм"
+   },
+   "value": 0.264,
+   "low": 0.212,
+   "high": 0.323,
+   "compute": {
+    "file": "pieces.csv",
+    "kind": "mean",
+    "column": "size_volume",
+    "where": {
+     "long": "1"
+    },
+    "per": "group"
+   }
+  },
+  "noedge_place": {
+   "label": {
+    "en": "What the volume adds, place, pieces without any old edge",
+    "ru": "Прибавка объёма, место, куски без единого старого края"
+   },
+   "value": 0.535,
+   "low": 0.47,
+   "high": 0.603,
+   "compute": {
+    "file": "pieces.csv",
+    "kind": "mean_drop",
+    "column": "place_volume",
+    "over": "place_edges",
+    "where": {
+     "old_edges": "0"
+    },
+    "per": "group"
+   }
+  },
+  "pair_gain": {
+   "label": {
+    "en": "Own far piece against strangers, gain from the volume",
+    "ru": "Свой далёкий кусок против чужих, прибавка от объёма"
+   },
+   "value": 0.003,
+   "low": -0.004,
+   "high": 0.009,
+   "compute": {
+    "file": "pairs.csv",
+    "kind": "mean_gain",
+    "column": "with_volume",
+    "over": "with_edges",
+    "where": {
+     "scan": "exact",
+     "strangers": "same format"
+    }
+   }
+  },
+  "pair_any": {
+   "label": {
+    "en": "The same against pieces of tablets of any format",
+    "ru": "То же против кусков табличек любого формата"
+   },
+   "value": 0.025,
+   "low": 0.014,
+   "high": 0.035,
+   "compute": {
+    "file": "pairs.csv",
+    "kind": "mean_gain",
+    "column": "with_volume",
+    "over": "with_edges",
+    "where": {
+     "scan": "exact",
+     "strangers": "any"
+    }
+   }
+  },
+  "pair_any_soft": {
+   "label": {
+    "en": "Pieces of tablets of any format, mild photo errors",
+    "ru": "Куски табличек любого формата, мягкая порча"
+   },
+   "value": 0.031,
+   "low": 0.021,
+   "high": 0.042,
+   "compute": {
+    "file": "pairs.csv",
+    "kind": "mean_gain",
+    "column": "with_volume",
+    "over": "with_edges",
+    "where": {
+     "scan": "soft",
+     "strangers": "any"
+    }
+   }
+  },
+  "pair_any_hard": {
+   "label": {
+    "en": "Pieces of tablets of any format, strict photo errors",
+    "ru": "Куски табличек любого формата, строгая порча"
+   },
+   "value": 0.0,
+   "low": -0.008,
+   "high": 0.008,
+   "compute": {
+    "file": "pairs.csv",
+    "kind": "mean_gain",
+    "column": "with_volume",
+    "over": "with_edges",
+    "where": {
+     "scan": "hard",
+     "strangers": "any"
+    }
+   }
+  },
+  "pair_soft": {
+   "label": {
+    "en": "The same with mild photo errors",
+    "ru": "То же при мягкой порче"
+   },
+   "value": 0.005,
+   "low": -0.002,
+   "high": 0.011,
+   "compute": {
+    "file": "pairs.csv",
+    "kind": "mean_gain",
+    "column": "with_volume",
+    "over": "with_edges",
+    "where": {
+     "scan": "soft",
+     "strangers": "same format"
+    }
+   }
+  },
+  "pair_hard": {
+   "label": {
+    "en": "The same with strict photo errors",
+    "ru": "То же при строгой порче"
+   },
+   "value": -0.006,
+   "low": -0.014,
+   "high": 0.002,
+   "compute": {
+    "file": "pairs.csv",
+    "kind": "mean_gain",
+    "column": "with_volume",
+    "over": "with_edges",
+    "where": {
+     "scan": "hard",
+     "strangers": "same format"
+    }
+   }
+  },
+  "wrong_edges_size": {
+   "label": {
+    "en": "One side in ten named wrongly: what the edges add, size",
+    "ru": "Каждая десятая сторона названа неверно: что добавляют края, размер"
+   },
+   "value": -0.092,
+   "low": -0.134,
+   "high": -0.053,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "size_edges",
+    "over": "size_simple",
+    "where": {
+     "data": "held-out",
+     "scan": "edges"
+    }
+   }
+  },
+  "wrong_all_size": {
+   "label": {
+    "en": "One side in ten named wrongly: all clues against thickness and size, size",
+    "ru": "Каждая десятая сторона названа неверно: все признаки против толщины и величины, размер"
+   },
+   "value": 0.071,
+   "low": 0.029,
+   "high": 0.112,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "size_volume",
+    "over": "size_simple",
+    "where": {
+     "data": "held-out",
+     "scan": "edges"
+    }
+   }
+  },
+  "wrong_err_edges": {
+   "label": {
+    "en": "One side in ten named wrongly: error of the size with the edges",
+    "ru": "Каждая десятая сторона названа неверно: ошибка размера с краями"
+   },
+   "value": 0.176,
+   "low": 0.162,
+   "high": 0.189,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "size_edges",
+    "where": {
+     "data": "held-out",
+     "scan": "edges"
+    }
+   }
+  },
+  "wrong_place_edges": {
+   "label": {
+    "en": "One side in ten named wrongly: error of the place with the edges",
+    "ru": "Каждая десятая сторона названа неверно: ошибка места с краями"
+   },
+   "value": 0.112,
+   "low": 0.106,
+   "high": 0.119,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "place_edges",
+    "where": {
+     "data": "held-out",
+     "scan": "edges"
+    }
+   }
+  },
+  "nolong_size": {
+   "label": {
+    "en": "The volume without tablets over 100 mm, size",
+    "ru": "Прибавка объёма без табличек длиннее 100 мм, размер"
+   },
+   "value": 0.143,
+   "low": 0.116,
+   "high": 0.168,
+   "compute": {
+    "file": "pieces.csv",
+    "kind": "mean_drop",
+    "column": "size_volume",
+    "over": "size_edges",
+    "where": {
+     "long": "0"
+    },
+    "per": "group"
+   }
+  },
+  "nolong_place": {
+   "label": {
+    "en": "The volume without tablets over 100 mm, place",
+    "ru": "Прибавка объёма без табличек длиннее 100 мм, место"
+   },
+   "value": 0.218,
+   "low": 0.192,
+   "high": 0.244,
+   "compute": {
+    "file": "pieces.csv",
+    "kind": "mean_drop",
+    "column": "place_volume",
+    "over": "place_edges",
+    "where": {
+     "long": "0"
+    },
+    "per": "group"
+   }
+  },
+  "noedge_size": {
+   "label": {
+    "en": "What the volume adds, size, pieces without any old edge",
+    "ru": "Прибавка объёма, размер, куски без единого старого края"
+   },
+   "value": 0.046,
+   "low": -0.069,
+   "high": 0.156,
+   "compute": {
+    "file": "pieces.csv",
+    "kind": "mean_drop",
+    "column": "size_volume",
+    "over": "size_edges",
+    "where": {
+     "old_edges": "0"
+    },
+    "per": "group"
+   }
+  },
+  "period_size": {
+   "label": {
+    "en": "Tuning tablets of one period kept apart, size",
+    "ru": "Настройка, таблички одного периода врозь, размер"
+   },
+   "value": 0.096,
+   "low": 0.077,
+   "high": 0.114,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "size_volume",
+    "over": "size_edges",
+    "where": {
+     "data": "tuning",
+     "scan": "exact, periods apart"
+    }
+   }
+  },
+  "period_place": {
+   "label": {
+    "en": "Tuning tablets of one period kept apart, place",
+    "ru": "Настройка, таблички одного периода врозь, место"
+   },
+   "value": 0.141,
+   "low": 0.122,
+   "high": 0.159,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "place_volume",
+    "over": "place_edges",
+    "where": {
+     "data": "tuning",
+     "scan": "exact, periods apart"
+    }
+   }
+  },
+  "mixed_size": {
+   "label": {
+    "en": "Tuning tablets with mixed-up answers, size",
+    "ru": "Настройка с перемешанными ответами, размер"
+   },
+   "value": 0.002,
+   "low": -0.005,
+   "high": 0.008,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "size_volume",
+    "over": "size_edges",
+    "where": {
+     "data": "tuning",
+     "scan": "exact, answers mixed up"
+    }
+   }
+  },
+  "mixed_place": {
+   "label": {
+    "en": "Tuning tablets with mixed-up answers, place",
+    "ru": "Настройка с перемешанными ответами, место"
+   },
+   "value": 0.001,
+   "low": -0.003,
+   "high": 0.004,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "place_volume",
+    "over": "place_edges",
+    "where": {
+     "data": "tuning",
+     "scan": "exact, answers mixed up"
+    }
+   }
+  },
+  "small_place": {
+   "label": {
+    "en": "Error of the place with the edges, pieces under 15% of the tablet",
+    "ru": "Ошибка места с краями, куски меньше 15% таблички"
+   },
+   "value": 0.115,
+   "low": 0.104,
+   "high": 0.127,
+   "compute": {
+    "file": "pieces.csv",
+    "kind": "mean",
+    "column": "place_edges",
+    "where": {
+     "small": "1"
+    },
+    "per": "group"
+   }
+  },
+  "noedge_err": {
+   "label": {
+    "en": "Error of the place with the edges set, pieces without any old edge",
+    "ru": "Ошибка места по тем же признакам, куски без единого старого края"
+   },
+   "value": 0.18,
+   "low": 0.155,
+   "high": 0.205,
+   "compute": {
+    "file": "pieces.csv",
+    "kind": "mean",
+    "column": "place_edges",
+    "where": {
+     "old_edges": "0"
+    },
+    "per": "group"
+   }
+  },
+  "tuning_size": {
+   "label": {
+    "en": "Tuning tablets: what the volume adds, size",
+    "ru": "Настройка: прибавка объёма, размер"
+   },
+   "value": 0.107,
+   "low": 0.088,
+   "high": 0.127,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "size_volume",
+    "over": "size_edges",
+    "where": {
+     "data": "tuning",
+     "scan": "exact"
+    }
+   }
+  },
+  "tuning_place": {
+   "label": {
+    "en": "Tuning tablets: what the volume adds, place",
+    "ru": "Настройка: прибавка объёма, место"
+   },
+   "value": 0.142,
+   "low": 0.122,
+   "high": 0.163,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "place_volume",
+    "over": "place_edges",
+    "where": {
+     "data": "tuning",
+     "scan": "exact"
+    }
+   }
+  },
+  "apart_size": {
+   "label": {
+    "en": "Tuning tablets of similar size kept apart, size",
+    "ru": "Настройка, близкие размеры врозь, размер"
+   },
+   "value": 0.119,
+   "low": 0.105,
+   "high": 0.133,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "size_volume",
+    "over": "size_edges",
+    "where": {
+     "data": "tuning",
+     "scan": "exact, similar sizes apart"
+    }
+   }
+  },
+  "apart_place": {
+   "label": {
+    "en": "Tuning tablets of similar size kept apart, place",
+    "ru": "Настройка, близкие размеры врозь, место"
+   },
+   "value": 0.162,
+   "low": 0.145,
+   "high": 0.179,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_drop",
+    "column": "place_volume",
+    "over": "place_edges",
+    "where": {
+     "data": "tuning",
+     "scan": "exact, similar sizes apart"
+    }
+   }
+  }
+ },
+ "conclusion": {
+  "en": "On exact scans it holds by the rule, for pieces cut by the computer. Most of the help comes from the old edges. What the volume adds is fragile: for the size it is below our limit with another model and on scans spoiled like photo models. For the place it stays at 10.2% or more.",
+  "ru": "На точных сканах по правилу подтвердилось, для кусков, вырезанных компьютером. Больше всего помогают старые края. Прибавка объёма хрупка: для размера она меньше порога с другой моделью и на сканах, испорченных как модели по фото. Для места остаётся 10.2% и больше."
+ },
+ "weak": {
+  "en": "Artificial pieces; edges marked without a mistake; small tablets; no Nineveh tablets; no real photo models.",
+  "ru": "Куски искусственные; края отмечены без ошибок; таблички мелкие; ниневийских нет; настоящие модели по фото не проверялись."
+ },
+ "learned": {
+  "en": "Old edges, with thickness and size of the piece, give its place with an average error of 0.063 of the tablet, but only if they are marked without mistakes: with one side in ten named wrongly it is 0.112.",
+  "ru": "Старые края вместе с толщиной и величиной куска дают его место со средней ошибкой 0.063 таблички, но только если отмечены без ошибок: когда неверно названа каждая десятая сторона, выходит 0.112."
+ },
+ "look": {
+  "en": "data.csv has the mean errors of each tablet, pieces.csv every held-out piece, pairs.csv the test with two pieces of one tablet. tablets.csv lists the scans as checksums. The licence of the source is to be confirmed before publication.",
+  "ru": "В data.csv средние ошибки каждой таблички, в pieces.csv каждый отложенный кусок, в pairs.csv проверка с двумя кусками одной таблички. В tablets.csv сканы перечислены контрольными суммами. Лицензию источника надо подтвердить до публикации."
+ },
+ "needs": {
+  "tier": 4,
+  "download_gb": 169,
+  "memory_gb": 4
+ },
+ "made_with": {
+  "programs": {
+   "Python": "3.13.18",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0"
+  },
+  "programs_from": "working copy",
+  "data": [
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part02",
+    "version": "2.0",
+    "md5": "fc498eab59f9a3a1eea8baf3415114dc"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part03",
+    "version": "2.0",
+    "md5": "5b464a897753677d87b7ab0463d3f021"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part04",
+    "version": "2.0",
+    "md5": "2f6451aa99046c9a79301dc733ff41f9"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part05",
+    "version": "2.0",
+    "md5": "86639c31c2a2d4c609307dac3008f6d8"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part06",
+    "version": "2.0",
+    "md5": "704b9b9395d485a5181656dbf425df5b"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part12",
+    "version": "2.0",
+    "md5": "ce9a2c7b987d932b337734e11e545779"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part13",
+    "version": "2.0",
+    "md5": "5fca3c83c27e85c53174491b8e60965e"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part14",
+    "version": "2.0",
+    "md5": "be379ab5d1d1b35b2b23523e3c57eb55"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part15",
+    "version": "2.0",
+    "md5": "4e29ebf828349427ef247b8581c360e7"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part16",
+    "version": "2.0",
+    "md5": "c851316c162a3b9e95a99be6a4aeb560"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part17",
+    "version": "2.0",
+    "md5": "4a943ba381d07eb046f9f80202acda1f"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part18",
+    "version": "2.0",
+    "md5": "f10475d7a88aa26506acca82b044f2ba"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part19",
+    "version": "2.0",
+    "md5": "78c81c352256a7fa955f1110dfbe7e6e"
+   },
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, part20",
+    "version": "2.0",
+    "md5": "9d9484a6e9f527606fab3031ca80fa7a"
+   }
+  ],
+  "seed": "in the code",
+  "hardware": null,
+  "llm": [
+   {
+    "role": "reads photos",
+    "used": "yes",
+    "model": "claude-opus-5-6",
+    "asked_as": "claude-opus-5-6",
+    "effort": "medium",
+    "program": "Claude Code",
+    "program_version": "2.1.355",
+    "prompt": "none: the agent that wrote the test looked at the pictures; its criterion is in plans/whole-from-fragment.md",
+    "prompt_sha256": "none",
+    "tools": "Read (pictures)",
+    "calls": 9,
+    "date": "2026-12-26",
+    "fallback": "no",
+    "note": {
+     "en": "It chose the nearly whole tablets from the side views of 602 scans, before any count. The critic looked at four of the nine sheets and found no clear mistake. No person has checked the choice.",
+     "ru": "Она отобрала почти целые таблички по боковым видам 602 сканов, до всякого счёта. Критик просмотрел четыре листа из девяти и явных ошибок не нашёл. Человек отбор не проверял."
+    }
+   }
+  ]
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The scans are 169 GB, so this is not part of the automatic run. With them: python src/whole_size.py surfaces FOLDER, then python src/whole_size.py count.",
+   "ru": "Сканы занимают 169 ГБ, поэтому в автоматический прогон это не входит. Если они есть: python src/whole_size.py surfaces ПАПКА, затем python src/whole_size.py count."
+  }
+ },
+ "code": [
+  "src/whole_cut.py",
+  "src/whole_size.py"
+ ],
+ "sources": [
+  {
+   "text": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, CC BY-SA 4.0 in the record; to be confirmed by the maintainer before publication",
+   "url": "https://doi.org/10.11588/data/IE8CCN"
+  }
+ ],
+ "review": [],
+ "reviewers": {
+  "critic": {
+   "by": "zifter, critic session",
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program_version": "2.1.355",
+   "date": "2026-12-26",
+   "decision": "go",
+   "saw": "98b26ac3602ceb7f9b821a159159a5073326d1983c42ab0c065d7d8bb2a31b49",
+   "note": "Before the count the critic read the first private draft only, ten objections, go after fixes. The published form was read after the count: first stop, then go. The effort is the setting of the program that started the reviewers.",
+   "findings": [
+    {
+     "what": "Before the count: with a limit of 5% the claim about the volume could hardly be refuted.",
+     "answer": "The limit was raised to 10% before the count."
+    },
+    {
+     "what": "Before the count: the errors of photo models were too mild.",
+     "answer": "Strict errors were added before the count."
+    },
+    {
+     "what": "After the count: the published plan told the history of the objections wrongly.",
+     "answer": "Corrected: the old edges as a rival were in the first draft."
+    },
+    {
+     "what": "After the count: the planned row with wrongly named edges was missing, and it is unfavourable.",
+     "answer": "Published in the card, on the page and in HYPOTHESES.md."
+    },
+    {
+     "what": "\"Needs no 3D scan\" was not tested.",
+     "answer": "Removed."
+    },
+    {
+     "what": "The error in place of 0.063 is an average over mostly large pieces.",
+     "answer": "Said so; small pieces and pieces without an edge are given apart."
+    },
+    {
+     "what": "No real photo model was tried, only simulated errors.",
+     "answer": "Every text says so now."
+    },
+    {
+     "what": "The critic had read the first draft, not the final rule, before the count.",
+     "answer": "Said in rule_note and on the page."
+    }
+   ]
+  },
+  "code": {
+   "by": "zifter, code session",
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program_version": "2.1.355",
+   "date": "2026-12-26",
+   "decision": "go",
+   "saw": "e33d814da50a5906",
+   "note": "The private code was reviewed before the held-out count: go. This English version was reviewed after it, by comparing the two.",
+   "ran": "All 5,340 pieces of all four kinds of scan compared with the private ones, a sample cut again; held-out predictions and tables recounted; surface() on three scans; mean_drop on a case worked out by hand; shuffled answers. The whole command `surfaces` was not run from end to end.",
+   "findings": [
+    {
+     "what": "Rows that were counted in private and not published were not named.",
+     "answer": "Named in the plan."
+    },
+    {
+     "what": "With mixed-up answers only the gain of the volume is gone, not that of the edges.",
+     "answer": "The text speaks of the volume only."
+    },
+    {
+     "what": "A wrongly named edge can be recognised by the model, so that row does not show robustness.",
+     "answer": "Said in HYPOTHESES.md; the gain of the volume in that row is not quoted."
+    },
+    {
+     "what": "The check of the number of function values in a scan was lost, and two lines of the usage text were wrong.",
+     "answer": "Restored and corrected."
+    },
+    {
+     "what": "Mixed-up answers use another random order than in private.",
+     "answer": "Called a repeat in the plan."
+    }
+   ]
+  },
+  "verifier": {
+   "by": "zifter, verifier session",
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program_version": "2.1.355",
+   "date": "2026-12-26",
+   "decision": "go",
+   "saw": "d08105eb79e3cef3",
+   "numbers": {
+    "volume_size": 0.1329,
+    "volume_place": 0.2268,
+    "all_size": 0.2838,
+    "all_place": 0.8388
+   },
+   "verdict": "holds",
+   "note": "Own code, saved tables only. First stop because of the texts, then go. The verifier had also recounted the private result with their own cuts.",
+   "findings": [
+    {
+     "what": "\"Old edges alone\" was wrong: that set also has the thickness and size of the piece.",
+     "answer": "Corrected everywhere."
+    },
+    {
+     "what": "The texts went beyond artificial pieces with faultless edge marks.",
+     "answer": "Corrected; the row with wrong edges stands beside it."
+    },
+    {
+     "what": "The claim and the answer did not say that the pieces were cut by a computer.",
+     "answer": "They do now."
+    },
+    {
+     "what": "\"Half of the tablets under 42 mm\" was wrong.",
+     "answer": "Removed."
+    },
+    {
+     "what": "Their own run of the other model gives 7.7%, which the rule calls fails.",
+     "answer": "Published in HYPOTHESES.md."
+    },
+    {
+     "what": "Against tablets of any format the volume does add something.",
+     "answer": "Published beside the main number."
+    },
+    {
+     "what": "With periods kept apart the gain in size is 9.6%, below the limit.",
+     "answer": "Said in the card and in HYPOTHESES.md."
+    }
+   ]
+  }
+ },
+ "picture": {
+  "type": "forest"
+ },
+ "page": {
+  "title": {
+   "en": "Can one piece tell how large its tablet was?",
+   "ru": "Можно ли по одному куску узнать размер таблички?"
+  },
+  "answer": {
+   "en": "For pieces cut by a computer from exact scans of nearly whole tablets yes, by our rule. But most of the help comes from the old edges. What the volume adds is small and fragile. On scans spoiled like models made from photos it is too little.",
+   "ru": "Для кусков, вырезанных компьютером из точных сканов почти целых табличек, да, по нашему правилу. Но больше всего помогают старые края. Прибавка объёма мала и хрупка. На сканах, испорченных как модели по фото, её не хватает."
+  },
+  "why": {
+   "en": "Pieces of one tablet often do not touch: what lay between them is lost. If one piece told how large the whole was and where the piece sat, we would know how much room is left for another.",
+   "ru": "Куски одной таблички часто не соприкасаются: то, что было между ними, пропало. Если бы один кусок говорил, каким было целое и где он стоял, мы бы знали, сколько места осталось для другого."
+  },
+  "claim": {
+   "en": "For a piece cut by a computer from an exact scan of a nearly whole tablet, the run of its thickness and the curve of its faces take at least 10% off the error in the size of the whole and in the place of the piece, even when its thickness, its size and its old edges are already known.",
+   "ru": "У куска, вырезанного компьютером из точного скана почти целой таблички, ход толщины и изгиб граней снимают хотя бы 10% ошибки в размере целой таблички и в месте куска, даже когда толщина, величина куска и старые края уже известны."
+  },
+  "goal": {
+   "kind": "shape_error",
+   "direction": "down",
+   "label": {
+    "en": "average error in the width and height of the whole tablet",
+    "ru": "средняя ошибка в ширине и высоте целой таблички"
+   },
+   "before": {
+    "value": 0.133,
+    "metric": "err_edges",
+    "say": {
+     "en": "13.3%, with thickness, size of the piece and old edges",
+     "ru": "13,3%, если известны толщина, величина куска и старые края"
+    }
+   },
+   "after": {
+    "value": 0.115,
+    "metric": "err_volume",
+    "say": {
+     "en": "11.5%, with the volume as well",
+     "ru": "11,5%, если известен и объём"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Take whole tablets",
+     "ru": "Взять целые таблички"
+    },
+    "text": {
+     "en": "3D scans of 445 nearly whole tablets. Their true size is known.",
+     "ru": "3D-сканы 445 почти целых табличек. Их настоящий размер известен."
+    },
+    "icon": "scan3d"
+   },
+   {
+    "title": {
+     "en": "Break them by computer",
+     "ru": "Разбить на компьютере"
+    },
+    "text": {
+     "en": "Twelve pieces from each, with uneven slanting breaks, turned at random. The program knows which edges are old and, roughly, how the lines run.",
+     "ru": "По 12 кусков из каждой, с неровными наклонными изломами, повёрнутых случайно. Программа знает, какие края старые и примерно как идут строки."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Guess the whole",
+     "ru": "Угадать целое"
+    },
+    "text": {
+     "en": "One program, four sets of clues: nothing; thickness and size of the piece; also the old edges; also the volume.",
+     "ru": "Одна программа, четыре набора признаков: ничего; толщина и величина куска; ещё старые края; ещё объём."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Check on other tablets",
+     "ru": "Проверить на других табличках"
+    },
+    "text": {
+     "en": "Trained and tuned on 269 tablets, then the verdict from one count on 176 others.",
+     "ru": "Обучение и настройка на 269 табличках, затем вердикт по одному счёту на 176 других."
+    },
+    "icon": "lock"
+   },
+   {
+    "title": {
+     "en": "Spoil the scans",
+     "ru": "Испортить сканы"
+    },
+    "text": {
+     "en": "The same with errors like those of 3D models made from photos, mild and strict.",
+     "ru": "То же с ошибками, как у 3D-моделей по фото: мягкими и строгими."
+    },
+    "icon": "photo"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "pieces",
+     "label": {
+      "en": "Pieces cut by computer",
+      "ru": "Куски, вырезанные на компьютере"
+     },
+     "role": "input"
+    },
+    {
+     "id": "vol",
+     "icon": "scan3d",
+     "label": {
+      "en": "Edges and volume",
+      "ru": "Края и объём"
+     },
+     "role": "action"
+    },
+    {
+     "id": "edg",
+     "icon": "measure",
+     "label": {
+      "en": "Edges, no volume",
+      "ru": "Края без объёма"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "sim",
+     "icon": "measure",
+     "label": {
+      "en": "Thickness and size only",
+      "ru": "Только толщина и величина"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "ph",
+     "icon": "photo",
+     "label": {
+      "en": "Spoiled like photo models",
+      "ru": "Порча, как у моделей по фото"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "compare",
+     "label": {
+      "en": "Error in size and place",
+      "ru": "Ошибка размера и места"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "vol"
+    ],
+    [
+     "in",
+     "edg"
+    ],
+    [
+     "in",
+     "sim"
+    ],
+    [
+     "in",
+     "ph"
+    ],
+    [
+     "vol",
+     "res"
+    ],
+    [
+     "edg",
+     "res"
+    ],
+    [
+     "sim",
+     "res"
+    ],
+    [
+     "ph",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A tablet is cut into pieces. Can the outline of the whole be guessed from one of them?",
+    "ru": "Табличка разрезана на куски. Можно ли по одному из них угадать контур целой?"
+   }
+  },
+  "yes_if": {
+   "en": "Both errors, size and place, fall by at least 10% against thickness and size of the piece, even at the cautious end of the interval. And the volume alone takes another 10% off both, with an interval above zero.",
+   "ru": "Обе ошибки, размера и места, падают хотя бы на 10% против толщины и величины куска, даже по осторожному краю интервала. И сам объём снимает с обеих ещё 10%, а интервал выше нуля."
+  },
+  "no_if": {
+   "en": "For any of these four numbers even the upper end of the interval is below 10%.",
+   "ru": "Хотя бы у одного из этих четырёх чисел даже верхний край интервала ниже 10%."
+  },
+  "rule_timing": {
+   "en": "The rule was written before the count, in private notes. A critic read its first draft; the limit for the volume was then raised from 5% to 10%, and the critic read the final rule only after the count. A code reviewer read the code before the held-out tablets were counted. Their scans had served other tests before, but never this question.",
+   "ru": "Правило записали до счёта, в личных заметках. Критик прочитал первый черновик; после этого порог для объёма подняли с 5% до 10%, а окончательное правило критик прочитал уже после счёта. Рецензент кода прочитал код до того, как посчитали отложенные таблички. Их сканы уже служили другим проверкам, но не этому вопросу."
+  },
+  "result": {
+   "en": "With thickness and size of the piece alone, the size of the whole was wrong by 16.1% on average; with the old edges by 13.3%; with the volume by 11.5%. So the volume took 13.3% off the error, and 22.7% off the error in place. The rule is met on exact scans. The edges did far more for the place: they brought its error from 0.304 of the tablet down to 0.063, and the volume to 0.049.",
+   "ru": "По одним толщине и величине куска размер целого ошибался в среднем на 16,1%, со старыми краями на 13,3%, с объёмом на 11,5%. Значит, объём снял 13,3% ошибки размера и 22,7% ошибки места. На точных сканах правило выполнено. Для места края сделали гораздо больше: ошибка упала с 0,304 таблички до 0,063, а с объёмом до 0,049."
+  },
+  "chart": {
+   "metrics": [
+    "volume_size",
+    "volume_place",
+    "other_size",
+    "soft_size",
+    "hard_size",
+    "hard_place"
+   ],
+   "axis": {
+    "en": "by how many percent the volume cuts the error that is left when the edges are known",
+    "ru": "на сколько процентов объём уменьшает ошибку, которая остаётся, когда края известны"
+   },
+   "zero": {
+    "en": "0: the volume adds nothing",
+    "ru": "0: объём ничего не добавляет"
+   },
+   "threshold": 0.1
+  },
+  "meaning": {
+   "en": "The old edges matter most: with thickness and size of the piece they give the place with an average error of 0.063 of the tablet. But this needs edges marked without a mistake. When one side in ten was named wrongly, the error in place rose to 0.112, and the edges made the size worse: 17.6% against 16.1% without them. With simulated errors of photo models the volume takes 8.2% off the error in size if they are mild and 2.6% if they are strict; no real photo model was tried. For finding pieces of one tablet that do not touch, the volume adds nothing we could see against pieces of tablets of the same format: 0.003 in the chance that the own piece looks more alike than a stranger, with an interval around zero.",
+   "ru": "Важнее всего старые края: вместе с толщиной и величиной куска они дают место со средней ошибкой 0,063 таблички. Но края должны быть отмечены без ошибок. Когда неверно назвали каждую десятую сторону, ошибка места выросла до 0,112, а размер с краями стал даже хуже: 17,6% против 16,1% без них. При смоделированных ошибках фото объём снимает 8,2% ошибки размера, если они мягкие, и 2,6%, если строгие; настоящих моделей по фото не пробовали. Для поиска несоприкасающихся кусков одной таблички прибавки от объёма против кусков табличек того же формата не видно: 0,003 к шансу, что свой кусок похож больше чужого, а интервал захватывает ноль."
+  },
+  "doubt": {
+   "en": "The gain is fragile. Counted afterwards with another model, the volume took 8.5% off the error in size, and the rule would not have been met. The pieces are artificial, and the program was told without a mistake which edges are old. The tablets are small; on the 16 longer than 100 mm the size was wrong by 26.4%, and on pieces under 15% of the tablet by 22.9%. No tablets from Nineveh were tried.",
+   "ru": "Прибавка хрупкая. С другой моделью, посчитано потом, объём снял 8,5% ошибки размера, и правило не было бы выполнено. Куски искусственные, а какие края старые, программе сказали без ошибок. Таблички мелкие; у 16 длиннее 100 мм размер ошибался на 26,4%, а у кусков меньше 15% таблички на 22,9%. Ниневийских табличек не пробовали."
+  },
+  "lost": null,
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "445 nearly whole tablets, chosen by eye from 602 scans before the count.",
+     "ru": "445 почти целых табличек, отобранных на глаз из 602 сканов до счёта."
+    },
+    "source": "hypotheses/S8/tablets.csv; plans/whole-from-fragment.md"
+   },
+   "train": {
+    "text": {
+     "en": "269 tablets, 3,228 pieces.",
+     "ru": "269 табличек, 3 228 кусков."
+    },
+    "source": "src/whole_size.py: tuning half, 12 pieces for each tablet"
+   },
+   "tune": {
+    "text": {
+     "en": "The same 269 tablets, each judged by a model that had not seen it. Six or seven models were tried for each set of clues.",
+     "ru": "Те же 269 табличек, каждую судила модель, которая её не видела. Для каждого набора признаков пробовали шесть или семь моделей."
+    },
+    "source": "src/whole_size.py tune"
+   },
+   "test": {
+    "text": {
+     "en": "176 other tablets, 2,112 pieces. The verdict comes from the first count on them.",
+     "ru": "176 других табличек, 2 112 кусков. Вердикт взят из первого счёта на них."
+    },
+    "source": "hypotheses/S8/pieces.csv: 2,112 rows, 176 tablets"
+   },
+   "counts": {
+    "text": {
+     "en": "The guess was better with the volume than without it for 146 tablets of 176 in size, and for 156 in place.",
+     "ru": "С объёмом размер угадан лучше, чем без него, у 146 табличек из 176, место у 156."
+    },
+    "source": "hypotheses/S8/data.csv: held-out, exact; volume below edges"
+   }
+  }
+ }
+}
