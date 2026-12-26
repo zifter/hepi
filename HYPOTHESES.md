@@ -4,7 +4,7 @@ A catalogue of every question this project has tested, including the ones that f
 
 A cuneiform tablet often survives as several pieces with different museum numbers. We look for pieces of **the same tablet** (a *join*) among tens of thousands of fragments. **We have not proven a single new join.** Pairs our search found that turned out to be real were already known to scholars.
 
-**Counts:** 50 entries: 12 holds, 12 fails, 20 not proven, 6 closed.
+**Counts:** 51 entries: 13 holds, 12 fails, 20 not proven, 6 closed.
 
 ## What works best
 
@@ -73,6 +73,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [S3](#s3) | Would a precise scan settle a break? | Simulation | 0.904 at 0.3 mm error | not proven |
 | [S4](#s4) | Do approximate 3D models settle single pairs? | Tuning | 0.53 [0.38; 0.69] | not proven |
 | [S5](#s5) | Do reed fibres of the stylus show whose tablet it is, on the 3D scans we have? | Held-out | left face 0.627, right face 0.619 | fails |
+| [S6](#s6) | Which depth network restores the relief of a tablet best? | Fresh check | signs +0.048 [0.035; 0.062] against the next best, MoGe-2 | holds |
 | [S8](#s8) | Can one piece tell how large its tablet was? | Held-out | on exact scans the volume cuts the size error by 13.3% [10.9; 15.7]; too little on scans spoiled like photo models | holds |
 | [K1](#k1) | Does text search rank joins above copies? | Held-out | copy ranked higher in 53.5% | not proven |
 | [K2](#k2) | Does shared surviving text reveal a copy? | Tuning | 0.858; 0.577 when nothing is shared | holds |
@@ -87,7 +88,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [I1](#i1) | Can a program name the text and the line of a small literary piece? | Held-out | CDLI 90.3%, older measure 82.8%; eBL not proven | holds |
 | [G1](#g1) | Can copies of a text fill a gap, and can the program tell when it is right? | Held-out | 32.5% right; the sure ninth of the answers 95.9% | holds |
 
-*Holds* does not mean "ready to find joins". R1, R6, H1, H6, C4, K2, I1 and G1 hold only within the limits given in their entries.
+*Holds* does not mean "ready to find joins". R1, R6, H1, H6, C4, S8, K2, I1 and G1 hold only within the limits given in their entries.
 
 ---
 
@@ -507,6 +508,30 @@ A reed stylus can leave fine grooves on one face of a wedge ([Fiorillo and Surdi
 - **Weak point:** grooves of 3 µm or less would be missed. Next: a scan with points 10–20 µm apart. On modern test wedges some grooves can be seen.
 - **Correction:** the script used a wider filter than the plan unless told otherwise, and then gives 0.631 and 0.624. The numbers above use the planned filter.
 - **Code:** not published.
+
+<a id="s6"></a>
+### S6. Which depth network restores the relief of a tablet best?
+
+**Holds.** Marigold V2, by the signs: ahead of each of four other networks on 45 new tablets. The rule, the list and the checksums stood in [a public draft](https://github.com/zifter/hepi/pull/17) before any network ran on them. [Charts, tables, pictures and 3D models](https://zifter.github.io/hepi/depth-networks.html).
+
+- **Compared:** one photo of the front, five networks, one recipe with two numbers chosen for each network on 5 other tablets. Agreement of the fine relief, mostly the signs, with the 3D scan, from 0 to 1.
+- **Signs:** Marigold V2 0.750, MoGe-2 0.702, Depth Anything V2 Large 0.682, Depth Anything 3 0.647, V2 Small 0.608. Marigold V2 minus MoGe-2 +0.048 [0.035; 0.062], better on 39 of 45; minus V2 Large +0.069 [0.050; 0.088], 42 of 45; minus Depth Anything 3 +0.103 [0.086; 0.119], 43 of 45; minus V2 Small +0.143 [0.116; 0.170], 44 of 45. All four intervals begin above 0.02, the smallest difference that matters to us. The verifier, with their own assembly and measure, got +0.027 [0.017; 0.038] against MoGe-2: still ahead, but against MoGe-2 "by at least 0.02" depends on the assembly.
+- **Shape:** error 0.286 mm for Marigold V2, 0.413 MoGe-2, 0.318 V2 Large, 0.347 Depth Anything 3, 0.277 V2 Small. Marigold V2 minus MoGe-2 −0.128 [−0.229; −0.051] mm: not worse, as the rule asks. A few tablets make up much of it: MoGe-2 is off by 2.2 mm on HS 1084 and 1.3 mm on HS 1254; the median difference is −0.048 mm. **Marigold V2 is not shown to be best in shape:** against V2 Small +0.009 [−0.025; 0.040], against V2 Large −0.032 [−0.068; 0.003].
+- **Without our recipe** the raw answers of the networks give Marigold V2 0.780, MoGe-2 0.734, Depth Anything 3 0.694, V2 Large 0.684, V2 Small 0.610, brightness of the photo 0.155. Marigold V2 minus MoGe-2 +0.047 [0.022; 0.086], so by the signs the network itself is more exact, not only our recipe. This number is too high: on HS 1084 the measure sets a negative scale to zero and gives 0 to the four other networks, although their fine relief agrees with the scan by 0.55 to 0.84. Corrected after the count, +0.028 [0.019; 0.038]; the corrected measure for later tests is [relief_raw.py](src/relief_raw.py).
+- **Controls:** the answer for another tablet 0.090, the difference +0.660 [0.628; 0.689]; a mirrored answer 0.139; outlines without a network 0.256 and 0.357 mm.
+- **Beside the verdict:** 24 small tablets (shorter side up to 3.8 cm) +0.043 [0.030; 0.056] against MoGe-2, 21 larger ones +0.054 [0.031; 0.078]. With the scan before cleaning +0.031 [0.021; 0.040]. Three tablets whose photo fits the scan by eye but not by our limit, signs of Marigold V2 and MoGe-2: HS 1029 0.709 and 0.644, HS 1038 0.748 and 0.717, HS 1259 0.626 and 0.623.
+- **What we use:** Marigold V2 for models from photos; V2 Large for quick drafts.
+- **Next:** the same with outlines taken from the photo, as in a real case.
+
+**The search before it.** The numbers below chose the networks and the recipes. They do not count in the verdict.
+
+- **First round (tuning), five networks:** the output is stretched to fit the scan. Agreement of the fine relief with the scan, on 5 photos: Marigold V2 0.784, MoGe-2 0.750, Depth Anything 3 0.678, Depth Anything V2 Large 0.665, V2 Small 0.500; brightness instead of a network 0.149. **In shape the first two are equal:** 0.532 and 0.530 mm. On 42 scans with drawn light the four large networks lie between 0.77 and 0.84, MoGe-2 slightly ahead (0.840 against 0.829).
+- **Eight other tablets, one recipe for all five networks,** two numbers of it chosen for each in the same way on the 5 tuning tablets. Signs: Marigold V2 0.774, MoGe-2 0.735, V2 Large 0.710, Depth Anything 3 0.663, V2 Small 0.566. Shape: 0.319, 0.333, 0.328, 0.393 and 0.316 mm. Marigold V2 minus MoGe-2: signs +0.039 [0.018; 0.058], better on 7 of 8; shape −0.014 [−0.080; 0.052], a tie. The two rounds use different measures: do not compare their numbers.
+- **This was the third count on these eight.** MoGe-2, Depth Anything 3 and V2 Small were added when the results of the other two were known. The first count had a rule, private and never read by a critic: Marigold V2 against our first recipe for V2 Large, so the network and the assembly differed, 0.753 against 0.604, 8 of 8, shape 0.333 against 0.376 mm; the rule was met. The second, by a reviewer, gave both one assembly: 0.753 against 0.709, 8 of 8, shape 0.333 and 0.329 mm. Marigold V2 rose from 0.753 to 0.774 because its gain was chosen again (2.2 instead of 1.3), not because the network changed. With the earlier recipe its lead over MoGe-2 is +0.018 [−0.004; 0.039], a tie.
+- **Controls:** outlines alone 0.159 and 0.429 mm; for Marigold V2 the answer for another tablet 0.035, a mirrored answer 0.085.
+- **An error on the way:** the slopes of MoGe-2 were first read with the wrong sign (0.740 and 0.817 instead of 0.750 and 0.840). A verifier found it; the eight tablets were never counted with it.
+- **Weak points:** outlines, edge and the fit of photo to scan come from the scan; only the front is measured. With outlines from photos the shape was off by about 0.6 mm on the 5 tuning tablets. The recipe was first made for Marigold V2 and may suit it; Marigold V2 and MoGe-2 give two outputs, so they had 54 tries against 27. With depth alone Marigold V2 has the same 0.775, MoGe-2 0.700, no longer ahead of V2 Large.
+- **Code:** [depth_nets.py](src/depth_nets.py), [relief.py](src/relief.py), [numbers](results/depth-networks.csv). Laying photos over scans: [photo_on_scan.py](src/photo_on_scan.py).
 
 <a id="s8"></a>
 ### S8. Can one piece tell how large its tablet was?

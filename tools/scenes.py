@@ -768,6 +768,23 @@ scene(
 )
 
 
+def _s6(good):
+    out = photo(14, 60, 78, 92, piece(24, 68, 58, 58, ("xxx", "xxx", "xxx"), s=11, seed=6)) + tx(53, 176, "one photo", "один снимок", "m")
+    for y, name, rows in ((24, ("network A", "сеть А"), ("xxx", "xxx", "xxx")), (118, ("network B", "сеть Б"), ("-x.", ".-x", "x.-") if good else ("xxx", "xxx", "xxx"))):
+        out += arrow(98, 106, 136, y + 34) + solid(146, y, 58, 58, rows, s=11, seed=6) + tx(180, y + 86, *name, "m")
+        out += ok(232, y + 30, rows[0] == "xxx")
+    return out + solid(270, 72, 58, 58, ("xxx", "xxx", "xxx"), s=11, seed=6) + tx(304, 158, "3D scan", "3D-скан", "m")
+
+
+scene(
+    "S6",
+    _s6(True),
+    _s6(False),
+    ("One network gives back the signs of the scan, the others lose some or put in wrong ones.", "Одна сеть возвращает знаки со скана, другие часть теряют или ставят неверные."),
+    ("Several networks do it equally well, and the choice does not matter.", "Несколько сетей справляются одинаково, и выбор не важен."),
+)
+
+
 def _s8(good):
     """A tablet in four pieces; from one of them the outline of the whole is guessed (broken line). Below, the piece from the side: it thins towards its old edges."""
     x, y, w, h = 14, 30, 58, 58

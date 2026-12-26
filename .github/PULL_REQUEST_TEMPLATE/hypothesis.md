@@ -45,4 +45,4 @@
 - [ ] I ran `python tools/build_site.py`
 - [ ] I split by tablet and did not tune on the test half
 - [ ] I added one file to log/
-- [ ] No photos, datasets, keys, personal data or paths from my computer
+- [ ] No photos except those listed with a licence in docs/media.json, no datasets, keys, personal data or paths from my computer

@@ -12,4 +12,4 @@
 
 **New measure in `verify.py`:** `mean_drop`, by what share an average error is smaller than another. S8 needs it, no other card uses it.
 
-**Open:** the licence of the scans is to be confirmed by the maintainer before this is published.
+**Source:** Mara, Hubert, 2019, "HeiCuBeDa Hilprecht - Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection", [https://doi.org/10.11588/data/IE8CCN](https://doi.org/10.11588/data/IE8CCN), heiDATA, V2, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The tables of S8 are derived from it and are published under the same licence.

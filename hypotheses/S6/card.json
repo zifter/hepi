@@ -1,0 +1,759 @@
+{
+ "id": "S6",
+ "track": "reassemble",
+ "stage": "eyes",
+ "author": "zifter",
+ "first_done": "2026-12-26",
+ "status": "partial",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Fresh check",
+  "ru": "Свежая проверка"
+ },
+ "result": {
+  "en": "signs +0.048 [0.035; 0.062] against the next best, MoGe-2",
+  "ru": "знаки +0.048 [0.035; 0.062] против ближайшей соперницы, MoGe-2"
+ },
+ "observation": {
+  "en": "A network turns one photo of a tablet into a relief. In our search on five tablets and then on eight others Marigold V2 followed the signs best and MoGe-2 came second. On 42 scans with drawn light MoGe-2 was slightly ahead.",
+  "ru": "Сеть делает из одного снимка таблички рельеф. В нашей разведке, на пяти табличках и затем на восьми других, знаки лучше всех передавала Marigold V2, второй была MoGe-2. На 42 сканах с нарисованным светом чуть впереди была MoGe-2."
+ },
+ "question": {
+  "en": "Which depth network restores the relief of a tablet best?",
+  "ru": "Какая сеть глубины лучше восстанавливает рельеф таблички?"
+ },
+ "hypothesis": {
+  "en": "On new tablets the fine relief, mostly the signs, by Marigold V2 with our recipe is closer to the 3D scan than by each of four networks with the same family of recipes: Depth Anything V2 Small and Large, Depth Anything 3 and MoGe-2. And its shape is not worse than that of MoGe-2 by more than 0.05 mm.",
+  "ru": "На новых табличках мелкий рельеф, в основном знаки, у Marigold V2 с нашим рецептом ближе к 3D-скану, чем у каждой из четырёх сетей с тем же семейством рецептов: Depth Anything V2 Small и Large, Depth Anything 3 и MoGe-2. И форма у неё не хуже, чем у MoGe-2, больше чем на 0.05 мм."
+ },
+ "if_true": {
+  "en": "The correlation of the fine relief with the scan is higher for Marigold V2 on the average tablet, against every rival, and the error of the shape is about the same as for MoGe-2.",
+  "ru": "Сходство мелкого рельефа со сканом у Marigold V2 в среднем по табличкам выше, чем у каждой соперницы, а ошибка формы примерно как у MoGe-2."
+ },
+ "if_false": {
+  "en": "At least one network is as good, and the order in our search was luck or came from the assembly.",
+  "ru": "Хотя бы одна сеть не хуже, а порядок в разведке вышел случайно или из-за сборки."
+ },
+ "h0": {
+  "en": "For at least one of the four networks the average difference “Marigold V2 minus this network” is not above zero.",
+  "ru": "Хотя бы у одной из четырёх сетей средняя разница «Marigold V2 минус она» не больше нуля."
+ },
+ "h1": {
+  "en": "The average difference is above zero against each of the four, and the shape is not worse than that of MoGe-2 by more than 0.05 mm.",
+  "ru": "Средняя разница больше нуля против каждой из четырёх, и форма не хуже, чем у MoGe-2, больше чем на 0.05 мм."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The assembly makes the relief, not the network.",
+    "ru": "Рельеф даёт сборка, а не сеть."
+   },
+   "how": {
+    "en": "The same assembly gets the network's answer for another tablet. This control mostly catches files that were mixed up.",
+    "ru": "Той же сборке дают ответ сети для чужой таблички. Этот контроль ловит в основном перепутанные файлы."
+   },
+   "metric": "own"
+  },
+  {
+   "what": {
+    "en": "The assembly was first made for Marigold V2 and suits it.",
+    "ru": "Сборку сначала сделали под Marigold V2, и она ей подходит."
+   },
+   "how": {
+    "en": "The two numbers of the recipe were chosen for every network in the same way on the same five tablets, and are fixed. Beside it stands the difference without our recipe. It does not change the verdict, but we write “the network is more exact” only if that interval is above zero too; otherwise “Marigold V2 with our recipe”.",
+    "ru": "Два числа рецепта подобраны для каждой сети одинаково, на тех же пяти табличках, и закреплены. Рядом стоит разница без нашего рецепта. На вывод она не влияет, но слова «сеть точнее» пишем, только если и её интервал выше нуля; иначе «Marigold V2 с нашим рецептом»."
+   },
+   "metric": "gain_raw"
+  },
+  {
+   "what": {
+    "en": "Better signs are paid for with a worse shape.",
+    "ru": "За лучшие знаки платят худшей формой."
+   },
+   "how": {
+    "en": "The error of the shape may not be more than 0.05 mm larger.",
+    "ru": "Ошибка формы не должна быть больше чем на 0.05 мм выше."
+   },
+   "metric": "shape_loss"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "45 new tablets of HeiCuBeDa, from 3 cm, with a photo at CDLI that fits the scan by 0.6 or better. Drawn by lot from 423 scans with a CDLI number; whether a photo exists turned out in the order of the lot. Not used: every tablet seen in the search or in earlier tests.",
+   "ru": "45 новых табличек HeiCuBeDa от 3 см, со снимком на CDLI, который совместился со сканом не хуже 0.6. По жребию из 423 сканов с номером CDLI; есть ли снимок, выяснялось по порядку жребия. Не берём ни одной таблички из разведки и прежних проверок."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain",
+  "smallest_effect": 0.02,
+  "variants": 1,
+  "variants_planned": 1,
+  "correction": "",
+  "power": {
+   "en": "On the eight tablets of the search the difference between Marigold V2 and MoGe-2 was 0.039 and varied by 0.031 from tablet to tablet. With 45 tablets a true difference of 0.02 against MoGe-2 is seen in 99% of cases; if the spread is at the upper end of what eight tablets allow, 0.062, in 60%. If the shapes are equal, the condition on the shape is met in 91% of cases.",
+   "ru": "На восьми табличках разведки разница между Marigold V2 и MoGe-2 была 0.039, а от таблички к табличке гуляла на 0.031. На 45 табличках настоящую разницу 0.02 с MoGe-2 увидим в 99% случаев; если разброс у верхнего края того, что допускают восемь табличек, 0.062, то в 60%. При равной форме условие на форму выполнится в 91% случаев."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain_small",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain_large",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain_da3",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.02
+   },
+   {
+    "metric": "gain_small",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.02
+   },
+   {
+    "metric": "gain_large",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.02
+   },
+   {
+    "metric": "gain_da3",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.02
+   }
+  ],
+  "controls": [
+   {
+    "metric": "own",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.3
+   },
+   {
+    "metric": "shape_loss",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ]
+ },
+ "rule_written": "before",
+ "rule_note": {
+  "en": "A critic read it, it was corrected, and the critic said “go”, before any network ran on the new tablets. The exploratory numbers were known when it was written. Failure is checked first: if an interval is above zero but ends below 0.02, there is a difference, but smaller than what matters. “Holds” means “ahead”, not “ahead by at least 0.02”. Signs and shape are reported separately.",
+  "ru": "Критик прочёл правило, его исправили, и критик его одобрил, всё до запуска сетей на новых табличках. Разведочные числа при составлении были известны. Сначала проверяется провал: если интервал выше нуля, но кончается ниже 0.02, разница есть, но она меньше важной. «Подтверждено» значит «впереди», а не «впереди не меньше чем на 0.02». Знаки и форма сообщаются отдельно."
+ },
+ "prereg": {
+  "draft_pr": "https://github.com/zifter/hepi/pull/17",
+  "plan_commit": "1bf2348ee6b1b6c1875f2c54f32a2a2df2d59b3f",
+  "rule_sha256": "64be738a86c8d98b90f49abff7135065ea7f28988e29fc9a6ca42c487c68398e"
+ },
+ "metrics": {
+  "gain": {
+   "label": {
+    "en": "signs: Marigold V2 minus MoGe-2",
+    "ru": "знаки: Marigold V2 минус MoGe-2"
+   },
+   "value": 0.048,
+   "low": 0.035,
+   "high": 0.062,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "marigold",
+    "over": "moge2"
+   }
+  },
+  "gain_small": {
+   "label": {
+    "en": "signs: Marigold V2 minus Depth Anything V2 Small",
+    "ru": "знаки: Marigold V2 минус Depth Anything V2 Small"
+   },
+   "value": 0.143,
+   "low": 0.116,
+   "high": 0.17,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "marigold",
+    "over": "small"
+   }
+  },
+  "gain_large": {
+   "label": {
+    "en": "signs: Marigold V2 minus Depth Anything V2 Large",
+    "ru": "знаки: Marigold V2 минус Depth Anything V2 Large"
+   },
+   "value": 0.069,
+   "low": 0.05,
+   "high": 0.088,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "marigold",
+    "over": "large"
+   }
+  },
+  "gain_da3": {
+   "label": {
+    "en": "signs: Marigold V2 minus Depth Anything 3",
+    "ru": "знаки: Marigold V2 минус Depth Anything 3"
+   },
+   "value": 0.103,
+   "low": 0.086,
+   "high": 0.119,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "marigold",
+    "over": "da3"
+   }
+  },
+  "own": {
+   "label": {
+    "en": "signs: the right tablet minus another one",
+    "ru": "знаки: своя табличка минус чужая"
+   },
+   "value": 0.66,
+   "low": 0.628,
+   "high": 0.689,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "marigold",
+    "over": "stranger"
+   }
+  },
+  "shape_loss": {
+   "label": {
+    "en": "shape: error of Marigold V2 minus error of MoGe-2, mm",
+    "ru": "форма: ошибка Marigold V2 минус ошибка MoGe-2, мм"
+   },
+   "value": -0.128,
+   "low": -0.229,
+   "high": -0.051,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "marigold_mm",
+    "over": "moge2_mm"
+   }
+  },
+  "gain_raw": {
+   "label": {
+    "en": "signs without our recipe: Marigold V2 minus MoGe-2",
+    "ru": "знаки без нашего рецепта: Marigold V2 минус MoGe-2"
+   },
+   "value": 0.047,
+   "low": 0.022,
+   "high": 0.086,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "marigold_raw",
+    "over": "moge2_raw"
+   }
+  }
+ },
+ "conclusion": {
+  "en": "On 45 new tablets the fine relief by Marigold V2 with our recipe is closer to the scan than by each of the four other networks. The lead over MoGe-2 is small: 0.048 in our count, 0.027 [0.017; 0.038] when the verifier assembled the models with their own code. Its shape is not worse than that of MoGe-2. This does not say that its shape is the best: Depth Anything V2 Small and Large show no clear difference there.",
+  "ru": "На 45 новых табличках мелкий рельеф у Marigold V2 с нашим рецептом ближе к скану, чем у каждой из четырёх других сетей. Отрыв от MoGe-2 небольшой: 0.048 в нашем счёте и 0.027 [0.017; 0.038], когда верификатор собрал модели своим кодом. Форма у неё не хуже, чем у MoGe-2. Это не значит, что форма у неё лучшая: с Depth Anything V2 Small и Large ясной разницы нет."
+ },
+ "weak": {
+  "en": "Outlines and the fit of photo to scan come from the scan, and only the front is measured. The measure does not tell signs from chips and scratches. The networks run at different resolutions. The limit of 0.6 also drops tablets whose photo fits: broken, worn, or with a large empty field. Whether the networks have seen photos of CDLI or these scans is unknown. A few tablets make up much of the difference in shape: on HS 1084 the shape of MoGe-2 is off by 2.2 mm. The measure without the recipe is wrong on HS 1084: it gives 0 for four networks, because it sets a negative scale to zero. Corrected after the count, the difference without the recipe is 0.028 [0.019; 0.038].",
+  "ru": "Силуэты и совмещение снимка со сканом берутся со скана, измеряется только лицо. Мера не отличает знаки от сколов и царапин. Сети работают в разном разрешении. Порог 0.6 отбрасывает и верно совмещённые таблички: сколотые, стёртые, с большим пустым полем. Видели ли сети фото CDLI или эти сканы, неизвестно. Разница по форме во многом набрана на нескольких табличках: на HS 1084 форма у MoGe-2 ошибается на 2.2 мм. Мера без рецепта на HS 1084 ошибается сама: она даёт четырём сетям 0, потому что заменяет отрицательный масштаб нулём. С поправкой, сделанной после счёта, разница без рецепта 0.028 [0.019; 0.038]."
+ },
+ "learned": {
+  "en": "The order of the search by the signs held on new tablets. MoGe-2 is second by the signs, but on a few tablets its shape is far off.",
+  "ru": "Порядок сетей по знакам из разведки подтвердился на новых табличках. MoGe-2 вторая по знакам, но на нескольких табличках сильно ошибается в форме."
+ },
+ "look": {
+  "en": "The page of the comparison shows every tablet as a dot, and the pictures and 3D models of the search.",
+  "ru": "На странице сравнения каждая табличка показана точкой, там же картинки и 3D-модели разведки."
+ },
+ "needs": {
+  "tier": 4,
+  "download_gb": 200,
+  "minutes": 0,
+  "memory_gb": 64,
+  "gpu": true,
+  "photos": true,
+  "tokens": false
+ },
+ "made_with": {
+  "programs": {
+   "Python": "3.12.16",
+   "torch": "2.16.0",
+   "diffusers": "0.43.0",
+   "transformers": "5.27.1",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1"
+  },
+  "programs_from": "working copy",
+  "data": [
+   {
+    "name": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN",
+    "version": "2.0",
+    "md5": "not recorded"
+   }
+  ],
+  "seed": "0",
+  "hardware": {
+   "en": "Apple M5 Max, 64 GB of shared memory",
+   "ru": "Apple M5 Max, 64 ГБ общей памяти"
+  },
+  "llm": []
+ },
+ "full": {
+  "steps": [],
+  "note": {
+   "en": "The photos must be asked from CDLI, one a minute. src/photo_on_scan.py lays a photo over a scan, src/depth_nets.py runs the networks, src/relief.py makes the models and the measures. We count with a private program that writes the table; on the eight tablets of the search it and src/relief.py gave the same numbers.",
+   "ru": "Снимки надо брать на CDLI, по одному в минуту. src/photo_on_scan.py совмещает снимок со сканом, src/depth_nets.py запускает сети, src/relief.py собирает модели и считает меры. Считаем своей программой, она пишет таблицу; на восьми табличках разведки она и src/relief.py дали одинаковые числа."
+  }
+ },
+ "code": [
+  "src/depth_nets.py",
+  "src/relief.py",
+  "src/photo_on_scan.py"
+ ],
+ "sources": [
+  {
+   "text": "Marigold V2 (Pavlovic and others, 2026)",
+   "url": "https://arxiv.org/abs/2609.08084"
+  },
+  {
+   "text": "Depth Anything V2 (Yang and others, 2024)",
+   "url": "https://arxiv.org/abs/2406.09414"
+  },
+  {
+   "text": "Depth Anything 3 (Lin and others, 2025)",
+   "url": "https://arxiv.org/abs/2511.10647"
+  },
+  {
+   "text": "MoGe-2 (Wang and others, 2025)",
+   "url": "https://arxiv.org/abs/2507.02546"
+  },
+  {
+   "text": "Hubert Mara, HeiCuBeDa Hilprecht, 2019, CC BY-SA 4.0",
+   "url": "https://doi.org/10.11588/data/IE8CCN"
+  }
+ ],
+ "review": [],
+ "picture": null,
+ "page": {
+  "title": {
+   "en": "Which network restores the relief of a tablet best?",
+   "ru": "Какая сеть лучше восстанавливает рельеф таблички?"
+  },
+  "answer": {
+   "en": "Marigold V2, by the signs. On 45 new tablets it was closer to the 3D scan than each of four other networks. The lead over MoGe-2 is small. In shape it is not the best: it is not worse than MoGe-2, but Depth Anything V2 Small does about as well.",
+   "ru": "По знакам — Marigold V2. На 45 новых табличках она ближе к 3D-скану, чем каждая из четырёх других сетей. Отрыв от MoGe-2 небольшой. По форме она не лучшая: не хуже MoGe-2, но Depth Anything V2 Small справляется примерно так же."
+  },
+  "why": {
+   "en": "There are photos of most tablets and 3D scans of few. If a network can restore the relief from a photo, a tablet can be turned in the hand on the screen. We need to know which network to trust.",
+   "ru": "Фото есть у большинства табличек, 3D-сканы у немногих. Если сеть восстановит рельеф по фото, табличку можно будет вертеть на экране. Надо знать, какой сети верить."
+  },
+  "claim": {
+   "en": "On new tablets the fine relief, mostly the signs, by Marigold V2 with our recipe is closer to the 3D scan than by each of four networks with the same family of recipes: Depth Anything V2 Small and Large, Depth Anything 3 and MoGe-2. And its shape is not worse than that of MoGe-2 by more than 0.05 mm.",
+   "ru": "На новых табличках мелкий рельеф, в основном знаки, у Marigold V2 с нашим рецептом ближе к 3D-скану, чем у каждой из четырёх сетей с тем же семейством рецептов: Depth Anything V2 Small и Large, Depth Anything 3 и MoGe-2. И форма у неё не хуже, чем у MoGe-2, больше чем на 0,05 мм."
+  },
+  "goal": {
+   "kind": "relief",
+   "direction": "up",
+   "label": {
+    "en": "how closely the fine relief, mostly the signs, follows the 3D scan, from 0 to 1",
+    "ru": "насколько мелкий рельеф, в основном знаки, совпадает с 3D-сканом, от 0 до 1"
+   },
+   "before": {
+    "value": 0.702,
+    "metric": null,
+    "say": {
+     "en": "0.702 with MoGe-2, the next best",
+     "ru": "0,702 у MoGe-2, ближайшей соперницы"
+    }
+   },
+   "after": {
+    "value": 0.75,
+    "metric": null,
+    "say": {
+     "en": "0.750 with Marigold V2",
+     "ru": "0,750 у Marigold V2"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Draw tablets by lot",
+     "ru": "Выбрать жребием"
+    },
+    "text": {
+     "en": "45 tablets that have both a photo and a 3D scan, and that we have never used.",
+     "ru": "45 табличек, у которых есть и фото, и 3D-скан и которые мы ещё не трогали."
+    },
+    "icon": "shuffle"
+   },
+   {
+    "title": {
+     "en": "Run five networks",
+     "ru": "Запустить пять сетей"
+    },
+    "text": {
+     "en": "Each network sees the same grey photo of the front.",
+     "ru": "Каждая сеть видит один и тот же серый снимок лица."
+    },
+    "icon": "photo"
+   },
+   {
+    "title": {
+     "en": "Assemble the same way",
+     "ru": "Собрать одинаково"
+    },
+    "text": {
+     "en": "The large shape comes from the outlines, the signs from the network. Settings are fixed beforehand on five other tablets.",
+     "ru": "Крупную форму дают силуэты, знаки даёт сеть. Настройки закреплены заранее на пяти других табличках."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Compare with the scan",
+     "ru": "Сравнить со сканом"
+    },
+    "text": {
+     "en": "For each tablet we count how alike the signs are and how far the surface is off, in millimetres.",
+     "ru": "По каждой табличке считаем, насколько похожи знаки и на сколько миллиметров ошибается поверхность."
+    },
+    "icon": "measure"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "photo",
+     "label": {
+      "en": "45 new photos",
+      "ru": "45 новых снимков"
+     },
+     "role": "input"
+    },
+    {
+     "id": "our",
+     "icon": "scan3d",
+     "label": {
+      "en": "Marigold V2",
+      "ru": "Marigold V2"
+     },
+     "role": "action"
+    },
+    {
+     "id": "riv",
+     "icon": "scan3d",
+     "label": {
+      "en": "Four other networks",
+      "ru": "Четыре другие сети"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "oth",
+     "icon": "shuffle",
+     "label": {
+      "en": "Answer for another tablet",
+      "ru": "Ответ для чужой таблички"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "compare",
+     "label": {
+      "en": "Against the 3D scan",
+      "ru": "Сверка с 3D-сканом"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "our"
+    ],
+    [
+     "in",
+     "riv"
+    ],
+    [
+     "in",
+     "oth"
+    ],
+    [
+     "our",
+     "res"
+    ],
+    [
+     "riv",
+     "res"
+    ],
+    [
+     "oth",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "One photo, two networks. The better one gives back the signs that the scan shows.",
+    "ru": "Один снимок, две сети. Лучшая возвращает те знаки, что видны на скане."
+   }
+  },
+  "yes_if": {
+   "en": "The interval of the difference in the signs lies above zero against each of the four others, and the shape is not worse than that of MoGe-2 by more than 0.05 mm.",
+   "ru": "Интервал разницы по знакам выше нуля против каждой из четырёх других, а форма не хуже, чем у MoGe-2, больше чем на 0,05 мм."
+  },
+  "no_if": {
+   "en": "Against at least one of the four the interval of the difference ends below 0.02: Marigold V2 is not better, or by too little to matter.",
+   "ru": "Хотя бы против одной из четырёх интервал разницы кончается ниже 0,02: Marigold V2 не лучше или лучше на неважную малость."
+  },
+  "rule_timing": {
+   "en": "The rule, the list of tablets and the checksums were put into a public draft before any network ran on the new tablets. When the rule was written, the exploratory numbers were known.",
+   "ru": "Правило, список табличек и контрольные суммы выложены в открытый черновик до запуска сетей на новых табличках. Когда правило писали, разведочные числа были уже известны."
+  },
+  "result": {
+   "en": "Marigold V2 is ahead of MoGe-2 by 0.048 [0.035; 0.062], on 39 of 45 tablets. Ahead of Depth Anything V2 Large by 0.069, of Depth Anything 3 by 0.103, of V2 Small by 0.143. Its error of the shape is 0.128 mm smaller than that of MoGe-2 on average, but a few tablets make up much of that.",
+   "ru": "Marigold V2 впереди MoGe-2 на 0,048 [0,035; 0,062], на 39 из 45 табличек. Впереди Depth Anything V2 Large на 0,069, Depth Anything 3 на 0,103, V2 Small на 0,143. Ошибка формы у неё в среднем на 0,128 мм меньше, чем у MoGe-2, но во многом это заслуга нескольких табличек."
+  },
+  "see": {
+   "url": "../depth-networks.html",
+   "text": {
+    "en": "All networks, all tablets, pictures and 3D models",
+    "ru": "Все сети, все таблички, картинки и 3D-модели"
+   }
+  },
+  "chart": {
+   "metrics": [
+    "gain",
+    "gain_large",
+    "gain_da3",
+    "gain_small"
+   ],
+   "axis": {
+    "en": "how much closer to the scan the signs by Marigold V2 are, on a scale from 0 to 100",
+    "ru": "насколько знаки у Marigold V2 ближе к скану, по шкале от 0 до 100"
+   },
+   "zero": {
+    "en": "0: no better than the other network",
+    "ru": "0: не лучше другой сети"
+   },
+   "threshold": 0.02
+  },
+  "meaning": {
+   "en": "For 3D models from photos we use Marigold V2, and Depth Anything V2 Large for quick drafts. The model shows the signs well, but it is not a measurement: on the average tablet half of the surface is off by more than 0.286 mm, even when the outlines come from a scan.",
+   "ru": "Для 3D-моделей по фото берём Marigold V2, а для быстрых черновиков Depth Anything V2 Large. Знаки модель передаёт хорошо, но измерять по ней нельзя: на средней табличке половина поверхности ошибается больше чем на 0,286 мм, даже когда силуэты взяты со скана."
+  },
+  "doubt": {
+   "en": "Our assembly was first made for Marigold V2 and may suit it better. The outlines come from the scan, which a real case does not have.",
+   "ru": "Сборку мы сначала сделали под Marigold V2, и ей она может подходить лучше. Силуэты берутся со скана, а в настоящем деле его нет."
+  },
+  "lost": null,
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "5 networks",
+     "ru": "5 сетей"
+    },
+    "source": "plans/depth-networks.md"
+   },
+   "train": {
+    "text": {
+     "en": "Not trained by us",
+     "ru": "Сами не обучали"
+    },
+    "source": "src/depth_nets.py"
+   },
+   "tune": {
+    "text": {
+     "en": "5 tablets",
+     "ru": "5 табличек"
+    },
+    "source": "plans/depth-networks.md"
+   },
+   "test": {
+    "text": {
+     "en": "45 new tablets",
+     "ru": "45 новых табличек"
+    },
+    "source": "plans/depth-networks.md"
+   },
+   "counts": {
+    "text": {
+     "en": "ahead of the next best network on 39 of 45 tablets",
+     "ru": "впереди ближайшей соперницы на 39 из 45 табличек"
+    },
+    "source": "hypotheses/S6/data.csv"
+   }
+  }
+ },
+ "reviewers": {
+  "critic": {
+   "by": "zifter, critic session",
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program": "Claude Code",
+   "program_version": "2.1.355",
+   "date": "2026-12-26",
+   "decision": "go",
+   "findings": [
+    {
+     "what": "The hypothesis speaks of signs only, the rule also asks for the shape",
+     "answer": "The shape is now in the hypothesis; signs and shape are reported separately"
+    },
+    {
+     "what": "H0 and failure look at MoGe-2 only, the claim is about four networks",
+     "answer": "H0 and failure now cover all four"
+    },
+    {
+     "what": "Success and failure can be met together",
+     "answer": "Failure is checked first; “holds” means “ahead”, not “ahead by at least 0.02”"
+    },
+    {
+     "what": "The result cannot be put down to the network alone, the recipe gives a part of it",
+     "answer": "The difference without our recipe is counted beside it and decides which words we may use"
+    },
+    {
+     "what": "The networks run at different resolutions and this is not said",
+     "answer": "The plan names the resolution of each"
+    },
+    {
+     "what": "The selection is described wrongly: a CDLI number does not mean a photo",
+     "answer": "Corrected; the plan says how many had no photo and how many were below the limit"
+    },
+    {
+     "what": "The limit of 0.6 also drops tablets that fit",
+     "answer": "HS 1029, 1038 and 1259 are counted in rows of their own, outside the verdict"
+    },
+    {
+     "what": "The list and the inputs are not fixed",
+     "answer": "The list and the checksums are in the plan; no tablet is replaced"
+    },
+    {
+     "what": "The order gives no registration before the count",
+     "answer": "The order is now: critic, draft pull request, code reviewer, networks, one count, verifier"
+    },
+    {
+     "what": "It is not said which program decides",
+     "answer": "Only verify.py from data.csv decides"
+    },
+    {
+     "what": "It is not written what each outcome changes",
+     "answer": "A table in the plan, written before the count"
+    },
+    {
+     "what": "30 tablets are too few for the condition on the shape",
+     "answer": "45 tablets, decided before any network ran"
+    }
+   ],
+   "saw": "64be738a86c8d98b90f49abff7135065ea7f28988e29fc9a6ca42c487c68398e"
+  },
+  "code": {
+   "by": "zifter, code review session",
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program": "Claude Code",
+   "program_version": "2.1.355",
+   "date": "2026-12-26",
+   "decision": "go",
+   "ran": "The counting program and verify.py on made-up tables of 45 rows with known outcomes and on the eight tablets of the search; refusals on changed lists, inputs and recipes; photo_on_scan.py on HS 798 and 898. No network ran on the new tablets",
+   "findings": [
+    {
+     "what": "When it starts, the counting program checks the lists and the inputs, but not the programs and the recipes: a changed scale of MoGe-2 went through",
+     "answer": "freeze.json now holds the checksums of the programs and recipes too, 115 in all; the program refuses to run if one differs"
+    },
+    {
+     "what": "The step that writes the table checks nothing",
+     "answer": "The plan fixes the order of the commands: the check runs again after the count and before the table is written"
+    },
+    {
+     "what": "The program asks only whether the two files with “go” exist",
+     "answer": "The files were made after both had said go"
+    },
+    {
+     "what": "Near a limit the interval of the counting program and that of verify.py differ by up to 0.0015",
+     "answer": "Only verify.py decides, as the plan says"
+    },
+    {
+     "what": "There are no checksums of the weights of the networks",
+     "answer": "Added to the plan, with the revisions"
+    }
+   ],
+   "saw": "25ea9dbf5737656c"
+  },
+  "verifier": {
+   "by": "zifter, verifier session",
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program": "Claude Code",
+   "program_version": "2.1.355",
+   "date": "2026-12-26",
+   "decision": "go",
+   "numbers": {
+    "gain": 0.048
+   },
+   "verdict": "holds",
+   "findings": [
+    {
+     "what": "With an assembly and a measure of their own, from the answers of the networks, the verifier got +0.027 [0.017; 0.038] against MoGe-2 instead of +0.048. The sign is the same, the verdict too; the cause was not found",
+     "answer": "Written into the conclusion, HYPOTHESES.md and the page"
+    },
+    {
+     "what": "On HS 1084 the measure without the recipe is wrong: it sets a negative scale to zero and gives 0 to four networks, although they have fine relief. So 0.047 is too high; corrected, 0.028 [0.019; 0.038]",
+     "answer": "Stated wherever the number stands. The table and the program of this count stay as they were; src/relief_raw.py holds a corrected measure for later tests"
+    },
+    {
+     "what": "“By at least 0.02” against MoGe-2 depends on the assembly",
+     "answer": "Removed from the conclusion, and said in HYPOTHESES.md"
+    },
+    {
+     "what": "“Networks differ much more in the signs than in the shape” compares different units, and the error of the shape differs by half",
+     "answer": "The sentence is removed from what was learned"
+    },
+    {
+     "what": "“Off by 0.286 mm” is the average of medians, not the error of every point; and the page called the numbers of the signs a precision of the shape",
+     "answer": "Both are reworded"
+    }
+   ],
+   "saw": "8d431ae4f317d2b0"
+  }
+ }
+}

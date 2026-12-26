@@ -1037,8 +1037,8 @@
   "ru": "Старые края вместе с толщиной и величиной куска дают его место со средней ошибкой 0.063 таблички, но только если отмечены без ошибок: когда неверно названа каждая десятая сторона, выходит 0.112."
  },
  "look": {
-  "en": "data.csv has the mean errors of each tablet, pieces.csv every held-out piece, pairs.csv the test with two pieces of one tablet. tablets.csv lists the scans as checksums. The licence of the source is to be confirmed before publication.",
-  "ru": "В data.csv средние ошибки каждой таблички, в pieces.csv каждый отложенный кусок, в pairs.csv проверка с двумя кусками одной таблички. В tablets.csv сканы перечислены контрольными суммами. Лицензию источника надо подтвердить до публикации."
+  "en": "data.csv has the mean errors of each tablet, pieces.csv every held-out piece, pairs.csv the test with two pieces of one tablet. tablets.csv lists the scans as checksums. The tables are derived from HeiCuBeDa and published under CC BY-SA 4.0.",
+  "ru": "В data.csv средние ошибки каждой таблички, в pieces.csv каждый отложенный кусок, в pairs.csv проверка с двумя кусками одной таблички. В tablets.csv сканы перечислены контрольными суммами. Таблицы получены из HeiCuBeDa и опубликованы под CC BY-SA 4.0."
  },
  "needs": {
   "tier": 4,
@@ -1162,7 +1162,7 @@
  ],
  "sources": [
   {
-   "text": "HeiCuBeDa Hilprecht, doi:10.11588/data/IE8CCN, CC BY-SA 4.0 in the record; to be confirmed by the maintainer before publication",
+   "text": "Mara, Hubert, 2019, “HeiCuBeDa Hilprecht - Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection”, https://doi.org/10.11588/data/IE8CCN, heiDATA, V2, CC BY-SA 4.0",
    "url": "https://doi.org/10.11588/data/IE8CCN"
   }
  ],

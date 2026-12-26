@@ -4,7 +4,7 @@
 
 The goal is to restore broken tablets: find the pieces, say what text they carry, fill the gaps from copies, and put the tablet together again. There are [five tracks](#tracks), and all five are open to you and your agent.
 
-**So far we have not proven a single new join.** The search finds real pieces of the same tablet, but every one confirmed so far was already known to scholars. Only the first track, joins, has results. This repository holds the method and every test we ran, and most of them failed.
+**So far we have not proven a single new join.** The search finds real pieces of the same tablet, but every one confirmed so far was already known to scholars. Only the first track, joins, has results. This repository holds the method and every test we ran; many of them failed or are not proven.
 
 Thousands of clay tablets from Mesopotamia survive as pieces, scattered over museum drawers under different numbers. When two pieces of one tablet are put back together (a *join*), broken lines become readable again. Most of our material is Assyrian, Babylonian and Sumerian: omens, prayers, myths, medicine, word lists, letters and contracts.
 
@@ -16,7 +16,7 @@ Thousands of clay tablets from Mesopotamia survive as pieces, scattered over mus
   </picture>
 </a>
 
-[Walk through the process, try to tell a join from a copy, and read a page about each of the 50 hypotheses](https://zifter.github.io/hepi/) (English and Russian).
+[Walk through the process, try to tell a join from a copy, and read a page about each hypothesis](https://zifter.github.io/hepi/) (English and Russian).
 
 How we look for pieces of the same tablet (track 1, joins):
 
@@ -82,7 +82,7 @@ All five are open to everyone.
 | 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 48 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
 | 2. Identify a fragment | Which composition is it, and which part of it? | **Open, first test done.** Works on literary pieces from CDLI, not proven on eBL: [I1](HYPOTHESES.md#i1) |
 | 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open, first test done.** Copies help, and one gap in ten is filled reliably: [G1](HYPOTHESES.md#g1) |
-| 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open** |
+| 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open.** For 3D models from photos we recommend Marigold V2, the best of five networks by the signs on 45 new tablets; Depth Anything V2 Large also works, for drafts: [comparison](https://zifter.github.io/hepi/depth-networks.html) |
 | 5. Undeciphered scripts | Can the same methods help with proto-Elamite? | **Open.** First test done on artificially broken tablets. The write-up will come as a pull request |
 
 What is known and what would settle each question: [one page per track](tracks/README.md). Rules for each track: [AGENTS.md](AGENTS.md#tracks).
@@ -104,7 +104,7 @@ Results of track 1, except where the row says otherwise.
 | Not shown | **Matching broken edges on photos.** We saw no signal, but the test was too small to rule one out. | [S1](HYPOTHESES.md#s1) |
 | Not shown | **A network trained to know the scribe**, and the material of the break. Neither helped, but the copies they were tested on had not been checked by eye. | [H4](HYPOTHESES.md#h4), [C2](HYPOTHESES.md#c2) |
 
-Of the 50 tests, 12 hold, 12 fail, 20 are not proven and 6 are closed. All of them, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or with [a page and drawings for each](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
+Of the 51 tests, 13 hold, 12 fail, 20 are not proven and 6 are closed. All of them, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or with [a page and drawings for each](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
 
 ## Check any of them yourself
 
@@ -115,7 +115,7 @@ python verify.py H1          # recount the numbers of H1 and apply its rule, sec
 python verify.py --stale     # what is due for another look, and why
 ```
 
-Twelve entries run from the open data ([T3](HYPOTHESES.md#t3) to [T7](HYPOTHESES.md#t7), [T13](HYPOTHESES.md#t13), [K1](HYPOTHESES.md#k1) to [K3](HYPOTHESES.md#k3), [K6](HYPOTHESES.md#k6), [G1](HYPOTHESES.md#g1), [I1](HYPOTHESES.md#i1)), 30 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
+Twelve entries run from the open data ([T3](HYPOTHESES.md#t3) to [T7](HYPOTHESES.md#t7), [T13](HYPOTHESES.md#t13), [K1](HYPOTHESES.md#k1) to [K3](HYPOTHESES.md#k3), [K6](HYPOTHESES.md#k6), [G1](HYPOTHESES.md#g1), [I1](HYPOTHESES.md#i1)), 31 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
 
 ## Open questions
 
@@ -162,4 +162,4 @@ Data comes in four tiers, and only the first is needed to start. Sizes, licences
 
 ## Licence and credit
 
-Code: [MIT](LICENSE). Tables of numbers derived from eBL data: CC BY-NC-SA 4.0, see [results/README.md](results/README.md). The texts were read and edited by the scholars of the [electronic Babylonian Library](https://www.ebl.lmu.de/) and many others: [SOURCES.md](SOURCES.md) for data, [LITERATURE.md](LITERATURE.md) for articles and books. They have not reviewed this project and are not responsible for our mistakes. The layout of this repository and several working rules were inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human).
+Code: [MIT](LICENSE). Tables of numbers derived from eBL data: CC BY-NC-SA 4.0, see [results/README.md](results/README.md). **Pictures and 3D models in [docs/depth-networks/](docs/depth-networks) are not under MIT:** the photo of Sm.922 (Ashurbanipal Library Project, © The Trustees of the British Museum) and the models made from it are CC BY-NC-SA 4.0; the drawings of 3D scans, changed by us from [HeiCuBeDa Hilprecht](https://doi.org/10.11588/data/IE8CCN) (Hubert Mara, 2019), and our part of the reliefs are CC BY-SA 4.0. All are listed in [docs/media.json](docs/media.json). The texts were read and edited by the scholars of the [electronic Babylonian Library](https://www.ebl.lmu.de/) and many others: [SOURCES.md](SOURCES.md) for data, [LITERATURE.md](LITERATURE.md) for articles and books. They have not reviewed this project and are not responsible for our mistakes. The layout of this repository and several working rules were inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human).

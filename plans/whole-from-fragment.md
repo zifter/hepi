@@ -52,4 +52,4 @@ A critic, a code reviewer and a verifier worked on the private version. Who has 
 
 ## Sources used
 
-HeiCuBeDa Hilprecht, version 2.0, [doi:10.11588/data/IE8CCN](https://doi.org/10.11588/data/IE8CCN). Licence CC BY-SA 4.0 by the record; **to be confirmed by the maintainer before publication.** The scans are not copied here.
+Mara, Hubert, 2019, "HeiCuBeDa Hilprecht - Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection", [https://doi.org/10.11588/data/IE8CCN](https://doi.org/10.11588/data/IE8CCN), heiDATA, V2. Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The scans are not copied here. The tables of S8 are derived from them and are published under the same licence.

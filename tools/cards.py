@@ -185,6 +185,8 @@ def model_reasons(card, done, now=None):
 def stale(card, i, done, today=None):
     """[(reason, note, link)], the most important first. Age is only added if `today` is given: the page counts it in the browser."""
     last, out = (done or [None])[-1], []
+    if card["status"] == "planned":
+        return out  # nothing has been counted, so nothing can be old
     if last:
         data, code = files(card, i)
         for what, now in (("data_sha256", digest(data)), ("code_sha256", digest(code)), ("rule_sha256", rule_hash(card))):
@@ -317,7 +319,7 @@ def made_with_problems(i, c):
 # ---------- the words of the page ----------
 PAGE = ("title", "answer", "why", "claim", "yes_if", "no_if", "rule_timing", "result", "meaning", "doubt")
 SIZES = ("base", "train", "tune", "test", "counts")  # searched among, learned from, tuned on, tested on, the result in whole numbers
-GOALS = ("found_in_ten", "found_first", "join_vs_copy", "own_vs_other", "copies_removed", "pairs_right", "place_right", "false_pairs", "text_restored", "piece_named", "signs_read", "shape_error", "new_joins", "check")
+GOALS = ("found_in_ten", "found_first", "join_vs_copy", "own_vs_other", "copies_removed", "pairs_right", "place_right", "false_pairs", "text_restored", "piece_named", "signs_read", "shape_error", "relief", "new_joins", "check")
 STAGES = ("sources", "reading", "search", "copies", "eyes", "museum", "text")  # where in the work a question stands; "text": naming and restoring a text
 ICONS = ("pieces", "photo", "text", "search", "list", "compare", "shuffle", "judge", "scan3d", "measure", "train", "count", "lock")
 NODES = ("input", "action", "baseline", "control", "result")
@@ -465,6 +467,9 @@ def reviewer_problems(i, c, root=ROOT):
     return out
 
 
+PLANNED = {"en": "not counted yet", "ru": "ещё не считали"}
+
+
 def problems(i, c, log=None, root=ROOT, text=None):
     """Everything wrong with one card."""
     out = []
@@ -544,6 +549,17 @@ def problems(i, c, log=None, root=ROOT, text=None):
         out += [f"source needs text and url: {s}" for s in c["sources"] if not s.get("text") or not str(s.get("url", "")).startswith("https://")]
         if c["status"] == "planned" and any(v is not None for x in numbers(c).values() for v in x):
             out.append("a planned test has no numbers yet")
+        if c["status"] == "planned":  # nothing that was counted may hide behind this word
+            if any(len((root / f).read_text(encoding="utf8").split()) > 1 for f in data if (root / f).is_file()):
+                out.append("a planned test has rows in its table, so it was counted")
+            if recorded(i, root / "hypotheses"):
+                out.append("a planned test has recorded checks, so it was counted")
+            if log is not None and i in log:
+                out.append("a planned test may not stand in the summary table of HYPOTHESES.md")
+            if any(c[k] != PLANNED for k in ("result", "conclusion")):
+                out.append(f"result and conclusion of a planned test must say '{PLANNED['en']}' and nothing else")
+            if any(re.search(r"(?<![\w-])\d", t) for k in ("answer", "result") for t in c.get("page", {}).get(k, {}).values()):
+                out.append("the answer and the result on the page of a planned test may not give numbers")
         if log is not None and c["status"] != "planned":
             if i not in log:
                 out.append("no entry in HYPOTHESES.md")

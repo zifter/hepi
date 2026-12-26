@@ -14,8 +14,9 @@ VERDICT = {
     "fails": ("Fails", "Не подтвердилось"),
     "not proven": ("Not proven", "Не доказано"),
     "closed": ("Closed", "Закрыто"),
+    "planned": ("Planned", "Задумано"),  # not a verdict: the rule is written, nothing is counted
 }
-MARK = {"holds": "✓", "fails": "✕", "not proven": "?", "closed": "–"}
+MARK = {"holds": "✓", "fails": "✕", "not proven": "?", "closed": "–", "planned": "…"}
 GOAL = {
     "found_in_ten": ("Right piece near the top of the list", "Нужный кусок в начале списка"),
     "found_first": ("Right piece in first place", "Нужный кусок на первом месте"),
@@ -29,6 +30,7 @@ GOAL = {
     "piece_named": ("Naming the composition", "Узнать сочинение"),
     "signs_read": ("Signs read correctly", "Верно прочитанные знаки"),
     "shape_error": ("Precision of the shape", "Точность формы"),
+    "relief": ("Precision of the relief", "Точность рельефа"),
     "new_joins": ("New confirmed joins", "Новые подтверждённые стыки"),
     "check": ("Checking data or a method", "Проверка данных или метода"),
 }
@@ -45,6 +47,7 @@ UI = dict(
     false=("If false", "Если неверно"),
     drawing=("A schematic drawing, not data.", "Рисунок условный, не данные."),
     how=("How we tested it", "Как проверяли"),
+    how_planned=("How we will test it", "Как будем проверять"),
     much=("How much data", "Сколько данных"),
     base=("Searched among", "Среди скольких искали"),
     train=("Learned from", "На чём учили"),
@@ -246,22 +249,23 @@ def scene(i, page):
     return f'<section><h2>{u("idea")}</h2><p>{both(page["scene"]["idea"])}</p><div class="pans">{one(yes, "true", a, "✓")}{one(no, "false", b, "✕")}</div><p class="sm">{u("drawing")}</p></section>'
 
 
-def how(page):
+def how(page, planned=False):
     steps = "".join(
         f'<li><svg class="si" viewBox="0 0 24 24" aria-hidden="true">{icon(s["icon"])}</svg><div><h3>{both(s["title"])}</h3><p>{both(s["text"])}</p></div></li>' for s in page["steps"]
     )
-    return f'<section><h2 id="how-h">{u("how")}</h2>{flow(page["flow"], False)}{flow(page["flow"], True)}<ol class="steps">{steps}</ol></section>'
+    return f'<section><h2 id="how-h">{u("how_planned" if planned else "how")}</h2>{flow(page["flow"], False)}{flow(page["flow"], True)}<ol class="steps">{steps}</ol></section>'
 
 
 def result(i, card, page, pic):
     c = f'<figure class="fig">{chart(card, page, 720)}{chart(card, page, 340)}<figcaption id="chart-cap">{chart_caption(card, page)}</figcaption></figure>' if page["chart"]["metrics"] else ""
-    return f'<section><h2>{u("got")}</h2><p class="big">{both(page["result"])}</p>{c}{extra(pic)}</section>'
+    see = f'<p><a href="{escape(page["see"]["url"])}">{both(page["see"]["text"])}</a></p>' if page.get("see") else ""
+    return f'<section><h2>{u("got")}</h2><p class="big">{both(page["result"])}</p>{see}{c}{extra(pic)}</section>'
 
 
 def recount(card, page):
     """Numbers of an earlier count and warnings that a person wrote into the card."""
     out, m = [], card["plan"]["measure"]
-    f, _, signed = unit(card, [m], page["chart"])
+    f, _, signed = unit(card, [m], page["chart"]) if card.get("before") else (1, 0, False)
     for b in card.get("before", []):
         was, now = b["numbers"].get(m), card["metrics"][m]["value"]
         text = {l: b["why"][l] for l in ("en", "ru")}
@@ -308,6 +312,8 @@ def again(i, card, page, last):
     out = ""
     if cmds:
         note = ("The first command recounts the numbers from a saved table, in seconds.", "Первая команда пересчитывает числа по сохранённой таблице, за секунды.") if runs else ("The command recounts the numbers from a saved table, in seconds.", "Команда пересчитывает числа по сохранённой таблице, за секунды.")
+        if card["status"] == "planned":
+            note = ("Nothing can be recounted yet. The command says what the test needs.", "Пересчитывать пока нечего. Команда скажет, что нужно для проверки.")
         copy = both(("Copy", "Копировать"))
         out += f'<p>{both(note)}{" " + both(("The second repeats the whole test.", "Вторая повторяет весь опыт.")) if runs else ""}</p>'
         out += "".join(f'<div class="cmd"><code>{c}</code><button type="button" data-copy="{c}">{copy}</button></div>' for c in cmds)
@@ -364,7 +370,7 @@ def html(i, card, order, pic, last):
     a = lambda s: escape(s, quote=True)
     k = order.index(i)
     side = lambda j, w, rel: f'<a class="{w}" rel="{rel}" href="{order[j]}.html"><small>{u(w)}</small> <b>{order[j]}</b></a>' if 0 <= j < len(order) else "<span></span>"
-    v = card["verdict"]
+    v = "planned" if card["status"] == "planned" else card["verdict"]
     differs = f"<p>{both(card['verdict_differs'])}</p>" if card.get("verdict_differs") and not re.search(r"\bclosed\b", p["result"]["en"], re.I) else ""  # the author has said it already
     second = f"<p>{both(('By the corrected rule the verdict would be', 'По исправленному правилу вывод был бы'))} «{both(VERDICT[card['second_rule']['verdict']])}».</p>" if card.get("second_rule") else ""
     return (
@@ -376,7 +382,7 @@ def html(i, card, order, pic, last):
         + f'\n<section><h2>{u("why")}</h2><p>{both(p["why"])}</p></section>\n<section class="claim"><h2>{u("claim")}</h2><p>{both(p["claim"])}</p></section>\n'
         + scene(i, p)
         + "\n"
-        + how(p)
+        + how(p, card["status"] == "planned")
         + sizes(p)
         + f'\n<section><h2>{u("when")}</h2><div class="yn"><div><h3>{u("yes")}</h3><p>{both(p["yes_if"])}</p></div><div><h3>{u("no")}</h3><p>{both(p["no_if"])}</p></div></div><p class="sm">{both(p["rule_timing"])}</p>{differs}{second}</section>\n'
         + result(i, card, p, pic)

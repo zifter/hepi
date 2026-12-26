@@ -51,7 +51,7 @@ The level is computed too.
 - **Preregistered:** recorded first, unchanged, variants counted.
 - **Independently repeated:** also came out with new data, or with someone else's own code. Running our code again checks our arithmetic, not the claim.
 
-**All 50 entries so far are exploratory.** Some of their rules were written before counting, but in private notes, so nobody outside can check that. For the others the rule was put into this form afterwards; the card says which. We applied one common rule to these and did not adjust it to the old verdicts. Where the two disagree, the card shows both.
+**The first 49 entries are exploratory;** the first preregistered one is [S6](HYPOTHESES.md#s6). [S8](HYPOTHESES.md#s8) is exploratory too: its rule stood in private notes. Some of the rules of the 49 were written before counting, but in private notes, so nobody outside can check that. For the others the rule was put into this form afterwards; the card says which. We applied one common rule to these and did not adjust it to the old verdicts. Where the two disagree, the card shows both.
 
 ## Time to look again
 
