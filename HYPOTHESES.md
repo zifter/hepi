@@ -459,7 +459,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 ### S1. Can broken edges be matched on photos?
 
 - **Compared:** edge profiles aligned by text lines, joins against strangers.
-- **Result (tuning):** 0.483 [0.33; 0.63]. Touching joins only: 0.431 (n = 9, no interval recorded).
+- **Result (tuning):** 0.483 [0.33; 0.63]. Touching joins only: 0.431 [0.257; 0.622] (n = 9).
 - **Control:** strangers with the same alignment.
 - **Verdict: not proven.** **Verdict changed on 2026-12-25**, was "fails": no signal was seen, but a useful one (0.60) still fits the interval. Gaps between pieces are not the only reason: touching joins did no better.
 - **Weak point:** very few touching joins.
@@ -592,10 +592,10 @@ The full question: from one piece, can the size of the whole tablet and the plac
 <a id="k2"></a>
 ### K2. Does a lot of shared surviving text reveal a copy?
 
-- **Compared:** known joins against 199 copies named in scholars' notes, then against 201 inferred copies whose pieces share no text.
+- **Compared:** known joins against 202 copies named in scholars' notes, then against 194 inferred copies whose pieces share no text.
 - **Result (tuning):** 0.858 [0.813; 0.896] on the first set, 0.577 [0.513; 0.639] on the second.
 - **Control:** pieces of equal size: 0.815.
-- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 0.858 and 0.577 as well, and 0.811 for the control.
+- **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 0.858 and 0.577 as well, and 0.811 for the control, with 199 and 201 copies.
 - **Verdict: holds, but only when the copies overlap.** Different tablets with different parts of one composition look like joins.
 - **Weak point:** the second case is the one that matters most for new finds.
 - **Code:** [not_copy.py](src/not_copy.py).

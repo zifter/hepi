@@ -60,16 +60,16 @@
     "ru": "Копии без общего текста похожи на стыки."
    },
    "how": {
-    "en": "201 inferred copies that need not overlap: 0.577, so true.",
-    "ru": "201 выведенная копия, где общего может не быть: 0.577, то есть так и есть."
+    "en": "194 inferred copies that need not overlap: 0.577, so true.",
+    "ru": "194 выведенные копии, где общего может не быть: 0.577, то есть так и есть."
    },
    "metric": "inferred"
   }
  ],
  "plan": {
   "data": {
-   "en": "396 known joins, 199 copies named in notes, 201 inferred copies.",
-   "ru": "396 известных стыков, 199 копий из заметок, 201 выведенная копия."
+   "en": "396 known joins, 202 copies named in notes, 194 inferred copies.",
+   "ru": "396 известных стыков, 202 копии из заметок, 194 выведенные копии."
   },
   "unit": {
    "en": "tablet",

@@ -168,7 +168,12 @@
  "made_with": {
   "programs": {
    "Python": "3.13",
-   "numpy": "2.5.5"
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0",
+   "opencv": "5.1.0.95",
+   "torch": "2.16.0",
+   "transformers": "5.27.1"
   },
   "programs_from": "working copy",
   "data": [
@@ -446,8 +451,8 @@
    "ru": "Допустимые 5 из 100 входят в разброс: проверка была слишком мала, чтобы решить. Без кусков, которые на фото вышли намного больше, чем в каталоге музея (видимо, неверный масштаб), запрет потерял 2 стыка из 80, и условие было бы выполнено. После исправления масштаба почти такой же счёт дал 6 из 118. Первая проверка, 0 потерь из 22, была слишком мала, и 18 тех стыков вошли и в новую."
   },
   "lost": {
-   "en": "The code is not published; the version of the photos was not recorded.",
-   "ru": "Код не выложен; версия фотографий не записана."
+   "en": "The code is not published; the version of the photos was not recorded. The versions of the programs were not written down with the run: they come from the list of packages (uv.lock) saved earlier the same day, so they are almost certainly the same.",
+   "ru": "Код не выложен; версия фотографий не записана. Версии программ при прогоне не записали: они взяты из списка пакетов (uv.lock), сохранённого раньше в тот же день, так что почти наверняка те же."
   },
   "sizes": {
    "base": {

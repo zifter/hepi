@@ -4,7 +4,7 @@
 
 | Question | Best answer so far | Limit | What would settle it |
 | --- | --- | --- | --- |
-| Which text is it? | On literary pieces from CDLI the right one comes first in 0.903, the measure of eBL gives 0.828 ([I1](../HYPOTHESES.md#i1)) | On eBL not proven: 0.468 against 0.403, 62 pieces | More labelled lines for eBL |
+| Which text is it? | On literary pieces from CDLI the right one comes first in 0.903, the measure of eBL gives 0.828 ([I1](../HYPOTHESES.md#i1)) | On eBL not proven: 0.475 against 0.410, 61 pieces | More labelled lines for eBL |
 | Which line? | Right to within 2 in 0.896 on CDLI | 0.571 on eBL, we asked for 0.85 | The same |
 | Can it say "I do not know this text"? | Yes: 0.003 false claims when the text was removed | It claims to know only a third of the known texts | Real pieces that nobody has identified, judged by a specialist |
 

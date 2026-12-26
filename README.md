@@ -81,7 +81,7 @@ All five are open to everyone.
 | --- | --- | --- |
 | 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 49 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
 | 2. Identify a fragment | Which composition is it, and which part of it? | **Open, first test done.** Works on literary pieces from CDLI, not proven on eBL: [I1](HYPOTHESES.md#i1) |
-| 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open, first test done.** Copies help, and one gap in ten is filled reliably: [G1](HYPOTHESES.md#g1) |
+| 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open, first test done.** Copies help, and one gap in nine is filled reliably: [G1](HYPOTHESES.md#g1) |
 | 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open.** For 3D models from photos we recommend Marigold V2, the best of five networks by the signs on 45 new tablets; Depth Anything V2 Large also works, for drafts: [comparison](https://zifter.github.io/hepi/depth-networks.html) |
 | 5. Undeciphered scripts | Can the same methods help with proto-Elamite? | **Open.** First test done on artificially broken tablets. The write-up will come as a pull request |
 
