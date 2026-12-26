@@ -168,7 +168,9 @@
  "made_with": {
   "programs": {
    "Python": "3.13",
-   "numpy": "2.5.5"
+   "numpy": "2.5.5",
+   "opencv": "5.1.0.95",
+   "torch": "2.16.0"
   },
   "programs_from": "working copy",
   "data": [

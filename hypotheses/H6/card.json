@@ -178,11 +178,6 @@
   "programs_from": "working copy",
   "data": [
    {
-    "name": "eBL text snapshot 2023, Zenodo 10018951",
-    "version": "2023",
-    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
-   },
-   {
     "name": "W3Dge, Zenodo 20608307",
     "version": "not recorded",
     "md5": "not recorded"
@@ -201,10 +196,6 @@
  },
  "code": [],
  "sources": [
-  {
-   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
-   "url": "https://zenodo.org/records/10018951"
-  },
   {
    "text": "Modern wedge impressions in 3D, Zenodo 20608307, CC BY 4.0",
    "url": "https://zenodo.org/records/20608307"
