@@ -7,7 +7,7 @@
 
 A network gives no millimetres and bends the large shape. So the large shape comes from the outlines, and only the small relief, the wedges, comes from
 the network. One recipe serves all five networks; two numbers of each were chosen in the same way on five tuning tablets. `--settings` takes older
-recipes: `earlier`, with other numbers, for marigold and v2-large, and `first`, the recipe of the first test, for v2-large.
+recipes: `earlier`, with other numbers, for marigold and v2-large; `depth-only`, without the slopes, for marigold and moge2; and `first`, the recipe of the first test, for v2-large.
 
 Before: depth_nets.py --net NET NAME. Inputs in JOINS_DATA/depth:
   photos/NAME.png       the front, cut out on black; --mm is the size of its pixel in millimetres
@@ -95,6 +95,7 @@ def first(hull, m, g, small, deep, gain, border):
 # (gain, border). `equal`: 27 pairs tried for each output of each network on the tuning tablets, aim: agreement of the signs minus error of the shape in mm
 SETTINGS = {
     "equal": {"marigold": (2.2069, 5), "moge2": (2.1536, 3), "v2-large": (0.073616, 5), "da3": (44.782, 8), "v2-small": (5.4012, 5)},
+    "depth-only": {"marigold": (2.5355, 5), "moge2": (2.0401, 3)},
     "earlier": {"marigold": (1.3, 5), "v2-large": (0.07, 5)},
     "first": {"v2-large": (0.10, 3)},
 }
@@ -108,12 +109,13 @@ def in_mm(d, s, m, g):
     return d * max((a * b).sum() / (a * a).sum(), 0)
 
 
-def maps(net, name, mask):
+def maps(net, name, mask, settings="equal"):
     d = depth(net, name, mask.shape)
     if net not in SLOPES:
         return dict(small=d, deep=d)
     s = slopes(net, name, mask)
-    return dict(small=s, deep=in_mm(d, s, mask, PIXEL))
+    d = in_mm(d, s, mask, PIXEL)
+    return dict(small=d if settings == "depth-only" else s, deep=d)
 
 
 def maker(net, settings="equal"):
@@ -206,7 +208,7 @@ def from_scan(name, net, control=None, other=None, settings="equal"):
     T, m, raw = scan(name)
     top, D = T[m].max(), {}
     if control != "outlines":
-        D = maps(net, other if control == "stranger" else name, m)
+        D = maps(net, other if control == "stranger" else name, m, settings)
     if control == "mirror":
         D = {k: v[:, ::-1] for k, v in D.items()}
     make = maker(net, settings) if D else lambda hull, m, g: hull
@@ -238,7 +240,7 @@ def build(name, net, mm, settings="equal"):
     rows, a = reach(P / f"{name}-side.png", True, np.ptp(np.flatnonzero(m.any(1))) + 1, mm)
     cols, b = reach(P / f"{name}-end.png", False, np.ptp(np.flatnonzero(m.any(0))) + 1, mm)
     full = lambda x, some: np.interp(np.arange(len(some)), np.flatnonzero(some)[0] + np.arange(len(x)), x)
-    Z = body(m, full(rows, m.any(1)), full(cols, m.any(0)), max(a, b) + 1, maker(net, settings), **maps(net, name, m))
+    Z = body(m, full(rows, m.any(1)), full(cols, m.any(0)), max(a, b) + 1, maker(net, settings), **maps(net, name, m, settings))
     out = WORK / f"depth/relief-{net}"
     out.mkdir(parents=True, exist_ok=True)
     np.save(out / f"{name}.npy", Z.astype("f4"))
