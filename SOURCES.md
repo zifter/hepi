@@ -62,7 +62,7 @@ There are **no tablet photos** in this tier. The museums own them, and most may 
 | `heicubeda-info` and `heicubeda-views` | H. Mara | 40 MB and 10.6 GB | CC BY-SA 4.0 | in the record |
 | `--parts N`: 3D models, part C of HeiCuBeDa | H. Mara | see below | CC BY-SA 4.0 | see below |
 
-*HeiCuBeDa Hilprecht, Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection*, version 2.0, [doi:10.11588/data/IE8CCN](https://doi.org/10.11588/data/IE8CCN). The whole dataset is 584 GB. Part C is 323 GB in 20 archives. The licence was read on 2026-12-25 from the heiDATA record of version 2. For a first test take part 2, the smallest: `python src/fetch.py 3d --parts 2`. We used 14 parts, 168 GB with the side views, and that was enough for C4.
+*HeiCuBeDa Hilprecht, Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection*, version 2.0, [doi:10.11588/data/IE8CCN](https://doi.org/10.11588/data/IE8CCN). The whole dataset is 584 GB. Part C is 323 GB in 20 archives. The licence was read on 2026-12-26 on the tab "Terms" of the record. [How to cite it](#pictures-on-our-page). For a first test take part 2, the smallest: `python src/fetch.py 3d --parts 2`. We used 14 parts, 168 GB with the side views, and that was enough for C4.
 
 | Part | GB | md5 | Part | GB | md5 |
 | ---: | ---: | --- | ---: | ---: | --- |
@@ -87,7 +87,7 @@ There are **no tablet photos** in this tier. The museums own them, and most may 
 | Drawings of the 3D scans of 13 tablets, HS 768 to HS 929 | H. Mara, [HeiCuBeDa Hilprecht](https://doi.org/10.11588/data/IE8CCN); Hilprecht Collection, Jena | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the drawings too |
 | Reliefs of the same 13 tablets as the networks saw them, without the photo and its colour | computed by us from photos of [CDLI](https://cdli.earth), with the outline of the scan | our part: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), like the scans. The photos they were computed from are under the [CDLI terms](https://cdli.earth/terms-of-use), which allow only non-commercial use and say nothing about computed reliefs. The photos themselves are not here |
 
-**Licence of HeiCuBeDa:** CC BY-SA 4.0 by our reading of the heiDATA record (version 2, 2026-12-25); DataCite only says "Custom terms specific to this dataset". The exact words of the record are being checked.
+**HeiCuBeDa:** Mara, Hubert, 2019, "HeiCuBeDa Hilprecht - Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection", [https://doi.org/10.11588/data/IE8CCN](https://doi.org/10.11588/data/IE8CCN), heiDATA, V2. Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), read on 2026-12-26 on the tab "Terms" of [the record](https://doi.org/10.11588/data/IE8CCN): "Licensed under a Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)." DataCite says "Custom terms" because the licence was entered there as text. Changed by us: we drew the scans under a light of our own, took their outlines, and measured them.
 
 ## Datasets we know of but did not use
 
