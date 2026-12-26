@@ -169,7 +169,11 @@
   "en": "A critic read it, it was corrected, and the critic said “go”, before any network ran on the new tablets. The exploratory numbers were known when it was written. Failure is checked first: if an interval is above zero but ends below 0.02, there is a difference, but smaller than what matters. “Holds” means “ahead”, not “ahead by at least 0.02”. Signs and shape are reported separately.",
   "ru": "Критик прочёл правило, его исправили, и критик его одобрил, всё до запуска сетей на новых табличках. Разведочные числа при составлении были известны. Сначала проверяется провал: если интервал выше нуля, но кончается ниже 0.02, разница есть, но она меньше важной. «Подтверждено» значит «впереди», а не «впереди не меньше чем на 0.02». Знаки и форма сообщаются отдельно."
  },
- "prereg": null,
+ "prereg": {
+  "draft_pr": "https://github.com/zifter/hepi/pull/17",
+  "plan_commit": "1bf2348ee6b1b6c1875f2c54f32a2a2df2d59b3f",
+  "rule_sha256": "64be738a86c8d98b90f49abff7135065ea7f28988e29fc9a6ca42c487c68398e"
+ },
  "metrics": {
   "gain": {
    "label": {
