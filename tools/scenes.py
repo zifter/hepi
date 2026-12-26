@@ -785,6 +785,28 @@ scene(
 )
 
 
+def _s7(good):
+    """Two spots of a dig, each with four tablets: alike within a spot, or mixed."""
+    big, small = (52, 42), (30, 24)
+    left, right = ([big] * 4, [small] * 4) if good else ([big, small, small, big], [small, big, big, small])
+    out = ""
+    for x, sizes, en, ru in ((8, left, "one spot", "одно место"), (188, right, "another spot", "другое место")):
+        out += f'<ellipse class="hair" fill="none" cx="{x + 82}" cy="104" rx="82" ry="82"/>' + tx(x + 82, 204, en, ru, "m")
+        for k, (w, h) in enumerate(sizes):
+            cx, cy = x + 48 + 66 * (k % 2), 74 + 58 * (k // 2)
+            out += solid(cx - w / 2, cy - h / 2, w, h, ("xxx", "xxx") if w > 40 else ("xx",), d=7 if w > 40 else 4, s=9 if w > 40 else 7, pad=8 if w > 40 else 7)
+    return out
+
+
+scene(
+    "S7",
+    _s7(True),
+    _s7(False),
+    ("Each spot has tablets of its own size and thickness. A stray tablet could be brought back to its set.", "В каждом месте таблички своего размера и своей толщины. Отбившуюся можно вернуть в её комплект."),
+    ("Each spot holds large and small, thick and thin. The look says nothing about the spot.", "В каждом месте вперемешку большие и малые, толстые и тонкие. Вид ничего не говорит о месте."),
+)
+
+
 # ---------- copies, the rest ----------
 def _k1(good):
     out = piece(14, 58, 80, 84, ("xxxx", "xxxx", "xxxx"), r=5, s=12) + label(54, 164, "we look for its neighbour", "ищем её соседа", 110) + arrow(104, 100, 142, 100)
