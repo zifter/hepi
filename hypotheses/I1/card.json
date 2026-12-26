@@ -79,8 +79,8 @@
  ],
  "plan": {
   "data": {
-   "en": "Pieces of 5 lines and up to 5 signs, cut by the computer from tablets that are already identified: 359 literary ones from CDLI (267 with a line on another tablet) and 310 from eBL (62). Four noise limits and two models of confidence were tried on the other half of the tablets.",
-   "ru": "Обломки в 5 строк и до 5 знаков, вырезанные компьютером из уже узнанных табличек: 359 литературных из CDLI (у 267 хоть одна строка есть на другой табличке) и 310 из eBL (у 62). На другой половине табличек испробованы четыре порога шума и две модели уверенности."
+   "en": "Pieces of 5 lines and up to 5 signs, cut by the computer from tablets that are already identified: 359 literary ones from CDLI (267 with a line on another tablet) and 310 from eBL (61). Four noise limits and two models of confidence were tried on the other half of the tablets.",
+   "ru": "Обломки в 5 строк и до 5 знаков, вырезанные компьютером из уже узнанных табличек: 359 литературных из CDLI (у 267 хоть одна строка есть на другой табличке) и 310 из eBL (у 61). На другой половине табличек испробованы четыре порога шума и две модели уверенности."
   },
   "unit": {
    "en": "tablet",
