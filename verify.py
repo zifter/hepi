@@ -5,6 +5,9 @@
   python verify.py T7 --record   also save the outcome in hypotheses/T7/checks/ for a pull request
   python verify.py T1 --answers my.csv --model NAME --effort LEVEL --program "NAME VERSION"
                                  count answers you got yourself from a language model, in a table like the saved one; add --record to save the outcome
+  python verify.py T7 --add FOLDER --to train|test|search
+                                 count T7 again with new material: more cases to learn from, new tablets to test on, or more pieces to search. Says first
+                                 what changes; --plan stops there. The published result stays, every count gets its own file in hypotheses/T7/checks/
   python verify.py --list        all questions, and what can be checked where
   python verify.py --stale       what is due for another look, and why
   python verify.py --all         recount every saved table
@@ -252,7 +255,7 @@ def report(i, card, r, full, answers=None):
         s = card["second_rule"]
         L += ["", f"  A second rule. {s['note']['en']}"] + ["    " + rule_text(c, card, r["known"]) for part in ("success", "controls", "failure") for c in s[part]]
         L += [f"  Verdict by the second rule: {C.verdict(dict(card, rule=s), r['known'])}. It does not replace the first.", ""]
-    L.append(f"  Evidence: {C.level(card, C.checks(i))[0]}. {STATUS_NOTE(card, full) if not answers else 'Counted from answers of your own.'}")
+    L.append(f"  Evidence: {C.level(card, C.checks(i), C.reruns(i))[0]}. {STATUS_NOTE(card, full) if not answers else 'Counted from answers of your own.'}")
     L.append(f"  RESULT: {SAY[r['result']]}")
     return "\n".join(L)
 
@@ -320,7 +323,21 @@ def record(i, card, r, full, by, llm=None):
 
 def account():
     r = subprocess.run(["git", "config", "user.name"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    return r if C.re.fullmatch(r"[A-Za-z0-9-]{1,39}", r) else None
+    return r if C.ACCOUNT.fullmatch(r) else None
+
+
+def additions():
+    """What lies in JOINS_DATA/additions/, for --stale."""
+    import addition
+
+    out = []
+    for p in sorted((DATA / "additions").glob("*/addition.json")):
+        a = addition.Addition(p.parent)
+        if a.problems:
+            print(f"{p.parent.name} in {DATA.name}/additions is not ready: {a.problems[0]}")
+        else:
+            out.append(a.about())
+    return out
 
 
 def main():
@@ -332,7 +349,13 @@ def main():
     a.add_argument("--answers", metavar="CSV", help="your own answers of a language model, a table with the columns of data.csv")
     for f in ("model", "effort", "program"):
         a.add_argument("--" + f, help="of the language model, with --answers")
+    a.add_argument("--add", metavar="FOLDER", help="new material, see hypotheses/README.md")
+    a.add_argument("--to", choices=("train", "test", "search"), help="what the new material is for, with --add")
+    a.add_argument("--plan", action="store_true", help="with --add: only say what would change")
     a = a.parse_args()
+    if a.add or a.to or a.plan:
+        if not (a.add and a.to) or len(a.ids) != 1 or a.full or a.all or a.record or a.stale or a.list or a.answers or a.model or a.effort or a.program:
+            sys.exit("--add and --to go together, for one ID and without other options; every count with new material is recorded by itself")
     llm = None
     if a.answers or a.model or a.effort or a.program:
         if not (a.answers and a.model and a.effort and a.program) or len(a.ids) != 1 or a.full or a.all:
@@ -343,6 +366,8 @@ def main():
         if not Path(a.answers).is_file():
             sys.exit(f"No file {a.answers}")
         llm = dict(model=a.model, effort=a.effort, program=name, program_version=version)
+    if a.by and not C.ACCOUNT.fullmatch(a.by):
+        sys.exit(f"--by: '{a.by}' is no GitHub account name (letters, digits and hyphens, at most 39)")
     cards = C.load()
     if a.list:
         for s, text in C.STATUS.items():
@@ -352,7 +377,9 @@ def main():
                 print(f"  {i:4} {cards[i]['verdict']:10}  {cards[i]['question']['en']}")
         return
     if a.stale:
-        due = [(C.REASONS.index(s[0][0]), i, s) for i, c in cards.items() if (s := C.stale(c, i, C.checks(i), date.today()))]
+        local = additions()
+        look = lambda i, c: sorted(C.stale(c, i, C.checks(i), date.today()) + C.newer_data(i, local), key=lambda r: C.REASONS.index(r[0]))
+        due = [(C.REASONS.index(s[0][0]), i, s) for i, c in cards.items() if (s := look(i, c))]
         for _, i, s in sorted(due, key=lambda x: x[0]):
             print(f"{i:4} " + "\n     ".join(f"{r}: {n['en']}" for r, n, _ in s))
         print(f"\n{len(due)} of {len(cards)} are due. Taking one of them is a good first pull request.")
@@ -363,8 +390,16 @@ def main():
     if not ids:
         return print(__doc__)
     by = a.by or account()
-    if a.record and not by:
+    if (a.record or a.add and not a.plan) and not by:
         sys.exit("Add --by and your GitHub account name")
+    if a.add:
+        import rerun
+
+        i = ids[0]
+        if i not in cards:
+            sys.exit(f"No card {i}. See: python verify.py --list")
+        rerun.run(i, cards[i], a.add, a.to, by, a.plan)
+        return
     bad = 0
     for i in ids:
         if i not in cards:

@@ -7,6 +7,7 @@ One folder for each question. The card is the single source for the web page, fo
 | `<ID>/card.json` | question, hypothesis, rule, numbers, conclusion, in English and Russian |
 | `<ID>/data.csv` | one row per query or pair, without numbers of fragments. The numbers of the card are counted from it |
 | `<ID>/checks/<date>-<account>.json` | one file for each time somebody counted it again. Never edited, never deleted |
+| `<ID>/checks/<date>-<account>-added-<name>-<mode>.json` | one file for each count [with new material](#new-material) |
 
 The tables come from the eBL data and are published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The tables of T13 and K6 come from TLHdig (G. Müller, D. Prechel, E. Rieken, D. Schwemer) and are published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
@@ -25,6 +26,63 @@ python verify.py --stale         # what is due for another look, and why
 - **needs data:** it needs museum photos, large downloads or names that we withhold.
 - **not portable yet:** the code or the deciding table is not published yet. A side table may be there.
 - **planned:** the rule is recorded, nothing is counted.
+
+## New material
+
+Found new pieces, joins or copies? Put them into a folder and count an old question again:
+
+```bash
+python tools/addition.py my-joins                              # is the format right? prints the md5 of every file
+python verify.py T7 --add my-joins --to test --plan            # only say what would change
+python verify.py T7 --add my-joins --to test --by your-account # say it, then count
+```
+
+| `--to` | What the new material is for | What it can show |
+| --- | --- | --- |
+| `train` | more cases to learn from; the check stays the same, row for row | does more training help? No new proof, the check was used before |
+| `test` | new tablets to test on; program and settings are frozen | an **independent check**, if there are at least 30 new tablets. Independent means that no match with old or tested tablets was found, by number or by text; short, changed or cut texts can be missed. New and old tablets are shown apart, never as one number |
+| `search` | more pieces to search in; the program is frozen and both sides of the comparison are counted again | does the result hold in a larger collection? No new proof |
+
+The folder holds `addition.json` and at least one kind of data:
+
+```json
+{"name": "my-joins", "version": "1", "date": "2027-01-31", "licence": "CC BY 4.0",
+ "source": "Who published it, where", "url": "https://example.org",
+ "files": {"fragments.json": "<md5>", "pairs.csv": "<md5>"}}
+```
+
+- `fragments.json`: a list of pieces, each written like a record of the eBL snapshot. Remarks such as "+ K.123" are read as joins, as in the snapshot.
+- `pairs.csv`: `a,b,kind,type,sure,source`. `kind` is `join` or `copy`; `type` of a join is `contact`, `gap` or `unknown`, of a copy empty; `sure` is `yes` or `no`; `source` says who stated it. Example: `K.123,K.456,join,gap,yes,Smith 2027 p. 5`.
+- `cdli.atf` and `cdli_cat.csv`: tablets in the format of CDLI. Only I1 and G1 read them, and those two do not read `pairs.csv` for cases, only to learn which pieces are one tablet.
+
+Keep the folder outside git, for example in `data/additions/my-joins`: there `python verify.py --stale` sees it and names the cards that were not counted with it yet. If you change a file, raise the version.
+
+**What the program guards.**
+
+- A tablet never trains and tests. Pieces tied by any stated join, old or new, sure or not, are one tablet; so are pieces with the same CDLI number, if one of them is new, and the museum numbers that one CDLI row names together. A pair or a piece that is thrown out gives no case, but what it says about "one tablet" is still used. If this ties a tuning tablet to a tablet of the check, the tuning tablet leaves the training (`train`), or the other one leaves the check, before and now (`test`, `search`).
+- An old tablet under a new number is no new tablet. Museum numbers, accession numbers and CDLI numbers are compared part by part, without leading zeros. Then the texts are compared by their rows of three signs, if both have at least 10. A new piece is thrown out if twice the common rows, divided by the sum of the rows of both texts, is at least 0.55; or if at least 90% of its own rows are in one old text and both have at least 20 rows. This is far from sure: see below.
+- A tablet counts as new only if no piece of it was in the tuning half or in the old check. A test on new tablets uses up all their pieces and every number in its pairs, for every card. If a later test has one of these pieces, by its number or by its text, the whole later test is not independent.
+- **Fewer than 30 new tablets give no verdict**, only "not proven", and no independent check. Every number in the rule of the card needs 30. Where a number compares two kinds of pairs, as in K2, each kind needs 30, and thirty copies of one tablet count once. The code review proposed the 30 (`FEWEST` in `tools/cards.py`); @zifter confirmed it on 2026-12-26.
+- "Before" and "now" are compared only on questions that count on both sides; the program shows the size of each side. If a new join names an old piece as the partner of an old question, that piece is no candidate on either side.
+- Old answers and old halves stay as they are. A piece that is in no half stops the program instead of slipping into the tuning half.
+- Doubles, unclear pairs and pieces whose signs do not look like those of the snapshot are thrown out, and the program says how many and why. A record of the snapshot is never replaced.
+- The file in `checks/` is written before the numbers are known, and the program counts the runs. **Do not try several additions and keep the best:** the old check is used, so name them all.
+
+**What it cannot see.**
+
+- **A deleted record.** Whoever deletes a file in `checks/` before the pull request hides that run, and nothing notices.
+- **Which tablets others have tested.** The list of tested pieces and their texts stays on your computer, in `work/tested/`: with short checksums anybody could find the museum numbers by trying them all. The public file has only the length of the list and one checksum of all of it. So keep `work/tested/`, and ask the authors of earlier tests for their lists. If a list is missing, the program says so, and the new test is not called independent.
+- **Many old tablets under new numbers.** Of 97 tablets that eBL and CDLI both have, the text gives away 67 if only surviving signs are compared: 23 are too short, 7 read too differently. For new eBL pieces the program reads the field `signs`, which has restored signs too; there it is 58 of 97. The program says how many new pieces are too short to compare.
+- **A part of an old piece.** If the known doubles are cut to a quarter of their lines, 78% pass, if cut to half, 58%. These were read by two teams; a part copied sign for sign is caught if it has 20 rows.
+- **A changed text,** by a new reading or on purpose. Of 41 real tuning tablets under new numbers 3 pass if one sign in ten is changed, 25 if one in five, 39 if three in ten.
+- **Good copies thrown out by mistake:** 10% of the comparable eBL records of the snapshot would be, and 11% of eBL and CDLI together. [How all this was measured](../log/2026-12-25-count-again-with-new-material.md).
+- **Signs that do not fit the text.** `signs` and `atf` must have the same number of lines, but nobody checks that they say the same.
+
+The published result never changes. The new file keeps the data, the sizes, both sides, the difference with its interval, the rule and the verdict that follows from it; `python tools/cards.py` works the verdict out again. The table of single cases stays in `work/reruns/`.
+
+**Which cards can do it:** T7, K1, I1 and G1 in all three modes, K2 for `test` (it learns nothing and searches nothing). For every other card the program says what is missing. The deciding number of I1 speaks of CDLI literary texts: only CDLI tablets can change or test it, and more training does not touch it, only how sure the program is of its answers. Neither I1 nor G1 has been tried with new material at full size yet.
+
+With data other than those named in the card the run is a trial, and nothing follows from it. The content decides, not the md5: one space more changes nothing. A trial on made-up tablets stays in `work/`. A trial on a part of the open data, or on a changed copy, shows numbers of real tablets, so it is recorded like every other run and marked as a trial.
 
 ## Add one
 
