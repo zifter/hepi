@@ -166,8 +166,8 @@
  },
  "rule_written": "before",
  "rule_note": {
-  "en": "Changed after a critic read it, before any network ran on the new tablets. Not registered yet. The exploratory numbers were known when it was written. Failure is checked first: if an interval is above zero but ends below 0.02, there is a difference, but smaller than what matters. “Holds” means “ahead”, not “ahead by at least 0.02”. Signs and shape are reported separately.",
-  "ru": "Исправлено после замечаний критика, до запуска сетей на новых табличках. Пока не зарегистрировано. Разведочные числа при составлении были известны. Сначала проверяется провал: если интервал выше нуля, но кончается ниже 0.02, разница есть, но она меньше важной. «Подтверждено» значит «впереди», а не «впереди не меньше чем на 0.02». Знаки и форма сообщаются отдельно."
+  "en": "A critic read it, it was corrected, and the critic said “go”, before any network ran on the new tablets. The exploratory numbers were known when it was written. Failure is checked first: if an interval is above zero but ends below 0.02, there is a difference, but smaller than what matters. “Holds” means “ahead”, not “ahead by at least 0.02”. Signs and shape are reported separately.",
+  "ru": "Критик прочёл правило, его исправили, и критик его одобрил, всё до запуска сетей на новых табличках. Разведочные числа при составлении были известны. Сначала проверяется провал: если интервал выше нуля, но кончается ниже 0.02, разница есть, но она меньше важной. «Подтверждено» значит «впереди», а не «впереди не меньше чем на 0.02». Знаки и форма сообщаются отдельно."
  },
  "prereg": null,
  "metrics": {
@@ -282,8 +282,8 @@
   "ru": "ещё не считали"
  },
  "weak": {
-  "en": "Outlines and the fit of photo to scan come from the scan, and only the front is measured. The measure does not tell signs from chips and scratches. The networks run at different resolutions. The limit of 0.6 leaves out badly broken tablets more often. Whether the networks have seen photos of CDLI or these scans is unknown.",
-  "ru": "Силуэты и совмещение снимка со сканом берутся со скана, измеряется только лицо. Мера не отличает знаки от сколов и царапин. Сети работают в разном разрешении. Порог 0.6 чаще выкидывает сильно сколотые таблички. Видели ли сети фото CDLI или эти сканы, неизвестно."
+  "en": "Outlines and the fit of photo to scan come from the scan, and only the front is measured. The measure does not tell signs from chips and scratches. The networks run at different resolutions. The limit of 0.6 also drops tablets whose photo fits: broken, worn, or with a large empty field. Whether the networks have seen photos of CDLI or these scans is unknown.",
+  "ru": "Силуэты и совмещение снимка со сканом берутся со скана, измеряется только лицо. Мера не отличает знаки от сколов и царапин. Сети работают в разном разрешении. Порог 0.6 отбрасывает и верно совмещённые таблички: сколотые, стёртые, с большим пустым полем. Видели ли сети фото CDLI или эти сканы, неизвестно."
  },
  "learned": {
   "en": "not counted yet",

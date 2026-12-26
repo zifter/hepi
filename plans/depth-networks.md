@@ -2,7 +2,7 @@
 
 Status: plan
 
-The rule is in the card, where a script can check it: [hypotheses/S6/card.json](../hypotheses/S6/card.json). A critic read it, and it was corrected on 2026-12-26. It is not registered yet, and no network may run on the new tablets before that.
+The rule is in the card, where a script can check it: [hypotheses/S6/card.json](../hypotheses/S6/card.json). A critic read it, it was corrected, and the critic said "go" on 2026-12-26. No network may run on the new tablets before it is registered in a public draft pull request.
 
 ## Rule, written before counting
 
@@ -18,21 +18,37 @@ The rule is in the card, where a script can check it: [hypotheses/S6/card.json](
 - **Sizes:** 5 networks, 5 tuning tablets, 45 test tablets. We train nothing.
 - **Success if:** the lower end of the interval is above 0 against each of the four, the right tablet beats another one by more than 0.3, and the shape is not worse than that of MoGe-2 by 0.05 mm or more.
 - **Failure if:** the upper end of the interval is below 0.02 against at least one of the four. This is checked first: an interval above zero that ends below 0.02 is a failure, there is a difference, but smaller than what matters. Anything between is *not proven*. "Holds" means "ahead", not "ahead by at least 0.02"; that we write only if the lower end is above 0.02.
-- **Who counts:** scans of HeiCuBeDa with a CDLI number, shorter side of the front at least 3 cm, file up to 400 MB, none used before: 423. Sorted by number, drawn by lot with the seed 0. Whether a photo exists turns out in that order. Taken if photo and scan fit by 0.6 or better ([photo_on_scan.py](../src/photo_on_scan.py)), until there are 45. An agent looked at the fits; a wrong one could be left out only before the networks run. The first 39: 7 without a photo, 2 below the limit (HS 801: 0.063, HS 1029: 0.531). HS 1029 seems to fit by eye; it is counted in a separate row, outside the verdict. After the list is fixed no tablet is replaced: if a network gives no answer, we repair the run.
+- **Who counts:** scans of HeiCuBeDa with a CDLI number, shorter side of the front at least 3 cm, file up to 400 MB, none used before: 423. Sorted by number, drawn by lot with the seed 0. Whether a photo exists turns out in that order. Taken if photo and scan fit by 0.6 or better ([photo_on_scan.py](../src/photo_on_scan.py)), until there are 45. An agent looked at the fits; a wrong one could be left out only before the networks run. [The list](#the-tablets) is fixed: no tablet is replaced, and if a network gives no answer, we repair the run.
 - **What this test can detect:** from the spread on the eight tablets, 0.031, a true difference of 0.02 against MoGe-2 is seen in 99% of cases, 0.013 in 83%. That spread is itself uncertain, 0.020 to 0.062; at 0.062 a difference of 0.02 is seen in 60%. If the shapes are equal, the condition on the shape is met in 91%.
 - **Controls:** the answer for another tablet, which mostly catches mixed-up files; a mirrored answer; outlines without a network; brightness instead of a network.
 - **Beside the verdict:** the error of the shape and the depth of the relief for all five; the scan before cleaning; small tablets against large ones; the raw outputs without our recipe. We write "the network is more exact" only if without the recipe the interval of "Marigold V2 minus MoGe-2" is above zero too; otherwise "Marigold V2 with our recipe".
 - **Resolution:** we compare the networks at these settings: V2 Small 518 pixels on the long side, V2 Large and Depth Anything 3 1036, Marigold V2 1024, MoGe-2 1036 at the input and 3600 tokens inside, about 840 x 840. Nothing follows about V2 Small at 1036.
-- **Which program decides:** `verify.py` from `data.csv`. The table is written by a fixed program from one count; on the eight tablets it gave the same numbers as [relief.py](../src/relief.py).
+- **Which program decides:** only `verify.py`, from `data.csv`. The table is written by a fixed program from one count; on the eight tablets it gave the same numbers as [relief.py](../src/relief.py).
 - **Leaks:** outlines and the fit come from the scan, the same for all networks. Whether the networks have seen photos of CDLI or scans of HeiCuBeDa is unknown.
-- **Whom it speaks about:** tablets of the Hilprecht Collection from 3 cm with a CDLI photo that fits the scan. The limit of 0.6 leaves out badly broken ones more often.
+- **Whom it speaks about:** tablets of the Hilprecht Collection from 3 cm with a CDLI photo that fits the scan. The limit of 0.6 also drops tablets whose photo fits: broken, worn, or with a large empty field (three of the four that it dropped).
 - **Variants:** one.
+
+## The tablets
+
+Fixed on 2026-12-26, before any network ran on them. The lot was followed for 59 tablets: 10 have no photo at CDLI, 4 fit below 0.6, 45 are taken. Their fit is 0.635 to 0.87.
+
+HS 1113, 1095, 1067, 1165, 803, 921, 861, 1318, 1176, 1254, 1111, 804, 850, 1316, 931, 838, 1084, 905, 1097, 1046, 928, 1065, 1188, 862, 1138, 1288, 1240, 1155, 1193, 1099, 763, 854, 1007, 841, 857, 1087, 1224, 964, 889, 1199, 1311, 882, 1249, 1291, 1175.
+
+**Outside the verdict, in rows of their own:** every tablet below the limit whose photo lies rightly on the scan by eye: HS 1029 (0.531), 1038 (0.509) and 1259 (0.534). The fourth, HS 801 (0.063), lies wrongly and is not counted.
+
+The counting program is not in this repository. These checksums (SHA-256) show later that nothing was changed. `freeze.json` holds the checksums of the lists, of the log of the lot and of the 96 files that go in; `many.json` holds the two numbers of each recipe, the same as `SETTINGS["equal"]` in [relief.py](../src/relief.py).
+
+    a6154fce0a2dcc8fc59a1b0a182fc4b1de0741f82dbb504766f71ff9ed8168f2  list.json
+    316514aead70de92aa5362e59461bc068eaef3fd5f0e51fe4c6f7521c6813ab7  extra.json
+    8c806af8e98ceb8430a5004da8d8f70c3e87b7bc851c056cdd08a945376cb1e9  freeze.json
+    23fc670dcc3a9284121f1d669003559fbc533431f62fc2c91cb78424193da75c  many30.py
+    bdafad90ee474a21f5e5a3ecfe2fb93631f21183ac575e23f68124390965bb70  many.py
+    9cf96f789d84dc638b14a39f06ef95b5ccf066d7ffa8298a510bf2987a01738d  many.json
 
 ## What must be done first
 
-1. The critic looks at the corrected rule and says "go". The list of tablets with its checksums goes into this plan.
-2. The card without numbers in a draft pull request, and its registration.
-3. A code reviewer says "go". Then the networks run, the count is done once, `data.csv` is written, `verify.py` gives the verdict, and a verifier checks it.
+1. The card without numbers in a draft pull request, and its registration.
+2. A code reviewer says "go". Then the networks run, the count is done once, `data.csv` is written, `verify.py` gives the verdict, and a verifier checks it.
 
 ## What each outcome will change
 
@@ -40,7 +56,7 @@ The rule is in the card, where a script can check it: [hypotheses/S6/card.json](
 | --- | --- |
 | holds | Marigold V2 for models from photos, V2 Large for drafts |
 | signs hold, shape not | Marigold V2 for the signs; no promise about the shape. We write: "ahead by the signs; that the shape is not worse is not proven" |
-| fails, and the interval includes 0 or lies between 0 and 0.02 | by the signs the networks are equal; choose by licence, size and time |
+| fails, and the interval includes 0 or lies between 0 and 0.02 | "by the signs not better than" and the name of each network against which it failed; between these choose by licence, size and time. A failure against one does not make all equal |
 | a rival is ahead (its interval ends below 0) | that rival, where its licence allows it; for commercial work Marigold V2, Depth Anything 3 and V2 Small remain |
 | not proven | "Marigold V2 by our search, not confirmed" |
 
@@ -50,7 +66,7 @@ All on 2026-12-26, after a critic (Claude Opus 5.6) and before any network ran o
 
 ## Reviewers
 
-The critic asked for changes; they are made, and the critic must still say "go". The exploratory rounds had no critic before the count.
+The critic (Claude Opus 5.6, 2026-12-26) asked for eleven changes, read the corrected rule and the list, and said "go". The code reviewer and the verifier are still to come. The exploratory rounds had no critic before the count.
 
 ## Result
 
