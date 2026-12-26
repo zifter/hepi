@@ -45,6 +45,7 @@ NOT_HERE = {  # of the cards that run in full, why these cannot take new data ye
     "T6": "shift.py builds its own artificial breaks from the whole snapshot; new pieces would change the old cases too.",
     "T13": "it searches Hittite texts from TLHdig, which has another format.",
     "K6": "it judges Hittite pairs from TLHdig, which has another format.",
+    "S7": "it reads sizes and field numbers from the CDLI catalogue, not texts, and new finds can tie two places into one, which would move tablets between the halves.",
 }
 
 md5 = lambda p: hashlib.md5(Path(p).read_bytes()).hexdigest()

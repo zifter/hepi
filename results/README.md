@@ -12,7 +12,7 @@ Tables of numbers only: no texts, no photos, no fragment numbers.
 | [depth-networks-sizes.csv](depth-networks-sizes.csv) | [S6](../HYPOTHESES.md#s6): the shorter side of each tablet, from the scan | From the scans |
 | [depth-networks.csv](depth-networks.csv) | [S6](../HYPOTHESES.md#s6), exploratory: five depth networks on 42 scans with drawn light, on 5 photos and on 8 other photos. `D`, `T` and `N` number the tablets of the three rounds | The networks and the measures: yes, with [depth_nets.py](../src/depth_nets.py) and [relief.py](../src/relief.py). Photos are laid over scans by [photo_on_scan.py](../src/photo_on_scan.py) |
 
-One row per query or pair, for 46 entries, is in [hypotheses/](../hypotheses/README.md).
+One row per query or pair, for 47 entries, is in [hypotheses/](../hypotheses/README.md).
 
 - **Rows of the T7 tables:** *baseline* is our earlier trained program, not a plain search. *reciprocal* also asks whether the query is a good result for the candidate. *strict* is the method we stand by: it does not count restorations that a partner could have supplied. *all restorations* counts them all and is too good to be true. *no restorations* ignores them all.
 - **Intervals** come from resampling whole tablets, not single queries.

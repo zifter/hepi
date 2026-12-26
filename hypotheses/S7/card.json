@@ -1,0 +1,993 @@
+{
+ "id": "S7",
+ "track": "joins",
+ "stage": "search",
+ "author": "zifter",
+ "first_done": "2026-12-26",
+ "status": "runs",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Held-out",
+  "ru": "Отложенная часть"
+ },
+ "result": {
+  "en": "0.576 [0.543; 0.610], a weak link, not enough to name the place",
+  "ru": "0.576 [0.543; 0.610], связь слабая: чтобы назвать место, её мало"
+ },
+ "observation": {
+  "en": "Tablets that lay together may have been made together. Excavators noted the spot for thousands of tablets of Uruk, and the catalogue gives their sizes.",
+  "ru": "Таблички, лежавшие вместе, могли и сделать вместе. Для тысяч табличек Урука раскопщики записали место, а каталог даёт размеры."
+ },
+ "question": {
+  "en": "Are tablets from one spot of a dig alike in size?",
+  "ru": "Похожи ли по размеру таблички из одного места раскопа?"
+ },
+ "hypothesis": {
+  "en": "Among the measured records of Uruk, mostly broken pieces, of one period, genre, museum and group of publication, two records from one field lot are closer in thickness, width and height than records from different places: the score is at least 0.55.",
+  "ru": "Среди измеренных записей Урука, в основном обломков, одной эпохи, жанра, музея и группы издания две записи из одного полевого лота ближе по толщине, ширине и длине, чем записи из разных мест: оценка не ниже 0.55."
+ },
+ "if_true": {
+  "en": "A tablet from the same lot is closer in size than a stranger more often than a coin toss would give, also in thickness alone and in large lots.",
+  "ru": "Табличка из своего лота ближе по размеру, чем чужая, чаще, чем при броске монеты; то же для одной толщины и в больших лотах."
+ },
+ "if_false": {
+  "en": "Lots are mixed: the score stays near 0.50.",
+  "ru": "В лотах всё вперемешку: оценка около 0.50."
+ },
+ "h0": {
+  "en": "Inside one period, genre, museum and group of publication the sizes have nothing to do with the lot: 0.50.",
+  "ru": "Внутри одной эпохи, жанра, музея и группы издания размеры не связаны с лотом: 0.50."
+ },
+ "h1": {
+  "en": "The score is above 0.50, and at least 0.55.",
+  "ru": "Оценка выше 0.50 и не ниже 0.55."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "Pieces of one tablet lie in one lot and share its thickness.",
+    "ru": "В лоте лежат куски одной таблички, и толщина у них общая."
+   },
+   "how": {
+    "en": "Counted again in lots of 10 or more, where such pairs are few. Pairs with exactly the same museum number, or named as a possible join, never count. Numbers that differ only by a letter did count; without them the rule still holds.",
+    "ru": "Посчитано отдельно в лотах от 10 табличек, где таких пар мало. Пары с одинаковым музейным номером и названные возможным стыком не считаются. Номера, разные лишь буквой, считались; без них правило тоже выполнено."
+   },
+   "metric": "sizes10"
+  },
+  {
+   "what": {
+    "en": "The pieces are only broken to a similar size.",
+    "ru": "Куски просто одинаково раскрошились."
+   },
+   "how": {
+    "en": "Thickness alone, against strangers of a similar area.",
+    "ru": "Только толщина, против чужих близкой площади."
+   },
+   "metric": "thickness"
+  },
+  {
+   "what": {
+    "en": "Neighbours in the museum's list are alike, whatever their find-spot. Nobody thought of this before the count.",
+    "ru": "Похожи соседи по музейной описи, откуда бы они ни были. До счёта об этом не подумали."
+   },
+   "how": {
+    "en": "Counted afterwards without such neighbours. This rival is not ruled out.",
+    "ru": "Посчитано потом без таких соседей. Этот соперник не исключён."
+   },
+   "metric": "no_neighbours"
+  },
+  {
+   "what": {
+    "en": "Different people measured differently.",
+    "ru": "Разные люди мерили по-разному."
+   },
+   "how": {
+    "en": "Only tablets of one museum and one group of publication are compared. For the printed volumes this is a fair stand-in for who measured. For the large group \"unpublished\", 617 of the 1,670 held-out tablets, it is a poor one.",
+    "ru": "Сравниваются только таблички одного музея и одной группы издания. Для печатных томов это сносная замена тому, кто мерил. Для большой группы «неизданное», 617 из 1 670 отложенных табличек, плохая."
+   },
+   "metric": null
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "CDLI catalogue: 4,352 measured tablets of Uruk with a field number, in halves by place. Tuning: 1,615 tablets counted, 121 lots, 103 places. Held out: 1,670 tablets, 160 lots, 124 places.",
+   "ru": "Каталог CDLI: 4 352 измеренные таблички Урука с полевым номером, половины по местам. Настройка: в счёте 1 615 табличек, 121 лот, 103 места. Отложено: 1 670 табличек, 160 лотов, 124 места."
+  },
+  "unit": {
+   "en": "place in the dig",
+   "ru": "место раскопа"
+  },
+  "measure": "sizes",
+  "smallest_effect": 0.05,
+  "variants": 1,
+  "variants_planned": 1,
+  "correction": "",
+  "power": {
+   "en": "If the place explains 15% of the spread of the sizes, the whole rule comes out in 0.69 of the runs; at 30%, in all of them. Worked out before the count on shuffled sizes.",
+   "ru": "Если место объясняет 15% разброса размеров, всё правило выполняется в 0.69 прогонов, при 30% во всех. Посчитано до проверки на перемешанных размерах."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "sizes",
+    "bound": "value",
+    "op": ">=",
+    "value": 0.55
+   },
+   {
+    "metric": "sizes",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   },
+   {
+    "metric": "thickness",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ],
+  "failure": [
+   {
+    "metric": "sizes",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.55
+   }
+  ],
+  "controls": [
+   {
+    "metric": "sizes10",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   },
+   {
+    "metric": "thickness10",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   }
+  ]
+ },
+ "rule_written": "before",
+ "rule_note": {
+  "en": "The rule was written and read by a critic before the count, but in private notes: from outside this cannot be checked. It was put into this form later with the same hypothesis, limits and conditions; one middle outcome, \"the lot is linked to the size of the pieces, but it is not shown that the tablets themselves are alike\", is now part of \"not proven\". Our order also asks for a reader of the code before the held-out half is opened. That was not done: the critic had read the code before, and a code reviewer read the published version only after the count, which does not replace it. That reviewer pointed out two mild spots: for thickness the limit on the weight of one place is set before the choice by area, as the plan said, and museum numbers that differ only by a letter count as different, which the plan did not say. A stricter count, made after the result, also meets the rule.",
+  "ru": "Правило записано и прочитано критиком до счёта, но в личных заметках: снаружи это не проверить. В этот вид оно приведено позже: гипотеза, пороги и условия те же, а промежуточный исход «лот связан с размером обломков, но не доказано, что похожи сами таблички» вошёл в «не доказано». По нашему порядку код должен прочитать отдельный рецензент до открытия отложенной части. Этого не сделали: код до счёта читал критик, а рецензент кода прочитал опубликованную версию только после счёта, и это не замена. Он указал на два мягких места: для толщины предел веса одного места ставится до отбора по площади, как и сказано в плане, а музейные номера, разные лишь буквой, считаются разными, о чём план молчал. Строгий счёт, сделанный после результата, тоже проходит правило."
+ },
+ "prereg": null,
+ "metrics": {
+  "sizes": {
+   "label": {
+    "en": "Three sizes: one lot against other places",
+    "ru": "Три размера: свой лот против других мест"
+   },
+   "value": 0.576,
+   "low": 0.543,
+   "high": 0.61,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "held-out",
+     "measure": "sizes"
+    }
+   }
+  },
+  "thickness": {
+   "label": {
+    "en": "Thickness alone, pieces of similar area",
+    "ru": "Только толщина, при близкой площади"
+   },
+   "value": 0.543,
+   "low": 0.51,
+   "high": 0.576,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "held-out",
+     "measure": "thickness"
+    }
+   }
+  },
+  "sizes10": {
+   "label": {
+    "en": "Three sizes, lots of 10 or more",
+    "ru": "Три размера, лоты от 10 табличек"
+   },
+   "value": 0.582,
+   "low": 0.549,
+   "high": 0.615,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "held-out",
+     "measure": "sizes, lots of 10"
+    }
+   }
+  },
+  "thickness10": {
+   "label": {
+    "en": "Thickness, lots of 10 or more",
+    "ru": "Толщина, лоты от 10 табличек"
+   },
+   "value": 0.547,
+   "low": 0.516,
+   "high": 0.578,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "held-out",
+     "measure": "thickness, lots of 10"
+    }
+   }
+  },
+  "tuning_sizes": {
+   "label": {
+    "en": "Tuning half: three sizes",
+    "ru": "Настройка: три размера"
+   },
+   "value": 0.602,
+   "low": 0.566,
+   "high": 0.636,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "tuning",
+     "measure": "sizes"
+    }
+   }
+  },
+  "tuning_thickness": {
+   "label": {
+    "en": "Tuning half: thickness",
+    "ru": "Настройка: толщина"
+   },
+   "value": 0.529,
+   "low": 0.496,
+   "high": 0.563,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "tuning",
+     "measure": "thickness"
+    }
+   }
+  },
+  "tuning_sizes10": {
+   "label": {
+    "en": "Tuning half: three sizes, lots of 10 or more",
+    "ru": "Настройка: три размера, лоты от 10"
+   },
+   "value": 0.562,
+   "low": 0.537,
+   "high": 0.588,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "tuning",
+     "measure": "sizes, lots of 10"
+    }
+   }
+  },
+  "tuning_thickness10": {
+   "label": {
+    "en": "Tuning half: thickness, lots of 10 or more",
+    "ru": "Настройка: толщина, лоты от 10"
+   },
+   "value": 0.521,
+   "low": 0.486,
+   "high": 0.561,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "tuning",
+     "measure": "thickness, lots of 10"
+    }
+   }
+  },
+  "no_neighbours": {
+   "label": {
+    "en": "Three sizes without neighbouring museum numbers (after the count)",
+    "ru": "Три размера без соседних музейных номеров (после счёта)"
+   },
+   "value": 0.539,
+   "low": 0.499,
+   "high": 0.579,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "held-out",
+     "measure": "no neighbours"
+    }
+   }
+  },
+  "all_pairs": {
+   "label": {
+    "en": "The same tablets with all their pairs (after the count)",
+    "ru": "Те же таблички со всеми парами (после счёта)"
+   },
+   "value": 0.551,
+   "low": 0.513,
+   "high": 0.588,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "held-out",
+     "measure": "the same tablets, all pairs"
+    }
+   }
+  },
+  "strict_sizes": {
+   "label": {
+    "en": "Stricter count: three sizes (after the count)",
+    "ru": "Строгий счёт: три размера (после счёта)"
+   },
+   "value": 0.579,
+   "low": 0.546,
+   "high": 0.612,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "held-out",
+     "measure": "strict sizes"
+    }
+   }
+  },
+  "strict_thickness": {
+   "label": {
+    "en": "Stricter count: thickness (after the count)",
+    "ru": "Строгий счёт: толщина (после счёта)"
+   },
+   "value": 0.537,
+   "low": 0.506,
+   "high": 0.568,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "held-out",
+     "measure": "strict thickness"
+    }
+   }
+  },
+  "strict_sizes10": {
+   "label": {
+    "en": "Stricter count: three sizes, lots of 10 or more (after the count)",
+    "ru": "Строгий счёт: три размера, лоты от 10 (после счёта)"
+   },
+   "value": 0.583,
+   "low": 0.55,
+   "high": 0.614,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "held-out",
+     "measure": "strict sizes, lots of 10"
+    }
+   }
+  },
+  "strict_thickness10": {
+   "label": {
+    "en": "Stricter count: thickness, lots of 10 or more (after the count)",
+    "ru": "Строгий счёт: толщина, лоты от 10 (после счёта)"
+   },
+   "value": 0.546,
+   "low": 0.517,
+   "high": 0.577,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "held-out",
+     "measure": "strict thickness, lots of 10"
+    }
+   }
+  },
+  "neighbours": {
+   "label": {
+    "en": "Neighbouring museum numbers from different places (after the count)",
+    "ru": "Соседние музейные номера из разных мест (после счёта)"
+   },
+   "value": 0.547,
+   "low": 0.518,
+   "high": 0.576,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "held-out",
+     "measure": "neighbours, other spot"
+    }
+   }
+  },
+  "nuzi": {
+   "label": {
+    "en": "Rooms at Nuzi: three sizes",
+    "ru": "Комнаты Нузи: три размера"
+   },
+   "value": 0.534,
+   "low": 0.482,
+   "high": 0.588,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "nuzi rooms",
+     "measure": "sizes"
+    }
+   }
+  },
+  "nuzi_thickness": {
+   "label": {
+    "en": "Rooms at Nuzi: thickness",
+    "ru": "Комнаты Нузи: толщина"
+   },
+   "value": 0.479,
+   "low": 0.431,
+   "high": 0.526,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "value",
+    "where": {
+     "data": "nuzi rooms",
+     "measure": "thickness"
+    }
+   }
+  },
+  "halves": {
+   "label": {
+    "en": "Other halves in which the whole rule comes out (after the count)",
+    "ru": "Другие половины, где выполнено всё правило (после счёта)"
+   },
+   "value": 0.4,
+   "low": null,
+   "high": null,
+   "compute": {
+    "file": "halves.csv",
+    "kind": "mean",
+    "column": "passed"
+   },
+   "shown": "8 of 20"
+  },
+  "first_number": {
+   "label": {
+    "en": "Right place first, by the number of tablets",
+    "ru": "Верное место первым, по числу табличек"
+   },
+   "value": 0.323,
+   "low": null,
+   "high": null,
+   "compute": {
+    "file": "ranks.csv",
+    "kind": "top",
+    "column": "by_number",
+    "top": 1
+   },
+   "shown": "424 of 1,314"
+  },
+  "first_look": {
+   "label": {
+    "en": "Right place first, by look alone",
+    "ru": "Верное место первым, только по виду"
+   },
+   "value": 0.234,
+   "low": null,
+   "high": null,
+   "compute": {
+    "file": "ranks.csv",
+    "kind": "top",
+    "column": "by_look",
+    "top": 1
+   },
+   "shown": "307 of 1,314"
+  },
+  "first_both": {
+   "label": {
+    "en": "Right place first, by number and look",
+    "ru": "Верное место первым, по числу и виду"
+   },
+   "value": 0.406,
+   "low": null,
+   "high": null,
+   "compute": {
+    "file": "ranks.csv",
+    "kind": "top",
+    "column": "by_both",
+    "top": 1
+   },
+   "shown": "533 of 1,314"
+  }
+ },
+ "conclusion": {
+  "en": "By the rule it holds, but the link is weak and its cause is not known. The look is a weak hint and not enough to name the place.",
+  "ru": "По правилу подтвердилось, но связь слабая, а причина неизвестна. Вид — слабая подсказка: чтобы назвать место, его мало."
+ },
+ "weak": {
+  "en": "Counted after the result: without neighbouring museum numbers 82 places are left, with 0.539 [0.499; 0.579]; with other halves the whole rule came out in 8 of 20. No link was shown for rooms at Nuzi.",
+  "ru": "Посчитано после результата: без соседних музейных номеров остаются 82 места, на них 0.539 [0.499; 0.579]; при другом делении всё правило выполнено в 8 половинах из 20. Для комнат Нузи связь не показана."
+ },
+ "learned": {
+  "en": "Pieces with neighbouring museum numbers are slightly alike even when they come from different places (counted after the result). Any test of \"alike because found together\" has to allow for that.",
+  "ru": "Куски с соседними музейными номерами немного похожи, даже если найдены в разных местах (посчитано после результата). Всякая проверка «похожи, потому что лежали вместе» должна это учитывать."
+ },
+ "look": {
+  "en": "data.csv has one row for each place and measure; halves.csv the twenty other halves; ranks.csv where the right place stood in each list.",
+  "ru": "В data.csv строка на каждое место и меру; в halves.csv двадцать других половин; в ranks.csv — где в списке стояло верное место."
+ },
+ "needs": {
+  "tier": 2,
+  "download_gb": 0.229,
+  "memory_gb": 2,
+  "minutes": 1,
+  "files": {
+   "cdli/cdli_cat.csv": "the CDLI catalogue: python src/fetch.py text --only cdli"
+  }
+ },
+ "made_with": {
+  "programs": {
+   "Python": "3.13.18",
+   "numpy": "2.5.5"
+  },
+  "programs_from": "check",
+  "data": [
+   {
+    "name": "CDLI catalogue, dump of August 2022",
+    "version": "2022-08",
+    "md5": "4e650930b429f9127780201632ddc5aa"
+   }
+  ],
+  "seed": "in the code",
+  "hardware": null,
+  "llm": []
+ },
+ "full": {
+  "steps": [
+   "src/same_lot.py"
+  ],
+  "note": {
+   "en": "Only the CDLI catalogue is read. It has no licence of its own, so the tables here hold no sizes, no numbers of tablets and no names of places. The places can be worked out again from the catalogue and the code. Our first count left out one withheld record; with it all results are the same.",
+   "ru": "Читается только каталог CDLI. Своей лицензии у него нет, поэтому в таблицах здесь нет ни размеров, ни номеров табличек, ни названий мест. Места можно восстановить по каталогу и коду. В первом счёте не было одной закрытой записи; с ней все результаты те же."
+  }
+ },
+ "code": [
+  "src/same_lot.py"
+ ],
+ "sources": [
+  {
+   "text": "Cuneiform Digital Library Initiative (CDLI), catalogue, dump of August 2022",
+   "url": "https://github.com/cdli-gh/data"
+  }
+ ],
+ "review": [],
+ "reviewers": {
+  "critic": {
+   "by": "zifter, critic session",
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program_version": "Claude Code 2.1.355",
+   "date": "2026-12-26",
+   "decision": "go",
+   "saw": "2cbcd8ddcda051bf552ac2df811385f3ff02175d68fd7190f97541a5fb88a1be",
+   "note": "Before the count the critic read the private plan and code, not this card, and said first \"correct it\", then \"go\". The checksum is of the card, which the critic compared with that plan after the count.",
+   "findings": [
+    {
+     "what": "Pieces of one tablet give the same number, and thickness is no protection: with 30% such pairs it passed in 85% of trial runs.",
+     "answer": "Before the count: lots of 10 or more became a condition of success; sub-numbers with different letters and named possible joins are left out."
+    },
+    {
+     "what": "\"Another place\" was sometimes the same place: 35 descriptions stood under two places, 19 of them in both halves.",
+     "answer": "Before the count: such lots became one place, strangers from the same square are not used, the halves were made again."
+    },
+    {
+     "what": "The limit of a quarter of the weight for one place did not work for 67% of the tuning and 50% of the held-out tablets.",
+     "answer": "Before the count: weights are worked out anew for each tablet, with strangers from at least 4 places."
+    },
+    {
+     "what": "The power was too high, because the three sizes were shifted independently.",
+     "answer": "Before the count: worked out again with linked sizes. The plan says that a miss of thickness alone proves nothing."
+    },
+    {
+     "what": "The measure of usefulness could hardly succeed, and rooms at Nuzi are another claim.",
+     "answer": "Before the count: both became side numbers."
+    },
+    {
+     "what": "Records with one museum number still counted as pairs, and the held-out half could be opened without a look at the tuning half.",
+     "answer": "Before the count: such pairs are left out, and a lock was added."
+    },
+    {
+     "what": "After the count: the published text said the rule was unchanged, but a middle outcome was missing, and \"the place cannot be told\" was too strong.",
+     "answer": "The text says so now, and the wording is \"not enough to name the place\"."
+    },
+    {
+     "what": "Missed before the count, in the critic's own words: the plan said openly that for thickness the limit of a quarter is set before the choice by area, but the critic did not warn that one place can then weigh more. That museum numbers differing only by a letter count as different, the critic did not notice.",
+     "answer": "The code reviewer found both. A stricter count was made after the result; the rule is still met."
+    }
+   ]
+  },
+  "code": {
+   "by": "zifter, code session",
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program_version": "Claude Code 2.1.355",
+   "date": "2026-12-26",
+   "decision": "go",
+   "saw": "df160a311a6e3ed2",
+   "note": "This review came after the held-out count, with its numbers known. It does not replace the missing review between the two halves.",
+   "ran": "Five places with two tablets each, worked out by hand; an own version in plain loops, which borrows the reading of the catalogue, the test for neighbouring numbers and the formula of the halves: the same values for every place, for the main and the stricter count; 40 runs on shuffled sizes: 0.500 held out, 0.501 tuning; verify.py S7.",
+   "findings": [
+    {
+     "what": "For thickness the limits on the strangers do not hold after the choice by area: in 43.5% of the held-out pairs one place weighs more than a quarter.",
+     "answer": "The plan says so now. Counted the strict way after the result, together with the next point: thickness 0.537 [0.506; 0.568]."
+    },
+    {
+     "what": "Museum numbers that differ only by a letter count as different: 419 held-out pairs.",
+     "answer": "Left out in the stricter count: three sizes 0.579 [0.546; 0.612]."
+    },
+    {
+     "what": "0.576 and the 0.539 without neighbours stand on different places.",
+     "answer": "The same tablets with all their pairs are given beside it: 0.551 [0.513; 0.588]."
+    },
+    {
+     "what": "\"One publication\" often means \"unpublished\": 617 of the 1,670 held-out tablets.",
+     "answer": "Said in the rivals, the weak points and the plan."
+    },
+    {
+     "what": "The shuffled runs and the power cannot be repeated with the published code.",
+     "answer": "Marked in the plan as not in the published code."
+    },
+    {
+     "what": "The code has rules that the plan does not name.",
+     "answer": "Listed in the plan."
+    },
+    {
+     "what": "The numbers of the places can be turned back into places with the catalogue and the code.",
+     "answer": "Said in SOURCES.md and in the card."
+    }
+   ]
+  },
+  "verifier": {
+   "by": "zifter, verifier session",
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program_version": "Claude Code 2.1.355",
+   "date": "2026-12-26",
+   "decision": "go",
+   "saw": "3542e00d795b1201",
+   "note": "The verifier thought of the checks \"without neighbours\", \"neighbours from other places\" and \"other halves\", so agreement there confirms the code, not the idea. Not recounted: the power and the 200 shuffled runs.",
+   "numbers": {
+    "sizes": 0.5764,
+    "thickness": 0.5425,
+    "sizes10": 0.5824,
+    "thickness10": 0.5467,
+    "no_neighbours": 0.539,
+    "neighbours": 0.5471,
+    "all_pairs": 0.5507,
+    "strict_sizes": 0.5786,
+    "strict_thickness": 0.5367,
+    "strict_sizes10": 0.5826,
+    "strict_thickness10": 0.5463,
+    "nuzi": 0.5342,
+    "nuzi_thickness": 0.4792
+   },
+   "verdict": "holds",
+   "findings": [
+    {
+     "what": "Blind, from the plan alone, the number was 0.575 [0.542; 0.610]: two rules of the code were not written down.",
+     "answer": "Both are in the plan now. With them the number is 0.576."
+    },
+    {
+     "what": "Neighbouring museum numbers are alike even from different places; without them the lower end is 0.499.",
+     "answer": "Published beside the verdict as a rival that is not ruled out."
+    },
+    {
+     "what": "In other halves the whole rule comes out in 8 of 20.",
+     "answer": "Published beside the verdict."
+    },
+    {
+     "what": "The fall to 0.539 was told as if the neighbours caused all of it.",
+     "answer": "Corrected: 82 of 124 places are left, and the same tablets with all pairs give 0.551."
+    },
+    {
+     "what": "A side number, 0.571, was described the wrong way round.",
+     "answer": "Corrected: strangers only from lots with a field number at most 500 away."
+    },
+    {
+     "what": "Some numbers were not marked as counted after the result.",
+     "answer": "Marked everywhere."
+    }
+   ]
+  }
+ },
+ "picture": {
+  "type": "forest"
+ },
+ "page": {
+  "title": {
+   "en": "Are tablets from one spot of a dig alike in size?",
+   "ru": "Похожи ли по размеру таблички из одного места раскопа?"
+  },
+  "answer": {
+   "en": "By our rule yes, but only slightly, and we do not know why. The look of a tablet is not enough to say where it was found.",
+   "ru": "По нашему правилу да, но совсем немного, и почему, неизвестно. Чтобы назвать место, где нашли табличку, одного вида мало."
+  },
+  "why": {
+   "en": "Many tablets have lost the record of where they were found. If tablets that lay together were alike in thickness, width and height, their look would help to bring a scattered set back together. Lying side by side is no guarantee, though: finds could be mixed up.",
+   "ru": "У многих табличек потеряна запись о том, где их нашли. Будь таблички, лежавшие вместе, похожи по толщине, ширине и длине, вид помогал бы собрать разрозненный комплект. Но находка рядом не гарантия: вещи могли перепутать."
+  },
+  "claim": {
+   "en": "In Uruk, two tablets that the excavators put under one field number are closer in size than two tablets from different places of the dig, if period, genre, museum and group of publication are the same.",
+   "ru": "В Уруке две таблички, записанные раскопщиками под одним полевым номером, ближе по размеру, чем две таблички из разных мест раскопа, если эпоха, жанр, музей и группа издания одни и те же."
+  },
+  "goal": {
+   "kind": "own_vs_other",
+   "direction": "up",
+   "label": {
+    "en": "how often a tablet of the same lot is closer in size than one from another place",
+    "ru": "как часто табличка из того же лота ближе по размеру, чем табличка из другого места"
+   },
+   "before": {
+    "value": 0.5,
+    "metric": null,
+    "say": {
+     "en": "50 of 100, a coin toss",
+     "ru": "50 из 100, бросок монеты"
+    }
+   },
+   "after": {
+    "value": 0.576,
+    "metric": "sizes",
+    "say": {
+     "en": "57.6 of 100",
+     "ru": "57,6 из 100"
+    }
+   },
+   "target": {
+    "value": 0.55,
+    "metric": null,
+    "say": {
+     "en": "at least 55 of 100",
+     "ru": "не меньше 55 из 100"
+    }
+   }
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Take what was measured",
+     "ru": "Взять измеренное"
+    },
+    "text": {
+     "en": "The CDLI catalogue gives sizes and field numbers. All finds under one main field number are a lot; lots with the same description of the spot are one place.",
+     "ru": "Каталог CDLI даёт размеры и полевые номера. Находки под одним главным номером — это лот; лоты с одинаковым описанием точки — одно место."
+    },
+    "icon": "list"
+   },
+   {
+    "title": {
+     "en": "Split by place",
+     "ru": "Разделить по местам"
+    },
+    "text": {
+     "en": "One half to find mistakes, the other opened once. No place is in both.",
+     "ru": "Одна половина для поиска ошибок, другую открыли один раз. Ни одно место не попало в обе."
+    },
+    "icon": "shuffle"
+   },
+   {
+    "title": {
+     "en": "Compare like with like",
+     "ru": "Сравнить подобное"
+    },
+    "text": {
+     "en": "For each tablet: is one of its lot closer in thickness, width and height than one from another place? Period, genre, museum and group of publication are the same.",
+     "ru": "Для каждой таблички: ближе ли к ней по толщине, ширине и длине табличка её лота, чем табличка из другого места? Эпоха, жанр, музей и группа издания одни."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Look for other reasons",
+     "ru": "Искать другие причины"
+    },
+    "text": {
+     "en": "Thickness alone among pieces of similar area, and only large lots, where two pieces of one tablet are rare.",
+     "ru": "Отдельно толщина среди кусков близкой площади и отдельно большие лоты, где два куска одной таблички редки."
+    },
+    "icon": "compare"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "pieces",
+     "label": {
+      "en": "Tablets of Uruk",
+      "ru": "Таблички Урука"
+     },
+     "role": "input"
+    },
+    {
+     "id": "own",
+     "icon": "measure",
+     "label": {
+      "en": "Same lot",
+      "ru": "Тот же лот"
+     },
+     "role": "action"
+    },
+    {
+     "id": "oth",
+     "icon": "measure",
+     "label": {
+      "en": "Another place",
+      "ru": "Другое место"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "ctl",
+     "icon": "compare",
+     "label": {
+      "en": "Thickness; large lots",
+      "ru": "Толщина; большие лоты"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "Which is closer?",
+      "ru": "Кто ближе?"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "own"
+    ],
+    [
+     "in",
+     "oth"
+    ],
+    [
+     "in",
+     "ctl"
+    ],
+    [
+     "own",
+     "res"
+    ],
+    [
+     "oth",
+     "res"
+    ],
+    [
+     "ctl",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Two spots of one dig. Does each have tablets of its own size?",
+    "ru": "Две точки одного раскопа. Свой ли размер у табличек в каждой?"
+   }
+  },
+  "yes_if": {
+   "en": "A tablet of the same lot is closer at least 55 times in 100, and even the cautious end of the interval is above 50. Thickness alone and the large lots must also stay above 50.",
+   "ru": "Табличка своего лота ближе хотя бы 55 раз из 100, и даже осторожный край интервала выше 50. Одна толщина и большие лоты тоже должны остаться выше 50."
+  },
+  "no_if": {
+   "en": "Even the upper end of the interval is below 55 of 100.",
+   "ru": "Даже верхний край интервала ниже 55 из 100."
+  },
+  "rule_timing": {
+   "en": "The rule was written before the count, in private notes. A separate reviewer should have read the code before the second half was opened. That step was skipped; the code was reviewed only afterwards, which does not replace it.",
+   "ru": "Правило записали до счёта, в личных заметках. До открытия второй половины код должен был прочитать отдельный рецензент. Этот шаг пропустили; рецензент прочитал код только потом, и это не замена."
+  },
+  "result": {
+   "en": "A tablet of the same lot was closer in 57.6 of 100 comparisons, a coin toss gives 50. The rule is met, but the link is weak. Counted afterwards: without neighbours in the museum's list only 82 of the 124 places are left, and there it is 53.9 of 100, which may be a coin toss; with the neighbours the same tablets give 55.1. When the places were split in other ways, the whole rule came out in 8 halves of 20. For rooms at Nuzi, another site, no link was shown; that test was too small to see a weak one.",
+   "ru": "Табличка своего лота оказалась ближе в 57,6 сравнения из 100, бросок монеты даёт 50. Правило выполнено, но связь слабая. Посчитано потом: без соседей по музейной описи остаются 82 места из 124, и там выходит 53,9 из 100, а это может быть и бросок монеты; с соседями у тех же табличек 55,1. Когда места делили иначе, всё правило выполнилось в 8 половинах из 20. Для комнат Нузи, другого памятника, связь не показана; для слабой связи та проверка мала."
+  },
+  "chart": {
+   "metrics": [
+    "sizes",
+    "thickness",
+    "no_neighbours",
+    "nuzi"
+   ],
+   "axis": {
+    "en": "how many comparisons of 100 the tablet of the same lot or room wins",
+    "ru": "сколько сравнений из 100 выигрывает табличка своего лота или комнаты"
+   },
+   "zero": {
+    "en": "0.5: a coin toss",
+    "ru": "0.5: бросок монеты"
+   },
+   "threshold": 0.55
+  },
+  "meaning": {
+   "en": "The look is a weak hint and not enough to name the place. Put in order by the number of finds alone, the right place came first for 424 of 1,314 tablets; with the look added, for 533. In six cases of ten the first place is still wrong, and these lists were short: usually 10 places of the same period, genre, museum and group of publication. Size is a weak hint about where to look first. We did not test it as an argument for a join.",
+   "ru": "Вид — слабая подсказка: чтобы назвать место, его мало. Если ставить места по одному числу находок, верное было первым у 424 табличек из 1 314, а если добавить вид, у 533. В шести случаях из десяти первое место всё равно неверное, а списки были короткими: обычно 10 мест той же эпохи, жанра, музея и группы издания. Размер — слабая подсказка, где смотреть сначала. Как довод за стык мы его не проверяли."
+  },
+  "doubt": {
+   "en": "The cause is not known. Tablets with neighbouring museum numbers are slightly alike even when they come from different places: 54.7 of 100, counted afterwards. Most records are broken pieces, so their width and height often say how the clay broke. The catalogue says neither who measured nor whether the surface is lost. And most of these tablets were thrown out in antiquity as fill: this is no test of an archive on its shelf.",
+   "ru": "Причина неизвестна. Таблички с соседними музейными номерами немного похожи, даже если найдены в разных местах: 54,7 из 100, посчитано потом. Большинство записей — обломки, и ширина с длиной часто говорят лишь о том, как раскололась глина. Кто мерил и цела ли поверхность, каталог не сообщает. И большинство этих табличек ещё в древности выбросили в засыпку: архив на полке так не проверить."
+  },
+  "lost": null,
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "4,352 measured tablets of Uruk with a field number, from 902 lots.",
+     "ru": "4 352 измеренные таблички Урука с полевым номером, из 902 лотов."
+    },
+    "source": "src/same_lot.py, first line of its output"
+   },
+   "train": {
+    "text": {
+     "en": "None: nothing is trained.",
+     "ru": "Нет: программа ничему не учится."
+    },
+    "source": "nothing is trained"
+   },
+   "tune": {
+    "text": {
+     "en": "1,615 tablets from 121 lots and 103 places. Nothing was chosen on them.",
+     "ru": "1 615 табличек из 121 лота и 103 мест. По ним ничего не выбирали."
+    },
+    "source": "src/same_lot.py, output for the tuning half"
+   },
+   "test": {
+    "text": {
+     "en": "1,670 tablets from 160 lots and 124 places, opened once. Beside them 648 tablets from 40 rooms at Nuzi.",
+     "ru": "1 670 табличек из 160 лотов и 124 мест, открыты один раз. Рядом 648 табличек из 40 комнат Нузи."
+    },
+    "source": "src/same_lot.py, output for the held-out half"
+   },
+   "counts": {
+    "text": {
+     "en": "57.6 of 100 comparisons on average over 124 places. This is a share of comparisons, not of tablets whose place was found.",
+     "ru": "57,6 сравнения из 100 в среднем по 124 местам. Это доля сравнений, а не табличек, у которых нашли место."
+    },
+    "source": "hypotheses/S7/data.csv: mean over 124 places"
+   }
+  }
+ }
+}
