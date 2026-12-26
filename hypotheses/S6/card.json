@@ -598,5 +598,68 @@
     "source": "card.json S6: status"
    }
   }
+ },
+ "reviewers": {
+  "critic": {
+   "by": "zifter, critic session",
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program": "Claude Code",
+   "program_version": "2.1.355",
+   "date": "2026-12-26",
+   "decision": "go",
+   "findings": [
+    {
+     "what": "The hypothesis speaks of signs only, the rule also asks for the shape",
+     "answer": "The shape is now in the hypothesis; signs and shape are reported separately"
+    },
+    {
+     "what": "H0 and failure look at MoGe-2 only, the claim is about four networks",
+     "answer": "H0 and failure now cover all four"
+    },
+    {
+     "what": "Success and failure can be met together",
+     "answer": "Failure is checked first; “holds” means “ahead”, not “ahead by at least 0.02”"
+    },
+    {
+     "what": "The result cannot be put down to the network alone, the recipe gives a part of it",
+     "answer": "The difference without our recipe is counted beside it and decides which words we may use"
+    },
+    {
+     "what": "The networks run at different resolutions and this is not said",
+     "answer": "The plan names the resolution of each"
+    },
+    {
+     "what": "The selection is described wrongly: a CDLI number does not mean a photo",
+     "answer": "Corrected; the plan says how many had no photo and how many were below the limit"
+    },
+    {
+     "what": "The limit of 0.6 also drops tablets that fit",
+     "answer": "HS 1029, 1038 and 1259 are counted in rows of their own, outside the verdict"
+    },
+    {
+     "what": "The list and the inputs are not fixed",
+     "answer": "The list and the checksums are in the plan; no tablet is replaced"
+    },
+    {
+     "what": "The order gives no registration before the count",
+     "answer": "The order is now: critic, draft pull request, code reviewer, networks, one count, verifier"
+    },
+    {
+     "what": "It is not said which program decides",
+     "answer": "Only verify.py from data.csv decides"
+    },
+    {
+     "what": "It is not written what each outcome changes",
+     "answer": "A table in the plan, written before the count"
+    },
+    {
+     "what": "30 tablets are too few for the condition on the shape",
+     "answer": "45 tablets, decided before any network ran"
+    }
+   ],
+   "saw": "64be738a86c8d98b90f49abff7135065ea7f28988e29fc9a6ca42c487c68398e"
+  }
  }
 }
