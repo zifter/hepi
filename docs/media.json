@@ -1,5 +1,9 @@
 {
  "note": "The only photos, pictures of tablets and 3D models in this repository. The MIT licence does not cover them. Any other file is refused by tools/check_repo.py.",
+ "heicubeda": {
+  "cite": "Mara, Hubert, 2019, \"HeiCuBeDa Hilprecht - Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection\", https://doi.org/10.11588/data/IE8CCN, heiDATA, V2",
+  "licence": "CC BY-SA 4.0, read on 2026-12-26 on the tab \"Terms\" of the record"
+ },
  "files": [
   {
    "file": "depth-networks/sm922-photo.webp",
