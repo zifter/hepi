@@ -329,8 +329,8 @@
   "ru": "Условия успеха записаны до счёта на отложенных табличках, но в личных заметках: снаружи это не проверить. Условия провала добавлены вместе с карточкой. 2026-12-25 проверка посчитана заново опубликованным кодом, правило то же."
  },
  "conclusion": {
-  "en": "Copies help, and the program knows when it knows: it is sure about one gap in nine and then right in 95.9%. For the other eight it should stay silent. The gain is modest, and long gaps stay hard: 4 to 10 signs inside a line come back whole in 11.9%.",
-  "ru": "Копии помогают, и программа знает, когда знает: она уверена в одном пробеле из девяти и тогда права в 95.9%. В остальных восьми ей лучше молчать. Прибавка скромная, а длинные пробелы трудны: 4–10 знаков внутри строки целиком угаданы в 11.9%."
+  "en": "Copies help, and the program knows when it knows: on hidden signs it is sure about one gap in nine and then right in 95.9%. For the other eight it should stay silent. On real losses it is sure about roughly 5–6% of the places, and whether it is right there has not been tested. A place there is the sign nearest to a break, or a gap of 1 to 3 signs, in a line where at least two signs survive. The gain is modest, and long gaps stay hard: 4 to 10 signs inside a line come back whole in 11.9%.",
+  "ru": "Копии помогают, и программа знает, когда знает: на спрятанных знаках она уверена в одном пробеле из девяти и тогда права в 95.9%. В остальных восьми ей лучше молчать. На настоящих утратах она уверена примерно в 5–6% мест, и верность там не проверена. Место там — ближайший знак у обрыва или дыра в 1–3 знака в строке, где уцелело не меньше двух знаков. Прибавка скромная, а длинные пробелы трудны: 4–10 знаков внутри строки целиком угаданы в 11.9%."
  },
  "weak": {
   "en": "Tested on signs that survive; real losses may be harder. The number of lost signs was given. Editors may have read worn signs with the copies in hand, which flatters the match.",
@@ -784,8 +784,8 @@
    "ru": "Уверенные ответы можно давать учёному как черновик. В остальных восьми случаях из девяти программе лучше молчать."
   },
   "doubt": {
-   "en": "We hid signs that survive; real losses may be harder, and the program was told how many signs are missing. Editors may have read worn signs with the copies in hand, and that flatters the match. Three quarters of the sure answers, 1,813 of 2,388, are phrases found on five or more tablets.",
-   "ru": "Прятали уцелевшие знаки, а настоящие утраты могут быть труднее, и программе говорили, сколько знаков пропало. Издатели могли читать стёртые знаки, глядя в копии, и это завышает совпадение. Три четверти уверенных ответов, 1 813 из 2 388, это обороты, которые есть на пяти и более табличках."
+   "en": "We hid signs that survive; real losses may be harder, and the program was told how many signs are missing. Editors may have read worn signs with the copies in hand, and that flatters the match. Three quarters of the sure answers, 1,813 of 2,388, are phrases found on five or more tablets. On real losses the program is sure about roughly 5–6% of the places, and whether it is right there has not been tested. A place there is the sign nearest to a break, or a gap of 1 to 3 signs, in a line where at least two signs survive.",
+   "ru": "Прятали уцелевшие знаки, а настоящие утраты могут быть труднее, и программе говорили, сколько знаков пропало. Издатели могли читать стёртые знаки, глядя в копии, и это завышает совпадение. Три четверти уверенных ответов, 1 813 из 2 388, это обороты, которые есть на пяти и более табличках. На настоящих утратах программа уверена примерно в 5–6% мест, и верность там не проверена. Место там — ближайший знак у обрыва или дыра в 1–3 знака в строке, где уцелело не меньше двух знаков."
   },
   "lost": null,
   "sizes": {
