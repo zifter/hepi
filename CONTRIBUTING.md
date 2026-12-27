@@ -13,22 +13,34 @@ Paste [the prompt from the README](README.md#paste-this-into-your-agent). The ag
 ## By hand
 
 1. [Fork the repository](https://github.com/zifter/hepi/fork) and create a branch.
-2. **New test?** Copy [plans/TEMPLATE.md](plans/TEMPLATE.md) to `plans/<short-name>.md`, fill it in **before counting**, make [a card](hypotheses/README.md#add-one) with the rule, and open a **draft** PR. The draft shows others that the question is taken. If nothing happens in a draft for 30 days, others may take the question.
+2. **New test?** Copy [plans/TEMPLATE.md](plans/TEMPLATE.md) to `plans/<short-name>.md`, fill it in **before counting**, make [a card and an entry](hypotheses/README.md#add-one) with the rule, and open a **draft** PR. The draft shows others that the question is taken. If nothing happens in a draft for 30 days, others may take the question.
 3. Count, add the result to the same plan file and to the card, run `python verify.py <ID>` and `python tools/build_site.py`, and mark the PR as ready.
-4. Add one file to [log/](log/README.md). If your result changes an answer, update [the page of the track](tracks/README.md) too.
+4. Add one file to [log/](log/README.md). If your result changes an answer, edit the file of that question in [tracks/](tracks/README.md) too.
 5. Fill in **Sources used**. This is required in every PR.
 
 | You bring | Put it in | Template |
 | --- | --- | --- |
-| A new hypothesis or its result, also a negative one | `plans/` | `hypothesis.md` |
+| A new hypothesis or its result, also a negative one | `plans/` and `hypotheses/<ID>/` | `hypothesis.md` |
 | A promising pair of fragments | `candidates/` | `candidate.md` |
 | A repeat of our numbers | `hypotheses/<ID>/checks/`, written by `python verify.py <ID> --record` | `reproduction-or-correction.md` |
-| A correction | the file you correct, or `plans/` | `reproduction-or-correction.md` |
+| A correction | the file you correct (for an entry `hypotheses/<ID>/README.md`), or `plans/` | `reproduction-or-correction.md` |
 | A join that is already published | a line in `known-joins/hepi/links.csv` with the address where it is stated | the general one |
 | A verdict on a pair | the pair's file in `candidates/` | `expert-verdict.md` |
 | A question | `plans/`, as a draft PR with the question only | `hypothesis.md` |
 
 GitHub shows the general template first. To load another one, add `&template=candidate.md` (or another name from the table) to the address of the page where you write the PR, or copy the text from [.github/PULL_REQUEST_TEMPLATE](.github/PULL_REQUEST_TEMPLATE/).
+
+## If built files conflict
+
+Everything written by hand has a file of its own, so two pull requests rarely meet. The lists for readers are built by a program and are in git, because GitHub shows them and the web site is published from `docs/` as it is: `hypotheses/SUMMARY.md`, `tracks/joins.md`, `tracks/identify.md`, `tracks/restore.md`, `docs/cards.js`, `docs/h/`, `docs/known/`, `docs/depth-networks.html`. If GitHub reports a conflict in them, do not solve it by hand:
+
+```bash
+git fetch https://github.com/zifter/hepi main && git merge FETCH_HEAD   # stops at the conflict
+python tools/build_site.py                                              # writes these files anew
+git add hypotheses tracks docs && git commit --no-edit
+```
+
+First solve conflicts in other files, if there are any. The checks refuse a pull request whose built files do not follow from the rest. If two pull requests took the same ID, the later one takes the next free number.
 
 ## Before you report a pair
 

@@ -626,7 +626,7 @@
      "en": "347 searches from 136 tablets, the half set aside. It had been opened before: on 22 December 2026 for T1 (243 searches, 55 lists) and on 23 December 2026 for the first count of T7.",
      "ru": "347 поисков со 136 табличек, отложенная половина. Её открывали и раньше: 22 декабря 2026 для T1 (243 поиска, 55 списков) и 23 декабря 2026 для первого счёта T7."
     },
-    "source": "hypotheses/T7/data.csv; HYPOTHESES.md#t7 (Recounted, Weak point); results/plain-search.csv; рабочие заметки, не опубликованы: коммиты 414ae2f, 30117ed"
+    "source": "hypotheses/T7/data.csv; hypotheses/T7/README.md (Recounted, Weak point); results/plain-search.csv; рабочие заметки, не опубликованы: коммиты 414ae2f, 30117ed"
    },
    "counts": {
     "text": {

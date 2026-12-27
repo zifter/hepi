@@ -231,12 +231,12 @@ if __name__ == "__main__":
         bad += 1
     try:
         stale = build_site.old(build_site.pages())
-    except (KeyError, TypeError) as e:  # a card without a field that the page needs; still an error
-        print(f"the page cannot be built from the cards: {type(e).__name__} {e}")
+    except (KeyError, TypeError, ValueError) as e:  # a card without a field that the page needs; still an error
+        print(f"the pages cannot be built: {type(e).__name__} {e}")
         bad += 1
     else:
         if stale:
-            print("the page is out of date: run python tools/build_site.py")
+            print("built files are out of date, run python tools/build_site.py:", *(p.relative_to(ROOT) for p in stale[:9]), "..." * (len(stale) > 9))
             bad += 1
     print(n, "files checked,", bad, "problems")
     sys.exit(bool(bad))

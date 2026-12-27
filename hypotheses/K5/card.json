@@ -491,7 +491,7 @@
      "en": "The same 8 pairs, not blind: scholars’ remarks with the answers were visible.",
      "ru": "Те же 8 пар, не вслепую: пометки учёных с ответами были видны."
     },
-    "source": "HYPOTHESES.md#k5; рабочие заметки, не опубликованы: src/dossier/text/args.py:48"
+    "source": "hypotheses/K5/README.md; рабочие заметки, не опубликованы: src/dossier/text/args.py:48"
    },
    "counts": {
     "text": {

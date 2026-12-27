@@ -4,10 +4,10 @@
 
 **Known:** nothing measured yet about placing pieces.
 
-**3D models from photos:** use Marigold V2. Depth Anything V2 Large also works, for quick drafts and small computers. On 45 new tablets Marigold V2 followed the signs better than each of four other networks; in shape V2 Small does about as well: [S6](../HYPOTHESES.md#s6), [pictures and models](https://zifter.github.io/hepi/depth-networks.html).
+**3D models from photos:** use Marigold V2. Depth Anything V2 Large also works, for quick drafts and small computers. On 45 new tablets Marigold V2 followed the signs better than each of four other networks; in shape V2 Small does about as well: [S6](../hypotheses/S6/README.md), [pictures and models](https://zifter.github.io/hepi/depth-networks.html).
 
 **First useful contribution:** take tablets that scholars have joined, hide the position of one piece, and predict it. Say how sure each position is.
 
-**Likely traps:** a record or photo that already shows the joined tablet ([trap 1](../HYPOTHESES.md#trap-glued)), and photos with a wrong scale ([trap 6](../HYPOTHESES.md#trap-scale)).
+**Likely traps:** a record or photo that already shows the joined tablet ([trap 1](../traps/01-glued.md)), and photos with a wrong scale ([trap 6](../traps/06-scale.md)).
 
 Rules: [AGENTS.md](../AGENTS.md#tracks).

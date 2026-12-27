@@ -426,7 +426,7 @@
      "en": "21 pairs: 17 studied one by one (9 from scholars’ remarks, 8 from our search over the whole collection) and 4 from the search among newly published pieces.",
      "ru": "21 пара: 17 разобраны по одной (9 из пометок учёных, 8 из нашего поиска по всему собранию) и 4 из поиска среди недавно изданных кусков."
     },
-    "source": "HYPOTHESES.md#p4, #t12; рабочие заметки, не опубликованы: src/dossier/measure/base.py (две очереди), src/scholar/review.py"
+    "source": "hypotheses/P4/README.md, hypotheses/T12/README.md; рабочие заметки, не опубликованы: src/dossier/measure/base.py (две очереди), src/scholar/review.py"
    },
    "train": {
     "text": {

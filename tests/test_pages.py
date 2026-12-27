@@ -9,13 +9,12 @@ import build_site, page, scenes
 import cards as C
 
 CARDS = C.load()
-LOG = (ROOT / "HYPOTHESES.md").read_text(encoding="utf8")
 
 
 def wrong(change):
     c = copy.deepcopy(CARDS["R5"])
     change(c)
-    return C.page_problems(c, LOG)
+    return C.page_problems(c, C.entry("R5"))
 
 
 class Planned(unittest.TestCase):

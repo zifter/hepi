@@ -7,7 +7,8 @@ Usage: cards.py          check all cards
        cards.py prereg   also compare each recorded rule with its commit (needs git history)
        cards.py hash X1  the checksum of the rule of X1, to write into "prereg"
        cards.py saw X1   the checksums of the rule, the code and the table of X1, for "reviewers"
-       cards.py log X1   the row for the summary table of HYPOTHESES.md"""
+
+The entry in prose is hypotheses/<ID>/README.md. The table of all of them, hypotheses/SUMMARY.md, is built from the cards by tools/build_site.py."""
 
 import hashlib, json, re, subprocess, sys
 from datetime import date
@@ -225,16 +226,27 @@ def pair(x):
     return isinstance(x, dict) and all(isinstance(x.get(k), str) and x[k].strip() for k in ("en", "ru"))
 
 
-def catalogue(text):
-    """{ID: (question, evidence, key result, verdict)} from the summary table of HYPOTHESES.md."""
-    rx = r"^\| \[([A-Z]\d+)\]\(#\w+\) \| (.+?) \| (.+?) \| (.+?) \| ([\w ]+?) \|$"
-    return {m[1]: m.groups()[1:] for m in re.finditer(rx, text, re.M)}
+def entry(i, root=CARDS):
+    """The full entry of one question in prose, or None."""
+    p = root / i / "README.md"
+    return p.read_text(encoding="utf8") if p.is_file() else None
 
 
-def entry(text, i):
-    """The full entry of one question in HYPOTHESES.md."""
-    m = re.search(rf"^### {i}\. .*?(?=^### |^## |\Z)", text, re.M | re.S)
-    return m[0] if m else ""
+SAID = re.compile(rf"\*\*Verdict(?: by the first rule)?: ({'|'.join(VERDICTS + ('closed',))})\b")
+SAID_OTHERWISE = {"S6": "\n**Holds.** ", "S8": "By the rule it holds", "P3": "All four are **closed"}  # older entries with other words; a new one cannot be added here
+
+
+def entry_problems(i, c, text):
+    """The entry exists, is about this question, and gives the verdict of the card."""
+    if text is None:
+        return [f"no entry: write hypotheses/{i}/README.md"]
+    out = [] if text.startswith(f"# {i}. ") else [f"README.md: the first line must be '# {i}. ' and the question"]
+    said = set(SAID.findall(text)) or {v for v in VERDICTS + ("closed",) if v in SAID_OTHERWISE.get(i, "").lower() and SAID_OTHERWISE[i] in text}
+    if c["status"] == "planned":
+        return out + ["README.md: a planned test has no verdict yet"] * bool(said)
+    if not said:
+        out.append(f"README.md: write '**Verdict: {c['verdict']}.**'")
+    return out + [f"README.md says '{v}', the card says '{c['verdict']}'" for v in sorted(said - {c["verdict"]})]
 
 
 def in_log(m, text):
@@ -278,12 +290,11 @@ def wrong_intervals(c, text, earlier=False):
     return [f"the interval {t} is not the one in the card" for t in sorted(bad)]
 
 
-def counts(text, cards):
-    """The line with the totals at the top of HYPOTHESES.md."""
+def counts(cards):
+    """How many entries there are and what came out. Printed, never written into a file: two pull requests would both change it."""
     n = lambda v: sum(c["verdict"] == v for c in cards.values() if c["status"] != "planned")
     say = ", ".join(f"{n(v)} {v}" for v in VERDICTS + ("closed",))
-    line = f"**Counts:** {sum(c['status'] != 'planned' for c in cards.values())} entries: {say}."
-    return [] if line in text else [f"HYPOTHESES.md: write '{line}'"]
+    return f"{sum(c['status'] != 'planned' for c in cards.values())} entries: {say}"
 
 
 def made_with_problems(i, c):
@@ -356,7 +367,7 @@ def page_texts(p):
 
 
 def page_problems(c, text):
-    """The page says in plain words what the card and HYPOTHESES.md say in numbers: every number on it must come from there."""
+    """The page says in plain words what the card and its entry say in numbers: every number on it must come from there."""
     p, m, out = c.get("page"), c["metrics"], []
     if not isinstance(p, dict):
         return ["page is missing: the words for the web page, see hypotheses/README.md"]
@@ -391,7 +402,7 @@ def page_problems(c, text):
         if x and x.get("metric") and (x["metric"] not in m or m[x["metric"]]["value"] != x["value"]):
             out.append(f"page: goal: {k} is not the number of the metric {x['metric']}")
         if x and not x.get("metric") and not any(abs(abs(x["value"]) - abs(v)) < 1e-9 or abs(abs(x["value"]) - abs(v) / 100) < 1e-9 for v in [*known, *source]):
-            out.append(f"page: goal: {k}: {x['value']} is neither in the card nor in HYPOTHESES.md")
+            out.append(f"page: goal: {k}: {x['value']} is neither in the card nor in its README.md")
     for where, t in page_texts(p):
         if not pair(t):
             out.append(f"page: {where} missing in English or Russian")
@@ -399,7 +410,7 @@ def page_problems(c, text):
         got = {l: figures(t[l], l) for l in ("en", "ru")}
         for l, xs in got.items():
             free = [x for x in xs if not (float(x) <= 12 and "." not in x or x in ("50", "100")) and not any(same(x, v) for v in known) and not any(same(x, v) for v in source)]
-            out += [f"page: {where}: {x} is neither in the card nor in HYPOTHESES.md" for x in free if l == "en" or x not in got["en"]]
+            out += [f"page: {where}: {x} is neither in the card nor in its README.md" for x in free if l == "en" or x not in got["en"]]
         a, b = ({float(x) for x in got[l] if (float(x) > 12 or "." in x) and x not in ("50", "100")} for l in ("en", "ru"))
         if a != b:
             out.append(f"page: {where}: English and Russian give different numbers: {sorted(a ^ b)}")
@@ -470,8 +481,8 @@ def reviewer_problems(i, c, root=ROOT):
 PLANNED = {"en": "not counted yet", "ru": "ещё не считали"}
 
 
-def problems(i, c, log=None, root=ROOT, text=None):
-    """Everything wrong with one card."""
+def problems(i, c, root=ROOT, text=None):
+    """Everything wrong with one card, and with its entry if the text is given."""
     out = []
     try:
         if c["id"] != i:
@@ -554,31 +565,16 @@ def problems(i, c, log=None, root=ROOT, text=None):
                 out.append("a planned test has rows in its table, so it was counted")
             if recorded(i, root / "hypotheses"):
                 out.append("a planned test has recorded checks, so it was counted")
-            if log is not None and i in log:
-                out.append("a planned test may not stand in the summary table of HYPOTHESES.md")
             if any(c[k] != PLANNED for k in ("result", "conclusion")):
                 out.append(f"result and conclusion of a planned test must say '{PLANNED['en']}' and nothing else")
             if any(re.search(r"(?<![\w-])\d", t) for k in ("answer", "result") for t in c.get("page", {}).get(k, {}).values()):
                 out.append("the answer and the result on the page of a planned test may not give numbers")
-        if log is not None and c["status"] != "planned":
-            if i not in log:
-                out.append("no entry in HYPOTHESES.md")
-            else:
-                q, e, r, v = log[i]
-                if v != c["verdict"]:
-                    out.append(f"HYPOTHESES.md says '{v}', the card says '{c['verdict']}'")
-                if c["result"]["en"] != r:
-                    out.append("the key result differs from HYPOTHESES.md")
-                if c["evidence"]["en"] != e:
-                    out.append("the evidence differs from HYPOTHESES.md")
-                if c["question"]["en"] != q:
-                    out.append("the question differs from HYPOTHESES.md")
         if text is not None and c["status"] != "planned":
             for k, x in m.items():
-                if x.get("value") is not None and not x.get("from_table") and not in_log(x, entry(text, i)):
-                    out.append(f"metric {k}: {x.get('shown', x['value'])} is not in the entry of HYPOTHESES.md")
-            out += ["HYPOTHESES.md: " + x for x in wrong_intervals(c, entry(text, i))]
-            out += page_problems(c, entry(text, i))
+                if x.get("value") is not None and not x.get("from_table") and not in_log(x, text):
+                    out.append(f"metric {k}: {x.get('shown', x['value'])} is not in README.md")
+            out += ["README.md: " + x for x in wrong_intervals(c, text)]
+            out += page_problems(c, text)
     except (KeyError, TypeError, ValueError, AttributeError) as e:
         out.append(f"card is not complete: {type(e).__name__} {e}")
     return out
@@ -680,13 +676,12 @@ def prereg(i, c):
 
 
 def all_problems():
-    text = (ROOT / "HYPOTHESES.md").read_text(encoding="utf8")
-    log, cards, out = catalogue(text), load(), []
-    out += [f"HYPOTHESES.md: {i} has no card" for i in log if i not in cards]
-    out += counts(text, cards)
+    cards, out = load(), []
+    out += [f"hypotheses/{p.name}: a folder without card.json" for p in sorted(CARDS.iterdir()) if p.is_dir() and p.name not in cards]
     notes = [(p.name, p.read_text(encoding="utf8")) for p in sorted((ROOT / "log").glob("2*.md"))]
     for i, c in cards.items():
-        out += [f"hypotheses/{i}/card.json: {x}" for x in problems(i, c, log, text=text)]
+        out += [f"hypotheses/{i}/card.json: {x}" for x in problems(i, c, text=entry(i) or "")]
+        out += [f"hypotheses/{i}: {x}" for x in entry_problems(i, c, entry(i))]
         about = [(n, t) for n, t in notes if re.search(rf"\b{i}\b", t)]
         day = about[-1][0][:10] if about else ""  # older notes keep the numbers of their day; two notes of one day may tell a correction
         if day and all(isinstance(x, dict) for x in c["metrics"].values()):
@@ -697,10 +692,8 @@ def all_problems():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] in ("hash", "log"):
-        i = sys.argv[2]
-        c = load()[i]
-        print(rule_hash(c) if sys.argv[1] == "hash" else f"| [{i}](#{i.lower()}) | {c['question']['en']} | {c['evidence']['en']} | {c['result']['en']} | {c['verdict']} |")
+    if len(sys.argv) == 3 and sys.argv[1] == "hash":
+        print(rule_hash(load()[sys.argv[2]]))
         sys.exit()
     if len(sys.argv) == 3 and sys.argv[1] == "saw":
         print(json.dumps(saw(sys.argv[2], load()[sys.argv[2]]), indent=1))
@@ -714,5 +707,6 @@ if __name__ == "__main__":
                 print(f"{i}: {why}")
                 if ok is False:
                     bad.append(why)
+    print(counts(load()))
     print(len(load()), "cards,", len(bad), "problems")
     sys.exit(bool(bad))

@@ -50,9 +50,9 @@ Get the data with `python src/fetch.py` (74 MB). Do not download anything
 else unless your question needs it, and ask me first if it is over 1 GB.
 Do not contact the eBL website.
 
-Read the page of your track in tracks/ first. Then check HYPOTHESES.md, log/
-and all open pull requests, so that you do not repeat finished work or take
-a question someone is working on.
+Read the page of your track in tracks/ first. Then check hypotheses/SUMMARY.md,
+traps/, log/ and all open pull requests, so that you do not repeat finished
+work or take a question someone is working on.
 Pick one open question. Write the rule before you count. Then try to break
 your own result. A negative result is a good result.
 
@@ -79,9 +79,9 @@ All five are open to everyone.
 
 | Track | Question | Status |
 | --- | --- | --- |
-| 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 49 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
-| 2. Identify a fragment | Which composition is it, and which part of it? | **Open, first test done.** Works on literary pieces from CDLI, not proven on eBL: [I1](HYPOTHESES.md#i1) |
-| 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open, first test done.** Copies help. On hidden signs the program is sure about one place in nine and right in 95.9% of those: [G1](HYPOTHESES.md#g1). On real losses it is sure about roughly 5–6% of the places, and there we can measure only agreement with editors |
+| 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** No new join proven: [summary of all tests](hypotheses/SUMMARY.md) |
+| 2. Identify a fragment | Which composition is it, and which part of it? | **Open, first test done.** Works on literary pieces from CDLI, not proven on eBL: [I1](hypotheses/I1/README.md) |
+| 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open, first test done.** Copies help. On hidden signs the program is sure about one place in nine and right in 95.9% of those: [G1](hypotheses/G1/README.md). On real losses it is sure about roughly 5–6% of the places, and there we can measure only agreement with editors |
 | 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open.** For 3D models from photos we recommend Marigold V2, the best of five networks by the signs on 45 new tablets; Depth Anything V2 Large also works, for drafts: [comparison](https://zifter.github.io/hepi/depth-networks.html) |
 | 5. Undeciphered scripts | Can the same methods help with proto-Elamite? | **Open.** First test done on artificially broken tablets. The write-up will come as a pull request |
 
@@ -93,19 +93,19 @@ Results of track 1, except where the row says otherwise.
 
 | | Result | Details |
 | --- | --- | --- |
-| Works | **Search with seven more groups of clues** puts a known partner in the first ten results for 46% of queries (160 of 347). Our earlier trained program does it for 34% (117 of 347). | [T7](HYPOTHESES.md#t7) |
-| Works | **An agent that reads the shortlist** puts the right piece first in 33 of 55 cases. A trained simple model does it in 16 of 55. | [T1](HYPOTHESES.md#t1) |
-| Works, track 3 | **Filling gaps from copies.** On hidden signs the program is sure about one place in nine and right in 95.9% of those. On real losses it is sure about roughly 5–6% of the places. Where the editor had named the sign nearest to the break without a question mark, its sure answer agreed with the editor in 97% of cases, and in 92% for a new word. This is agreement, not proof that the answer is right: the editor may have looked at the same copies. | [G1](HYPOTHESES.md#g1), [real losses](log/2026-12-27-four-cards-and-real-losses.md#real-losses) |
-| Works in part, track 2 | **Naming the text** of a small piece: 90% on literary pieces from CDLI. On eBL it is not proven. | [I1](HYPOTHESES.md#i1) |
-| Weak, of no practical use yet | **The size of a tablet and its find-spot.** At Uruk tablets of one lot are slightly more alike than others: 0.576, a coin toss is 0.5. The cause is not known, and the look is not enough to name the place. | [S7](HYPOTHESES.md#s7) |
-| Short of the target | **Handwriting on photos** separates joins from hard copies a little: 0.704, and we asked for 0.80. Good for one argument, not for a decision. | [H3](HYPOTHESES.md#h3), [K4](HYPOTHESES.md#k4) |
-| Works on exact 3D scans, pieces cut by a computer | **The size of the whole tablet from one piece.** The curve of the clay cuts the error by 13.3% beyond what the old edges tell. The gain is fragile, and too small on scans spoiled like models made from photos. | [S8](HYPOTHESES.md#s8) |
-| Does not work | **Telling a join from a copy.** Many tablets carry the same text. When a query has both a known join and a known copy, the copy ranks higher in about half of the cases. | [K1](HYPOTHESES.md#k1) |
-| Does not work | **3D shape from photos** (too coarse for a break), fibres of the stylus on 3D scans, and clay colour. | [S2](HYPOTHESES.md#s2), [S5](HYPOTHESES.md#s5), [C1](HYPOTHESES.md#c1) |
-| Not shown | **Matching broken edges on photos.** We saw no signal, but the test was too small to rule one out. | [S1](HYPOTHESES.md#s1) |
-| Not shown | **A network trained to know the scribe**, and the material of the break. Neither helped, but the copies they were tested on had not been checked by eye. | [H4](HYPOTHESES.md#h4), [C2](HYPOTHESES.md#c2) |
+| Works | **Search with seven more groups of clues** puts a known partner in the first ten results for 46% of queries (160 of 347). Our earlier trained program does it for 34% (117 of 347). | [T7](hypotheses/T7/README.md) |
+| Works | **An agent that reads the shortlist** puts the right piece first in 33 of 55 cases. A trained simple model does it in 16 of 55. | [T1](hypotheses/T1/README.md) |
+| Works, track 3 | **Filling gaps from copies.** On hidden signs the program is sure about one place in nine and right in 95.9% of those. On real losses it is sure about roughly 5–6% of the places. Where the editor had named the sign nearest to the break without a question mark, its sure answer agreed with the editor in 97% of cases, and in 92% for a new word. This is agreement, not proof that the answer is right: the editor may have looked at the same copies. | [G1](hypotheses/G1/README.md), [real losses](log/2026-12-27-four-cards-and-real-losses.md#real-losses) |
+| Works in part, track 2 | **Naming the text** of a small piece: 90% on literary pieces from CDLI. On eBL it is not proven. | [I1](hypotheses/I1/README.md) |
+| Weak, of no practical use yet | **The size of a tablet and its find-spot.** At Uruk tablets of one lot are slightly more alike than others: 0.576, a coin toss is 0.5. The cause is not known, and the look is not enough to name the place. | [S7](hypotheses/S7/README.md) |
+| Short of the target | **Handwriting on photos** separates joins from hard copies a little: 0.704, and we asked for 0.80. Good for one argument, not for a decision. | [H3](hypotheses/H3/README.md), [K4](hypotheses/K4/README.md) |
+| Works on exact 3D scans, pieces cut by a computer | **The size of the whole tablet from one piece.** The curve of the clay cuts the error by 13.3% beyond what the old edges tell. The gain is fragile, and too small on scans spoiled like models made from photos. | [S8](hypotheses/S8/README.md) |
+| Does not work | **Telling a join from a copy.** Many tablets carry the same text. When a query has both a known join and a known copy, the copy ranks higher in about half of the cases. | [K1](hypotheses/K1/README.md) |
+| Does not work | **3D shape from photos** (too coarse for a break), fibres of the stylus on 3D scans, and clay colour. | [S2](hypotheses/S2/README.md), [S5](hypotheses/S5/README.md), [C1](hypotheses/C1/README.md) |
+| Not shown | **Matching broken edges on photos.** We saw no signal, but the test was too small to rule one out. | [S1](hypotheses/S1/README.md) |
+| Not shown | **A network trained to know the scribe**, and the material of the break. Neither helped, but the copies they were tested on had not been checked by eye. | [H4](hypotheses/H4/README.md), [C2](hypotheses/C2/README.md) |
 
-Of the 52 tests, 14 hold, 11 fail, 21 are not proven and 6 are closed. All of them, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or with [a page and drawings for each](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
+All tests and their verdicts are in [the summary](hypotheses/SUMMARY.md); `python tools/cards.py` counts them. With intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or with [a page and drawings for each](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
 
 ## Check any of them yourself
 
@@ -116,18 +116,18 @@ python verify.py H1          # recount the numbers of H1 and apply its rule, sec
 python verify.py --stale     # what is due for another look, and why
 ```
 
-Thirteen entries run from the open data ([T3](HYPOTHESES.md#t3) to [T7](HYPOTHESES.md#t7), [T13](HYPOTHESES.md#t13), [K1](HYPOTHESES.md#k1) to [K3](HYPOTHESES.md#k3), [K6](HYPOTHESES.md#k6), [S7](HYPOTHESES.md#s7), [G1](HYPOTHESES.md#g1), [I1](HYPOTHESES.md#i1)), 31 can be recounted from a saved table, and 8 cannot be decided here yet. **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
+Some entries run from the open data, most can be recounted from a saved table, and some cannot be decided here yet: see the last column of [the summary](hypotheses/SUMMARY.md). **Repeating one from the `--stale` list is a good first contribution**: `python verify.py <ID> --record` writes the file for your pull request. More: [hypotheses/](hypotheses/README.md).
 
 ## Open questions
 
 Track 4 is open as a whole: a fair first test with a simple baseline would be a real contribution. Tracks 2 and 3 have one test each, and their pages say what comes next: [identify](tracks/identify.md), [restore](tracks/restore.md). In track 1, these come next. Each of these can be done with the first data tier (74 MB) unless it says otherwise.
 
-1. **Join or copy?** Find any signal in the text that ranks a join above a copy when the two pieces share no surviving text ([K2](HYPOTHESES.md#k2)). This is the main obstacle.
-2. **"No partner here."** Agents are told that a partner exists. Can one learn to say no, with a threshold checked on tablets it was not chosen on ([T2](HYPOTHESES.md#t2))?
-3. **Do the lines continue each other?** Our strict rule loses about 90% of touching joins, a softer one more than half ([K3](HYPOTHESES.md#k3)). Is there a better one?
+1. **Join or copy?** Find any signal in the text that ranks a join above a copy when the two pieces share no surviving text ([K2](hypotheses/K2/README.md)). This is the main obstacle.
+2. **"No partner here."** Agents are told that a partner exists. Can one learn to say no, with a threshold checked on tablets it was not chosen on ([T2](hypotheses/T2/README.md))?
+3. **Do the lines continue each other?** Our strict rule loses about 90% of touching joins, a softer one more than half ([K3](hypotheses/K3/README.md)). Is there a better one?
 4. **A new, clean test set.** Our held-out half is used up. How can one build another from joins that neither the models nor we have seen ([data still untouched](HYPOTHESES.md#data-still-untouched))?
-5. **Repeat our numbers.** An independent rerun of [T7](HYPOTHESES.md#t7) or [T1](HYPOTHESES.md#t1), or a mistake found in them, is as useful as a new idea.
-6. **Real broken edges in 3D** (large download). Precise scans looked promising in a simulation only ([S3](HYPOTHESES.md#s3)).
+5. **Repeat our numbers.** An independent rerun of [T7](hypotheses/T7/README.md) or [T1](hypotheses/T1/README.md), or a mistake found in them, is as useful as a new idea.
+6. **Real broken edges in 3D** (large download). Precise scans looked promising in a simulation only ([S3](hypotheses/S3/README.md)).
 
 ## Reproduce the best result
 

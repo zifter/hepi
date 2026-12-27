@@ -1,0 +1,1 @@
+10. **Front measured against back.** Letter sizes for one candidate were taken from the back, though the front was the side being joined. Its handwriting evidence was withdrawn. The two sides of one piece differ by 6–9% (median).

@@ -1,0 +1,1 @@
+9. **The partner's text inside the record.** In 19 of 617 earlier pairs the record contained the partner's text. Newer pieces often have no text of their own because the site stores it under another piece of the join.

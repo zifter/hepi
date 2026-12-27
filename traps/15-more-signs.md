@@ -1,0 +1,1 @@
+15. **More correct signs need not mean better search.** Correct triples doubled in [R3](../hypotheses/R3/README.md), but no better search was shown, perhaps because rare signs matter most. The test was too small to rule out a useful gain.

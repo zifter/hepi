@@ -1,0 +1,1 @@
+3. **Editors' restorations.** Signs in `[ ]` are not on the clay. Editors fill them in from other manuscripts, sometimes from the partner itself. They make up 21.5% of the text in the database. Without them a simple search drops from 0.401 to 0.232 in top-10, and one promising pair fell from place 2 to 652.

@@ -815,7 +815,7 @@
      "en": "21,271 places on 5,494 tablets. This half was counted three times with the same rule: again with the published code, and again after an error in the texts was corrected.",
      "ru": "21 271 место на 5 494 табличках. Эту половину считали трижды по одному правилу: ещё раз опубликованным кодом и ещё раз после исправления ошибки в текстах."
     },
-    "source": "pf-G1b.log:47; HYPOTHESES.md#g1 («Repeated», «Recounted»: 21 108, затем 21 239, затем 21 271 место)"
+    "source": "pf-G1b.log:47; hypotheses/G1/README.md («Repeated», «Recounted»: 21 108, затем 21 239, затем 21 271 место)"
    },
    "counts": {
     "text": {

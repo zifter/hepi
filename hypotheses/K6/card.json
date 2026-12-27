@@ -711,7 +711,7 @@
      "en": "The same 1,192 pieces, each scored by a model that had not seen its work. The 261 tablets set aside were not used for this question.",
      "ru": "Те же 1192 куска, каждый оценён моделью, не видевшей его сочинения. 261 отложенную табличку для этого вопроса не брали."
     },
-    "source": "src/hit_pairs.py; card.json: plan.power; HYPOTHESES.md#k6 («The test part was not used»)"
+    "source": "src/hit_pairs.py; card.json: plan.power; hypotheses/K6/README.md («The test part was not used»)"
    },
    "counts": {
     "text": {

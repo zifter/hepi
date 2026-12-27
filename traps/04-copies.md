@@ -1,0 +1,1 @@
+4. **Copies instead of joins.** A search for similar text finds other tablets with the same text. Filling each other's gaps is not proof either, because a copy does that too. Always include known copies and hard copies.

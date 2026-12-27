@@ -41,10 +41,11 @@ class Rules(unittest.TestCase):
         self.assertTrue(C.problems("T7", c))
 
     def test_numbers_are_in_the_log(self):
-        text = (ROOT / "HYPOTHESES.md").read_text(encoding="utf8")
+        text = C.entry("T7")
         c = card()
+        self.assertEqual(C.problems("T7", c, text=text), [])
         c["metrics"]["gain"]["value"] = 0.15
-        self.assertTrue(any("not in the entry" in x for x in C.problems("T7", c, C.catalogue(text), text=text)))
+        self.assertTrue(any("is not in README.md" in x for x in C.problems("T7", c, text=text)))
 
     def test_intervals_in_prose(self):
         c = dict(metrics=dict(a=dict(value=0.135, low=0.088, high=0.184), b=dict(value=-0.014, low=-0.067, high=0.041)))
@@ -99,7 +100,7 @@ class Rules(unittest.TestCase):
 class Planned(unittest.TestCase):
     """What has been counted cannot hide behind the word "planned"."""
 
-    def wrong(self, change=None, log=None, table="group,marigold\n", check=False):
+    def wrong(self, change=None, table="group,marigold\n", check=False):
         c = card("S6")  # as it was before its count
         c.update(status="planned", verdict="not proven", result=dict(C.PLANNED), conclusion=dict(C.PLANNED))
         c.pop("reviewers", None)  # they saw the real code, here it is empty files
@@ -118,7 +119,7 @@ class Planned(unittest.TestCase):
             (root / "hypotheses/S6/data.csv").write_text(table)
             if check:
                 (root / "hypotheses/S6/checks/2026-12-26-x.json").write_text(json.dumps(dict(date="2026-12-26", result="match")))
-            return C.problems("S6", c, log or {}, root)
+            return C.problems("S6", c, root)
 
     def test_nothing_counted(self):
         self.assertEqual(self.wrong(), [])
@@ -129,8 +130,13 @@ class Planned(unittest.TestCase):
     def test_a_recorded_check(self):
         self.assertTrue(any("recorded checks" in x for x in self.wrong(check=True)))
 
-    def test_a_row_in_the_summary(self):
-        self.assertTrue(any("summary table" in x for x in self.wrong(log={"S6": ("q", "e", "r", "fails")})))
+    def test_no_verdict_in_the_entry_and_the_summary(self):
+        c = card("T7") | {"status": "planned"}
+        self.assertEqual(C.entry_problems("T7", c, "# T7. A question?\n\nNot counted yet.\n"), [])
+        self.assertTrue(C.entry_problems("T7", c, "# T7. A question?\n\n- **Verdict: holds.**\n"))
+        row = build_site.summary({"T7": c}).split("<!-- T7 -->")[1]
+        self.assertIn("<td>planned</td>", row)
+        self.assertNotIn("<td>holds</td>", row)
 
     def test_numbers_in_words(self):
         for k in ("result", "conclusion"):
@@ -139,6 +145,40 @@ class Planned(unittest.TestCase):
             for l, t in (("en", "It holds: 0.99 against 0.10"), ("ru", "Лучше на 8 из 8")):
                 self.assertTrue(any("may not give numbers" in x for x in self.wrong(lambda c: c["page"][k].update({l: t}))), (k, l))
         self.assertTrue(self.wrong(lambda c: c["metrics"]["gain"].update(value=0.1)))
+
+
+class Entries(unittest.TestCase):
+    """hypotheses/<ID>/README.md beside the card."""
+
+    def test_the_verdict_is_the_one_of_the_card(self):
+        c, text = card(), C.entry("T7")
+        self.assertEqual(C.entry_problems("T7", c, text), [])
+        self.assertTrue(any("says 'fails'" in x for x in C.entry_problems("T7", c, text.replace("Verdict: holds", "Verdict: fails"))))
+        self.assertTrue(any("write '**Verdict: holds" in x for x in C.entry_problems("T7", c, text.replace("Verdict: holds", "Good"))))
+        for i in C.SAID_OTHERWISE:  # the older entries with other words are read too
+            self.assertEqual(C.entry_problems(i, card(i), C.entry(i)), [])
+            self.assertTrue(C.entry_problems(i, card(i) | {"verdict": "fails"}, C.entry(i)))
+
+    def test_missing_or_of_another_question(self):
+        self.assertTrue(C.entry_problems("T7", card(), None))
+        self.assertTrue(C.entry_problems("T7", card(), C.entry("T6")))
+
+
+class Built(unittest.TestCase):
+    """Two pull requests must not have to change the same line of a built file."""
+
+    def test_no_totals(self):
+        cards = C.load()
+        less = {i: c for i, c in cards.items() if i != "T5"}
+        a, b = (build_site.summary(x).split("\n") for x in (cards, less))
+        k = a.index("<!-- T5 -->")
+        self.assertEqual(a[:k] + a[k + 9 :], b)  # one entry is nine lines, and nothing else changes
+
+    def test_every_question_of_a_track_is_on_its_page(self):
+        made = build_site.track_pages()
+        self.assertEqual({p.stem for p in made}, {"identify", "joins", "restore"})
+        for p, text in made.items():
+            self.assertEqual(text.count("\n| ") - 2, len(list(p.with_suffix("").glob("*.md"))) - 1)
 
 
 class LogTables(unittest.TestCase):

@@ -557,7 +557,7 @@
      "en": "The same 237 searches: six versions of the clue were tried on them.",
      "ru": "Те же 237 поисков: на них пробовали шесть вариантов подсказки."
     },
-    "source": "HYPOTHESES.md#t4 (6 variants tried); рабочие заметки, не опубликованы: docs/next.md, раздел 4"
+    "source": "hypotheses/T4/README.md (6 variants tried); рабочие заметки, не опубликованы: docs/next.md, раздел 4"
    },
    "test": {
     "text": {
