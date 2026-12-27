@@ -198,12 +198,12 @@
   }
  },
  "rule_note": {
-  "en": "The rule was put into this form later, after the result was known. On 2026-12-25 the test was counted again on other pairs, and the rule stayed the same. The first count took touching and gap from the eBL website, which we cannot pass on: 61% of touching joins, 57% with a gap, 11% of copies.",
-  "ru": "Правило приведено к этому виду позже, когда результат уже был известен. 2026-12-25 проверка посчитана заново на других парах, правило то же. В первом счёте «касается» и «промежуток» брались с сайта eBL, их нельзя передать дальше: 61% касающихся стыков, 57% с промежутком, 11% копий."
+  "en": "The rule was put into this form later, after the result was known. On 2026-12-25 the test was counted again on other pairs, and the rule stayed the same. The first count took touching and gap from the eBL website, which we cannot pass on: 61% of touching joins, 57% with a gap, 11% of copies. The limit of 90%, for \"yes\" and for \"no\", was set after the count. The plan written before the first count asked for at least half of the touching joins; by that aim the answer would be \"not proven\", because half lies inside the interval.",
+  "ru": "Правило приведено к этому виду позже, когда результат уже был известен. 2026-12-25 проверка посчитана заново на других парах, правило то же. В первом счёте «касается» и «промежуток» брались с сайта eBL, их нельзя передать дальше: 61% касающихся стыков, 57% с промежутком, 11% копий. Порог 90%, и для «да», и для «нет», поставлен после счёта. План, записанный до первого счёта, просил хотя бы половину касающихся стыков; по той цели ответ был бы «не доказано», потому что половина лежит внутри интервала."
  },
  "conclusion": {
-  "en": "Useful as one argument, not as a filter.",
-  "ru": "Полезно как один из доводов, но не как фильтр."
+  "en": "Useful as one argument, not as a filter. The limit for \"no\" was set after the count.",
+  "ru": "Полезно как один из доводов, но не как фильтр. Порог для «нет» поставлен после счёта."
  },
  "weak": {
   "en": "The number depends on where the joins come from: 42% for joins named in the notes, 61% for joins listed on the eBL website. In archival documents stock phrases look like copies, and no known archival joins were at hand.",
@@ -605,8 +605,8 @@
    "ru": "Если строки продолжаются, это довод за пару, но не доказательство: проходят и некоторые копии. Если нет, выбрасывать пару нельзя: у большинства стыков этого не видно."
   },
   "doubt": {
-   "en": "In fact the soft rule tests less “the lines run on” than “the texts do not repeat”: of the 53 joins that passed, only 16 have at least two lines running on. The number depends on the list of joins: 42 for joins named in notes, 61 for joins listed on the eBL website. Archival documents were not tested.",
-   "ru": "На деле мягкое правило проверяет не столько «строки продолжаются», сколько «тексты не повторяются»: из 53 прошедших стыков хотя бы две строки переходят только у 16. Число зависит от списка стыков: 42 для названных в заметках, 61 для перечисленных на сайте eBL. Архивные документы не проверяли."
+   "en": "In fact the soft rule tests less “the lines run on” than “the texts do not repeat”: of the 53 joins that passed, only 16 have at least two lines running on. The number depends on the list of joins: 42 for joins named in notes, 61 for joins listed on the eBL website. Archival documents were not tested. The limit of 90, which gives the “no”, was set after the count; by the earlier aim, half of the joins, the answer would be “not proven”.",
+   "ru": "На деле мягкое правило проверяет не столько «строки продолжаются», сколько «тексты не повторяются»: из 53 прошедших стыков хотя бы две строки переходят только у 16. Число зависит от списка стыков: 42 для названных в заметках, 61 для перечисленных на сайте eBL. Архивные документы не проверяли. Порог 90, по которому вышло «нет», поставлен после счёта; по прежней цели, половине стыков, ответ был бы «не доказано»."
   },
   "lost": null,
   "sizes": {
