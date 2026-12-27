@@ -6,7 +6,7 @@
 | Question | Best answer so far | Limit | What would settle it |
 | --- | --- | --- | --- |
 | Can search bring the partner into a short list? | Yes, in part. Top-10 is 46.1% against 33.7% for the baseline ([T7](../hypotheses/T7/README.md)) | The held-out half is spent | Joins that neither the models nor we have seen |
-| Can an agent pick the partner from the list? | Yes, 33 of 55 against 16 of 55 ([T1](../hypotheses/T1/README.md)) | Only if the partner is in the list. The agent was told that it is | An independent repeat |
+| Can an agent pick the partner from the list? | Yes: 33 of 55 against 16 of 55 on Babylonian tablets ([T1](../hypotheses/T1/README.md)), 144 of 284 against 71 of 284 on Hittite ones ([T14](../hypotheses/T14/README.md)) | Only if the partner is in the list. Most pieces were edited after they had been joined, and the model may remember some texts | Pieces edited apart, whose join was published after the model had been trained |
 | Can it say "no partner here"? | Not proven: 16 of 28 right, 5 false alarms ([T2](../hypotheses/T2/README.md)) | Very small sample | A threshold checked on tablets it was not chosen on |
 | **Join or copy?** | Not shown: the copy ranks higher in 53.5% ([K1](../hypotheses/K1/README.md)). Shared surviving text gives a copy away ([K2](../hypotheses/K2/README.md)) | Close to a coin toss when the pieces share no text (0.577) | Any signal that beats hard copies |
 | Join, or another piece of the same composition? | 0.718 right on Hittite tablets, a coin toss is 0.5. Training adds +0.057 [0.041; 0.074] ([K6](../hypotheses/K6/README.md)) | Tuning data, below our target of 0.80. The condition for "fails" was added after the count | Something beyond the text: handwriting, find-spots, shape |

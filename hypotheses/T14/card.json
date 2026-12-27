@@ -1,0 +1,1022 @@
+{
+ "id": "T14",
+ "track": "joins",
+ "stage": "copies",
+ "author": "zifter",
+ "first_done": "2026-12-27",
+ "status": "partial",
+ "verdict": "holds",
+ "evidence": {
+  "en": "Tuning and held-out together",
+  "ru": "Настройка и проверочная часть вместе"
+ },
+ "result": {
+  "en": "144/284 first, our best program 71/284, if the piece is in the list",
+  "ru": "первым в 144 из 284, лучшая программа в 71 из 284, если кусок есть в списке"
+ },
+ "observation": {
+  "en": "On Hittite tablets our search often has the right piece among its first 50 and rarely in first place. In T1 a language model was better at the last step, on 55 Babylonian lists.",
+  "ru": "На хеттских табличках поиск часто держит верный кусок в первых 50 и редко ставит его первым. В T1 на последнем шаге лучше была языковая модель, на 55 вавилонских списках."
+ },
+ "question": {
+  "en": "Does a language model pick the right Hittite piece from 50 better than our search?",
+  "ru": "Выберет ли языковая модель верный хеттский кусок из 50 лучше нашего поиска?"
+ },
+ "hypothesis": {
+  "en": "Given the 50 candidates of the search of T13, Claude Opus 5.6 puts a piece of the same tablet first more often than that search and than the best variant of K6 do.",
+  "ru": "Получив 50 кандидатов поиска T13, Claude Opus 5.6 ставит кусок той же таблички первым чаще, чем этот поиск и чем лучший вариант K6."
+ },
+ "if_true": {
+  "en": "Over all tablets the model gains at least 0.05 on T13, and its gain over K6 is above zero too.",
+  "ru": "По всем табличкам прирост модели к T13 не меньше 0.05, и прирост к K6 тоже выше нуля."
+ },
+ "if_false": {
+  "en": "The model wins and loses about equally many lists.",
+  "ru": "Выигранных и проигранных моделью списков примерно поровну."
+ },
+ "h0": {
+  "en": "The gain is not above zero.",
+  "ru": "Прирост не больше нуля."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The model remembers the published join.",
+    "ru": "Модель помнит изданный стык."
+   },
+   "how": {
+    "en": "Shown one text and asked for its number and joins; the gain counted again without the tablets it knew. This finds only what the model says openly.",
+    "ru": "Показали один текст и спросили номер и стыки; прирост посчитан заново без узнанных табличек. Так видно только явное узнавание."
+   },
+   "metric": "unknown_t13"
+  },
+  {
+   "what": {
+    "en": "Layout and size give the joined pieces away.",
+    "ru": "Куски одной таблички выдают оформление и размер."
+   },
+   "how": {
+    "en": "The signs of all candidates mixed among them, layout kept.",
+    "ru": "Знаки всех кандидатов перемешаны между собой, оформление прежнее."
+   },
+   "metric": "mixed"
+  },
+  {
+   "what": {
+    "en": "Halves of one line stand on both pieces.",
+    "ru": "Половины одной строки остались на обоих кусках."
+   },
+   "how": {
+    "en": "Counted without the 5 lists where a program finds such lines.",
+    "ru": "Подсчёт без 5 списков, где программа нашла такие строки."
+   },
+   "metric": "no_cut"
+  },
+  {
+   "what": {
+    "en": "It knows the work, not the place of the piece.",
+    "ru": "Модель узнаёт сочинение, а не место куска."
+   },
+   "how": {
+    "en": "Counted without lists whose reason names a work, a king or an edition.",
+    "ru": "Подсчёт без списков, где в доводе названо сочинение, царь или издание."
+   },
+   "metric": "no_names"
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "442 joined Hittite tablets of TLHdig 0.4, tuning and held-out part. For 284 of them (100 and 184) a list of 50 with the right piece was read; for 158 the search had not found it, and they count as zero for everybody.",
+   "ru": "442 склеенные хеттские таблички TLHdig 0.4, части для настройки и для проверки. У 284 (100 и 184) прочитан список из 50 с верным куском; у 158 поиск его не нашёл, они дают ноль всем."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "gain_t13",
+  "smallest_effect": 0.05,
+  "variants": 1,
+  "power": {
+   "en": "Worked out before the first answer for the whole rule: it comes out in 0.84 of the runs at a true gain of 0.10 over T13, in 0.41 at 0.07, in 0.14 at 0.05.",
+   "ru": "Посчитано до первого ответа для всего правила: при настоящем приросте к T13 в 0.10 оно выполняется в 0.84 случаев, при 0.07 в 0.41, при 0.05 в 0.14."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "gain_t13",
+    "bound": "value",
+    "op": ">=",
+    "value": 0.05
+   },
+   {
+    "metric": "gain_t13",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   },
+   {
+    "metric": "gain_k6",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "gain_t13",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
+   }
+  ],
+  "controls": [
+   {
+    "metric": "dev_inside",
+    "bound": "value",
+    "op": ">",
+    "value": 0.03
+   },
+   {
+    "metric": "mixed",
+    "bound": "value",
+    "op": "<=",
+    "value": 0.2
+   },
+   {
+    "metric": "unknown_t13",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ]
+ },
+ "rule_written": "private",
+ "rule_note": {
+  "en": "The rule was written before the first answer, but in private notes: from outside this cannot be checked. The first control is the gate between the two stages: without it the held-out part would not have been asked, and the rule calls that a stop. The rule also wanted at least 90% of the answers; all came. After 6 answers, before any was compared with the right one, the words about another model were made clearer: a side request that only names the session is no answer.",
+  "ru": "Правило записано до первого ответа, но в личных заметках: снаружи это не проверить. Первый контроль — порог между ступенями: без него проверочную часть не стали бы спрашивать, в правиле это стоп. Ещё правило требовало не меньше 90% ответов; пришли все. После 6 ответов, до сверки хотя бы одного с верным, уточнены слова о другой модели: служебный запрос, который лишь придумывает название сессии, ответом не считается."
+ },
+ "prereg": null,
+ "metrics": {
+  "gain_k6": {
+   "label": {
+    "en": "Gain of the model over the best variant of K6, all 442 tablets",
+    "ru": "Прирост модели к лучшему варианту K6, все 442 таблички"
+   },
+   "value": 0.143,
+   "low": 0.105,
+   "high": 0.183,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "judge_share",
+    "over": "k6_share"
+   }
+  },
+  "gain_t13": {
+   "label": {
+    "en": "Gain of the model over the search of T13, all 442 tablets",
+    "ru": "Прирост модели к поиску T13, все 442 таблички"
+   },
+   "value": 0.193,
+   "low": 0.153,
+   "high": 0.233,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "judge_share",
+    "over": "t13_share"
+   }
+  },
+  "judge_first": {
+   "label": {
+    "en": "Model puts the right piece first, 284 lists",
+    "ru": "Модель ставит верный кусок первым, 284 списка"
+   },
+   "value": 0.507,
+   "low": 0.454,
+   "high": 0.563,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "judge",
+    "where": {
+     "in_list": "1"
+    }
+   },
+   "shown": "144"
+  },
+  "k6_first": {
+   "label": {
+    "en": "Best variant of K6 puts it first",
+    "ru": "Лучший вариант K6 ставит его первым"
+   },
+   "value": 0.25,
+   "low": 0.201,
+   "high": 0.299,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "k6",
+    "where": {
+     "in_list": "1"
+    }
+   },
+   "shown": "71"
+  },
+  "t13_first": {
+   "label": {
+    "en": "Search of T13 puts it first",
+    "ru": "Поиск T13 ставит его первым"
+   },
+   "value": 0.173,
+   "low": 0.13,
+   "high": 0.218,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "t13",
+    "where": {
+     "in_list": "1"
+    }
+   },
+   "shown": "49"
+  },
+  "judge_ten": {
+   "label": {
+    "en": "Model has it in the first ten",
+    "ru": "У модели он в первой десятке"
+   },
+   "value": 0.863,
+   "low": 0.82,
+   "high": 0.901,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "judge_ten",
+    "where": {
+     "in_list": "1"
+    }
+   }
+  },
+  "t13_ten": {
+   "label": {
+    "en": "Search of T13 has it in the first ten",
+    "ru": "У поиска T13 он в первой десятке"
+   },
+   "value": 0.616,
+   "low": 0.56,
+   "high": 0.673,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "t13_ten",
+    "where": {
+     "in_list": "1"
+    }
+   }
+  },
+  "test_k6": {
+   "label": {
+    "en": "Held-out part alone: gain over K6",
+    "ru": "Только проверочная часть: прирост к K6"
+   },
+   "value": 0.145,
+   "low": 0.098,
+   "high": 0.194,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "judge_share",
+    "over": "k6_share",
+    "where": {
+     "part": "test"
+    }
+   }
+  },
+  "test_t13": {
+   "label": {
+    "en": "Held-out part alone: gain over T13",
+    "ru": "Только проверочная часть: прирост к T13"
+   },
+   "value": 0.202,
+   "low": 0.15,
+   "high": 0.256,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "judge_share",
+    "over": "t13_share",
+    "where": {
+     "part": "test"
+    }
+   }
+  },
+  "dev_k6": {
+   "label": {
+    "en": "Tuning part alone: gain over K6",
+    "ru": "Только часть для настройки: прирост к K6"
+   },
+   "value": 0.139,
+   "low": 0.071,
+   "high": 0.207,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "judge_share",
+    "over": "k6_share",
+    "where": {
+     "part": "dev"
+    }
+   }
+  },
+  "dev_inside": {
+   "label": {
+    "en": "First stage: gain over K6 inside the 100 tuning lists",
+    "ru": "Первая ступень: прирост к K6 внутри 100 списков настройки"
+   },
+   "value": 0.27,
+   "low": 0.15,
+   "high": 0.39,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "judge",
+    "over": "k6",
+    "where": {
+     "in_list": "1",
+     "part": "dev"
+    }
+   }
+  },
+  "works_k6": {
+   "label": {
+    "en": "Gain over K6, whole compositions resampled",
+    "ru": "Прирост к K6, пересбор целых сочинений"
+   },
+   "value": 0.143,
+   "low": 0.103,
+   "high": 0.184,
+   "compute": {
+    "file": "compositions.csv",
+    "kind": "mean_gain",
+    "column": "judge_share",
+    "over": "k6_share"
+   },
+   "from_table": true
+  },
+  "works_t13": {
+   "label": {
+    "en": "Gain over T13, whole compositions resampled",
+    "ru": "Прирост к T13, пересбор целых сочинений"
+   },
+   "value": 0.193,
+   "low": 0.154,
+   "high": 0.233,
+   "compute": {
+    "file": "compositions.csv",
+    "kind": "mean_gain",
+    "column": "judge_share",
+    "over": "t13_share"
+   },
+   "from_table": true
+  },
+  "unknown_t13": {
+   "label": {
+    "en": "Without tablets the model knows: gain over T13",
+    "ru": "Без узнанных табличек: прирост к T13"
+   },
+   "value": 0.174,
+   "low": 0.134,
+   "high": 0.216,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "judge_share",
+    "over": "t13_share",
+    "where": {
+     "known": "0"
+    }
+   }
+  },
+  "no_cth": {
+   "label": {
+    "en": "Also without rightly named compositions: gain over K6 (counted after the result)",
+    "ru": "Ещё и без верно названных сочинений: прирост к K6 (подсчёт после итога)"
+   },
+   "value": 0.095,
+   "low": 0.057,
+   "high": 0.137,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "judge_share",
+    "over": "k6_share",
+    "where": {
+     "known_or_cth": "0"
+    }
+   }
+  },
+  "worst": {
+   "label": {
+    "en": "Worst case, doubtful wins made ties: gain over K6 (counted after the result)",
+    "ru": "Худший случай, сомнительные победы стали ничьими: прирост к K6 (подсчёт после итога)"
+   },
+   "value": 0.031,
+   "low": 0.001,
+   "high": 0.058,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "judge_worst_share",
+    "over": "k6_share"
+   }
+  },
+  "no_cut": {
+   "label": {
+    "en": "Without lines cut in two: gain over K6",
+    "ru": "Без разрезанных строк: прирост к K6"
+   },
+   "value": 0.141,
+   "low": 0.103,
+   "high": 0.181,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "judge_share",
+    "over": "k6_share",
+    "where": {
+     "cut_line": "0"
+    }
+   }
+  },
+  "no_names": {
+   "label": {
+    "en": "Without lists whose reason names a work, a king or an edition: gain over K6",
+    "ru": "Без списков, где в доводе названо сочинение, царь или издание: прирост к K6"
+   },
+   "value": 0.122,
+   "low": 0.08,
+   "high": 0.164,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "judge_share",
+    "over": "k6_share",
+    "where": {
+     "name_in_reason": "0"
+    }
+   }
+  },
+  "mixed": {
+   "label": {
+    "en": "Signs mixed among the candidates: right piece first",
+    "ru": "Знаки кандидатов перемешаны: верный кусок первым"
+   },
+   "value": 0.067,
+   "low": 0.008,
+   "high": 0.221,
+   "compute": {
+    "file": "mixed.csv",
+    "kind": "mean",
+    "column": "right_first",
+    "interval": "exact"
+   },
+   "shown": "2"
+  },
+  "remembered": {
+   "label": {
+    "en": "Number of the piece or of its join named from memory",
+    "ru": "Номер куска или его стыка назван по памяти"
+   },
+   "value": 0.201,
+   "low": 0.155,
+   "high": 0.246,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "remembered",
+    "where": {
+     "in_list": "1"
+    }
+   },
+   "shown": "57"
+  },
+  "false_80": {
+   "label": {
+    "en": "No right piece in the list, yet a chance of 0.8 or more stated",
+    "ru": "Верного в списке нет, а заявлена вероятность 0.8 и выше"
+   },
+   "value": 0.033,
+   "low": 0.001,
+   "high": 0.172,
+   "compute": {
+    "file": "none.csv",
+    "kind": "mean",
+    "column": "sure_80",
+    "interval": "exact"
+   }
+  },
+  "false_50": {
+   "label": {
+    "en": "The same, 0.5 or more",
+    "ru": "То же, 0.5 и выше"
+   },
+   "value": 0.133,
+   "low": 0.038,
+   "high": 0.307,
+   "compute": {
+    "file": "none.csv",
+    "kind": "mean",
+    "column": "sure_50",
+    "interval": "exact"
+   }
+  },
+  "calibration": {
+   "label": {
+    "en": "Average gap between the stated chance and the share right",
+    "ru": "Среднее расхождение заявленной вероятности и доли верных"
+   },
+   "value": 0.084,
+   "low": null,
+   "high": null,
+   "compute": {
+    "file": "confidence.csv",
+    "kind": "calibration",
+    "column": "stated",
+    "over": "right",
+    "weight": "answers"
+   }
+  }
+ },
+ "conclusion": {
+  "en": "If a piece of the same tablet is known to be among the 50, the model picks it more often than our programs: 144 lists of 284 against 71 and 49. This does not show that it finds joins.",
+  "ru": "Если известно, что кусок той же таблички среди 50 есть, модель выбирает его чаще наших программ: 144 списка из 284 против 71 и 49. Что она находит стыки, это не показывает."
+ },
+ "weak": {
+  "en": "Nearly all pieces were edited after they had been joined, and a trace of that remains. Memory is not ruled out: for 49 of 284 tablets the model named a right join from one text. In the strictest count, made after the result, the gain over K6 is only just above zero. Real search, where the right piece is usually missing, was tried on 30 lists only.",
+  "ru": "Почти все куски изданы уже после склейки, и след этого остался. Память не исключена: у 49 табличек из 284 модель назвала верный стык по одному тексту. В самом строгом подсчёте, сделанном после итога, прирост к K6 едва выше нуля. Настоящий поиск, где верного куска обычно нет, испытан лишь на 30 списках."
+ },
+ "learned": {
+  "en": "Reading helps at the end of the search in a second language too. The model takes a copy of the same text for the right piece less often than the search does.",
+  "ru": "Чтение помогает в конце поиска и на втором языке. Копию того же текста модель принимает за верный кусок реже, чем поиск."
+ },
+ "look": {
+  "en": "data.csv has one row for each tablet, compositions.csv the same results by composition; mixed.csv, none.csv and confidence.csv hold the mixed signs, the lists without the right piece and the stated chances. The tables are derived from TLHdig 0.4 and published under CC BY-SA 4.0.",
+  "ru": "В data.csv одна строка на табличку, в compositions.csv те же итоги по сочинениям; в mixed.csv, none.csv и confidence.csv перемешанные знаки, списки без верного куска и заявленные вероятности. Таблицы получены из TLHdig 0.4 и опубликованы под CC BY-SA 4.0."
+ },
+ "needs": {
+  "tier": 2,
+  "download_gb": 0.153,
+  "memory_gb": 12,
+  "tokens": "628 calls of a large model || 628 вызовов большой модели"
+ },
+ "made_with": {
+  "programs": {
+   "Python": "3.13.18",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0"
+  },
+  "programs_from": "working copy",
+  "data": [
+   {
+    "name": "TLHdig, Zenodo 24373727",
+    "version": "Beta 0.4",
+    "md5": "a31a1ac9808ac77432466a910ed85969"
+   },
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   }
+  ],
+  "seed": "20261227, in the code",
+  "hardware": null,
+  "llm": [
+   {
+    "role": "judge",
+    "used": "yes",
+    "model": "claude-opus-5-6",
+    "asked_as": "claude-opus-5-6",
+    "effort": "high",
+    "program": "Claude Code",
+    "program_version": "2.1.355",
+    "prompt": "src/hit_judge.py",
+    "prompt_sha256": "780732abb1eea79b",
+    "tools": "none",
+    "calls": 344,
+    "date": "2026-12-27",
+    "fallback": "no",
+    "note": {
+     "en": "284 lists, 30 with mixed signs and 30 without the right piece. Four more calls were cut off and asked again. In the first 6 answers Claude Code also asked Claude Haiku 5.5 for a name of the session; this was then switched off. For these 6 the model follows from the recorded use, for the others from the label on every message. The checksum covers both tasks, the model and the effort. The version of the program is the one installed on that day; the answers do not name it.",
+     "ru": "284 списка, 30 с перемешанными знаками и 30 без верного куска. Ещё четыре вызова оборвались и повторены. В первых 6 ответах Claude Code также просил Claude Haiku 5.5 придумать название сессии; потом это отключили. У этих 6 модель установлена по записанному расходу, у остальных по метке каждого сообщения. Контрольная сумма общая для обоих заданий, модели и усилия. Версия программы — установленная в тот день; в ответах её нет."
+    }
+   },
+   {
+    "role": "judge",
+    "used": "yes",
+    "model": "claude-opus-5-6",
+    "asked_as": "claude-opus-5-6",
+    "effort": "high",
+    "program": "Claude Code",
+    "program_version": "2.1.355",
+    "prompt": "src/hit_judge.py",
+    "prompt_sha256": "780732abb1eea79b",
+    "tools": "none",
+    "calls": 284,
+    "date": "2026-12-27",
+    "fallback": "no",
+    "note": {
+     "en": "The question about memory: one text, no list.",
+     "ru": "Вопрос о памяти: один текст, без списка."
+    }
+   }
+  ]
+ },
+ "full": {
+  "steps": [],
+  "parser": "old",
+  "note": {
+   "en": "The lists come from open data: the steps of T13 and K6, then hit_judge.py texts, lists and rivals, with JOINS_PARSER=old. They will differ a little from ours, whose search had also learned from joins that we cannot pass on. The signs are read by the old parser, as in T13; only the readings shown to the model come from the corrected one. The model has to be asked again, which costs tokens and never gives exactly the same answers.",
+   "ru": "Списки строятся из открытых данных: шаги T13 и K6, затем hit_judge.py texts, lists и rivals, с JOINS_PARSER=old. Они немного отличаются от наших: наш поиск учился и на стыках, которые мы не можем передать. Знаки читает старый разбор, как в T13; только чтения, показанные модели, взяты из исправленного. Модель надо спрашивать заново: это стоит токенов, и ответы не совпадут дословно."
+  }
+ },
+ "code": [
+  "src/hit_judge.py",
+  "src/hit_judge_table.py",
+  "src/hit_pairs.py",
+  "src/hit_pieces.py",
+  "src/hit_read.py",
+  "src/hit_simple.py",
+  "src/hit_strong.py",
+  "src/hit_tasks.py",
+  "src/parse.py"
+ ],
+ "sources": [
+  {
+   "text": "TLHdig 0.4 (Müller, Prechel, Rieken, Schwemer), Zenodo 24373727, CC BY-SA 4.0",
+   "url": "https://zenodo.org/records/24373727"
+  },
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  }
+ ],
+ "review": [],
+ "reviewers": {
+  "critic": {
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program_version": "2.1.355",
+   "date": "2026-12-27",
+   "decision": "go",
+   "by": "zifter, critic session",
+   "note": "Read the private plan and code before the first answer: go after changes, then go. Has not read this published form, so there is no checksum yet.",
+   "findings": [
+    {
+     "what": "One large run would most likely end as not proven.",
+     "answer": "Two stages with a gate between them; both parts are counted together."
+    },
+    {
+     "what": "The limit for mixed signs, more than 3 of 30, would cancel an honest test in 0.26 of the cases.",
+     "answer": "Raised to 7 of 30 before the first call."
+    },
+    {
+     "what": "Tablets of one composition are not independent.",
+     "answer": "A second interval by composition."
+    },
+    {
+     "what": "The check of layout and size was passed only after the texts had been changed on the same tablets; other programs give 0.07 to 0.10.",
+     "answer": "Said in the plan and in the entry: the trace is weaker, not gone."
+    },
+    {
+     "what": "After 6 answers: the rule about another model marked all of them as bad because of a side request that names the session.",
+     "answer": "The rule was made clearer and the six were read again, not asked again, before any was compared with the right answer."
+    }
+   ]
+  },
+  "verifier": {
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "program_version": "2.1.355",
+   "date": "2026-12-27",
+   "decision": "go",
+   "by": "zifter, verifier session",
+   "note": "Own code, from the saved answers, after each of the two stages. Has not seen the published table, so there is no checksum yet.",
+   "numbers": {
+    "gain_t13": 0.193,
+    "gain_k6": 0.143
+   },
+   "verdict": "holds",
+   "findings": [
+    {
+     "what": "Not all lines that run over a break had been removed.",
+     "answer": "Counted without these lists; the plan was corrected."
+    },
+    {
+     "what": "A name of a work or a king in the reason may be memory.",
+     "answer": "Counted without these lists."
+    },
+    {
+     "what": "The question about memory is not enough: it asks about the query, not about the candidates.",
+     "answer": "Said in the entry; memory is not called ruled out."
+    },
+    {
+     "what": "If every doubtful win is made a tie, little is left of the gain over K6.",
+     "answer": "Published as the worst case."
+    },
+    {
+     "what": "The test does not show that the model is of use where the right piece is missing.",
+     "answer": "The claim is limited to lists that hold it."
+    }
+   ]
+  }
+ },
+ "picture": {
+  "type": "forest"
+ },
+ "page": {
+  "title": {
+   "en": "Will a language model pick the right Hittite piece out of 50?",
+   "ru": "Выберет ли языковая модель верный хеттский кусок из 50?"
+  },
+  "answer": {
+   "en": "When a piece of the same tablet was in the list, the model put it first in 144 lists of 284, our best program in 71. That it finds new joins is not shown.",
+   "ru": "Когда кусок той же таблички был в списке, модель поставила его первым в 144 списках из 284, лучшая программа в 71. Что она находит новые стыки, не показано."
+  },
+  "why": {
+   "en": "Hittite tablets broke, and their pieces were published under different numbers. Two pieces of one tablet are called a join. A program can shortlist 50 similar pieces, but it often puts a copy of the same text or another part of the same work first. The list then has to be read.",
+   "ru": "Хеттские таблички разбились, и куски изданы под разными номерами. Два куска одной таблички называют стыком. Программа умеет отобрать 50 похожих кусков, но первым часто ставит копию того же текста или другую часть того же сочинения. Дальше список надо читать."
+  },
+  "claim": {
+   "en": "After reading the same 50 candidates, a language model puts a piece of the same tablet first more often than the search that found them and than our best program for Hittite pairs.",
+   "ru": "Прочитав тех же 50 кандидатов, языковая модель ставит кусок той же таблички первым чаще, чем поиск, который их нашёл, и чем лучшая наша программа для хеттских пар."
+  },
+  "goal": {
+   "kind": "found_first",
+   "direction": "up",
+   "label": {
+    "en": "how many lists out of 100 have the right piece in first place",
+    "ru": "в скольких списках из 100 верный кусок стоит первым"
+   },
+   "before": {
+    "value": 0.25,
+    "metric": "k6_first",
+    "say": {
+     "en": "best program: 71 of 284",
+     "ru": "лучшая программа: 71 из 284"
+    }
+   },
+   "after": {
+    "value": 0.507,
+    "metric": "judge_first",
+    "say": {
+     "en": "language model: 144 of 284",
+     "ru": "языковая модель: 144 из 284"
+    }
+   },
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Took 284 lists",
+     "ru": "Взяли 284 списка"
+    },
+    "text": {
+     "en": "For joined Hittite tablets our search picked 50 similar pieces each. We kept one list per tablet, where a piece of the same tablet got in: 100 from the tuning part, 184 from the part set aside.",
+     "ru": "Для склеенных хеттских табличек поиск отобрал по 50 похожих кусков. Оставили по одному списку на табличку, где кусок той же таблички есть: 100 из части для настройки, 184 из отложенной."
+    },
+    "icon": "list"
+   },
+   {
+    "title": {
+     "en": "Hid the edition",
+     "ru": "Спрятали издание"
+    },
+    "text": {
+     "en": "The model saw only surviving signs. Numbers, names of sides, restored signs and lines shared by two pieces were taken out; a few such lines were missed.",
+     "ru": "Модель видела только уцелевшие знаки. Номера, названия сторон, восстановленные знаки и строки, общие для двух кусков, убрали; несколько таких строк пропустили."
+    },
+    "icon": "text"
+   },
+   {
+    "title": {
+     "en": "Asked the model",
+     "ru": "Спросили модель"
+    },
+    "text": {
+     "en": "It was told that the right piece may be missing, and named its ten best with a chance for each. First the tuning part, and only after a good result the part set aside.",
+     "ru": "Ей сказали, что верного куска может и не быть; она назвала десять лучших с вероятностью для каждого. Сначала часть для настройки и лишь после хорошего итога отложенная."
+    },
+    "icon": "judge"
+   },
+   {
+    "title": {
+     "en": "Compared with programs",
+     "ru": "Сравнили с программами"
+    },
+    "text": {
+     "en": "The same 50 were ordered by the search that had found them and by our best program for Hittite pairs.",
+     "ru": "Те же 50 упорядочили сам поиск и лучшая наша программа для хеттских пар."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Looked for tricks",
+     "ru": "Искали подвох"
+    },
+    "text": {
+     "en": "In 30 lists the signs were mixed among the candidates: 2 right. Shown one text without a list, the model knew 57 tablets of 284; we counted again without them.",
+     "ru": "В 30 списках знаки перемешали между кандидатами: верно 2. По одному тексту без списка модель узнала 57 табличек из 284; без них посчитали заново."
+    },
+    "icon": "lock"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "in",
+     "icon": "list",
+     "label": {
+      "en": "284 lists of 50",
+      "ru": "284 списка по 50"
+     },
+     "role": "input"
+    },
+    {
+     "id": "llm",
+     "icon": "judge",
+     "label": {
+      "en": "Model reads the texts",
+      "ru": "Модель читает тексты"
+     },
+     "role": "action"
+    },
+    {
+     "id": "prog",
+     "icon": "compare",
+     "label": {
+      "en": "Two programs",
+      "ru": "Две программы"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "mix",
+     "icon": "shuffle",
+     "label": {
+      "en": "Mixed signs: 2 of 30",
+      "ru": "Перемешанные знаки: 2 из 30"
+     },
+     "role": "control"
+    },
+    {
+     "id": "mem",
+     "icon": "lock",
+     "label": {
+      "en": "From memory: 57 of 284",
+      "ru": "По памяти: 57 из 284"
+     },
+     "role": "control"
+    },
+    {
+     "id": "res",
+     "icon": "count",
+     "label": {
+      "en": "144 against 71 and 49",
+      "ru": "144 против 71 и 49"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "in",
+     "llm"
+    ],
+    [
+     "in",
+     "prog"
+    ],
+    [
+     "in",
+     "mix"
+    ],
+    [
+     "in",
+     "mem"
+    ],
+    [
+     "llm",
+     "res"
+    ],
+    [
+     "prog",
+     "res"
+    ],
+    [
+     "mix",
+     "res"
+    ],
+    [
+     "mem",
+     "res"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "A reader goes through 50 Hittite pieces and looks for the one from the same tablet.",
+    "ru": "Читатель перебирает 50 хеттских кусков и ищет тот, что от той же таблички."
+   }
+  },
+  "yes_if": {
+   "en": "Over all tablets the model gains at least 5 first places in 100 on the search, its gain is above zero against both programs even at the low end, stays without the tablets it knows, and mixed signs give at most 6 right of 30.",
+   "ru": "По всем табличкам модель даёт хотя бы на 5 первых мест из 100 больше поиска, прирост к обеим программам выше нуля даже по нижней границе и остаётся без узнанных табличек, а перемешанные знаки дают не больше 6 верных из 30."
+  },
+  "no_if": {
+   "en": "Even the high end of the gain over the search is below 5 in 100.",
+   "ru": "Даже верхняя граница прироста к поиску ниже 5 из 100."
+  },
+  "rule_timing": {
+   "en": "The rule was written before the first answer, in private notes, so nobody outside can check that. After 6 answers one clause was made clearer, about which model counts as another one; nobody had yet looked at who was right. Two of the strictest counts were added after the result.",
+   "ru": "Правило записали до первого ответа, в личных заметках, поэтому снаружи это не проверить. После 6 ответов уточнили один пункт: какая модель считается другой; кто прав, тогда ещё никто не смотрел. Два самых строгих подсчёта добавлены после итога."
+  },
+  "result": {
+   "en": "The model put the right piece first in 144 of 284 lists, our best program in 71, the search in 49. The search had missed the right piece for 158 more tablets; with them as zeros the model gains 19.3 first places per 100 tablets on the search (margin 15.3 to 23.3, 442 tablets) and 14.3 on the best program (10.5 to 18.3). On the 184 lists set aside: 97, 51 and 35.",
+   "ru": "Модель поставила верный кусок первым в 144 списках из 284, лучшая программа в 71, поиск в 49. Ещё у 158 табличек поиск верный кусок упустил; если считать их нулями, модель даёт на 100 табличек на 19,3 первых места больше поиска (погрешность 15,3–23,3, 442 таблички) и на 14,3 больше лучшей программы (10,5–18,3). На 184 отложенных списках: 97, 51 и 35."
+  },
+  "chart": {
+   "metrics": [
+    "judge_first",
+    "k6_first",
+    "t13_first",
+    "mixed"
+   ],
+   "axis": {
+    "en": "in how many lists out of 100 the right piece is first",
+    "ru": "в скольких списках из 100 верный кусок стоит первым"
+   },
+   "zero": {
+    "en": "0: never first",
+    "ru": "0: ни разу не первый"
+   },
+   "threshold": null
+  },
+  "meaning": {
+   "en": "A model can be the last step of a search: it reads the shortlist and says what a person should look at first. It takes a copy of the same text for the right piece less often than the search: 16 against 59 of 140 lists with a copy.",
+   "ru": "Модель годится на последний шаг поиска: она читает короткий список и говорит, что человеку смотреть первым. Копию того же текста она принимает за верный кусок реже, чем поиск: 16 против 59 из 140 списков с копией."
+  },
+  "doubt": {
+   "en": "Nearly all pieces were edited already joined, so a trace of the edition may help. The model may remember some texts: for 49 tablets of 284 it named a right join. With every doubtful win made a tie, the gain over the best program shrinks to 3.1 per 100 (0.1 to 5.8). In 30 lists without the right piece it was 80% sure or more of a wrong one once; so few lists allow up to about 15%. A high stated chance is no proof.",
+   "ru": "Почти все куски изданы уже склеенными, и след издания может помогать. Часть текстов модель может помнить: у 49 табличек из 284 она назвала верный стык. Если сделать все сомнительные победы ничьими, прирост к лучшей программе падает до 3,1 на 100 (0,1–5,8). В 30 списках без верного куска она один раз была уверена в чужом на 80% и больше; при такой малой пробе возможно до 15%. Высокая вероятность ничего не доказывает."
+  },
+  "lost": null,
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "21,141 Hittite pieces; from them the search picked 50 for each list. Tablets locked for later tests were left out.",
+     "ru": "21 141 хеттский кусок; из них поиск отбирал по 50 в каждый список. Таблички, запертые для будущих проверок, убраны."
+    },
+    "source": "hypotheses/T13/README.md; src/hit_judge.py, closed()"
+   },
+   "train": {
+    "text": {
+     "en": "We did not train the model. The search learned from Babylonian joins, the best program also from the Hittite joins of the tuning part.",
+     "ru": "Модель мы не обучали. Поиск учился на вавилонских стыках, лучшая программа ещё и на хеттских из части для настройки."
+    },
+    "source": "src/hit_strong.py, babylonian(); src/hit_judge.py, rivals()"
+   },
+   "tune": {
+    "text": {
+     "en": "One wording of the task, not tuned. On the tuning part the best program had been chosen from eight, and there we changed how the texts are shown.",
+     "ru": "Одно задание, его не подбирали. На части для настройки раньше выбрали лучшую программу из восьми, и там же мы меняли вид текстов."
+    },
+    "source": "hypotheses/K6/README.md; plans/hittite-judge.md"
+   },
+   "test": {
+    "text": {
+     "en": "442 tablets: 159 of the tuning part (100 with a list) and 283 set aside (184 with a list). The search had been tried on those set aside before; the model and the best program had not.",
+     "ru": "442 таблички: 159 из части для настройки (100 со списком) и 283 отложенные (184 со списком). Поиск на отложенных уже испытывали, модель и лучшую программу нет."
+    },
+    "source": "hypotheses/T14/data.csv; plans/hittite-judge.md"
+   },
+   "counts": {
+    "text": {
+     "en": "Right piece first: model 144, best program 71, search 49 of 284. Against the best program the model won 90 lists and lost 17, against the search 107 and 12.",
+     "ru": "Верный кусок первый: модель 144, лучшая программа 71, поиск 49 из 284. У лучшей программы модель выиграла 90 списков и проиграла 17, у поиска 107 и 12."
+    },
+    "source": "пересчёт hypotheses/T14/data.csv"
+   }
+  }
+ }
+}

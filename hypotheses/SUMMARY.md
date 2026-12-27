@@ -122,6 +122,15 @@ What the words mean: [how to read an entry](../HYPOTHESES.md#how-to-read-this-pa
 <td>not proven</td>
 <td>from the open data</td>
 </tr>
+<!-- T14 -->
+<tr>
+<td><a id="t14" href="T14/README.md">T14</a></td>
+<td>Does a language model pick the right Hittite piece from 50 better than our search?</td>
+<td>Tuning and held-out together</td>
+<td>144/284 first, our best program 71/284, if the piece is in the list</td>
+<td>holds</td>
+<td>from a saved table</td>
+</tr>
 <!-- R1 -->
 <tr>
 <td><a id="r1" href="R1/README.md">R1</a></td>
