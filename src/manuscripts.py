@@ -8,8 +8,11 @@ From CDLI: literary, lexical, scholarly and school texts and everything with a >
 
 import collections, csv, json, pickle, re, sys, time
 import numpy as np
-from common import DATA, WORK, load
-from parse import LINE, read_line
+from common import DATA, PARSER, WORK, load
+from parse import LINE, read_cdli
+
+if PARSER == "old":  # the published numbers
+    from parse_old import read_line as read_cdli
 
 SUB = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
 BASE = lambda r: re.sub(r"(?<=[aeiu])m$", "", re.sub(r"[₀-₉0-9ₓ@].*$", "", r).lower())  # without index and final m: šu₂ = šu, tum = tu
@@ -72,7 +75,7 @@ def named(atf):
 
 
 def cdli_line(l, sign):
-    """CDLI spelling to ours, readings to signs."""
+    """CDLI spelling to ours, readings to signs. In "ša!(TA)" the sign on the clay counts, TA; the old parser read "šaTA"."""
     l = l.replace("_", " ").replace("($", " ").replace("$)", " ")
     l = re.sub(r"%\w+|\$\w*" if "s," in l or "t," in l else r"%\w+|=\S*|,|\$\w*", " ", l)
     for pair in ("sz š", "SZ Š", "s, ṣ", "S, Ṣ", "t, ṭ", "T, Ṭ", "' ʾ", "j g", "J G"):
@@ -80,7 +83,7 @@ def cdli_line(l, sign):
     l = re.sub(r"(\d+)\([^()]*\)", r"\1", l)
     l = re.sub(r"(?<=[^\W\d_])\d+", lambda m: m[0].translate(SUB), l)
     get = lambda r: sign.get(r) or sign.get(r.lower()) or sign.get(r.upper())
-    return [(t[0], get(t[0]) if t[0] not in ("x", "X", "...") else None, t[2]) for t in read_line(l, False)[0]]
+    return [(t[0], get(t[0]) if t[0] not in ("x", "X", "...") else None, t[2]) for t in read_cdli(l, False)[0]]
 
 
 def main():

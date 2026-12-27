@@ -1,7 +1,8 @@
 """Counts a hypothesis again with added material: verify.py ID --add FOLDER --to train|test|search.
 
 Says first what changes, then counts, then applies the rule of the card. The published result stays; every count is written to hypotheses/<ID>/checks/
-before its numbers are known, so that a run cannot be left out because of its outcome. The counting itself is in src/added.py."""
+before its numbers are known, so that a run cannot be left out because of its outcome. The counting itself is in src/added.py.
+Both sides are read with the old parser, src/parse_old.py: the frozen programs and the published numbers were made with it."""
 
 import csv, hashlib, importlib.metadata, json, os, pickle, platform, shutil, subprocess, sys, time
 from datetime import date, datetime
@@ -85,7 +86,7 @@ def steps(todo, data, work, base=None, tag=""):
     work.mkdir(parents=True, exist_ok=True)
     done = work / "done.json"
     have = json.loads(done.read_text()) if done.is_file() else []
-    env = dict(os.environ, JOINS_DATA=str(data), JOINS_WORK=str(work), PYTHONDONTWRITEBYTECODE="1", **({"JOINS_BASE": str(base), "JOINS_OLD": str(V.DATA)} if base else {}))
+    env = dict(os.environ, JOINS_DATA=str(data), JOINS_WORK=str(work), JOINS_PARSER=V.PARSER, PYTHONDONTWRITEBYTECODE="1", **({"JOINS_BASE": str(base), "JOINS_OLD": str(V.DATA)} if base else {}))
     if base:
         env.setdefault("OMP_NUM_THREADS", "1")  # many tiny predictions: on a busy computer several threads mostly wait for each other
     for s in todo:

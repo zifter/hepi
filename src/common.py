@@ -2,7 +2,10 @@
 
 Two folders, both outside git:
   JOINS_DATA  downloaded inputs, read only (default ./data)
-  JOINS_WORK  everything the scripts compute (default ./work)"""
+  JOINS_WORK  everything the scripts compute (default ./work)
+
+JOINS_PARSER  "new" (default): the corrected reading of the text, src/parse.py. "old": src/parse_old.py, with which the published numbers were counted;
+              verify.py --full and --add set it themselves."""
 
 import hashlib, json, os, re
 from pathlib import Path
@@ -13,6 +16,9 @@ WORK = Path(os.environ.get("JOINS_WORK") or ROOT / "work").expanduser()
 WORK.mkdir(parents=True, exist_ok=True)
 RESULTS = WORK / "results"
 RESULTS.mkdir(exist_ok=True)
+PARSER = os.environ.get("JOINS_PARSER") or "new"
+if PARSER not in ("new", "old"):
+    raise ValueError(f"JOINS_PARSER must be new or old, not {PARSER}")
 JOBS = int(os.environ.get("JOINS_JOBS", 2))  # parallel processes
 
 

@@ -33,6 +33,7 @@ DATA = Path(os.environ.get("JOINS_DATA") or ROOT / "data").expanduser()
 WORK = Path(os.environ.get("JOINS_WORK") or ROOT / "work").expanduser()
 SNAPSHOT = "fragments.json"
 DRAWS = 2000  # resamples for an interval
+PARSER = "old"  # the parser of the published numbers, src/parse_old.py. The corrected one, src/parse.py, would give slightly other numbers
 SAY = dict({"other model": "a new test with another model, not a repeat"}, match="matches", mismatch="DOES NOT MATCH", partial="matches as far as it can be counted here", none="cannot be checked here")
 
 
@@ -200,12 +201,12 @@ DONE = set()  # steps shared by several cards run once
 
 
 def run_steps(card):
-    env = dict(os.environ, JOINS_DATA=str(DATA), JOINS_WORK=str(WORK))
+    env = dict(os.environ, JOINS_DATA=str(DATA), JOINS_WORK=str(WORK), JOINS_PARSER=PARSER)
     for s in card["full"]["steps"]:
         if s in DONE:
             continue
         DONE.add(s)
-        print("  running", s, flush=True)
+        print("  running", s, f"({PARSER} parser, as published)" * (s == "src/parse.py"), flush=True)
         if subprocess.run([sys.executable, *s.split()], cwd=ROOT, env=env).returncode:
             sys.exit(f"{s} failed")
 
@@ -269,7 +270,8 @@ def report(i, card, r, full, answers=None):
 
 
 def STATUS_NOTE(card, full):
-    return "Counted from the open data, the whole way." if full else "Counted from the saved table: this repeats the last step, not the whole test."
+    old = " The text was read with the old parser, src/parse_old.py, like the published numbers." * ("src/parse.py" in card["full"]["steps"])
+    return "Counted from the open data, the whole way." + old if full else "Counted from the saved table: this repeats the last step, not the whole test."
 
 
 def needs(card):

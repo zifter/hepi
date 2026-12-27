@@ -6,7 +6,8 @@ They stay in tablets.json, which is for checks only and is never read by a searc
 
 import collections, json, pickle, time
 from hit_read import WORK
-import parse as PR
+from common import PARSER
+import parse, parse_old
 
 
 class UF(dict):
@@ -22,20 +23,22 @@ class UF(dict):
 
 def readings(D):
     """Reading -> cuneiform sign(s), learned from the sign row that TLHdig gives for each line. Deterministic, so no editor can be recognised by it."""
-    f = WORK / "readings.pkl"
+    f = WORK / f"readings-{PARSER}.pkl"
     if not f.exists():
         P = {}
         for k, d in enumerate(D):
             P[k] = [
-                dict(toks=t, sg=l["cu"])
+                dict(toks=t, sg=l["cu"], hint={})
                 for l in d["lines"]
                 if l["cu"]
                 for t in [[[t[0], None, t[2]] for t in l["toks"] if t[0] not in ("...", "x")]]
                 if t and abs(len(t) - len(l["cu"])) <= 8
             ]
-        C = PR.learn(P)
+        C = parse_old.learn(P) if PARSER == "old" else parse.learn(P)[0].C
         best = {}
         for r, c in C.items():
+            if not c:
+                continue
             s, n = c.most_common(1)[0]
             if s and n >= 0.5 * sum(c.values()):
                 best[r] = s
