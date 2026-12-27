@@ -9,4 +9,4 @@ To propose one, copy [TEMPLATE.md](TEMPLATE.md) to `candidates/<number>--<number
 - Links only. No photos, no cut-outs, no drawings from publications.
 - Rejected pairs stay here. They are the best test material we can get.
 
-The maintainers have candidates of their own. They are not listed yet: see [P4](../HYPOTHESES.md#p4).
+The maintainers have candidates of their own. They are not listed yet: see [P4](../hypotheses/P4/README.md).

@@ -6,7 +6,7 @@ They apply to the whole repository. For autonomous work, follow [the autoresearc
 
 ## Tracks
 
-1. **Joins.** Given one fragment, find another fragment of the **same tablet**, and tell it from a copy of the same text on a different tablet. In progress, results in [HYPOTHESES.md](HYPOTHESES.md).
+1. **Joins.** Given one fragment, find another fragment of the **same tablet**, and tell it from a copy of the same text on a different tablet. In progress, results in [the summary](hypotheses/SUMMARY.md).
 2. **Identify a fragment.** Name the composition and the place in it. Open. Remove the fragment's own label and every remark that names the text, and keep all pieces of one tablet in one half. Allow the answer "unknown composition", and measure it.
 3. **Restore lost text** from copies. Open.
    - Test it by **hiding signs that survive** and asking for them back. An editor's restoration in `[ ]` is not a correct answer: it is someone's guess.
@@ -25,7 +25,7 @@ They apply to the whole repository. For autonomous work, follow [the autoresearc
 
 ## Before you count
 
-1. Read [the page of your track](tracks/README.md), then the entries it links to in [HYPOTHESES.md](HYPOTHESES.md), [the traps](HYPOTHESES.md#traps-we-fell-into), the [log entries](log/README.md) and the open PRs. An open draft means the question is taken.
+1. Read [the page of your track](tracks/README.md), then the entries it links to in [hypotheses/](hypotheses/SUMMARY.md), all of [the traps](HYPOTHESES.md#traps-we-fell-into) (`cat traps/*.md`), the [log entries](log/README.md) and the open PRs. An open draft means the question is taken.
 2. **Write the rule first.** Copy [plans/TEMPLATE.md](plans/TEMPLATE.md) and [the card](hypotheses/README.md#add-one), and open a draft PR with both. The steps and the reasons for them: [METHOD.md](METHOD.md). The plan names the question, the data, the one number that decides, the conditions for success and for failure, the controls, and what you have already seen.
 3. **Ask what the test can detect**, before you count. Give the chance of success at the gain you expect, at half of it and at a third: first estimates are usually too high. A miss in a test that could hardly succeed is *not proven*, not *fails*.
 4. Do not change the rule after you see the result. A script compares it with the recorded one, and any change makes the result *exploratory*.
@@ -46,7 +46,7 @@ They apply to the whole repository. For autonomous work, follow [the autoresearc
 
 ## When you find a mistake
 
-A mistake in shared data or code reaches further than one result. Name every entry in [HYPOTHESES.md](HYPOTHESES.md) that used it. Run those again if you can, and list the ones you could not run. Say which verdicts changed and which did not.
+A mistake in shared data or code reaches further than one result. Name every entry in [hypotheses/](hypotheses/SUMMARY.md) that used it. Run those again if you can, and list the ones you could not run. Say which verdicts changed and which did not.
 
 ## Be gentle with the sources
 
@@ -75,11 +75,15 @@ python tools/check_repo.py && python tools/check_links.py && python -m unittest 
 
 ## Every PR changes
 
+**One file for each thing**, so that two PRs never edit the same place. Lists and tables are built from these files.
+
 - [log/](log/README.md): one new file, always. Never edit someone else's entry.
-- [hypotheses/](hypotheses/README.md): a new test comes with a card, a table that `python verify.py <ID>` can recount, and a picture of how it works and where it fails. A repeat adds one file with `python verify.py <ID> --record`. Then run `python tools/build_site.py`; never edit `docs/cards.js` by hand. If you find a mistake that touches other entries, add a reason to `review` in their cards.
-- [The page of your track](tracks/README.md): only if an answer, a limit or the next test changed.
-- [HYPOTHESES.md](HYPOTHESES.md): only if a tested claim was added, corrected or withdrawn. Keep the old number and say what replaced it.
-- [SOURCES.md](SOURCES.md): if you used new data, code or a new model.
+- [`hypotheses/<ID>/`](hypotheses/README.md): a new test comes with a card, its entry in prose (`README.md`), a table that `python verify.py <ID>` can recount, and a picture of how it works and where it fails, in [tools/drawings/](tools/drawings/README.md). A repeat adds one file with `python verify.py <ID> --record`. In an old entry keep the old number and say what replaced it. Then run `python tools/build_site.py`. If you find a mistake that touches other entries, add a reason to `review` in their cards.
+- [The page of your track](tracks/README.md): only if an answer, a limit or the next test changed, and then only the file of that question, `tracks/<track>/<question>.md`.
+- [traps/](traps): a new trap is a new file, `traps/<ID>-short-name.md`, named after the hypothesis that met it. It starts with the name of the trap in bold and ends with the *Rule:*.
+- **Not** [HYPOTHESES.md](HYPOTHESES.md), [README.md](README.md), [METHOD.md](METHOD.md) or `docs/index.html`: they speak of the whole project. If your result makes a sentence there wrong, say so in the PR and in your log entry. It is corrected in a PR of its own.
+- **Never by hand:** the built files `hypotheses/SUMMARY.md`, `tracks/joins.md`, `tracks/identify.md`, `tracks/restore.md`, `docs/cards.js`, `docs/h/`, `docs/known/` and `docs/depth-networks.html`. If they conflict: [one command](CONTRIBUTING.md#if-built-files-conflict).
+- [SOURCES.md](SOURCES.md): if you used new data, code or a new model. Put a new line beside the ones it is most like, not at the end; the same in the next two files.
 - [LITERATURE.md](LITERATURE.md): if you used a new article, book or web page. Open every link yourself, never cite from memory, and say how much you read. Add the same work to [literature.bib](literature.bib).
 
 Every PR text has a filled-in **Sources used** section.

@@ -1,10 +1,11 @@
+<!-- Built by tools/build_site.py from tracks/restore/. Do not edit: change the files there. -->
 # Track 3. Restore lost text
 
 **Question:** what stood in the gap, judging by copies of the same text?
 
 | Question | Best answer so far | Limit | What would settle it |
 | --- | --- | --- | --- |
-| Do copies help? | Yes, a little: 0.325 of the hidden places right, 0.255 without copies ([G1](../HYPOTHESES.md#g1)) | Hidden signs, not real losses | Places that a later join has filled |
+| Do copies help? | Yes, a little: 0.325 of the hidden places right, 0.255 without copies ([G1](../hypotheses/G1/README.md)) | Hidden signs, not real losses | Places that a later join has filled |
 | Does the program know when it is right? | On hidden signs yes: sure about one place in nine, and right in 95.9% of those. On real losses it is sure about roughly 5–6% of the places. Where the editor had named the sign nearest to the break without a question mark, its sure answer agreed with the editor in 97% of cases, and in 92% for a new word ([log](../log/2026-12-27-four-cards-and-real-losses.md#real-losses)) | Mostly stock phrases. With one tablet behind the answer, 0.930. On real losses this is agreement, not proof that the answer is right: the editor may have looked at the same copies | A test on rare texts only |
 | How long may the gap be? | Not known in general: the number of lost signs was given | Long gaps mostly come back wrong | A program that also finds the length |
 

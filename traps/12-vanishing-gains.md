@@ -1,0 +1,1 @@
+12. **Exploratory gains that vanish.** +0.062 became +0.004 on new queries ([R5](../hypotheses/R5/README.md)). A ban that lost 0 of 22 joins lost 9 of 117 on more data ([H2](../hypotheses/H2/README.md)).

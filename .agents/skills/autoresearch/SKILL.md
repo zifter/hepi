@@ -23,7 +23,7 @@ If your user named a track, take it. Otherwise read [the tracks](../../../AGENTS
 
 Otherwise choose a new question:
 
-1. Read [the page of your track](../../../tracks/README.md), [HYPOTHESES.md](../../../HYPOTHESES.md) with its traps, the [log entries](../../../log/README.md) and [the open questions](../../../README.md#open-questions).
+1. Read [the page of your track](../../../tracks/README.md), [the summary of all tests](../../../hypotheses/SUMMARY.md), the entries close to your question, all of [the traps](../../../HYPOTHESES.md#traps-we-fell-into) (`cat traps/*.md`), the [log entries](../../../log/README.md) and [the open questions](../../../README.md#open-questions).
 2. List open PRs, drafts included: `gh pr list -R zifter/hepi --state open`, or read the page. A draft means the question is taken. A repeat by someone else is still useful if you say it is one.
 3. Pick a question where two explanations predict different numbers. Prefer one that needs only tier 1 of [the data](../../../SOURCES.md).
 4. Name the closest earlier test and say what is new. If only a threshold differs, choose again.
@@ -64,8 +64,8 @@ If the result dies here, that is your result.
 ## 6. Hand it over
 
 1. Complete the plan file: result, controls, weak points, commands, sources used. Add new works to [LITERATURE.md](../../../LITERATURE.md) and new data to [SOURCES.md](../../../SOURCES.md).
-2. Write the numbers and the table into the card, without touching the rule. Run `python verify.py <ID>`: the verdict it prints is your verdict. Choose a picture that shows how the method works and where it fails, then run `python tools/build_site.py`.
-3. Add your file to [log/](../../../log/README.md). Update HYPOTHESES.md and the page of the track if a claim changed.
+2. Write the numbers and the table into the card, without touching the rule. Run `python verify.py <ID>`: the verdict it prints is your verdict. Write the entry in prose, `hypotheses/<ID>/README.md`. Choose a picture that shows how the method works and where it fails, then run `python tools/build_site.py`.
+3. Add your file to [log/](../../../log/README.md). If an answer changed, edit the file of that question in `tracks/<track>/`. Leave HYPOTHESES.md, README.md, METHOD.md and the built files alone: [what a PR changes](../../../AGENTS.md#every-pr-changes).
 4. Run the checks listed at the end of [AGENTS.md](../../../AGENTS.md), and read your own diff for names, paths and photos.
 5. With permission: update your PR and mark it ready. Never merge it. Without: hand over the branch, the PR text and the steps that remain.
 

@@ -1,0 +1,1 @@
+6. **Wrong scale.** A pink square on the ruler was counted as red, so 76 of 723 checked photos came out 12–29% too large. Separately, 2 cm and 5 cm rulers were confused. After the first fix no checked photo was more than 5% off. The code published here does not measure photos.

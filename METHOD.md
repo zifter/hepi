@@ -19,7 +19,7 @@ Every question goes through the same steps, and each has a field in its [card](h
 
 ## One example
 
-[T4](HYPOTHESES.md#t4), line layout.
+[T4](hypotheses/T4/README.md), line layout.
 
 - **Observation.** Two pieces side by side share lines: where one breaks off, the other goes on.
 - **Hypothesis.** Knowing the layout of the lines puts the true partner first more often.
@@ -51,7 +51,7 @@ The level is computed too.
 - **Preregistered:** recorded first, unchanged, variants counted.
 - **Independently repeated:** also came out with new data, or with someone else's own code. Running our code again checks our arithmetic, not the claim.
 
-**The first 49 entries are exploratory;** the first preregistered one is [S6](HYPOTHESES.md#s6). [S7](HYPOTHESES.md#s7) and [S8](HYPOTHESES.md#s8) are exploratory too: their rules stood in private notes. Some of the rules of the 49 were written before counting, but in private notes, so nobody outside can check that. For the others the rule was put into this form afterwards; the card says which. We applied one common rule to these and did not adjust it to the old verdicts. Where the two disagree, the card shows both.
+**The first 49 entries are exploratory;** the first preregistered one is [S6](hypotheses/S6/README.md). [S7](hypotheses/S7/README.md) and [S8](hypotheses/S8/README.md) are exploratory too: their rules stood in private notes. Some of the rules of the 49 were written before counting, but in private notes, so nobody outside can check that. For the others the rule was put into this form afterwards; the card says which. We applied one common rule to these and did not adjust it to the old verdicts. Where the two disagree, the card shows both.
 
 ## Time to look again
 

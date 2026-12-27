@@ -1,11 +1,17 @@
 """Writes what the web page says about the hypotheses, taken from hypotheses/: docs/cards.js, the list, and docs/h/<ID>.html, one page for
-each (tools/page.py, tools/draw.py, tools/scenes.py); docs/depth-networks.html, the comparison behind S6 (tools/depth_page.py); docs/known/, the registry of known joins from known-joins/, in small parts and one licence per file. Never edit these files by hand.
+each (tools/page.py, tools/draw.py, tools/scenes.py); docs/depth-networks.html, the comparison behind S6 (tools/depth_page.py); docs/known/, the registry of known joins from known-joins/, in small parts and one licence per file.
+Also two kinds of pages for readers on GitHub: hypotheses/SUMMARY.md, the table of all hypotheses, from the cards, and tracks/<track>.md from the folder
+tracks/<track>/. Never edit any of these files by hand.
+
+Built files hold no totals and no numbering, so that two pull requests that both merge without a conflict also give the right file together. If they do
+conflict, run this program again and commit what it writes.
 
 Usage: build_site.py          write them
        build_site.py --check  exit code 1 if they are out of date"""
 
-import csv, json, sys
+import csv, json, re, sys
 from collections import Counter
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -182,14 +188,61 @@ def known_pages():
     }
 
 
+CHECKED = {"runs": "from the open data", "partial": "from a saved table", "needs data": "needs data", "not portable yet": "not yet", "planned": "not counted yet"}
+
+
+def summary(cards):
+    """The table of all hypotheses. In HTML, with every cell on its own line, so that changes of two neighbours do not touch."""
+    head = "".join(f"<th>{x}</th>" for x in ("ID", "Question", "Evidence", "Key result", "Verdict", "Can be recounted"))
+    out = [
+        "<!-- Built by tools/build_site.py from hypotheses/*/card.json. Do not edit: change the card and run the program. -->",
+        "# Summary of all hypotheses",
+        "",
+        "What the words mean: [how to read an entry](../HYPOTHESES.md#how-to-read-this-page). The last column says how far `python verify.py <ID>` can check the numbers here.",
+        "",
+        "<table>",
+        f"<tr>{head}</tr>",
+    ]
+    for i, c in cards.items():
+        verdict = "planned" if c["status"] == "planned" else c["verdict"]
+        cells = [c["question"]["en"], c["evidence"]["en"], c["result"]["en"], verdict, CHECKED[c["status"]]]
+        out += [f"<!-- {i} -->", "<tr>", f'<td><a id="{i.lower()}" href="{i}/README.md">{i}</a></td>', *(f"<td>{escape(x, quote=False)}</td>" for x in cells), "</tr>"]
+    return "\n".join([*out, "</table>", ""])
+
+
+PARTS_OF_ANSWER = ("Best answer so far", "Limit", "What would settle it")
+HERE = "<!-- questions -->"
+
+
+def track_pages():
+    """{path: text}: page.md of a track with the table of its questions, one file for each question."""
+    out = {}
+    for p in sorted((ROOT / "tracks").glob("*/page.md")):
+        rows_ = []
+        for q in sorted(p.parent.glob("*.md")):
+            if q == p:
+                continue
+            m = re.fullmatch(r"# (.+)\n" + "".join(rf"\n\*\*{x}:\*\* (.+)\n" for x in PARTS_OF_ANSWER), q.read_text(encoding="utf8"))
+            if not m:
+                raise ValueError(f"{q.relative_to(ROOT)}: write '# question', then one line each for {', '.join(PARTS_OF_ANSWER)}, with an empty line between")
+            rows_.append("| " + " | ".join(m.groups()) + " |")
+        table = "\n".join([f"| Question | {' | '.join(PARTS_OF_ANSWER)} |", "| --- | --- | --- | --- |", *rows_])
+        text = p.read_text(encoding="utf8")
+        if text.count(HERE) != 1:
+            raise ValueError(f"{p.relative_to(ROOT)}: needs one line {HERE}")
+        text = text.replace(HERE, table).replace("](../../", "](../")  # one folder up
+        out[p.parent.with_suffix(".md")] = f"<!-- Built by tools/build_site.py from tracks/{p.parent.name}/. Do not edit: change the files there. -->\n{text}"
+    return out
+
+
 def pages():
-    """{path: text}: the list, one page for each hypothesis, and the registry."""
+    """{path: text}: the list, one page for each hypothesis, the registry, the summary table and the pages of the tracks."""
     say = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     cards = C.load()
     done = {i: C.checks(i) for i in cards}
-    rows_ = ",\n".join(say(one(i, c, done[i])) for i, c in cards.items())
+    rows_ = "\n".join(f"/* {i} */\n{say(one(i, c, done[i]))}," for i, c in cards.items())  # the line between two rows keeps changes of neighbours apart for git
     out = {DOCS / "cards.js": f"{HEAD}const OLD_AFTER={C.OLD_AFTER};\nconst GOAL={say(page.GOAL)};\nconst HYP=[\n{rows_}\n];\n"}
-    out |= known_pages()
+    out |= known_pages() | {C.CARDS / "SUMMARY.md": summary(cards)} | track_pages()
     out[DOCS / "depth-networks.html"] = depth_page.html()
     return out | {DOCS / "h" / f"{i}.html": page.html(i, c, list(cards), picture(i, c), done[i][-1] if done[i] else None) for i, c in cards.items()}
 
@@ -204,7 +257,7 @@ if __name__ == "__main__":
     new = pages()
     bad = old(new)
     if sys.argv[1:] == ["--check"]:
-        print("the page is up to date" if not bad else f"{len(bad)} files in docs/ are out of date: run python tools/build_site.py")
+        print("the built files are up to date" if not bad else f"{len(bad)} built files are out of date: run python tools/build_site.py")
         sys.exit(bool(bad))
     for d in ("h", "known"):
         (DOCS / d).mkdir(exist_ok=True)
@@ -213,4 +266,4 @@ if __name__ == "__main__":
             p.write_text(new[p], encoding="utf8")
         else:
             p.unlink()
-    print(len(bad), "files written; the list has", len(new[DOCS / "cards.js"].encode()), "bytes")
+    print(len(bad), "files written; the list on the web page has", len(new[DOCS / "cards.js"].encode()), "bytes")

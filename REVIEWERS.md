@@ -10,7 +10,7 @@ Nobody checks their own work. Every new hypothesis passes three reviewers, in th
 
 **Any of them can stop the work.** Each objection is written down with an answer. If the rule, the code or the table changes afterwards, that review no longer counts and is done again: the card keeps a checksum of what the reviewer saw.
 
-**Why.** [T7](HYPOTHESES.md#t7) was described as "search through other copies of the text helps". The test compared two programs that differed in seven groups of clues, so it could not show which of them helped. A critic would have asked this before the count.
+**Why.** [T7](hypotheses/T7/README.md) was described as "search through other copies of the text helps". The test compared two programs that differed in seven groups of clues, so it could not show which of them helped. A critic would have asked this before the count.
 
 ## Give the reviewer
 

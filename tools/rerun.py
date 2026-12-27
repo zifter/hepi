@@ -346,7 +346,7 @@ def cannot(i, card, to):
     """Why this card cannot be counted with added material, or None."""
     if to in A.SUPPORT.get(i, ()):
         return None
-    why = A.NOT_HERE.get((i, to)) or A.NOT_HERE.get(i)
+    why = A.NOT_HERE.get((i, to)) or A.NOT_HERE.get(i) or card["full"].get("no_new_material")
     if why:
         return f"{i} cannot take new material for --to {to} yet: {why}"
     return f"{i} cannot be counted again from the open data ({C.STATUS[card['status']]}). It needs: {V.needs(card)}. {card['full']['note']['en']}"

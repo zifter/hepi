@@ -10,7 +10,7 @@ The same rule goes into a card, where a script can check it: [how](../hypotheses
 - **Hypothesis:** one statement that a number could prove wrong. **H0:** what would be true if it is wrong.
 - **Track:** joins | identify | restore | reassemble | undeciphered.
 - **Question:** one sentence.
-- **Closest earlier test:** ID from HYPOTHESES.md, and what is different here.
+- **Closest earlier test:** ID from hypotheses/SUMMARY.md, and what is different here.
 - **Data:** which tier, which half, how many queries and tablets you expect. What have you already seen of it?
 - **The number that decides:** one number, and what it is compared with.
 - **What differs:** everything that differs between the two sides of the comparison. If it is more than one thing, the hypothesis names them all, or each gets its own comparison.

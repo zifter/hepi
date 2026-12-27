@@ -1,4 +1,4 @@
-**Which claim** (ID from HYPOTHESES.md, or file and line):
+**Which claim** (ID from hypotheses/SUMMARY.md, or file and line):
 
 **This is a:** repeat / correction
 

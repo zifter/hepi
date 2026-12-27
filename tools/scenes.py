@@ -1,5 +1,10 @@
 """The idea of each hypothesis as a drawing: what we would see if it is true, and if it is not. One entry per ID: two drawings of 360 x 210 with a
-sentence under each, in English and Russian. The parts are in tools/draw.py. The drawings are schematic and hold no data and no real piece."""
+sentence under each, in English and Russian. The parts are in tools/draw.py. The drawings are schematic and hold no data and no real piece.
+
+A new hypothesis gets a file of its own, tools/drawings/<ID>.py, so that two pull requests never add to the same place. See tools/drawings/README.md."""
+
+import importlib.util
+from pathlib import Path
 
 from draw import arrow, ask, bar, crack, dots, icon, ok, photo, piece, ranks, rnd, scale, signs, solid, strip, tx, wedge
 
@@ -1029,3 +1034,18 @@ scene(
     ("The line survives on a copy. Its signs go into the gap, and they are the ones that we had hidden.", "Строка уцелела на копии. Её знаки встают в пробел, и это те самые, которые мы спрятали."),
     ("The copy has another wording. The program is sure and yet wrong.", "В копии другая форма слова. Программа уверена и всё же ошибается."),
 )
+
+
+# ---------- one file for each newer hypothesis ----------
+def load(folder=Path(__file__).resolve().parent / "drawings"):
+    """Each <ID>.py there defines yes, no, say_yes and say_no, and may borrow the parts above."""
+    for p in sorted(folder.glob("*.py")):
+        if p.stem in SCENES:
+            raise ValueError(f"{p.name}: {p.stem} is drawn already")
+        spec = importlib.util.spec_from_file_location(f"drawing_{p.stem}", p)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        scene(p.stem, m.yes, m.no, m.say_yes, m.say_no)
+
+
+load()

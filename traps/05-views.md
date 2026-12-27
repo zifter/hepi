@@ -1,0 +1,1 @@
+5. **The number of views in a photo.** With no clay features at all, it scores 0.69 against hard copies ([C2](../hypotheses/C2/README.md)). Every photo feature needs this control, plus controls for date, sharpness, noise and piece size.

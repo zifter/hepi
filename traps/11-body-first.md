@@ -1,0 +1,1 @@
+11. **Matching writing before checking the body.** Similar line spacing and continuing text looked convincing until we saw that both pieces filled the same space, or that column numbers clashed. Check bodies, edges, rulings and columns first.

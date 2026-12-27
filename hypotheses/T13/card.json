@@ -885,7 +885,7 @@
      "en": "748 searches on 283 tablets. Counted twice: the second time after an error in the Babylonian texts was corrected. 257 more tablets are still closed.",
      "ru": "748 поисков по 283 табличкам. Считали дважды: второй раз после исправления ошибки в вавилонских текстах. Ещё 257 табличек не открывали."
     },
-    "source": "pf-T13.log:39,41; HYPOTHESES.md#t13 («Recounted», «Not used»)"
+    "source": "pf-T13.log:39,41; hypotheses/T13/README.md («Recounted», «Not used»)"
    },
    "counts": {
     "text": {

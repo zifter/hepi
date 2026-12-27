@@ -1,10 +1,11 @@
 # Hypothesis cards
 
-One folder for each question. The card is the single source for the web page, for `verify.py` and for the automatic checks. [HYPOTHESES.md](../HYPOTHESES.md) tells the same story in prose. Why the card has these fields: [METHOD.md](../METHOD.md).
+One folder for each question. The card is the single source for the web page, for `verify.py` and for the automatic checks. The entry beside it, `<ID>/README.md`, tells the same story in prose. All of them in one table: [SUMMARY.md](SUMMARY.md), built from the cards. Why the card has these fields: [METHOD.md](../METHOD.md).
 
 | File | What |
 | --- | --- |
 | `<ID>/card.json` | question, hypothesis, rule, numbers, conclusion, in English and Russian |
+| `<ID>/README.md` | the entry in prose: what was compared, result, controls, verdict, weak point, code. [How to read it](../HYPOTHESES.md#how-to-read-this-page) |
 | `<ID>/data.csv` | one row per query or pair, without numbers of fragments. The numbers of the card are counted from it |
 | `<ID>/checks/<date>-<account>.json` | one file for each time somebody counted it again. Never edited, never deleted |
 | `<ID>/checks/<date>-<account>-added-<name>-<mode>.json` | one file for each count [with new material](#new-material) |
@@ -80,22 +81,22 @@ Keep the folder outside git, for example in `data/additions/my-joins`: there `py
 
 The published result never changes. The new file keeps the data, the sizes, both sides, the difference with its interval, the rule and the verdict that follows from it; `python tools/cards.py` works the verdict out again. The table of single cases stays in `work/reruns/`.
 
-**Which cards can do it:** T7, K1, I1 and G1 in all three modes, K2 for `test` (it learns nothing and searches nothing). For every other card the program says what is missing. The deciding number of I1 speaks of CDLI literary texts: only CDLI tablets can change or test it, and more training does not touch it, only how sure the program is of its answers. Neither I1 nor G1 has been tried with new material at full size yet.
+**Which cards can do it:** T7, K1, I1 and G1 in all three modes, K2 for `test` (it learns nothing and searches nothing). For every other card the program says what is missing; a new card that runs in full says why in `full.no_new_material`. The deciding number of I1 speaks of CDLI literary texts: only CDLI tablets can change or test it, and more training does not touch it, only how sure the program is of its answers. Neither I1 nor G1 has been tried with new material at full size yet.
 
 With data other than those named in the card the run is a trial, and nothing follows from it. The content decides, not the md5: one space more changes nothing. A trial on made-up tablets stays in `work/`. A trial on a part of the open data, or on a changed copy, shows numbers of real tablets, so it is recorded like every other run and marked as a trial.
 
 ## Add one
 
 1. Copy [template.json](template.json) to `<ID>/card.json`. Take the next free number after the letter of the group: T text, R reading photos, H handwriting, C clay, S shape, K copies, P pairs. For other tracks take I, G (gaps), A (assembly) or U.
-2. Fill in everything except the numbers, `result`, `conclusion`, `weak` and `learned`: write "not counted yet" there. If you do not write Russian, put the English text in both places and say so in the PR.
+2. Fill in everything except the numbers, `result`, `conclusion`, `weak` and `learned`: write "not counted yet" there. If you do not write Russian, put the English text in both places and say so in the PR. Start the entry, `<ID>/README.md`: the first line is `# <ID>. <question>`, then what will be compared, and "Not counted yet."
 3. Commit, open a **draft** PR, then write its address, the commit and `python tools/cards.py hash <ID>` into `prereg`.
 4. Count. Write `data.csv` and the numbers. Do not touch the hypothesis, `h0`, the measure or the rule.
-5. `verdict` is what the rule gives; `python verify.py <ID>` prints it. Add the entry to HYPOTHESES.md (`python tools/cards.py log <ID>` prints its row), then run `python tools/build_site.py`.
-6. Fill in `page` and `stage`, and draw the idea in [tools/scenes.py](../tools/scenes.py): one picture if the hypothesis is true, one if it is false.
+5. `verdict` is what the rule gives; `python verify.py <ID>` prints it. Finish the entry with the result, the controls, `**Verdict: holds.**` (or *fails*, or *not proven*), the weak point and the code. If it holds only within limits, say so there, and name the licence of `data.csv` if it is not made from eBL data. Then run `python tools/build_site.py`: it builds the table and the pages. Nothing else has to be edited: not HYPOTHESES.md, not the licences above.
+6. Fill in `page` and `stage`, and draw the idea in `tools/drawings/<ID>.py` ([how](../tools/drawings/README.md)): one picture if the hypothesis is true, one if it is false.
 
 ## The page of a hypothesis
 
-`tools/build_site.py` writes `docs/h/<ID>.html` from the card. Write `page` for a reader who does not know the field: explain a term where it stands, say what a number means. `python tools/cards.py` refuses a card without these fields, and any number on the page that is neither in the card nor in HYPOTHESES.md nor given with a source in `sizes`.
+`tools/build_site.py` writes `docs/h/<ID>.html` from the card. Write `page` for a reader who does not know the field: explain a term where it stands, say what a number means. `python tools/cards.py` refuses a card without these fields, and any number on the page that is neither in the card nor in its entry nor given with a source in `sizes`.
 
 | Field | What |
 | --- | --- |
@@ -163,4 +164,4 @@ If a rule had to be changed after a result, the old one stays in `rule` and deci
 
 `where` keeps only some rows. `"per": "group"` averages inside each tablet first, so that every tablet counts once; `against` then subtracts other rows of the same tablet. Several columns in a list are averaged. A number without `compute` is quoted from our notes and marked so.
 `tolerance` is the allowed difference at the ends of an interval (0.015 if not given: resampling is random). `varies` is the allowed difference of a number in a full run, for tests that train a network. It is never used for a saved table.
-`from_table` marks numbers that were first counted for the card and are not in HYPOTHESES.md.
+`from_table` marks numbers that were first counted for the card and are not in the entry.

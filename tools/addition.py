@@ -35,7 +35,7 @@ BIGGEST = {"addition.json": 10**6, "fragments.json": 3 * 10**8, "pairs.csv": 10*
 MODES = ("train", "test", "search")
 SUPPORT = {"T7": MODES, "K1": MODES, "K2": ("test",), "I1": MODES, "G1": MODES}
 READS = {i: ("fragments.json", "cdli.atf") if i in ("I1", "G1") else ("fragments.json", "pairs.csv") for i in SUPPORT}  # one of these must be there
-NOT_HERE = {  # of the cards that run in full, why these cannot take new data yet
+NOT_HERE = {  # of the cards that run in full, why these cannot take new data yet; a newer card says it itself, in full.no_new_material
     ("K2", "train"): "K2 trains nothing: it is one fixed formula. Use --to test.",
     ("K2", "search"): "K2 searches nothing: it judges given pairs. Use --to test.",
     "K3": "continues.py chooses its two halves by itself, inside the tuning half; there is no way yet to hand it a new tablet.",

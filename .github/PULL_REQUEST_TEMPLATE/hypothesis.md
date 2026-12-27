@@ -4,7 +4,7 @@
 
 **Question, in one sentence:**
 
-**Plan file and card:** `plans/...`, `hypotheses/<ID>/card.json`
+**Plan file, card and entry:** `plans/...`, `hypotheses/<ID>/card.json`, `hypotheses/<ID>/README.md`
 
 **Closest earlier test, and what is new here:**
 

@@ -769,7 +769,7 @@
      "en": "359 pieces from CDLI, 267 of them with a line on another tablet, and 310 from eBL, 61 of them; tablets set aside in advance. The count was repeated twice with the same rule.",
      "ru": "359 обломков из CDLI, из них у 267 строка есть на другой табличке, и 310 из eBL, из них у 61; таблички отложены заранее. Счёт повторяли дважды по тому же правилу."
     },
-    "source": "hypotheses/I1/data.csv; pf-I1b.log:23-24; HYPOTHESES.md#i1 («Repeated», «Recounted»)"
+    "source": "hypotheses/I1/data.csv; pf-I1b.log:23-24; hypotheses/I1/README.md («Repeated», «Recounted»)"
    },
    "counts": {
     "text": {

@@ -483,14 +483,14 @@
      "en": "The same working half.",
      "ru": "Та же рабочая половина."
     },
-    "source": "HYPOTHESES.md#k1: «On tuning data one model had looked better (0.404)»; docs/next.md, круг 2"
+    "source": "hypotheses/K1/README.md: «On tuning data one model had looked better (0.404)»; docs/next.md, круг 2"
    },
    "test": {
     "text": {
      "en": "127 searches from 54 tablets, part of the 347 searches from 136 tablets set aside. That half had been opened before, on 22 and 23 December 2026.",
      "ru": "127 поисков с 54 табличек, часть отложенных 347 поисков со 136 табличек. Эту половину открывали и раньше, 22 и 23 декабря 2026."
     },
-    "source": "hypotheses/T7/data.csv, has_join_and_copy = 1; HYPOTHESES.md#k1 (Recounted on 2026-12-25), #t1, #t7"
+    "source": "hypotheses/T7/data.csv, has_join_and_copy = 1; hypotheses/K1/README.md (Recounted on 2026-12-25), hypotheses/T1/README.md, hypotheses/T7/README.md"
    },
    "counts": {
     "text": {

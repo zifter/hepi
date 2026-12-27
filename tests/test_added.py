@@ -344,7 +344,8 @@ class Records(unittest.TestCase):
                 why = rerun.cannot(i, c, to)
                 self.assertEqual(why is None, to in A.SUPPORT.get(i, ()), i)
                 self.assertGreater(len(why or "x" * 50), 40)
-        self.assertEqual({i for i, c in cards.items() if c["status"] == "runs"}, set(A.SUPPORT) | {i for i in A.NOT_HERE if isinstance(i, str)})
+        said = {i for i, c in cards.items() if c["full"].get("no_new_material")}
+        self.assertEqual({i for i, c in cards.items() if c["status"] == "runs"}, set(A.SUPPORT) | {i for i in A.NOT_HERE if isinstance(i, str)} | said)
 
 
 def snapshot(d, pieces, roles, data="data"):

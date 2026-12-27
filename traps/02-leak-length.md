@@ -1,0 +1,1 @@
+2. **The leak filter measured against the wrong length.** We compared shared text with the length of the **reading**. For a large piece that share stays small even when the target is read almost completely. Compare with the length of the **target** as well.
