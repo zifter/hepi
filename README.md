@@ -152,7 +152,7 @@ python src/final.py half                    # a check on the tuning half
 
 The whole block took **about 8 minutes** on an Apple silicon Mac with two threads: 45 seconds for the download, 6 minutes for the search. The packages add about 200 MB on disk. The last command should print `strict ... top-10 0.491` and `baseline ... top-10 0.377`, as in [results](results/README.md).
 
-All published numbers were counted with the old parser, `src/parse_old.py`, and `verify.py --full` uses it for them too. **For new work leave `JOINS_PARSER` out:** then `src/parse.py` reads the text with the corrected parser. It mends [an error in the old one](log/2026-12-27-corrected-parser.md) and gives slightly different numbers.
+All published numbers were counted with the old parser, `src/parse_old.py`, and `verify.py --full` uses it for them too. **For new work leave `JOINS_PARSER` out:** then `src/parse.py` reads the text with the corrected parser. It mends [an error in the old one](log/2026-12-27-corrected-parser.md) and gives slightly different numbers. After a change of parser, count the files in between in your `work/` again too, such as `blocks.pkl` and `feat-dev.pkl`: only `parse.pkl` has a label that says which parser made it.
 
 To reproduce the held-out number of T7, continue with `final.py train`, `feats.py test` and `final.py heldout`, or let `python verify.py T7 --full` do all of it and compare. That half is spent: use it to check our number, never to choose a method. The plain search and the simple rival of T1 are `baseline.py` and `rerank_simple.py`; `agent.py test 55 MODEL EFFORT`, `score.py MODEL EFFORT` and `stress.py` need the `claude` command line tool and cost tokens.
 
