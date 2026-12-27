@@ -1,8 +1,8 @@
 """The OLD parser, kept unchanged so that the published numbers can be counted again. For new work use parse.py.
 
 All numbers published before 2026-12-27 were counted with it. Known error: in learn() and align() a sign of a reading with several signs can slip to
-the neighbouring reading, and next to a bracket a surviving sign can then count as lost, or a lost one as surviving. Run it with
-JOINS_PARSER=old python src/parse.py, or directly; both write the same file.
+the neighbouring reading, and next to a bracket a surviving sign can then count as lost, or a lost one as surviving. To use it, set
+JOINS_PARSER=old for all steps of a run and start with src/parse.py: manuscripts.py and hit_pieces.py have to know the parser too.
 
 Parses ATF down to single signs: preserved / damaged / restored in [ ], side, column, line number, ruling below the line.
 
@@ -10,8 +10,8 @@ The signs field of the snapshot also contains RESTORED signs, so every sign gets
 Output: work/parse.pkl = {id: [line, ...]}, line = dict(surf, col, num, prime, rule, toks=[(reading, signs, state, word, language)], lb, rb).
 State: 0 intact, 1 damaged (# or a bracket inside the sign), 2 lost (inside [ ]), 3 added by the editor (< >)."""
 
-import collections, json, pickle, re, time
-from common import DATA, WORK
+import collections, json, re, time
+from common import DATA, WORK, save_parse
 
 LINE = re.compile(r"^(\S+)\.\s(.*)$")
 SEP = set("-. \t{}:")
@@ -307,9 +307,9 @@ def main():
         "| signs by state (0 intact, 1 damaged, 2 in brackets, 3 added)",
         dict(st),
     )
-    pickle.dump(P, open(WORK / "parse.pkl", "wb"))
+    save_parse(P, WORK, "old")
     print("done", round(time.time() - t0), "s")
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit("Set JOINS_PARSER=old and run src/parse.py")

@@ -4,9 +4,10 @@
 Rank = place of the best right answer among ALL fragments of the pool; other pieces of the same tablet that are not answers are skipped.
 Every mean is taken inside a tablet first; intervals resample tablets."""
 
-import collections, json, pickle, sys
+import collections, json, sys
 import numpy as np, scipy.sparse as sp
 from hit_read import WORK
+from common import load_parse
 from hit_pieces import runs
 from hit_tasks import DRAWER
 
@@ -89,7 +90,7 @@ def copies(I, R, X):
 
 def main(part):
     I = json.load(open(WORK / "tablets.json"))
-    P = pickle.load(open(WORK / "parse.pkl", "rb"))
+    P = load_parse(WORK)
     X = [x for x in json.load(open(WORK / "tasks.json")) if x["part"] == part]
     R = {i: runs(ls) for i, ls in P.items()}
     J = [x for x in X if x["kind"] == "join"]

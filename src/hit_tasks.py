@@ -7,8 +7,9 @@ thrown away between them as the real pair has shared lines. The whole text leave
 The locked part is kept for a later test: its questions are counted and then dropped, nothing about them is written.
 Output: work/hittite/{parse.pkl, fragments.json, labels.json, pairs.json, test-exclude.json, tasks.json}"""
 
-import collections, hashlib, json, pickle
+import collections, hashlib, json
 from hit_read import WORK
+from common import load_parse, save_parse
 from hit_pieces import UF, fake_record, runs, size, triples
 
 h01 = lambda s: int(hashlib.sha256(s.encode()).hexdigest(), 16) / 2**256
@@ -32,7 +33,7 @@ def halves(ls, na, nb, skip):
 
 def main():
     I = json.load(open(WORK / "tablets.json"))
-    P = pickle.load(open(WORK / "parse.pkl", "rb"))
+    P = load_parse(WORK)
     T = {i: triples(ls) for i, ls in P.items()}
     doc, tab = collections.defaultdict(list), collections.defaultdict(list)
     for i in P:
@@ -86,7 +87,7 @@ def main():
                 for q, o in ((x, y), (y, x)):
                     Q.append(dict(q=q, tablet="cut " + i, part=part(t), answers={o: "cut"}, ignore=[], n=size(P[q]), cth=I[i]["cth"], project=I[i]["project"], merged=False, kind="cut", like=t))
                 break
-    pickle.dump(dict(sorted(P.items())), open(WORK / "parse.pkl", "wb"), 4)
+    save_parse(dict(sorted(P.items())), WORK)
     json.dump([fake_record(i, P[i]) for i in sorted(P)], open(WORK / "fragments.json", "w"), ensure_ascii=False)
     open_ = [x for x in Q if x["part"] != "locked"]
     json.dump(open_, open(WORK / "tasks.json", "w"), ensure_ascii=False)

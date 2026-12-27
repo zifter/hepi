@@ -2,9 +2,9 @@
 
 Usage: edges.py <parts> <part number>. Pre-filter: shared bigrams that occur in at most CAP lines, then the alignment in sw.c."""
 
-import pickle, sys, time
+import sys, time
 import numpy as np, scipy.sparse as sp
-from common import WORK
+from common import WORK, load_parse
 from lines import Corpus, sw
 
 CAP, TOPN, MIN = 400, 120, 9.0
@@ -72,7 +72,7 @@ class Index:
 
 if __name__ == "__main__":
     t = time.time()
-    P = pickle.load(open(WORK / "parse.pkl", "rb"))
+    P = load_parse(WORK)
     C = Corpus(P)
     I = Index(C)
     n, k = (int(x) for x in sys.argv[1:3])

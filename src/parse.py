@@ -14,9 +14,9 @@ This is the corrected parser of 2026-12-27. The published numbers were counted w
   6. "°lu\\li°": the erased lu and the li written over it are two readings; the sign belongs to li.
   7. CDLI has no signs field: read_cdli puts in the place of "ša!(TA)" what is on the clay, TA."""
 
-import collections, json, math, multiprocessing as mp, pickle, re, time
+import collections, json, math, multiprocessing as mp, re, time
 import parse_old as OLD
-from common import DATA, JOBS, PARSER, WORK
+from common import DATA, JOBS, PARSER, WORK, save_parse
 
 LINE = OLD.LINE
 RAW = OLD.read_line
@@ -273,7 +273,7 @@ def main():
             for r, s, z, *_ in x.get("toks", ()):
                 st[z] += len(s) if r != "..." else 0
     print("readings", len(M.C), "| signs by state (0 intact, 1 damaged, 2 in brackets, 3 added)", dict(st))
-    pickle.dump(P, open(WORK / "parse.pkl", "wb"))
+    save_parse(P, WORK, "new")
     print("done", round(time.time() - t0), "s")
 
 

@@ -9,7 +9,7 @@ Usage: feats.py <dev|test>  ->  work/feat-<half>.pkl"""
 
 import collections, json, pickle, sys, time
 import numpy as np, scipy.sparse as sp
-from common import WORK
+from common import WORK, load_parse
 import retrieve as R, signals as B, strict
 from grams import bigrams
 from lines import Corpus
@@ -153,7 +153,7 @@ class Placed:
 def placer():
     """The corpus with its line matches, indexed by query fragment and by line of the third manuscript."""
     z = Placed()
-    z.P = pickle.load(open(WORK / "parse.pkl", "rb"))
+    z.P = load_parse(WORK)
     z.C = C = Corpus(z.P)
     _, z.E = pickle.load(open(WORK / "blocks.pkl", "rb"))
     e = z.E

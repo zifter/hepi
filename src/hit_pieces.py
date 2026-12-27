@@ -6,7 +6,7 @@ They stay in tablets.json, which is for checks only and is never read by a searc
 
 import collections, json, pickle, time
 from hit_read import WORK
-from common import PARSER
+from common import PARSER, save_parse
 import parse, parse_old
 
 
@@ -214,7 +214,7 @@ def main():
         I[i]["tablet"] = first[U.f(i)]
         I[i]["pool"] = i not in drop and len(T[i]) >= 5
     keep = [i for i in sorted(P) if I[i]["pool"]]
-    pickle.dump({i: P[i] for i in keep}, open(WORK / "parse.pkl", "wb"), 4)
+    save_parse({i: P[i] for i in keep}, WORK)
     json.dump([fake_record(i, P[i]) for i in keep], open(WORK / "fragments.json", "w"), ensure_ascii=False)
     json.dump(I, open(WORK / "tablets.json", "w"), ensure_ascii=False)
     print("fragments", len(P), "second records dropped", len(drop), "twin texts", twin, "in the search pool", len(keep), round(time.time() - t), "s")

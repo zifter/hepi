@@ -2,10 +2,10 @@
 
 Usage: combine.py t3 | t4  ->  work/results/<ID>.csv. First: encoder.py all, and for t3 also encoder.py surviving."""
 
-import csv, pickle, sys, time
+import csv, sys, time
 import numpy as np
 import evalr as E, retrieve as R, signals as B
-from common import RESULTS, WORK, load
+from common import RESULTS, WORK, load, load_parse
 
 TOP = 300
 NONE = 10**5  # the partner is not among the candidates
@@ -40,7 +40,7 @@ def signals(Q, which):
     """{signal: query x all fragments} and the sizes of the pieces, from all signs or from surviving signs only."""
     qi = np.array([R.IX[q] for q in Q])
     if which == "surviving":
-        sc, n, ll, _ = B.kept_scores(qi, pickle.load(open(WORK / "parse.pkl", "rb")))
+        sc, n, ll, _ = B.kept_scores(qi, load_parse(WORK))
     else:
         sc = R.scores(list(Q))
         n = np.array([sum(g != "X" for l in R.S[i] for g in l) for i in R.IDS], float)

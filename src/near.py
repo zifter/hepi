@@ -11,7 +11,7 @@ The rules by which the thresholds are chosen stand in log/2026-12-25-count-again
 import collections, pickle, re, sys
 import numpy as np, scipy.sparse as sp
 from scipy.stats import beta
-from common import DATA, ROOT, WORK, load
+from common import DATA, ROOT, WORK, load, load_parse
 from manuscripts import cdli_line
 
 sys.path.insert(0, str(ROOT / "tools"))
@@ -48,7 +48,7 @@ def exact(k, n):
 def whole_cdli(wanted):
     """{number: lines of signs} of CDLI texts with the signs that an editor restored, as the field 'signs' of eBL has them."""
     seen = collections.defaultdict(collections.Counter)
-    for f in pickle.load(open(WORK / "parse.pkl", "rb")).values():
+    for f in load_parse(WORK).values():
         for x in f:
             for r, s, *_ in x.get("toks", ()):
                 if s and r != "..." and "X" not in s:

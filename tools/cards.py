@@ -34,6 +34,7 @@ FEWEST = 30  # new tablets behind every deciding number of a test with new mater
 ACCOUNT = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})")  # a name on GitHub; it becomes part of a file name
 BOUNDS = {"value": 0, "ci_low": 1, "ci_high": 2}
 OPS = {">": lambda a, b: a > b, ">=": lambda a, b: a >= b, "<": lambda a, b: a < b, "<=": lambda a, b: a <= b}
+PARSE = "src/parse.py"
 REASONS = ("changed", "mismatch", "old text", "trap", "weak test", "new data", "old model", "no version", "never", "old")  # in this order of importance
 STEPS = ("observation", "question", "hypothesis", "if_true", "if_false", "h0", "h1", "conclusion", "weak", "learned", "look")
 NOT_RECORDED = "not recorded"
@@ -153,10 +154,18 @@ def detectable(card):
 
 
 # ---------- time to look again ----------
+def parser(card):
+    """Which parser reads the text in a full run: "old" (src/parse_old.py) unless the card says "new" (src/parse.py)."""
+    return card.get("full", {}).get("parser", "old")
+
+
 def files(card, i):
     """Files a result depends on: saved tables and code."""
     t = {m["compute"]["file"] for m in card["metrics"].values() if m.get("compute")}
-    return sorted({f"hypotheses/{f if '/' in f else i + '/' + f}" for f in t}), sorted(card.get("code", []))
+    code = set(card.get("code", []))
+    if PARSE in code:
+        code.add("src/parse_old.py")  # the published reading; the corrected one builds on it too
+    return sorted({f"hypotheses/{f if '/' in f else i + '/' + f}" for f in t}), sorted(code)
 
 
 def digest(paths, root=ROOT):
@@ -541,6 +550,8 @@ def problems(i, c, log=None, root=ROOT, text=None):
             out.append("status says it can be recounted, but the deciding number has no 'compute'")
         if c["status"] == "runs" and not c["full"]["steps"]:
             out.append("status 'runs' needs the steps from the open data")
+        if parser(c) not in ("old", "new"):
+            out.append("full: parser must be old or new")
         out += [f"step not allowed: {s}" for s in c["full"]["steps"] if not RUN.fullmatch(s)]
         for r in c.get("review", []):
             if r["reason"] not in HAND or not pair(r["note"]):

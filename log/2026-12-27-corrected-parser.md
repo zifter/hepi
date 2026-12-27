@@ -17,6 +17,6 @@ The snapshot lists the signs of a line, but not which sign belongs to which read
 - in `°lu\li°` the erased `lu` and the `li` written over it were one reading;
 - in `E₂!(KID#)` the damage mark now stays with the reading.
 
-**Which parser made which number.** All published numbers were counted with the old parser. It stays as [src/parse_old.py](../src/parse_old.py). `python verify.py <ID> --full` and `--add` use it, and a full run says so. New work should use `src/parse.py`, which is the default everywhere else. The steps of T3 to T7, T13, K1, K2, K3, K6, I1 and G1 include the parser.
+**Which parser made which number.** All published numbers were counted with the old parser. It stays as [src/parse_old.py](../src/parse_old.py). `python verify.py <ID> --full` and `--add` use it for every card that does not say `"parser": "new"` in `full`, and a full run says which one it used. By hand, set `JOINS_PARSER=old` for all steps. New work should use `src/parse.py`, the default. A text read by one parser is refused by steps that run with the other. The steps of T3 to T7, T13, K1, K2, K3, K6, I1 and G1 include the parser.
 
 **What was compared.** Only I1 and K2 are reported here. For I1 the program was not trained again, only the reading of the text changed, and the half that gave the published number was not used. A shift is not proven, but the interval ends at zero, so a small one is possible. In K2 there is a shift, but a very small one. T13 and K6 were not counted again. This entry says nothing about the others.

@@ -8,7 +8,7 @@ From CDLI: literary, lexical, scholarly and school texts and everything with a >
 
 import collections, csv, json, pickle, re, sys, time
 import numpy as np
-from common import DATA, PARSER, WORK, load
+from common import DATA, PARSER, WORK, load, load_parse
 from parse import LINE, read_cdli
 
 if PARSER == "old":  # the published numbers
@@ -88,7 +88,7 @@ def cdli_line(l, sign):
 
 def main():
     t0 = time.time()
-    P, F = pickle.load(open(WORK / "parse.pkl", "rb")), load()
+    P, F = load_parse(WORK), load()
     seen = collections.defaultdict(collections.Counter)
     for f in P.values():
         for x in f:

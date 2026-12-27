@@ -183,6 +183,7 @@
   "llm": []
  },
  "full": {
+  "parser": "new",
   "steps": [],
   "note": {
    "en": "",
