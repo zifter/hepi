@@ -175,6 +175,35 @@ def digest(paths, root=ROOT):
     return h.hexdigest()[:16]
 
 
+PARSER_FIX = {  # the correction of 2026-12-27: checksum of the code of a card at its last check, and right after the correction
+    "T3": ("06e3e453bfc073bb", "1dda0322dd1ed8ef"),
+    "T4": ("db5710a83bdf4099", "da0d15ba04fcd43e"),
+    "T5": ("67dd0b671b975c6c", "482df2f1d4e152bd"),
+    "T6": ("b655e392abd00ed7", "3582ad92d5a215c2"),
+    "T7": ("0c2e841bb51c58e6", "1e7a9b253d0e49fc"),
+    "T13": ("cc2c0ac7bc1bdf97", "015c712e22f40960"),
+    "K1": ("0c2e841bb51c58e6", "1e7a9b253d0e49fc"),
+    "K2": ("5ef04141b5277fdf", "1c7288cbb537614d"),
+    "K3": ("4aa2f9979f8da361", "1b58a1891499a24a"),
+    "K6": ("3cfa2af0e0a27b37", "e1811fbf771639dd"),
+    "G1": ("8b4fa9104a877b4f", "01b344e5c60a968a"),
+    "I1": ("cd066bb95851fb4e", "527fe9a6ff1b1a52"),
+}
+PARSER_SHIFT = ("I1", "K2")  # what the corrected parser would give was measured, see "review" in these cards
+
+
+def parser_only(card, i, last):
+    """{en, ru} if nothing but the correction of the parser stands between the last check and now, else None. Any other change of data, code or rule counts."""
+    data, code = files(card, i)
+    if (last.get("code_sha256"), digest(code)) != PARSER_FIX.get(i) or last.get("data_sha256") != digest(data) or last.get("rule_sha256") != rule_hash(card):
+        return None
+    more = (" The shift with the corrected program was measured separately.", " Сдвиг с новым разбором измерен отдельно.") if i in PARSER_SHIFT else ("", "")
+    return {
+        "en": "The program that reads the texts was corrected; the published numbers are the same." + more[0],
+        "ru": "Исправлен разбор текста, опубликованные числа прежние." + more[1],
+    }
+
+
 def model_reasons(card, done, now=None):
     """[(reason, note, link)] about the language models of a test. An old model does not cancel a verdict, it asks for another count."""
     now = now or json.loads(MODELS.read_text(encoding="utf8"))["now"]
@@ -201,7 +230,10 @@ def stale(card, i, done, today=None):
         for what, now in (("data_sha256", digest(data)), ("code_sha256", digest(code)), ("rule_sha256", rule_hash(card))):
             if last.get(what) and last[what] != now:
                 w = {"data": ("data", "данные"), "code": ("code", "код"), "rule": ("rule", "правило")}[what[:4]]
-                out.append(("changed", {"en": f"The {w[0]} changed after the last check.", "ru": f"После последней проверки изменилось: {w[1]}."}, ""))
+                note = {"en": f"The {w[0]} changed after the last check.", "ru": f"После последней проверки изменилось: {w[1]}."}
+                if why := parser_only(card, i, last):
+                    note = {l: f"{note[l]} {why[l]}" for l in note}
+                out.append(("changed", note, ""))
         if last["result"] == "mismatch":
             out.append(("mismatch", {"en": "The last check gave other numbers.", "ru": "Последняя проверка дала другие числа."}, ""))
     out += [(r["reason"], r["note"], r.get("link", "")) for r in card.get("review", [])]
