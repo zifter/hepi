@@ -26,7 +26,7 @@ This follows [the correction of H2, H5, R2 and T12](2026-12-26-four-verdicts-not
 The README said that "one gap in nine is filled reliably". That number comes from [G1](../HYPOTHESES.md#g1), where we hid signs that survive. It says too much about real losses, so the README, the page of the track and the web page now give both.
 
 - On hidden signs the program is sure about one place in nine and right in 95.9% of those.
-- On real losses it is sure about roughly 5–6% of the places.
+- On real losses it is sure about roughly 5–6% of the places. A place here is the sign nearest to a break, or a gap of 1 to 3 signs, in a line where at least two signs survive. Other losses are not counted in this share.
 - Where the editor had named the sign nearest to the break without a question mark, its sure answer agreed with the editor in 97% of cases, and in 92% for a new word.
 
 **This is agreement, not proof that the answer is right.** The editor may have looked at the same copies. An editor's restoration is still [no correct answer](../AGENTS.md#tracks), and nothing here changes the card or the verdict of G1.
