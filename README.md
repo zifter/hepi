@@ -105,7 +105,7 @@ Results of track 1, except where the row says otherwise.
 | Not shown | **Matching broken edges on photos.** We saw no signal, but the test was too small to rule one out. | [S1](HYPOTHESES.md#s1) |
 | Not shown | **A network trained to know the scribe**, and the material of the break. Neither helped, but the copies they were tested on had not been checked by eye. | [H4](HYPOTHESES.md#h4), [C2](HYPOTHESES.md#c2) |
 
-Of the 52 tests, 14 hold, 12 fail, 20 are not proven and 6 are closed. All of them, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or with [a page and drawings for each](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
+Of the 52 tests, 14 hold, 11 fail, 21 are not proven and 6 are closed. All of them, with intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or with [a page and drawings for each](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
 
 ## Check any of them yourself
 

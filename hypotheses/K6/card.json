@@ -379,12 +379,12 @@
   }
  },
  "rule_note": {
-  "en": "Success and controls were written before counting, but in private notes. The condition for failure was added with this card. The test part was not used: the result is too far from 0.80.",
-  "ru": "Условие успеха и контроли записаны до счёта, но в личных заметках. Условие провала добавлено вместе с карточкой. Проверочную часть не тратили: до 0.80 слишком далеко."
+  "en": "Success and controls were written before counting, but in private notes. The condition for failure, an upper end below 0.80, was added with this card, after the count. It speaks of the target only: training does help, +0.057 [0.041; 0.074]. The test part was not used: the result is too far from 0.80.",
+  "ru": "Условие успеха и контроли записаны до счёта, но в личных заметках. Условие провала, верхний край ниже 0.80, добавлено вместе с карточкой, после счёта. Оно говорит только о цели: польза от обучения есть, +0.057 [0.041; 0.074]. Проверочную часть не тратили: до 0.80 слишком далеко."
  },
  "conclusion": {
-  "en": "Training helps a little, and the answer still cannot be trusted. Most rivals are other parts of the same composition with no text in common, and there the texts give little to go on.",
-  "ru": "Обучение немного помогает, но полагаться на ответ нельзя. Большинство соперников: другие места того же сочинения без общего текста, и там тексты почти ничего не подсказывают."
+  "en": "Training helps, +0.057 [0.041; 0.074], but falls short of the target: 0.718, and we needed 0.80. The answer still cannot be trusted. The condition for \"no\" was added after the count. Most rivals are other parts of the same composition with no text in common, and there the texts give little to go on.",
+  "ru": "Обучение помогает, +0.057 [0.041; 0.074], но цель не достигнута: 0.718 при нужных 0.80. Полагаться на ответ нельзя. Условие для «нет» добавлено после счёта. Большинство соперников: другие места того же сочинения без общего текста, и там тексты почти ничего не подсказывают."
  },
  "weak": {
   "en": "Tuning data: the best of eight variants was chosen on these same tablets. The data hold no handwriting and no find-spots.",
@@ -655,8 +655,8 @@
    "ru": "80 записали до счёта, но в личных заметках, постороннему их не проверить. Там порог относился к итоговой проверке на отложенных табличках. Прибавки для неё хватало, но её не провели: до 80 слишком далеко. Условие «нет» добавили после счёта."
   },
   "result": {
-   "en": "The join wins 71.8 comparisons of 100 (margin 69.5 to 74.0; 1,192 pieces, every one of the 435 tablets counts equally), 5.7 more than with the earlier search. The gain is no accident: trained on shuffled answers, the program gives only 51.1. But 80 is out of reach.",
-   "ru": "Стык выигрывает 71,8 сравнения из 100 (погрешность 69,5–74,0; 1192 куска, каждая из 435 табличек весит одинаково), на 5,7 больше, чем у прежнего поиска. Прибавка не случайна: программа, обученная на перемешанных ответах, даёт только 51,1. Но до 80 далеко."
+   "en": "The join wins 71.8 comparisons of 100 (margin 69.5 to 74.0; 1,192 pieces, every one of the 435 tablets counts equally), 5.7 more than with the earlier search (margin 4.1 to 7.4). The gain is no accident: trained on shuffled answers, the program gives only 51.1. But 80 is out of reach.",
+   "ru": "Стык выигрывает 71,8 сравнения из 100 (погрешность 69,5–74,0; 1192 куска, каждая из 435 табличек весит одинаково), на 5,7 больше, чем у прежнего поиска (погрешность 4,1–7,4). Прибавка не случайна: программа, обученная на перемешанных ответах, даёт только 51,1. Но до 80 далеко."
   },
   "chart": {
    "metrics": [
@@ -680,8 +680,8 @@
    "ru": "Одного текста мало: текст нашего куска повторяют лишь около 5% соперников, у остальных другие места сочинения. На одном сходстве текстов обученная программа даёт 68,6, со строками и краями 70,8. Нужна подсказка не из текста."
   },
   "doubt": {
-   "en": "The best of eight was chosen on these same tablets, so 71.8 may be too high. The program was not tried on the tablets set aside.",
-   "ru": "Лучший из восьми выбран на этих же табличках, так что 71,8 может быть завышено. На отложенных табличках программу не испытывали."
+   "en": "The best of eight was chosen on these same tablets, so 71.8 may be too high. The program was not tried on the tablets set aside. The “no” means only that 80 was not reached, and its condition was added after the count: training does help.",
+   "ru": "Лучший из восьми выбран на этих же табличках, так что 71,8 может быть завышено. На отложенных табличках программу не испытывали. «Нет» значит только, что до 80 не дошли, и условие для него добавили после счёта: польза от обучения есть."
   },
   "lost": null,
   "sizes": {

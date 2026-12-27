@@ -5,7 +5,7 @@
  "author": "zifter",
  "first_done": "2026-12-24",
  "status": "partial",
- "verdict": "fails",
+ "verdict": "not proven",
  "evidence": {
   "en": "Fresh check",
   "ru": "Свежая проверка"
@@ -84,9 +84,9 @@
   "failure": [
    {
     "metric": "gain",
-    "bound": "ci_low",
-    "op": "<=",
-    "value": 0
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.05
    }
   ],
   "controls": []
@@ -161,12 +161,12 @@
   }
  },
  "rule_note": {
-  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked.",
-  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить."
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked. On 2026-12-27 the condition for \"fails\" was corrected, with the result known: a lower end at or below zero was enough, so a test too small to tell counted as \"fails\". Now the upper end must lie below 0.05, the smallest gain that matters. The condition for success is unchanged and is not met. Before that the verdict was \"fails\".",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. 2026-12-27 условие для «не подтвердилось» исправлено, когда результат уже был известен: хватало нижнего края не выше нуля, и слишком малая проверка засчитывалась как провал. Теперь верхний край должен быть ниже 0.05, наименьшей важной прибавки. Условие успеха прежнее и не выполнено. До этого вывод был «не подтвердилось»."
  },
  "conclusion": {
-  "en": "More correct signs, no better search.",
-  "ru": "Верных знаков больше, поиск не лучше."
+  "en": "More correct signs, but no better search was shown; a gain that matters is not ruled out.",
+  "ru": "Верных знаков больше, но улучшения поиска не показано; заметная прибавка не исключена."
  },
  "weak": {
   "en": "Many queries came from tablets used before, and a gain of six points still fits the interval.",
@@ -266,8 +266,8 @@
    "ru": "Помогает ли наше новое чтение фото найти больше соседних кусков?"
   },
   "answer": {
-   "en": "The share of right sign triples doubled, yet the neighbour was found in 50 of 193 searches instead of 49.",
-   "ru": "Доля верных троек знаков выросла вдвое, а сосед нашёлся в 50 поисках из 193 вместо 49."
+   "en": "The share of right sign triples doubled, yet the neighbour was found in 50 of 193 searches instead of 49. The test is too small to rule out a useful gain.",
+   "ru": "Доля верных троек знаков выросла вдвое, а сосед нашёлся в 50 поисках из 193 вместо 49. Проверка слишком мала, чтобы исключить полезную прибавку."
   },
   "why": {
    "en": "The machine reading of photos on the eBL site, an open cuneiform database, is full of errors: 21.8% of triples of adjacent signs are right. We built another reading with 44.3% right. Search seemed bound to improve too.",
@@ -458,12 +458,12 @@
    "ru": "Нижний край интервала прибавки выше нуля."
   },
   "no_if": {
-   "en": "The lower end of the interval for the gain is not above zero.",
-   "ru": "Нижний край интервала прибавки не выше нуля."
+   "en": "The upper end of the interval for the gain is below 5 per 100: a gain that matters is ruled out.",
+   "ru": "Верхний край интервала прибавки ниже 5 на 100: заметная прибавка исключена."
   },
   "rule_timing": {
-   "en": "Written before counting, but in private notes, so nobody outside can check it.",
-   "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить."
+   "en": "Written before counting, but in private notes, so nobody outside can check it. The condition for “no” was corrected later, when the result was known.",
+   "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить. Условие для «нет» исправлено позже, когда результат уже знали."
   },
   "result": {
    "en": "50 hits instead of 49 in 193 searches: 25 neighbours were found only with the new reading, 24 only with the site's. That is +0.5 per 100 searches, with a likely range of −5.2 to +6.4: it could be worse or better. Without hints 19 instead of 20 in 115 searches, −0.9.",
@@ -489,8 +489,8 @@
    "ru": "Доля верных знаков сама по себе не обещает лучшего поиска. Возможная причина: соседа выдают редкие знаки, а на настроечных кусках новое чтение находило их реже, 3,5% против 9,3%. Это проверяли дальше, в R6."
   },
   "doubt": {
-   "en": "On its own this test is too small: a gain of up to 6.4 per 100 is not ruled out, so \"not proven\" would be more exact. But in another 257 searches (R5) the new reading alone found 60 neighbours and the site's 65, which makes a gain above 5 unlikely. 180 of the 193 pieces come from tablets of R1.",
-   "ru": "Сама по себе проверка мала: прибавка до 6,4 на 100 не исключена, и точнее было бы «не доказано». Но в других 257 поисках (R5) новое чтение в одиночку нашло 60 соседей, а чтение сайта — 65, так что прибавка больше 5 маловероятна. 180 из 193 кусков — с табличек R1."
+   "en": "On its own this test is too small: a gain of up to 6.4 per 100 is not ruled out. But in another 257 searches (R5) the new reading alone found 60 neighbours and the site's 65, which makes a gain above 5 unlikely. 180 of the 193 pieces come from tablets of R1.",
+   "ru": "Сама по себе проверка мала: прибавка до 6,4 на 100 не исключена. Но в других 257 поисках (R5) новое чтение в одиночку нашло 60 соседей, а чтение сайта — 65, так что прибавка больше 5 маловероятна. 180 из 193 кусков — с табличек R1."
   },
   "lost": {
    "en": "The code is not published; the versions of the photos and readings were not recorded.",
