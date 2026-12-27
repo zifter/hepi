@@ -154,11 +154,16 @@ def count(spec, path):
 
 
 # ---------- one card ----------
+def full_work(card):
+    """A full run has a folder for each parser, so that it neither mixes the two nor overwrites your own files in work/."""
+    return WORK / f"full-{C.parser(card)}"
+
+
 def where(i, file, full):
-    """The saved table, or the one that a full run has just written."""
+    """The saved table, or the one that a full run has just written. full: the folder of that run, or False."""
     owner, name = file.split("/") if "/" in file else (i, file)
     run = f"{owner}.csv" if name == "data.csv" else f"{owner}-{name}"  # data.csv of G1 is G1.csv, sure.csv is G1-sure.csv
-    return WORK / "results" / run if full else C.CARDS / owner / name
+    return full / "results" / run if full else C.CARDS / owner / name
 
 
 def compare(card, got, full=False):
@@ -196,16 +201,16 @@ def missing(card):
     return out
 
 
-DONE = set()  # steps shared by several cards run once
+DONE = set()  # (parser, step): steps shared by several cards run once for each parser
 
 
 def run_steps(card):
-    env = dict(os.environ, JOINS_DATA=str(DATA), JOINS_WORK=str(WORK))
+    env = dict(os.environ, JOINS_DATA=str(DATA), JOINS_WORK=str(full_work(card)), JOINS_PARSER=C.parser(card))
     for s in card["full"]["steps"]:
-        if s in DONE:
+        if (C.parser(card), s) in DONE:
             continue
-        DONE.add(s)
-        print("  running", s, flush=True)
+        DONE.add((C.parser(card), s))
+        print("  running", s, f"({C.parser(card)} parser)" * (s == C.PARSE), flush=True)
         if subprocess.run([sys.executable, *s.split()], cwd=ROOT, env=env).returncode:
             sys.exit(f"{s} failed")
 
@@ -236,7 +241,7 @@ def check(i, card, full=False, answers=None, llm=None):
     for k, m in card["metrics"].items():
         if m.get("compute") and card["status"] != "planned":  # the table of a planned test is still empty
             own = answers and m["compute"]["file"] == "data.csv"
-            p = Path(answers) if own else where(i, m["compute"]["file"], full)
+            p = Path(answers) if own else where(i, m["compute"]["file"], full and full_work(card))
             if p.is_file():
                 got[k] = [None if v is None else round(v, 3) for v in count(m["compute"], p)]
                 md5[p.name if full or own else str(p.relative_to(C.CARDS))] = hashlib.md5(p.read_bytes()).hexdigest()
@@ -269,7 +274,8 @@ def report(i, card, r, full, answers=None):
 
 
 def STATUS_NOTE(card, full):
-    return "Counted from the open data, the whole way." if full else "Counted from the saved table: this repeats the last step, not the whole test."
+    by = {"old": " The text was read with the old parser, src/parse_old.py.", "new": " The text was read with the corrected parser, src/parse.py."}[C.parser(card)]
+    return "Counted from the open data, the whole way." + by * (C.PARSE in card["full"]["steps"]) if full else "Counted from the saved table: this repeats the last step, not the whole test."
 
 
 def needs(card):

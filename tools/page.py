@@ -338,7 +338,8 @@ def again(i, card, page, last):
         items.append(both((f"Not kept: {L['en'][:1].lower() + L['en'][1:]}", f"Не сохранилось: {L['ru'][:1].lower() + L['ru'][1:]}")))
     if last:
         r = {"match": ("the numbers match", "числа совпали"), "mismatch": ("one or more numbers differ", "есть расхождение в числах"), "partial": ("the numbers match in part", "числа совпали частично"), "other model": ("another model, so a new test", "другая модель, то есть новый опыт")}[last["result"]]
-        items.append(both((f"Last check: {last['date']}, {r[0]}.", f"Последняя проверка: {last['date']}, {r[1]}.")))
+        why = C.parser_only(card, i, last) or {"en": "", "ru": ""}
+        items.append(both((f"Last check: {last['date']}, {r[0]}. {why['en']}".strip(), f"Последняя проверка: {last['date']}, {r[1]}. {why['ru']}".strip())))
     links = f'<a href="{REPO}hypotheses/{i}/card.json">card.json</a> {both(("holds the rule, all numbers, checksums and seeds.", "хранит правило, все числа, контрольные суммы и зёрна случайности."))} <a href="{REPO}HYPOTHESES.md#{i.lower()}">{both(("The full record", "Полная запись"))}</a>.'
     src = "".join(f'<li><a href="{escape(s["url"])}">{escape(s["text"])}</a></li>' for s in card["sources"])
     return f'<details><summary>{u("again")}</summary><div>{out}<ul>{"".join(f"<li>{x}</li>" for x in items)}</ul><p>{links}</p>{f"<ul class=src>{src}</ul>" if src else ""}</div></details>'

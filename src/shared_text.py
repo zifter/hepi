@@ -1,7 +1,7 @@
 """Similarity of the surviving text of two fragments (states 0 and 1): which lines and signs both preserve, and whether it is the same passage."""
 
-import collections, pickle
-from common import WORK
+import collections
+from common import WORK, load_parse
 
 N = 4
 
@@ -51,7 +51,7 @@ def runs(ls):
 
 class Text:
     def __init__(self):
-        P = pickle.load(open(WORK / "parse.pkl", "rb"))
+        P = load_parse(WORK)
         self.R = {i: runs(P[i]) for i in P}
         self.n = {i: sum(len(s) for _, s in r) for i, r in self.R.items()}
         self.col = colophon_grams(P)
