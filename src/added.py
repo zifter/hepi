@@ -23,7 +23,7 @@ Tables go to work/out/<part>/: old-before, old-now (same rows in the same order,
 import collections, contextlib, copy, csv, io, json, os, pickle, subprocess, sys
 from pathlib import Path
 import numpy as np
-from common import DATA, ROOT, WORK, halves, load
+from common import DATA, ROOT, WORK, halves, load, load_parse
 
 sys.path.append(str(ROOT / "tools"))
 from addition import LEAST, known, nearest, triples
@@ -284,7 +284,7 @@ def copies(mode):
     import not_copy as N
 
     G, entries = read(WORK / "groups.json"), read(WORK / "labels.json")
-    before, now = (N.features(pick(p / "parse.pkl")) for p in (BASE, WORK))
+    before, now = (N.features(load_parse(p)) for p in (BASE, WORK))
     rg = np.random.default_rng()
     for P, runs in ((old_pairs(entries, N), (("old-before", before), ("old-now", now))), (new_pairs(entries, G["root"], set(G["usable"]), N), (("new", now),))):
         u = sorted({G["count"][p[x]] for p in P for x in "ab"})

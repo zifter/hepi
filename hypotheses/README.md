@@ -135,6 +135,10 @@ python verify.py T1 --answers my-answers.csv --model claude-opus-5-6 --effort hi
 
 With the same model and effort this is a repeat. With another one, or if the card does not know its own, it is recorded as a new test with another model. A new model in [tools/models.json](../tools/models.json) makes `python verify.py --stale` list the entries that used an older one.
 
+## The parser
+
+`full.parser` says who reads the text in `--full` and `--add`: `new` is the corrected parser, [src/parse.py](../src/parse.py), `old` is [src/parse_old.py](../src/parse_old.py), with which every card before 2026-12-27 was counted. A card without the field counts as `old`. **A new card that uses `src/parse.py` must say `"new"`**, as the template does. By hand, `JOINS_PARSER=old` before all steps does the same.
+
 ## Conditions
 
 A condition is data, not code: `{"metric": "gain", "bound": "ci_low", "op": ">", "value": 0}`. The bound is `value`, `ci_low` or `ci_high`; the comparison is `>`, `>=`, `<` or `<=`. A number that was not measured meets no condition.

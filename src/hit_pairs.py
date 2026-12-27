@@ -9,6 +9,7 @@ ties count one half, so 0.5 is a coin toss."""
 import collections, csv, json, pickle, sys, time
 import numpy as np, scipy.sparse as sp
 from hit_read import OUTER, WORK
+from common import load_parse
 from hit_pieces import runs, triples
 from hit_simple import Tfidf, ci
 from hit_tasks import DRAWER
@@ -146,7 +147,7 @@ def candidates(part):
     """Answers and all fragments of other tablets with the same CTH number."""
     I = json.load(open(WORK / "tablets.json"))
     o = lambda i: I[i.rstrip("ul")]
-    P = pickle.load(open(WORK / "parse.pkl", "rb"))
+    P = load_parse(WORK)
     by = collections.defaultdict(list)
     for i in P:
         if o(i)["cth"] not in DRAWER:

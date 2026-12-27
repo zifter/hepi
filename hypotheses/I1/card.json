@@ -435,6 +435,14 @@
  ],
  "review": [
   {
+   "reason": "old text",
+   "note": {
+    "en": "The program that reads the texts had an error, now corrected. On 249 other CDLI tablets, from the tuning half, the gain is 0.096 with the corrected reading instead of 0.112: a difference of −0.016 [−0.036; 0.000]. A shift is not proven. The published number was not counted again.",
+    "ru": "В программе, которая разбирает тексты, нашли ошибку и исправили. На 249 других табличках CDLI, из рабочей половины, прибавка с новым разбором 0.096 вместо 0.112: разность −0.016 [−0.036; 0.000]. Сдвиг не доказан. Опубликованное число не пересчитано."
+   },
+   "link": ""
+  },
+  {
    "reason": "weak test",
    "note": {
     "en": "The eBL part rests on 61 pieces: a gain between 0.02 and 0.13.",

@@ -458,7 +458,7 @@ class Search(unittest.TestCase):
         shutil.copytree(self.base(), sure)
         p["doubt"] = ""
         (sure / "labels.json").write_text(json.dumps(labels))
-        env = os.environ | {"JOINS_DATA": str(run / "data"), "JOINS_WORK": str(run), "JOINS_BASE": str(sure)}
+        env = os.environ | {"JOINS_DATA": str(run / "data"), "JOINS_WORK": str(run), "JOINS_BASE": str(sure), "JOINS_PARSER": "old"}
         subprocess.run([sys.executable, "src/added.py", "labels", "test"], cwd=ROOT, env=env, check=True, capture_output=True)
         G = json.loads((run / "groups.json").read_text())
         self.assertEqual(G["root"][p["a"]], G["root"][p["b"]])
@@ -554,7 +554,7 @@ class Search(unittest.TestCase):
     def test_the_old_numbers_are_those_of_the_old_program(self):
         """'Before' is what final.py itself writes: the same rows, with other codes for the tablets."""
         _, _, run = self.count("T7", "search", renumber(world(82, 1), 30000), name="small")
-        env = os.environ | {"JOINS_DATA": str(self.d / "data"), "JOINS_WORK": str(self.base())}
+        env = os.environ | {"JOINS_DATA": str(self.d / "data"), "JOINS_WORK": str(self.base()), "JOINS_PARSER": "old"}
         subprocess.run([sys.executable, "src/final.py", "heldout"], cwd=ROOT, env=env, check=True, capture_output=True)
         rows = lambda p: sorted(l.split(",", 1)[1] for l in p.read_text().splitlines())
         self.assertEqual(rows(self.base() / "results" / "T7.csv"), rows(run / "out" / "old-before" / "T7.csv"))
@@ -731,7 +731,7 @@ class Texts(unittest.TestCase):
         info = json.loads((run / "data" / "added.json").read_text())
         (run / "data" / "added.json").write_text(json.dumps(info | dict(pieces=[], cdli=[])))
         shutil.rmtree(run / "out")
-        env = os.environ | {"JOINS_DATA": str(run / "data"), "JOINS_WORK": str(run), "JOINS_BASE": str(base)}
+        env = os.environ | {"JOINS_DATA": str(run / "data"), "JOINS_WORK": str(run), "JOINS_BASE": str(base), "JOINS_PARSER": "old"}
         for step in ("texts", "gaps"):
             r = subprocess.run([sys.executable, "src/added.py", step, "train"], cwd=ROOT, env=env, capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stderr)

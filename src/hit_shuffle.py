@@ -5,16 +5,17 @@
 
 Works in a folder of its own inside work/hittite; the models stay the same."""
 
-import json, os, pickle, shutil, subprocess, sys
+import json, os, shutil, subprocess, sys
 from pathlib import Path
 import numpy as np
 from hit_read import WORK
+from common import load_parse, save_parse
 from hit_pieces import fake_record
 
 mode, part = sys.argv[1], "test"
 O = WORK / mode
 (O / "results").mkdir(parents=True, exist_ok=True)
-P = pickle.load(open(WORK / "parse.pkl", "rb"))
+P = load_parse(WORK)
 rg = np.random.default_rng(3)
 X = [x for x in json.load(open(WORK / "tasks.json")) if x["part"] == part and (x["kind"] == "join" or mode == "all")]
 for i in sorted(P) if mode == "all" else [x["q"] for x in X]:
@@ -22,7 +23,7 @@ for i in sorted(P) if mode == "all" else [x["q"] for x in X]:
     v = [(k[0], k[1]) for k in t]
     for k, j in zip(t, rg.permutation(len(t))):
         k[0], k[1] = v[j]
-pickle.dump(P, open(O / "parse.pkl", "wb"), 4)
+save_parse(P, O)
 json.dump([fake_record(i, P[i]) for i in sorted(P)], open(O / "fragments.json", "w"), ensure_ascii=False)
 keep = {x["q"] for x in X}
 json.dump([p for p in json.load(open(WORK / "labels.json")) if p["split"] == part and p["a"] in keep], open(O / "labels.json", "w"))

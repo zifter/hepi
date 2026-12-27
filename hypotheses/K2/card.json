@@ -237,7 +237,16 @@
    "url": "https://zenodo.org/records/10018951"
   }
  ],
- "review": [],
+ "review": [
+  {
+   "reason": "old text",
+   "note": {
+    "en": "The program that reads the texts had an error, now corrected. On part of these pairs, 210 joins and 69 copies, the corrected reading gives 0.8743 instead of 0.8756: a difference of −0.0013 [−0.0030; −0.0002]. There is a shift, but a very small one. The published number is the one from the old reading.",
+    "ru": "В программе, которая разбирает тексты, нашли ошибку и исправили. На части этих пар, 210 стыков и 69 копий, новый разбор даёт 0.8743 вместо 0.8756: разность −0.0013 [−0.0030; −0.0002]. Сдвиг есть, но очень мал. Опубликованное число посчитано со старым разбором."
+   },
+   "link": ""
+  }
+ ],
  "picture": {
   "type": "dist",
   "column": "shared_text",

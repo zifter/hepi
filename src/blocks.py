@@ -4,7 +4,7 @@ Usage: blocks.py <parts>, after all parts of edges.py."""
 
 import pickle, sys
 import numpy as np
-from common import WORK
+from common import WORK, load_parse
 from lines import Corpus
 
 COST, TMIN = 5.0, 18.0
@@ -51,7 +51,7 @@ def align_blocks(ua, ra, uc, rc, v, tmin=TMIN):
 
 
 if __name__ == "__main__":
-    P = pickle.load(open(WORK / "parse.pkl", "rb"))
+    P = load_parse(WORK)
     C = Corpus(P)
     z = [np.load(WORK / f"edges{k}.npz") for k in range(int(sys.argv[1]))]
     E = {k: np.concatenate([x[k] for x in z]) for k in "acvsm"}

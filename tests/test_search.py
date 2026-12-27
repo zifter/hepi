@@ -93,7 +93,7 @@ class Parts(unittest.TestCase):
     def test_restored_signs(self):
         import parse
 
-        toks, _ = parse.read_line("s1 [s2] s3# <s4>", False)
+        toks, _, _ = parse.read_line("s1 [s2] s3# <s4>", False)
         self.assertEqual([t[2] for t in toks], [0, 2, 1, 3])
 
     def test_bar_between_languages(self):

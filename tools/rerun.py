@@ -1,7 +1,8 @@
 """Counts a hypothesis again with added material: verify.py ID --add FOLDER --to train|test|search.
 
 Says first what changes, then counts, then applies the rule of the card. The published result stays; every count is written to hypotheses/<ID>/checks/
-before its numbers are known, so that a run cannot be left out because of its outcome. The counting itself is in src/added.py."""
+before its numbers are known, so that a run cannot be left out because of its outcome. The counting itself is in src/added.py.
+Both sides are read with the parser of the card (full.parser), the old one if it names none: its program and its numbers were made with it."""
 
 import csv, hashlib, importlib.metadata, json, os, pickle, platform, shutil, subprocess, sys, time
 from datetime import date, datetime
@@ -80,12 +81,12 @@ def digest(*parts):
     return h.hexdigest()[:10]
 
 
-def steps(todo, data, work, base=None, tag=""):
+def steps(todo, data, work, base=None, tag="", parser="old"):
     """Runs what this folder has not finished yet."""
     work.mkdir(parents=True, exist_ok=True)
     done = work / "done.json"
     have = json.loads(done.read_text()) if done.is_file() else []
-    env = dict(os.environ, JOINS_DATA=str(data), JOINS_WORK=str(work), PYTHONDONTWRITEBYTECODE="1", **({"JOINS_BASE": str(base), "JOINS_OLD": str(V.DATA)} if base else {}))
+    env = dict(os.environ, JOINS_DATA=str(data), JOINS_WORK=str(work), JOINS_PARSER=parser, PYTHONDONTWRITEBYTECODE="1", **({"JOINS_BASE": str(base), "JOINS_OLD": str(V.DATA)} if base else {}))
     if base:
         env.setdefault("OMP_NUM_THREADS", "1")  # many tiny predictions: on a busy computer several threads mostly wait for each other
     for s in todo:
@@ -413,14 +414,15 @@ def run(i, card, folder, to, by, plan_only=False):
     family = SAME_RUN.get(i, i)
     own = {"src/added.py"}  # it does not touch the run on the old data
     code = [str(p.relative_to(C.ROOT)) for p in sorted((C.ROOT / "src").glob("*.[pc]*")) if p.suffix in (".py", ".c")]
-    base = V.WORK / "reruns" / f"_old-{digest(md5[V.SNAPSHOT], C.digest([c for c in code if c not in own]))}"
+    parser = C.parser(card)
+    base = V.WORK / "reruns" / f"_old-{digest(parser, md5[V.SNAPSHOT], C.digest([c for c in code if c not in own]))}"
     texts = "".join(v for k, v in md5.items() if k != V.SNAPSHOT)
     work = V.WORK / "reruns" / f"{add.meta['name']}-{add.meta['version']}-{to}-{family}-{digest(add.key(), base.name, texts, C.digest(['src/added.py', 'tools/addition.py', 'tools/rerun.py', 'known.py']))}"
-    steps(BASE[family], V.DATA, base, tag=f" {digest(texts)}" if texts else "")
+    steps(BASE[family], V.DATA, base, tag=f" {digest(texts)}" if texts else "", parser=parser)
     if not (work / "done.json").is_file():
         shutil.rmtree(work, ignore_errors=True)
         prepare(work / "data", add, to, snapshot)
-    steps([s.format(to=to) for s in PLAN[family]], work / "data", work, base)
+    steps([s.format(to=to) for s in PLAN[family]], work / "data", work, base, parser=parser)
     plan = json.loads((work / "plan.json").read_text())
     info, p = json.loads((work / "data" / "added.json").read_text()), plan[family]
     drop = info["dropped"] | (plan["dropped"] if family in ("T7", "K2") else p["dropped"])
@@ -463,7 +465,7 @@ def run(i, card, folder, to, by, plan_only=False):
             (V.WORK / "tested" / f"{i}-{path.stem}.json").write_text(json.dumps(mine, ensure_ascii=False), encoding="utf8")
     write(path, d)
     print(f"  This run is recorded in {os.path.relpath(path, C.ROOT)}, whatever comes out.", flush=True)
-    steps(COUNT[family](to), work / "data", work, base)
+    steps(COUNT[family](to), work / "data", work, base, parser=parser)
     result(i, card, d, work, base)
     d["seconds"] = round(time.time() - t, 1)
     write(path, d)

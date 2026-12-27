@@ -1,6 +1,6 @@
 """Cards: the verdict follows from the rule, changes are noticed, and the measures count correctly."""
 
-import copy, json, subprocess, sys, tempfile, unittest
+import copy, json, subprocess, sys, tempfile, unittest, unittest.mock
 from datetime import date
 from pathlib import Path
 
@@ -95,6 +95,23 @@ class Rules(unittest.TestCase):
         self.assertEqual(why([done], "2026-12-01"), ["old"])
         self.assertEqual(why([done | {"code_sha256": "x", "result": "mismatch"}], "2026-02-01"), ["changed", "mismatch"])
         self.assertEqual(why([], "2026-02-01"), ["never"])
+
+    def test_only_the_parser_changed(self):
+        """The mark stays; the explanation stands beside it only if nothing else changed."""
+        c = card()
+        data, code = C.files(c, "T7")
+        done = dict(date="2026-01-01", result="match", data_sha256=C.digest(data), code_sha256="before", rule_sha256=C.rule_hash(c))
+        for i, words in (("T7", "numbers are the same."), ("K2", "was measured separately.")):  # K2: the shift is known
+            now = done | {"data_sha256": C.digest(C.files(c, i)[0])}
+            with unittest.mock.patch.object(C, "PARSER_FIX", {i: ("before", C.digest(code))}):
+                notes = lambda last: [(r, "was corrected" in n["en"], "Исправлен разбор" in n["ru"]) for r, n, _ in C.stale(c, i, [last]) if r == "changed"]
+                self.assertEqual(notes(now), [("changed", True, True)])
+                self.assertTrue(C.parser_only(c, i, now)["en"].endswith(words))
+                self.assertEqual(notes(now | {"rule_sha256": "x"}), [("changed", False, False)] * 2)
+                self.assertEqual(notes(now | {"data_sha256": "x"}), [("changed", False, False)] * 2)
+                self.assertEqual(notes(now | {"code_sha256": "earlier"}), [("changed", False, False)])
+            with unittest.mock.patch.object(C, "PARSER_FIX", {i: ("before", "code right after the correction")}):  # the code changed once more
+                self.assertEqual(notes(now), [("changed", False, False)])
 
 
 class Planned(unittest.TestCase):

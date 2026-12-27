@@ -6,9 +6,9 @@ Usage: encoder.py all | surviving [steps]  ->  work/encoder-<text>.npz
 Needs PyTorch (requirements-encoder.txt). About 20 minutes on a laptop graphics card, hours without one. Fragments of the held-out half with a known join
 are never used for training."""
 
-import collections, json, math, pickle, random, sys, time
+import collections, json, math, random, sys, time
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as fn
-from common import WORK, load, sign_lines
+from common import WORK, load, load_parse, sign_lines
 
 SEED, STEPS, BATCH, LONG = 1, 2400, 256, 192
 DEV = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
@@ -18,7 +18,7 @@ def texts(which):
     F = load()
     if which == "all":
         return {i: sign_lines(F[i]) for i in sorted(F)}
-    P = pickle.load(open(WORK / "parse.pkl", "rb"))
+    P = load_parse(WORK)
     line = lambda x: [g if st < 2 else "X" for r, s, st, *_ in x["toks"] if r != "..." for g in s or ()]
     return {i: [l for l in (line(x) for x in P[i] if "toks" in x) if l] for i in sorted(F)}
 

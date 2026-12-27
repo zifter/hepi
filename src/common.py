@@ -2,9 +2,12 @@
 
 Two folders, both outside git:
   JOINS_DATA  downloaded inputs, read only (default ./data)
-  JOINS_WORK  everything the scripts compute (default ./work)"""
+  JOINS_WORK  everything the scripts compute (default ./work)
 
-import hashlib, json, os, re
+JOINS_PARSER  "new" (default): the corrected reading of the text, src/parse.py. "old": src/parse_old.py, with which the published numbers were counted;
+              verify.py --full and --add set it themselves. Set it for all steps of a run: a text read by the other parser is refused."""
+
+import hashlib, json, os, pickle, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,12 +16,37 @@ WORK = Path(os.environ.get("JOINS_WORK") or ROOT / "work").expanduser()
 WORK.mkdir(parents=True, exist_ok=True)
 RESULTS = WORK / "results"
 RESULTS.mkdir(exist_ok=True)
+PARSER = os.environ.get("JOINS_PARSER") or "new"
+if PARSER not in ("new", "old"):
+    raise ValueError(f"JOINS_PARSER must be new or old, not {PARSER}")
 JOBS = int(os.environ.get("JOINS_JOBS", 2))  # parallel processes
 
 
 def load():
     """{fragment number: record}. One number occurs twice in the snapshot, so always number fragments through this function."""
     return {f["_id"]: f for f in json.load(open(DATA / "fragments.json", encoding="utf8"))}
+
+
+def save_parse(P, folder, parser=PARSER):
+    """parse.pkl, and beside it which parser read the text. The label goes first and comes last: a broken run leaves none."""
+    label = folder / "parse-by.txt"
+    label.unlink(missing_ok=True)
+    with open(folder / "parse.pkl", "wb") as f:
+        pickle.dump(P, f, 4)
+    label.write_text(parser + "\n")
+
+
+def load_parse(folder):
+    """The text that parse.py or hit_pieces.py left in this folder, if it was read by the parser of this run."""
+    label = folder / "parse-by.txt"
+    was = label.read_text().strip() if label.is_file() else "unknown"
+    if was != PARSER:
+        raise SystemExit(
+            f"{folder / 'parse.pkl'} was read by the {was} parser, and this run wants the {PARSER} one. "
+            "Set JOINS_PARSER to old (published numbers) or new, the same for all steps, and start again with src/parse.py."
+        )
+    with open(folder / "parse.pkl", "rb") as f:
+        return pickle.load(f)
 
 
 def clean_atf(atf):

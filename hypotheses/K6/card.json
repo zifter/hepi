@@ -7,7 +7,16 @@
  "status": "runs",
  "rule_written": "private",
  "prereg": null,
- "review": [],
+ "review": [
+  {
+   "reason": "old text",
+   "note": {
+    "en": "Counted with the old program for reading texts. An error in it has been corrected since; with the corrected one this was not counted again.",
+    "ru": "Посчитано со старым разбором текстов. Потом в нём нашли и исправили ошибку; с новым разбором заново не считали."
+   },
+   "link": ""
+  }
+ ],
  "needs": {
   "tier": 2,
   "download_gb": 0.153,

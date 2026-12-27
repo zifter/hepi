@@ -6,7 +6,7 @@ used as a manuscript in between."""
 import collections, json, pickle, re
 import numpy as np
 from blocks import align_blocks
-from common import WORK, load
+from common import WORK, load, load_parse
 from edges import Index
 from lines import Corpus
 
@@ -46,7 +46,7 @@ class Placer:
     """Matches of every side of every fragment with every other (blocks.py), and the same for new pieces."""
 
     def __init__(s, least=9.5):
-        s.P, s.least = pickle.load(open(WORK / "parse.pkl", "rb")), least
+        s.P, s.least = load_parse(WORK), least
         s.C = Corpus(s.P)
         s.I, s.kin = Index(s.C), kin()
         s.B, _ = pickle.load(open(WORK / "blocks.pkl", "rb"))

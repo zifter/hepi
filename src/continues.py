@@ -6,9 +6,9 @@ The lines of both pieces are laid on a common text: the full text of one of them
 what counts is which places SURVIVE on each piece. Strict rule: at least two lines in a row continue from one piece into the other, and fewer places than
 lines survive on both. Soft rule: few places survive on both, or at least two lines continue."""
 
-import collections, csv, difflib, json, pickle, random, sys, time, zlib
+import collections, csv, difflib, json, random, sys, time, zlib
 import numpy as np
-from common import RESULTS, WORK
+from common import RESULTS, WORK, load_parse
 
 GAP = 14  # signs that may be missing between the two ends of a line
 
@@ -194,7 +194,7 @@ def judge(B, a, b, ban):
 
 def main(most):
     t0 = time.time()
-    B = Bank(pickle.load(open(WORK / "parse.pkl", "rb")))
+    B = Bank(load_parse(WORK))
     ok = lambda i: i in B.D and len(B.D[i]) > 2
     L = [p for p in json.load(open(WORK / "labels.json")) if not p["doubt"] and ok(p["a"]) and ok(p["b"])]
     kin = collections.defaultdict(set)

@@ -6,9 +6,9 @@ two pieces of one tablet mostly do not. Restored signs are not counted.
 Usage: not_copy.py [ID ID]   -> work/results/K2.csv, one row per pair without fragment numbers (run prepare.py, parse.py, labels.py first).
 With two fragment numbers it prints the pair's own value."""
 
-import collections, csv, json, pickle, sys
+import collections, csv, json, sys
 import numpy as np
-from common import RESULTS, WORK
+from common import RESULTS, WORK, load_parse
 
 
 def bigrams(lines):
@@ -52,7 +52,7 @@ def kind(p):
 
 
 if __name__ == "__main__":
-    pair = features(pickle.load(open(WORK / "parse.pkl", "rb")))
+    pair = features(load_parse(WORK))
     if len(sys.argv) == 3:
         sys.exit("shared surviving text {:.3f}, log size {:.2f}".format(*pair(*sys.argv[1:])))
     rows = [(p, kind(p)) for p in json.load(open(WORK / "labels.json")) if p["split"] == "dev" and not p["doubt"]]
