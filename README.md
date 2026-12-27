@@ -81,7 +81,7 @@ All five are open to everyone.
 | --- | --- | --- |
 | 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** 49 tests, no new join proven: [HYPOTHESES.md](HYPOTHESES.md) |
 | 2. Identify a fragment | Which composition is it, and which part of it? | **Open, first test done.** Works on literary pieces from CDLI, not proven on eBL: [I1](HYPOTHESES.md#i1) |
-| 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open, first test done.** Copies help, and one gap in nine is filled reliably: [G1](HYPOTHESES.md#g1) |
+| 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open, first test done.** Copies help. On hidden signs the program is sure about one place in nine and right in 95.9% of those: [G1](HYPOTHESES.md#g1). On real losses it is sure about roughly 5–6% of the places, and there we can measure only agreement with editors |
 | 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open.** For 3D models from photos we recommend Marigold V2, the best of five networks by the signs on 45 new tablets; Depth Anything V2 Large also works, for drafts: [comparison](https://zifter.github.io/hepi/depth-networks.html) |
 | 5. Undeciphered scripts | Can the same methods help with proto-Elamite? | **Open.** First test done on artificially broken tablets. The write-up will come as a pull request |
 
@@ -95,7 +95,7 @@ Results of track 1, except where the row says otherwise.
 | --- | --- | --- |
 | Works | **Search with seven more groups of clues** puts a known partner in the first ten results for 46% of queries (160 of 347). Our earlier trained program does it for 34% (117 of 347). | [T7](HYPOTHESES.md#t7) |
 | Works | **An agent that reads the shortlist** puts the right piece first in 33 of 55 cases. A trained simple model does it in 16 of 55. | [T1](HYPOTHESES.md#t1) |
-| Works, track 3 | **Filling gaps from copies.** The program is sure about one gap in nine and right in 95.9% of those. In the other eight it should stay silent. | [G1](HYPOTHESES.md#g1) |
+| Works, track 3 | **Filling gaps from copies.** On hidden signs the program is sure about one place in nine and right in 95.9% of those. On real losses it is sure about roughly 5–6% of the places. Where the editor had named the sign nearest to the break without a question mark, its sure answer agreed with the editor in 97% of cases, and in 92% for a new word. This is agreement, not proof that the answer is right: the editor may have looked at the same copies. | [G1](HYPOTHESES.md#g1), [real losses](log/2026-12-27-four-cards-and-real-losses.md#real-losses) |
 | Works in part, track 2 | **Naming the text** of a small piece: 90% on literary pieces from CDLI. On eBL it is not proven. | [I1](HYPOTHESES.md#i1) |
 | Weak, of no practical use yet | **The size of a tablet and its find-spot.** At Uruk tablets of one lot are slightly more alike than others: 0.576, a coin toss is 0.5. The cause is not known, and the look is not enough to name the place. | [S7](HYPOTHESES.md#s7) |
 | Short of the target | **Handwriting on photos** separates joins from hard copies a little: 0.704, and we asked for 0.80. Good for one argument, not for a decision. | [H3](HYPOTHESES.md#h3), [K4](HYPOTHESES.md#k4) |

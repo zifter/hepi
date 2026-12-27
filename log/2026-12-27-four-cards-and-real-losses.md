@@ -1,12 +1,12 @@
-# R3 is not proven; C3, K3 and K6 say more exactly what they show
+# R3 is not proven; C3, K3 and K6 say more exactly what they show; how sure the program is on real losses
 
 - **Date:** 2026-12-27
 - **Who:** @zifter, with an AI agent
 - **Kind:** correction
-- **Track:** joins
-- **Result against comparison:** no number changed. R3 went from fails to not proven
+- **Track:** joins, restore
+- **Result against comparison:** no number changed. R3 went from fails to not proven. On real losses, sure answers agree with the editor in 97% of cases
 - **Verdict:** none
-- **Next step:** a larger test for R3; for C3, more joins photographed apart
+- **Next step:** a larger test for R3; for C3, more joins photographed apart; for real losses, places that a later join has filled
 
 This follows [the correction of H2, H5, R2 and T12](2026-12-26-four-verdicts-not-proven.md). The deciding numbers of all four cards were counted again from their saved tables with separate code and came out the same.
 
@@ -20,3 +20,15 @@ This follows [the correction of H2, H5, R2 and T12](2026-12-26-four-verdicts-not
 **The condition of R3 and the claim of C3 were changed after the results were known.** The condition for success of R3 is untouched and is not met.
 
 **Left as it is.** R4 and R5 keep the old condition for "fails"; with the new one their verdicts would be the same.
+
+## Real losses
+
+The README said that "one gap in nine is filled reliably". That number comes from [G1](../HYPOTHESES.md#g1), where we hid signs that survive. It says too much about real losses, so the README, the page of the track and the web page now give both.
+
+- On hidden signs the program is sure about one place in nine and right in 95.9% of those.
+- On real losses it is sure about roughly 5–6% of the places.
+- Where the editor had named the sign nearest to the break without a question mark, its sure answer agreed with the editor in 97% of cases, and in 92% for a new word.
+
+**This is agreement, not proof that the answer is right.** The editor may have looked at the same copies. An editor's restoration is still [no correct answer](../AGENTS.md#tracks), and nothing here changes the card or the verdict of G1.
+
+The code and the table of the two checks on real losses are not published yet, so these numbers cannot be recounted from here.
