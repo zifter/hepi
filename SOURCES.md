@@ -9,7 +9,7 @@ What the data is, who made it, what you may do with it, and how much you must do
 | Tier | Download | Needed for | Command |
 | --- | --- | --- | --- |
 | 1 **start** | 74 MB | all text work: T1 to T10, K1 to K3, most open questions | `fetch.py` |
-| 2 **text** | about 2.4 GB | more texts (G1, I1), Hittite tablets (T13, K6), and checking whether a pair is already known: P1, T11, T12 | `fetch.py text` |
+| 2 **text** | about 2.4 GB | more texts (G1, I1), Hittite tablets (T13, K6, T14), and checking whether a pair is already known: P1, T11, T12 | `fetch.py text` |
 | 3 **photos** | about 14 GB | reading signs from photos: R1 to R8 | `fetch.py photos` |
 | 4 **3d** | 0.04 to 35 GB per item, more than 340 GB in all | wedges, relief, breaks: H6, H7, C4, S2, S3 | `fetch.py 3d --only ...` or `--parts ...` |
 
@@ -36,7 +36,7 @@ Two later collections were used for R1, T5 to T12 and P2: the signs of 40,259 fr
 | `cdli` [catalogue and texts](https://github.com/cdli-gh/data), last update August 2022 | Cuneiform Digital Library Initiative | 242 MB | No licence file in the repository. The [CDLI terms](https://cdli.earth/terms-of-use) allow copying and reuse of texts "according to common and fair academic practice" and ask for a mention of CDLI. **They do not mention the catalogue.** From it we pass on only the numbers of joined pieces, the kind of link and the address of the record, in [known-joins/cdli/](known-joins/README.md), and name CDLI as the source. [S7](hypotheses/S7/README.md) reads sizes and field numbers from the catalogue; here we give only its results by place, without sizes, tablet numbers or names of places; the places can be worked out again from the catalogue and the code. Images: non-commercial only | sha256 from Git LFS |
 | `oracc` [project archives](https://oracc.museum.upenn.edu/) | the authors of each ORACC project | 1.8 GB, 144 projects | **Not verified page by page.** The default is reported to be CC BY-SA 3.0; single projects differ. Check the project you use. On 2026-12-25 some programs refused the certificate of the site | none given |
 | `cuneiml` [Zenodo 10806319](https://zenodo.org/records/10806319), v1.2 | D. Chen, A. Agarwal, T. Berg-Kirkpatrick, J. Myerston | 205 MB | CC BY 4.0 | md5 `fb11e8d06d9f03030f4b19def7621034` |
-| `tlhdig` *Thesaurus Linguarum Hethaeorum digitalis (TLHdig) Beta Version 0.4*, [Zenodo 24373727](https://zenodo.org/records/24373727), used in T13 and K6 | G. Müller, D. Prechel, E. Rieken, D. Schwemer | 79 MB | **The two sources disagree:** the record says CC BY 4.0, the website CC BY-SA 4.0. We follow the stricter one: credit the authors, same licence for derived data. The joins from the file headers are in [known-joins/tlhdig/](known-joins/README.md) under CC BY-SA 4.0 | md5 `a31a1ac9808ac77432466a910ed85969` |
+| `tlhdig` *Thesaurus Linguarum Hethaeorum digitalis (TLHdig) Beta Version 0.4*, [Zenodo 24373727](https://zenodo.org/records/24373727), used in T13, K6 and T14 | G. Müller, D. Prechel, E. Rieken, D. Schwemer | 79 MB | **The two sources disagree:** the record says CC BY 4.0, the website CC BY-SA 4.0. We follow the stricter one: credit the authors, same licence for derived data. The joins from the file headers are in [known-joins/tlhdig/](known-joins/README.md) under CC BY-SA 4.0 | md5 `a31a1ac9808ac77432466a910ed85969` |
 | `evacun` [Zenodo 17220688](https://zenodo.org/records/17220688), v0.1 | A. Anderson | 15 MB | CC0 | md5 per file, in the record |
 
 ## Tier 3: photos
@@ -115,7 +115,7 @@ Nothing here is copied into this repository. "Not published" means that the test
 | [Marigold V2](https://huggingface.co/huawei-bayerlab/marigold-v2-0), on top of [Qwen-Image-Edit-2509](https://huggingface.co/Qwen/Qwen-Image-Edit-2509) | I. Pavlovic and others; Qwen team | Apache-2.0, both | relief from a photo, our main network: [S6](hypotheses/S6/README.md), [depth_nets.py](src/depth_nets.py) |
 | [DA3MONO-LARGE](https://huggingface.co/depth-anything/DA3MONO-LARGE), Depth Anything 3 | Depth Anything team | Apache-2.0 | compared in [S6](hypotheses/S6/README.md) |
 | [moge-2-vitl-normal](https://huggingface.co/microsoft/moge-2-vitl-normal), MoGe-2 | R. Wang and others, Microsoft | **CC BY-NC-SA 4.0**, code MIT | compared in [S6](hypotheses/S6/README.md) |
-| Claude Opus, through [Claude Code](https://claude.com/claude-code) | Anthropic | terms of the service, no weights | reading the shortlist: [agent.py](src/agent.py), [stress.py](src/stress.py) |
+| Claude Opus, through [Claude Code](https://claude.com/claude-code) | Anthropic | terms of the service, no weights | reading the shortlist: [agent.py](src/agent.py), [stress.py](src/stress.py), [hit_judge.py](src/hit_judge.py) |
 | [cuneiform-stoicheia](https://huggingface.co/Ericu950/cuneiform-stoicheia), [code](https://github.com/ericu9500/cuneiform-stoicheia) | Ericu950 | **CC BY-NC-SA 4.0**, code MIT | restores signs. Studied, never run |
 | [hitit-cuneiform-ocr](https://huggingface.co/savastakan/hitit-cuneiform-ocr) | savastakan | Apache-2.0 | reads Hittite. Studied, never run |
 

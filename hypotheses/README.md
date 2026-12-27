@@ -10,7 +10,7 @@ One folder for each question. The card is the single source for the web page, fo
 | `<ID>/checks/<date>-<account>.json` | one file for each time somebody counted it again. Never edited, never deleted |
 | `<ID>/checks/<date>-<account>-added-<name>-<mode>.json` | one file for each count [with new material](#new-material) |
 
-The tables come from the eBL data and are published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The tables of T13 and K6 come from TLHdig (G. Müller, D. Prechel, E. Rieken, D. Schwemer) and are published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). So are the tables of S6 and S8, derived from HeiCuBeDa: Mara, Hubert, 2019, "HeiCuBeDa Hilprecht - Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection", [https://doi.org/10.11588/data/IE8CCN](https://doi.org/10.11588/data/IE8CCN), heiDATA, V2.
+The tables come from the eBL data and are published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The tables of T13, K6 and T14 come from TLHdig (G. Müller, D. Prechel, E. Rieken, D. Schwemer) and are published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). So are the tables of S6 and S8, derived from HeiCuBeDa: Mara, Hubert, 2019, "HeiCuBeDa Hilprecht - Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection", [https://doi.org/10.11588/data/IE8CCN](https://doi.org/10.11588/data/IE8CCN), heiDATA, V2.
 
 ## Check one
 
