@@ -6,9 +6,10 @@ Run the steps of T13 and K6 first, with JOINS_PARSER=old: python verify.py T13 -
   hit_judge.py rivals               the scores of the best variant of K6 for the same 50 candidates -> v8-<part>.json
   hit_judge.py trace                can a program that sees layout and size, but no signs, find the right piece? Must stay at or below 0.10
   hit_judge.py ask dev|test|memory|none     asks the model. COSTS TOKENS: 130, 184, 284 and 30 calls. Needs the `claude` command line tool
-Nothing is asked twice: every answer is a file in work/hittite/judge/raw/. Ask `test` only after hit_judge_table.py stage has said "go on"."""
+Nothing is asked twice: every answer is a file in work/hittite/judge/raw/. If a call fails, for example at a usage limit, nothing is saved for it and
+the queue stops; the same command goes on later. `test` is refused until hit_judge_table.py stage says "go on"."""
 
-import collections, hashlib, json, math, os, pickle, random, re, subprocess, sys, tempfile, time
+import collections, hashlib, json, math, os, pickle, random, re, subprocess, sys, tempfile, threading, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from hit_read import WORK
@@ -390,6 +391,11 @@ def judged(z, o):
 
 
 def ask(phase):
+    if phase == "test":
+        import hit_judge_table
+
+        if not hit_judge_table.stage():
+            sys.exit("the first stage says stop: the test part is not asked")
     RAW.mkdir(exist_ok=True)
     todo, T = [], {}
     for p in PARTS:
@@ -398,22 +404,32 @@ def ask(phase):
             todo += [z for z in d["items"] if z["phase"] == phase and not (RAW / f"{z['id']}.json").exists()]
             T |= d["text"]
     tool = subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip()
+    stop, failed = threading.Event(), []
 
     def one(z):
-        """A lost connection is no answer: it is tried again, three times at most, and then counts as wrong."""
+        """A failed call is no answer: it is tried three times at most, then nothing is saved and the queue stops. Only a refusal by the usage policy is an answer, a wrong one."""
         for _ in range(TRIES):
+            if stop.is_set():
+                return
             try:
                 o = call(prompt(z, T))
             except Exception as e:
                 o = dict(is_error=True, result=repr(e))
             if not o.get("is_error") or "Usage Policy" in str(o.get("result")):
                 break
+        else:
+            stop.set()
+            failed.append(str(o.get("result"))[-300:])
+            return
         got = dict(id=z["id"], arm=z["arm"], model=MODEL, effort=EFFORT, program=tool, prompt_sha=prompt_sha(), at=time.time(), **judged(z, o))
         write(got | dict(said=o.get("said"), tools=o.get("tools"), models=list(o.get("modelUsage") or {}), text=o.get("result")), RAW / f"{z['id']}.json")
 
     with ThreadPoolExecutor(JOBS) as ex:
         list(ex.map(one, todo))
-    print(phase, "asked", len(todo))
+    left = sum(not (RAW / f"{z['id']}.json").exists() for z in todo)
+    print(phase, "asked", len(todo) - left)
+    if failed:
+        sys.exit(f"stopped, {left} questions are left; run the same command again later. The last failure: {failed[-1]}")
 
 
 if __name__ == "__main__":

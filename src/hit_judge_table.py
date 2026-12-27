@@ -2,9 +2,10 @@
 
   hit_judge_table.py stage     after `ask dev`: may the test part be asked? Only if the judge beats K6 by more than 0.03 inside the lists, and mixed signs give fewer than 7 of 30
   hit_judge_table.py table     after all four rounds -> work/results/T14.csv, T14-mixed.csv, T14-none.csv, T14-confidence.csv, T14-compositions.csv
-The tables hold no numbers of pieces, no names of candidates and no reasons of the model."""
+The tables hold no numbers of tablets or pieces, no names of candidates and no reasons of the model. The rows stand in a random order that is not kept,
+so each run gives another order. Rows may still be linked to tablets, by the weights and the sizes of the compositions."""
 
-import csv, re, sys, unicodedata
+import csv, random, re, sys, unicodedata
 import numpy as np
 from hit_read import OUTER, WORK
 import hit_judge as J
@@ -95,10 +96,13 @@ def mixed():
 
 
 def stage():
+    """May the test part be asked?"""
     M, x = main_lists("dev").values(), mixed()
     j, v, t = (sum(z[n] in z[1]["answers"] for z in M) for n in (2, 3, 4))
     print(f"lists {len(M)}, right piece first: judge {j}, K6 {v}, T13 {t}; mixed signs {sum(x)} of {len(x)}")
-    print("go on" if (j - v) / len(M) > GATE + 1e-9 and sum(x) < LEAK else "stop")
+    ok = (j - v) / len(M) > GATE + 1e-9 and sum(x) < LEAK
+    print("go on" if ok else "stop")
+    return ok
 
 
 def save(name, head, rows):
@@ -136,9 +140,9 @@ def table():
             )
             if "bad" not in r:
                 sure.append((r["items"][0][1], hit[0]))
-    g = np.random.default_rng(1)
     for c in ("tablet", "composition"):
-        new = dict(zip(sorted({r[c] for r in rows}), g.permutation(len({r[c] for r in rows})) + 1))
+        names = sorted({r[c] for r in rows})
+        new = dict(zip(names, random.SystemRandom().sample(range(1, len(names) + 1), len(names))))  # no seed on purpose: with one, anybody could name the tablets
         for r in rows:
             r[c] = int(new[r[c]])
     rows.sort(key=lambda r: r["tablet"])

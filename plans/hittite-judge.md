@@ -36,14 +36,17 @@ The rule stood in private notes before the first answer, so nobody outside can c
 - **2026-12-27, after 6 of the first 130 answers.** The rule "only Claude Opus 5.6 may appear in the list of models" marked all six as bad. The other model in that list, Claude Haiku 5.5, had only made up a name for the session, in a separate request of Claude Code. The new rule: "another model" means a note of a replacement, or any message of the main answer from another model. The side request was then switched off. The six answers were read again from the saved text, not asked again. For them the model follows from the recorded use, not from a label on each message. Nobody had compared them with the right answers. Four calls that were cut off when the program stopped were asked again.
 - **2026-12-27, after the tuning part and before the held-out one.** Two side counts were added; they decide nothing. (a) Without tablets where the two halves of one line stand apart on the two pieces: the verifier had found that such lines had not all been removed, although the task says so. The task was not changed. (b) Without lists whose reason names a work, a king or an edition.
 - **After the result.** The count without rightly named CTH numbers and the worst case. They are marked as such wherever they are quoted.
+- **2026-12-28, after the review.** The rule and the numbers stay. The rows of `data.csv` and `compositions.csv` were numbered anew in a random order that is not kept: the first order came from a published seed, and with it anybody could name the tablets. That first version stays in the history of the pull request. No tablet numbers; rows may be linked to tablets. The ends of the intervals were counted in the first order; resampling in the new one moves them by up to 0.007. The program that asks the model now stops at a failed call instead of saving it as wrong, and does not ask the held-out part before the first stage says "go on". No model was asked again.
 
 ## Reviewers
 
-All three roles must have seen the published form before this is merged. That has not happened yet.
+Three reviewers read the published form on 2026-12-28, after the result: fit after changes. They have not yet read the changed form, so the card has no checksums. That must happen before this is merged.
 
-- **Critic,** 2026-12-27, before the first call, on the private plan and code: first "go after changes", then "go". Asked for the two stages, the milder limit for mixed signs, intervals by composition and one rule for bad answers. Also judged the change after 6 answers, without looking at who was right.
-- **Code reviewer:** none apart from the critic, who read the private code too. The published code is an English rewrite. Run on the private working files, it gives the same texts, lists, order of candidates and scores of K6, and the same counts.
-- **Verifier,** 2026-12-27, after each of the two stages, with their own code from the saved answers: the same counts, a gain over K6 of 0.143 [0.104; 0.183] and over T13 of 0.193 [0.153; 0.234]. The same verdict.
+- **Critic of the plan,** 2026-12-27, before the first call, on the private plan and code: first "go after changes", then "go". Asked for the two stages, the milder limit for mixed signs, intervals by composition and one rule for bad answers. Also judged the change after 6 answers, without looking at who was right.
+- **Critic of the published form,** 2026-12-28, another session: the limits belong at the top, the use in a real search is not shown, the failed first layout control belongs on the page.
+- **Code reviewer,** 2026-12-28. Before the first call nobody but the critic of the plan had read the private code. The code reviewer found that a failed call was saved as a wrong answer, a wrong count of merged texts, an incomplete list of code and no word on how far a build from open data differs. The published code is an English rewrite. Run on the private working files, it gives the same texts, lists, order of candidates and scores of K6, and the same counts.
+- **Verifier of the private result,** 2026-12-27, after each of the two stages, with their own code from the saved answers: the same counts, a gain over K6 of 0.143 [0.104; 0.183] and over T13 of 0.193 [0.153; 0.234]. The same verdict. Their objections: some lines that run over a break were left, names in the reasons may be memory, the question about memory does not cover the candidates, little is left of the gain over K6 if every doubtful win is a tie, and nothing is shown for lists without the right piece.
+- **Verifier of the published form,** 2026-12-28, another session, own code: all numbers agree. Found the same wrong count of merged texts, and that the rows could be turned back into tablets.
 
 ## Result
 
@@ -54,11 +57,11 @@ All three roles must have seen the published form before this is merged. That ha
 - **How it wins:** the verifier read 25 of the 55 held-out wins over K6, drawn at random. In 12 the model had rightly seen where the piece belongs in the text, checked against the edition. 5 rested on rare names and words, 3 on common formulas, 4 were weak guesses with a stated chance below 0.2, and 1 had a wrong reason.
 - **Verdict: holds,** for lists in which the right piece is known to be.
 - **Weak points:** [T14](../hypotheses/T14/README.md).
-- **To repeat:** `python verify.py T14` recounts the table. The lists come from `python src/hit_judge.py`, after the steps of T13 and K6. They will not be quite the same as ours: our search had also learned from joins that we cannot pass on, and 15 more pieces were kept out for another test. Asking the model costs 628 calls, and it never gives exactly the same answers.
+- **To repeat:** `python verify.py T14` recounts the table. The lists come from `python src/hit_judge.py`, after the steps of T13 and K6. They will not be the same as ours: our search had also learned from joins that we cannot pass on, and 15 more pieces were kept out for another test. We built them once from open data. The layout control had 287 lists there instead of 292 and gave 0.080 [0.049; 0.111] instead of 0.086 [0.055; 0.120]. The same query was drawn in 26 of the 100 tuning lists and in 92 of the 184 held-out ones, because one query more or less with the right piece among its 50 can shift every later random draw. Where the query is the same, half of the lists share 46 or more of the 50 candidates. The numbers of the model and of K6 were not counted on that build. Asking the model costs 628 calls, and it never gives exactly the same answers.
 
 ## What would settle more
 
-1. Several hundred lists without the right piece: only they can tell how far a stated chance can be trusted in a real search.
+1. The 30 lists without the right piece are too few to say how far a stated chance can be trusted in a real search.
 2. Pieces edited apart, whose join was published after the model had been trained. That tests memory and the trace of the edition at once.
 
 ## Sources used

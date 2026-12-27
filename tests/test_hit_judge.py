@@ -8,7 +8,7 @@ CARD = SRC.parent / "hypotheses/T14/card.json"
 
 # In a process of its own: importing hit_read.py moves the work folder of the whole program.
 CHECK = r'''
-import json, sys
+import json, sys, types
 import hit_judge as J, hit_judge_table as T
 
 out = {"prompt": J.prompt_sha()}
@@ -38,6 +38,42 @@ out["cut"] = [
     T.cut_line([line([k], "{€%d} Vs. %d′" % (k, n)) for k, n in ((1, 5), (2, 1), (1, 6), (2, 2))], 1, 2),
     T.cut_line([line([1, 2], "{€1+2} 7′/5′"), line([1], "{€1} 8′"), line([2], "{€2} 6′")], 1, 2),
 ]
+
+# asking, with a stand-in for the model
+J.OUT.mkdir(parents=True)
+item = lambda i, phase, arm: dict(id=i, phase=phase, arm=arm, q="p0", order=["p1", "p2", "p3"], seed="s" if arm == "mix" else None)
+J.write(dict(items=[item(f"m{k}", "dev", "main") for k in range(4)] + [item("x0", "dev", "mix")], text=texts), J.OUT / "items-dev.json")
+J.write(dict(items=[item("t0", "test", "main")], text=texts), J.OUT / "items-test.json")
+key = dict(q="p0", answers=["p2"], b=["p1", "p2", "p3"])
+J.write({f"m{k}": key | {"tablet": f"T{k}"} for k in range(4)} | {"x0": key | {"tablet": "T0"}}, J.OUT / "key-dev.json")
+rank = lambda *b: J.write({"p0": dict(zip(("p1", "p2", "p3"), b))}, J.OUT / "v8-dev.json")
+rank(0, 1, 0)  # K6 is right too: no gain
+J.subprocess = types.SimpleNamespace(run=lambda *a, **k: types.SimpleNamespace(stdout="0"))
+calls = []
+
+
+def run(phase, reply):
+    """(stopped with a message?, number of calls, saved answers)"""
+    calls.clear()
+    J.call = lambda p: calls.append(p) or dict(reply)
+    try:
+        J.ask(phase)
+        end = False
+    except SystemExit as e:
+        end = str(e)
+    return end, len(calls), {p.stem: J.read(p).get("bad") for p in J.RAW.glob("*.json")} if J.RAW.is_dir() else {}
+
+
+out["limit"] = run("dev", dict(is_error=True, result="session limit"))
+out["early"] = run("test", good)
+out["refused"] = run("dev", dict(is_error=True, result="against our Usage Policy"))
+for p in J.RAW.glob("*.json"):
+    p.unlink()
+out["again"] = run("dev", good)
+out["stop"] = run("test", good)
+rank(1, 0, 0)
+J.write({f"m{k}": key | {"tablet": f"T{k}"} for k in range(4)} | {"x0": key | {"tablet": "T0", "answers": ["p3"]}}, J.OUT / "key-dev.json")
+out["go"] = run("test", good)
 print(json.dumps(out))
 '''
 
@@ -49,7 +85,7 @@ class Judge(unittest.TestCase):
             r = subprocess.run([sys.executable, "-c", CHECK], cwd=SRC, env=os.environ | {"JOINS_WORK": d, "JOINS_DATA": d, "PYTHONPATH": str(SRC), "PYTHONUTF8": "1"}, capture_output=True, text=True)
         if r.returncode:
             raise AssertionError(r.stderr)
-        cls.o = json.loads(r.stdout)
+        cls.o = json.loads(r.stdout.splitlines()[-1])
 
     def test_the_task_is_the_one_that_was_asked(self):
         for m in json.loads(CARD.read_text(encoding="utf8"))["made_with"]["llm"]:
@@ -69,6 +105,21 @@ class Judge(unittest.TestCase):
     def test_answers(self):
         self.assertEqual(self.o["parsed"], [["p2", 0.6], ["p1", 0.2]])  # a candidate counts once, an unknown one not at all
         self.assertEqual(self.o["bad"], ["another model"] * 3 + ["tools within reach"] + ["refusal or unreadable"] * 2)
+
+    def test_a_failed_call_is_not_saved_and_stops_the_queue(self):
+        end, calls, saved = self.o["limit"]
+        self.assertIn("session limit", end)
+        self.assertEqual(saved, {})
+        self.assertLess(calls, 5 * 3)
+        end, calls, saved = self.o["refused"]  # a refusal is an answer, asked once
+        self.assertEqual((end, calls, set(saved.values()), len(saved)), (False, 5, {"refusal or unreadable"}, 5))
+        self.assertEqual(self.o["again"][:2], [False, 5])
+
+    def test_the_test_part_waits_for_the_first_stage(self):
+        self.assertIn("not asked yet", self.o["early"][0])
+        self.assertIn("says stop", self.o["stop"][0])
+        self.assertEqual([self.o[k][1] for k in ("early", "stop", "go")], [0, 0, 1])
+        self.assertIn("t0", self.o["go"][2])
 
     def test_memory_names_and_cut_lines(self):
         self.assertEqual(self.o["remembered"], [True, True, True, True, False, False])
