@@ -105,7 +105,7 @@ Results of track 1, except where the row says otherwise.
 | Not shown | **Matching broken edges on photos.** We saw no signal, but the test was too small to rule one out. | [S1](hypotheses/S1/README.md) |
 | Not shown | **A network trained to know the scribe**, and the material of the break. Neither helped, but the copies they were tested on had not been checked by eye. | [H4](hypotheses/H4/README.md), [C2](hypotheses/C2/README.md) |
 
-All tests and their verdicts are in [the summary](hypotheses/SUMMARY.md); `python tools/cards.py` counts them. With intervals, controls and weak points: [HYPOTHESES.md](HYPOTHESES.md), or with [a page and drawings for each](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
+All tests and their verdicts are in [the summary](hypotheses/SUMMARY.md); `python tools/cards.py` counts them. With intervals, controls and weak points: [hypotheses/](hypotheses), or with [a page and drawings for each](https://zifter.github.io/hepi/#hypotheses). How we reason, and which steps a script checks: [METHOD.md](METHOD.md). Start with [the traps we fell into](HYPOTHESES.md#traps-we-fell-into).
 
 ## Check any of them yourself
 
