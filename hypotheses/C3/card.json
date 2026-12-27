@@ -11,8 +11,8 @@
   "ru": "Отложенные данные"
  },
  "result": {
-  "en": "0.629, noise and sharpness alone 0.722",
-  "ru": "0.629, одни шум и резкость 0.722"
+  "en": "on one photo 0.629, noise and sharpness alone 0.722",
+  "ru": "на одном снимке 0.629, одни шум и резкость 0.722"
  },
  "observation": {
   "en": "Each clay has its own fine grain.",
@@ -23,8 +23,8 @@
   "ru": "Помогает ли серая текстура глины на фото?"
  },
  "hypothesis": {
-  "en": "Grey texture on photos recognises the tablet.",
-  "ru": "Серая фактура на фото узнаёт табличку."
+  "en": "On one and the same photo, grey clay texture recognises another side of a piece better than the noise and sharpness of the photo do.",
+  "ru": "На одном и том же снимке серая фактура глины узнаёт другую сторону куска лучше, чем шум и резкость снимка."
  },
  "if_true": {
   "en": "Texture does better than noise and sharpness of the photo.",
@@ -183,12 +183,12 @@
   }
  },
  "rule_note": {
-  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked. Our notes asked for the texture to beat the control.",
-  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. В наших записях требовалось, чтобы фактура превзошла контроль."
+  "en": "The rule was written before counting, but in private notes: from outside this cannot be checked. Our notes asked for the texture to beat the control. On 2026-12-27 the hypothesis was narrowed to one photo, with the result known: before, it said that texture recognises the tablet, but the deciding number compares two sides of a piece on one photo. The rule, the numbers and the verdict are unchanged.",
+  "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить. В наших записях требовалось, чтобы фактура превзошла контроль. 2026-12-27 гипотеза сужена до одного снимка, когда результат уже был известен: раньше в ней говорилось, что фактура узнаёт табличку, но главное число сравнивает две стороны куска на одном снимке. Правило, числа и вывод прежние."
  },
  "conclusion": {
-  "en": "Photo conditions explain more than clay does.",
-  "ru": "Условия съёмки объясняют больше, чем глина."
+  "en": "On one photo, the photo conditions explain more than clay does. For pieces photographed apart there are only 33 pairs, too few for an answer.",
+  "ru": "На одном снимке условия съёмки объясняют больше, чем глина. Для кусков, снятых порознь, есть только 33 пары, для ответа этого мало."
  },
  "weak": {
   "en": "One agent marked the glued pieces by hand.",
@@ -278,20 +278,20 @@
  },
  "page": {
   "title": {
-   "en": "Does clay grain on a photo recognise another side of the same piece?",
-   "ru": "Узнаёт ли зерно глины на фото другую сторону того же куска?"
+   "en": "Does clay grain recognise another side of a piece on the same photo?",
+   "ru": "Узнаёт ли зерно глины другую сторону куска на том же фото?"
   },
   "answer": {
-   "en": "Noise and sharpness of the photo recognise another side of a piece better than the grain of the clay: on 47 pieces of 70 against 23. For joins (pieces of one tablet) photographed apart there are only 33 pairs, too few for an answer.",
-   "ru": "Шум и резкость снимка узнают другую сторону куска лучше, чем зерно глины: у 47 кусков из 70 против 23. Для стыков (кусков одной таблички), снятых порознь, есть только 33 пары, для ответа этого мало."
+   "en": "On one photo, its noise and sharpness recognise another side of a piece better than the grain of the clay: on 47 pieces of 70 against 23. For joins (pieces of one tablet) photographed apart there are only 33 pairs, too few for an answer.",
+   "ru": "На одном снимке его шум и резкость узнают другую сторону куска лучше, чем зерно глины: у 47 кусков из 70 против 23. Для стыков (кусков одной таблички), снятых порознь, есть только 33 пары, для ответа этого мало."
   },
   "why": {
    "en": "To find a join without reading the text, we need a sign in the clay itself. The clay of each tablet may have its own fine grain, and grain can be seen even on a grey photo.",
    "ru": "Чтобы найти стык без чтения текста, нужна примета самой глины. У глины каждой таблички может быть своё мелкое зерно, а зерно видно даже на сером фото."
   },
   "claim": {
-   "en": "On a grey photo the grain of the clay recognises another side of the same piece, among pieces of other tablets, better than the noise and sharpness of the photo do.",
-   "ru": "На сером фото зерно глины узнаёт другую сторону того же куска среди кусков других табличек лучше, чем шум и резкость снимка."
+   "en": "On a grey photo the grain of the clay recognises another side of the same piece on the same photo, among pieces of other tablets, better than the noise and sharpness of the photo do.",
+   "ru": "На сером фото зерно глины узнаёт другую сторону того же куска на том же снимке среди кусков других табличек лучше, чем шум и резкость снимка."
   },
   "goal": {
    "kind": "own_vs_other",
@@ -491,8 +491,8 @@
    "ru": "Верхний край интервала разницы ниже 5 из 100."
   },
   "rule_timing": {
-   "en": "The condition for “yes” was written before counting, but in private notes: an outsider cannot check that. The condition for “no” was added later; the notes had another one, fewer than 60 of 100, and it was not met.",
-   "ru": "Условие «да» записано до счёта, но в личных заметках: со стороны это не проверить. Условие «нет» добавили позже; в заметках стояло другое, меньше 60 из 100, и оно не сработало."
+   "en": "The condition for “yes” was written before counting, but in private notes: an outsider cannot check that. The condition for “no” was added later; the notes had another one, fewer than 60 of 100, and it was not met. The claim was narrowed to one photo after the count.",
+   "ru": "Условие «да» записано до счёта, но в личных заметках: со стороны это не проверить. Условие «нет» добавили позже; в заметках стояло другое, меньше 60 из 100, и оно не сработало. Утверждение сузили до одного снимка после счёта."
   },
   "result": {
    "en": "By grain, 63 other pieces of 100 were further away than the own side; by noise and sharpness, 72 (50 is guessing; 70 pieces). Grain is behind by 9.4, interval from 4.3 to 14.8. Neighbours on 39 glued photos: 65 against 86. Joins photographed apart, 33 pairs: 59 against 53. There grain is not behind, but its interval runs from 47 to 71, so guessing is not excluded.",

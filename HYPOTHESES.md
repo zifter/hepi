@@ -4,7 +4,7 @@ A catalogue of every question this project has tested, including the ones that f
 
 A cuneiform tablet often survives as several pieces with different museum numbers. We look for pieces of **the same tablet** (a *join*) among tens of thousands of fragments. **We have not proven a single new join.** Pairs our search found that turned out to be real were already known to scholars.
 
-**Counts:** 52 entries: 14 holds, 12 fails, 20 not proven, 6 closed.
+**Counts:** 52 entries: 14 holds, 11 fails, 21 not proven, 6 closed.
 
 ## What works best
 
@@ -30,7 +30,7 @@ A cuneiform tablet often survives as several pieces with different museum number
 
 ## Check an entry
 
-Each entry has [a card](hypotheses/README.md) with its rule and, where possible, an anonymous table. `python verify.py <ID>` recounts the numbers and applies the rule. On 2026-12-25 we compared every verdict with its rule and changed five: T6, S1, S4 and K4 to *not proven*, H3 to *fails*; the entries say why. T3 changed to *holds* the same day, when its missing control was counted. After [an error in reading the text](#trap-bar) was corrected, the entries that run from the open data were counted again: T6 went back to *fails*, K1 from *fails* to *not proven*. On 2026-12-26 an audit found four more tests that were too small to say *fails*, or whose rule answered another question: H2, H5, R2 and T12 are now *not proven*. Their conditions for *fails* were corrected after the results were known; no number changed. In H3 one side number comes out slightly different. "Closed" is a decision to stop, not an outcome of a rule.
+Each entry has [a card](hypotheses/README.md) with its rule and, where possible, an anonymous table. `python verify.py <ID>` recounts the numbers and applies the rule. On 2026-12-25 we compared every verdict with its rule and changed five: T6, S1, S4 and K4 to *not proven*, H3 to *fails*; the entries say why. T3 changed to *holds* the same day, when its missing control was counted. After [an error in reading the text](#trap-bar) was corrected, the entries that run from the open data were counted again: T6 went back to *fails*, K1 from *fails* to *not proven*. On 2026-12-26 an audit found four more tests that were too small to say *fails*, or whose rule answered another question: H2, H5, R2 and T12 are now *not proven*. Their conditions for *fails* were corrected after the results were known; no number changed. On 2026-12-27 R3 followed for the same reason and in the same way, the claim of C3 was narrowed to one photo, and K3 and K6 now say that their condition for *fails* came after the count. In H3 one side number comes out slightly different. "Closed" is a decision to stop, not an outcome of a rule.
 
 ## Summary
 
@@ -51,7 +51,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [T13](#t13) | Does a search trained on Babylonian joins find joins in another language? | Held-out | top-10 0.374 against 0.303; a control fails by the first rule | not proven |
 | [R1](#r1) | Can we search with automatic sign readings from photos? | Tuning | top-10 0.146, wrong reading 0.009 | holds |
 | [R2](#r2) | Does training on automatic readings help? | Tuning | +0.021 [−0.011; 0.054] | not proven |
-| [R3](#r3) | Does a more accurate reading improve search? | Fresh check | +0.005 [−0.052; 0.064] | fails |
+| [R3](#r3) | Does a more accurate reading improve search? | Fresh check | +0.005 [−0.052; 0.064] | not proven |
 | [R4](#r4) | Can a language model repair readings without the photo? | Fresh check | +0.011 [−0.019; 0.040] | fails |
 | [R5](#r5) | Are two readings better than one? | Fresh check | +0.062 exploratory, then +0.004 | fails |
 | [R6](#r6) | Does a rare-sign classifier help find copies? | Tuning | top-10 0.553 → 0.641 | holds |
@@ -66,7 +66,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 | [H7](#h7) | Do wedge shapes identify an ancient tablet? | Tuning | 0.820, rejected marks 0.717 | not proven |
 | [C1](#c1) | Does clay colour help? | Tuning | nothing added; joins can differ in colour | fails |
 | [C2](#c2) | Does the material of the break help? | Tuning | +0.016 [−0.009; 0.041] | not proven |
-| [C3](#c3) | Does grey clay texture on photos help? | Held-out | 0.629, noise and sharpness alone 0.722 | closed |
+| [C3](#c3) | Does grey clay texture on photos help? | Held-out | on one photo 0.629, noise and sharpness alone 0.722 | closed |
 | [C4](#c4) | Does 3D surface relief identify a tablet? | Held-out | 0.715, scanner noise 0.523 | holds |
 | [S1](#s1) | Can broken edges be matched on photos? | Tuning | 0.483 [0.33; 0.63] | not proven |
 | [S2](#s2) | Do six photo views give enough 3D shape? | Tuning | error 0.66–0.73 mm on broken edges, 0.2–0.3 needed | fails |
@@ -273,7 +273,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Compared:** the site's reading against an [open detector](LITERATURE.md#che2026automated) plus a [language model](LITERATURE.md#witten1991zero); 193 queries, 95 tablets.
 - **Result (fresh check):** correct triples rose from 0.218 to 0.443, but top-10 went from 0.254 to 0.259, +0.005 [−0.052; 0.064].
 - **Control:** without any visible target (115 queries): −0.009 [−0.070; 0.062].
-- **Verdict: fails.**
+- **Verdict: not proven.** **Verdict changed on 2026-12-27**, was "fails": the condition for success was missed, but the upper end, 0.064, still allows a gain of 0.05, the smallest that matters. The condition for "fails" was corrected after the result was known; no number changed.
 - **Weak point:** many queries came from tablets used before. Likely cause: the new reading finds fewer rare signs, and search depends on them.
 - **Not recounted:** counted before [an error in reading the text](#trap-bar) was corrected.
 - **Code:** not published.
@@ -439,7 +439,7 @@ Each entry has [a card](hypotheses/README.md) with its rule and, where possible,
 - **Compared:** the same tablet on another view (70 pieces); neighbours on glued photos (39); joins photographed separately (33 pairs, 27 tablets).
 - **Result (held-out part):** 0.629 [0.59; 0.67], 0.645 [0.58; 0.71] and 0.586 [0.47; 0.71].
 - **Control:** image noise and sharpness alone: 0.722 and 0.857 on the first two.
-- **Verdict: closed.** Photo conditions explain more than clay does.
+- **Verdict: closed.** On one photo, the photo conditions explain more than clay does. For joins photographed apart 33 pairs are too few for an answer. **Claim narrowed on 2026-12-27**, after the result was known; it used to say that texture recognises the tablet.
 - **Weak point:** one agent marked the glued pieces by hand.
 - **Code:** not published.
 
@@ -608,7 +608,7 @@ The full question: from one piece, can the size of the whole tablet and the plac
 - **Control:** known copies.
 - **First count:** 61% of touching joins, 57% with a gap and 11% of copies for the soft rule, 12.5% and 1.5% for the strict one. It took *touching* and *gap* from the eBL website, which we cannot pass on. The program is the same, the joins are not: among the first pairs, the 47 that the notes call touching also passed less often, 40%.
 - **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). The same pairs of the first kind pass; the strict rule now lets through 2.4% of the copies, was 2.0%.
-- **Verdict: fails** as an automatic filter. Either way most real joins, or a large part of them, are lost.
+- **Verdict: fails** as an automatic filter. Either way most real joins, or a large part of them, are lost. The limit of 90% behind this verdict was set after the count. The plan before the first count asked for at least half of the touching joins; by that aim the answer would be *not proven*.
 - **Weak point:** the answer depends on where the known joins come from. The soft rule breaks on archival documents, where stock phrases look like copies, and no known archival joins were available to measure it.
 - **Code:** [continues.py](src/continues.py).
 
@@ -642,7 +642,7 @@ The full question: from one piece, can the size of the whole tablet and the plac
 - **Where it fails:** rivals that repeat the text 0.411 [0.370; 0.449], rivals without shared text 0.728 [0.706; 0.751]. Only about 5% of the rivals repeat the text. A rule that simply punishes shared text gets 0.472 [0.449; 0.498] over all.
 - **Controls:** size of the piece alone 0.520 [0.499; 0.541]; trained on shuffled answers 0.511 [0.488; 0.533]; the gain among rivals of the same size +0.049 [0.030; 0.068], among pieces of glued tablets +0.039 [0.021; 0.058].
 - **Recounted on 2026-12-25** after [an error in reading the text](#trap-bar). Was: 0.717 [0.694; 0.739] against 0.662. The search it starts from was trained again on the corrected text.
-- **Verdict: fails.** The test part was not used: 0.80 is too far away.
+- **Verdict: fails** to reach 0.80. Training does help, +0.057 [0.041; 0.074], but not enough. The target was written before the count, the condition for "fails" was added after it. The test part was not used: 0.80 is too far away.
 - **Weak point:** the variant was chosen on these same tablets; three more were trained only to see which signal helps. The data hold no handwriting and no find-spots.
 - **Code:** `python verify.py K6 --full`, from two open files. The first count gave 0.717 [0.695; 0.738] against 0.663.
 
@@ -757,7 +757,7 @@ If you test something here, check these first.
 12. **Exploratory gains that vanish.** +0.062 became +0.004 on new queries ([R5](#r5)). A ban that lost 0 of 22 joins lost 9 of 117 on more data ([H2](#h2)).
 13. **Incomplete labels.** In 186 site answers, 59 pairs belonged to one tablet, and 38 of them were missing from our labels. Seven of our "copies" are joined on the site.
 14. **The same tablets in both halves.** 628 pieces fell into both the tuning and the held-out half, almost all through copies. We excluded the overlap before the final test.
-15. **More correct signs is not better search.** Correct triples doubled in [R3](#r3), but search did not improve, probably because rare signs matter most.
+15. **More correct signs need not mean better search.** Correct triples doubled in [R3](#r3), but no better search was shown, perhaps because rare signs matter most. The test was too small to rule out a useful gain.
 
 <a id="trap-bar"></a>
 16. **A bar read as part of a sign.** In lines with two languages the editors put a lone bar ` | ` between them. Our parser took it for the start of a compound sign such as `|KA×GAR|`, glued the word after it together, and let restored signs in it pass as surviving. It changed the text of 736 of 23,288 pieces. We found it on 2026-12-25 and counted T3 to T7, T13, K1, K2, K3, K6, I1 and G1 again; each says what it was before. The largest shift was in K1, five points. Entries that we cannot run in full are marked "not recounted". *Rule:* after a change in reading the text, everything that stands on it is counted again.
