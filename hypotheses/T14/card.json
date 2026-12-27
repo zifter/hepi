@@ -157,8 +157,8 @@
  },
  "rule_written": "private",
  "rule_note": {
-  "en": "The rule was written before the first answer, but in private notes: from outside this cannot be checked. The first control is the gate between the two stages: without it the held-out part would not have been asked, and the rule calls that a stop. The rule also wanted at least 90% of the answers; all came. After 6 answers, before any was compared with the right one, the words about another model were made clearer: a side request that only names the session is no answer.",
-  "ru": "Правило записано до первого ответа, но в личных заметках: снаружи это не проверить. Первый контроль — порог между ступенями: без него проверочную часть не стали бы спрашивать, в правиле это стоп. Ещё правило требовало не меньше 90% ответов; пришли все. После 6 ответов, до сверки хотя бы одного с верным, уточнены слова о другой модели: служебный запрос, который лишь придумывает название сессии, ответом не считается."
+  "en": "The rule was written before the first answer, but in private notes: from outside this cannot be checked. The first control is the gate between the two stages: without it the held-out part would not have been asked, and the rule calls that a stop. The rule also wanted at least 90% of the main answers of the held-out part and at least 90% of the answers about memory; all came. After 6 answers, before any was compared with the right one, the words about another model were made clearer: a side request that only names the session is no answer. At the same moment any failed call became a lost connection, not only an \"API Error\"; a refusal by the usage policy stayed a refusal.",
+  "ru": "Правило записано до первого ответа, но в личных заметках: снаружи это не проверить. Первый контроль — порог между ступенями: без него проверочную часть не стали бы спрашивать, в правиле это стоп. Ещё правило требовало не меньше 90% главных ответов проверочной части и не меньше 90% ответов о памяти; пришли все. После 6 ответов, до сверки хотя бы одного с верным, уточнены слова о другой модели: служебный запрос, который лишь придумывает название сессии, ответом не считается. Тогда же обрывом связи стал считаться любой сбой вызова, не только «API Error»; отказ по правилам использования остался отказом."
  },
  "prereg": null,
  "metrics": {
@@ -694,7 +694,7 @@
    "date": "2026-12-27",
    "decision": "go",
    "by": "zifter, critic session",
-   "note": "This block is the critic of the plan, who read the private plan and code before the first answer: go after changes, then go. The published form was read by another critic on 2026-12-28: fit after changes. The findings of that second reading are marked. No checksum yet.",
+   "note": "The date is that of the review of the plan: private plan and code, before the first answer, go after changes, then go. On 2026-12-28, with the result known, the same critic compared the published form with that plan and said go after small corrections of the text; the checksum is of the rule in the card as read that day. Another critic session read the published form on 2026-12-28 as well: fit after changes, its findings are marked.",
    "findings": [
     {
      "what": "One large run would most likely end as not proven.",
@@ -714,7 +714,7 @@
     },
     {
      "what": "After 6 answers: the rule about another model marked all of them as bad because of a side request that names the session.",
-     "answer": "The rule was made clearer and the six were read again, not asked again, before any was compared with the right answer."
+     "answer": "The critic proposed the new wording. The six were read again, not asked again, before any was compared with the right answer. Any failed call became a lost connection at the same moment."
     },
     {
      "what": "Published form, 2026-12-28: the limits came too late in the entry, and the word exploratory was missing there and on the page.",
@@ -743,8 +743,13 @@
     {
      "what": "Published form, 2026-12-28: the general licence of the tables covered T14 by mistake.",
      "answer": "T14 is named with T13 and K6 under CC BY-SA 4.0."
+    },
+    {
+     "what": "Published form, 2026-12-28, critic of the plan: a second change after the 6 answers, the exact 90% conditions, the count of bad answers in the controls and the limit on the cost were not told.",
+     "answer": "They are in the plan now; the first two also in the card."
     }
-   ]
+   ],
+   "saw": "5fd57fc0622bd3b0e6dbef2bd8f050649c5758d90bf0aca6d440fb68853de183"
   },
   "code": {
    "kind": "model",
@@ -752,10 +757,10 @@
    "effort": "medium",
    "program_version": "2.1.355",
    "date": "2026-12-28",
-   "decision": "stop",
+   "decision": "go",
    "by": "zifter, code session",
-   "note": "Read the published code after the result was known: stop until the changes are made. The changed code has not been read yet, so there is no checksum.",
-   "ran": "On the private working files: hit_judge.py texts, lists, rivals, trace and hit_judge_table.py stage, table: the same texts, lists and scores, all five tables byte for byte. On a build from open data: lists and trace. An own count of the tables; verify.py T14 and --all; the tests; ask only with a stand-in for the model. Not run: the steps of T13 and K6 from the start, and the shuffled right answers that REVIEWERS.md asks for.",
+   "note": "Read the published code after the result was known: first stop, then go on the changed code.",
+   "ran": "On the private working files: hit_judge.py texts, lists, rivals, trace and hit_judge_table.py stage, table: the same texts, lists and scores, all five tables byte for byte. On a build from open data: lists and trace. An own count of the tables; verify.py T14 and --all; the tests; ask only with a stand-in for the model. On the changed code: ask with a stand-in that reports a usage limit, 40 questions, 6 calls, nothing saved, all 40 asked afterwards; stage and table on the private files; right answers shuffled 500 times, first place 0.027 for the model, 0.026 for K6, 0.026 for T13, chance 0.026; verify.py T14. Not run: the steps of T13 and K6 from the start.",
    "findings": [
     {
      "what": "A usage limit or any failed call was saved as a wrong answer after three tries, and the queue went on.",
@@ -785,7 +790,8 @@
      "what": "The order of the rows could be worked out from a published seed.",
      "answer": "New random order that is not kept; the word anonymous is gone."
     }
-   ]
+   ],
+   "saw": "393e93f7684bd3f8"
   },
   "verifier": {
    "kind": "model",
@@ -793,9 +799,9 @@
    "effort": "medium",
    "program_version": "2.1.355",
    "date": "2026-12-28",
-   "decision": null,
+   "decision": "go",
    "by": "zifter, verifier session",
-   "note": "Own code, from the published tables and the saved answers: all numbers agree, the verdict follows from the rule, the text needed changes. The changed form has not been read yet, so there is neither a \"go\" nor a checksum. Another verifier had counted the private result after each stage on 2026-12-27, see the plan.",
+   "note": "Own code, from the published tables and the saved answers: all numbers agree, the verdict follows from the rule. First fit after changes, then go on the changed form. Read 20 held-out lists, 10 right and 10 wrong. Another verifier had counted the private result after each stage on 2026-12-27, see the plan.",
    "numbers": {
     "gain_t13": 0.193,
     "gain_k6": 0.143
@@ -813,8 +819,17 @@
     {
      "what": "Some numbers cannot be recounted from the tables.",
      "answer": "Named in the entry."
+    },
+    {
+     "what": "In the 20 lists read, a convincing reason also comes with a wrong choice.",
+     "answer": "The entry says that a high stated chance is no proof."
+    },
+    {
+     "what": "\"Open since 2023\" for TLHdig had no source.",
+     "answer": "Replaced by the version on Zenodo of March 2025, with a link."
     }
-   ]
+   ],
+   "saw": "163364a35c04a527"
   }
  },
  "picture": {
@@ -1022,8 +1037,8 @@
    "ru": "По всем табличкам модель даёт хотя бы на 5 первых мест из 100 больше поиска, прирост к обеим программам выше нуля даже по нижней границе и остаётся без узнанных табличек, а перемешанные знаки дают не больше 6 верных из 30."
   },
   "no_if": {
-   "en": "Even the high end of the gain over the search is below 5 in 100.",
-   "ru": "Даже верхняя граница прироста к поиску ниже 5 из 100."
+   "en": "The test stops after the tuning lists: the model beats K6 there by no more than 3 lists in 100, or mixed signs give 7 or more right of 30. Or, after both parts, even the high end of the gain over the search is below 5 in 100.",
+   "ru": "Опыт останавливается после списков настройки: модель там обходит K6 не больше чем на 3 списка из 100 или перемешанные знаки дают 7 и больше верных из 30. Или после обеих частей даже верхняя граница прироста к поиску ниже 5 из 100."
   },
   "rule_timing": {
    "en": "This result is exploratory. The rule was written before the first answer, in private notes, so nobody outside can check that. After 6 answers one clause was made clearer, about which model counts as another one; nobody had yet looked at who was right. Two of the strictest counts were added after the result. Before the first answer, a program that saw only layout and size found the right piece too often (0.116, limit 0.10). We removed the marks of damage and measured again on the same tablets: 0.086. Chance is 0.026, so a trace remains.",
