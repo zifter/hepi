@@ -41,7 +41,7 @@ Both used the model, effort and task of T14 (claude-opus-5-6, effort high, no to
 
 **2. A first trial search** (2026-12-28, 270 lists)
 
-- **170 random pieces without a known join: no new join proven.** Both named 1 piece; a looser side rule (0.7 or more, and among the first five of K6) named 1 more. The check in the Concordance removed both. For the first it lists the two pieces as different copies of one text. For the second it only lists them as different texts under one CTH number, which is a weak reason; that pair stays open. Neither is a proven join.
+- **170 random pieces without a known join: no new join proven.** Both named 1 piece; a looser side rule (0.7 or more, and among the first five of K6) named 1 more. The check in the Concordance removed both. For the first it lists the two pieces as different copies of one text. For the second it only lists them as different texts under one CTH number, which is a weak reason, so nothing is claimed about that pair. Neither is a proven join.
 - **The model alone was sure in 8 of the 170 lists.** The two pieces above are among them. The eight are not settled yet, so nothing is claimed about them.
 - **100 joins known for a long time, whose pieces stand apart in TLHdig:** both found 12 of 100 (0.120 [0.064; 0.200]) and named a wrong piece in 2. The right piece was in every one of these lists.
 - **The whole path finds about 6% of such joins.** The search has the right piece among its first 50 for only 117 of 222 groups (53%), and both find 12% of those.
