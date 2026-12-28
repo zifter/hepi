@@ -574,33 +574,33 @@
   },
   "later_apart_model": {
    "label": {
-    "en": "Later trial, 100 known joins edited apart: the model puts the right piece first (compared after the decision)",
-    "ru": "Позже, 100 известных стыков, изданных порознь: модель ставит верный кусок первым (сравнение после решения)"
+    "en": "Later trial, 99 known joins edited apart: the model puts the right piece first (compared after the decision)",
+    "ru": "Позже, 99 известных стыков, изданных порознь: модель ставит верный кусок первым (сравнение после решения)"
    },
-   "value": 0.58,
-   "low": 0.477,
-   "high": 0.678,
-   "shown": "58 of 100"
+   "value": 0.586,
+   "low": 0.482,
+   "high": 0.684,
+   "shown": "58 of 99"
   },
   "later_apart_k6": {
    "label": {
-    "en": "The same 100 lists: K6 puts it first",
-    "ru": "Те же 100 списков: K6 ставит его первым"
+    "en": "The same 99 lists: K6 puts it first",
+    "ru": "Те же 99 списков: K6 ставит его первым"
    },
-   "value": 0.35,
-   "low": 0.257,
-   "high": 0.452,
-   "shown": "35 of 100"
+   "value": 0.354,
+   "low": 0.26,
+   "high": 0.456,
+   "shown": "35 of 99"
   },
   "later_apart_both": {
    "label": {
-    "en": "The same 100 lists: the model says 0.5 or more, K6 agrees, and the piece is right",
-    "ru": "Те же 100 списков: у модели 0.5 и выше, K6 согласна, и кусок верный"
+    "en": "The same 99 lists: the model says 0.5 or more, K6 agrees, and the piece is right",
+    "ru": "Те же 99 списков: у модели 0.5 и выше, K6 согласна, и кусок верный"
    },
-   "value": 0.12,
+   "value": 0.121,
    "low": 0.064,
-   "high": 0.2,
-   "shown": "12 of 100"
+   "high": 0.202,
+   "shown": "12 of 99"
   }
  },
  "conclusion": {
@@ -720,8 +720,8 @@
     "date": "2026-12-28",
     "fallback": "no",
     "note": {
-     "en": "Later trial search: 170 random pieces and 100 known joins edited apart. The same task, model and effort.",
-     "ru": "Более поздняя проба поиска: 170 случайных кусков и 100 известных стыков, изданных порознь. Задание, модель и effort те же."
+     "en": "Later trial search: 170 random pieces and 100 known joins edited apart. The same task, model and effort. One of the 100 joins turned out not to be real; its list is left out of the counts.",
+     "ru": "Более поздняя проба поиска: 170 случайных кусков и 100 известных стыков, изданных порознь. Задание, модель и effort те же. Один из 100 стыков оказался ненастоящим, его список в счёт не входит."
     }
    }
   ]
@@ -1180,8 +1180,8 @@
    "ru": "Модель может подсказать, что проверить первым. Польза в настоящем поиске не показана: в первой пробе на 170 случайных кусках новых стыков не доказано. Опыт предварительный. Почти все тексты в нём издали после соединения обломков. Часть текстов модель могла помнить."
   },
   "doubt": {
-   "en": "We checked recall for the starting piece only. In a stricter count made afterwards, treating every doubtful win as a tie cut the gain over K6 to 3.1 per 100 (0.1 to 5.8). High confidence cannot confirm a join. On 30 lists missing the right piece, the model gave a wrong piece a probability of at least 0.5 in 4 and at least 0.8 in 1. Two later runs proved no new joins. On 237 new lists missing the right piece, the model gave a wrong piece a probability of at least 0.5 in 27, or in 4 if K6 had to agree. Of 100 joins known for a long time, with pieces edited apart, the model and K6 together found 12 and were wrong in 2. Counting what the search misses, the whole path finds about 6%. The model alone put the right piece first in 58 lists and K6 in 35. We compared this after the decision, it was not the main measure, and the model may remember these joins. A rule written in advance stopped the trial. The 8 confident answers of the model on random pieces are not settled yet, so nothing is claimed about them.",
-   "ru": "Память проверяли только для исходного куска. Позже все сомнительные победы приравняли к ничьим, и прибавка к K6 сократилась до 3,1 на 100 (от 0,1 до 5,8). Уверенность модели не подтверждает стык. В 30 списках без нужного обломка она дала чужому куску вероятность от 0,5 в 4 случаях и от 0,8 в 1. В двух более поздних запусках новых стыков не доказано. Взяли 237 новых списков без нужного обломка: в 27 из них модель дала чужому куску вероятность от 0,5, а при согласии K6 — в 4. Из 100 давно известных стыков, куски которых изданы порознь, модель вместе с K6 нашла 12 и ошиблась в 2. С учётом промахов поиска весь путь находит около 6%. Одна модель поставила нужный кусок первым в 58 списках, K6 — в 35. Это сравнили уже после решения, главной мерой оно не было, и модель могла помнить эти стыки. Пробу остановило правило, записанное заранее. 8 уверенных ответов модели на случайных кусках пока не решены, поэтому о них ничего не утверждаем."
+   "en": "We checked recall for the starting piece only. In a stricter count made afterwards, treating every doubtful win as a tie cut the gain over K6 to 3.1 per 100 (0.1 to 5.8). High confidence cannot confirm a join. On 30 lists missing the right piece, the model gave a wrong piece a probability of at least 0.5 in 4 and at least 0.8 in 1. Two later runs proved no new joins. On 237 new lists missing the right piece, the model gave a wrong piece a probability of at least 0.5 in 27, or in 4 if K6 had to agree. Of 99 joins known for a long time, with pieces edited apart, the model and K6 together found 12 and were wrong in 2. We left out one more list, because its join came from an error of our program. Counting what the search misses, the whole path finds about 7%, a rough estimate. The model alone put the right piece first in 58 lists and K6 in 35. We compared this after the decision, it was not the main measure, and the model may remember these joins. A rule written in advance stopped the trial. The 8 confident answers of the model on random pieces are not settled yet, so nothing is claimed about them.",
+   "ru": "Память проверяли только для исходного куска. Позже все сомнительные победы приравняли к ничьим, и прибавка к K6 сократилась до 3,1 на 100 (от 0,1 до 5,8). Уверенность модели не подтверждает стык. В 30 списках без нужного обломка она дала чужому куску вероятность от 0,5 в 4 случаях и от 0,8 в 1. В двух более поздних запусках новых стыков не доказано. Взяли 237 новых списков без нужного обломка: в 27 из них модель дала чужому куску вероятность от 0,5, а при согласии K6 — в 4. Из 99 давно известных стыков, куски которых изданы порознь, модель вместе с K6 нашла 12 и ошиблась в 2. Ещё один список исключили: его стык появился из-за ошибки нашей программы. С учётом промахов поиска весь путь находит примерно 7%, это грубая оценка. Одна модель поставила нужный кусок первым в 58 списках, K6 — в 35. Это сравнили уже после решения, главной мерой оно не было, и модель могла помнить эти стыки. Пробу остановило правило, записанное заранее. 8 уверенных ответов модели на случайных кусках пока не решены, поэтому о них ничего не утверждаем."
   },
   "lost": null,
   "sizes": {
