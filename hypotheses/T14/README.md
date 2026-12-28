@@ -1,6 +1,6 @@
 # T14. Does a language model pick the right Hittite piece from 50 better than our search?
 
-**Read this first.** Exploratory: the rule stood in private notes. In every list counted here as a win or a loss, the right piece was present; a real search cannot know that. Nearly all pieces were edited after they had been joined, and the model may remember some texts. This is no evidence that the model finds new joins, and none came out of this test.
+**Read this first.** Exploratory: the rule stood in private notes. In every list counted here as a win or a loss, the right piece was present; a real search cannot know that. Nearly all pieces were edited after they had been joined, and the model may remember some texts. This is no evidence that the model finds new joins, and none was proven in this test.
 
 Numbers in [ ] are the 95% range. *Tuning* lists could be used for choices; *held-out* lists were set aside and used for none. T13 is our search. K6 is our program for telling a join from other pieces of the same composition.
 
@@ -20,7 +20,7 @@ Numbers in [ ] are the 95% range. *Tuning* lists could be used for choices; *hel
 - **Stated chances,** where the right piece was in the list: 27 of 33 right at 0.8 or more, 88 of 115 at 0.5 or more. The average gap between the stated chance and the share right is 0.084.
 - **Verdict: holds, exploratory**, for one narrow claim: if a piece of the same tablet is known to be among the 50, the model picks it more often than our programs do.
 - **What this does not show:**
-  - It does not show that the model finds joins. No new join came out of this test, and a high stated chance is no proof of a join.
+  - It does not show that the model finds joins. No new join was proven in this test, and a high stated chance is no proof of a join.
   - Nearly all pieces were edited after they had been joined. Pieces edited apart may be harder; [a later run](#two-later-runs) had 100 such lists. Here, in only 7 lists does TLHdig mark the text as merged from separate editions (`merged` in the file of the text); too few to say anything (the model was right in 5, K6 in 5, T13 in 3).
   - Memory may have helped in ways that our question does not catch: we asked about the query, not about the candidates.
   - Babylonian tablets were not tested here. An earlier private try on tuning tablets has not been confirmed on new ones; see also [T1](../T1/README.md).
@@ -29,7 +29,7 @@ Numbers in [ ] are the 95% range. *Tuning* lists could be used for choices; *hel
 
 ## Two later runs
 
-**No new join came out of them, and the verdict above stays.** Alone, the model is too often sure of a wrong piece. If K6 has to agree, errors are rare, but most right pieces are lost too.
+**They proved no new join, and the verdict above stays.** Alone, the model is too often sure of a wrong piece. If K6 has to agree, errors are rare, but most right pieces are lost too.
 
 Both used the model, effort and task of T14 (claude-opus-5-6, effort high, no tools), one call for each list. Both rules were written before the first answer, in private notes, so nobody outside can check that. *Model alone:* its first piece has a stated chance of 0.5 or more. *Both:* the same, and K6 puts that piece first too. Only totals are published; `verify.py` cannot recount them.
 
@@ -41,10 +41,10 @@ Both used the model, effort and task of T14 (claude-opus-5-6, effort high, no to
 
 **2. A first trial search** (2026-12-28, 270 lists)
 
-- **170 random pieces without a known join: no new join found.** Both named 1 piece; a looser side rule (0.7 or more, and among the first five of K6) named 1 more. The Concordance speaks against both: other copies or other texts. That is a strong hint, not a proof.
-- **The model alone was sure in 8 of the 170 lists.** The two pieces above are among them. These answers are still being checked.
+- **170 random pieces without a known join: no new join proven.** Both named 1 piece; a looser side rule (0.7 or more, and among the first five of K6) named 1 more. The check in the Concordance removed both. For the first it lists the two pieces as different copies of one text. For the second it only lists them as different texts under one CTH number, which is a weak reason; that pair stays open. Neither is a proven join.
+- **The model alone was sure in 8 of the 170 lists.** The two pieces above are among them. The eight are not settled yet, so nothing is claimed about them.
 - **100 joins known for a long time, whose pieces stand apart in TLHdig:** both found 12 of 100 (0.120 [0.064; 0.200]) and named a wrong piece in 2. The right piece was in every one of these lists.
 - **The whole path finds about 6% of such joins.** The search has the right piece among its first 50 for only 117 of 222 groups (53%), and both find 12% of those.
 - **What decided:** first, the share of known joins that both find (12%; up to 4% meant stop, 10% was enough to go on). Then, whether any piece named for a random query survived the check in the Concordance. None did, so the rule said **stop**.
 - **Beside it, not the main measure:** the model put the right piece first in 58 of 100 lists, K6 in 35 of 100. The model won 31 lists and lost 8, a gain of +0.23 [0.12; 0.34]. This comparison was made after the decision.
-- **Weak points:** these joins were published long ago, so memory is not ruled out. For 17 of the 100 the Concordance itself has a doubt. The 170 lists cannot say how many joins were missed.
+- **Weak points:** these joins were published long ago, so memory is not ruled out. For 17 of the 100 a program found words of doubt in the notes of the Concordance. The 170 lists cannot say how many joins were missed.

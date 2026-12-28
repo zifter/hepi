@@ -4,11 +4,11 @@
 - **Who:** @zifter, with an AI agent
 - **Kind:** test, two later runs of T14
 - **Track:** joins
-- **Result against comparison:** no new join. On 237 lists without the right piece the model alone was sure of a wrong piece in 27, and in 4 if K6 had to put the same piece first. On 100 known joins edited apart this stricter rule found 12 and named a wrong piece in 2
+- **Result against comparison:** no new join proven. On 237 lists without the right piece the model alone was sure of a wrong piece in 27, and in 4 if K6 had to put the same piece first. On 100 known joins edited apart this stricter rule found 12 and named a wrong piece in 2
 - **Verdict:** none; T14 stays as it was. By their own rules, written in private notes: the model alone not proven, model and K6 together fit for a trial search; the trial then ended with "stop"
 - **Next step:** bring the right piece into the first 50 more often (now 117 of 222 groups), and find a check that loses fewer right answers than the agreement with K6
 
-**Read this before using it.** The 100 joins have been known for a long time, so the model may remember them. It put the right piece first in 58 of them and K6 in 35, but this was compared after the decision and was not the main measure. The model alone was sure in 8 of 170 random lists; these answers are still being checked. Details and limits: [T14](../hypotheses/T14/README.md#two-later-runs).
+**Read this before using it.** The 100 joins have been known for a long time, so the model may remember them. It put the right piece first in 58 of them and K6 in 35, but this was compared after the decision and was not the main measure. The model alone was sure in 8 of 170 random lists; these answers are not settled yet, so nothing is claimed about them. Details and limits: [T14](../hypotheses/T14/README.md#two-later-runs).
 
 **Why not a new entry:** the model, the task and the way of building the lists are those of T14, and the runs ask how far its answers can be trusted. Only totals are published, so no table was added.
 
