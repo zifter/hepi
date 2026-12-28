@@ -11,8 +11,8 @@
   "ru": "Отложенные данные"
  },
  "result": {
-  "en": "CDLI 90.3%, older measure 82.8%; eBL not proven",
-  "ru": "CDLI 90.3%, прежняя мера 82.8%; на eBL не доказано"
+  "en": "CDLI 90.3%, older measure 82.8%; eBL fell short",
+  "ru": "CDLI 90.3%, прежняя мера 82.8%; на eBL цель не достигнута"
  },
  "observation": {
   "en": "A small piece often carries a line of a known text, but nobody has noticed which.",
@@ -342,8 +342,8 @@
   "ru": "Условия успеха записаны до счёта на отложенных табличках, но в личных заметках: снаружи это не проверить. Условия провала добавлены вместе с карточкой. Для eBL заданы те же границы, одна из них не взята, поэтому там ничего не утверждаем."
  },
  "conclusion": {
-  "en": "It works for literary pieces in CDLI, and only there. On eBL it is not proven: 47.5% against 41.0%, and the line is right in 57.1% where we asked for 85%. Only 61 of the 310 eBL pieces have a line on another labelled tablet.",
-  "ru": "Работает на литературных обломках из CDLI, и только там. На eBL не доказано: 47.5% против 41.0%, а строка верна в 57.1% при пороге 85%. Лишь у 61 из 310 обломков eBL хоть одна строка есть на другой размеченной табличке."
+  "en": "It works for literary pieces in CDLI, and only there. On eBL it fell short: the line is right in 57.1% where we asked for 85%, and even the upper end, 74.3%, is below that. The text was named in 47.5% against 41.0%. Only 61 of the 310 eBL pieces have a line on another labelled tablet.",
+  "ru": "Работает на литературных обломках из CDLI, и только там. На eBL цель не достигнута: строка верна в 57.1% при пороге 85%, и даже верхняя граница, 74.3%, ниже. Текст назван в 47.5% против 41.0%. Лишь у 61 из 310 обломков eBL хоть одна строка есть на другой размеченной табличке."
  },
  "weak": {
   "en": "The pieces are cut by a computer, real ones are more worn. All of them come from texts that somebody could already identify. \"I know\" was said for only a third of the known texts.",
@@ -750,8 +750,8 @@
    }
   },
   "meaning": {
-   "en": "A computer cut the pieces from texts scholars had already identified. Real fragments can be more worn. The result remains unproven for the other collection, eBL.",
-   "ru": "Обломки вырезали на компьютере из уже известных текстов. Настоящие обломки бывают сильнее стёрты. Для другого собрания, eBL, результат не доказан."
+   "en": "A computer cut the pieces from texts scholars had already identified. Real fragments can be more worn. In the other collection, eBL, the program fell short of the goal for finding the passage.",
+   "ru": "Обломки вырезали на компьютере из уже известных текстов. Настоящие обломки бывают сильнее стёрты. В другом собрании, eBL, цель по поиску места в тексте не достигнута."
   },
   "doubt": {
    "en": "In eBL only 61 pieces had a matching line on another tablet. Across all 310 pieces, 35 titles were right, including pieces outside that group. We located 20 of those 35 passages within 2 lines (57.1%). Even the upper end of 74.3% fell below 85%. Far fewer lines have labels in eBL. The methods also weigh signs differently, so we cannot isolate the effect of line order. On whole tablets in the other half there was almost no gain.",

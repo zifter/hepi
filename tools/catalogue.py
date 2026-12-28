@@ -109,6 +109,6 @@ ANSWERS = {
            "Новых стыков из исходного списка пока не подтвердили, а две пары уже были в каталоге."),
     "G1": ("Copies helped, with 95.9% accuracy on the one gap in nine where the program was confident.",
            "С копиями программа уверенно заполнила примерно один пробел из девяти, и 95,9% этих ответов верны."),
-    "I1": ("It helped on simulated literary fragments from CDLI, while the result for eBL remains uncertain.",
-           "На искусственных обломках литературных текстов CDLI помогло, для собрания eBL польза не доказана."),
+    "I1": ("It helped on simulated literary fragments from CDLI, but fell short of the goal for eBL.",
+           "На искусственных обломках литературных текстов CDLI помогло, для собрания eBL цель не достигнута."),
 }

@@ -478,7 +478,7 @@ What the words mean: [how to read an entry](../HYPOTHESES.md#how-to-read-this-pa
 <td><a id="i1" href="I1/README.md">I1</a></td>
 <td>Can a program name the text and the line of a small literary piece?</td>
 <td>Held-out</td>
-<td>CDLI 90.3%, older measure 82.8%; eBL not proven</td>
+<td>CDLI 90.3%, older measure 82.8%; eBL fell short</td>
 <td>holds</td>
 <td>from the open data</td>
 </tr>
