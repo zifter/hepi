@@ -183,8 +183,8 @@
   "ru": "Правило записано до счёта, но в личных заметках: снаружи это не проверить."
  },
  "conclusion": {
-  "en": "The gain is real on this data, but larger trees made it, not the new examples.",
-  "ru": "На этих данных прирост есть, но дали его более крупные деревья, а не новые примеры."
+  "en": "New examples alone added almost nothing. Together with larger trees there is a gain on this data, but larger trees with the old examples were not tried, so its cause is not separated.",
+  "ru": "Одни новые примеры почти ничего не дали. Вместе с более крупными деревьями прирост на этих данных есть, но крупные деревья на старых примерах не испытывали, поэтому его причина не выделена."
  },
  "weak": {
   "en": "Cross-checking inside the same data only: the independent check could not be run.",
