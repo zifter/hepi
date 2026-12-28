@@ -137,8 +137,8 @@
   "ru": "Запускать здесь пока нечего: числа взяты из наших записей."
  },
  "verdict_differs": {
-  "en": "Closed is our decision to stop here. By the rule the result is \"fails\".",
-  "ru": "«Закрыто» значит, что мы решили остановиться. По правилу итог: «не работает»."
+  "en": "We chose to stop here. By the rule we set, the result is “Fell short”.",
+  "ru": "Остановиться решили мы сами. По заданному правилу итог — «Цель не достигнута»."
  },
  "needs": {
   "tier": 3,
@@ -216,90 +216,83 @@
  ],
  "page": {
   "title": {
-   "en": "Why were four pairs that looked like joins rejected?",
-   "ru": "Почему отвергли четыре пары, похожие на стык?"
+   "en": "Why did we reject four pairs that looked convincing?",
+   "ru": "Почему отклонили четыре пары, которые казались убедительными?"
   },
   "answer": {
-   "en": "Each of the four had a firm contradiction. But they were put together after they had been rejected, so they say nothing about the share of joins in our lists.",
-   "ru": "В каждой из четырёх нашлось твёрдое противоречие. Но собрали их вместе уже после отказов, поэтому о доле стыков в наших списках они не говорят."
+   "en": "One passage survived on both pieces of one pair. In the other three the shapes of the pieces or the layout of the writing conflicted with the proposed fit.",
+   "ru": "В одной паре на обоих кусках уцелел один и тот же отрывок. В трёх других обломки не сходились по форме или по разметке текста."
   },
   "why": {
-   "en": "A join is two pieces of one tablet. Our programs return long lists, and some pairs in them look convincing. Before calling such a pair a find, we have to look for something that rules it out.",
-   "ru": "Стык — это два куска одной таблички. Программы выдают длинные списки, и некоторые пары в них выглядят убедительно. Прежде чем назвать пару находкой, надо поискать то, что её исключает."
+   "en": "Two lines can look like parts of one passage even when the pieces cannot fit on the same tablet. What could we check before relying on a match in the writing?",
+   "ru": "Две строки могут казаться продолжением друг друга, даже если на одной табличке оба куска не поместятся. Что стоит проверить, прежде чем доверять сходству письма?"
   },
   "claim": {
-   "en": "At least one of four pairs that looked like joins is a join.",
-   "ru": "Хотя бы одна из четырёх пар, похожих на стык, и правда стык."
+   "en": "At least one of the four pairs consists of pieces of the same tablet. The clay, edges, columns and surviving lines must all allow the proposed arrangement.",
+   "ru": "Хотя бы в одной из четырёх пар оба куска принадлежат одной табличке. Их расположению не должны противоречить ни форма и края обломков, ни колонки и уцелевшие строки."
   },
   "goal": {
    "kind": "new_joins",
    "direction": "up",
    "label": {
-    "en": "how many of the four pairs are joins",
-    "ru": "сколько из четырёх пар оказались стыками"
+    "en": "Confirmed joins among the four pairs",
+    "ru": "Сколько стыков удалось подтвердить"
    },
    "before": null,
    "after": {
     "value": 0,
     "metric": "joins",
     "say": {
-     "en": "0 of 4",
-     "ru": "0 из 4"
+     "en": "None. The project rejected each pair for a different reason.",
+     "ru": "Ни одного. У каждой из четырёх пар была своя причина для отказа."
     }
    },
-   "target": {
-    "value": 1,
-    "metric": null,
-    "say": {
-     "en": "at least one",
-     "ru": "хотя бы одна"
-    }
-   }
+   "target": null
   },
   "steps": [
    {
     "title": {
-     "en": "Four pairs",
-     "ru": "Четыре пары"
+     "en": "Revisit the rejected pairs",
+     "ru": "Вернулись к отклонённым парам"
     },
     "text": {
-     "en": "Four pairs from different searches of ours. Each had looked good because of the text, the line spacing or the handwriting. They were gathered into one entry after they had been rejected.",
-     "ru": "Четыре пары из разных наших поисков. Каждая привлекла текстом, шагом строк или почерком. В одну запись их собрали уже после отказа."
+     "en": "The pairs came from different searches. They caught our attention because the text seemed to continue or the handwriting and line spacing looked alike.",
+     "ru": "Пары взяли из разных поисков. Где-то текст как будто продолжался на другом куске, где-то совпадали почерк и расстояние между строками."
     },
     "icon": "list"
    },
    {
     "title": {
-     "en": "Line by line",
-     "ru": "Построчно"
+     "en": "Check the clay",
+     "ru": "Проверили форму и края"
     },
     "text": {
-     "en": "The texts were compared: were these copies, that is, different tablets with the same text?",
-     "ru": "Сравнили тексты: не копии ли это, то есть разные таблички с одним текстом?"
-    },
-    "icon": "text"
-   },
-   {
-    "title": {
-     "en": "Clay and edges",
-     "ru": "Глина и края"
-    },
-    "text": {
-     "en": "From photos it was checked whether the bodies overlap and whether edges and columns agree.",
-     "ru": "По фото проверили, не заходят ли тела кусков друг на друга и сходятся ли края и колонки."
+     "en": "We used photos to see whether both pieces could fit in the proposed positions. One piece cannot occupy a place where the other has intact clay.",
+     "ru": "По фото проверили, помещаются ли оба куска на предложенных местах. Один обломок не может занять место, где на другом сохранилась глина."
     },
     "icon": "measure"
    },
    {
     "title": {
-     "en": "One contradiction",
-     "ru": "Одно противоречие"
+     "en": "Follow the columns",
+     "ru": "Проследили за колонками"
     },
     "text": {
-     "en": "One firm contradiction was enough to reject a pair. AI agents judged. How many true joins such a check would throw out was not measured.",
-     "ru": "Для отказа хватало одного твёрдого противоречия. Судили ИИ-агенты. Сколько настоящих стыков отсеяла бы такая проверка, не измеряли."
+     "en": "We checked which edges survived, where the dividing lines ran and how tall a column would have to be.",
+     "ru": "Посмотрели, какие края целы, где проходят разделительные линии и какой высоты должна быть колонка."
     },
-    "icon": "judge"
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Compare the lines",
+     "ru": "Сопоставили строки"
+    },
+    "text": {
+     "en": "We looked for passages that survived twice and for extra lines. Either can suggest two copies of a text on different tablets. AI agents made these judgements.",
+     "ru": "Искали повторы отрывков и лишние строки. Они могут указывать на две копии текста на разных табличках. Решения принимали ИИ-агенты."
+    },
+    "icon": "text"
    }
   ],
   "flow": {
@@ -308,17 +301,17 @@
      "id": "a",
      "icon": "list",
      "label": {
-      "en": "4 rejected pairs",
-      "ru": "4 отвергнутые пары"
+      "en": "Four pairs already rejected",
+      "ru": "Четыре уже отклонённые пары"
      },
      "role": "input"
     },
     {
      "id": "b",
-     "icon": "text",
+     "icon": "pieces",
      "label": {
-      "en": "Texts: copies?",
-      "ru": "Тексты: не копии?"
+      "en": "Check the space each piece needs",
+      "ru": "Проверили, помещаются ли оба куска"
      },
      "role": "action"
     },
@@ -326,35 +319,26 @@
      "id": "c",
      "icon": "measure",
      "label": {
-      "en": "Do the bodies fit?",
-      "ru": "Тела помещаются?"
+      "en": "Check edges and columns",
+      "ru": "Сверили края и колонки"
      },
      "role": "action"
     },
     {
      "id": "d",
-     "icon": "compare",
+     "icon": "text",
      "label": {
-      "en": "Edges and columns agree?",
-      "ru": "Края и колонки сходятся?"
+      "en": "Could these be two copies?",
+      "ru": "Возможны ли две копии?"
      },
-     "role": "action"
+     "role": "control"
     },
     {
-     "id": "e",
+     "id": "r",
      "icon": "judge",
      "label": {
-      "en": "One contradiction rejects",
-      "ru": "Одно противоречие — отказ"
-     },
-     "role": "action"
-    },
-    {
-     "id": "f",
-     "icon": "count",
-     "label": {
-      "en": "Joins: 0 of 4",
-      "ru": "Стыков: 0 из 4"
+      "en": "Reason for each rejection",
+      "ru": "Причина каждого отказа"
      },
      "role": "result"
     }
@@ -374,104 +358,102 @@
     ],
     [
      "b",
-     "e"
+     "r"
     ],
     [
      "c",
-     "e"
+     "r"
     ],
     [
      "d",
-     "e"
-    ],
-    [
-     "e",
-     "f"
+     "r"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "At first a pair looks like a join, then a contradiction turns up.",
-    "ru": "Сначала пара похожа на стык, потом находится противоречие."
+    "en": "A possible fit still needs checking. The drawings show how a repeated line, overlapping clay, the order of columns or their height can cast doubt on it.",
+    "ru": "Даже если куски можно расположить рядом, это ещё не доказательство. На рисунках показано, что заставило усомниться в каждой паре."
    }
   },
   "yes_if": {
-   "en": "At least one pair passes every check.",
-   "ru": "Хотя бы одна пара выдержала все проверки."
+   "en": "At least one pair must be confirmed as pieces of the same tablet. Passing the checks would only leave it open for a specialist to examine.",
+   "ru": "Нужно подтвердить, что хотя бы в одной паре оба куска от одной таблички. Если противоречий нет, пару ещё предстоит проверить специалисту."
   },
   "no_if": {
-   "en": "None does.",
-   "ru": "Не выдержала ни одна."
+   "en": "None of the four pairs remains after checking the proposed arrangements. In this review one clear contradiction was enough to reject a pair.",
+   "ru": "После проверки не осталось ни одной из четырёх пар. В этом разборе для отказа хватало одного явного противоречия."
   },
   "rule_timing": {
-   "en": "The rule was written down after all four pairs had been rejected, when the result was known.",
-   "ru": "Правило записали после того, как все четыре пары отвергли: результат уже знали."
+   "en": "We wrote down the rule after rejecting all four pairs.",
+   "ru": "Правило записали, когда все четыре пары уже отклонили."
   },
   "result": {
-   "en": "0 of 4. The first pair turned out to be copies. In the second, one body would fill a place where the other has intact clay. In the third the columns disagree. In the fourth a column would have to be about 53 cm tall.",
-   "ru": "0 из 4. Первая пара оказалась копиями. Во второй один кусок занял бы место, где у другого целая глина. В третьей не сходятся колонки. В четвёртой колонка была бы высотой около 53 см."
+   "en": "We judged the first pair to be two copies. One passage survived twice, and one piece had an extra line where the other had no gap. In the second pair the pieces would overlap and the vertical lines dividing the text differed. In the third, an intact right edge put a passage in column 4, yet the lines just before it were in column 5. The fourth would require a column about 53 cm tall.",
+   "ru": "Первую пару сочли двумя копиями. Один отрывок повторялся, а там, где на одном куске строки шли подряд, на другом между ними была ещё строка. Во второй паре целые участки глины наложились бы друг на друга. Различались и вертикальные разделители. В третьей паре по целому правому краю отрывок отнесли к колонке 4, хотя предшествующие строки оказались в колонке 5. Для четвёртой пары потребовалась бы колонка высотой около 53 см."
   },
   "chart": {
    "metrics": [],
    "axis": {
-    "en": "joins among the four pairs",
-    "ru": "стыков среди четырёх пар"
+    "en": "Pairs confirmed as one tablet",
+    "ru": "Пары с подтверждением"
    },
    "zero": {
-    "en": "zero: all rejected",
-    "ru": "ноль: все отвергнуты"
+    "en": "Zero means all four pairs were rejected",
+    "ru": "Ноль означает, что все четыре пары отклонили"
    },
-   "threshold": null
+   "threshold": null,
+   "labels": {}
   },
   "meaning": {
-   "en": "In three pairs of the four it was not the text but the shape that spoke against a join: bodies, edges, columns. It pays to check them early.",
-   "ru": "В трёх парах из четырёх против стыка говорил не текст, а форма: тела кусков, края, колонки. Их стоит проверять в начале."
+   "en": "We chose these examples after rejecting them. They cannot tell us how often the search succeeds. No specialist has checked the decisions.",
+   "ru": "Примеры выбрали уже после отказа. По ним нельзя судить, как часто поиск удачен. Специалист эти решения не проверял."
   },
   "doubt": {
-   "en": "A refusal can be wrong too: for the second pair the overlap was computed only once, and no specialist has checked the judgements.",
-   "ru": "Ошибочным может быть и отказ: для второй пары наложение считали один раз, и ни один специалист эти решения не проверял."
+   "en": "We calculated the overlap in the second pair only once. We did not measure how many genuine pairs these checks might discard. The text comparison still uses the earlier reading of bilingual lines.",
+   "ru": "Наложение кусков во второй паре рассчитали только один раз. Сколько настоящих пар могла бы отсеять такая проверка, не измеряли. Тексты сравнивали ещё по прежнему разбору двуязычных строк."
   },
   "lost": {
-   "en": "Which model judged, and with what instructions, was not recorded; the pairs are not named.",
-   "ru": "Не записано, какая модель судила и по какой инструкции; пары не названы."
+   "en": "Which language model assessed the pairs and what instructions it used. We have withheld the museum numbers pending outside review.",
+   "ru": "Какая языковая модель оценивала пары и по какой инструкции. Музейные номера не приводим до независимой проверки."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "Lists from different searches: one held 17 pairs above the limit, another 407. How many pairs looked convincing in all is not recorded.",
-     "ru": "Списки разных поисков: в одном порог прошли 17 пар, в другом было 407. Сколько пар выглядели убедительно всего, не записано."
+     "en": "One search list had 17 pairs above its cutoff, another had 407 entries. We have no total for pairs that looked promising.",
+     "ru": "В одном списке порог прошли 17 пар, в другом было 407 пар. Сколько всего пар показалось убедительными, неизвестно."
     },
     "source": "рабочие заметки, не опубликованы: docs/next.md:426 и раздел о третьем списке"
    },
    "train": {
     "text": {
-     "en": "Not trained.",
-     "ru": "Не обучали."
+     "en": "We did no training for this review.",
+     "ru": "Для этого разбора программу не обучали."
     },
     "source": "разбор вручную, без программы с обучением"
    },
    "tune": {
     "text": {
-     "en": "Nothing was tuned.",
-     "ru": "Ничего не настраивали."
+     "en": "We chose no settings for this review.",
+     "ru": "Настройки для разбора не подбирали."
     },
     "source": "разбор вручную"
    },
    "test": {
     "text": {
-     "en": "4 pairs, chosen after they had been rejected.",
-     "ru": "4 пары, выбранные уже после отказа."
+     "en": "We chose 4 pairs after the decisions had been made.",
+     "ru": "Взяли 4 пары, по которым уже приняли решение."
     },
     "source": "HYPOTHESES.md#p3, первая версия записи (74248ce): «Four pairs we rejected»"
    },
    "counts": {
     "text": {
-     "en": "0 joins of 4 pairs: one pair are copies, three do not fit by body, columns or height.",
-     "ru": "0 стыков из 4 пар: одна пара — копии, три не сходятся по телу, колонкам или высоте."
+     "en": "We accepted 0 of 4 pairs. We judged one pair to be copies. In the others the clay, column order or height raised objections.",
+     "ru": "Из 4 пар не приняли ни одной. Одну сочли копиями, в остальных возражения вызвали форма кусков, порядок колонок или их высота."
     },
     "source": "hypotheses/P3/README.md, таблица причин"
    }
-  }
+  },
+  "comparison": null
  }
 }

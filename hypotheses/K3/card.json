@@ -382,132 +382,150 @@
  ],
  "page": {
   "title": {
-   "en": "Can the lines of two pieces weed out copies and keep the joins?",
-   "ru": "Можно ли по строкам отсеять копии и не потерять стыки?"
+   "en": "Can we discard pairs if the lines don’t seem to continue?",
+   "ru": "Можно ли отсеять пару, если не видно продолжения строк?"
   },
   "answer": {
-   "en": "The rule weeds out copies but also loses more than half of the joins: 53 of 126 touching ones passed.",
-   "ru": "Копии правило отсеивает, но теряет и больше половины стыков: из 126 касающихся прошли 53."
+   "en": "No. Even the more forgiving rule lost over half the known joins where the broken edges meet.",
+   "ru": "Нет. Даже по мягкому правилу потеряли больше половины известных стыков, у которых сходятся края."
   },
   "why": {
-   "en": "Editors are convinced when a line breaks off on one piece and runs on across the other. If a program could see this, it would separate joins (pieces of one tablet) from copies (other tablets with the same text).",
-   "ru": "Издателей убеждает, когда строка обрывается на одном куске и продолжается на другом. Если бы это видела программа, она отделяла бы стыки (куски одной таблички) от копий (других табличек с тем же текстом)."
+   "en": "When a line breaks off on one piece and continues on another, the pair is worth a closer look. What would we miss if the program used this clue to shorten the list?",
+   "ru": "Если строка обрывается на одном куске и продолжается на другом, пару стоит рассмотреть внимательнее. Что мы потеряем, если по этому признаку сократить список?"
   },
   "claim": {
-   "en": "The rule “the lines run on from piece to piece, or at least the texts hardly repeat” keeps at least 90 of 100 touching joins and lets through fewer than 20 of 100 copies.",
-   "ru": "Правило «строки переходят с куска на кусок или хотя бы тексты почти не повторяются» сохраняет не меньше 90 из 100 касающихся стыков и пропускает меньше 20 из 100 копий."
+   "en": "We expect the looser rule to keep at least 90% of joins where the edges meet and to let through fewer than 20% of copies of the text on different tablets.",
+   "ru": "Ожидаем, что мягкое правило сохранит хотя бы 90% стыков с соприкасающимися краями и пропустит меньше 20% копий текста на других табличках."
   },
   "goal": {
    "kind": "copies_removed",
    "direction": "up",
    "label": {
-    "en": "how many of 100 touching joins pass the check",
-    "ru": "сколько из 100 касающихся стыков проходят проверку"
+    "en": "Known joins kept when the broken edges meet",
+    "ru": "Сколько стыков сохранили там, где края сходятся"
    },
-   "before": null,
+   "before": {
+    "value": 0.095,
+    "metric": "strict",
+    "say": {
+     "en": "12 of 126 under the strict rule",
+     "ru": "12 из 126 по строгому правилу"
+    }
+   },
    "after": {
     "value": 0.421,
     "metric": "kept",
     "say": {
-     "en": "53 of 126, or 42.1 of 100",
-     "ru": "53 из 126, то есть 42,1 из 100"
+     "en": "53 of 126 under the looser rule",
+     "ru": "53 из 126 по мягкому правилу"
     }
    },
    "target": {
     "value": 0.9,
     "metric": null,
     "say": {
-     "en": "at least 90 of 100",
-     "ru": "не меньше 90 из 100"
+     "en": "Keep 90%",
+     "ru": "Сохранить 90%"
     }
    }
   },
   "steps": [
    {
     "title": {
-     "en": "Known pairs",
-     "ru": "Известные пары"
+     "en": "Separate two kinds of joins",
+     "ru": "Разделили стыки на два вида"
     },
     "text": {
-     "en": "We took all known joins with enough text, 254 touching ones (the breaks meet) and 281 with a gap, and 450 known copies drawn at random.",
-     "ru": "Взяли все известные стыки, где хватает текста: 254 касающихся (изломы сходятся) и 281 с промежутком. К ним 450 известных копий наугад."
+     "en": "In one group the broken edges meet. In the other, clay is missing between the pieces. We also took known copies at random.",
+     "ru": "В одной группе края обломков сходятся, в другой между ними не хватает глины. Для сравнения наугад выбрали известные копии."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Lay on one text",
-     "ru": "Уложить на текст"
+     "en": "Line up the passages",
+     "ru": "Сопоставили строки"
     },
     "text": {
-     "en": "The program laid the lines of both pieces on the full text of one of them or of a third tablet and looked at which places survive on each.",
-     "ru": "Программа уложила строки обоих кусков на полный текст одного из них или третьей таблички и посмотрела, какие места уцелели на каждом."
+     "en": "We placed both pieces against the text of one piece or a third tablet. Editors’ additions helped locate lines. Only places that survived on the clay counted as shared.",
+     "ru": "Строки обоих кусков сопоставили с текстом одного из них или третьей таблички. Дополнения издателей помогали найти место строки. Общими считали только места, сохранившиеся на обоих кусках."
     },
     "icon": "text"
    },
    {
     "title": {
-     "en": "Two rules",
-     "ru": "Два правила"
+     "en": "Try the strict rule",
+     "ru": "Применили строгое правило"
     },
     "text": {
-     "en": "Strict: at least two lines run on from one piece to the other, and fewer places than that survive on both. Soft: at most four surviving signs match, and either at most two places survive on both or at least two lines run on.",
-     "ru": "Строгое: с куска на кусок переходят хотя бы две строки, а общих мест меньше, чем таких строк. Мягкое: совпадает не больше четырёх уцелевших знаков, и либо общих мест не больше двух, либо переходят хотя бы две строки."
+     "en": "At least two lines must continue from one piece to the other. The number of positions that survive on both must be smaller than the number of continuing lines.",
+     "ru": "Хотя бы две строки должны переходить с куска на кусок. Мест, уцелевших на обоих кусках, должно быть меньше, чем таких строк."
     },
     "icon": "judge"
    },
    {
     "title": {
-     "en": "The other half",
-     "ru": "Другая половина"
+     "en": "Try the looser rule",
+     "ru": "Проверили мягкое правило"
     },
     "text": {
-     "en": "The soft rule was chosen on one half of the tablets, the result comes from the other: 126 touching joins and 205 copies. The margin of error is over tablets.",
-     "ru": "Мягкое правило выбрали на одной половине табличек, результат получен на другой: 126 касающихся стыков и 205 копий. Погрешность оценили по табличкам."
+     "en": "At most four surviving signs may match directly. We also require either at most two shared positions in any alignment or at least two continuing lines. A pair can pass without a single line continuing.",
+     "ru": "При прямом сравнении могут совпасть не больше четырёх уцелевших знаков. Ещё нужно, чтобы при любом совмещении было не больше двух общих мест или чтобы продолжались хотя бы две строки. Так может пройти пара вообще без продолжений."
     },
     "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Check the other half",
+     "ru": "Проверили на второй половине"
+    },
+    "text": {
+     "en": "We chose the looser rule on one half of the data and counted the pairs it kept on the other. We estimated the range by tablet.",
+     "ru": "Мягкое правило выбрали на одной половине данных, а долю прошедших пар посчитали на другой. Разброс оценили по табличкам."
+    },
+    "icon": "count"
    }
   ],
   "flow": {
    "nodes": [
     {
-     "id": "a",
+     "id": "p",
      "icon": "pieces",
      "label": {
-      "en": "126 touching joins",
-      "ru": "126 касающихся стыков"
-     },
-     "role": "input"
-    },
-    {
-     "id": "b",
-     "icon": "pieces",
-     "label": {
-      "en": "205 copies",
-      "ru": "205 копий"
+      "en": "Joins with and without a gap",
+      "ru": "Стыки с промежутком и без него"
      },
      "role": "input"
     },
     {
      "id": "c",
+     "icon": "list",
+     "label": {
+      "en": "Copies on other tablets",
+      "ru": "Копии на других табличках"
+     },
+     "role": "control"
+    },
+    {
+     "id": "t",
      "icon": "text",
      "label": {
-      "en": "Lay on full text",
-      "ru": "Укладка на текст"
+      "en": "Find continuations and repeats",
+      "ru": "Найти продолжения и повторы"
      },
      "role": "action"
     },
     {
-     "id": "d",
+     "id": "s",
      "icon": "judge",
      "label": {
-      "en": "Soft rule",
+      "en": "Looser rule",
       "ru": "Мягкое правило"
      },
      "role": "action"
     },
     {
-     "id": "e",
+     "id": "b",
      "icon": "judge",
      "label": {
       "en": "Strict rule",
@@ -516,134 +534,176 @@
      "role": "baseline"
     },
     {
-     "id": "f",
+     "id": "r",
      "icon": "count",
      "label": {
-      "en": "Joins 53, copies 19",
-      "ru": "Стыков 53, копий 19"
-     },
-     "role": "result"
-    },
-    {
-     "id": "g",
-     "icon": "count",
-     "label": {
-      "en": "Joins 12, copies 5",
-      "ru": "Стыков 12, копий 5"
+      "en": "Count pairs kept in each group",
+      "ru": "Посчитать прошедшие пары в каждой группе"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "a",
-     "c"
+     "p",
+     "t"
+    ],
+    [
+     "c",
+     "t"
+    ],
+    [
+     "t",
+     "s"
+    ],
+    [
+     "t",
+     "b"
+    ],
+    [
+     "s",
+     "r"
     ],
     [
      "b",
-     "c"
-    ],
-    [
-     "c",
-     "d"
-    ],
-    [
-     "c",
-     "e"
-    ],
-    [
-     "d",
-     "f"
-    ],
-    [
-     "e",
-     "g"
+     "r"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "A line breaks off on one piece and runs on across the other.",
-    "ru": "Строка обрывается на одном куске и продолжается на другом."
+    "en": "Here three lines continue across the break. Two can be enough for the strict rule if little text repeats. The looser rule can accept pairs with no continuing lines.",
+    "ru": "В примере через излом проходят три строки. Для строгого правила при малом числе повторов хватит и двух. Мягкое правило может пропустить пару даже без продолжений."
    }
   },
   "yes_if": {
-   "en": "The whole margin is above 90 joins of 100, and reliably fewer than 20 copies pass.",
-   "ru": "Вся погрешность выше 90 стыков из 100, а копий надёжно проходит меньше 20."
+   "en": "For the looser rule, the lower bound for keeping joins with touching edges must exceed 90%. The upper bound for copies passing must be below 20%.",
+   "ru": "По мягкому правилу нижняя граница доли сохранённых стыков с соприкасающимися краями выше 90%. Верхняя граница доли прошедших копий ниже 20%."
   },
   "no_if": {
-   "en": "The whole margin is below 90.",
-   "ru": "Вся погрешность ниже 90."
+   "en": "Even the upper bound for keeping joins with touching edges is below 90% under the looser rule.",
+   "ru": "Даже верхняя граница доли сохранённых стыков с соприкасающимися краями по мягкому правилу ниже 90%."
   },
   "rule_timing": {
-   "en": "The limit of 90 was added after the count, when the result was known. The plan written before the first count asked for less: at least half of the touching joins. The first count gave 61 of 100, the recount 42.",
-   "ru": "Порог 90 добавили после счёта, когда результат уже знали. План, записанный до первого счёта, просил меньше: хотя бы половину касающихся стыков. Первый счёт дал 61 из 100, пересчёт 42."
+   "en": "The plan before the first count asked for at least half. The team set the 90% threshold after seeing the results and kept it for the recount on 25 December 2026.",
+   "ru": "До первого подсчёта в плане стояло «хотя бы половина». Порог 90% выбрали уже по результатам. При пересчёте 25 декабря 2026 года его сохранили."
   },
   "result": {
-   "en": "The soft rule let through 53 of 126 touching joins, 42.1 of 100 (margin 31.0 to 53.2), and 19 of 205 copies, 9.3 of 100. The strict one let through 12 of those joins and 5 of the copies. Even the upper end is far from 90.",
-   "ru": "Мягкое правило пропустило 53 из 126 касающихся стыков, 42,1 из 100 (погрешность 31,0–53,2), и 19 из 205 копий, 9,3 из 100. Строгое пропустило 12 этих стыков и 5 копий. Даже верхняя граница далека от 90."
+   "en": "The looser rule kept 53 of 126 joins with touching edges. Only 16 of those 53 had at least two continuing lines. Of 205 copies, 19 passed the looser rule and 5 passed the strict one. A continuation can support a pair, but passing this check cannot establish a join.",
+   "ru": "Мягкое правило сохранило 53 из 126 стыков, у которых сходятся края. Только у 16 из этих 53 нашлось продолжение хотя бы двух строк. Из 205 копий мягкое правило пропустило 19, строгое — 5. Продолжение строки говорит в пользу пары, но сама по себе проверка стыка не доказывает."
   },
   "chart": {
    "metrics": [
     "kept",
+    "gap",
     "copies",
     "strict",
     "strict_copies"
    ],
    "axis": {
-    "en": "how many pairs out of 100 pass the check",
-    "ru": "сколько пар из 100 проходят проверку"
+    "en": "Pairs kept per 100 in each group",
+    "ru": "Сколько пар из 100 осталось в каждой группе"
    },
    "zero": {
-    "en": "zero means that no pair passed",
-    "ru": "ноль значит, что не прошла ни одна пара"
+    "en": "At 0 no pairs pass",
+    "ru": "При 0 не прошла ни одна пара"
    },
-   "threshold": 0.9
+   "threshold": 0.9,
+   "labels": {
+    "kept": {
+     "en": "Looser rule, edges meet",
+     "ru": "Мягкое правило, края сходятся"
+    },
+    "gap": {
+     "en": "Looser rule, clay missing between pieces",
+     "ru": "Мягкое правило, между кусками не хватает глины"
+    },
+    "copies": {
+     "en": "Looser rule, copies",
+     "ru": "Мягкое правило, копии"
+    },
+    "strict": {
+     "en": "Strict rule, edges meet",
+     "ru": "Строгое правило, края сходятся"
+    },
+    "strict_copies": {
+     "en": "Strict rule, copies",
+     "ru": "Строгое правило, копии"
+    }
+   },
+   "threshold_for": [
+    "kept"
+   ]
   },
   "meaning": {
-   "en": "If lines do run on, that speaks for a pair, but does not prove it: a few copies pass too. If they do not, the pair must not be thrown out: most joins do not show it.",
-   "ru": "Если строки продолжаются, это довод за пару, но не доказательство: проходят и некоторые копии. Если нет, выбрасывать пару нельзя: у большинства стыков этого не видно."
+   "en": "The team set the 90% target after counting. The original aim was to keep at least half the joins. By that standard the result is inconclusive.",
+   "ru": "Цель сохранить 90% стыков поставили после подсчёта. Сначала хотели сохранить хотя бы половину. По той цели однозначного ответа нет."
   },
   "doubt": {
-   "en": "In fact the soft rule tests less “the lines run on” than “the texts do not repeat”: of the 53 joins that passed, only 16 have at least two lines running on. The number depends on the list of joins: 42 for joins named in notes, 61 for joins listed on the eBL website. Archival documents were not tested. The limit of 90, which gives the “no”, was set after the count; by the earlier aim, half of the joins, the answer would be “not proven”.",
-   "ru": "На деле мягкое правило проверяет не столько «строки продолжаются», сколько «тексты не повторяются»: из 53 прошедших стыков хотя бы две строки переходят только у 16. Число зависит от списка стыков: 42 для названных в заметках, 61 для перечисленных на сайте eBL. Архивные документы не проверяли. Порог 90, по которому вышло «нет», поставлен после счёта; по прежней цели, половине стыков, ответ был бы «не доказано»."
+   "en": "The first count used joins listed on the eBL website. There the looser rule kept 61% of joins with touching edges. Using pairs from the published notes gave 42%. The code stayed the same. A correction to the text reading changed the share of copies passing the strict rule from 2.0% to 2.4%. Stock phrases in archival documents can look like repeated passages. We had no known joins from such documents to check.",
+   "ru": "В первом подсчёте стыки взяли с сайта eBL. Там мягкое правило сохранило 61% стыков с соприкасающимися краями. На парах из опубликованных заметок та же программа сохранила 42%. После исправления ошибки в чтении доля копий, прошедших строгую проверку, изменилась с 2,0% до 2,4%. В архивных документах за повтор легко принять обычную формулу. Известных стыков таких документов для проверки не было."
   },
   "lost": null,
   "sizes": {
    "base": {
     "text": {
-     "en": "985 known pairs: 254 touching joins, 281 joins with a gap, 450 copies drawn at random.",
-     "ru": "985 известных пар: 254 касающихся стыка, 281 стык с промежутком, 450 копий наугад."
+     "en": "We used 985 pairs, including 254 joins with touching edges, 281 with a gap and 450 randomly chosen copies.",
+     "ru": "Взяли 985 пар — 254 стыка с соприкасающимися краями, 281 с промежутком и 450 случайно выбранных копий."
     },
     "source": "hypotheses/K3/data.csv; src/continues.py, main(450)"
    },
    "train": {
     "text": {
-     "en": "Not trained: both rules were written by hand.",
-     "ru": "Не обучали: оба правила написаны вручную."
+     "en": "We wrote both rules by hand. There was no training.",
+     "ru": "Оба правила написали вручную. Программу не обучали."
     },
     "source": "src/continues.py, judge()"
    },
    "tune": {
     "text": {
-     "en": "The soft rule was chosen in the first count, on one half of 450 known pairs of each kind, and has not been changed since.",
-     "ru": "Мягкое правило выбрали при первом счёте, на одной половине из 450 известных пар каждого вида, и с тех пор не меняли."
+     "en": "In the first count we had 450 pairs of each kind. We used one half to choose the looser rule and kept it unchanged.",
+     "ru": "В первом опыте было по 450 пар каждого вида. На одной половине выбрали мягкое правило. С тех пор его не меняли."
     },
     "source": "src/continues.py: half 0; рабочие заметки, не опубликованы: src/fresh7/plan.md, «Мягкое правило, подобрано…», коммит 52924f0"
    },
    "test": {
     "text": {
-     "en": "The other half: 126 touching joins (83 tablets), 117 with a gap (85), 205 copies (139). It had already served for the first count.",
-     "ru": "Другая половина: 126 касающихся стыков (83 таблички), 117 с промежутком (85), 205 копий (139). Она уже служила для первого счёта."
+     "en": "The other half had already served in the first count. Here it included 126 joins with touching edges (83 tablets), 117 with a gap (85) and 205 copies (139).",
+     "ru": "Вторую половину уже использовали в первом опыте. Сейчас в ней 126 стыков с соприкасающимися краями (83 таблички), 117 с промежутком (85) и 205 копий (139)."
     },
     "source": "hypotheses/K3/data.csv, half = 1; card.json: rule_note"
    },
    "counts": {
     "text": {
-     "en": "Soft rule: 53 of 126 touching joins, 58 of 117 with a gap, 19 of 205 copies passed. Strict rule: 12, 16 and 5.",
-     "ru": "По мягкому правилу прошли 53 из 126 касающихся стыков, 58 из 117 с промежутком, 19 из 205 копий. По строгому 12, 16 и 5."
+     "en": "The looser rule kept 53 of 126 joins with touching edges, 58 of 117 with a gap and 19 of 205 copies. The strict rule kept 12, 16 and 5 respectively.",
+     "ru": "Мягкое правило сохранило 53 из 126 стыков без промежутка, 58 из 117 с промежутком и 19 копий из 205. По строгому прошли соответственно 12, 16 и 5."
     },
     "source": "пересчёт hypotheses/K3/data.csv: soft_rule_passes, strict_rule_passes, half = 1"
+   }
+  },
+  "comparison": {
+   "total": 126,
+   "bars": [
+    {
+     "label": {
+      "en": "Looser rule",
+      "ru": "Мягкое правило"
+     },
+     "metric": "kept",
+     "count": 53
+    },
+    {
+     "label": {
+      "en": "Strict rule",
+      "ru": "Строгое правило"
+     },
+     "metric": "strict",
+     "count": 12
+    }
+   ],
+   "note": {
+    "en": "The looser rule can accept pairs simply because little text repeats. Even so, the estimated share kept ranges from 31.0% to 53.2%, well short of the later target.",
+    "ru": "Для мягкого правила иногда достаточно, чтобы текст почти не повторялся. Даже тогда доля сохранённых стыков лежит в пределах от 31,0% до 53,2%. До поздней цели далеко."
    }
   }
  }

@@ -2,18 +2,19 @@
 two, h/page.js only switches the language and copies a command. Called by tools/build_site.py."""
 
 import re
+from decimal import ROUND_HALF_UP, Decimal
 from html import escape
 
 import cards as C
-from draw import both, flow, icon, n, tx, wrap
-from scenes import H, SCENES, W
+from draw import both, flow, icon, interval, measure, n, tablets, tx
+from scenes import EXAMPLES, H, SCENES, W
 
 REPO = "https://github.com/zifter/hepi/blob/main/"
 VERDICT = {
-    "holds": ("Holds", "Подтвердилось"),
-    "fails": ("Fails", "Не подтвердилось"),
+    "holds": ("Holds in this test", "Подтвердилось в опыте"),
+    "fails": ("Fell short", "Цель не достигнута"),
     "not proven": ("Not proven", "Не доказано"),
-    "closed": ("Closed", "Закрыто"),
+    "closed": ("Closed", "Проверку остановили"),
     "planned": ("Planned", "Задумано"),  # not a verdict: the rule is written, nothing is counted
 }
 MARK = {"holds": "✓", "fails": "✕", "not proven": "?", "closed": "–", "planned": "…"}
@@ -21,7 +22,7 @@ GOAL = {
     "found_in_ten": ("Right piece near the top of the list", "Нужный кусок в начале списка"),
     "found_first": ("Right piece in first place", "Нужный кусок на первом месте"),
     "join_vs_copy": ("Telling a join from a copy", "Отличить стык от копии"),
-    "own_vs_other": ("Telling the own piece from a strange one", "Отличить свой кусок от чужого"),
+    "own_vs_other": ("Telling a matching piece from an unrelated one", "Отличить свой кусок от чужого"),
     "copies_removed": ("Removing copies without losing joins", "Отсеять копии, не теряя стыков"),
     "pairs_right": ("Share of right pairs among those chosen", "Доля верных среди отобранных пар"),
     "place_right": ("Finding the right place in a known text", "Верно найти место куска в известном тексте"),
@@ -35,43 +36,46 @@ GOAL = {
     "check": ("Checking data or a method", "Проверка данных или метода"),
 }
 UI = dict(
-    back=("All hypotheses", "Все гипотезы"),
-    goal=("What we want to improve", "Что хотим улучшить"),
-    was=("before", "было"),
-    now=("result", "стало"),
-    aim=("goal", "цель"),
+    back=("All questions", "Все вопросы"),
+    aim=("Goal", "Цель"),
     why=("Why ask", "Зачем"),
     claim=("Hypothesis", "Гипотеза"),
-    idea=("The idea in a drawing", "Идея на рисунке"),
-    true=("If true", "Если верно"),
-    false=("If false", "Если неверно"),
-    drawing=("A schematic drawing, not data.", "Рисунок условный, не данные."),
+    idea=("How to read the comparison", "Как устроено сравнение"),
+    sketch=("Illustration", "Условный пример"),
+    expected=("If the idea is right · illustration", "Если идея верна · схема"),
+    false=("If the hypothesis is wrong", "Если гипотеза неверна"),
+    drawing=("Illustration only. The marks are invented.", "Условная схема. Знаки придуманы для примера."),
     how=("How we tested it", "Как проверяли"),
     how_planned=("How we will test it", "Как будем проверять"),
     much=("How much data", "Сколько данных"),
-    base=("Searched among", "Среди скольких искали"),
+    base=("Source material", "Исходные данные"),
     train=("Learned from", "На чём учили"),
     tune=("Tuned on", "На чём настраивали"),
     test=("Tested on", "На чём проверяли"),
-    counts=("Result in whole numbers", "Результат штуками"),
-    when=("When yes, when no", "Когда да, когда нет"),
-    yes=("Yes, if", "Да, если"),
-    no=("No, if", "Нет, если"),
+    counts=("Counts", "Подсчёт"),
+    when=("How we decided", "По какому правилу сделали вывод"),
+    yes=("What would support it", "Условие успеха"),
+    no=("What would rule it out", "Условие неудачи"),
     got=("What came out", "Что вышло"),
-    means=("What it means", "Что это значит"),
-    doubt=("Why you may doubt it", "Почему этому можно не верить"),
+    doubt=("Limits and corrections", "Ограничения и поправки"),
     again=("Repeat the test", "Повторить проверку"),
     prev=("Previous", "Предыдущая"),
     next=("Next", "Следующая"),
-    read=("The dot is the result. The bar shows where the true number may lie, with 95% confidence.", "Точка: результат. Полоса: где может лежать настоящее число, с уверенностью 95%."),
-    point=("The dot is the result. No margin of error was saved for it.", "Точка: результат. Погрешность для него не сохранилась."),
+    compare=("What we compared", "Что сравнивали"),
+    numbers=("Results and uncertainty", "Результаты и погрешность"),
+    method=("Steps and data", "Ход опыта и данные"),
+    map=("Comparison at a glance", "Краткая схема опыта"),
+    read=("The dot marks the estimate. The line shows its 95% confidence interval. A longer line means more uncertainty.", "Точка показывает результат. Отрезок показывает 95%-й доверительный интервал. Чем он длиннее, тем менее точна оценка."),
+    point=("Only the estimate is available.", "Сохранилась только оценка."),
+    unavailable=("No interval recorded", "Интервал не записан"),
+    earlier=("Earlier counts", "Предыдущие подсчёты"),
 )
 u = lambda k, tag="span", cls="": both(UI[k], tag, cls)
 
 
 def say(v, sign=False, digits=1, plain=False):
     """A number as text in English and Russian, without a useless zero at the end."""
-    s = f"{abs(v):.{digits}f}"
+    s = str(Decimal(str(round(abs(v), 9))).quantize(Decimal(1).scaleb(-digits), ROUND_HALF_UP))  # 0.725 is 0.73, as in the text
     s = s.rstrip("0").rstrip(".") if "." in s else s
     s = ("−" if v < 0 and float(s) else "+" if sign and float(s) else "") + s
     return s, s.replace(".", ",")
@@ -91,82 +95,57 @@ def unit(card, names, chart):
     return (1 if raw else 100), (50 if coin else 0), signed
 
 
-def ticks(lo, hi, zero):
-    span = hi - lo
-    step = next(s for s in (0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200) if span / s <= 6)
-    k = int((lo - zero) // step)
-    out = []
-    while zero + k * step <= hi + 1e-9:
-        if zero + k * step >= lo - 1e-9:
-            out.append(round(zero + k * step, 6))
-        k += 1
-    return out
-
-
-def chart(card, page, size):
-    """Results with their margins of error, on an axis with a zero line and the limit of the rule."""
+def chart(card, page):
+    """Keep the original units and precision. Put the labels and endpoints in the text."""
     c = page["chart"]
-    f, zero, signed = unit(card, c["metrics"], c)
-    R = [(k, card["metrics"][k]) for k in c["metrics"]]
-    val = lambda m, z: None if m.get(z) is None else m[z] * f
-    limit = None if c.get("threshold") is None else c["threshold"] * f
-    every = [v for _, m in R for z in ("value", "low", "high") if (v := val(m, z)) is not None] + [zero] + ([limit] if limit is not None else [])
-    lo, hi = min(every), max(every)
-    pad = (hi - lo or 1) * 0.07
-    lo, hi = lo - (pad if lo < zero or zero == 50 else 0), hi + pad
-    if f == 100 and not signed:
-        hi = min(hi, 100)
-    of_limit = set(c.get("threshold_for", ())) or {r["metric"] for part in card["rule"].values() for r in part if r["value"] == c.get("threshold")} & set(c["metrics"]) or set(c["metrics"])
-    span = []  # from where to where the limit is drawn: only at the rows that it speaks of
-    left, right, edge = 14, size - 70, size - 14  # the numbers stand in their own column
-    X = lambda v: left + (v - lo) / (hi - lo) * (right - left)
-    chars = int((size - 90) / 7.4)
-    y, rows, bands = 34, "", []
-    drawn = limit is not None and limit != zero
-    last = [k for k, _ in R if k in of_limit][-1] if drawn else None  # the word stands under this row
-    for k, m in R:
-        lines = max(len(wrap(m["label"][l], chars)) for l in ("en", "ru"))
-        v, a, b = val(m, "value"), val(m, "low"), val(m, "high")
-        main = " main" if k == card["plan"]["measure"] else ""
-        rows += f'<g class="row{main}">' + tx(left, y, *comma(m["label"]).values(), "rl", mid=False, width=chars)
-        rows += f'<g text-anchor="end">{tx(edge, y, *say(v, signed, 2 if f == 1 else 1), "rv", mid=False)}</g>'
-        y += lines * 16 + 6
-        if a is not None and b is not None:
-            rows += f'<path class="ci" d="M{n(X(a))} {y}H{n(X(b))}M{n(X(a))} {y - 6}v12M{n(X(b))} {y - 6}v12"/>'
-        rows += f'<circle class="dot" cx="{n(X(v))}" cy="{y}" r="6.500"/></g>'
-        if k in of_limit:
-            span.append((y - 13, y + 13))
-        bands.append([y - 13, y + 13])
-        y += 50 if k == last else 34  # room for the word at the limit
-    end = bands[-1][1]
-    upright = lambda x: "".join(f"M{n(x)} {a}V{b}" for a, b in bands)  # only beside the bars, never through the words
-    T = ticks(lo, hi, zero)
-    grid = "".join(f'<path class="grid" d="{upright(X(t))}"/>{tx(X(t), y - 12 + 17, *say(t, signed, 2 if f == 1 else 1), "m")}' for t in T)
-    lines = f'<path class="zero" d="{upright(X(zero))}"/>'
-    if drawn:
-        side = X(limit) > size * 0.7
-        lines += "".join(f'<path class="limit" d="M{n(X(limit))} {a}V{b}"/>' for a, b in span)
-        lines += f'<g text-anchor="{"end" if side else "start"}">{tx(X(limit), span[-1][1] + 13, "limit", "порог", "lm", mid=False)}</g>'
-    axis = tx(size / 2, y - 12 + 38, c["axis"]["en"], c["axis"]["ru"], "ax", width=int(size / 7.2))
-    more = max(len(wrap(c["axis"][l], int(size / 7.2))) for l in ("en", "ru"))
-    return f'<svg class="chart {"wide" if size > 400 else "tall"}" viewBox="0 0 {size} {y + 20 + more * 16}" role="img" aria-labelledby="chart-cap">{grid}{lines}{rows}{axis}</svg>'
-
-
-def chart_caption(card, page):
-    c = page["chart"]
-    has = any(card["metrics"][k].get("low") is not None for k in c["metrics"])
-    f, zero, signed = unit(card, c["metrics"], c)
-    first = {l: re.sub(r"^0[.,]5\b", "50", c["zero"][l]) if zero == 50 else c["zero"][l] for l in ("en", "ru")}  # the axis counts out of 100
-    first = {l: x if re.search(r"\d|\b(zero|ноль|half|половина)\b", x, re.I) else f"{zero}: {x}" for l, x in first.items()}  # say which line it is
-    out = [u("read" if has else "point"), both({l: x[:1].upper() + x[1:].rstrip(".") + "." for l, x in first.items()})]
-    if c.get("threshold") is not None and c["threshold"] * f == zero:
-        out.append(both(("The limit from the rule is this same line.", "Порог из правила проходит по этой же линии.")))
-    elif c.get("threshold") is not None:
-        s = say(c["threshold"] * f, signed, 2 if f == 1 else 1)
-        some = set(c.get("threshold_for", ())) or {r["metric"] for part in card["rule"].values() for r in part if r["value"] == c["threshold"]} & set(c["metrics"])
-        part = (" It belongs only to the rows where it is drawn.", " Он относится только к тем строкам, где проведён.") if 0 < len(some) < len(c["metrics"]) else ("", "")
-        out.append(both((f"The dashed line is the limit from the rule: {s[0]}.{part[0]}", f"Пунктир: порог из правила, {s[1]}.{part[1]}")))
-    return " ".join(out)
+    names = c["metrics"]
+    if not names:
+        return ""
+    factor, zero, signed = unit(card, names, c)
+    digits = 2 if factor == 1 else 1
+    limit = c.get("threshold")
+    applies = set(c.get("threshold_for", ())) or {
+        r["metric"] for part in card["rule"].values() for r in part if r["value"] == limit
+    } & set(names)
+    if limit is not None:
+        limit *= factor
+    rows = []
+    values = [zero] + ([limit] if limit is not None else [])
+    for k in names:
+        m = card["metrics"][k]
+        v, low, high = (m[z] * factor if m.get(z) is not None else None for z in ("value", "low", "high"))
+        values.extend(x for x in (v, low, high) if x is not None)
+        rows.append((k, v, low, high))
+    start, end = min(values), max(values)
+    if end == start:
+        end = start + 1
+    body = ""
+    for k, v, low, high in rows:
+        label = c.get("labels", {}).get(k, card["metrics"][k]["label"])
+        bound = limit if not applies or k in applies else None
+        name = " primary" if k == card["plan"]["measure"] else ""
+        if low is None or high is None:
+            span = u("unavailable")
+        else:
+            a, b = say(low, signed, digits), say(high, signed, digits)
+            span = both((f"{a[0]} to {b[0]}", f"от {a[1]} до {b[1]}"))
+        body += (
+            f'<div class="estimate-row{name}"><div class="reading">{both(comma(label))}'
+            f'<strong>{both(say(v, signed, digits))}</strong></div>'
+            + interval(v, low, high, start, end, zero, bound)
+            + f'<small>{span}</small></div>'
+        )
+    note = [u("read" if any(r[2] is not None for r in rows) else "point")]
+    base = {l: re.sub(r"^0[.,]5\b", "50", x) if zero == 50 else x for l, x in c["zero"].items()}
+    note.append(both({l: x[:1].upper() + x[1:].rstrip(".") + "." for l, x in base.items()}))
+    if limit is not None:
+        a, b = say(limit, signed, digits)
+        if limit != zero:
+            note.append(both((f"The dashed mark shows the threshold of {a} where it applies.", f"Пунктир отмечает порог {b} в тех строках, где он действует.")))
+        else:
+            note.append(both((f"The solid mark shows the threshold of {a}.", f"Сплошная черта отмечает порог {b}.")))
+    return (f'<figure class="fig estimates"><h3>{both(c["axis"])}</h3>{body}'
+            f'<figcaption id="chart-cap">{" ".join(note)}</figcaption></figure>')
 
 
 # ---------- the pairs themselves, from the saved table ----------
@@ -212,8 +191,9 @@ def extra(p):
             body += (
                 f'<div class="pc"><small>{escape(x["piece"])}, {escape(str(x["line"]))}. {both(("We hid the signs in brackets.", "Мы спрятали знаки в скобках."))}</small>'
                 f'<p lang="akk">{escape(x["before"])}<b class="slot">[{escape(x["hidden"])}]</b>{escape(x["after"])}</p>'
-                f'<p>{both((f"The program: {sure[0]} chances in 100 for", f"Программа: {sure[1]} шансов из 100 за"))} <b lang="akk">{escape(x["answer"])}</b>. <strong>{both(word)}</strong></p>'
-                f'<small>{both(("It relies on", "Она опирается на"))} {escape(x["copy"])}</small><p lang="akk">{escape(x["copy_before"])}<b>{escape(x["copy_mark"])}</b>{escape(x["copy_after"])}</p></div>'
+                f'<p>{both(("Proposed restoration", "Предложенное восстановление"))} <b lang="akk">[{escape(x["answer"])}]</b> '
+                f'{both((f"({sure[0]}% confidence)", f"(уверенность {sure[1]}%)"))}. <strong>{both(word)}</strong></p>'
+                f'<small>{both(("Based on copy", "По копии"))} {escape(x["copy"])}</small><p lang="akk">{escape(x["copy_before"])}<b>{escape(x["copy_mark"])}</b>{escape(x["copy_after"])}</p></div>'
             )
         out += f'<figure class="fig"><h3>{both(("Two answers of the program", "Два ответа программы"))}</h3>{body}<figcaption>{both(e["caption"])} <a href="{e["source"]["url"]}">{escape(e["source"]["text"])}</a></figcaption></figure>'
     return out
@@ -229,37 +209,106 @@ def sizes(page):
     return f'<section class="sizes"><h2>{u("much")}</h2><dl>{rows}</dl></section>'
 
 
-def goal(g, counts):
-    arrow = {"up": ("↑", "higher is better", "чем больше, тем лучше"), "down": ("↓", "lower is better", "чем меньше, тем лучше")}[g["direction"]]
-    cells = "".join(f'<div class="{k}"><dt>{u(w)}</dt><dd>{both(g[k]["say"])}</dd></div>' for k, w in (("before", "was"), ("after", "now"), ("target", "aim")) if g.get(k))
-    if g["kind"] == "check":
-        head = both(g["label"])
+def comparison(card):
+    """Compare like with like. A count uses the actual denominator, never a rounded percentage."""
+    page = card["page"]
+    g, plot = page["goal"], page.get("comparison")
+    rows = ""
+    note = ""
+    if plot:
+        total = plot.get("total")
+        for item in plot["bars"]:
+            key = item.get("metric")
+            value = card["metrics"][key]["value"] if key else None
+            if total:
+                hits = item["count"]
+                if key and abs(hits / total - value) > 0.000501:
+                    raise ValueError(f'{card["id"]}: count disagrees with {key}')
+                number = both((f"{hits} of {total}", f"{hits} из {total}"))
+                value = hits / total
+            else:
+                number = both(tuple(x + "%" for x in say(100 * value)))
+            rows += measure(item["label"], value, number=f"<strong>{number}</strong>", halfway=plot.get("halfway"))
+        note = both(plot["note"])
     else:
-        head = f'<span class="dir" aria-hidden="true">{arrow[0]}</span> {both(g["label"])} <small>{both(arrow[1:])}</small>'
-    return f'<section class="goal"><h2>{u("goal")}</h2><p class="metric">{head}</p>{f"<dl>{cells}</dl>" if cells else ""}<p class="count">{both(counts["text"])}</p></section>'
+        # Older cards already give the units, denominator and any qualifiers in 'say'.
+        # Counts of discoveries have no natural maximum. Never stretch a zero into a bar.
+        entries = [g[k] for k in ("after", "before") if g.get(k)]
+        scale = max([1] + [e["value"] for e in entries if e.get("value") is not None])
+        for e in entries:
+            if g["kind"] == "new_joins" or e.get("value") is None or e["value"] < 0:
+                rows += f'<p class="reading">{both(e["say"])}</p>'
+            else:
+                rows += measure(e["say"], e["value"], scale)
+        if g.get("target"):
+            note = f'<b>{u("aim")}</b> · {both(g["target"]["say"])}'
+    if not rows:
+        return ""
+    direction = ""
+    if not plot and g["kind"] != "check" and "<p class=\"reading\">" not in rows:
+        hint = ("Higher is better", "Чем больше, тем лучше") if g["direction"] == "up" else ("Lower is better", "Чем меньше, тем лучше")
+        direction = f'<small>{both(hint)}</small>'
+    caption = f'<figcaption>{note}</figcaption>' if note else ""
+    return f'<figure class="comparison"><h2>{both(g["label"])}</h2>{direction}{rows}{caption}</figure>'
 
 
 def scene(i, page):
+    """One example beside the result. Keep the alternative with the full explanation."""
     if i not in SCENES:
-        return ""
+        return "", ""
     yes, no, a, b = SCENES[i]
-    one = lambda art, k, cap, mark: (
-        f'<div class="pan {k}"><h3><i aria-hidden="true">{mark}</i> {u(k)}</h3><svg viewBox="0 0 {W} {H}" role="img" aria-labelledby="scene-{k}">{art}</svg><p id="scene-{k}">{both(cap)}</p></div>'
+    # K1 counts copies coming first. R7 illustrates how the answer can be in the photo.
+    first = 1 if i in ("K1", "R7") else 0
+
+    def one(index, label):
+        art, caption = ((yes, a), (no, b))[index]
+        key = ("true", "false")[index]
+        cls = " example" if i in EXAMPLES else ""
+        return (f'<figure class="idea{cls}">'
+                f'<svg viewBox="0 0 {W} {H}" role="img" aria-labelledby="scene-{key}">{art}</svg>'
+                f'<figcaption id="scene-{key}"><b>{label}</b> {both(caption)}</figcaption></figure>')
+
+    overview = one(first, u("sketch" if i in EXAMPLES else "expected"))
+    other = one(1 - first, both(EXAMPLES[i][1 - first]) if i in EXAMPLES else u("false"))
+    details = (f'<section><h2>{u("idea")}</h2><p>{both(page["scene"]["idea"])}</p>'
+               f'{other}<p class="sm">{u("drawing")}</p></section>')
+    return overview, details
+
+
+TERMS = re.compile(r"\b(?:joins?|cop(?:y|ies)|стык[а-я]*|копи[яиюйе][а-я]*)\b", re.I)
+
+
+def glossary():
+    return (
+        '<dl class="glossary">'
+        f'<div><dt>{tablets()}{both(("Join", "Стык"))}</dt><dd>{both(("Two pieces of one tablet", "Два куска одной таблички"))}</dd></div>'
+        f'<div><dt>{tablets(copy=True)}{both(("Copy", "Копия"))}</dt><dd>{both(("The same text on another tablet", "Тот же текст на другой табличке"))}</dd></div>'
+        '</dl>'
     )
-    return f'<section><h2>{u("idea")}</h2><p>{both(page["scene"]["idea"])}</p><div class="pans">{one(yes, "true", a, "✓")}{one(no, "false", b, "✕")}</div><p class="sm">{u("drawing")}</p></section>'
+
+
+def references(pair):
+    """Link references in explanatory text to existing local hypothesis pages."""
+    def link(m):
+        code = m[0]
+        return f'<a href="{code}.html">{code}</a>' if code in SCENES else code
+
+    return re.sub(r"\b[A-Z]\d+\b", link, both(pair))
 
 
 def how(page, planned=False):
     steps = "".join(
-        f'<li><svg class="si" viewBox="0 0 24 24" aria-hidden="true">{icon(s["icon"])}</svg><div><h3>{both(s["title"])}</h3><p>{both(s["text"])}</p></div></li>' for s in page["steps"]
+        f'<li><svg class="si" viewBox="0 0 24 24" aria-hidden="true">{icon(s["icon"])}</svg><div><h3>{both(s["title"])}</h3><p>{references(s["text"])}</p></div></li>' for s in page["steps"]
     )
-    return f'<section><h2 id="how-h">{u("how_planned" if planned else "how")}</h2>{flow(page["flow"], False)}{flow(page["flow"], True)}<ol class="steps">{steps}</ol></section>'
+    return (f'<section><h2 id="how-h">{u("how_planned" if planned else "how")}</h2>'
+            f'<ol class="steps">{steps}</ol></section>'
+            f'<details><summary>{u("map")}</summary>{flow(page["flow"])}</details>')
 
 
 def result(i, card, page, pic):
-    c = f'<figure class="fig">{chart(card, page, 720)}{chart(card, page, 340)}<figcaption id="chart-cap">{chart_caption(card, page)}</figcaption></figure>' if page["chart"]["metrics"] else ""
+    c = chart(card, page)
     see = f'<p><a href="{escape(page["see"]["url"])}">{both(page["see"]["text"])}</a></p>' if page.get("see") else ""
-    return f'<section><h2>{u("got")}</h2><p class="big">{both(page["result"])}</p>{see}{c}{extra(pic)}</section>'
+    return f'<section><h2>{u("got")}</h2><p class="big">{references(page["result"])}</p>{see}{c}{extra(pic)}</section>'
 
 
 def recount(card, page):
@@ -345,6 +394,114 @@ def again(i, card, page, last):
     return f'<details><summary>{u("again")}</summary><div>{out}<ul>{"".join(f"<li>{x}</li>" for x in items)}</ul><p>{links}</p>{f"<ul class=src>{src}</ul>" if src else ""}</div></details>'
 
 
+# Use the same light and dark palette as the existing pages. All chart labels are HTML.
+STYLE = """
+<style>
+main{max-width:824px;padding-top:clamp(22px,4vw,40px);overflow-wrap:anywhere}
+main p{max-width:100%}
+h1{max-width:31ch;margin:9px 0 20px;letter-spacing:-.03em}
+.id{display:flex;gap:.65em;align-items:baseline;line-height:1.35}
+.kind{margin:0}.ans{font-size:clamp(1.13rem,2.4vw,1.31rem);line-height:1.45;font-weight:550}
+.v{font-size:.94rem;vertical-align:.12em;border-width:1.5px;border-radius:6px;padding:2px 9px}
+.caution{border-left:3px solid var(--edge);margin-top:14px;padding-left:14px;font-size:1rem}
+.caution p+p{margin-top:8px}
+.glossary{display:flex;flex-wrap:wrap;gap:6px 26px;margin:18px 0;font-size:.92rem;line-height:1.35;color:var(--muted)}
+.glossary div,.glossary dt{display:flex;align-items:center;gap:8px}
+.glossary dt{font-weight:680;color:var(--ink)}
+.glossary svg{width:38px;flex:none}
+.idea{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:center;gap:24px;margin:18px 0}
+.idea svg{display:block;width:100%;height:auto;max-height:40vh;max-height:40svh}
+.idea.example svg text{font-size:16px}
+.idea figcaption{font-size:1rem;line-height:1.45;color:var(--ink);text-wrap:pretty}
+.idea figcaption b{display:block;margin-bottom:4px;color:var(--accent);font-size:.9rem}
+.comparison{background:var(--tint);border-radius:16px;margin:24px 0;padding:clamp(16px,3vw,26px)}
+.comparison h2,.estimates h3{line-height:1.35;font-size:1.12rem;text-wrap:pretty;letter-spacing:0}
+.comparison h2::first-letter,.estimates h3::first-letter,.comparison b::first-letter{text-transform:uppercase}
+.reading{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;line-height:1.35}
+.reading strong{font-size:1.22em;white-space:nowrap;line-height:1.15;letter-spacing:-.02em}
+.measure:first-of-type .reading,.primary .reading{font-weight:680}
+.measure:first-of-type strong,.primary strong{color:var(--accent)}
+.measure,.estimate-row{margin-top:16px}
+.track{background:var(--clay);margin-top:7px;position:relative;height:15px;border-radius:4px}
+.fill{display:block;height:100%;background:var(--muted);border-radius:inherit}
+.measure:first-of-type .fill{background:var(--accent)}
+.half{position:absolute;height:calc(100% + 10px);top:-5px;left:50%;border-left:2px solid var(--ink);box-shadow:0 0 0 1px var(--bg)}
+.comparison figcaption{font-size:1rem;line-height:1.48;border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+.overview{margin-bottom:28px}
+.overview>p{margin-top:14px}
+.interval{position:relative;height:26px;margin:7px 8px 0}
+.interval:before{content:"";position:absolute;left:0;right:0;top:12px;border-top:2px solid var(--line)}
+.interval i{position:absolute}
+.origin,.cut{height:100%;border-left:2px solid var(--ink)}
+.cut{border-color:var(--bad);border-left-style:dashed}
+.spread{background:var(--muted);height:4px;top:11px}
+.estimate{height:15px;width:15px;border-radius:50%;top:50%;transform:translate(-50%,-50%);background:var(--muted);outline:2px solid var(--bg)}
+.primary .spread,.primary .estimate{background:var(--accent)}
+.estimates small{display:block;text-align:right;font-size:.95rem}
+.estimates figcaption{margin-top:16px}
+details{margin-top:0;border:0;border-top:1px solid var(--line);border-radius:0;padding:0}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:17px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.45rem;color:var(--accent);line-height:1}
+details[open]>summary:after{content:"−"}
+details[open]>summary{color:var(--accent)}
+details>div{padding-bottom:24px}
+details>div>section{margin-top:24px}
+details>div>section:first-child{margin-top:0}
+details details{margin-top:12px}
+details h2{font-size:1.14rem}
+details p+p,.yn+p{margin-top:12px}
+details li+li{margin:0}
+.steps{margin-top:10px}
+.steps li{grid-template-columns:38px minmax(0,1fr)}
+.si{width:38px;height:38px;padding:7px}
+.sizes{border:0;padding:0}
+.sizes .counts dd{font-weight:500}
+.branches>div{display:grid;grid-template-columns:minmax(8em,28%) 1fr;gap:2px 16px;padding:8px 0}
+.branches dt{color:var(--muted)}
+.branches dd{min-width:0}
+.pn{margin-top:20px;border-top:1px solid var(--line)}
+[id]{scroll-margin-top:88px}
+@media(max-width:640px){
+  header{gap:9px;padding:9px 14px}
+  .brand{font-size:1.4rem}
+  .seg{flex:none}
+  .seg button{padding:10px 7px;font-size:.81rem}
+  .all{font-size:.83rem;line-height:1.2}
+  .ans{line-height:1.4}
+  .v{display:block;width:fit-content;margin-bottom:9px;white-space:normal}
+  .comparison{margin:18px 0}
+  .reading{font-size:1rem;column-gap:8px}
+  .reading strong{font-size:1.13rem}
+  .comparison h2{font-size:1.06rem}
+  .comparison figcaption{font-size:.96rem}
+  .branches>div{grid-template-columns:1fr}
+  .glossary{display:grid;gap:6px;font-size:.875rem}
+  .glossary dt{flex:none;min-width:6.25em}
+  .glossary svg{width:33px}
+  .idea{display:flex;flex-direction:column;gap:8px;max-height:40vh;max-height:40svh}
+  .idea svg{max-width:360px;min-height:0}
+  .idea figcaption{flex:none;text-align:center;max-width:40ch;font-size:.95rem;text-wrap:balance}
+  .idea figcaption b{display:inline;margin:0}
+  .idea figcaption b::after{content:" ·"}
+  .cmd code{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px}
+  .cmd button{padding:0 8px}
+  .claim p,.big{font-size:1.06rem}
+}
+@media(max-height:500px) and (min-width:520px){
+  .idea{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .idea figcaption{text-align:left}
+}
+@media(max-width:345px){header{flex-wrap:wrap}.all{order:3;flex-basis:100%}}
+@media(forced-colors:active){.track,.fill,.spread,.estimate{border:2px solid CanvasText}.fill,.spread,.estimate{background:CanvasText;forced-color-adjust:none}}
+</style>
+"""
+
+
+def fold(key, content):
+    return f'<details><summary>{u(key)}</summary><div>{content}</div></details>\n'
+
+
 HEAD = """<!DOCTYPE html>
 <!-- Generated by tools/build_site.py from hypotheses/{i}/card.json. Do not edit. -->
 <html lang="en" data-en="{t_en}" data-ru="{t_ru}">
@@ -359,7 +516,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="canonical" href="https://zifter.github.io/hepi/h/{i}.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 7Q14 11 16 29Q18 11 27 7Z' fill='%233560d8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="page.css">
-<script src="page.js"></script>
+{style}<script src="page.js"></script>
 </head>
 <body>
 """
@@ -372,22 +529,48 @@ def html(i, card, order, pic, last):
     k = order.index(i)
     side = lambda j, w, rel: f'<a class="{w}" rel="{rel}" href="{order[j]}.html"><small>{u(w)}</small> <b>{order[j]}</b></a>' if 0 <= j < len(order) else "<span></span>"
     v = "planned" if card["status"] == "planned" else card["verdict"]
-    differs = f"<p>{both(card['verdict_differs'])}</p>" if card.get("verdict_differs") and not re.search(r"\bclosed\b", p["result"]["en"], re.I) else ""  # the author has said it already
-    second = f"<p>{both(('By the corrected rule the verdict would be', 'По исправленному правилу вывод был бы'))} «{both(VERDICT[card['second_rule']['verdict']])}».</p>" if card.get("second_rule") else ""
+    planned = v == "planned"
+    # The five edited pages use a short practical limit and retain the longer
+    # discussion with the numbers. Keep the full warning visible on older pages.
+    brief = "comparison" in p
+    limit = p["meaning"] if brief else p["doubt"]
+    context = "" if brief else f'<p>{both(p["meaning"])}</p>'
+    differs = f'<p>{both(card["verdict_differs"])}</p>' if card.get("verdict_differs") else ""
+    second = f"<p>{both(('The rule revised after the count would give', 'По правилу, изменённому после подсчёта, получилось бы'))} «{both(VERDICT[card['second_rule']['verdict']])}».</p>" if card.get("second_rule") else ""
+    sketch, alternative = scene(i, p)
+    question = (f'<section><h2>{u("why")}</h2><p>{references(p["why"])}</p></section>'
+                f'<section class="claim"><h2>{u("claim")}</h2><p>{both(p["claim"])}</p></section>'
+                + alternative)
+    rule = (f'<div class="yn"><div><h3>{u("yes")}</h3><p>{both(p["yes_if"])}</p></div>'
+            f'<div><h3>{u("no")}</h3><p>{both(p["no_if"])}</p></div></div>'
+            f'<p>{both(p["rule_timing"])}</p>')
+    numbers = result(i, card, p, pic)
+    if brief:
+        numbers += f'<section><h2>{u("doubt")}</h2><p>{both(p["doubt"])}</p></section>'
+    older = recount(card, p)
+    if older:
+        numbers += f'<section><h2>{u("earlier")}</h2>{older}</section>'
+    heading = (f'<p class="id">{i} <span class="kind">{both(GOAL[p["goal"]["kind"]])}</span></p>'
+               f'<h1>{both(q)}</h1><p class="ans"><b class="v v-{v.replace(" ", "-")}"><i aria-hidden="true">{MARK[v]}</i> {both(VERDICT[v])}</b> {both(p["answer"])}</p>')
+    caution = f'<div class="caution"><p>{both(limit)}</p>{differs}{second}</div>'
+    plot = "" if planned else comparison(card)
+    folds = {"compare": question, "numbers": numbers, "method": how(p, planned) + sizes(p), "when": rule}
+    # Put the key next to the first use, including pages that only use the terms in a fold.
+    if TERMS.search(heading):
+        heading += glossary()
+    elif TERMS.search(caution + plot + sketch + context):
+        caution += glossary()
+    else:
+        for key, body in folds.items():
+            if TERMS.search(body):
+                folds[key] = glossary() + body
+                break
     return (
-        HEAD.format(i=i, t_en=a(f"{i}. {q['en']}"), t_ru=a(f"{i}. {q['ru']}"), d_en=a(p["answer"]["en"]))
-        + f'<header><a class="brand" href="../index.html">hepi</a><a class="all" href="../index.html#hypotheses">← {u("back")}</a>'
+        HEAD.format(i=i, t_en=a(f"{i}. {q['en']}"), t_ru=a(f"{i}. {q['ru']}"), d_en=a(p["answer"]["en"]), style=STYLE)
+        + f'<header><a class="brand" href="../index.html">hepi</a><a class="all" href="../index.html#questions">← {u("back")}</a>'
         + '<div class="seg" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ru" lang="ru">Русский</button></div></header>\n<main>\n'
-        + f'<div class="top"><p class="id">{i} <span class="kind">{both(GOAL[p["goal"]["kind"]])}</span></p><h1>{both(q)}</h1><p class="ans"><b class="v v-{v.replace(" ", "-")}"><i aria-hidden="true">{MARK[v]}</i> {both(VERDICT[v])}</b> {both(p["answer"])}</p></div>\n'
-        + goal(p["goal"], p["sizes"]["counts"])
-        + f'\n<section><h2>{u("why")}</h2><p>{both(p["why"])}</p></section>\n<section class="claim"><h2>{u("claim")}</h2><p>{both(p["claim"])}</p></section>\n'
-        + scene(i, p)
-        + "\n"
-        + how(p, card["status"] == "planned")
-        + sizes(p)
-        + f'\n<section><h2>{u("when")}</h2><div class="yn"><div><h3>{u("yes")}</h3><p>{both(p["yes_if"])}</p></div><div><h3>{u("no")}</h3><p>{both(p["no_if"])}</p></div></div><p class="sm">{both(p["rule_timing"])}</p>{differs}{second}</section>\n'
-        + result(i, card, p, pic)
-        + f'\n<section><h2>{u("means")}</h2><p>{both(p["meaning"])}</p></section>\n<section><h2>{u("doubt")}</h2><p>{both(p["doubt"])}</p>{recount(card, p)}</section>\n'
+        + f'<div class="overview">{heading}{caution}{plot}{sketch}{context}</div>\n'
+        + "".join(fold(key, body) for key, body in folds.items())
         + again(i, card, p, last)
         + f'\n<nav class="pn">{side(k - 1, "prev", "prev")}{side(k + 1, "next", "next")}</nav>\n</main>\n</body>\n</html>\n'
     )

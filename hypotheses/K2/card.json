@@ -299,96 +299,96 @@
  ],
  "page": {
   "title": {
-   "en": "Does text that survives on both pieces give a copy away?",
-   "ru": "Выдаёт ли копию текст, уцелевший на обоих кусках?"
+   "en": "If two pieces repeat a passage, does that point to a copy?",
+   "ru": "Если на двух кусках повторяется отрывок, это признак копии?"
   },
   "answer": {
-   "en": "It does when a common passage survives on both copies: such a copy shares more text than a join in 85.8 comparisons of 100 (396 joins, 202 copies). Over all 626 copies named by scholars it is 78.1.",
-   "ru": "Выдаёт, если на обеих копиях уцелел общий отрывок: у такой копии общего текста больше, чем у стыка, в 85,8 сравнения из 100 (396 стыков, 202 копии). По всем 626 копиям, названным учёными, в 78,1."
+   "en": "Yes. A long stretch of matching text points to two different tablets. If no shared passage survives, the pieces could still come from different copies.",
+   "ru": "Да. Большой общий отрывок говорит в пользу копии. Но и без общих строк перед нами могут быть две разные таблички с тем же текстом."
   },
   "why": {
-   "en": "A join is two pieces of one tablet; a copy is another tablet with the same text. Pieces of one tablet usually keep different places of the text, while copies can keep the same one. That could weed out false pairs.",
-   "ru": "Стык — куски одной таблички, копия — другая табличка с тем же текстом. На кусках одной таблички обычно уцелели разные места, а на копиях может уцелеть одно и то же. Это помогло бы отсеивать ложные пары."
+   "en": "One piece of a tablet may carry the start of a line and another its end. On a second tablet the same line might survive in full. Repetition could warn us that a promising pair is a copy.",
+   "ru": "На одном обломке может уцелеть начало строки, а на другом её конец. На другой табличке та же строка могла сохраниться целиком. По повтору можно заподозрить, что поиск нашёл копию."
   },
   "claim": {
-   "en": "Two pieces that scholars called copies share more surviving text than two pieces of one tablet do, even when the pieces are of similar size.",
-   "ru": "У двух кусков, которые учёные назвали копиями, общего уцелевшего текста больше, чем у двух кусков одной таблички, даже если размеры близки."
+   "en": "We expect two pieces from different copies of a work to share more surviving text than two pieces from one tablet, even with similar amounts of surviving text.",
+   "ru": "Ожидаем, что у кусков с разных копий одного произведения совпадёт больше уцелевшего текста, чем у кусков одной таблички, даже при близкой длине текстов."
   },
   "goal": {
    "kind": "join_vs_copy",
    "direction": "up",
    "label": {
-    "en": "take one join and one copy at random: how often out of 100 the copy shares more text",
-    "ru": "берём наугад стык и копию: в скольких случаях из 100 общего текста больше у копии"
+    "en": "How often the copy shared more text than the known join",
+    "ru": "Как часто у копии совпадало больше текста, чем у стыка"
    },
    "before": null,
    "after": {
     "value": 0.858,
     "metric": "named",
     "say": {
-     "en": "85.8 of 100",
-     "ru": "85,8 из 100"
+     "en": "85.8% with half credit for ties",
+     "ru": "85,8% с учётом половины ничьих"
     }
    },
    "target": {
     "value": 0.5,
     "metric": null,
     "say": {
-     "en": "reliably above 50, which is guessing",
-     "ru": "надёжно больше 50, то есть угадывания"
+     "en": "Lower bound above 50%",
+     "ru": "Нижняя граница выше 50%"
     }
    }
   },
   "steps": [
    {
     "title": {
-     "en": "Known pairs",
-     "ru": "Известные пары"
+     "en": "Choose pairs from the notes",
+     "ru": "Отобрали пары по заметкам"
     },
     "text": {
-     "en": "We took 396 joins and 202 copies named by scholars, those where a program had found a shared passage or the remark says “duplicate”. Another 194 copies were inferred: a copy of one piece is also a copy of the other pieces of its tablet.",
-     "ru": "Взяли 396 стыков и 202 копии, названные учёными: те, где программа нашла общий отрывок или в пометке сказано «дубликат». Ещё 194 копии выведены: копия одного куска есть копия и других кусков той же таблички."
+     "en": "We took 396 known joins and 202 pairs described as copies. We kept copies where the program found a shared passage or a note explicitly said “duplicate”.",
+     "ru": "Взяли 396 известных стыков и 202 пары, отмеченные как копии. Копии оставляли, если программа нашла общий отрывок или в заметке прямо сказано «дубликат»."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Shared text",
-     "ru": "Общий текст"
+     "en": "Look for neighbouring signs",
+     "ru": "Сравнили соседние знаки"
     },
     "text": {
-     "en": "For each pair we measured what share of the neighbouring surviving signs of the smaller piece is also on the other one. Rare neighbours weigh more; signs restored by editors do not count.",
-     "ru": "В каждой паре измерили, какая доля соседних уцелевших знаков меньшего куска есть и на другом. Редкие соседства весят больше, восстановленное издателями не считается."
+     "en": "We counted pairs of neighbouring signs that survived on both pieces. Rare combinations counted more. We allowed for the amount of text on the smaller piece and ignored signs supplied by editors.",
+     "ru": "Искали пары соседних знаков, уцелевшие на обоих кусках. Редкие сочетания ценились выше. Учли объём текста на меньшем куске. Дополнения издателей пропустили."
     },
     "icon": "text"
    },
    {
     "title": {
-     "en": "Joins against copies",
-     "ru": "Стыки против копий"
+     "en": "Allow for text length",
+     "ru": "Учли длину текста"
     },
     "text": {
-     "en": "We compared joins with each kind of copy separately. Against the inferred copies we used only the 270 joins in which each piece has a text of its own.",
-     "ru": "Стыки сравнили с каждым видом копий отдельно. Против выведенных копий взяли только 270 стыков, где у каждого куска свой текст."
+     "en": "We compared each join with each copy. Longer texts have more chances to match. We repeated the count in six groups, using the number of surviving signs on the piece with less text. We estimated the spread by tablet.",
+     "ru": "Каждый стык сравнили с каждой копией. Чем длиннее текст, тем больше возможностей для совпадений. Повторили подсчёт в шести группах. Для каждой пары группу определяли по числу уцелевших знаков на куске с более коротким текстом. Разброс оценили по табличкам."
     },
-    "icon": "compare"
+    "icon": "measure"
    },
    {
     "title": {
-     "en": "Similar size",
-     "ru": "Близкий размер"
+     "en": "Try copies with no shared passage",
+     "ru": "Взяли копии без общих строк"
     },
     "text": {
-     "en": "Larger pieces share more by themselves, so we repeated the count inside six groups of similar size. The margin of error was worked out over tablets.",
-     "ru": "У крупных кусков общего больше само собой, поэтому счёт повторили внутри шести групп близкого размера. Погрешность оценили по табличкам."
+     "en": "If a passage on one piece of a known join also survived on a different tablet, we treated that tablet as a copy for the second piece too. We compared 194 such pairs with 270 joins where both pieces had their own text. Short groups of signs can recur even when no passage matches.",
+     "ru": "Если на другой табличке повторялся отрывок с одного куска известного стыка, её считали копией и для второго куска. Сравнили 194 такие пары с 270 стыками, где у каждого куска был свой текст. Даже без общих строк могут повторяться отдельные сочетания знаков."
     },
-    "icon": "measure"
+    "icon": "compare"
    }
   ],
   "flow": {
    "nodes": [
     {
-     "id": "a",
+     "id": "j",
      "icon": "pieces",
      "label": {
       "en": "396 joins",
@@ -397,99 +397,103 @@
      "role": "input"
     },
     {
-     "id": "b",
-     "icon": "text",
-     "label": {
-      "en": "202 copies from notes",
-      "ru": "202 копии из заметок"
-     },
-     "role": "input"
-    },
-    {
      "id": "c",
      "icon": "list",
      "label": {
-      "en": "194 inferred copies",
-      "ru": "194 выведенные копии"
+      "en": "202 selected copies",
+      "ru": "202 отобранные копии"
      },
-     "role": "input"
+     "role": "baseline"
     },
     {
-     "id": "d",
-     "icon": "measure",
+     "id": "m",
+     "icon": "text",
      "label": {
-      "en": "Count shared text",
-      "ru": "Считаем общий текст"
+      "en": "Compare repeated sign pairs",
+      "ru": "Сравнить повторы соседних знаков"
      },
      "role": "action"
     },
     {
-     "id": "e",
-     "icon": "compare",
+     "id": "s",
+     "icon": "measure",
      "label": {
-      "en": "Pieces of similar size",
-      "ru": "Куски близкого размера"
+      "en": "Similar text lengths",
+      "ru": "Тексты близкой длины"
      },
      "role": "control"
     },
     {
-     "id": "f",
+     "id": "n",
+     "icon": "pieces",
+     "label": {
+      "en": "194 possible copies without a shared passage",
+      "ru": "194 предполагаемые копии без общего отрывка"
+     },
+     "role": "control"
+    },
+    {
+     "id": "r",
      "icon": "count",
      "label": {
-      "en": "85.8 and 57.7",
-      "ru": "85,8 и 57,7"
+      "en": "How often the copy has more matches",
+      "ru": "Как часто больше совпадений у копии"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "a",
-     "d"
-    ],
-    [
-     "b",
-     "d"
+     "j",
+     "m"
     ],
     [
      "c",
-     "d"
+     "m"
     ],
     [
-     "d",
-     "e"
+     "m",
+     "s"
     ],
     [
-     "d",
-     "f"
+     "m",
+     "n"
     ],
     [
-     "e",
-     "f"
+     "m",
+     "r"
+    ],
+    [
+     "s",
+     "r"
+    ],
+    [
+     "n",
+     "r"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "Copies repeat a place of the text; pieces of one tablet split it.",
-    "ru": "Копии повторяют место текста, куски одной таблички делят его."
+    "en": "Look for the same sequence of signs on both pieces. Parts of one line can also survive on separate pieces without any repeated signs.",
+    "ru": "Посмотрите, повторяется ли на двух кусках одна цепочка знаков. Бывает и так, что на кусках сохранились разные части одной строки без повторов."
    }
   },
   "yes_if": {
-   "en": "The whole margin is above 50, and pieces of similar size give more than 60.",
-   "ru": "Вся погрешность выше 50, а на кусках близкого размера больше 60."
+   "en": "For the selected copies the lower bound must exceed 50%. The score for texts of similar length must exceed 60%.",
+   "ru": "Для отобранных копий нижняя граница должна быть выше 50%. При близкой длине текстов результат должен быть выше 60%."
   },
   "no_if": {
-   "en": "The whole margin is below 60.",
-   "ru": "Вся погрешность ниже 60."
+   "en": "The upper bound for the selected copies is below 60%.",
+   "ru": "У отобранных копий верхняя граница ниже 60%."
   },
   "rule_timing": {
-   "en": "The threshold was put into this form after the count, when the result was known.",
-   "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
+   "en": "We set these thresholds after seeing the results.",
+   "ru": "В таком виде пороги задали после подсчёта."
   },
   "result": {
-   "en": "The 202 chosen copies share more text than joins in 85.8 comparisons of 100 (margin 81.3 to 89.6; 396 joins), and in 81.5 inside groups of similar size. For inferred copies it is only 57.7 (51.3 to 63.9; 270 joins, 194 copies), little better than guessing.",
-   "ru": "У 202 отобранных копий общего текста больше, чем у стыков, в 85,8 сравнения из 100 (погрешность 81,3–89,6; 396 стыков), внутри групп близкого размера в 81,5. У выведенных копий только в 57,7 (51,3–63,9; 270 стыков, 194 копии): чуть лучше угадывания."
+   "en": "For the 202 selected copies the score was 85.8%. Including all 626 copies named by scholars gave 78.1% (73.4% to 82.5%), or 77.0% for similar text lengths. For the 194 pairs with no shared passage the score was only 57.7% (51.3% to 63.9%), much closer to a random choice.",
+   "ru": "На 202 отобранных копиях получили 85,8%. Если взять все 626 копий из заметок учёных, получится 78,1% (от 73,4% до 82,5%), а при близкой длине текстов — 77,0%. На 194 парах без общего отрывка вышло лишь 57,7% (от 51,3% до 63,9%). Это гораздо ближе к случайному выбору."
   },
   "chart": {
    "metrics": [
@@ -498,57 +502,74 @@
     "inferred"
    ],
    "axis": {
-    "en": "in how many comparisons of 100 the copy shares more text than the join",
-    "ru": "в скольких сравнениях из 100 общего текста больше у копии, чем у стыка"
+    "en": "Comparisons favouring the copy per 100, ties count half",
+    "ru": "Победы копии на 100 сравнений, за ничью полбалла"
    },
    "zero": {
-    "en": "guessing gives 50 of 100",
-    "ru": "угадывание — это 50 из 100"
+    "en": "50 is the score for a random choice",
+    "ru": "50 даёт случайный выбор"
    },
-   "threshold": 0.5
+   "threshold": 0.5,
+   "labels": {
+    "named": {
+     "en": "202 selected copies and 396 joins",
+     "ru": "202 отобранные копии и 396 стыков"
+    },
+    "equal_size": {
+     "en": "Within groups of similar text length",
+     "ru": "Тексты близкой длины"
+    },
+    "inferred": {
+     "en": "194 possible copies without a shared passage and 270 joins",
+     "ru": "194 предполагаемые копии без общего отрывка и 270 стыков"
+    }
+   },
+   "threshold_for": [
+    "named"
+   ]
   },
   "meaning": {
-   "en": "Much shared text is a reason to reject a pair. No shared text is not a reason to accept it.",
-   "ru": "Много общего текста — повод отклонить пару. Отсутствие общего — не повод её принять."
+   "en": "We selected most copies because they shared a passage. This made the task easier. A lack of overlap cannot confirm a join.",
+   "ru": "Большинство копий отобрали именно по совпадению текста. Это облегчило задачу. Отсутствие повторов не доказывает, что куски от одной таблички."
   },
   "doubt": {
-   "en": "85.8 is too high: 173 of the 202 copies were taken because a program had already found a shared passage in them. With all 626 copies named by scholars it is 78.1 (margin 73.4 to 82.5), and 77.0 at similar size: the verdict stands, the number is lower. The inferred copies have no such passage by construction, so 57.7 is partly built in. All of this was counted on the working half; there was no separate test.",
-   "ru": "85,8 завышено: 173 из 202 копий взяли потому, что программа уже нашла в них общий отрывок. Со всеми 626 копиями, названными учёными, выходит 78,1 (погрешность 73,4–82,5), при близком размере 77,0: вывод держится, число ниже. У выведенных копий такого отрывка нет по построению, поэтому 57,7 отчасти заложено заранее. Всё это посчитано на рабочей половине, отдельной проверки не было."
+   "en": "In 173 of the 202 selected pairs, the program had already found a matching passage. In the other test we deliberately chose copies with no such passage. Selection helps explain the difference. We developed and tested the method on the same tablets.",
+   "ru": "В 173 из 202 отобранных пар программа уже нашла общий отрывок. Для второй проверки специально взяли копии без такого отрывка. Отбор отчасти объясняет разницу. Способ подбирали и проверяли на одних табличках."
   },
   "lost": null,
   "sizes": {
    "base": {
     "text": {
-     "en": "792 known pairs: 396 joins, 202 copies named by scholars, 194 inferred. 424 more pairs that scholars called copies were left out, because no shared passage was found in them.",
-     "ru": "792 известные пары: 396 стыков, 202 копии, названные учёными, 194 выведенные. Ещё 424 пары, которые учёные назвали копиями, не вошли: общего отрывка в них не нашли."
+     "en": "The table contains 792 pairs, including 396 joins, 202 copies from notes and 194 inferred copies. We left out 424 further pairs listed as copies where no shared passage was found.",
+     "ru": "В таблице 792 пары — 396 стыков, 202 копии из заметок и 194 копии, определённые косвенно. Ещё 424 пары из заметок не вошли в основной подсчёт, поскольку общего отрывка не нашли."
     },
     "source": "hypotheses/K2/data.csv; src/labels.py: doubt = «no shared surviving passage», его таблица labels.json, рабочая половина"
    },
    "train": {
     "text": {
-     "en": "Not trained: a fixed formula. How rare two neighbouring signs are was counted over 23,288 records.",
-     "ru": "Не обучали: формула постоянная. Редкость соседних знаков считали по 23 288 записям."
+     "en": "There was no training. We used 23,288 records to find how rare each combination of two signs was.",
+     "ru": "Обучения не было. Частоту сочетаний соседних знаков определили по 23 288 записям."
     },
     "source": "src/not_copy.py, features()"
    },
    "tune": {
     "text": {
-     "en": "The formula was settled on the same tablets; how many versions were tried is not recorded.",
-     "ru": "Формулу подобрали на тех же табличках; сколько вариантов пробовали, не записано."
+     "en": "We chose the formula on these tablets. We have no record of how many versions we tried.",
+     "ru": "Способ подсчёта подобрали на этих табличках. Число вариантов не записали."
     },
     "source": "card.json: variants = null; рабочие заметки, не опубликованы: src/check_notcopy.py, коммит 087ecd6"
    },
    "test": {
     "text": {
-     "en": "The same 792 pairs from the working half, 408 groups of tablets. No separate test half was used.",
-     "ru": "Те же 792 пары рабочей половины, 408 групп табличек. Отдельной проверочной половины не брали."
+     "en": "The 792 pairs came from 408 groups of tablets. We did not use the half set aside for independent checks.",
+     "ru": "В 792 пары вошли куски из 408 групп табличек. Половину для независимой проверки не использовали."
     },
     "source": "hypotheses/K2/data.csv, столбец group"
    },
    "counts": {
     "text": {
-     "en": "The copy shares more in 68,563 of 79,992 comparisons with copies named by scholars (135 ties), and in 28,867 of 52,380 with inferred ones (2,738 ties).",
-     "ru": "Общего больше у копии в 68 563 сравнениях из 79 992 с копиями, названными учёными (ничьих 135), и в 28 867 из 52 380 с выведенными (ничьих 2738)."
+     "en": "Selected copies had more matches in 68,563 of 79,992 comparisons, with 135 ties. The other group had 28,867 outright wins in 52,380 comparisons, with 2,738 ties.",
+     "ru": "У отобранных копий было больше совпадений в 68 563 сравнениях из 79 992, ещё 135 закончились вничью. Во второй группе было 28 867 побед в 52 380 сравнениях и 2 738 ничьих."
     },
     "source": "пересчёт hypotheses/K2/data.csv: каждый стык против каждой копии, столбец shared_text"
    }
@@ -561,6 +582,28 @@
    "77.0": "the same recount: 0.770 at equal size",
    "173": "labels.json, working half: named copies without the word duplicate, kept for a shared passage",
    "270": "hypotheses/K2/data.csv: rows with kind = join"
+  },
+  "comparison": {
+   "bars": [
+    {
+     "label": {
+      "en": "Selected copies from scholars’ notes",
+      "ru": "Копии, отобранные по заметкам учёных"
+     },
+     "metric": "named"
+    },
+    {
+     "label": {
+      "en": "Same test with similar text lengths",
+      "ru": "Те же пары с учётом длины текста"
+     },
+     "metric": "equal_size"
+    }
+   ],
+   "note": {
+    "en": "A tie counts as half a win. The first estimate ranges from 81.3% to 89.6%. This tells us how often the program chose correctly between two pairs. It cannot tell us whether any one pair is a copy.",
+    "ru": "За ничью давали полбалла. Первая оценка лежит в пределах от 81,3% до 89,6%. Это результат выбора из двух пар. По нему нельзя узнать вероятность того, что конкретная пара окажется копией."
+   }
   }
  }
 }

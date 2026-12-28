@@ -238,42 +238,42 @@
  },
  "page": {
   "title": {
-   "en": "Does the fine relief of a tablet’s front recognise its own back?",
-   "ru": "Узнаёт ли мелкий рельеф лица таблички её собственный оборот?"
+   "en": "Can tiny bumps on the front help us pick out a tablet’s back?",
+   "ru": "Можно ли по неровностям лицевой стороны узнать оборот таблички?"
   },
   "answer": {
-   "en": "On 123 tablets of 152 the front and the back are closer to each other in fine relief than to most other tablets. The signal is weak, and both sides come from one 3D scan: pieces that lay apart were not tested.",
-   "ru": "У 123 табличек из 152 лицо и оборот по мелкому рельефу ближе друг к другу, чем к большинству чужих. Сигнал слабый, и обе стороны взяты с одного 3D-скана: куски, лежавшие порознь, не проверяли."
+   "en": "The matching back had a modest advantage against one rival at a time. It came first among all the alternatives for only 13 of 152 tablets.",
+   "ru": "При выборе из двух оборотов у своего было небольшое преимущество. Среди всех вариантов он оказался первым лишь у 13 табличек из 152."
   },
   "why": {
-   "en": "On photos, light and camera hide the clay. A 3D scan keeps the relief without light or colour. If relief recognises a tablet, it could one day help to find joins, that is, pieces of one tablet.",
-   "ru": "На фото глину заслоняют свет и камера. 3D-скан хранит рельеф без света и цвета. Если рельеф узнаёт табличку, когда-нибудь он поможет искать стыки, то есть куски одной таблички."
+   "en": "A scan records small bumps and hollows in the clay without relying on colour or lighting. They might be similar on the two sides of one tablet.",
+   "ru": "Скан показывает мелкие выступы и впадины в глине независимо от её цвета и освещения. На двух сторонах одной таблички такие неровности могут быть похожи."
   },
   "claim": {
-   "en": "By the fine relief of the clay the front of a tablet is closer to its own back than to the backs of other tablets, and scanner noise taken alone cannot do the same.",
-   "ru": "По мелкому рельефу глины лицо таблички ближе к своему обороту, чем к чужим, и один шум сканера так не умеет."
+   "en": "The front should resemble its own back more often than a back from another tablet. The pattern of bumps should do better than a measure of scanner noise alone.",
+   "ru": "Лицевая сторона должна чаще походить на свой оборот, чем на чужой. По неровностям глины сравнение должно удаваться лучше, чем по одному признаку шума сканера."
   },
   "goal": {
    "kind": "own_vs_other",
    "direction": "up",
    "label": {
-    "en": "how many of 100 backs of other tablets are rightly placed further away than the tablet’s own",
-    "ru": "сколько из 100 чужих оборотов программа верно ставит дальше своего"
+    "en": "How often the matching side beat a side from another tablet",
+    "ru": "Как часто своя сторона выигрывала у одной чужой"
    },
    "before": {
     "value": 0.523,
     "metric": "noise",
     "say": {
-     "en": "52 by scanner noise",
-     "ru": "52 по шуму сканера"
+     "en": "52 per 100 by scanner noise",
+     "ru": "52 на 100 сравнений по шуму сканера"
     }
    },
    "after": {
     "value": 0.715,
     "metric": "score",
     "say": {
-     "en": "71.5 by relief",
-     "ru": "71,5 по рельефу"
+     "en": "71.5 per 100 by surface relief",
+     "ru": "71,5 на 100 сравнений по рельефу"
     }
    },
    "target": null
@@ -281,56 +281,56 @@
   "steps": [
    {
     "title": {
-     "en": "Took 3D scans",
-     "ru": "Взяли 3D-сканы"
+     "en": "Find patches without writing",
+     "ru": "Нашли участки без письма"
     },
     "text": {
-     "en": "264 scans of real tablets were set aside beforehand. On 152 both sides had enough clay without wedges.",
-     "ru": "264 скана настоящих табличек отложили заранее. У 152 на обеих сторонах хватило глины без клиньев."
+     "en": "We kept scans with enough bare clay between wedge marks on both sides.",
+     "ru": "Отобрали сканы, где с обеих сторон между клиньями оставалось достаточно глины без оттисков."
     },
     "icon": "scan3d"
    },
    {
     "title": {
-     "en": "Measured the relief",
-     "ru": "Измерили рельеф"
+     "en": "Measure the bumps",
+     "ru": "Измерили неровности"
     },
     "text": {
-     "en": "In windows of 2 mm without wedges we measured roughness at 16 sizes, from 0.09 to 1.5 mm.",
-     "ru": "В окошках по 2 мм без клиньев измерили шероховатость на 16 размерах, от 0,09 до 1,5 мм."
+     "en": "In patches 2 mm across we measured roughness at 16 scales, from 0.09 to 1.5 mm.",
+     "ru": "На участках по 2 мм измерили шероховатость в 16 масштабах, от 0,09 до 1,5 мм."
     },
     "icon": "measure"
    },
    {
     "title": {
-     "en": "Own against others",
-     "ru": "Свой против чужих"
+     "en": "Try one rival at a time",
+     "ru": "Сравнили обороты по два"
     },
     "text": {
-     "en": "The front was compared with its own back and with the backs of at least 5 other tablets of similar length and scan detail. Then the back with the fronts.",
-     "ru": "Лицо сравнили со своим оборотом и с оборотами не меньше 5 чужих табличек похожей длины и подробности скана. Потом оборот с лицами."
+     "en": "We compared the front with its own back and a rival’s back. We used tablets of similar length and scan detail. We then reversed the search, starting from the back.",
+     "ru": "К лицевой стороне подбирали оборот из двух — своего и чужого. Брали таблички близкой длины с похожей чёткостью скана. Затем повторили сравнение в обратную сторону, начиная с оборота."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Ruled out the scanner",
-     "ru": "Исключили сканер"
+     "en": "Check one source of noise",
+     "ru": "Проверили один признак шума"
     },
     "text": {
-     "en": "The same was done by one number: the strength of the finest ripple, where scanner noise shows.",
-     "ru": "То же сделали по одному числу: силе самой мелкой ряби, где виден шум сканера."
+     "en": "We repeated the comparison using only the strength of the finest ripples, where scanner noise can show up.",
+     "ru": "Повторили сравнение по силе самой мелкой ряби, в которой может проявляться шум сканера."
     },
     "icon": "scan3d"
    },
    {
     "title": {
-     "en": "Close numbers",
-     "ru": "Близкие номера"
+     "en": "Limit the museum numbers",
+     "ru": "Взяли близкие музейные номера"
     },
     "text": {
-     "en": "And once more only against tablets with close museum numbers, which could have been kept together. This was counted after the main result.",
-     "ru": "И ещё раз только против табличек с близкими музейными номерами: они могли храниться вместе. Это посчитали после главного результата."
+     "en": "After seeing the result, we kept only rivals with nearby museum numbers. Those tablets might have been stored together.",
+     "ru": "После основного подсчёта для сравнения оставили только таблички с близкими музейными номерами. Их могли хранить вместе."
     },
     "icon": "list"
    }
@@ -341,8 +341,8 @@
      "id": "in",
      "icon": "scan3d",
      "label": {
-      "en": "152 fronts and backs",
-      "ru": "152 лица и оборота"
+      "en": "Both sides of 152 scans",
+      "ru": "Обе стороны 152 табличек"
      },
      "role": "input"
     },
@@ -350,8 +350,8 @@
      "id": "our",
      "icon": "measure",
      "label": {
-      "en": "Relief without wedges",
-      "ru": "Рельеф без клиньев"
+      "en": "Compare clay between signs",
+      "ru": "Сравнить глину между знаками"
      },
      "role": "action"
     },
@@ -359,8 +359,8 @@
      "id": "base",
      "icon": "compare",
      "label": {
-      "en": "Backs of other tablets",
-      "ru": "Чужие обороты"
+      "en": "One side from another tablet",
+      "ru": "Сторона другой таблички"
      },
      "role": "baseline"
     },
@@ -368,8 +368,8 @@
      "id": "ctl",
      "icon": "scan3d",
      "label": {
-      "en": "Only scanner noise",
-      "ru": "Только шум сканера"
+      "en": "The finest ripples",
+      "ru": "Самая мелкая рябь"
      },
      "role": "control"
     },
@@ -377,8 +377,8 @@
      "id": "num",
      "icon": "list",
      "label": {
-      "en": "Only close numbers",
-      "ru": "Только близкие номера"
+      "en": "Nearby museum numbers",
+      "ru": "Близкие музейные номера"
      },
      "role": "control"
     },
@@ -386,8 +386,8 @@
      "id": "res",
      "icon": "count",
      "label": {
-      "en": "Own back is closer",
-      "ru": "Свой оборот ближе"
+      "en": "Which side is more similar?",
+      "ru": "Какая сторона больше похожа?"
      },
      "role": "result"
     }
@@ -429,87 +429,98 @@
   },
   "scene": {
    "idea": {
-    "en": "The front of a tablet looks for its own back by touch.",
-    "ru": "Лицо таблички на ощупь ищет свой оборот."
+    "en": "The front and its own back come from one scan. Compare the bumps between signs with those on one other tablet. Each comparison has just two possible backs.",
+    "ru": "Лицевая сторона и её оборот взяты с одного скана. Сравните неровности между знаками с неровностями на другой табличке. В каждом сравнении всего два оборота."
    }
   },
   "yes_if": {
-   "en": "The whole interval lies above 50 of 100, and relief beats scanner noise: the whole interval of that difference is above zero.",
-   "ru": "Весь интервал выше 50 из 100, и рельеф обходит шум сканера: весь интервал этой разницы выше нуля."
+   "en": "The lower end for the matching side winning by relief must exceed 50%. The lower end of the gain over scanner noise must also exceed zero.",
+   "ru": "По рельефу своя сторона должна выигрывать больше 50% сравнений даже по нижней границе. Нижняя граница выигрыша по сравнению с шумом сканера должна быть выше нуля."
   },
   "no_if": {
-   "en": "The upper end of the interval is below 55 of 100.",
-   "ru": "Верхний край интервала ниже 55 из 100."
+   "en": "Even the upper end of the win rate for surface relief is below 55%.",
+   "ru": "По рельефу даже верхняя граница доли побед ниже 55%."
   },
   "rule_timing": {
-   "en": "The condition for “yes” was written before counting, but in private notes: an outsider cannot check that. The condition for “no” was added later, with the card.",
-   "ru": "Условие «да» записано до счёта, но в личных заметках: со стороны это не проверить. Условие «нет» добавили позже, вместе с карточкой."
+   "en": "The success condition was in private notes before counting. Others cannot check the date. The failure threshold was added when the card was written.",
+   "ru": "Условие успеха заранее записали в личных заметках. Со стороны дату проверить нельзя. Порог неудачи добавили при составлении карточки."
   },
   "result": {
-   "en": "On average 71.5 backs of other tablets out of 100 were further away than the own one (50 is guessing; 152 tablets), interval from 67 to 76. Scanner noise gave 52. Relief did better than noise on 115 tablets, worse on 36. The own side was the closest of all on only 13. Among close numbers (121 tablets) the result is 69.",
-   "ru": "В среднем дальше своего оказались 71,5 чужих оборота из 100 (50 — угадывание; 152 таблички), интервал от 67 до 76. Шум сканера дал 52. Рельеф лучше шума у 115 табличек, хуже у 36. Самой близкой из всех своя сторона была только у 13. Среди близких номеров (121 табличка) вышло 69."
+   "en": "The matching side won 71.5% of comparisons by relief, with a range from 67% to 76%. Compared with scanner noise, relief added 19.1 wins per 100, calculated before rounding. On 121 tablets with nearby museum numbers the matching side won 69% of comparisons. We would not use surface texture alone to pick matching fragments.",
+   "ru": "По рельефу своя сторона выиграла 71,5% сравнений при разбросе от 67% до 76%. В сравнении с шумом сканера рельеф добавил 19,1 победы на 100 сравнений. Разницу считали до округления. На 121 табличке с близкими музейными номерами свой оборот выигрывал в 69% сравнений. Подбирать обломки по одним неровностям глины пока нельзя."
   },
   "chart": {
    "metrics": [
     "score",
-    "close_numbers",
-    "noise"
+    "noise",
+    "close_numbers"
    ],
    "axis": {
-    "en": "share of other tablets’ backs placed further away than the own back",
-    "ru": "доля чужих оборотов, которые оказались дальше своего"
+    "en": "Wins for the matching side per 100 comparisons",
+    "ru": "Победы своей стороны на 100 сравнений"
    },
    "zero": {
-    "en": "50 of 100 is guessing",
-    "ru": "50 из 100 — угадывание"
+    "en": "At 50 either side wins equally often",
+    "ru": "При 50 своя и чужая стороны выигрывают одинаково часто"
    },
-   "threshold": null
+   "threshold": 0.55,
+   "labels": {
+    "score": {
+     "en": "Surface relief, 152 tablets",
+     "ru": "Рельеф, 152 таблички"
+    },
+    "noise": {
+     "en": "Scanner noise, same tablets",
+     "ru": "Шум сканера, те же таблички"
+    },
+    "close_numbers": {
+     "en": "Relief, nearby museum numbers only",
+     "ru": "Рельеф, только близкие музейные номера"
+    }
+   }
   },
   "meaning": {
-   "en": "Relief seems to tell more about the clay than a photo does, though the two were not compared directly. It is too weak to find joins by itself. It might become a small extra argument when both pieces are scanned, but that has not been tested.",
-   "ru": "Похоже, рельеф говорит о глине больше, чем фото, хотя прямо их не сравнивали. Искать стыки по нему одному нельзя. Он мог бы стать слабым доводом, если отсканированы оба куска, но это не проверено."
+   "en": "Both sides came from the same scan. We did not test fragments scanned separately or compare scans with photos.",
+   "ru": "Обе стороны брали с одного скана. Обломки, снятые порознь, не проверяли. С фотографиями сканы не сравнивали."
   },
   "doubt": {
-   "en": "Both sides come from one scan of one object; the archives we have contain only one pair of pieces of one tablet scanned apart. Scanner noise was described by one number and relief by 16, so the comparison may favour relief.",
-   "ru": "Обе стороны взяты с одного скана одного предмета; в доступных архивах лишь одна пара кусков одной таблички, снятых порознь. Шум сканера описан одним числом, рельеф 16 числами, поэтому сравнение может быть на стороне рельефа."
+   "en": "Both sides shared a scan. We used 16 measurements of the relief and only one of scanner noise, which may favour relief. Other effects of scanning remain possible. The available archives contained only one pair of fragments of the same tablet scanned apart, too few to test a search for matching pieces.",
+   "ru": "Обе стороны сканировали вместе. Рельеф описывали 16 числами, шум сканера — одним. У рельефа могло быть преимущество из-за самой подробности измерений. Другие следы сканирования исключить нельзя. В доступных архивах нашлась всего одна пара отдельно отсканированных обломков одной таблички. Проверить на ней поиск пар нельзя."
   },
-  "lost": {
-   "en": "The code is not published.",
-   "ru": "Код не выложен."
-  },
+  "lost": null,
   "sizes": {
    "base": {
     "text": {
-     "en": "Usually 49 similar tablets for each, out of 428 measured scans; at least 5 of them had to have the needed side",
-     "ru": "Обычно 49 похожих табличек на каждую, из 428 измеренных сканов; нужная сторона должна быть хотя бы у 5 из них"
+     "en": "428 measured scans. Each tablet typically had 49 similar rivals. At least 5 had to show the side we needed.",
+     "ru": "Измерили 428 сканов. На каждую табличку обычно находилось 49 похожих. Хотя бы у 5 должна была быть видна нужная сторона."
     },
     "source": "tablet-joins data/texture/step3-test.txt:1 (медиана 49), step3-tune.txt:1 (164 + 264 скана); src/texture/step3.py:40–44"
    },
    "train": {
     "text": {
-     "en": "Not trained",
-     "ru": "Не обучали"
+     "en": "The method needed no training.",
+     "ru": "Обучение не требовалось."
     },
     "source": "tablet-joins src/texture/step3.py:23–25"
    },
    "tune": {
     "text": {
-     "en": "164 scans (92 with both sides), 23 ways of measuring",
-     "ru": "164 скана (92 с обеими сторонами), 23 способа измерения"
+     "en": "We tried 23 ways to measure similarity on 164 scans. Of these, 92 had two usable sides.",
+     "ru": "На 164 сканах попробовали 23 способа измерить сходство. У 92 подходили обе стороны."
     },
     "source": "tablet-joins data/texture/step3-tune.txt:1, 3–25"
    },
    "test": {
     "text": {
-     "en": "264 scans set aside (152 with both sides); the main count was made once",
-     "ru": "264 отложенных скана (152 с обеими сторонами); главный счёт сделан один раз"
+     "en": "We set aside 264 scans. We ran the main check once on the 152 with two usable sides.",
+     "ru": "Из 264 отложенных сканов для 152 подошли обе стороны. Основную проверку провели один раз."
     },
     "source": "tablet-joins data/texture/step3-test.txt:1; git e8663af (выбор меры до счёта)"
    },
    "counts": {
     "text": {
-     "en": "Own side closer than most others on 123 tablets of 152 by relief, on 76 by scanner noise",
-     "ru": "Своя сторона ближе большинства чужих у 123 табличек из 152 по рельефу, у 76 по шуму сканера"
+     "en": "The matching side beat most rivals on 123 of 152 tablets by relief and on 76 by scanner noise. Relief scored higher than noise on 115 tablets and lower on 36. On 13 tablets the matching side beat every rival by relief.",
+     "ru": "Своя сторона обошла большинство чужих на 123 табличках из 152 по рельефу и на 76 по шуму сканера. Рельеф дал результат выше шума на 115 табличках и ниже на 36. На 13 табличках своя сторона по рельефу опередила все чужие."
     },
     "source": "пересчёт из data.csv C4 (152 строки)"
    }
@@ -522,6 +533,28 @@
    "36": "пересчёт из data.csv C4",
    "13": "пересчёт из data.csv C4",
    "121": "tablet-joins data/texture/step3b.txt:2"
+  },
+  "comparison": {
+   "bars": [
+    {
+     "label": {
+      "en": "Small bumps and hollows",
+      "ru": "Мелкие неровности глины"
+     },
+     "metric": "score"
+    },
+    {
+     "label": {
+      "en": "One measure of scanner noise",
+      "ru": "Один признак шума сканера"
+     },
+     "metric": "noise"
+    }
+   ],
+   "note": {
+    "en": "Each tablet counts equally. The pattern of bumps gave 14.1 to 24.6 more wins per 100 comparisons than one measure of scanner noise. Each comparison had just one rival.",
+    "ru": "У всех табличек одинаковый вес. По неровностям глины получали на 14,1–24,6 победы больше на 100 сравнений, чем по одному признаку шума сканера. Каждый раз соперник только один."
+   }
   }
  }
 }

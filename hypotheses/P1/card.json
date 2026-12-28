@@ -164,8 +164,8 @@
   "ru": "Запускать здесь пока нечего: числа взяты из наших записей."
  },
  "verdict_differs": {
-  "en": "Closed is our decision to stop here. By the rule the result is \"not proven\".",
-  "ru": "«Закрыто» значит, что мы решили остановиться. По правилу итог: «не доказано»."
+  "en": "We chose to stop here. By the rule we set, the result is “Not proven”.",
+  "ru": "Остановиться решили мы сами. По заданному правилу итог — «Не доказано»."
  },
  "needs": {
   "tier": 2,
@@ -253,88 +253,88 @@
  },
  "page": {
   "title": {
-   "en": "Do strange numbers on photos reveal unrecorded joins?",
-   "ru": "Выдают ли чужие номера на фото незаписанные стыки?"
+   "en": "Did extra museum numbers in photos reveal an unrecorded join?",
+   "ru": "Помогли ли лишние номера на фото найти неучтённый стык?"
   },
   "answer": {
-   "en": "Among 62 strange numbers no new join was found: the catalogues already link 32 of them with the same tablet, and 26 of the other 30 look like misread digits.",
-   "ru": "Среди 62 чужих номеров нового стыка не нашлось: 32 каталоги уже связывают с той же табличкой, а из остальных 30 на ошибку чтения похожи 26."
+   "en": "None of the 62 numbers confirmed a previously unrecorded link between pieces of the same tablet. Four cases remain unexplained.",
+   "ru": "Ни один из 62 номеров не помог доказать, что в каталоге пропустили связь двух кусков одной таблички. Четыре случая остались без объяснения."
   },
   "why": {
-   "en": "A museum piece has its own number written on it. Some photos also show a strange one: neither the piece’s own nor that of a known neighbour. It could mean a join (two pieces of one tablet) that museum staff glued together and no catalogue lists.",
-   "ru": "На музейном куске написан его номер. На некоторых фото виден и чужой: это не номер самого куска и не номер известного соседа. За ним мог стоять стык (два куска одной таблички), который в музее склеили, а в каталог не внесли."
+   "en": "A museum marks each piece with a number. A photo of pieces glued together may show a number missing from our record. Did we overlook a second piece or did the program misread a digit?",
+   "ru": "На каждом музейном обломке стоит номер. На снимке склеенной таблички порой виден ещё один номер, которого нет в нашей записи. Мы упустили второй кусок или программа ошиблась в цифре?"
   },
   "claim": {
-   "en": "Among the 62 strange numbers that a program read on photos there is at least one join that neither of the two large catalogues, CDLI and eBL, records.",
-   "ru": "Среди 62 чужих номеров, которые программа прочитала на фото, есть хотя бы один стык, не записанный ни в одном из двух больших каталогов, CDLI и eBL."
+   "en": "At least one extra number will lead to a confirmed pair of pieces from the same tablet with no link in the two catalogues we checked.",
+   "ru": "Хотя бы по одному лишнему номеру удастся подтвердить, что два куска принадлежат одной табличке, хотя в проверенных каталогах связь не указана."
   },
   "goal": {
    "kind": "new_joins",
    "direction": "up",
    "label": {
-    "en": "how many proven joins missing from the catalogues",
-    "ru": "сколько доказанных стыков, которых нет в каталогах"
+    "en": "What the extra numbers on the photos led to",
+    "ru": "Что выяснили при проверке лишних номеров"
    },
    "before": null,
    "after": {
     "value": 0,
     "metric": "unlisted",
     "say": {
-     "en": "0 of 62 numbers",
-     "ru": "0 из 62 номеров"
+     "en": "No unrecorded joins confirmed among 62 numbers",
+     "ru": "Среди 62 номеров нет подтверждённых неучтённых стыков"
     }
    },
    "target": {
     "value": 1,
     "metric": null,
     "say": {
-     "en": "at least one",
-     "ru": "хотя бы один"
+     "en": "At least one confirmed case",
+     "ru": "Хотя бы один подтверждённый случай"
     }
    }
   },
   "steps": [
    {
     "title": {
-     "en": "Look at photos",
-     "ru": "Просмотр фото"
+     "en": "Look for glued pieces",
+     "ru": "Нашли снимки склеенных кусков"
     },
     "text": {
-     "en": "A language model looked at reduced photos of 1,582 pieces and marked the glued ones. The numbers were read by another program, an ordinary text reader, on 1,569 photos.",
-     "ru": "Языковая модель просмотрела уменьшенные фото 1582 кусков и отметила склеенные. Номера читала другая программа, обычный распознаватель текста, на 1569 фото."
+     "en": "An AI model marked glued pieces on reduced photos of 1,582 pieces. A separate program read the museum numbers on 1,569 photos.",
+     "ru": "На уменьшенных снимках 1 582 кусков языковая модель отметила склейки. Другая программа прочла музейные номера на 1 569 фотографиях."
     },
     "icon": "photo"
    },
    {
     "title": {
-     "en": "Strange numbers",
-     "ru": "Чужие номера"
+     "en": "Pick out extra numbers",
+     "ru": "Отобрали лишние номера"
     },
     "text": {
-     "en": "Numbers of one kind only were taken: collection K, 3 to 5 digits, on the 1,177 photos of pieces from the same collection. We kept those that clearly differ from the piece’s own number and from its known neighbours: 62 numbers on 50 photos.",
-     "ru": "Брали номера только одного вида: собрание K, от 3 до 5 цифр, на 1177 фото кусков того же собрания. Оставили те, что заметно отличаются от номера самого куска и его известных соседей: 62 номера на 50 фото."
+     "en": "On photos from collection K we looked for numbers with 3 to 5 digits. We kept those clearly different from the number of the piece and any known piece of the same tablet.",
+     "ru": "На снимках из собрания K искали номера длиной от 3 до 5 цифр. Оставили те, что заметно отличаются от номера самого обломка и номеров известных частей той же таблички."
     },
     "icon": "list"
    },
    {
     "title": {
-     "en": "Two catalogues",
-     "ru": "Два каталога"
+     "en": "Look in both catalogues",
+     "ru": "Сверили два каталога"
     },
     "text": {
-     "en": "Each number was looked up in the whole of CDLI, but in eBL only among the records downloaded by 24 December 2026.",
-     "ru": "Каждый номер искали во всём CDLI, а в eBL только среди карточек, скачанных к 24 декабря 2026."
+     "en": "We checked every number in CDLI and in the eBL records we had downloaded by 24 December 2026.",
+     "ru": "Каждый номер искали в CDLI и в записях eBL, которые успели скачать к 24 декабря 2026 года."
     },
     "icon": "search"
    },
    {
     "title": {
-     "en": "Misread digits",
-     "ru": "Ошибки чтения"
+     "en": "Check for mistakes",
+     "ru": "Сравнили цифры"
     },
     "text": {
-     "en": "A number linked with the tablet nowhere may simply be misread, so we looked whether it resembles one recorded with it. Pure coincidence is rare: on 6,850 random pairs of pieces the program read the other piece’s number once.",
-     "ru": "Номер, нигде не связанный с табличкой, мог быть просто неверно прочитан, поэтому смотрели, не похож ли он на записанный при ней. Чистое совпадение редко: на 6850 случайных парах кусков программа прочла номер второго куска один раз."
+     "en": "We compared the remaining numbers with those on record for the tablet. In a separate check of 6,850 random pairs the program read the other piece’s number once.",
+     "ru": "Оставшиеся номера сравнили с уже известными для этой таблички. Отдельно проверили 6 850 случайных пар. Программа лишь раз прочла на одном куске номер другого."
     },
     "icon": "judge"
    }
@@ -345,8 +345,8 @@
      "id": "a",
      "icon": "photo",
      "label": {
-      "en": "1,177 photos, collection K",
-      "ru": "1177 фото собрания K"
+      "en": "Photos from collection K",
+      "ru": "Снимки из собрания K"
      },
      "role": "input"
     },
@@ -354,35 +354,35 @@
      "id": "b",
      "icon": "list",
      "label": {
-      "en": "62 strange numbers",
-      "ru": "62 чужих номера"
+      "en": "Select extra museum numbers",
+      "ru": "Отобрали лишние номера"
      },
-     "role": "input"
+     "role": "action"
     },
     {
      "id": "c",
      "icon": "search",
      "label": {
-      "en": "Look up in CDLI",
-      "ru": "Поиск в CDLI"
+      "en": "Check CDLI and available eBL records",
+      "ru": "Сверили CDLI и доступные записи eBL"
      },
      "role": "action"
     },
     {
      "id": "d",
-     "icon": "search",
+     "icon": "judge",
      "label": {
-      "en": "Look up in eBL",
-      "ru": "Поиск в eBL"
+      "en": "Similar digits",
+      "ru": "Похожие цифры"
      },
-     "role": "action"
+     "role": "control"
     },
     {
      "id": "e",
-     "icon": "judge",
+     "icon": "shuffle",
      "label": {
-      "en": "Misread digits?",
-      "ru": "Ошибка чтения?"
+      "en": "Random pairs",
+      "ru": "Случайные пары"
      },
      "role": "control"
     },
@@ -390,8 +390,8 @@
      "id": "f",
      "icon": "count",
      "label": {
-      "en": "New joins: 0",
-      "ru": "Новых стыков: 0"
+      "en": "Separate recorded links from unexplained cases",
+      "ru": "Отделили известные связи от неясных случаев"
      },
      "role": "result"
     }
@@ -406,16 +406,16 @@
      "c"
     ],
     [
-     "b",
+     "c",
      "d"
     ],
     [
-     "c",
+     "b",
      "e"
     ],
     [
      "d",
-     "e"
+     "f"
     ],
     [
      "e",
@@ -425,25 +425,25 @@
   },
   "scene": {
    "idea": {
-    "en": "A stranger's number on a glued tablet: a forgotten join or a misread digit?",
-    "ru": "Чужой номер на склеенной табличке: забытый стык или неверно прочитанная цифра?"
+    "en": "The numbers in the drawing are invented. The first step is to check the digits and look up both pieces.",
+    "ru": "Номера на рисунке вымышлены. Сначала нужно сверить цифры и найти записи об обоих кусках."
    }
   },
   "yes_if": {
-   "en": "At least one number proves to be a join missing from both catalogues.",
-   "ru": "Хотя бы один номер оказался стыком, которого нет в обоих каталогах."
+   "en": "At least one number must lead to a confirmed join missing from both catalogues.",
+   "ru": "Хотя бы один номер должен привести к подтверждённому стыку, который не указан ни в одном из двух каталогов."
   },
   "no_if": {
-   "en": "We can show that such joins are fewer than 5 of 100 numbers. Zero of 62 falls just short of that: the margin reaches about 6.",
-   "ru": "Показано, что таких стыков меньше 5 на 100 номеров. Нуля из 62 для этого чуть не хватает: погрешность доходит примерно до 6."
+   "en": "The upper end of the range for such joins must be below 5 per 100 numbers. The earlier account mentioned roughly 6 per 100, but the card records no upper bound for this count.",
+   "ru": "Верхняя граница оценки должна быть ниже 5 таких стыков на 100 номеров. В прежнем описании упоминалась оценка около 6 на 100. В карточке верхняя граница для этого подсчёта не записана."
   },
   "rule_timing": {
-   "en": "The threshold was put into this form after the count, when the result was known.",
-   "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
+   "en": "We wrote the thresholds in this form after the count.",
+   "ru": "В таком виде пороги записали после подсчёта."
   },
   "result": {
-   "en": "Of 62 numbers, 30 are already recorded in CDLI with the same tablet and 2 are joined in eBL. The other 30 are linked with that tablet nowhere: 26 of them resemble a number recorded with it, 21 being one digit off, and four are not explained.",
-   "ru": "Из 62 номеров 30 уже записаны в CDLI при той же табличке, ещё 2 соединены в eBL. Остальные 30 нигде с ней не связаны: 26 похожи на записанный при ней номер, причём 21 отличается на одну цифру, а четыре не объяснены."
+   "en": "The catalogues already linked 32 numbers to the tablet in the photo. Of the 30 left, 26 resembled a number already on record, including 21 that differed by one digit. We confirmed no unrecorded join.",
+   "ru": "В каталогах уже была указана связь 32 номеров с табличкой на фото. Из 30 оставшихся номеров 26 похожи на записанный при этой табличке номер, в том числе 21 отличается лишь одной цифрой. Неучтённых стыков подтвердить не удалось."
   },
   "chart": {
    "metrics": [
@@ -451,60 +451,70 @@
     "unlisted"
    ],
    "axis": {
-    "en": "how many numbers of 100 (there were 62 in all)",
-    "ru": "сколько номеров из 100 (всего их было 62)"
+    "en": "Share per 100 numbers, by catalogue finding",
+    "ru": "Сколько номеров на 100 пришлось на каждый исход сверки"
    },
    "zero": {
-    "en": "zero means that there are no such numbers",
-    "ru": "ноль значит, что таких номеров нет"
+    "en": "0 means no numbers in that group",
+    "ru": "0 означает, что таких номеров нет"
    },
-   "threshold": null
+   "threshold": null,
+   "labels": {
+    "listed": {
+     "en": "Listed as the same tablet in CDLI",
+     "ru": "В CDLI отнесены к одной табличке"
+    },
+    "unlisted": {
+     "en": "Confirmed joins missing from both catalogues",
+     "ru": "Подтверждённые стыки, пропущенные в обоих каталогах"
+    }
+   }
   },
   "meaning": {
-   "en": "A strange number on a photo is not yet a find. First check whether it was misread and whether the other catalogue already knows the link.",
-   "ru": "Чужой номер на фото ещё не находка. Сначала надо проверить, не ошибка ли это чтения и не знает ли об этой связи другой каталог."
+   "en": "We stopped after checking the full CDLI catalogue and part of the eBL library. A missing entry alone cannot establish that the pieces belong together.",
+   "ru": "Мы проверили весь каталог CDLI и часть библиотеки eBL. На этом остановились. Отсутствие записи ещё не доказывает, что куски от одной таблички."
   },
   "doubt": {
-   "en": "eBL was checked only in part: by that day we had the records of a minority of its pieces. Other kinds of numbers were not read at all. Four cases were left unresolved.",
-   "ru": "eBL проверили лишь отчасти: к тому дню у нас были карточки меньшей части его кусков. Номера других видов не читали вовсе. Четыре случая так и не разобрали."
+   "en": "The eBL records we had covered only a minority of its pieces. We looked for one kind of museum number. Similar digits suggest a reading error but cannot prove it. The four unresolved cases could change the count.",
+   "ru": "У нас были записи лишь о меньшей части обломков eBL. Искали номера только одного вида. Сходство цифр наводит на мысль об ошибке чтения, но само по себе её не доказывает. Четыре неразобранных случая могут изменить итог."
   },
   "lost": {
-   "en": "Which language model marked the photos, with what instructions, and which version of the photos it saw were not recorded; the code is not published.",
-   "ru": "Не записано, какая языковая модель размечала фото, по какой инструкции и какой версии были фото; код не выложен."
+   "en": "The model used to mark photos, its instructions and the version of the photos. The code is unpublished.",
+   "ru": "Название модели для разметки фото, её инструкция и версия снимков. Код не опубликован."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "1,569 photos were read, 1,177 of them of pieces from collection K. Strange numbers were sought only on those and turned up on 50.",
-     "ru": "Прочитали 1569 фото, из них 1177 — куски собрания K. Чужие номера искали только на них, нашлись на 50."
+     "en": "Of 1,569 photos read, 1,177 showed pieces from collection K. We looked for extra numbers only on these photos and found them on 50.",
+     "ru": "Из 1 569 снимков, на которых читали номера, 1 177 относились к собранию K. Только на них искали лишние номера и нашли их на 50 снимках."
     },
     "source": "рабочие заметки, не опубликованы: src/ocr9/numocr.swift, composite.py; пересчёт data/ocr9"
    },
    "train": {
     "text": {
-     "en": "Not trained: ready-made programs.",
-     "ru": "Не обучали: готовые программы."
+     "en": "We used existing programs without further training.",
+     "ru": "Взяли готовые программы без дополнительного обучения."
     },
     "source": "рабочие заметки, не опубликованы: src/ocr9/numocr.swift (распознаватель macOS)"
    },
    "tune": {
     "text": {
-     "en": "The limits for accepting a number were set by hand; how they were chosen is not recorded.",
-     "ru": "Пороги, по которым номер принимали, заданы вручную; как их выбрали, не записано."
+     "en": "We set the limits for accepting a number by hand. The notes do not explain the choice.",
+     "ru": "Пороги для отбора номеров задали вручную. Как их выбрали, не записали."
     },
     "source": "рабочие заметки, не опубликованы: src/ocr9/composite.py"
    },
    "test": {
     "text": {
-     "en": "62 numbers against the whole of CDLI and the eBL records downloaded by 24 December 2026. The reader itself was tried on 6,850 random pairs.",
-     "ru": "62 номера против всего CDLI и карточек eBL, скачанных к 24 декабря 2026. Сам распознаватель испытали на 6850 случайных парах."
+     "en": "We checked 62 numbers in CDLI and the eBL records available to us by 24 December 2026. We also checked the number reader on 6,850 random pairs.",
+     "ru": "Сверили 62 номера с CDLI и той частью eBL, которая была у нас к 24 декабря 2026 года. Распознавание номеров проверили на 6 850 случайных парах."
     },
     "source": "рабочие заметки, не опубликованы: src/ocr9/eye_cdli.py, plan.md:96"
    },
    "counts": {
     "text": {
-     "en": "0 new joins among 62 numbers: 30 already recorded in CDLI, 2 joined in eBL, 29 stand in CDLI but without a link to this tablet, 1 is not in CDLI at all.",
-     "ru": "0 новых стыков на 62 номера: 30 уже записаны в CDLI, 2 соединены в eBL, 29 есть в CDLI, но без связи с этой табличкой, 1 в CDLI нет вовсе."
+     "en": "Of 62 numbers, 30 belonged to the same tablet in CDLI and 2 more were linked in eBL. Another 29 appeared in CDLI without that link and 1 was absent from CDLI. Of these 30, 26 may be misread digits and 4 remain unexplained.",
+     "ru": "Из 62 номеров к той же табличке относились 30 по CDLI и ещё 2 по eBL. В CDLI нашлись ещё 29 номеров без такой связи, а одного номера там вовсе не было. Из этих 30 в 26 случаях возможна ошибка чтения, 4 пока без объяснения."
     },
     "source": "hypotheses/P1/data.csv; рабочие заметки, не опубликованы: пересчёт data/ocr9/eye.json"
    }
@@ -515,6 +525,44 @@
    "32": "hypotheses/P1/data.csv: 30 in CDLI and 2 in eBL",
    "26": "recount of the 30 unlinked numbers against the CDLI catalogue: 21 differ from a number recorded with the tablet by one digit, 4 are cut off, 1 differs by two digits; dealt out at random, 1 or 2 of 30 do",
    "21": "the same recount"
+  },
+  "comparison": {
+   "total": 62,
+   "bars": [
+    {
+     "label": {
+      "en": "Same tablet in CDLI",
+      "ru": "Та же табличка в CDLI"
+     },
+     "metric": "listed",
+     "count": 30
+    },
+    {
+     "label": {
+      "en": "Link found in eBL",
+      "ru": "Связь нашлась в eBL"
+     },
+     "count": 2
+    },
+    {
+     "label": {
+      "en": "Possible reading error",
+      "ru": "Возможная ошибка чтения"
+     },
+     "count": 26
+    },
+    {
+     "label": {
+      "en": "Still unexplained",
+      "ru": "Пока без объяснения"
+     },
+     "count": 4
+    }
+   ],
+   "note": {
+    "en": "We found no link for the numbers in the last two rows. A digit that looks wrong still needs checking.",
+    "ru": "Для номеров в последних двух строках мы не нашли связи в проверенных записях. Если цифра выглядит ошибочной, её ещё нужно сверить."
+   }
   }
  }
 }

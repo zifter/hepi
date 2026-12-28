@@ -1,4 +1,4 @@
-"""Parts for the drawings on the pages of the hypotheses: pieces of clay, lists, photos, scans, and the diagram of a test. Everything is plain SVG text.
+"""Parts for the drawings on the pages of the hypotheses: pieces of clay, lists, photos, scans, and comparisons. Captions and values wrap as ordinary HTML.
 
 A drawing holds both languages; the style sheet shows one of them. Colours come from classes, so that one drawing works on a light and a dark page."""
 
@@ -17,6 +17,8 @@ def both(p, tag="span", cls=""):
     en, ru = (p["en"], p["ru"]) if isinstance(p, dict) else p
     c = f" {cls}" if cls else ""
     ru = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", ru)  # a number such as 15 635 stays on one line
+    ru = ru.replace(" — ", "\u00a0— ")  # a line does not start with a dash
+    en, ru = (re.sub(r"(?<=\d) (?=(mm|мм)\b)", "\u00a0", x) for x in (en, ru))  # nor break before its unit
     return "".join(f'<{tag} class="{l}{c}" lang="{l}">{escape(x, quote=False)}</{tag}>' for l, x in zip(LANG, (en, ru)))
 
 
@@ -169,114 +171,55 @@ def icon(name, x=0, y=0, size=24):
     return f'<path class="ic" transform="translate({n(x)} {n(y)}) scale({n(size / 24)})" d="{ICONS[name]}"/>'
 
 
-# ---------- the diagram of a test ----------
-LANES = {
-    "action": ("our way", "наш способ"),
-    "baseline": ("compared with", "с чем сравниваем"),
-    "control": ("control", "контроль"),
-}
-
-
-def layers(flow):
-    """{node: (depth, lane, row)}, columns, rows. Shared nodes, the input and the result, take the lane of our way."""
-    N, E = {x["id"]: x for x in flow["nodes"]}, flow["edges"]
-    depth = {i: 0 for i in N}
-    for _ in N:
-        for a, b in E:
-            depth[b] = max(depth[b], depth[a] + 1)
-    last = max(depth.values())
-    for i, x in N.items():
-        after = [depth[b] for a, b in E if a == i]
-        if after and not any(b == i for _, b in E):  # a source stands right before its first use
-            depth[i] = min(after) - 1
-        if x["role"] == "result" and not after:
-            depth[i] = last
-    used = [k for k in LANES if any(x["role"] == k for x in N.values())]
-    if not used:
-        used = ["action"]
-    lane = {}
-    for i, x in N.items():
-        lane[i] = x["role"] if x["role"] in used else None
-    for i in N:  # an input that feeds one lane only stands in that lane
-        if lane[i] is None:
-            near = {lane[b] for a, b in E if a == i} if N[i]["role"] == "input" else set()
-            lane[i] = near.pop() if len(near) == 1 and None not in near else used[0]
-    row = {}
-    for d in range(last + 1):  # our way on top, the branches under it
-        here = sorted((i for i in N if depth[i] == d), key=lambda i: (N[i]["role"] in ("baseline", "control"), used.index(lane[i])))
-        side = bool(here) and N[here[0]]["role"] in ("baseline", "control") and d > 0
-        row |= {i: k + side for k, i in enumerate(here)}
-    return {i: (depth[i], lane[i], row[i]) for i in N}, last + 1, max(row.values()) + 1
-
-
-def box(role, x, y, w, h):
-    """The outline tells the role without colour."""
-    if role == "control":
-        c = 11
-        d = f"M{n(x + c)} {n(y)}H{n(x + w - c)}L{n(x + w)} {n(y + h / 2)}L{n(x + w - c)} {n(y + h)}H{n(x + c)}L{n(x)} {n(y + h / 2)}Z"
-        return f'<path class="nd control" d="{d}"/>'
-    return f'<rect class="nd {role}" x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="{ {"input": h / 2 if h < 50 else 22}.get(role, 5) }"/>'
-
-
-def flow(f, tall):
-    """The diagram, from left to right, or from top to bottom for a phone."""
-    P, cols, rows = layers(f)
-    N = {x["id"]: x for x in f["nodes"]}
-    if tall:
-        W, gap = 340, 48
-        w, h = min(150, (W - 4 - 8 * (rows - 1)) / rows), 84
-        at = {i: ((W - rows * w - (rows - 1) * 8) / 2 + r * (w + 8), 24 + d * (h + gap)) for i, (d, _, r) in P.items()}
-        H = 24 + cols * (h + gap) - gap + 4
+def tablets(copy=False):
+    """A broken tablet, or two whole tablets with the same invented signs."""
+    marks = signs(5, 6, "o", 9) + signs(6, 16, "x", 7)
+    if copy:
+        shape = '<rect class="cl" x="1" y="2" width="18" height="24" rx="4"/>'
+        other = f'<g transform="translate(24)">{shape}{marks}</g>'
     else:
-        W, gap = 860, 38
-        w, h = min(170, (W - gap * (cols - 1) - 4) / cols), 80
-        off = (W - cols * w - (cols - 1) * gap) / 2
-        at = {i: (off + d * (w + gap), 22 + r * (h + 30)) for i, (d, _, r) in P.items()}
-        H = 22 + rows * (h + 30) - 26
-    busy = {(d, r) for d, _, r in P.values()}
+        shape = '<path class="cl" d="M22 2H5Q1 2 1 6V22Q1 26 5 26H17L21 18L16 11Z"/>'
+        other = '<path class="cl" d="M27 2H39Q43 2 43 6V22Q43 26 39 26H22L26 18L21 11Z"/>' + signs(30, 6, "x", 9, 2) + signs(30, 16, "o", 7, 2)
+    return f'<svg viewBox="0 0 44 28" aria-hidden="true">{shape}{marks}{other}</svg>'
+
+
+def measure(label, value, total=1, number="", halfway=False):
+    """The length encodes a fraction of a stated whole. All information is also text."""
+    if not 0 <= value <= total or total <= 0:
+        raise ValueError(f"Bad scale for {label}: {value} of {total}")
+    tick = '<i class="half"></i>' if halfway else ""
+    return (
+        f'<div class="measure"><div class="reading">{both(label)}{number}</div>'
+        f'<div class="track" aria-hidden="true"><i class="fill" style="width:{100 * value / total:.4f}%"></i>{tick}</div></div>'
+    )
+
+
+def interval(value, low, high, start, end, zero, threshold):
+    """A dot and a range on the same scale for all the rows in a chart."""
+    def at(x):
+        return 100 * (x - start) / (end - start)
+
+    out = f'<i class="origin" style="left:{at(zero):.4f}%"></i>'
+    if threshold is not None and threshold != zero:
+        out += f'<i class="cut" style="left:{at(threshold):.4f}%"></i>'
+    if low is not None and high is not None:
+        out += f'<i class="spread" style="left:{at(low):.4f}%;width:{at(high) - at(low):.4f}%"></i>'
+    out += f'<i class="estimate" style="left:{at(value):.4f}%"></i>'
+    return f'<div class="interval" aria-hidden="true">{out}</div>'
+
+
+def flow(f):
+    """Group the branches of the comparison. A long label can wrap even at 360 px."""
+    roles = {
+        "input": ("Starting material", "Что взяли"),
+        "action": ("Method", "Что сделали"),
+        "baseline": ("Compared with", "С чем сравнили"),
+        "control": ("Other explanations", "Что ещё проверили"),
+        "result": ("Outcome", "Итог"),
+    }
     out = ""
-    for a, b in f["edges"]:
-        (xa, ya), (xb, yb), (da, _, ra), (db, _, rb) = at[a], at[b], P[a], P[b]
-        free = lambda r: not any((d, r) in busy for d in range(da + 1, db))
-        role = N[b]["role"] if N[b]["role"] in LANES else N[a]["role"]
-        cls = role if role in LANES else "action"
-        apart = {"action": 0, "baseline": -5, "control": 5}[cls]  # lines of different branches do not run over one another
-        if tall:
-            x1, y1, x2, y2 = xa + w * 0.86, ya + h, xb + w * 0.86, yb - 2  # at the side, so that the names of the branches stay free
-            turn = (y1 + gap / 2 - 3 if free(rb) else y2 - gap / 2 + 3) + apart
-            d = f"M{n(x1)} {n(y1)}V{n(turn)}H{n(x2)}V{n(y2)}"
-            if not free(rb) and not free(ra):  # both columns are taken: go round between them
-                side = max(xa, xb) - 4 if ra != rb else xa + w + 4
-                d = f"M{n(x1)} {n(y1)}v{n(gap / 2 - 3)}H{n(side)}V{n(y2 - gap / 2 + 3)}H{n(x2)}V{n(y2)}"
-            tip = f"M{n(x2 - 5)} {n(y2 - 7)}l5 7l5 -7"
-        else:
-            x1, y1, x2, y2 = xa + w, ya + h / 2, xb - 2, yb + h / 2
-            turn = (x1 + gap / 2 if free(rb) else x2 - gap / 2) + apart
-            d = f"M{n(x1)} {n(y1)}H{n(turn)}V{n(y2)}H{n(x2)}"
-            if not free(rb) and not free(ra):
-                side = max(y1, y2) - h / 2 - 9 if ra != rb else y1 + h / 2 + 9
-                d = f"M{n(x1)} {n(y1)}h{n(gap / 2)}V{n(side)}H{n(x2 - gap / 2)}V{n(y2)}H{n(x2)}"
-            tip = f"M{n(x2 - 7)} {n(y2 - 5)}l7 5l-7 5"
-        out += f'<path class="eg {cls}" d="{d}"/><path class="eg tip {cls}" d="{tip}"/>'
-    for i, (x, y) in at.items():
-        role = N[i]["role"]
-        out += box(role, x, y, w, h) + f'<g class="ng {role}">' + icon(N[i]["icon"], x + w / 2 - 10, y + 7, 20)
-        room = w - {"control": 30, "input": 22}.get(role, 14)  # the text does not touch the outline
-        word = max(len(x) for l in LANG for w_ in N[i]["label"][l].split() for x in (w_.split("-") if len(w_) > 12 else [w_]))
-        size = max(9.5, min(13, room / word / 0.6))  # a long word in a narrow box
-        chars = max(word, int(room / size / 0.56))
-        lines = max(len(wrap(N[i]["label"][l], chars)) for l in LANG)
-        out += f'<g style="--f:{n(size)}px">{tx(x + w / 2, y + (39 if lines > 3 else 42 if lines > 2 else 46), N[i]["label"]["en"], N[i]["label"]["ru"], "nl", width=chars, step=12 if lines > 3 else 14)}</g></g>'
-    seen = set()
-    for i, (d, l, r) in sorted(P.items(), key=lambda z: z[1]):
-        if N[i]["role"] == l and (l if l == "action" else (l, d)) not in seen:  # the name of the branch over its first node, for the side branches in every column
-            seen.add(l if l == "action" else (l, d))
-            x, y = at[i]
-            if tall:
-                out += f'<g class="lane {l}" style="--f:{n(min(13, (0.86 * w - 8) / 5.8))}px">{tx(x + 1, y - 6, *TALL[l], "ln", mid=False)}</g>'
-            else:
-                out += f'<g class="lane {l}">{tx(x, y - 7, *LANES[l], "ln", mid=False)}</g>'
-    return f'<svg class="flow {"tall" if tall else "wide"}" viewBox="0 0 {W} {n(H)}" role="img" aria-labelledby="how-h">{out}</svg>'
-
-
-TALL = {"action": ("ours", "наш"), "baseline": ("compared", "сравнение"), "control": ("control", "контроль")}
+    for role, name in roles.items():
+        labels = [both(x["label"]) for x in f["nodes"] if x["role"] == role]
+        if labels:
+            out += f'<div><dt>{both(name)}</dt><dd>{" · ".join(labels)}</dd></div>'
+    return f'<dl class="branches">{out}</dl>'

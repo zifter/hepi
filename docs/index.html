@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="How AI agents, programs and people look for pieces of the same cuneiform tablet, and how each step can fool them. No new join has been proven yet.">
+<meta name="description" content="How we look for pieces of broken cuneiform tablets, identify texts and test missing readings. No new join has been proven yet.">
 <title>hepi: finding and restoring broken cuneiform tablets</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 7Q14 11 16 29Q18 11 27 7Z' fill='%233560d8'/%3E%3C/svg%3E">
 <style>
@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 header{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;gap:28px;padding:12px var(--pad);border-bottom:1px solid transparent}
 header.scrolled{border-color:var(--line)}
 .brand{font-size:1.65rem;font-weight:800;letter-spacing:-.05em;color:var(--ink);text-decoration:none;line-height:1}
-nav{display:flex;gap:24px;margin-left:auto}
+nav{display:flex;gap:clamp(12px,1.6vw,24px);margin-left:auto}
 nav a{color:var(--ink);text-decoration:none;font-size:var(--sm);white-space:nowrap}
 nav a:hover{color:var(--accent)}
 .seg{display:inline-flex;border:1px solid var(--edge);border-radius:8px;overflow:hidden}
@@ -86,7 +86,7 @@ main section{padding:clamp(56px,8vw,112px) var(--pad) 0;max-width:1440px;margin:
 .pn button:hover:not(:disabled){color:var(--accent)}.pn button:disabled{color:var(--line);cursor:default}
 .who{margin-top:8px;color:var(--muted)}
 .io{margin-top:22px;display:grid;gap:16px}
-.io div{display:grid;grid-template-columns:8.6em 1fr;gap:4px 16px;border-top:1px solid var(--line);padding-top:14px}
+.io>div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 16px;border-top:1px solid var(--line);padding-top:14px}
 .io dt{font-weight:700}
 .io .fooled dt{color:var(--accent)}
 .fact+.fact{margin-top:16px}
@@ -133,17 +133,23 @@ svg text.m{fill:var(--muted)}svg text.a{fill:var(--accent);font-weight:700}
 .loop li::after{content:"";position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
 .loop .sm{margin:2px 0 10px}
 .loop p:last-child{hyphens:auto;overflow-wrap:break-word}
+#research details{margin-top:24px}
+#research details p{margin-top:6px;color:var(--muted)}
 .back{display:flex;align-items:center;gap:12px;margin-top:28px}
 .back svg{flex:1;height:26px;min-width:0;overflow:visible}
 
 /* tracks */
 .tracks{list-style:none;position:relative}
-.tracks li{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) 13em;gap:6px 32px;padding:18px 0 18px 64px}
+.tracks li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) 10em;gap:6px 32px;padding:18px 0 18px 64px}
 .tracks li::before{content:"";position:absolute;left:8px;top:0;bottom:0;border-left:3px solid var(--clay2)}
 .tracks li:first-child::before{top:29px}.tracks li:last-child::before{bottom:calc(100% - 31px)}
 .tracks li::after{content:"";position:absolute;left:8px;top:29px;width:40px;border-top:3px dashed var(--clay2)}
 .tracks li.has::after{border-top:3px solid var(--accent)}
 .tracks .st{font-weight:700}.tracks .has .st,.tracks .running .st{color:var(--accent)}
+.tracks details{margin-top:6px;color:var(--muted);font-size:1rem}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+summary:hover{text-decoration:underline;text-underline-offset:.18em}
+.tracks summary{margin-bottom:4px}
 
 /* hypotheses */
 .sub{font-size:1.375rem;letter-spacing:-.01em;margin:36px 0 6px}
@@ -160,16 +166,20 @@ svg text.m{fill:var(--muted)}svg text.a{fill:var(--accent);font-weight:700}
 .v-holds{color:var(--good)}.v-fails{color:var(--bad)}.v-notproven{color:var(--wait)}.v-closed,.v-planned{color:var(--muted)}
 .aside{border:2px dashed var(--edge);border-radius:12px;padding:14px;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 .aside p{font-size:var(--sm);color:var(--muted)}
-.filters{display:flex;flex-wrap:wrap;gap:14px 16px;margin-bottom:16px}
+.filters{display:flex;flex-wrap:wrap;gap:14px 16px;margin:12px 0 16px}
 .filters label{display:grid;gap:4px;font-size:var(--sm);color:var(--muted)}
 .filters select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:8px;min-height:44px;padding:0 10px;width:14.5rem;max-width:100%}
+#questions{margin-top:42px}
+.list-tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:12px}
+.list-tools details[open]{width:100%}
 #cards{list-style:none}
 #cards>li{border-top:1px solid var(--line)}#cards>li:last-child{border-bottom:1px solid var(--line)}
-.hhead,#cards a{display:grid;grid-template-columns:3rem minmax(0,1.1fr) minmax(0,1.2fr) 11.5rem;gap:4px 1.5rem;align-items:baseline}
-.hhead{margin-top:20px;padding-bottom:8px}
-#cards a{padding:14px 0;line-height:1.45;color:var(--ink);text-decoration:none}
-#cards a:hover .q{color:var(--accent);text-decoration:underline}
-#cards .id,#cards .v{font-weight:700}#cards .id{color:var(--accent)}#cards .q{font-weight:650}
+#cards a{display:grid;grid-template-columns:2.5em minmax(0,1fr);gap:5px 14px;align-items:baseline;padding:18px 0;line-height:1.45;color:var(--ink);text-decoration:none}
+#cards a:is(:hover,:focus-visible) .q{color:var(--accent);text-decoration:underline;text-underline-offset:.18em}
+#cards .id{grid-row:span 2;color:var(--accent);font-weight:700}
+#cards .q{font-size:1.125rem;font-weight:680;line-height:1.35;text-wrap:pretty}
+#cards .reply{max-width:90ch;font-size:1rem;text-wrap:pretty}
+#cards .v{font-size:.92em;white-space:nowrap;font-weight:700;margin-right:.65em}
 footer{margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line);padding:36px var(--pad) 56px}
 footer p+p{margin-top:12px}
 
@@ -180,18 +190,22 @@ footer p+p{margin-top:12px}
   .back svg{display:none}.seg label{display:grid}
   .step,.game{grid-template-columns:minmax(0,1fr)}.scene{position:static}
   .map{--lh:58px;--lab:82px;height:calc(var(--lh)*3)}.node{width:32px;margin-left:-16px}.node i{display:none}
-  .io div{grid-template-columns:1fr}
+  .io>div{grid-template-columns:1fr}
   svg text{font-size:25px}.meter text{font-size:13px}
   .fb{min-height:0}
   .tracks li{grid-template-columns:1fr;padding-left:44px}.tracks li::after{width:24px}
   .loop{grid-template-columns:1fr}.loop li{padding:0 0 26px 38px}
   .loop li::before{left:8px;right:auto;top:4px;bottom:-4px;border-top:0;border-left:3px solid var(--accent)}
   .loop li:last-child::before{display:none}
-  .filters{display:grid;grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.filters select{width:100%}
-  .hhead{display:none}
+  .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.filters label{min-width:0;grid-template-columns:minmax(0,1fr)}.filters label:first-child{grid-column:1/-1}.filters select{width:100%;min-width:0}
   .stages{grid-template-columns:minmax(0,1fr)}.stages>li:nth-child(n+2)::before{display:block;left:22px;top:-22px;transform:rotate(90deg)}
-  #cards a{grid-template-columns:2.6em minmax(0,1fr)}#cards a span:nth-child(n+3){grid-column:2}
+  #cards a{grid-template-columns:2em minmax(0,1fr);gap:8px}
+  #cards .id{grid-row:auto}#cards .reply{grid-column:1/-1}
+  #cards .q{font-size:1.06rem}
+  .stephead{flex-wrap:wrap}.stephead h2{flex:1 1 11rem}
+  #cases{display:flex;max-width:100%}#cases span{padding:10px 8px;overflow-wrap:anywhere}
 }
+@media(max-width:480px){.filters{grid-template-columns:minmax(0,1fr)}}
 .find{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:28px 0 10px}
 .find label{width:100%;font-weight:700}
 .find input{flex:0 1 20rem;min-width:0;min-height:44px;padding:0 14px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--edge);border-radius:4px}
@@ -212,7 +226,7 @@ footer p+p{margin-top:12px}
 </header>
 <div class="hero" id="top">
   <h1 data-t="h1"></h1>
-  <p><strong data-t="none"></strong> <span data-t="lead"></span></p>
+  <p><span data-t="lead"></span> <strong data-t="none"></strong></p>
   <svg class="band" id="band" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 </div>
 <noscript><p style="padding:24px">This page needs JavaScript. Each hypothesis has a page that works without it, for example <a href="h/T7.html">T7</a>. The same facts in plain text: <a href="https://github.com/zifter/hepi/blob/main/hypotheses/SUMMARY.md">the entries</a>.</p></noscript>
@@ -240,6 +254,7 @@ footer p+p{margin-top:12px}
   <h2 data-t="rh"></h2><p class="intro" data-t="ri"></p>
   <div class="seg" role="radiogroup" id="cases" data-label="rl"></div>
   <ol class="loop" id="loop"></ol>
+  <details><summary data-t="counts"></summary><p id="case-numbers"></p></details>
   <div class="back"><svg viewBox="0 0 600 26" preserveAspectRatio="none" aria-hidden="true"><path class="acc" vector-effect="non-scaling-stroke" d="M598 0V14H2V2"/></svg><span class="sm" data-t="rb"></span></div>
 </section>
 <section id="hypotheses">
@@ -248,10 +263,11 @@ footer p+p{margin-top:12px}
   <ul class="key" id="vkey"></ul>
   <ol class="stages" id="stages"></ol>
   <div class="aside" id="aside"></div>
-  <h3 class="sub" data-t="lh"></h3>
-  <form class="filters" id="filters" data-label="hl"></form>
-  <p class="sm" id="hcount" aria-live="polite"></p>
-  <div class="hhead sm" aria-hidden="true"><span></span><span data-t="c1"></span><span data-t="c2"></span><span data-t="c4"></span></div>
+  <h3 class="sub" id="questions" data-t="lh"></h3>
+  <div class="list-tools">
+    <details><summary data-t="hl"></summary><form class="filters" id="filters" data-label="hl"></form></details>
+    <p class="sm" id="hcount" aria-live="polite"></p>
+  </div>
   <ol id="cards"></ol>
 </section>
 <section id="known">
@@ -277,98 +293,130 @@ let L=0; const t=p=>Array.isArray(p)?p[L]:p; const $=s=>document.querySelector(s
    To change the status of a track, edit "status" in TRACKS:
    has = has results, running = first test done, not published, open = open.
    HYP, the list of hypotheses, comes from cards.js; h/<ID>.html is the page of one hypothesis. tools/build_site.py writes both. */
-const STATUS={has:['In progress, has results','В работе, есть результаты'],running:['First test done, write-up to come as a pull request','Первая проверка сделана, описание придёт отдельным PR'],open:['Open','Открыто']};
+const STATUS={has:['Results','Есть результаты'],running:['First test done, report to come','Опыт проведён, описание готовим'],open:['Open question','Открытый вопрос']};
 const JOINS=HYP.filter(h=>h.track==='joins'&&h.verdict!=='planned').length;
 const TRACKS=[
-{status:'has',n:['Joins','Стыки'],q:[`Which fragments belong to the same tablet? ${JOINS} entries in the catalogue, no new join proven. The process below shows this track.`,`Какие обломки от одной таблички? Записей в каталоге: ${JOINS}, новых доказанных стыков нет. Процесс ниже показывает это направление.`]},
-{status:'has',n:['Identify a fragment','Узнать обломок'],q:['Which composition is it, and which part of it? A first test works on literary pieces from CDLI; on eBL it is not proven.','Из какого он произведения и из какого места? Первая проверка удалась на литературных обломках из CDLI, на eBL не доказано.'],test:['allow the answer "unknown composition" and measure it.','разрешить ответ «произведение неизвестно» и измерить его.']},
-{status:'has',n:['Restore lost text','Восстановить утраченный текст'],q:['What stood in the gap, judging by copies of the same text? On hidden signs the program is sure about one place in nine and right in 95.9% of those. On real losses it is sure about roughly 5–6% of the places. Where the editor had named the sign nearest to the break without a question mark, its sure answer agreed with the editor in 97% of cases, and in 92% for a new word. This is agreement, not proof that the answer is right.','Что стояло в пробеле, если судить по копиям того же текста? На спрятанных знаках программа уверена в одном месте из девяти и права в 95.9%. На настоящих утратах уверена примерно в 5–6% мест. Там, где издатель сам без вопроса назвал ближайший к краю знак, её уверенный ответ совпал с ним в 97% случаев, для нового слова в 92%. Это согласие, а не доказательство верности.'],test:['hide signs that survive and ask for them back.','спрятать уцелевшие знаки и попросить их вернуть.']},
-{status:'open',n:['Reassemble a tablet','Собрать табличку'],q:['Where does each known piece go, and what is still missing? 3D models from photos: <a href="depth-networks.html">five networks compared</a>.','Где место каждого известного куска и чего ещё не хватает? 3D-модели по фото: <a href="depth-networks.html">сравнили пять сетей</a>.'],test:['hide the position of one joined piece and predict it.','скрыть место одного из соединённых кусков и предсказать его.']},
-{status:'running',n:['Undeciphered scripts','Непрочитанные письменности'],q:['Can the same methods help with proto-Elamite? Nobody can check a reading here, so we claim no meaning.','Помогут ли те же способы с протоэламской? Проверить чтение здесь некому, поэтому о смысле мы ничего не утверждаем.']}];
+{status:'has',n:['Find matching pieces','Найти стыки'],id:'T7',
+ q:[`Which pieces came from one tablet? Explore ${JOINS} tests of how to find and check pairs.`,`Какие обломки были частью одной таблички? В каталоге ${JOINS} опытов по поиску и проверке пар.`]},
+{status:'has',n:['Identify a text','Узнать текст'],id:'I1',
+ q:['We could identify a literary work and passage on simulated fragments from CDLI. For eBL this remains unproven.','На искусственных обломках с литературными текстами из CDLI удалось узнать произведение и место в нём. Для eBL это не доказано.'],
+ test:['Can the program tell when the work is missing from the collection?','Замечает ли программа, что произведения нет в собрании?']},
+{status:'has',n:['Fill gaps in a text','Восстановить текст'],id:'G1',
+ q:['We hid signs and asked the program to restore them from copies. It was confident about one gap in nine and got 95.9% of those right. Accuracy on real losses is unknown.','Мы спрятали знаки. По копиям программа уверенно заполнила примерно один пробел из девяти. Среди этих ответов верны 95,9%. Точность на настоящих утратах неизвестна.'],
+ more:['For real gaps the program was confident in about 5–6% of cases. When an editor supplied the sign nearest the break without a question mark, confident answers agreed with the editor 97% of the time, or 92% for a new word. Both may have used the same copies.','На настоящих утратах программа уверена примерно в 5–6% ответов. Если издатель указал ближайший к излому знак без вопросительного знака, уверенный ответ совпал с его догадкой в 97% случаев, а для нового слова — в 92%. Оба могли опираться на одни и те же копии.']},
+{status:'open',n:['Place the pieces','Собрать табличку'],
+ q:['We <a href="depth-networks.html">compared five programs</a> that build 3D models from photos. Can we place each piece and show what is missing?','Мы <a href="depth-networks.html">сравнили пять программ</a>, которые строят 3D-модели по фото. Удастся ли найти место каждого обломка и показать, чего не хватает?'],
+ test:['Hide the position of one known piece and try to put it back.','Можно скрыть место известного куска и попробовать вернуть его.']},
+{status:'running',n:['Undeciphered scripts','Нерасшифрованные письменности'],
+ q:['Can we match pieces of proto-Elamite tablets? We tested artificial breaks. We cannot check what the signs mean.','Сойдутся ли части протоэламских табличек? Мы провели опыт с искусственными разломами. Значение знаков проверить нельзя.']}];
 const T={
-skip:['Skip to the process','К процессу'],navl:['Sections','Разделы'],
-n0:['Tracks','Направления'],n1:['Process','Процесс'],n2:['Join or copy?','Стык или копия?'],n3:['Research loop','Цикл исследования'],n4:['Hypotheses','Гипотезы'],n5:['Known joins','Известные стыки'],
+skip:['Skip to the steps','К шагам поиска'],navl:['Sections','Разделы'],
+n0:['Tracks','Задачи'],n1:['How it works','Как ищем'],n2:['Join or copy?','Стык или копия?'],n3:['Tests','Опыты'],n4:['Questions','Вопросы'],n5:['Known joins','Известные стыки'],
 kh:['Known joins','Известные стыки'],
-ki:['Is a piece already joined, and who says so? This list holds joins stated in TLHdig, in the CDLI catalogue and in remarks of the eBL snapshot of 2023, each with a link. <strong>It is incomplete:</strong> eBL knows more joins than we may show here. “Not found” never means “new”.','Соединён ли уже кусок и кто это говорит? Здесь собраны стыки, названные в TLHdig, в каталоге CDLI и в пометках снимка eBL 2023 года, каждый со ссылкой. <strong>Список неполон:</strong> eBL знает больше стыков, чем мы вправе показать. «Не нашли» никогда не значит «новый».'],
-kl:['Number of a piece','Номер куска'],kb:['Search','Найти'],
-ke:['Spellings such as K 06765, Rm 2, 33 or KBo 17.42 also work. The list exists so that nobody reports an old join as new. Please do not train or tune a search on it. <a href="https://github.com/zifter/hepi/blob/main/known-joins/README.md">Sources, licences and gaps</a>','Подойдут и записи вида K 06765, Rm 2, 33 или KBo 17.42. Список нужен, чтобы не выдать старый стык за новый. Не обучайте и не настраивайте на нём поиск. <a href="https://github.com/zifter/hepi/blob/main/known-joins/README.md">Источники, лицензии и пробелы</a> (на английском)'],
-h1:['Finding and restoring broken cuneiform tablets','Поиск и восстановление разбитых табличек'],
-none:['No new join has been proven yet.','Новых доказанных стыков пока нет.'],
-lead:['A join is two pieces of one tablet. See how AI agents, programs and people look for them, and where each step has fooled us.','Стык: два куска одной таблички. Как их ищут ИИ-агенты, программы и люди и на чём каждый шаг нас обманывал.'],
-th:['Five tracks, one goal: the whole tablet','Пять направлений, одна цель: целая табличка'],
-ti:['The first three tracks have results. All five have open questions, and anyone can take one.','Результаты есть у первых трёх. Открытые вопросы есть у всех пяти, взяться может каждый.'],
-tcheck:['A fair test','Честная проверка'],
-ph:['From loose fragments to a verdict','От россыпи обломков до решения'],
-pi:['This is track 1, joins, the only one with results. Pick a step to see what goes in, what comes out, what we measured and how it misled us. Its height on the map shows who does the work.','Это направление 1, стыки: результаты есть только у него. Выберите шаг и посмотрите, что входит, что выходит, что измерено и чем шаг обманывал. Высота на схеме показывает, кто работает.'],
-person:['Person','Человек'],agent:['Agent','Агент'],program:['Program','Программа'],
-gh:['Join, copy or stranger?','Стык, копия или чужой?'],
-gi:['A copy is another tablet with the same text. It is the main trap. Look at the text, the broken edges and the line spacing of six drawn pairs.','Копия: другая табличка с тем же текстом. Это главная ловушка. Сравните текст, изломы и шаг строк у шести нарисованных пар.'],
-gcap:['Invented drawings. The marks imitate wedges and are not real signs. No real fragment is shown.','Рисунки условные. Знаки только похожи на клинопись, настоящих обломков здесь нет.'],
-rh:['How an idea becomes a result, or fails','Как идея становится результатом или проваливается'],
-ri:['The process above is built from tests like these. Choose a real one and follow it round the loop.','Процесс выше собран из таких проверок. Выберите настоящую и пройдите с ней весь круг.'],
+ki:['Enter a museum number to look for related pieces in TLHdig, CDLI and notes from eBL in 2023. <strong>The list is incomplete.</strong> If a pair is missing, it may still be known.','Введите музейный номер. Мы поищем связанные с ним обломки в TLHdig, CDLI и пометках eBL за 2023 год. <strong>Список неполный.</strong> Даже если пары здесь нет, она может быть известна учёным.'],
+kl:['Museum number','Музейный номер'],kb:['Search','Найти'],
+ke:['You can also enter K 06765, Rm 2, 33 or KBo 17.42. Use this list to check pairs. Please do not train or tune a search on it. <a href="https://github.com/zifter/hepi/blob/main/known-joins/README.md">Sources, licences and gaps</a>','Подойдут и K 06765, Rm 2, 33 или KBo 17.42. Список нужен для проверки пар. Не обучайте и не настраивайте на нём поиск. <a href="https://github.com/zifter/hepi/blob/main/known-joins/README.md">Источники, лицензии и пробелы</a> (на английском)'],
+h1:['How do we piece a cuneiform tablet back together?','Как собрать разбитую табличку с клинописью?'],
+lead:['A join connects two pieces of one tablet. A copy repeats the text on another tablet. AI suggests pairs to check. Only a specialist can confirm a join.','Стык — два куска одной таблички. Копия — тот же текст на другой табличке. ИИ предлагает пары для проверки. Подтвердить стык может только специалист.'],
+none:['No new join has been proven yet.','Ни одного нового стыка пока не доказали.'],
+th:['Five research tracks','Пять направлений работы'],
+ti:['The first three tracks have published results. Anyone can work on any of the five.','По первым трём направлениям уже есть результаты. Присоединиться можно к любому из пяти.'],
+real:['What happens with real gaps?','Что известно о настоящих утратах?'],
+ph:['How we look for a join','Как мы ищем стыки'],
+pi:['Choose a step to see who does the work, what they found and where mistakes can creep in.','Выберите шаг. Посмотрите, кто за него отвечает, что удалось узнать и где легко ошибиться.'],
+person:['Person','Человек'],agent:['AI agent','ИИ-агент'],program:['Program','Программа'],
+gh:['Join, copy or unrelated pieces?','Стык, копия или чужие обломки?'],
+gi:['Try six pairs. Compare the signs, broken edges and spaces between lines. Sometimes there is too little to tell.','Перед вами шесть пар. Сравните знаки, изломы и расстояния между строками. Иногда этого мало для ответа.'],
+gcap:['The pieces and signs are invented.','Обломки и знаки придуманы для примера.'],
+rh:['How we test an idea','Как мы проверяем идею'],
+ri:['Choose a test to see why the first result can change.','Выберите опыт и проследите, почему первый вывод может измениться.'],
+counts:['Numbers and 95% intervals','Числа и 95%-е интервалы'],
 rl:['Example','Пример'],
-rb:['The next hypothesis starts from what failed','Следующая гипотеза растёт из того, что не вышло'],
-hh:['Every question we tested, including the failures','Все проверенные вопросы, включая неудачи'],
-hi:['"Holds" does not mean ready to find joins: most of these hold only within limits. Every question has its own page: why it matters, the hypothesis, a drawing, how it was tested, on how much data, and why to doubt the result.','«Подтвердилось» не значит «готово искать стыки»: большинство таких выводов верны лишь в известных границах. У каждого вопроса своя страница: зачем он, что утверждали, рисунок, как проверяли, на скольких данных и почему результату можно не верить.'],
-mh:['Where in the work each question stands','К какому шагу работы относится вопрос'],
-mi:['Read it along the arrows. Each mark is one question and leads to its page.','Читайте по стрелкам. Каждая метка означает один вопрос и ведёт на его страницу.'],
+rb:['What we missed guides the next test','Ошибки подсказывают, что проверить дальше'],
+hh:['What we learned','Что мы узнали'],
+hi:['A result holds only under the conditions we tested. Open a question to see the evidence and its limits. <a href="#questions">Go to all questions</a>','Каждый вывод относится к условиям своего опыта. Откройте вопрос, чтобы увидеть данные и ограничения. <a href="#questions">Ко всем вопросам</a>'],
+mh:['Questions by step','Вопросы по шагам'],
+mi:['Each label opens a test.','Нажмите на метку, чтобы открыть опыт.'],
 lh:['All questions','Все вопросы'],
-hl:['Filter the questions','Отбор вопросов'],
-c1:['Question','Вопрос'],c2:['Answer','Ответ'],c4:['Verdict','Вывод'],
-f1:[`Numbers come from <a href="${REPO}hypotheses/SUMMARY.md">hypotheses/</a>, where each has its controls and weak points. All drawings are illustrative.`,`Числа взяты из <a href="${REPO}hypotheses/SUMMARY.md">hypotheses/</a>: там у каждого указаны контроли и слабые места (на английском). Все рисунки условные.`],
+hl:['Filter and sort','Отбор и сортировка'],
+f1:[`See the <a href="${REPO}hypotheses/SUMMARY.md">full records</a> for the numbers, checks and limits. All drawings are illustrative.`,`Числа, дополнительные проверки и ограничения есть в <a href="${REPO}hypotheses/SUMMARY.md">записях опытов</a> на английском. Все рисунки условные.`],
 f2:['The texts were read and edited by the scholars of the <a href="https://www.ebl.lmu.de/">electronic Babylonian Library</a> and many others. They have not reviewed this project and are not responsible for our mistakes.','Тексты прочитали и издали учёные <a href="https://www.ebl.lmu.de/">electronic Babylonian Library</a> и многие другие. Они не проверяли этот проект и не отвечают за наши ошибки.'],
 f3:['Designed with the research-visuals and gemini-frontend-design skills from <a href="https://github.com/google-gemini/demolab">google-gemini/demolab</a> (commit 19edd061, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>). No files from it are included. This page loads nothing from other sites and does not track you.','Дизайн сделан по навыкам research-visuals и gemini-frontend-design из <a href="https://github.com/google-gemini/demolab">google-gemini/demolab</a> (коммит 19edd061, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>). Файлы оттуда не включены. Страница ничего не загружает с других сайтов и не следит за вами.']
 };
 
 
 /* process steps */
-const NO=['no interval in the source','интервала в источнике нет'];
+const NO=['The source gives no interval.','В источнике нет интервала.'];
 const steps=[
-{l:[0],n:['Fragments','Обломки'],h:['Gather what survives','Собрать всё, что уцелело'],w:['Scholars read the texts. Programs only collect them.','Тексты читают учёные. Программы их только собирают.'],
- i:['Fragments kept under different museum numbers.','Обломки под разными музейными номерами.'],o:['Texts with restored signs marked, photos, and 3D models for a few.','Тексты с пометкой восстановленных знаков, фото, для немногих 3D.'],
- c:[{x:['68,937 fragments have no text at all. Searching them in bulk by automatic photo readings would give mostly false pairs: about 7% [0; 18] right in the most confident 1%.','У 68 937 обломков текста нет совсем. Массовый поиск по автоматическому чтению фото дал бы в основном ложные пары: верны около 7% [0; 18] в самом уверенном 1%.'],r:'r8'}],
- z:['Editors fill gaps with signs that are not on the clay, sometimes taken from the partner itself. That is 21.5% of the text. Without them a simple search falls from 0.401 to 0.232 in the top ten.','Издатели дописывают знаки, которых на глине нет, иногда по самому партнёру. Это 21.5% текста. Без них простой поиск падает с 0.401 до 0.232 в первой десятке.'],zr:'traps/03-restored.md',zt:['Trap 3','Ловушка 3']},
-{l:[2],n:['Text search','Поиск'],h:['Search tens of thousands, keep 50','Искать среди десятков тысяч, оставить 50'],w:['A program that knows which composition the text belongs to.','Программа, которая учитывает, из какого произведения текст.'],
- i:['The surviving signs of one fragment.','Уцелевшие знаки одного обломка.'],o:['A ranked list. The first 50 go to the agent.','Список по убыванию сходства. Первые 50 идут агенту.'],
- c:[{x:['A known partner is in the first ten for 46.1% [39.2; 53.2] of 347 held-out queries. The baseline manages 33.7%.','Известный партнёр попал в первую десятку в 46.1% [39.2; 53.2] из 347 отложенных запросов. У базового поиска 33.7%.'],r:'t7',m:[.461,.392,.532,.337,['baseline','базовый']]},
-    {x:['In an earlier test the partner reached the top 50 in only 49% of 243 queries. The other half was lost here.','В более ранней проверке партнёр дошёл до первых 50 лишь в 49% из 243 запросов. Остальные потерялись уже здесь.'],r:'t1'}],
- z:['In 19 of 617 earlier pairs the record already contained the partner\'s text. Without them the gain survived: +0.142 [0.095; 0.190].','В 19 из 617 прежних пар запись уже содержала текст партнёра. Без них прирост сохранился: +0.142 [0.095; 0.190].'],zr:'t7'},
-{l:[1],n:['Agent reads','Агент читает'],h:['Read the list and choose','Прочитать список и выбрать'],w:['An AI agent reads the texts the way a careful reader would.','ИИ-агент читает тексты, как внимательный читатель.'],
- i:['One fragment and 50 candidates.','Один обломок и 50 кандидатов.'],o:['One pick with a stated confidence.','Один выбор и заявленная уверенность.'],
- c:[{x:['With the partner in the list, the agent put it first in 33 of 55 cases. A trained simple model did so in 16 of 55 (p = 0.0009).','Когда партнёр есть в списке, агент поставил его первым в 33 случаях из 55. Простая обученная модель в 16 из 55 (p = 0.0009).'],r:'t1',m:[.6,null,null,.291,['simple model','простая модель']],noi:1}],
- z:['It was told that a partner exists, and it is too sure of itself: at a stated confidence of 0.8 or more, 23 of 34 picks were right. With no partner in the list it still raised 5 false alarms in 28 (tuning data).','Агенту сказали, что партнёр есть, и он слишком уверен: при заявленных 0.8 и выше верны 23 выбора из 34. Когда партнёра в списке не было, он всё равно дал 5 ложных тревог из 28 (данные настройки).'],zr:'t2',zt:['T1, T2','T1, T2']},
-{l:[1,2],n:['Join or copy?','Стык или копия?'],h:['Rule out a copy: the main trap','Исключить копию: главная ловушка'],w:['Programs compare the shared text, agents argue about each case.','Программы сравнивают общий текст, агенты разбирают каждый случай.'],
- i:['A pair that looks right.','Пара, которая выглядит верной.'],o:['The pair is dropped as a copy, or goes on with the doubt written down.','Пара отброшена как копия или идёт дальше с записанным сомнением.'],
- c:[{x:['With both a known join and a known copy available, our best search ranked the copy higher in 58.3% [48.3; 69.4] of 127 cases.','Когда были и известный стык, и известная копия, лучший поиск ставил копию выше в 58.3% [48.3; 69.4] из 127 случаев.'],r:'k1',m:[.583,.483,.694,.5,['coin toss','монетка']]},
-    {x:['If copies share no surviving text, text separates them from joins with a score of 0.577 [0.52; 0.64].','Если у копий нет общего уцелевшего текста, текст отличает их от стыков с оценкой 0.577 [0.52; 0.64].'],r:'k2',m:[.577,.52,.64,.5,['coin toss','монетка']]}],
- z:['Two pieces that fill each other\'s gaps look like proof. A copy does the same.','Куски, которые заполняют пробелы друг друга, кажутся доказательством. Но копия делает то же самое.'],zr:'traps/04-copies.md',zt:['Trap 4','Ловушка 4']},
-{l:[1,2],n:['Do they fit?','Помещаются?'],h:['Check that both bodies fit','Проверить, что оба куска помещаются'],w:['Programs measure edges, columns and rulings. Agents check them on the photos.','Программы измеряют края, столбцы и разлиновку. Агенты сверяют с фото.'],
- i:['Photos with a ruler, column numbers, edges, ruling lines.','Фото с линейкой, номера столбцов, края, разлиновка.'],o:['"Impossible" or "not excluded". A fit alone is not proof.','«Невозможно» или «не исключено». Само совпадение не доказательство.'],
- c:[{x:['This step rejected promising pairs: bodies overlapped, column numbers clashed, or a column would have been about 53 cm tall.','Этот шаг отсеял многообещающие пары: тела накладывались, номера столбцов не сходились или столбец вышел бы высотой около 53 см.'],r:'p3'},
-    {x:['Matching broken edges on photos showed no signal: 0.483 [0.33; 0.63]. The test was too small to rule one out.','Сличение изломов по фото сигнала не показало: 0.483 [0.33; 0.63]. Исключить его такая малая проверка не может.'],r:'s1',m:[.483,.33,.63,.5,['coin toss','монетка']]}],
- z:['A pink square on the ruler was counted as red, so 76 of 723 checked photos came out 12 to 29% too large.','Розовую клетку линейки программа считала красной, и 76 из 723 проверенных фото вышли крупнее на 12–29%.'],zr:'traps/06-scale.md',zt:['Trap 6','Ловушка 6']},
-{l:[2],n:['Writing','Письмо'],h:['Compare the writing, trust it little','Сравнить письмо, но верить ему мало'],w:['Programs measure sign size, spacing and handwriting on photos.','Программы измеряют на фото размер знаков, шаг и почерк.'],
- i:['Photos of both pieces at the same scale.','Фото обоих кусков в одном масштабе.'],o:['A weak argument for or against.','Слабый довод за или против.'],
- c:[{x:['Joins against hard copies: 0.704 [0.63; 0.77] on tuning data. We had required 0.80, so there was no held-out test.','Стыки против трудных копий: 0.704 [0.63; 0.77] на данных настройки. Мы требовали 0.80, поэтому отложенной проверки не было.'],r:'h3',m:[.704,.63,.77,.8,['target','цель']]},
-    {x:['Against 42 pairs that a scholar had rejected: 0.651 [0.54; 0.78]. Piece size alone gives 0.650.','Против 42 пар, отклонённых учёным: 0.651 [0.54; 0.78]. Один только размер куска даёт 0.650.'],r:'k4',m:[.651,.54,.78,.65,['piece size','размер куска']]}],
- z:['The number of views in the photo, with no clay at all, gives 0.69. Photo habits can pass for handwriting.','Одно число видов на снимке, совсем без глины, даёт 0.69. Манера съёмки может сойти за почерк.'],zr:'c2'},
-{l:[1,2],n:['Dossier','Досье'],h:['Put both sides on one page','Свести доводы за и против'],w:['Programs supply measurements. Agents write the arguments.','Программы дают замеры. Агенты записывают доводы.'],
- i:['Every measurement, with its error and its place on the photo.','Все замеры с погрешностью и местом на фото.'],o:['Arguments for, against, and what could not be measured.','Доводы за, против и то, чего измерить нельзя.'],
- c:[{x:['Tried on 4 known joins and 4 hard copies. Handwriting recognised 2 of the 4 joins. Text spoke for all 4 joins and against 3 of 4 copies. The test was not blind.','Испытали на 4 известных стыках и 4 трудных копиях. Почерк узнал 2 стыка из 4. Текст был за все 4 стыка и против 3 копий из 4. Проверка не была слепой.'],r:'k5',noi:1}],
- z:['For one candidate, letter sizes came from the back although the front was being joined. We withdrew that evidence.','У одного кандидата размер букв сняли с оборота, хотя соединяли лицевую сторону. Этот довод мы отозвали.'],zr:'traps/10-front-and-back.md',zt:['Trap 10','Ловушка 10']},
-{l:[0],n:['Specialist','Специалист'],h:['A specialist confirms or rejects','Специалист подтверждает или отклоняет'],w:['A person decides. Neither a program nor an agent may call a pair a join.','Решает человек. Ни программа, ни агент не вправе назвать пару стыком.'],
- i:['The dossier and, when needed, the originals or a 3D scan.','Досье, а если нужно, подлинники или 3D-скан.'],o:['Same tablet, not the same tablet, or cannot tell.','Одна табличка, разные таблички или решить нельзя.'],
- c:[{x:['We have 21 candidates. None is proven, and nobody outside the project has reviewed them.','У нас 21 кандидат. Ни один не доказан, и никто вне проекта их не смотрел.'],r:'p4'},
-    {x:['A whole-database search led to 3 confirmed pairs. Scholars already knew all three.','Поиск по всей базе привёл к 3 подтверждённым парам. Все три учёные уже знали.'],r:'t9'}],
- z:['62 unexpected museum numbers on photos looked like unrecorded joins. They gave no new join; many were misread digits.','62 неожиданных музейных номера на фото казались незаписанными стыками. Новых стыков они не дали, многие оказались неверно прочитанными цифрами.'],zr:'p1'}];
+{l:[0],n:['Fragments','Обломки'],h:['Gather the records','Собрать записи'],w:['Scholars read the signs. Programs collect their readings.','Учёные читают знаки, программы собирают их записи.'],
+ i:['Pieces with different museum numbers.','Обломки с разными музейными номерами.'],o:['Texts with restored signs marked, photos and a few 3D models.','Тексты с пометками о восстановленных знаках, фото и несколько 3D-моделей.'],
+ c:[{x:['For 68,937 pieces we have no reading. Even in the top 1% of answers by confidence, we estimate only about 7% correct from photos (0–18%).','Для 68 937 обломков нет записи текста. Даже среди 1% самых уверенных ответов по фото ожидаем около 7% верных (от 0 до 18%).'],r:'r8'}],
+ z:['Editors supplied 21.5% of the text, sometimes from the very piece we seek. Removing those signs cut the top-ten hit rate from 0.401 to 0.232.','Издатели дополнили 21,5% текста, иногда по тому самому куску, который мы ищем. Без этих знаков доля попаданий в десятку упала с 0,401 до 0,232.'],zr:'traps/03-restored.md',zt:['Trap 3','Ошибка 3']},
+{l:[2],n:['Search','Поиск'],h:['Narrow the search to 50 pieces','Отобрать 50 обломков'],w:['A program looks for similar passages among tens of thousands of pieces.','Программа ищет похожие отрывки среди десятков тысяч обломков.'],
+ i:['Signs that survive on one piece.','Уцелевшие знаки одного куска.'],o:['The first 50 results, in order, for the AI agent.','Первые 50 результатов по порядку для ИИ-агента.'],
+ c:[{x:['In 347 searches the right piece made the first ten 160 times (46.1%, range 39.2–53.2%), up from 117 (33.7%). We had used these tablets before.','За 347 поисков нужный кусок попал в десятку 160 раз (46,1%, от 39,2 до 53,2%) против 117 (33,7%). Эти таблички мы уже проверяли.'],r:'t7',m:[.461,.392,.532,.337,['earlier','раньше']]},
+    {x:['In an earlier test it made the first 50 in only 49% of 243 searches.','В более раннем опыте он попал в первые 50 лишь в 49% из 243 поисков.'],r:'t1'}],
+ z:['In 19 of 617 pairs one record included the other piece’s text. Before a later correction, the gain without these pairs was +0.142 [0.095–0.190].','У 19 пар из 617 в записи одного куска был текст другого. До исправления ошибки в разборе текста прибавка без этих пар была +0,142 [0,095–0,190].'],zr:'t7'},
+{l:[1],n:['AI reads','ИИ читает'],h:['Pick one piece','Выбрать один кусок'],w:['An AI agent reads the texts on the list.','ИИ-агент читает тексты из списка.'],
+ i:['One fragment and 50 possible matches.','Один обломок и 50 вариантов пары.'],o:['One choice and how confident the agent is.','Выбор агента и его уверенность в ответе.'],
+ c:[{x:['Every list included a match. The agent put it first in 33 of 55 lists and a simpler program in 16 of 55 (p = 0.0009).','В каждом списке был верный вариант. Агент поставил его первым в 33 списках из 55, а простая программа — в 16 из 55 (p = 0,0009).'],r:'t1',m:[.6,null,null,.291,['program','программа']],noi:1}],
+ z:['The agent was told a match existed. At confidence 0.8 or higher, only 23 of 34 choices were right. On practice lists with no match it still picked a piece 5 times out of 28.','Агенту сказали, что ответ есть. При уверенности от 0,8 верны лишь 23 выбора из 34. На пробных списках без ответа агент всё же выбрал кусок 5 раз из 28.'],zr:'t2',zt:['T1, T2','T1, T2']},
+{l:[1,2],n:['Join or copy?','Стык или копия?'],h:['Check for a copy','Проверить, нет ли копии'],w:['The same text can survive on different tablets.','Один текст могли переписать на несколько табличек.'],
+ i:['Two pieces with similar text.','Два обломка с похожим текстом.'],o:['Set a copy aside or keep the pair for further checks.','Копию откладываем, остальные пары проверяем дальше.'],
+ c:[{x:['With both options on the list, a copy ranked higher in 68 of 127 searches (53.5%, 95% interval 43.9–63.5%). An advantage for joins is not proven.','Когда в списке были оба варианта, копия опередила стык в 68 поисках из 127 (53,5%, 95%-й интервал 43,9–63,5%). Преимущество стыков не доказано.'],r:'k1',m:[.535,.439,.635,.5,['half','половина']]},
+    {x:['With no common passage left, text barely helped distinguish joins from likely copies. The score was 0.577 [0.51–0.64].','Без общих уцелевших строк текст слабо отличал стык от вероятной копии. Оценка — 0,577 [0,51–0,64].'],r:'k2',m:[.577,.51,.64,.5,['guess','наугад']]}],
+ z:['A copy can fill the very same gaps as a piece of this tablet.','Пробелы в тексте может заполнить и копия с другой таблички.'],zr:'traps/04-copies.md',zt:['Trap 4','Ошибка 4']},
+{l:[1,2],n:['Fit','Форма'],h:['Do the pieces fit?','Хватает ли места для обоих кусков?'],w:['We compare edges, columns and ruled lines on photos.','Сверяем края, столбцы и разлиновку на фото.'],
+ i:['Photos with a scale and column numbers.','Фото с линейкой и номера столбцов.'],o:['A poor fit can rule out a pair. A good fit still needs checking.','Если куски мешают друг другу, пару исключаем. Совпадение ещё нужно проверить.'],
+ c:[{x:['In rejected pairs the pieces overlapped, column numbers clashed or a column would have been about 53 cm tall.','В отвергнутых парах куски перекрывались, номера столбцов не сходились или столбец вышел бы высотой около 53 см.'],r:'p3'},
+    {x:['The gaps between signs gave no clear answer, with a score of 0.483 [0.33–0.63]. The test was small.','По расстояниям между знаками ясного ответа нет. Оценка — 0,483 [0,33–0,63], данных мало.'],r:'s1',m:[.483,.33,.63,.5,['guess','наугад']]}],
+ z:['The program mistook pink for red on the ruler and overestimated sizes by 12–29% in 76 of 723 photos.','Программа приняла розовую метку на линейке за красную и завысила размер на 12–29% на 76 фото из 723.'],zr:'traps/06-scale.md',zt:['Trap 6','Ошибка 6']},
+{l:[2],n:['Writing','Почерк'],h:['Compare the writing','Сравнить почерк'],w:['Programs measure the shape, size and spacing of signs.','Программы измеряют форму и размер знаков, расстояния между ними.'],
+ i:['Photos of both pieces at the same scale.','Фото обоих кусков в одном масштабе.'],o:['A weak clue for or against the pair.','Слабый довод за или против пары.'],
+ c:[{x:['With no shared passage, the join beat the copy in 0.704 [0.63–0.77] of practice comparisons. We needed 0.80 to run a separate test.','Когда общих строк не осталось, доля побед стыка над копией в пробе составила 0,704 [0,63–0,77]. Для отдельной проверки требовалось 0,80.'],r:'h3',m:[.704,.63,.77,.8,['target','цель']]},
+    {x:['Against 42 pairs a scholar rejected, text and writing scored 0.651 [0.54–0.78]. Size alone scored 0.650.','В сравнении с 42 парами, отвергнутыми учёным, текст и почерк дали 0,651 [0,54–0,78], а один размер — 0,650.'],r:'k4',m:[.651,.54,.78,.65,['size','размер']]}],
+ z:['The number of views alone scored 0.69. Photo habits can look like handwriting.','Одно число ракурсов дало 0,69. Особенности съёмки легко принять за почерк.'],zr:'c2'},
+{l:[1,2],n:['Evidence','Доводы'],h:['Weigh the evidence','Собрать доводы'],w:['Programs measure the pieces. Agents list reasons for and against.','Программы делают замеры. Агенты собирают доводы за и против.'],
+ i:['Each measurement, its uncertainty and its location on the photo.','Каждый замер, его погрешность и место на фото.'],o:['A short report including what we could not measure.','Краткая сводка, в том числе о том, что измерить не удалось.'],
+ c:[{x:['We knew the answers for 4 joins and 4 copies with no shared passage. Handwriting favoured 2 of 4 joins. Text favoured all 4 joins and ruled against 3 of 4 copies.','Ответы для 4 стыков и 4 копий без общих строк были видны. Почерк говорил за 2 стыка из 4, текст — за все 4 и против 3 копий из 4.'],r:'k5',noi:1}],
+ z:['We once measured signs on the back when checking the front. We withdrew that evidence.','Однажды мы измерили знаки на обороте, хотя сравнивали лицевые стороны. Довод пришлось снять.'],zr:'traps/10-front-and-back.md',zt:['Trap 10','Ошибка 10']},
+{l:[0],n:['Specialist','Специалист'],h:['Ask a specialist','Проверить у специалиста'],w:['Only a specialist can confirm a join.','Только специалист может подтвердить стык.'],
+ i:['The report and, if needed, the originals or a 3D scan.','Сводка и, если нужно, подлинники или 3D-скан.'],o:['One tablet, different tablets or too little evidence.','Одна табличка, разные таблички или мало данных.'],
+ c:[{x:['The original list of 21 pairs has yielded no confirmed new join. No outside specialist has reviewed them.','В первом списке была 21 пара. Новых стыков не подтвердили. Независимой проверки специалистом пока не было.'],r:'p4'},
+    {x:['A search of the whole database found 3 confirmed pairs. Scholars already knew all three.','По всей базе нашли 3 подтверждённые пары. Все три учёные уже знали.'],r:'t9'}],
+ z:['We spotted 62 unexpected museum numbers in photos. Many digits were misread and none proved a new join.','На фото заметили 62 неожиданных музейных номера. Многие цифры прочли неверно, новых стыков не подтвердили.'],zr:'p1'}];
 
 /* research loop */
-const stages=[[['Hypothesis','Гипотеза'],['Person or agent','Человек или агент']],[['Rule before counting','Правило до счёта'],['Agent','Агент']],[['Count with controls','Расчёт с контролями'],['Program','Программа']],[['Try to break it','Попытка опровергнуть'],['Agent','Агент']],[['Catalogue','Каталог гипотез'],['Agent','Агент']],[['Pull request','Pull request'],['Person reviews','Проверяет человек']]];
-const PR=['Now every result, also a negative one, arrives as a pull request. A person reads it before it is merged.','Теперь любой результат, и отрицательный, приходит как pull request. Перед слиянием его читает человек.'];
+const stages=[
+ [['Idea','Идея'],['Person or agent','Человек или агент']],
+ [['Set a rule','Правило'],['Agent','Агент']],
+ [['Compare','Сравнение'],['Program','Программа']],
+ [['Check again','Перепроверка'],['Agent','Агент']],
+ [['Verdict','Вывод'],['Agent','Агент']],
+ [['Review','Рецензия'],['Person','Человек']]];
+const PR=['A person reviews each pull request, including negative results.','На GitHub человек проверяет каждую работу, даже с отрицательным результатом.'];
 const cases=[
-{n:['A gain that was a leak','Прирост из-за утечки'],id:'r7',c:[['A rare-sign classifier helps find joins from photos.','Классификатор редких знаков поможет находить стыки по фото.'],['The condition for success was written first.','Условие успеха записано заранее.'],['208 queries: 0.207 → 0.341, a gain of 0.135 [0.079; 0.192]. The condition was met.','208 запросов: 0.207 → 0.341, прирост 0.135 [0.079; 0.192]. Условие выполнено.'],['Many photos show the piece already glued to its partner. Without any shared text, 96 queries: 0.000 [−0.052; 0.052].','На многих фото кусок уже склеен с партнёром. Без общего текста, 96 запросов: 0.000 [−0.052; 0.052].'],['Closed. Not counted as a success.','Закрыто. Успехом не считаем.'],PR]},
-{n:['A gain that vanished','Прирост, который исчез'],id:'r5',c:[['Two automatic readings are better than one. A first look at 193 queries gave +0.062 [0.021; 0.107].','Два автоматических чтения лучше одного. Первая прикидка на 193 запросах дала +0.062 [0.021; 0.107].'],['New queries, with the rule fixed before scoring.','Новые запросы, правило записано до подсчёта.'],['257 queries: +0.004 [−0.031; 0.039]. Control: merging with another tablet\'s reading costs 0.086.','257 запросов: +0.004 [−0.031; 0.039]. Контроль: чтение чужой таблички отнимает 0.086.'],['Drop 45 queries that shared tablets with the first look: +0.014 [−0.024; 0.052].','Убрали 45 запросов с табличками из прикидки: +0.014 [−0.024; 0.052].'],['Fails.','Не подтвердилось.'],PR]},
-{n:['A gain that held','Прирост, который устоял'],id:'t7',c:[['Search that knows the composition beats the baseline.','Поиск с учётом произведения лучше базового.'],['The rule and the model checksum were committed before the held-out half was opened.','Правило и контрольная сумма модели записаны до открытия отложенной половины.'],['First run, 347 queries: a gain of 0.135 [0.086; 0.184]. Counted again after an error in reading the text: 0.337 → 0.461, a gain of 0.124 [0.078; 0.168].','Первый запуск, 347 запросов: прирост 0.135 [0.086; 0.184]. После исправления ошибки в чтении текста: 0.337 → 0.461, прирост 0.124 [0.078; 0.168].'],['19 of 617 pairs had the partner\'s text in the record. Without them: +0.142 [0.095; 0.190].','В 19 из 617 пар запись содержала текст партнёра. Без них: +0.142 [0.095; 0.190].'],['Holds. It finds candidates but does not tell joins from copies.','Подтверждено. Находит кандидатов, но не отличает стык от копии.'],PR]}];
+{n:['A clue in the photo','Подсказка на фото'],id:'r7',c:[
+ ['Can better photo readings help us find another piece?','Поможет ли новое чтение фото найти второй кусок?'],
+ ['We wrote down what would count as success before the test.','Мы заранее записали условие успеха.'],
+ ['The new reading met the target in the first 208 searches.','В первых 208 поисках новый способ достиг цели.'],
+ ['Many photos showed both pieces. With no shared run of three signs, both methods scored 7 of 96.','На многих фото видны оба куска. Без общих троек знаков у обоих способов по 7 попаданий из 96.'],
+ ['We stopped the test. We chose the extra check after seeing the results, so a small gain is still possible.','Проверку остановили. Условие про тройки выбрали после подсчёта, и небольшая польза ещё возможна.'],PR],
+ numbers:['In 208 searches the top-ten rate rose from 0.207 to 0.341, a gain of 0.135 [0.079–0.192]. In a separate check, no three consecutive signs matched between the photo reading and the other piece in 96 searches. With exact scoring the gain there was 0.000 [−0.052 to 0.052].','В 208 поисках доля попаданий в десятку выросла с 0,207 до 0,341, прибавка 0,135 [0,079–0,192]. Отдельно взяли 96 поисков, где в чтении фото и на втором куске не совпали три знака подряд. При точном подсчёте прибавка составила 0,000 [от −0,052 до 0,052].']},
+{n:['A gain that vanished','Выигрыш исчез'],id:'r5',c:[
+ ['Will combining two readings of one photo improve the search?','Поможет ли объединить результаты двух чтений одного фото?'],
+ ['We set the rule for the repeat after a promising first try.','После удачной пробы записали правило для повтора.'],
+ ['In 257 searches the two readings gave 67 hits and one reading gave 66.','За 257 поисков два чтения дали 67 попаданий, одно — 66.'],
+ ['We removed searches on tablets from the first try. The difference was still uncertain.','Убрали поиски по табличкам из первой пробы. Разница осталась ненадёжной.'],
+ ['The early gain did not hold up.','Первый успех не повторился.'],PR],
+ numbers:['The first 193 searches gave +0.062 [0.021–0.107]. The next 257 gave +0.004 [−0.031 to 0.039]. Adding a reading from the wrong tablet cost 0.086. Removing 45 searches on previously used tablets gave +0.014 [−0.024 to 0.052].','Первые 193 поиска дали +0,062 [0,021–0,107], следующие 257 дали +0,004 [от −0,031 до 0,039]. Чтение чужой таблички снизило результат на 0,086. Без 45 поисков по уже знакомым табличкам вышло +0,014 [от −0,024 до 0,052].']},
+{n:['A gain that held','Выигрыш сохранился'],id:'t7',c:[
+ ['Can more clues and a longer list help find the right piece?','Помогут ли дополнительные признаки и более длинный список?'],
+ ['We fixed the success rule and saved the model before counting. Another test had used these tablets.','Условие успеха и версию модели записали до подсчёта. Таблички уже участвовали в другом опыте.'],
+ ['The right piece made the first ten in 160 of 347 searches, up from 117.','Нужный кусок попал в десятку 160 раз из 347 против прежних 117.'],
+ ['The gain was smaller when we left out signs supplied by editors.','Без знаков, добавленных издателями, выигрыш стал меньше.'],
+ ['The list helps decide what to check first. A copy can still rank higher.','Список помогает выбрать, что проверить первым. Выше может оказаться копия.'],PR],
+ numbers:['The first gain was 0.135 [0.086–0.184]. In 19 of 617 pairs, a record already contained the other piece’s text. Without them the gain was +0.142 [0.095–0.190]. Both counts preceded a correction to the text. After it, the top-ten rate rose from 0.337 to 0.461, a gain of 0.124 [0.078–0.168].','Сначала прибавка составила 0,135 [0,086–0,184]. В 19 парах из 617 запись уже содержала текст второго куска. Без этих пар прибавка была +0,142 [0,095–0,190]. Оба подсчёта сделали до исправления ошибки в разборе текста. После исправления доля попаданий в десятку выросла с 0,337 до 0,461, прибавка 0,124 [0,078–0,168].']}];
 /* ==================== end of data; quiz texts sit with their drawings in `rounds` ==================== */
 
 /* ---------- drawing: invented signs, clay pieces ---------- */
@@ -399,17 +447,17 @@ const rounds=[
  b:()=>frag({tl:J[0],tr:[500,28],br:[500,300],bl:J[1],s:{l:[5,11]},txt:3,x:70,y:36,nc:13,nr:9,lh:29,sw:35}),from:80,to:0,shift:40,
  alt:['Two pieces with the same line spacing. The broken edges mirror each other and half-signs sit on both sides of the break.','Два куска с одинаковым шагом строк. Изломы повторяют друг друга, половинки знаков стоят по обе стороны излома.'],
  why:['<b>Join.</b> The breaks fit, the rulings run straight through, and signs cut in half become whole.','<b>Стык.</b> Изломы совпадают, линии строк идут насквозь, разрезанные знаки становятся целыми.'],
- real:['On real photos we could not automate the edge test: 0.483 [0.33; 0.63], no better than a coin toss.','На настоящих фото проверить изломы программой не удалось: 0.483 [0.33; 0.63], не лучше монетки.'],id:'s1'},
+ real:['On real photos the gap between signs gave no clear answer, with a score of 0.483 [0.33–0.63].','На настоящих фото расстояние между знаками не дало ясного ответа. Оценка — 0,483 [0,33–0,63].'],id:'s1'},
 {ans:1,a:()=>frag({tl:[40,28],tr:[285,28],br:[262,300],bl:[40,300],s:{r:[21,10]},txt:8,x:50,y:36,nc:8,nr:9,lh:29,sw:35,hi:[2,7,3,5]}),
  b:()=>frag({tl:[345,50],tr:[600,50],br:[600,290],bl:[362,290],s:{l:[33,9],b:[34,7]},txt:8,x:348,y:58,c0:2,r0:2,nc:9,nr:8,lh:27,sw:30,sl:.1,hi:[2,7,3,5]}),from:0,to:0,shift:0,
  alt:['Two pieces. Several groups of three neighbouring signs survive on both.','Два куска. Несколько троек соседних знаков уцелели на обоих.'],
  why:['<b>Copy.</b> The marked signs survive on both pieces. One tablet does not normally carry the same passage twice.','<b>Копия.</b> Отмеченные знаки уцелели на обоих кусках. На одной табличке то же место обычно не пишут дважды.'],
- real:['When copies overlap, shared surviving text gives them away well: 0.858 [0.81; 0.90].','Если копии перекрываются, общий уцелевший текст хорошо их выдаёт: 0.858 [0.81; 0.90].'],id:'k2'},
+ real:['Shared text scored 0.858 [0.81–0.90] on selected copies, many chosen because they shared a passage.','Общий текст дал оценку 0,858 [0,81–0,90] на отобранных копиях. Многие из них и выбрали за общий отрывок.'],id:'k2'},
 {ans:2,a:()=>frag({tl:[50,40],tr:[290,40],br:[270,290],bl:[50,290],s:{r:[41,9],t:[42,6]},txt:12,x:58,y:46,nc:8,nr:10,lh:24,sw:29}),
  b:()=>frag({tl:[360,30],tr:[590,30],br:[590,300],bl:[340,300],s:{l:[47,12],b:[48,8]},txt:77,x:352,y:36,nc:6,nr:6,lh:45,sw:49,sl:-.08,vr:[478]}),from:0,to:0,shift:0,
  alt:['Two pieces with different line spacing, different sign size, and no shared signs.','Два куска с разным шагом строк, разным размером знаков и без общих знаков.'],
- why:['<b>Stranger.</b> No shared text, other line spacing, another sign size and a column ruling only on one side.','<b>Чужой.</b> Общего текста нет, шаг строк и размер знаков другие, разлиновка столбца только на одном куске.'],
- real:['Do not turn this into a strict rule. A ban on pairs with very different sign widths threw out 9 of 117 real joins, 7.7% [3.6; 14.1].','Но строгим правилом это делать нельзя. Запрет пар с сильно разной шириной знаков выбросил 9 из 117 настоящих стыков, 7.7% [3.6; 14.1].'],id:'h2'},
+ why:['<b>Unrelated pieces.</b> The signs differ in size, the lines are spaced differently and only one piece has a column ruling.','<b>Чужие обломки.</b> Размер знаков и расстояние между строками разные. Столбец расчерчен только на одном куске.'],
+ real:['A strict filter on sign width also removed 9 of 117 real joins, 7.7% [3.6–14.1].','Строгий отсев по ширине знаков стоил нам 9 настоящих стыков из 117, или 7,7% [3,6–14,1].'],id:'h2'},
 {ans:0,v:1,a:()=>frag({tl:[110,14],tr:[530,14],br:[530,150],bl:[110,140],s:{b:[61,10]},txt:15,x:120,y:20,nc:12,nr:9,lh:30,sw:34}),
  b:()=>frag({tl:[110,140],tr:[530,150],br:[530,282],bl:[110,282],s:{t:[61,10]},txt:15,x:120,y:20,nc:12,nr:9,lh:30,sw:34,dk:1}),from:44,to:0,shift:16,
  alt:['An upper light piece and a lower dark piece. The broken edges mirror each other and signs are cut by the break.','Верхний светлый кусок и нижний тёмный. Изломы повторяют друг друга, знаки разрезаны изломом.'],
@@ -419,13 +467,13 @@ const rounds=[
  b:()=>frag({tl:[270,28],tr:[490,28],br:[490,300],bl:[270,300],s:{l:[79,8,-42]},txt:19,x:60,y:36,nc:13,nr:9,lh:29,sw:35}),from:100,to:0,shift:46,over:1,
  alt:['Two pieces whose text seems to continue from one to the other. Both broken edges bulge towards each other.','Два куска, текст которых как будто продолжается с одного на другой. Оба излома выпирают навстречу друг другу.'],
  why:['<b>Copy.</b> The text seems to continue, but both pieces have their own clay in the same place. The coloured area is that overlap.','<b>Копия.</b> Текст как будто продолжается, но в одном и том же месте у обоих кусков своя глина. Это наложение закрашено.'],
- real:['One of our four rejected pairs looked convincing until we checked exactly this. Bodies come first, writing second.','Одна из четырёх отклонённых нами пар выглядела убедительно, пока мы не проверили именно это. Сначала тела, потом письмо.'],id:'p3'},
+ real:['That ruled out one of four promising pairs. We check the fit before comparing handwriting.','Так мы исключили одну из четырёх убедительных пар. Сначала проверяем форму, затем почерк.'],id:'p3'},
 {ans:3,a:()=>frag({tl:[50,28],tr:[240,28],br:[225,300],bl:[50,300],s:{r:[81,10],b:[82,6]},txt:23,x:60,y:36,nc:7,nr:9,lh:29,sw:35}),
  b:()=>frag({tl:[400,28],tr:[590,28],br:[590,300],bl:[385,300],s:{l:[93,11],t:[94,6]},txt:29,x:382,y:36,nc:7,nr:9,lh:29,sw:35}),from:0,to:0,shift:0,q:1,
  alt:['Two pieces with the same line spacing and similar writing, no shared signs, and breaks that do not touch.','Два куска с одинаковым шагом строк и похожим письмом, без общих знаков, изломы не касаются.'],
  why:['<b>You cannot tell from this.</b> It may be one tablet with a gap, or two copies that survive in different places. We call the second case a hard copy.','<b>По этому рисунку не решить.</b> Это может быть одна табличка с утратой или две копии, уцелевшие в разных местах. Второй случай мы зовём трудной копией.'],
- real:['Text hardly helps here: 0.577 [0.52; 0.64], where 0.5 is a coin toss. This is where most of the difficulty lies.','Текст здесь почти не помогает: 0.577 [0.52; 0.64], а 0.5 это монетка. Здесь и лежит главная трудность.'],id:'k2'}];
-const answers=[['Join: one tablet','Стык: одна табличка'],['Copy: same text','Копия: тот же текст'],['Stranger','Чужой'],['Cannot tell','Нельзя решить']];
+ real:['The text offers little help here. It scored 0.577 [0.51–0.64] against 0.5 for guessing.','Текст здесь почти не помогает. Оценка — 0,577 [0,51–0,64], при выборе наугад — 0,5.'],id:'k2'}];
+const answers=[['Join','Стык'],['Copy','Копия'],['Unrelated','Чужие'],['Cannot tell','Мало данных']];
 function pair(r,shown){const A=r.a(),B=r.b(),k=shown?r.to:r.from,s=shown?r.shift:0,tr=r.v?`translate(0px,${k}px)`:`translate(${k}px,0px)`,g=r.v?`translate(0px,${s}px)`:`translate(${s}px,0px)`;
  return {tr,g,svg:`<g class="mv" id="GA" style="transform:${g}"><g>${A.svg}</g><g class="mv" id="GB" style="transform:${tr}">${B.svg}</g>${r.over?`<g class="reveal"><path class="over" clip-path="url(#${B.id})" d="${A.d}"/></g>`:''}</g>${r.q?`<text class="a reveal" x="314" y="190" text-anchor="middle" style="font-size:80px">?</text>`:''}`}}
 
@@ -434,11 +482,11 @@ const mini=(seed,x,y,w,h,kind,dk)=>{const r=rng(seed),s={t:[seed+1,3],r:[seed+2,
  let mesh='';if(kind===2){const p=[];for(let i=0;i<=5;i++)for(let j=0;j<=5;j++)p.push([x+w*i/5+(r()-.5)*8,y+h*j/5+(r()-.5)*8]);for(let i=0;i<5;i++)for(let j=0;j<5;j++){const a=p[i*6+j],b=p[i*6+j+1],c=p[i*6+j+6],e=p[i*6+j+7];mesh+=`M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}L${f(c[0])} ${f(c[1])}ZM${f(b[0])} ${f(b[1])}L${f(e[0])} ${f(e[1])}L${f(c[0])} ${f(c[1])}`}mesh=`<path class="hair" style="stroke-width:1" d="${mesh}"/>`}
  return frag({tl:[x,y],tr:[x+w,y],br:[x+w,y+h],bl:[x,y+h],s,txt:kind===0?seed:0,x:x+2,y:y+5,nc:Math.ceil(w/20),nr:Math.ceil(h/18),lh:18,sw:20,dk,extra:mesh}).svg};
 const scenes=[
-()=>{let b='';[[20,24,88,70,0],[128,12,70,84,1],[222,30,92,60,0],[336,14,72,78,0,1],[432,26,84,62,1],[540,16,76,80,0],[60,116,74,62,1,1],[164,112,96.84,0],[290,108,70,72,0],[388,116,92,58,1],[510,114,80,66,0,1]].forEach((q,i)=>b+=mini(100+i*9,...q));
+()=>{let b='';[[20,24,88,70,0],[128,12,70,84,1],[222,30,92,60,0],[336,14,72,78,0,1],[432,26,84,62,1],[540,16,76,80,0],[60,116,74,62,1,1],[164,112,96,84,0],[290,108,70,72,0],[388,116,92,58,1],[510,114,80,66,0,1]].forEach((q,i)=>b+=mini(100+i*9,...q));
  [[40,0,['Read by scholars','Прочитан учёными']],[250,1,['Photo only','Только фото']],[460,2,['3D model','Модель 3D']]].forEach(([x,k,p],i)=>{b+=`<g class="pop" style="animation-delay:${.1+i*.09}s">`+mini(300+i*17,x,212,140,104,k);if(k===1)b+=`<path class="acc" d="M${x-10} 222V202H${x+10}M${x+130} 202H${x+150}V222M${x+150} 306V326H${x+130}M${x+10} 326H${x-10}V306"/>`;b+=tx(x+70,362,p,'halo','middle')+'</g>'});
  return svg(376,b,t(['Drawn fragments: some with text, some with a photo only, one as a 3D model','Условные обломки: с текстом, только с фото, один в 3D']))},
 ()=>{let a='',k='';const pick=new Set(),r=rng(9);while(pick.size<50)pick.add(Math.floor(r()*612));for(let i=0;i<612;i++){const x=250+(i%34)*11.3,y=30+Math.floor(i/34)*15.4,s=`<circle class="dot${pick.has(i)?' k':''}" cx="${f(x)}" cy="${f(y)}" r="${pick.has(i)?4.6:3}"/>`;pick.has(i)?k+=s:a+=s}
- return svg(350,mini(55,20,90,150,140,0)+`<path class="acc" d="M184 160H226M216 150L228 160L216 170"/><g class="fadeother">${a}</g><g>${k}</g>`+tx(95,268,['the query','запрос'],'halo','middle')+tx(436,334,['50 kept out of tens of thousands','50 из десятков тысяч'],'a','middle'),t(['A field of dots with fifty highlighted','Поле точек, пятьдесят выделены']))},
+ return svg(350,mini(55,20,90,150,140,0)+`<path class="acc" d="M184 160H226M216 150L228 160L216 170"/><g class="fadeother">${a}</g><g>${k}</g>`+tx(95,268,['first piece','наш обломок'],'halo','middle')+tx(436,334,['50 kept out of tens of thousands','50 из десятков тысяч'],'a','middle'),t(['A field of dots with fifty highlighted','Поле точек, пятьдесят выделены']))},
 ()=>{let b='';for(let i=0;i<50;i++){const x=22+(i%10)*60,y=20+Math.floor(i/10)*58,on=i===23;b+=`<g${on?'':' class="fadeother"'}>`+mini(500+i*5,x,y,44,40,0,on)+'</g>';if(on)b+=`<rect class="acc pop" x="${x-8}" y="${y-8}" width="60" height="56" rx="6"/>`}
  return svg(350,b+tx(320,340,['the agent\'s pick, with a stated confidence','выбор агента и его уверенность'],'a','middle'),t(['Fifty small fragments, one is outlined','Пятьдесят маленьких обломков, один обведён']))},
 ()=>`<div class="hit">`+svg(350,(()=>{const p=pair(rounds[1],1);return p.svg})()+tx(165,338,['one tablet','одна табличка'],'halo','middle')+tx(480,338,['another tablet','другая табличка'],'halo','middle'),t(['Two drawn tablets carry the same signs, highlighted','На двух условных табличках одни и те же знаки, они выделены']))+'</div>',
@@ -452,7 +500,7 @@ const scenes=[
 
 /* ---------- steps ---------- */
 let cur=0;
-function meter([v,lo,hi,r,rl]){const X=n=>f(n*100)+'%';return `<svg class="meter" aria-hidden="true"><line x1="0" x2="100%" y1="12" y2="12" stroke="var(--line)" stroke-width="2"/>${lo!=null?`<line x1="${X(lo)}" x2="${X(hi)}" y1="12" y2="12" stroke="var(--accent)" stroke-width="6" opacity=".45"/>`:''}<line x1="${X(r)}" x2="${X(r)}" y1="2" y2="22" stroke="var(--ink)" stroke-width="2"/><circle cx="${X(v)}" cy="12" r="6" fill="var(--accent)"/><text x="0" y="36">0</text><text x="100%" y="36" text-anchor="end">1</text><text x="${X(r)}" y="36" text-anchor="middle">${t(rl)} ${r===.291?'16/55':r}</text></svg>`}
+function meter([v,lo,hi,r,rl]){const X=n=>f(n*100)+'%';return `<svg class="meter" aria-hidden="true"><line x1="0" x2="100%" y1="12" y2="12" stroke="var(--line)" stroke-width="2"/>${lo!=null?`<line x1="${X(lo)}" x2="${X(hi)}" y1="12" y2="12" stroke="var(--accent)" stroke-width="6" opacity=".45"/>`:''}<line x1="${X(r)}" x2="${X(r)}" y1="2" y2="22" stroke="var(--ink)" stroke-width="2"/><circle cx="${X(v)}" cy="12" r="6" fill="var(--accent)"/><text x="0" y="36">0</text><text x="100%" y="36" text-anchor="end">1</text><text x="${X(r)}" y="36" text-anchor="middle">${t(rl)} ${r===.291?'16/55':r.toLocaleString(L?'ru':'en')}</text></svg>`}
 function drawMap(){const y=s=>(s.l.reduce((a,b)=>a+b,0)/s.l.length+.5)*100,x=i=>(i+.5)*100;let d=`M${x(0)} ${y(steps[0])}`;for(let i=1;i<8;i++)d+=`C${x(i)-50} ${y(steps[i-1])} ${x(i)-50} ${y(steps[i])} ${x(i)} ${y(steps[i])}`;
  const s=c=>`<svg class="${c}" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
  $('#plot').innerHTML=s('')+s('done')+steps.map((s,i)=>`<button class="node" role="tab" id="tab${i}" aria-controls="panel" aria-label="${i+1}. ${t(s.n)}" style="left:${(i+.5)*12.5}%;top:calc(var(--lh)*${Math.min(...s.l)+.5} - 22px);height:calc(var(--lh)*${Math.max(...s.l)-Math.min(...s.l)} + 44px)">${i+1}<i>${t(s.n)}</i></button>`).join('');
@@ -461,7 +509,7 @@ function go(i,focus){cur=Math.max(0,Math.min(7,i));const s=steps[cur];
  document.querySelectorAll('.node').forEach((n,k)=>{n.setAttribute('aria-selected',k===cur);n.tabIndex=k===cur?0:-1;n.classList.toggle('past',k<cur)});
  $('.done').style.clipPath=`inset(-10px ${100-(cur+.5)*12.5}% -10px 0)`;
  const P=$('#panel');P.setAttribute('aria-labelledby','tab'+cur);
- P.innerHTML=`<div class="scene">${scenes[cur]()}<p class="sm">${t(['Illustrative drawing, not data.','Условный рисунок, не данные.'])}</p></div><div><div class="stephead"><h2>${t(s.h)}</h2><div class="pn"><button id="pv" aria-label="${t(['Previous step','Предыдущий шаг'])}"${cur?'':' disabled'}>←</button><button id="nx" aria-label="${t(['Next step','Следующий шаг'])}"${cur<7?'':' disabled'}>→</button></div></div><p class="who">${t(s.w)}</p><dl class="io"><div><dt>${t(['Goes in','Входит'])}</dt><dd>${t(s.i)}</dd></div><div><dt>${t(['Comes out','Выходит'])}</dt><dd>${t(s.o)}</dd></div><div><dt>${t(['Checked','Проверено'])}</dt><dd>${s.c.map(c=>`<div class="fact" style="display:block;border:0;padding:0"><p>${t(c.x)}${c.noi?' '+t(['There is ','Но '])+t(NO)+'.':''} ${ref(c.r)}</p>${c.m?meter(c.m):''}</div>`).join('')}</dd></div><div class="fooled"><dt>${t(['How it fooled us','Чем обманывал'])}</dt><dd>${t(s.z)} ${ref(s.zr,s.zt&&t(s.zt))}</dd></div></dl></div>`;
+ P.innerHTML=`<div class="scene">${scenes[cur]()}<p class="sm">${t(['Illustration','Условный пример'])}</p></div><div><div class="stephead"><h2>${t(s.h)}</h2><div class="pn"><button id="pv" aria-label="${t(['Previous step','Предыдущий шаг'])}"${cur?'':' disabled'}>←</button><button id="nx" aria-label="${t(['Next step','Следующий шаг'])}"${cur<7?'':' disabled'}>→</button></div></div><p class="who">${t(s.w)}</p><dl class="io"><div><dt>${t(['Start with','Берём'])}</dt><dd>${t(s.i)}</dd></div><div><dt>${t(['Result','Получаем'])}</dt><dd>${t(s.o)}</dd></div><div><dt>${t(['Tests','Проверки'])}</dt><dd>${s.c.map(c=>`<div class="fact"><p>${t(c.x)}${c.noi?' '+t(NO):''} ${ref(c.r)}</p>${c.m?meter(c.m):''}</div>`).join('')}</dd></div><div class="fooled"><dt>${t(['Pitfall','Где ошибка'])}</dt><dd>${t(s.z)} ${ref(s.zr,s.zt&&t(s.zt))}</dd></div></dl></div>`;
  $('#pv').onclick=()=>{go(cur-1);($('#pv').disabled?$('#nx'):$('#pv')).focus()};$('#nx').onclick=()=>{go(cur+1);($('#nx').disabled?$('#pv'):$('#nx')).focus()};
  if(focus)$('#tab'+cur).focus()}
 $('#plot').addEventListener('keydown',e=>{const m={ArrowRight:cur+1,ArrowDown:cur+1,ArrowLeft:cur-1,ArrowUp:cur-1,Home:0,End:7}[e.key];if(m!=null){e.preventDefault();go(m,1)}});
@@ -483,25 +531,31 @@ function reveal(){const r=rounds[rd],p=pair(r,1);$('#GB').style.transform=p.tr;$
 /* ---------- research loop ---------- */
 let cs=0;
 const seg=(el,name,items,val,cb)=>{el.innerHTML=items.map(([v,p])=>`<label><input type="radio" name="${name}" value="${v}"${v==val?' checked':''}><span>${p}</span></label>`).join('');el.onchange=e=>cb(e.target.value)};
-function drawLoop(){const c=cases[cs];$('#loop').innerHTML=stages.map((s,i)=>`<li><h3>${t(s[0])}</h3><p class="sm">${t(s[1])}</p><p>${t(c.c[i])}${i===4?' '+ref(c.id):''}</p></li>`).join('')}
+function drawLoop(){const c=cases[cs];
+ $('#loop').innerHTML=stages.map((s,i)=>`<li><h3>${t(s[0])}</h3><p class="sm">${t(s[1])}</p><p>${t(c.c[i])}${i===4?' '+ref(c.id):''}</p></li>`).join('');
+ $('#case-numbers').textContent=t(c.numbers)}
 
 /* ---------- tracks ---------- */
-function drawTracks(){$('#tracklist').innerHTML=TRACKS.map(k=>`<li class="${k.status}"><h3>${t(k.n)}</h3><p>${t(k.q)}${k.test?` <span style="color:var(--muted)">${t(T.tcheck)}: ${t(k.test)}</span>`:''}</p><p class="st">${t(STATUS[k.status])}</p></li>`).join('')}
+function drawTracks(){
+ $('#tracklist').innerHTML=TRACKS.map(k=>`<li class="${k.status}"><h3>${t(k.n)}</h3>
+   <div><p>${t(k.q)}${k.test?` <span style="color:var(--muted)">${t(k.test)}</span>`:''}</p>
+   ${k.more?`<details><summary>${t(T.real)}</summary><p>${t(k.more)}</p></details>`:''}</div>
+   <p class="st">${k.id?ref(k.id,t(STATUS[k.status])+' · '+k.id):t(STATUS[k.status])}</p></li>`).join('')}
 
 /* ---------- hypotheses, from cards.js; each has its own page in h/ ---------- */
-const V={holds:['Holds','Подтвердилось'],fails:['Fails','Не подтвердилось'],'not proven':['Not proven','Не доказано'],closed:['Closed','Закрыто'],planned:['Planned','Задумано']};
+const V={holds:['Holds in this test','Подтвердилось'],fails:['Fell short','Цель не достигнута'],'not proven':['Not proven','Не доказано'],closed:['Closed','Проверку остановили'],planned:['Planned','Задумано']};
 const MARK={holds:'✓',fails:'✕','not proven':'?',closed:'–',planned:'…'};
 const S={runs:['Runs from open data','Считается из открытых данных'],partial:['Last step only','Только последний шаг'],'needs data':['Needs data we cannot share','Нужны данные, которые нельзя выложить'],'not portable yet':['Not published yet','Ещё не выложено'],planned:['Planned','Задумано']};
 const DUE={changed:['data, code or rule changed','изменились данные, код или правило'],mismatch:['last check did not match','последняя проверка не совпала'],'old text':['counted before an error was corrected','посчитано до исправления ошибки'],trap:['touched by a known trap','задета известной ловушкой'],'weak test':['test may be too weak','проверка могла быть слишком слабой'],'new data':['new data or method','новые данные или метод'],'old model':['a newer language model exists','есть новее языковая модель'],'no version':['model version not recorded','версия модели не записана'],never:['never rechecked','не перепроверялась'],old:['checked long ago','давно не проверяли']};
 const LLM={2:['Used','Использована'],1:['Not recorded who read','Не записано, кто читал'],0:['Not used','Не использована']};
 const STAGES=[
-['sources',['Photos and texts','Фото и тексты'],['What exists at all, and what is missing from the lists.','Что вообще есть и чего нет в списках.']],
-['reading',['Reading','Чтение'],['A program reads signs from photos.','Программа читает знаки по фото.']],
-['search',['Search','Поиск'],['Which pieces may belong to one tablet.','Какие куски могли быть одной табличкой.']],
-['copies',['Sorting out copies','Отсев копий'],['The same text on another tablet is not a join.','Тот же текст на другой табличке стыком не считается.']],
-['eyes',['Looking and refuting','Проверка глазами и опровержение'],['Handwriting, clay and shape: is there a reason to reject the pair?','Почерк, глина, форма: нет ли повода отвергнуть пару.']],
-['museum',['Museum','Музей'],['A specialist puts the originals together.','Специалист прикладывает подлинники друг к другу.']]];
-const ASIDE=['text',['Beside the joins: naming and restoring a text','Отдельно от стыков: узнать и восстановить текст'],['These questions do not need the neighbour.','Для этих вопросов сосед не нужен.']];
+['sources',['Photos and texts','Фото и тексты'],['What do the records tell us?','Что известно из каталогов?']],
+['reading',['Reading','Чтение'],['Can a program read signs in a photo?','Прочтёт ли программа знаки на фото?']],
+['search',['Search','Поиск'],['Which pieces might belong together?','Какие обломки могут быть от одной таблички?']],
+['copies',['Copies','Копии'],['Could the same text be on another tablet?','Вдруг это тот же текст на другой табличке?']],
+['eyes',['Checking a pair','Проверка пары'],['Do the shape, clay and writing agree?','Сходятся ли форма, глина и почерк?']],
+['museum',['Expert review','Проверка специалиста'],['Can a specialist confirm the join?','Может ли специалист подтвердить стык?']]];
+const ASIDE=['text',['Identify and restore texts','Узнать и восстановить текст'],['These tests use other copies.','Здесь помогают другие копии текста.']];
 const flt={goal:'',stage:'',verdict:'',status:'',llm:'',due:'',sort:'id'};
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const te=p=>esc(t(p)),vc=v=>'v-'+v.replace(' ','');
@@ -511,7 +565,7 @@ const chips=k=>`<ul class="chips">${HYP.filter(h=>h.stage===k).map(h=>`<li><a cl
 function drawStages(){
  $('#vkey').innerHTML=Object.keys(V).filter(v=>HYP.some(h=>h.verdict===v)).map(v=>`<li><span class="chip ${vc(v)}"><span aria-hidden="true">${MARK[v]}</span></span>${t(V[v])}</li>`).join('');
  $('#stages').innerHTML=STAGES.map(([k,n,x])=>{const a=HYP.filter(h=>h.stage===k&&h.verdict!=='planned'),g=a.filter(h=>h.verdict==='holds').length,stop=k==='museum';
-  return `<li${stop?' class="stop"':''}><h4>${t(n)}</h4><p>${t(x)}</p>${chips(k)}<p class="tally">${stop?t(['We are stuck here: no new join has been proven yet.','Здесь мы стоим: ни один новый стык пока не доказан.']):t([`Holds: ${g}\u00a0of\u00a0${a.length}`,`Подтвердилось: ${g}\u00a0из\u00a0${a.length}`])}</p></li>`}).join('');
+  return `<li${stop?' class="stop"':''}><h4>${t(n)}</h4><p>${t(x)}</p>${chips(k)}<p class="tally">${stop?t(T.none):t([`${g}\u00a0of\u00a0${a.length} supported`,`Подтвердилось ${g}\u00a0из\u00a0${a.length}`])}</p></li>`}).join('');
  $('#aside').innerHTML=`<div><h4>${t(ASIDE[1])}</h4><p>${t(ASIDE[2])}</p></div>${chips(ASIDE[0])}`}
 
 function drawFilters(){
@@ -534,7 +588,10 @@ function drawHyp(){const on=HYP.filter(shown),rank=Object.keys(DUE),r=h=>{const 
  if(flt.sort==='age')on.sort((a,b)=>a.checked<b.checked?-1:a.checked>b.checked?1:0);
  if(flt.sort==='due')on.sort((a,b)=>r(a)-r(b));
  $('#hcount').textContent=t([`Showing ${on.length} of ${HYP.length}`,`Показано ${on.length} из ${HYP.length}`]);
- $('#cards').innerHTML=on.map(h=>`<li><a href="${page(h.id)}"><span class="id">${h.id}</span><span class="q">${te(h.title)}</span><span>${te(h.answer)}</span><span class="v ${vc(h.verdict)}"><span aria-hidden="true">${MARK[h.verdict]}</span> ${t(V[h.verdict])}</span></a></li>`).join('')}
+ $('#cards').innerHTML=on.map(h=>`<li><a href="${page(h.id)}">
+  <span class="id">${h.id}</span><span class="q">${te(h.title)}</span>
+  <span class="reply"><span class="v ${vc(h.verdict)}"><span aria-hidden="true">${MARK[h.verdict]}</span> ${t(V[h.verdict])}</span> ${te(h.answer)}</span>
+ </a></li>`).join('')}
 /* an address of the time before the pages, such as #R5 */
 function fromHash(){const id=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(HYP.some(h=>h.id===id))location.replace(page(id))}
 

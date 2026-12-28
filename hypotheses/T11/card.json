@@ -174,8 +174,8 @@
   "ru": "Запускать здесь пока нечего: числа взяты из наших записей."
  },
  "verdict_differs": {
-  "en": "Closed is our decision to stop here. By the rule the result is \"not proven\".",
-  "ru": "«Закрыто» значит, что мы решили остановиться. По правилу итог: «не доказано»."
+  "en": "We chose to stop here. By the rule we set, the result is “Not proven”.",
+  "ru": "Остановиться решили мы сами. По заданному правилу итог — «Не доказано»."
  },
  "needs": {
   "tier": 2,
@@ -273,279 +273,282 @@
  },
  "page": {
   "title": {
-   "en": "Are there unnoticed joins between new pieces and old ones?",
-   "ru": "Есть ли незамеченные стыки между новыми и старыми обломками?"
+   "en": "Did newly published pieces match any in the earlier catalogue?",
+   "ru": "Нашлись ли у недавно изданных обломков пары среди изданных раньше?"
   },
   "answer": {
-   "en": "None of the 17 pairs that passed our threshold is a join, and we stopped here. This does not prove that there are none: of 10 joins already on record not one passed the threshold either.",
-   "ru": "Ни одна из 17 пар, прошедших порог, не оказалась стыком, и на этом мы остановились. Это не доказывает, что стыков нет: из 10 уже известных стыков порога тоже не прошёл ни один."
+   "en": "None of the 17 pairs we examined turned out to be pieces of one tablet. We stopped the search.",
+   "ru": "Ни в одной из 17 отобранных пар не нашли двух кусков одной таблички. Поиск остановили."
   },
   "why": {
-   "en": "The eBL library of cuneiform texts keeps growing: since our copy of it was made, 17,477 pieces have been added. The missing parts of the same tablets may have been known for a long time.",
-   "ru": "Библиотека клинописных текстов eBL растёт: с тех пор как сделана наша копия, прибавилось 17 477 обломков. Недостающие части тех же табличек могли быть известны давно."
+   "en": "Since the 2023 snapshot of the eBL library that we use, it has added 17,477 pieces. Other pieces of those tablets may have been in the library for years.",
+   "ru": "Мы пользуемся снимком каталога eBL за 2023 год. С тех пор в нём появилось ещё 17 477 обломков. Другие куски тех же табличек могли попасть в каталог гораздо раньше."
   },
   "claim": {
-   "en": "Some new pieces belong to the same tablets as old ones (such a pair is called a join), nobody has recorded it yet, and our search lifts these pairs over its threshold.",
-   "ru": "Часть новых обломков принадлежит тем же табличкам, что и старые (такая пара называется стыком), никто этого ещё не записал, и наш поиск поднимает такие пары выше порога."
+   "en": "The search will select at least one previously unrecorded pair linking a later entry to an earlier one for the same tablet.",
+   "ru": "Ожидали, что среди отобранных пар найдётся хотя бы одна ранее неизвестная пара с одной таблички. Один обломок описан в более поздней записи, второй — в прежней."
   },
   "goal": {
    "kind": "new_joins",
    "direction": "up",
    "label": {
-    "en": "how many joins are found among the chosen pairs",
-    "ru": "сколько стыков нашлось среди отобранных пар"
+    "en": "What passed the final cutoff",
+    "ru": "Что осталось после отбора"
    },
    "before": null,
    "after": {
     "value": 0,
     "metric": "joins_found",
     "say": {
-     "en": "0 of 17 pairs",
-     "ru": "0 из 17 пар"
+     "en": "None of the 17 pairs examined proved to be a match. In a separate check, none of 10 known pairs passed the same cutoff.",
+     "ru": "Среди 17 разобранных пар не нашли ни одного стыка. При отдельной проверке тот же порог не прошла ни одна из 10 известных пар."
     }
    },
    "target": {
     "value": 1,
     "metric": null,
     "say": {
-     "en": "at least one",
-     "ru": "хотя бы один"
+     "en": "Find at least one previously unrecorded pair",
+     "ru": "Найти хотя бы одну ранее не записанную пару с одной таблички"
     }
    }
   },
   "steps": [
    {
     "title": {
-     "en": "Compared new and old",
-     "ru": "Сличили новые со старыми"
+     "en": "Search the earlier records",
+     "ru": "Искали в прежнем каталоге"
     },
     "text": {
-     "en": "For each of 15,635 new pieces with at least 20 signs the program looked for a partner among 23,288 older ones.",
-     "ru": "Для каждого из 15 635 новых обломков, где есть хотя бы 20 знаков, программа искала пару среди 23 288 старых."
+     "en": "From the later entries we took 15,635 pieces with at least 20 signs each. For each one we searched the 23,288 pieces in the 2023 catalogue.",
+     "ru": "Из более поздних записей взяли 15 635 обломков, на каждом не меньше 20 знаков. Для каждого искали пару среди 23 288 обломков из каталога 2023 года."
     },
     "icon": "search"
    },
    {
     "title": {
-     "en": "Kept the best",
-     "ru": "Оставили лучшие"
+     "en": "Get fuller texts",
+     "ru": "Запросили полные записи"
     },
     "text": {
-     "en": "The list of new pieces gives bare signs only. A second program chose 150 of them, and we asked for their full records; 95 had come by the count. On these the search was run again, and 17 pairs passed the threshold.",
-     "ru": "В списке новых обломков только голые знаки. Вторая программа выбрала из них 150, и мы запросили полные записи; к счёту пришло 95. По ним поиск повторили, и порог прошли 17 пар."
+     "en": "The short entries contained only signs. A second program selected 150 pieces for a closer look. By the first count, 95 full records were available. We repeated the search with those records and kept the 17 pairs above the cutoff.",
+     "ru": "Краткие записи содержали только знаки. Вторая программа выбрала 150 обломков для проверки. К первому подсчёту получили 95 полных записей. По ним повторили поиск и оставили 17 пар с оценкой выше порога."
     },
     "icon": "list"
    },
    {
     "title": {
-     "en": "Read 17 pairs",
-     "ru": "Прочли 17 пар"
+     "en": "Check each pair",
+     "ru": "Разобрали каждую пару"
     },
     "text": {
-     "en": "Each was read on its own: do the lines continue each other, or is it a copy, another tablet with the same text? The notes do not say whether a person or a language model read them.",
-     "ru": "Каждую читали отдельно: продолжают ли строки друг друга или это копия, другая табличка с тем же текстом. Кто читал, человек или языковая модель, в записях не сказано."
+     "en": "We checked whether the lines continued across the pieces or repeated a passage on another tablet. In 10 of the 17 pairs the pieces carried similar business records.",
+     "ru": "Смотрели, продолжаются ли строки на втором куске или на другой табличке повторяется тот же отрывок. В 10 парах из 17 оказались похожие хозяйственные записи."
     },
     "icon": "text"
    },
    {
     "title": {
-     "en": "Checked the search",
-     "ru": "Проверили сам поиск"
+     "en": "Check the first ten separately",
+     "ru": "Отдельно проверили первую десятку"
     },
     "text": {
-     "en": "For 46 new pieces an old partner was already on record: in 30 cases it was in the first ten. When such pieces were given another one's partner, 200 times at random, it got there in 0.4% of cases.",
-     "ru": "У 46 новых обломков старый сосед уже был известен: в 30 случаях он попал в первую десятку. Когда таким обломкам 200 раз наугад подставляли чужого соседа, он попадал туда в 0,4% случаев."
+     "en": "Among 46 pieces with a known match in the earlier records, 30 had it in the first ten. When we randomly reassigned the matches 200 times, the wrong piece reached the first ten in 0.4% of cases.",
+     "ru": "Для 46 обломков уже знали пару из прежнего каталога. В 30 случаях нужный кусок попал в десятку. Затем 200 раз наугад меняли пары местами. Чужой кусок оказывался в десятке в 0,4% случаев."
     },
     "icon": "shuffle"
+   },
+   {
+    "title": {
+     "en": "Compare the two record formats",
+     "ru": "Сравнили форматы записей"
+    },
+    "text": {
+     "en": "For older pieces we repeated the search with shortened records. They omit words, break marks and the distinction between signs on the clay and signs supplied by editors.",
+     "ru": "По старым обломкам повторили поиск с сокращёнными записями. В них нет слов и помет об обрывах текста. Знаки, дописанные издателями, не отличить от уцелевших."
+    },
+    "icon": "compare"
    }
   ],
   "flow": {
    "nodes": [
     {
-     "id": "new",
+     "id": "a",
      "icon": "pieces",
      "label": {
-      "en": "15,635 new pieces",
-      "ru": "15 635 новых обломков"
+      "en": "Later publications and the 2023 catalogue",
+      "ru": "Поздние публикации и каталог 2023 года"
      },
      "role": "input"
     },
     {
-     "id": "old",
-     "icon": "pieces",
-     "label": {
-      "en": "23,288 old pieces",
-      "ru": "23 288 старых кусков"
-     },
-     "role": "input"
-    },
-    {
-     "id": "known",
-     "icon": "compare",
-     "label": {
-      "en": "Partners already known",
-      "ru": "Уже известные соседи"
-     },
-     "role": "control"
-    },
-    {
-     "id": "wrong",
-     "icon": "shuffle",
-     "label": {
-      "en": "Another piece’s partner",
-      "ru": "Чужой сосед"
-     },
-     "role": "control"
-    },
-    {
-     "id": "s",
+     "id": "b",
      "icon": "search",
      "label": {
-      "en": "Search for partners",
-      "ru": "Поиск пары"
+      "en": "Search again with 95 full records",
+      "ru": "Повторили поиск по 95 полным записям"
      },
      "role": "action"
     },
     {
-     "id": "read",
+     "id": "c",
      "icon": "text",
      "label": {
-      "en": "17 pairs read",
-      "ru": "Прочли 17 пар"
+      "en": "Examine the 17 pairs above the cutoff",
+      "ru": "Разобрали 17 пар выше порога"
      },
      "role": "action"
     },
     {
-     "id": "res",
-     "icon": "count",
+     "id": "d",
+     "icon": "list",
      "label": {
-      "en": "0 joins of 17",
-      "ru": "Стыков 0 из 17"
+      "en": "Known pieces in the first ten",
+      "ru": "Попадание известных кусков в десятку"
      },
-     "role": "result"
+     "role": "control"
     },
     {
-     "id": "found",
+     "id": "e",
+     "icon": "compare",
+     "label": {
+      "en": "Known pairs above the cutoff",
+      "ru": "Какие известные пары прошли отбор"
+     },
+     "role": "control"
+    },
+    {
+     "id": "f",
      "icon": "count",
      "label": {
-      "en": "30 of 46 found",
-      "ru": "Найдено 30 из 46"
+      "en": "No match among the pairs examined",
+      "ru": "Среди разобранных пар стыков не нашли"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "new",
-     "s"
+     "a",
+     "b"
     ],
     [
-     "old",
-     "s"
+     "a",
+     "c"
     ],
     [
-     "known",
-     "s"
+     "a",
+     "d"
     ],
     [
-     "wrong",
-     "s"
+     "a",
+     "e"
     ],
     [
-     "s",
-     "read"
+     "b",
+     "f"
     ],
     [
-     "read",
-     "res"
+     "c",
+     "f"
     ],
     [
-     "s",
-     "found"
+     "d",
+     "f"
+    ],
+    [
+     "e",
+     "f"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "A fresh piece is tried against old incomplete tablets on a shelf.",
-    "ru": "Свежий обломок примеряют к старым неполным табличкам на полке."
+    "en": "A known piece may reach the first ten and still fall below the cutoff for closer reading. We checked these two steps separately.",
+    "ru": "Даже если нужный обломок попал в десятку, его оценка может оказаться слишком низкой для разбора пары. Эти два этапа проверяли отдельно."
    }
   },
   "yes_if": {
-   "en": "At least one pair is a join that nobody has recorded, and the search puts more than half of the known partners in the first ten.",
-   "ru": "Хотя бы одна пара оказалась стыком, которого никто не записал, а больше половины известных соседей поиск ставит в первую десятку."
+   "en": "We need at least one previously unrecorded match among the selected pairs. The search must also put more than half of the known matches in the first ten.",
+   "ru": "Нужна хотя бы одна ранее не записанная пара с одной таблички среди отобранных. Ещё поиск должен вывести в десятку больше половины уже известных пар."
   },
   "no_if": {
-   "en": "Surely fewer than 10 of 100 such pairs are joins.",
-   "ru": "Из 100 таких пар стыков заведомо меньше 10."
+   "en": "Even the upper end of the range for matches among selected pairs is below 10 per 100.",
+   "ru": "Даже по верхней границе среди отобранных пар меньше 10 стыков на 100."
   },
   "rule_timing": {
-   "en": "How to choose the pairs was written before the search, in private notes, and corrected once before anybody had seen the new pairs. The limits for “yes” and “no” came with the card, when the result was known.",
-   "ru": "Как отбирать пары, записали до поиска, в личных заметках, и один раз поправили, ещё не видя новых пар. Границы для «да» и «нет» появились вместе с карточкой, когда результат уже знали."
+   "en": "We wrote the selection procedure in private notes before searching and revised it once before seeing the pairs. The conditions for success and failure came after the count.",
+   "ru": "Порядок отбора заранее записали в личных заметках и один раз изменили ещё до просмотра пар. Условия успеха и неудачи добавили после подсчёта."
   },
   "result": {
-   "en": "None of the 17 pairs is a join. With so few pairs the true share could be as high as 19.5 in 100, so by the rule the answer is “not proven”: a “no” needs at least 36 pairs without a single join. “Closed” is our decision to stop.",
-   "ru": "Из 17 пар ни одна не стык. При таком малом числе настоящая доля может доходить до 19,5 на 100, поэтому по правилу ответ «не доказано»: для «нет» нужно хотя бы 36 пар без единого стыка. «Закрыто» значит, что мы решили остановиться."
+   "en": "With 0 matches in 17 pairs, the upper limit is still 19.5 per 100. It would take at least 36 pairs with no matches to bring that limit below 10. The search did meet the requirement for known pieces in the first ten.",
+   "ru": "При 0 стыков в 17 парах верхняя граница всё ещё составляет 19,5 на 100. Чтобы она опустилась ниже 10, понадобилось бы хотя бы 36 пар без единого стыка. Условие о попадании известных кусков в десятку выполнилось."
   },
   "chart": {
    "metrics": [
     "joins_found"
    ],
    "axis": {
-    "en": "share of joins among the 17 chosen pairs",
-    "ru": "доля стыков среди 17 отобранных пар"
+    "en": "Matches per 100 selected pairs",
+    "ru": "Сколько стыков приходится на 100 отобранных пар"
    },
    "zero": {
-    "en": "0: no joins",
-    "ru": "0: стыков нет"
+    "en": "0 means we found no matches among the pairs examined",
+    "ru": "0 означает, что среди разобранных пар стыков не нашли"
    },
-   "threshold": 0.1
+   "threshold": 0.1,
+   "labels": {
+    "joins_found": {
+     "en": "The 17 pairs examined",
+     "ru": "17 разобранных пар"
+    }
+   }
   },
   "meaning": {
-   "en": "The list of new pieces says less than a full record: neither restored signs nor breaks are marked, and there are no words. On 513 searches for old pieces the known partner got into the first ten 275 times by the full record and 232 times in this form, 8.4 fewer per 100.",
-   "ru": "Список новых обломков беднее полной записи: в нём не отмечены ни дописанные издателем знаки, ни разрывы, и нет слов. На 513 поисках старых кусков известный сосед попал в первую десятку 275 раз по полной записи и 232 раза в таком виде, на 8,4 меньше на каждые 100."
+   "en": "We call pieces new if their records appeared after the 2023 snapshot. The cutoff excluded every known pair we tested. We may have missed other matches.",
+   "ru": "Новыми называем обломки, которых ещё не было в каталоге 2023 года. Отбор не прошла ни одна из известных пар, на которых его проверяли. Другие пары тоже могли потеряться."
   },
   "doubt": {
-   "en": "The threshold seems to let through similar texts rather than joins: 10 of the 17 pairs compare similar business documents, while the known joins stayed below it. The other records came the same day and two more pairs passed, but nothing says that they were read.",
-   "ru": "Порог, похоже, пропускает сходные тексты, а не стыки: 10 из 17 пар сличают похожие хозяйственные записи, а известные стыки остались ниже. Остальные записи пришли в тот же день, и порог прошли ещё две пары, но читали ли их, не записано."
+   "en": "At the first count 55 of 150 full records were missing. Later notes say they arrived that day and two more pairs passed. There is no record of either being read. In a separate check of 513 searches on older pieces, the right piece made the first ten 275 times with full records and 232 with short ones. The loss of 8.4 per 100 (4.6 to 12.4) covers all format changes together.",
+   "ru": "К первому подсчёту не хватало 55 из 150 полных записей. По более поздним заметкам они поступили в тот же день и порог прошли ещё две пары. Сведений об их разборе нет. В отдельной проверке на 513 поисках по старым обломкам по полным записям получили 275 попаданий в десятку, по кратким — 232. Потеря 8,4 на 100 (от 4,6 до 12,4) относится ко всем изменениям формата вместе."
   },
   "lost": {
-   "en": "The list of 17 pairs is not published, and who read them was not recorded.",
-   "ru": "Список 17 пар не выложен, и кто их читал, не записано."
+   "en": "Who read the pairs, a person or a language model. The list of 17 pairs is unpublished.",
+   "ru": "Кто разбирал пары, человек или языковая модель. Список из 17 пар не опубликован."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "15,635 new pieces; a partner for each was searched for among 23,288 old ones.",
-     "ru": "15 635 новых обломков; пару каждому искали среди 23 288 старых."
+     "en": "We looked for matches for 15,635 later entries among 23,288 earlier ones.",
+     "ru": "Для 15 635 более поздних записей искали пары среди 23 288 прежних."
     },
     "source": "src/fresh7/plan.md:7; docs/next.md:424"
    },
    "train": {
     "text": {
-     "en": "The search program had learned from 741 searches on 287 tablets; the second program, which chose the 150, from 3,151 old pieces, 651 of them with a known partner.",
-     "ru": "Программа поиска училась на 741 поиске по 287 табличкам; вторая программа, которая выбирала 150, на 3 151 старом куске, из них у 651 сосед известен."
+     "en": "The search learned from 741 searches on 287 tablets. The program that picked 150 pieces trained on 3,151 earlier pieces, 651 with known matches.",
+     "ru": "Программу обучили на примерах 741 поиска по 287 табличкам. Для обучения программы, отобравшей 150 обломков, взяли 3 151 обломок из прежнего каталога. Для 651 уже знали пару."
     },
     "source": "data/rank5/feat-v2.pkl: 741 запрос с ответом, 287 групп (src/rank5/train5.py:57-63, model5.pkl); src/fresh7/second.py:1, plan.md:32-33"
    },
    "tune": {
     "text": {
-     "en": "The threshold was set on 651 searches for old pieces, 281 tablets: 35 first answers passed it, about half of them right.",
-     "ru": "Порог выбрали по 651 поиску старых кусков, 281 табличка: его прошли 35 первых ответов, верных среди них около половины."
+     "en": "We chose the cutoff using 651 searches on 281 earlier tablets. Of the 35 first choices that passed, about half were right.",
+     "ru": "Порог выбрали по 651 поиску на 281 табличке из прежнего каталога. Порог прошли 35 первых ответов, из них верными были около половины."
     },
     "source": "data/fresh7/cost.log, строка «уверенность, текст» (2: 35, 0.51); src/fresh7/plan.md: «Порог уверенности после докачки — 2,0»"
    },
    "test": {
     "text": {
-     "en": "17 pairs with 13 new pieces, from the first 95 of 150 records. Nobody had looked at them before.",
-     "ru": "17 пар с 13 новыми обломками, по первым 95 из 150 записей. Раньше их не смотрели."
+     "en": "The first 95 full records yielded 17 pairs involving 13 newly published pieces. They had not been reviewed before.",
+     "ru": "По первым 95 полным записям отобрали 17 пар с 13 недавно изданными обломками. Эти пары раньше не разбирали."
     },
     "source": "data/fresh7/final.txt, exact.log, get-list.json; пересчёт audit-work/t11_known.py"
    },
    "counts": {
     "text": {
-     "en": "0 joins in 17 pairs. Check of the search: 30 of 46 known partners in the first ten.",
-     "ru": "0 стыков в 17 парах. Проверка поиска: 30 из 46 известных соседей в первой десятке."
+     "en": "No match among 17 pairs. The first ten included 30 of 46 known matches. The notes also report 65–67% for groups of 46–51 pieces.",
+     "ru": "Среди 17 пар стыков не нашли. В десятку попали 30 из 46 известных пар. В записях также указаны 65–67% для групп из 46–51 обломка."
     },
     "source": "hypotheses/T11/card.json (joins_found); data/fresh7/select.txt:2 (0,65 из 46, 0,67 из 51)"
    }
@@ -557,6 +560,7 @@
    "200": "tablet-joins src/fresh7/select7.py:9 (200 случайных перестановок напарников)",
    "275": "hypotheses/T11/data.csv: rank_own_markup ≤ 10, где record_may_copy_partner = 0",
    "232": "hypotheses/T11/data.csv: rank_new_record_format ≤ 10, где record_may_copy_partner = 0"
-  }
+  },
+  "comparison": null
  }
 }

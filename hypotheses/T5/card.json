@@ -286,88 +286,95 @@
  ],
  "page": {
   "title": {
-   "en": "Does it help to ask how high the piece is in the candidate’s list?",
-   "ru": "Помогает ли узнать, высоко ли кусок в списке самого кандидата?"
+   "en": "Does it help to search both ways and account for common matches?",
+   "ru": "Помогает ли искать в обе стороны и учитывать частые совпадения?"
   },
   "answer": {
-   "en": "It probably helps, but on new searches the gain is not certain: 46 successful ones of 156 against 43.",
-   "ru": "Вероятно, помогает, но на новых поисках прибавка ненадёжна: 46 удачных из 156 против 43."
+   "en": "The right piece made the first ten more often overall. The gain was uncertain on searches added after we chose the method.",
+   "ru": "В целом нужный кусок чаще попадал в десятку. На поисках, добавленных после выбора способа, прибавка ненадёжна."
   },
   "why": {
-   "en": "A join is pieces of one tablet. A piece full of common phrases resembles everything and pushes the right one down the list. A true neighbour should fit both ways.",
-   "ru": "Стык — это куски одной таблички. Кусок с ходовыми фразами похож на всех подряд и вытесняет нужный из начала списка. Настоящий сосед должен подходить в обе стороны."
+   "en": "A piece with common phrases can appear near the top of many lists. If it looks like our piece, where will our piece rank when we start from that one?",
+   "ru": "Кусок с ходовыми фразами может попасть в начало многих списков. Если он похож на наш обломок, как высоко окажется наш обломок при поиске в обратную сторону?"
   },
   "claim": {
-   "en": "If the search gets two more clues about the candidate itself, whether the first piece stands high in the candidate’s own list and whether the candidate resembles everybody, the right piece will be in the first ten more often.",
-   "ru": "Если добавить к поиску две подсказки о самом кандидате, высоко ли исходный кусок в его собственном списке и не похож ли кандидат на всех подряд, нужный кусок чаще попадёт в первую десятку."
+   "en": "Adding two clues will bring more pieces of the same tablet into the first ten. We look at the order in the reverse search and how often the proposed piece resembles other pieces.",
+   "ru": "Ожидали больше попаданий в десятку, если учесть два признака. Где исходный кусок стоит в обратном поиске? Со многими ли другими обломками схож предложенный кусок?"
   },
   "goal": {
    "kind": "found_in_ten",
    "direction": "up",
    "label": {
-    "en": "in how many more searches out of 100 the right piece is in the first ten",
-    "ru": "на сколько поисков из 100 больше нужный кусок есть в первой десятке"
+    "en": "Extra top-ten hits per 100 searches with both clues",
+    "ru": "Сколько попаданий в десятку добавили два признака на 100 поисков"
    },
-   "before": null,
+   "before": {
+    "value": 0.021,
+    "metric": "gain_new",
+    "say": {
+     "en": "Only the 156 added searches, 2.1 more",
+     "ru": "Только 156 добавленных поисков — прибавка 2,1"
+    }
+   },
    "after": {
     "value": 0.056,
     "metric": "gain_dev",
     "say": {
-     "en": "5.6 more: 128 of 324 instead of 110",
-     "ru": "прибавка 5,6: 128 из 324 вместо 110"
+     "en": "All 324 searches on the tuning tablets, 5.6 more",
+     "ru": "Все 324 поиска на табличках для настройки — прибавка 5,6"
     }
    },
    "target": {
     "value": 0.05,
     "metric": null,
     "say": {
-     "en": "a gain of 5 would matter",
-     "ru": "важной считали прибавку 5"
+     "en": "The gain must be clear in both groups. For the added searches the range includes zero.",
+     "ru": "Для успеха нужна уверенная прибавка в обеих группах. На добавленных поисках диапазон включает ноль."
     }
    }
   },
   "steps": [
    {
     "title": {
-     "en": "Known joins",
-     "ru": "Известные стыки"
+     "en": "Keep the same choices",
+     "ru": "Сохранили состав списков"
     },
     "text": {
-     "en": "324 searches with pieces of 134 tablets, each with a known neighbour. 168 of them were among the first searches, on which these clues had been chosen; 156 are new.",
-     "ru": "324 поиска по кускам 134 табличек, у каждого сосед известен. 168 из них есть среди первых поисков, на которых эти подсказки и выбрали; 156 новых."
+     "en": "The earlier program used six ways to compare texts and information from the catalogue. Both versions ranked the same pieces, including copies of the text on other tablets.",
+     "ru": "Прежняя программа сравнивала тексты шестью способами и учитывала сведения из каталога. Обе версии расставляли одни и те же обломки. Копии текста на других табличках из списков не убирали."
     },
-    "icon": "pieces"
+    "icon": "list"
    },
    {
     "title": {
-     "en": "Asked both ways",
-     "ru": "Спросили в обе стороны"
+     "en": "Reverse the search",
+     "ru": "Запустили обратный поиск"
     },
     "text": {
-     "en": "For each candidate the program looked at how high the first piece stands in the candidate’s own list, by three measures of likeness, and whether the candidate resembles everybody.",
-     "ru": "Для каждого кандидата смотрели, высоко ли исходный кусок в его собственном списке, по трём мерам сходства, и не похож ли сам кандидат на всех подряд."
+     "en": "We started a search from each proposed piece. We checked the rank of the starting piece in three ways and how widely the proposed piece matched other texts.",
+     "ru": "От каждого предложенного куска искали в обратную сторону. По трём видам сходства смотрели, какое место занял исходный обломок. Ещё проверяли, как часто предложенный кусок похож на другие."
     },
     "icon": "search"
    },
    {
     "title": {
-     "en": "With and without",
-     "ru": "Сравнили"
+     "en": "Check the first ten",
+     "ru": "Сравнили первые десятки"
     },
     "text": {
-     "en": "The same trained program without these clues: six measures of likeness of the texts and catalogue data. Both chose from the same candidates. Each was run three times with a different division of the tablets.",
-     "ru": "Та же обученная программа без этих подсказок: шесть мер сходства текста и данные каталога. Кандидаты у обеих одни и те же. Каждую прогнали трижды, по-разному деля таблички."
+     "en": "We counted searches with the known piece in the first ten. We repeated the comparison three times, dividing tablets differently between training and checking.",
+     "ru": "Считали, сколько раз известный кусок той же таблички оказывался в десятке. Сравнение повторили трижды, каждый раз по-разному делили таблички между обучением и проверкой."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "New searches apart",
-     "ru": "Новые отдельно"
+     "en": "Check the added searches separately",
+     "ru": "Отдельно проверили новые поиски"
     },
     "text": {
-     "en": "To rule out a lucky choice, the new searches were counted apart. Another 347 searches come from the half set aside; their number was named secondary in advance.",
-     "ru": "Чтобы исключить удачный выбор, новые поиски посчитали отдельно. Ещё 347 поисков взяли из отложенной половины; их число заранее назвали побочным."
+     "en": "We had already used 168 of the 324 searches to choose the clues. We repeated the count on just the other 156, then made a separate comparison on 347 searches from tablets set aside.",
+     "ru": "Из 324 поисков 168 уже использовали при выборе признаков. Повторили подсчёт для остальных 156. Дополнительно сравнили способы на 347 поисках по отложенным табличкам."
     },
     "icon": "lock"
    }
@@ -375,108 +382,116 @@
   "flow": {
    "nodes": [
     {
-     "id": "in",
+     "id": "a",
      "icon": "pieces",
      "label": {
-      "en": "324 searches",
-      "ru": "324 поиска соседа"
+      "en": "324 searches, including 156 added later",
+      "ru": "324 поиска, из них 156 добавили позже"
      },
      "role": "input"
     },
     {
-     "id": "base",
+     "id": "b",
      "icon": "search",
      "label": {
-      "en": "Earlier program",
-      "ru": "Прежняя программа"
+      "en": "Search both ways and check for frequent matches",
+      "ru": "Учли обратный поиск и частые совпадения"
+     },
+     "role": "action"
+    },
+    {
+     "id": "c",
+     "icon": "list",
+     "label": {
+      "en": "Earlier search on the same lists",
+      "ru": "Прежний поиск по тем же спискам"
      },
      "role": "baseline"
     },
     {
-     "id": "ours",
-     "icon": "list",
-     "label": {
-      "en": "Plus two clues",
-      "ru": "Плюс две подсказки"
-     },
-     "role": "action"
-    },
-    {
-     "id": "cmp",
-     "icon": "compare",
-     "label": {
-      "en": "Neighbour in ten?",
-      "ru": "Сосед в десятке?"
-     },
-     "role": "action"
-    },
-    {
-     "id": "new",
+     "id": "d",
      "icon": "lock",
      "label": {
-      "en": "New: 46 against 43",
-      "ru": "Новые: 46 против 43"
+      "en": "Added searches alone",
+      "ru": "Только добавленные поиски"
      },
      "role": "control"
     },
     {
-     "id": "res",
+     "id": "e",
+     "icon": "compare",
+     "label": {
+      "en": "Separate check on 347 searches",
+      "ru": "Дополнительно 347 поисков"
+     },
+     "role": "control"
+    },
+    {
+     "id": "f",
      "icon": "count",
      "label": {
-      "en": "All: 128 against 110",
-      "ru": "Все: 128 против 110"
+      "en": "Change in top-ten hits",
+      "ru": "Разница в числе попаданий в десятку"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "in",
-     "base"
+     "a",
+     "b"
     ],
     [
-     "in",
-     "ours"
+     "a",
+     "c"
     ],
     [
-     "base",
-     "cmp"
+     "a",
+     "d"
     ],
     [
-     "ours",
-     "cmp"
+     "a",
+     "e"
     ],
     [
-     "cmp",
-     "new"
+     "b",
+     "f"
     ],
     [
-     "cmp",
-     "res"
+     "c",
+     "f"
+    ],
+    [
+     "d",
+     "f"
+    ],
+    [
+     "e",
+     "f"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "True neighbours choose each other; a piece of stock phrases is chosen by everyone.",
-    "ru": "Настоящие соседи выбирают друг друга, а кусок с ходовыми фразами выбирают все."
+    "en": "An arrow points to a piece high on a list. A pair of arrows in opposite directions and many arrows pointing to the same piece tell us different things.",
+    "ru": "Стрелка указывает на кусок в начале списка. Встречные стрелки показывают взаимное сходство. Много стрелок к одному куску означают, что он подходит ко многим другим."
    }
   },
   "yes_if": {
-   "en": "The gain is above zero even at the low end, both on all 324 searches and on the 156 new ones alone.",
-   "ru": "Прибавка больше нуля даже по нижней границе, и на всех 324 поисках, и на одних 156 новых."
+   "en": "The lower end of the gain must exceed zero both for all 324 searches and for the 156 added ones alone.",
+   "ru": "Нижняя граница прибавки выше нуля и на всех 324 поисках, и отдельно на 156 добавленных."
   },
   "no_if": {
-   "en": "Even the high end on all 324 searches is below 5 in 100.",
-   "ru": "Даже верхняя граница по всем 324 поискам меньше 5 из 100."
+   "en": "Even the upper end for all 324 searches is below 5 extra hits per 100.",
+   "ru": "На всех 324 поисках даже верхняя граница прибавки ниже 5 попаданий на 100."
   },
   "rule_timing": {
-   "en": "Put into this form later, when the result was known.",
-   "ru": "Приведено к этому виду потом, когда результат уже знали."
+   "en": "We wrote the rule in this form after seeing the results. We had already decided that the check on tablets set aside would be secondary.",
+   "ru": "В таком виде правило записали после подсчёта. Проверку на отложенных табличках заранее назвали дополнительной."
   },
   "result": {
-   "en": "With the two clues the right piece is in the first ten in 128 searches of 324 on average, without them in 110: a gain of 5.6 per 100, between 2.5 and 8.8. On the new searches alone it is 46 against 43 of 156: a gain of 2.1 per 100, between −0.6 and 5.1, so zero is possible. On the half set aside it is 133 against 117 of 347, 4.6 per 100.",
-   "ru": "С двумя подсказками нужный кусок в первой десятке в среднем в 128 поисках из 324, без них в 110: прибавка 5,6 на 100, разброс от 2,5 до 8,8. На одних новых поисках 46 против 43 из 156: прибавка 2,1 на 100, от −0,6 до 5,1, то есть возможен и ноль. На отложенной половине 133 против 117 из 347, 4,6 на 100."
+   "en": "Across the 324 searches the gain was 5.6 hits per 100, with a range from 2.5 to 8.8. On the 156 added searches the range went from a loss of 0.6 to a gain of 5.1, so we cannot rule out a tie. On the tablets set aside the gain was 4.6 per 100. It came from pieces whose edges meet, with no gain shown for pieces separated by a gap.",
+   "ru": "По всем 324 поискам прибавка составила 5,6 попадания на 100 с разбросом от 2,5 до 8,8. На 156 добавленных поисках разброс от потери 0,6 до прибавки 5,1 допускает и ничью. На отложенных табличках прибавка составила 4,6 на 100. Её дали куски, края которых сходятся. Для кусков с промежутком выигрыша не видно."
   },
   "chart": {
    "metrics": [
@@ -485,57 +500,71 @@
     "gain_heldout"
    ],
    "axis": {
-    "en": "how many more searches out of 100 have the neighbour in the first ten",
-    "ru": "на сколько поисков из 100 больше сосед есть в первой десятке"
+    "en": "Change in top-ten hits per 100 searches",
+    "ru": "Изменение числа попаданий в десятку на 100 поисков"
    },
    "zero": {
-    "en": "0: the two clues give nothing",
-    "ru": "0: две подсказки ничего не дают"
+    "en": "0 means equal numbers of hits",
+    "ru": "0 означает равное число попаданий"
    },
-   "threshold": 0.05
+   "threshold": 0.05,
+   "labels": {
+    "gain_dev": {
+     "en": "All 324 searches on the tuning tablets",
+     "ru": "Все 324 поиска по табличкам для настройки"
+    },
+    "gain_new": {
+     "en": "Only the 156 added searches from that group",
+     "ru": "Только 156 добавленных поисков из этой группы"
+    },
+    "gain_heldout": {
+     "en": "Separate check, 347 searches on tablets set aside",
+     "ru": "Дополнительная проверка, 347 поисков по отложенным табличкам"
+    }
+   }
   },
   "meaning": {
-   "en": "These clues became one of the seven groups added to the new search program (T7). On their own they do not count as a proven step.",
-   "ru": "Эти подсказки стали одной из семи групп, добавленных к новой программе поиска (T7). Сами по себе доказанным улучшением они не считаются."
+   "en": "Some new searches used tablets we had seen before. The separate check on tablets set aside looked promising, but the team had agreed it would not decide the result.",
+   "ru": "Часть новых поисков пришлась на уже знакомые таблички. На отложенных табличках прибавка заметна, но эту проверку заранее сочли дополнительной."
   },
   "doubt": {
-   "en": "The clues were chosen on some of the same searches, which makes the gain look bigger. The “new” searches are not quite independent: 13 tablets are in both parts. Without them the gain is smaller still, 1.0 per 100: on average 36.7 against 35.3 of 133 searches. Which of the two clues helps was not counted. On the half set aside the gain comes from touching pieces, not from pieces with a gap between them. There was no test on shuffled texts.",
-   "ru": "Подсказки выбирали на части этих же поисков, и это завышает прибавку. «Новые» поиски не вполне независимы: 13 табличек есть в обеих частях. Без них прибавка ещё меньше, 1,0 на 100: в среднем 36,7 против 35,3 из 133 поисков. Какая из двух подсказок помогает, не считали. На отложенной половине прибавку дают касающиеся куски, а не куски с промежутком. На перемешанных текстах не проверяли."
+   "en": "Choosing the clues on some of the same searches may have exaggerated the gain. The earlier and added searches shared 13 tablets. Removing them left 133 added searches and a gain of 1.0 per 100, with averages of 36.7 hits against 35.3. We did not test the two clues separately or shuffle the texts. Both clues were later used in a wider search.",
+   "ru": "Подбор признаков на части тех же поисков мог завысить прибавку. У прежних и добавленных поисков было 13 общих табличек. Без них осталось 133 добавленных поиска. В среднем получилось 36,7 попадания против 35,3, прибавка 1,0 на 100. Признаки по отдельности не проверяли, тексты не перемешивали. Оба признака позже включили в расширенный поиск."
   },
   "lost": null,
   "sizes": {
    "base": {
     "text": {
-     "en": "23,288 records. Both programs chose from the same candidates, about 990 per search.",
-     "ru": "23 288 записей. Обе программы выбирали из одних и тех же кандидатов, около 990 на поиск."
+     "en": "Both programs ranked about 990 of the same pieces per search out of 23,288 records.",
+     "ru": "Из 23 288 записей для каждого поиска отбирали около 990 обломков. Обе программы получали один список."
     },
     "source": "src/feats.py, src/reciprocal.py (столбец in0); пересчёт рабочей половины по src/feats.py dev: в среднем 989,6"
    },
    "train": {
     "text": {
-     "en": "Four fifths of the 324 searches each time; for the half set aside, all 324.",
-     "ru": "Каждый раз четыре пятых из 324 поисков; для отложенной половины все 324."
+     "en": "We trained on four fifths of the 324 searches at a time. For the separate check we trained on all 324.",
+     "ru": "Каждый раз для обучения брали четыре пятых из 324 поисков. Перед дополнительной проверкой использовали для обучения все 324."
     },
     "source": "src/reciprocal.py, src/combine.py, crossval(); src/final.py, train()"
    },
    "tune": {
     "text": {
-     "en": "The first 237 searches of the working half: the clues were chosen on them. 168 of them are in this test too.",
-     "ru": "Первые 237 поисков рабочей половины: на них подсказки выбрали. 168 из них есть и в этой проверке."
+     "en": "We chose the clues on the first 237 searches. We used 168 of these again here.",
+     "ru": "Признаки выбирали по первым 237 поискам. Из них 168 использовали снова."
     },
     "source": "src/reciprocal.py: first = queries(\"dev\"); рабочие заметки, не опубликованы: docs/next.md, 2026-12-23 (там 235 поисков)"
    },
    "test": {
     "text": {
-     "en": "324 searches from 134 tablets, the working half: 168 old, 156 new, 13 tablets in both parts. On the side, 347 searches of the half set aside.",
-     "ru": "324 поиска со 134 табличек, рабочая половина: 168 старых, 156 новых, 13 табличек в обеих частях. Побочно 347 поисков отложенной половины."
+     "en": "324 searches on 134 tablets included 168 earlier searches and 156 added later, with 13 tablets in common. We also used 347 searches on the half set aside.",
+     "ru": "По 134 табличкам провели 324 поиска, в том числе 168 прежних и 156 добавленных. В обе группы попали 13 табличек. Ещё 347 поисков провели на отложенной половине."
     },
     "source": "пересчёт hypotheses/T5/data.csv (group, query_was_used_before); hypotheses/T7/data.csv"
    },
    "counts": {
     "text": {
-     "en": "Neighbour in the first ten, mean of three runs: 128 of 324 against 110; new searches 46 of 156 against 43. Half set aside: 133 of 347 against 117.",
-     "ru": "Сосед в первой десятке, среднее трёх прогонов: 128 из 324 против 110; новые поиски 46 из 156 против 43. Отложенная половина: 133 из 347 против 117."
+     "en": "Rounded averages over three runs were 128 hits with the clues and 110 without them in 324 searches. For the 156 added searches the averages were 46 and 43. We calculated gains before rounding. On the tablets set aside the counts were 133 and 117 in 347 searches.",
+     "ru": "В среднем по трём прогонам за 324 поиска получили 128 попаданий с новыми признаками и 110 без них. На 156 добавленных поисках — 46 и 43. Средние округлены, прибавки считали до округления. На отложенных табличках за 347 поисков получили 133 попадания и 117."
     },
     "source": "пересчёт hypotheses/T5/data.csv: 128,3 и 110,3; 46,0 и 42,7; hypotheses/T7/data.csv: rank_reciprocal, rank_baseline <= 10"
    }
@@ -544,6 +573,7 @@
    "36.7": "recount of hypotheses/T5/data.csv: new searches on the 58 tablets that have no old search, mean of three runs, with the two clues",
    "35.3": "recount of hypotheses/T5/data.csv: new searches on the 58 tablets that have no old search, mean of three runs, without them",
    "133": "recount of hypotheses/T5/data.csv: new searches on the 58 tablets that have no old search, mean of three runs: the number of these searches"
-  }
+  },
+  "comparison": null
  }
 }

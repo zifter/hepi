@@ -253,27 +253,27 @@
  ],
  "page": {
   "title": {
-   "en": "Does the new search rank a join above a copy?",
-   "ru": "Ставит ли новый поиск стык выше копии?"
+   "en": "Which ranks higher, a piece of the same tablet or a copy?",
+   "ru": "Что поиск ставит выше — кусок той же таблички или копию?"
   },
   "answer": {
-   "en": "The search is not shown to prefer joins: the copy stood above the join in 68 of 127 searches, about half.",
-   "ru": "Что поиск предпочитает стыки, не показано: копия стояла выше стыка в 68 поисках из 127, примерно в половине."
+   "en": "Neither had a clear lead. A copy often ranked above the piece we wanted.",
+   "ru": "Явного преимущества нет ни у одного из вариантов. Копия часто оказывалась выше нужного обломка."
   },
   "why": {
-   "en": "A join is two pieces of one broken tablet. A copy is another tablet with the same text. Search looks for similar text, so a copy can push the piece we need down the list.",
-   "ru": "Стык — это два куска одной разбитой таблички. Копия — другая табличка с тем же текстом. Поиск ищет похожий текст, поэтому копия может вытеснить нужный кусок вниз по списку."
+   "en": "The same work survives on several tablets. A search for similar words can bring up a second copy even when the missing piece of our tablet is in the list.",
+   "ru": "Одно произведение переписывали на разные таблички. По совпадению слов легко найти другую копию, даже когда в списке есть и нужный обломок."
   },
   "claim": {
-   "en": "In the list made by the new search program, the best of the known joins stands above the best of the known copies more often than below it.",
-   "ru": "В списке новой программы поиска лучший из известных стыков чаще стоит выше лучшей из известных копий, чем ниже."
+   "en": "When we compare the first piece of the same tablet with the first known copy in each list, the piece of the same tablet usually comes earlier.",
+   "ru": "В каждом списке берём первый кусок той же таблички и первую известную копию. Ожидаем, что выше чаще окажется кусок той же таблички."
   },
   "goal": {
    "kind": "join_vs_copy",
    "direction": "down",
    "label": {
-    "en": "in how many searches out of 100 the copy stands above the join",
-    "ru": "в скольких поисках из 100 копия стоит выше стыка"
+    "en": "How often the copy ranked higher",
+    "ru": "Как часто копия опережала нужный обломок"
    },
    "before": {
     "value": 0.559,
@@ -303,45 +303,45 @@
   "steps": [
    {
     "title": {
-     "en": "127 searches",
-     "ru": "127 поисков"
+     "en": "Choose searches with both options",
+     "ru": "Отобрали списки для сравнения"
     },
     "text": {
-     "en": "From 347 searches on the half set aside we took the 127 in which a known join of the piece got into the list and a copy of it is known too. Neither program learned from these tablets.",
-     "ru": "Из 347 поисков отложенной половины взяли 127: известный стык куска попал в список, и известна ещё и копия. Ни одна из программ на этих табличках не училась."
+     "en": "Of 347 searches set aside for checking, 127 had a known piece of the same tablet in the list and at least one known copy. Neither program trained on these tablets.",
+     "ru": "Из 347 поисков оставили 127. В список попал известный обломок той же таблички и была известна хотя бы одна копия. На этих табличках обе программы не учились."
     },
     "icon": "lock"
    },
    {
     "title": {
-     "en": "Which is higher",
-     "ru": "Кто выше"
+     "en": "Compare the two ranks",
+     "ru": "Сравнили места"
     },
     "text": {
-     "en": "For each piece the program ranked the others. We noted which came higher: the best of its joins or the best of its copies.",
-     "ru": "Для каждого куска программа выстроила остальные по порядку. Записали, кто выше: лучший из его стыков или лучшая из копий."
+     "en": "We read down each list to see which appeared sooner, the first known piece of the same tablet or the first known copy. Other entries did not count.",
+     "ru": "Шли по списку сверху вниз до первого известного куска этой таблички или первой известной копии. Остальные строки пропускали."
     },
     "icon": "search"
    },
    {
     "title": {
-     "en": "The earlier program",
-     "ru": "Прежняя программа"
+     "en": "Repeat with the earlier search",
+     "ru": "Повторили с прежней программой"
     },
     "text": {
-     "en": "The same was counted for the earlier program. The new one adds seven groups of clues and a longer list of candidates, so this comparison does not show which clue matters.",
-     "ru": "То же посчитали для прежней программы. В новой добавлены семь групп подсказок и более длинный список кандидатов, поэтому какая подсказка важна, отсюда не видно."
+     "en": "The new version uses seven more groups of clues and a longer list. This comparison cannot tell which change mattered.",
+     "ru": "В новой версии семь дополнительных групп признаков и длиннее список для отбора. Мы не можем отделить вклад одного изменения от другого."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Margin of error",
-     "ru": "Погрешность"
+     "en": "Check the uncertainty",
+     "ru": "Оценили разброс"
     },
     "text": {
-     "en": "We recounted many times on random sets of the same tablets. There was no separate test on shuffled data.",
-     "ru": "Много раз пересчитали на случайных наборах тех же табличек. Отдельной проверки на перемешанных данных не было."
+     "en": "We repeatedly drew samples from the same tablets, keeping the searches for each tablet together. There was no separate check with shuffled data.",
+     "ru": "Много раз наугад выбирали таблички из того же набора. Каждый раз брали все поиски по каждой выбранной табличке. Проверки с перемешанными данными не было."
     },
     "icon": "count"
    }
@@ -361,8 +361,8 @@
      "id": "b",
      "icon": "search",
      "label": {
-      "en": "New program",
-      "ru": "Новая программа"
+      "en": "New search",
+      "ru": "Новый поиск"
      },
      "role": "action"
     },
@@ -370,8 +370,8 @@
      "id": "c",
      "icon": "text",
      "label": {
-      "en": "Earlier program",
-      "ru": "Прежняя программа"
+      "en": "Earlier search",
+      "ru": "Прежний поиск"
      },
      "role": "baseline"
     },
@@ -379,8 +379,8 @@
      "id": "d",
      "icon": "compare",
      "label": {
-      "en": "Join or copy higher?",
-      "ru": "Кто выше?"
+      "en": "Which appears sooner?",
+      "ru": "Что встречается раньше?"
      },
      "role": "action"
     },
@@ -388,8 +388,8 @@
      "id": "f",
      "icon": "count",
      "label": {
-      "en": "Copy: 68 of 127",
-      "ru": "Копия: 68 из 127"
+      "en": "Count the lists where a copy wins",
+      "ru": "Сколько раз копия выше"
      },
      "role": "result"
     }
@@ -419,25 +419,25 @@
   },
   "scene": {
    "idea": {
-    "en": "One list, two similar pieces: which one stands higher?",
-    "ru": "Один список, два похожих куска: кто стоит выше?"
+    "en": "Read each list from the top. Only the two entries we compared are shown.",
+    "ru": "Списки читаются сверху вниз. Мы оставили только две строки, которые сравнивали."
    }
   },
   "yes_if": {
-   "en": "The copy is above the join in fewer than 50 searches of 100, and the whole margin of error is below 50.",
-   "ru": "Копия выше стыка меньше чем в 50 поисках из 100, и вся погрешность ниже 50."
+   "en": "The top of the range for copies ranking higher is below 50 per 100 searches.",
+   "ru": "Даже верхняя граница доли поисков, где копия выше, меньше 50 из 100."
   },
   "no_if": {
-   "en": "The whole margin is above 45. Anything else is not proven.",
-   "ru": "Вся погрешность выше 45. Всё остальное — «не доказано»."
+   "en": "The bottom of that range is above 45 per 100. If neither condition is met, the result is inconclusive.",
+   "ru": "Нижняя граница выше 45 из 100. Если не выполнено ни одно условие, ответ остаётся открытым."
   },
   "rule_timing": {
-   "en": "The threshold was put into this form after the count, when the result was known.",
-   "ru": "Порог приведён к этому виду после счёта, когда результат уже знали."
+   "en": "The thresholds took this form after the results were known.",
+   "ru": "Пороги в таком виде записали, когда уже знали результат."
   },
   "result": {
-   "en": "With the new program the copy stood higher in 68 of 127 searches, 53.5 of 100. The margin runs from 43.9 to 63.5, so either of them may be ahead more often. With the earlier program it was 71 of 127, 55.9 of 100.",
-   "ru": "У новой программы копия оказалась выше в 68 поисках из 127, это 53,5 из 100. Погрешность от 43,9 до 63,5: чаще впереди может быть и стык, и копия. У прежней программы 71 из 127, это 55,9 из 100."
+   "en": "The new search put a copy higher in 53.5 searches per 100. Its lower bound of 43.9 falls just below the failure threshold of 45. Before a text reading error was fixed, the count was 74 of 127 and the verdict was “fell short”.",
+   "ru": "В новом поиске копия оказывалась выше в 53,5 случая на 100. Нижняя граница 43,9 чуть ниже порога неудачи 45. До исправления ошибки в разборе текста было 74 из 127, и тогда условие неудачи выполнялось."
   },
   "chart": {
    "metrics": [
@@ -445,59 +445,87 @@
     "baseline"
    ],
    "axis": {
-    "en": "in how many searches out of 100 the copy stands above the join",
-    "ru": "в скольких поисках из 100 копия стоит выше стыка"
+    "en": "Searches per 100 in which a copy came ahead",
+    "ru": "Сколько раз на 100 поисков копия оказалась выше"
    },
    "zero": {
-    "en": "at 50 of 100 joins and copies are ahead equally often; lower is better",
-    "ru": "при 50 из 100 стыки и копии впереди одинаково часто; меньше лучше"
+    "en": "At 50 the two outcomes are equally frequent. A lower score favours pieces of the same tablet",
+    "ru": "При 50 оба исхода одинаково часты. Чем меньше число, тем чаще выше кусок той же таблички"
    },
-   "threshold": 0.5
+   "threshold": 0.5,
+   "labels": {
+    "above": {
+     "en": "New search",
+     "ru": "Новый поиск"
+    },
+    "baseline": {
+     "en": "Earlier search",
+     "ru": "Прежний поиск"
+    }
+   }
   },
   "meaning": {
-   "en": "A high place in the list does not yet mean a join. Copies have to be ruled out in some other way.",
-   "ru": "Высокое место в списке ещё не означает стык. Копии нужно отсеивать чем-то другим."
+   "en": "A high rank is a reason to check a piece. We still need to rule out copies before deciding that two pieces belong together.",
+   "ru": "Высокое место в списке — повод проверить обломок. Чтобы установить, что он от той же таблички, нужно отдельно исключить копии."
   },
   "doubt": {
-   "en": "The verdict used to be “fails”: after an error in reading the text was corrected, 74 cases became 68, and the lower end slipped just under 45. Half is not what a random order would give: a piece has more known copies than joins on average (seen on the working half), so by chance the copy would be ahead more often. Some of those copies were found by our own program from shared text, and a search for similar text tends to rank such pieces high.",
-   "ru": "Раньше вывод был «не работает»: после исправления ошибки чтения текста 74 случая стали 68, и нижняя граница чуть опустилась под 45. Половина здесь не то, что дал бы случайный порядок: известных копий у куска в среднем больше, чем стыков (это видно на рабочей половине), и случайно впереди чаще была бы копия. Часть этих копий нашла по общему тексту наша же программа, а такие куски поиск похожего текста и ставит высоко."
+   "en": "Half means the two outcomes occur equally often. A random order need not give half. On the tablets used for development there were more known copies per piece on average. Our own search for shared passages also helped identify some copies, making them particularly likely to rank high. This comparison was a secondary part of the test.",
+   "ru": "Половина означает, что оба исхода одинаково часты. При случайном порядке копии могли бы выходить вперёд чаще. На табличках для настройки у каждого обломка в среднем было больше известных копий, чем кусков той же таблички. К тому же часть копий наша программа нашла по общим отрывкам, а поиск как раз ценит такие совпадения. Это был дополнительный вопрос опыта."
   },
   "lost": null,
   "sizes": {
    "base": {
     "text": {
-     "en": "23,288 records. The new program ranks 1,364 candidates per search on average; known copies are always among them.",
-     "ru": "23 288 записей. Новая программа расставляет в среднем 1364 кандидата на поиск; известные копии всегда среди них."
+     "en": "23,288 records. The new search ranked an average of 1,364 pieces per query, always including known copies.",
+     "ru": "23 288 записей. Новый поиск в среднем сравнивал 1 364 обломка за один запрос. Известные копии всегда входили в список."
     },
     "source": "src/feats.py: TOP = 300, c0 = al + [du]; python verify.py T7 --full: «candidates per query 1364» (взято со страницы T7); рабочие заметки, не опубликованы: журнал счёта на рабочей половине, 1423"
    },
    "train": {
     "text": {
-     "en": "324 searches from 134 tablets of the other, working half. Both programs in the same way.",
-     "ru": "324 поиска со 134 табличек другой, рабочей половины. Обе программы одинаково."
+     "en": "Both programs trained in the same way on 324 searches from 134 other tablets.",
+     "ru": "Обе программы одинаково обучали на 324 поисках по 134 другим табличкам."
     },
     "source": "src/final.py, train(); python verify.py T7 --full: «queries 324»"
    },
    "tune": {
     "text": {
-     "en": "The same working half.",
-     "ru": "Та же рабочая половина."
+     "en": "We used those same training tablets to choose settings.",
+     "ru": "Настройки выбирали на тех же табличках, что и для обучения."
     },
     "source": "hypotheses/K1/README.md: «On tuning data one model had looked better (0.404)»; docs/next.md, круг 2"
    },
    "test": {
     "text": {
-     "en": "127 searches from 54 tablets, part of the 347 searches from 136 tablets set aside. That half had been opened before, on 22 and 23 December 2026.",
-     "ru": "127 поисков с 54 табличек, часть отложенных 347 поисков со 136 табличек. Эту половину открывали и раньше, 22 и 23 декабря 2026."
+     "en": "127 searches from 54 tablets out of 347 searches from 136 tablets set aside. The project had already used this part on 22 and 23 December 2026.",
+     "ru": "127 поисков по 54 табличкам из 347 поисков по 136 табличкам, оставленным для проверки. Эту часть уже использовали 22 и 23 декабря 2026 года."
     },
     "source": "hypotheses/T7/data.csv, has_join_and_copy = 1; hypotheses/K1/README.md (Recounted on 2026-12-25), hypotheses/T1/README.md, hypotheses/T7/README.md"
    },
    "counts": {
     "text": {
-     "en": "The copy is above the join in 68 searches of 127 with the new program and in 71 of 127 with the earlier one. In 102 searches both programs gave the same answer.",
-     "ru": "Копия выше стыка в 68 поисках из 127 у новой программы и в 71 из 127 у прежней. В 102 поисках ответ у программ одинаковый."
+     "en": "The earlier program put a copy higher in 71 of 127 searches. In 102 searches the two programs agreed on which came higher.",
+     "ru": "У прежней программы копия стояла выше в 71 поиске из 127. В 102 поисках обе программы совпали в выборе."
     },
     "source": "пересчёт hypotheses/T7/data.csv: copy_above_join_strict, copy_above_join_baseline"
+   }
+  },
+  "comparison": {
+   "total": 127,
+   "halfway": true,
+   "bars": [
+    {
+     "label": {
+      "en": "Text search",
+      "ru": "Поиск по тексту"
+     },
+     "metric": "above",
+     "count": 68
+    }
+   ],
+   "note": {
+    "en": "The mark shows half. The data are consistent with copies ranking higher in 43.9% to 63.5% of searches. That range includes a tie.",
+    "ru": "Черта отмечает половину. По этим данным копия может выходить вперёд в 43,9–63,5% поисков. В этот диапазон попадает и ничья."
    }
   }
  }

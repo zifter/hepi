@@ -262,42 +262,42 @@
  },
  "page": {
   "title": {
-   "en": "Does our new photo reading help to find more neighbouring pieces?",
-   "ru": "Помогает ли наше новое чтение фото найти больше соседних кусков?"
+   "en": "Does a more accurate photo reading help find a second piece?",
+   "ru": "Если точнее читать знаки на фото, чаще ли найдётся второй обломок?"
   },
   "answer": {
-   "en": "The share of right sign triples doubled, yet the neighbour was found in 50 of 193 searches instead of 49. The test is too small to rule out a useful gain.",
-   "ru": "Доля верных троек знаков выросла вдвое, а сосед нашёлся в 50 поисках из 193 вместо 49. Проверка слишком мала, чтобы исключить полезную прибавку."
+   "en": "The share of correctly read groups of three signs doubled. That gave us just one extra search with the right piece in the first ten.",
+   "ru": "Доля верно прочитанных троек знаков выросла вдвое. В поиске это дало всего одно дополнительное попадание в десятку."
   },
   "why": {
-   "en": "The machine reading of photos on the eBL site, an open cuneiform database, is full of errors: 21.8% of triples of adjacent signs are right. We built another reading with 44.3% right. Search seemed bound to improve too.",
-   "ru": "Машинное чтение фото на сайте eBL, открытой базе клинописи, полно ошибок: верны 21,8% троек соседних знаков. Мы собрали другое чтение, где верных троек 44,3%. Казалось, что и поиск станет лучше."
+   "en": "The eBL library offers automatic readings of photos. A search compares sequences of signs. Would correcting more of those sequences make the other piece easier to find?",
+   "ru": "В библиотеке eBL программа читает знаки на снимках. Поиск сравнивает цепочки таких знаков. Если в них будет меньше ошибок, станет ли легче найти второй кусок?"
   },
   "claim": {
-   "en": "With our new photo reading the program puts the neighbour in the first ten answers more often than with the reading of the eBL site. The new reading differs in three things at once: the photo is read at several scales, uncertain signs are kept, and sign sequences are chosen by statistics. A neighbour is another piece of the same tablet; such a pair is called a join.",
-   "ru": "По нашему новому чтению фото программа чаще ставит соседа в первую десятку ответов, чем по чтению сайта eBL. Новое чтение отличается сразу тремя вещами: снимок читают в нескольких масштабах, берут и неуверенные знаки, а цепочки знаков выбирают по статистике. Сосед — другой кусок той же таблички; такая пара называется стыком."
+   "en": "Reading each photo at several sizes, keeping uncertain signs and checking which signs often occur together will put a known piece of the same tablet in the first ten more often than the eBL reading.",
+   "ru": "Прочтём фото в нескольких масштабах, сохраним сомнительные знаки и учтём, какие знаки часто встречаются рядом. Ожидаем, что другой кусок той же таблички попадёт в десятку чаще, чем по чтению eBL."
   },
   "goal": {
    "kind": "found_in_ten",
    "direction": "up",
    "label": {
-    "en": "how many of 100 pieces found their neighbour in the first ten",
-    "ru": "сколько из 100 кусков нашли соседа в первой десятке"
+    "en": "Searches with another piece of the same tablet in the first ten",
+    "ru": "Сколько раз в десятку попал другой обломок той же таблички"
    },
    "before": {
     "value": 0.254,
     "metric": "site",
     "say": {
-     "en": "49 of 193 (25.4 of 100) with the site's reading",
-     "ru": "49 из 193 (25,4 из 100) по чтению сайта"
+     "en": "eBL reading, 49 of 193 (25.4 per 100)",
+     "ru": "Чтение eBL, 49 из 193 (25,4 на 100)"
     }
    },
    "after": {
     "value": 0.259,
     "metric": "new",
     "say": {
-     "en": "50 of 193 (25.9 of 100) with the new reading",
-     "ru": "50 из 193 (25,9 из 100) по новому чтению"
+     "en": "New reading, 50 of 193 (25.9 per 100)",
+     "ru": "Новое чтение, 50 из 193 (25,9 на 100)"
     }
    },
    "target": null
@@ -305,56 +305,56 @@
   "steps": [
    {
     "title": {
-     "en": "Took known pairs",
+     "en": "Choose known pairs",
      "ru": "Взяли известные пары"
     },
     "text": {
-     "en": "193 pieces from 95 tablets with a known neighbour, a photo and the site's reading. 88 of them had already been in R1.",
-     "ru": "193 куска с 95 табличек: сосед известен, есть фото и чтение сайта. 88 из них уже были в R1."
+     "en": "We needed a photo, an automatic reading from eBL and another known piece of the same tablet.",
+     "ru": "Для каждого обломка у нас были фото и автоматическое чтение eBL. Мы знали, какой ещё кусок принадлежит этой табличке."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Read photos again",
-     "ru": "Прочитали фото заново"
+     "en": "Read the photos again",
+     "ru": "Заново прочли снимки"
     },
     "text": {
-     "en": "An open program finds the signs; by our notes the site uses the same one. But we gave it the photo whole and at three scales, and kept uncertain signs too.",
-     "ru": "Знаки ищет открытая программа; по нашим записям, такая же работает на сайте. Но мы дали ей снимок целиком и в трёх масштабах и оставили неуверенные знаки."
+     "en": "Our notes suggest eBL uses the same program to locate signs. We gave it the whole photo at three sizes and kept even the signs it was unsure about.",
+     "ru": "По нашим записям, для поиска знаков на фото eBL использует ту же программу. Мы показали ей весь снимок в трёх масштабах и оставили даже те знаки, в которых она сомневалась."
     },
     "icon": "photo"
    },
    {
     "title": {
-     "en": "Chose sign sequences",
-     "ru": "Выбрали цепочки знаков"
+     "en": "Choose between readings",
+     "ru": "Выбрали между вариантами"
     },
     "text": {
-     "en": "Of the possible signs we took those that more often follow each other in the texts of other tablets. This is counting, not a chatbot.",
-     "ru": "Из возможных знаков брали те, что чаще идут подряд в текстах других табличек. Это подсчёт, а не чат-бот."
+     "en": "When several signs were possible, we favoured sequences that occurred more often on other tablets.",
+     "ru": "Если знак можно было прочесть по-разному, выбирали сочетание, которое чаще встречалось на других табличках."
     },
     "icon": "text"
    },
    {
     "title": {
-     "en": "Compared the search",
-     "ru": "Сравнили поиск"
+     "en": "Keep the search the same",
+     "ru": "Сравнили результаты поиска"
     },
     "text": {
-     "en": "The same program looked for the neighbour among 23,288 pieces with the site's reading and with the new one. With another tablet's reading it was found once in 193 searches.",
-     "ru": "Одна и та же программа искала соседа среди 23 288 кусков по чтению сайта и по новому. По чужому чтению сосед нашёлся 1 раз из 193."
+     "en": "We ran the same search with each reading and checked the first ten places. We also tried a reading from an unrelated tablet.",
+     "ru": "Одну программу поиска запускали с каждым из двух чтений и проверяли первые десять мест. Ещё подставляли чтение чужой таблички."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Removed hints",
-     "ru": "Убрали подсказки"
+     "en": "Check for a visible answer",
+     "ru": "Проверили возможную подсказку"
     },
     "text": {
-     "en": "We counted separately the 115 searches whose reading shares no sign triple with the neighbour's text, because a piece may have been photographed already glued to it.",
-     "ru": "Отдельно посчитали 115 поисков, где в чтении нет ни одной тройки знаков из текста соседа: кусок могли снять уже склеенным с ним."
+     "en": "The pieces might already be glued together in the photo. We counted separately the readings that shared no three signs in a row with the piece we wanted.",
+     "ru": "Куски могли сфотографировать уже склеенными. Отдельно посчитали случаи, где в чтении фото и на искомом куске не совпали три знака подряд."
     },
     "icon": "lock"
    }
@@ -366,25 +366,25 @@
      "icon": "photo",
      "label": {
       "en": "193 photos",
-      "ru": "193 фото"
+      "ru": "193 снимка"
      },
      "role": "input"
     },
     {
-     "id": "new",
+     "id": "a",
      "icon": "text",
      "label": {
-      "en": "New reading",
-      "ru": "Новое чтение"
+      "en": "Several sizes and a choice of signs",
+      "ru": "Несколько масштабов и выбор знаков"
      },
      "role": "action"
     },
     {
-     "id": "old",
+     "id": "b",
      "icon": "text",
      "label": {
-      "en": "The site's reading",
-      "ru": "Чтение сайта"
+      "en": "Automatic eBL reading",
+      "ru": "Чтение eBL"
      },
      "role": "baseline"
     },
@@ -392,8 +392,8 @@
      "id": "s",
      "icon": "search",
      "label": {
-      "en": "The same search",
-      "ru": "Тот же поиск"
+      "en": "Same search for both readings",
+      "ru": "Один поиск для обоих чтений"
      },
      "role": "action"
     },
@@ -401,17 +401,17 @@
      "id": "f",
      "icon": "lock",
      "label": {
-      "en": "115 without hints",
-      "ru": "115 без подсказок"
+      "en": "No matching triples, 115 searches",
+      "ru": "Нет общих троек знаков, 115 поисков"
      },
      "role": "control"
     },
     {
      "id": "r",
-     "icon": "compare",
+     "icon": "count",
      "label": {
-      "en": "More hits?",
-      "ru": "Стало ли больше удач?"
+      "en": "Change in top-ten hits",
+      "ru": "Разница в числе попаданий в десятку"
      },
      "role": "result"
     }
@@ -419,18 +419,18 @@
    "edges": [
     [
      "p",
-     "new"
+     "a"
     ],
     [
      "p",
-     "old"
+     "b"
     ],
     [
-     "new",
+     "a",
      "s"
     ],
     [
-     "old",
+     "b",
      "s"
     ],
     [
@@ -449,25 +449,25 @@
   },
   "scene": {
    "idea": {
-    "en": "The new reading has more correct signs, but the neighbour does not rise in the list. Perhaps the rare sign that gives it away is still missing.",
-    "ru": "Верных знаков в новом чтении больше, а сосед в списке не поднялся. Возможно, не хватает редкого знака, по которому его узнают."
+    "en": "Crossed signs are reading errors. Follow the mark in the list to see whether a better reading brings the second piece into the first ten.",
+    "ru": "Ошибки чтения зачёркнуты. По отметке в списке видно, попал ли второй кусок в десятку после исправлений."
    }
   },
   "yes_if": {
-   "en": "The lower end of the interval for the gain is above zero.",
-   "ru": "Нижний край интервала прибавки выше нуля."
+   "en": "Even the lower end of the range for extra top-ten hits must be above zero.",
+   "ru": "Даже нижняя граница прибавки в числе попаданий в десятку должна быть выше нуля."
   },
   "no_if": {
-   "en": "The upper end of the interval for the gain is below 5 per 100: a gain that matters is ruled out.",
-   "ru": "Верхний край интервала прибавки ниже 5 на 100: заметная прибавка исключена."
+   "en": "Even the upper end is below 5 extra hits per 100 searches.",
+   "ru": "Даже верхняя граница прибавки ниже 5 попаданий на 100 поисков."
   },
   "rule_timing": {
-   "en": "Written before counting, but in private notes, so nobody outside can check it. The condition for “no” was corrected later, when the result was known.",
-   "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить. Условие для «нет» исправлено позже, когда результат уже знали."
+   "en": "We wrote the rule in private notes before counting. A lower bound of zero or less originally meant failure. On 27 December 2026 we revised that condition to allow for too little evidence. The verdict changed from “fell short” to “not proven”. The counts and the condition for success stayed the same.",
+   "ru": "Правило заранее записали в личных заметках. Сначала нижней границы не выше нуля хватало для неудачи. 27 декабря 2026 года после подсчёта это условие изменили, чтобы учесть нехватку данных. Вместо «цель не достигнута» получили «не доказано». Числа и условие успеха остались прежними."
   },
   "result": {
-   "en": "50 hits instead of 49 in 193 searches: 25 neighbours were found only with the new reading, 24 only with the site's. That is +0.5 per 100 searches, with a likely range of −5.2 to +6.4: it could be worse or better. Without hints 19 instead of 20 in 115 searches, −0.9.",
-   "ru": "50 удач вместо 49 на 193 поиска: 25 соседей нашлись только по новому чтению, 24 — только по чтению сайта. На 100 поисков это +0,5, вероятный интервал — от −5,2 до +6,4: могло стать и хуже, и лучше. Без подсказок 19 вместо 20 на 115 поисков, −0,9."
+   "en": "The share of correctly read sequences of three signs rose from 21.8% to 44.3%. Only the new reading succeeded in 25 searches and only eBL in 24. That gave the new reading 0.5 extra hits per 100 searches. Without matching triples it lost 0.9 per 100.",
+   "ru": "Доля верно прочитанных троек соседних знаков выросла с 21,8% до 44,3%. В 25 поисках нужный обломок попал в десятку только по новому чтению, в 24 — только по чтению eBL. Выигрыш составил 0,5 попадания на 100 поисков. Без общих троек новое чтение уступило на 0,9 попадания на 100."
   },
   "chart": {
    "metrics": [
@@ -475,62 +475,97 @@
     "gain_strict"
    ],
    "axis": {
-    "en": "Extra hits per 100 searches (193 in all, 115 without hints)",
-    "ru": "Прибавка удач на 100 поисков (всего 193, без подсказок 115)"
+    "en": "Change in top-ten hits per 100 searches",
+    "ru": "Как изменилось число попаданий в десятку на 100 поисков"
    },
    "zero": {
-    "en": "0 means the new reading searches no better than the site's",
-    "ru": "0 — новое чтение ищет не лучше чтения сайта"
+    "en": "0 means both methods had the same number of hits",
+    "ru": "0 означает, что оба способа дали поровну попаданий"
    },
-   "threshold": 0
+   "threshold": 0.05,
+   "labels": {
+    "gain": {
+     "en": "All 193 searches",
+     "ru": "Все 193 поиска"
+    },
+    "gain_strict": {
+     "en": "No matching triples, 115 searches",
+     "ru": "Без общих троек знаков, 115 поисков"
+    }
+   }
   },
   "meaning": {
-   "en": "A higher share of correct signs does not by itself promise better search. A possible cause: rare signs give the neighbour away, and on the pieces used for tuning the new reading found fewer of them, 3.5% against 9.3%. R6 followed this up.",
-   "ru": "Доля верных знаков сама по себе не обещает лучшего поиска. Возможная причина: соседа выдают редкие знаки, а на настроечных кусках новое чтение находило их реже, 3,5% против 9,3%. Это проверяли дальше, в R6."
+   "en": "Most pieces came from tablets used in an earlier test. There were too few searches to rule out a useful gain.",
+   "ru": "Почти все обломки взяли с табличек, которые уже участвовали в другом опыте. Поисков мало, и заметная польза всё ещё возможна."
   },
   "doubt": {
-   "en": "On its own this test is too small: a gain of up to 6.4 per 100 is not ruled out. But in another 257 searches (R5) the new reading alone found 60 neighbours and the site's 65, which makes a gain above 5 unlikely. 180 of the 193 pieces come from tablets of R1.",
-   "ru": "Сама по себе проверка мала: прибавка до 6,4 на 100 не исключена. Но в других 257 поисках (R5) новое чтение в одиночку нашло 60 соседей, а чтение сайта — 65, так что прибавка больше 5 маловероятна. 180 из 193 кусков — с табличек R1."
+   "en": "Rare signs might help distinguish one piece from many similar ones. On the pieces used to choose the method, the new reading picked up 3.5% of rare signs and eBL picked up 9.3%. We did not test whether this explains the search result. In another 257 searches the new reading alone gave 60 hits and eBL gave 65.",
+   "ru": "Возможно, среди похожих кусков нужный выдают редкие знаки. На обломках для настройки новый способ распознал 3,5% редких знаков, а eBL — 9,3%. Объясняет ли это результат поиска, не проверяли. В отдельной проверке на 257 поисках новое чтение дало 60 попаданий, чтение eBL — 65."
   },
   "lost": {
-   "en": "The code is not published; the versions of the photos and readings were not recorded.",
-   "ru": "Код не выложен; версии фото и чтений не записаны."
+   "en": "Versions of the photos and automatic readings.",
+   "ru": "Версии снимков и автоматических чтений."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "23,288 pieces, by their texts.",
-     "ru": "23 288 кусков, по их текстам."
+     "en": "We searched the texts of 23,288 pieces.",
+     "ru": "Искали по текстам 23 288 обломков."
     },
     "source": "рабочие заметки, не опубликованы: src/rank5/plan6.md:4; снимок eBL 2023"
    },
    "train": {
     "text": {
-     "en": "Search program from R1: scholars' texts, 574–624 searches from 223–234 tablets. Sign sequences: 1,655,043 signs from 21,549 other pieces. The program that finds signs was taken ready-made; the list of its training photos is not published.",
-     "ru": "Программа поиска из R1: тексты учёных, 574–624 поиска с 223–234 табличек. Цепочки знаков: 1 655 043 знака с 21 549 других кусков. Программа, которая находит знаки, взята готовой; список её учебных фото не опубликован."
+     "en": "The search learned from scholars’ texts in 574–624 searches on 223–234 tablets. We counted sequences in 1,655,043 signs from 21,549 other pieces. The list of training photos for the ready-made sign detector is unpublished.",
+     "ru": "Поиск учился на текстах учёных в 574–624 поисках по 223–234 табличкам. Частоту сочетаний подсчитали по 1 655 043 знакам с 21 549 других обломков. Взяли готовую программу поиска знаков. Список снимков, на которых её учили, не опубликован."
     },
     "source": "рабочие заметки, не опубликованы: data/rank5/feat-v2.pkl; src/ocr8/plan.md:4, 9, 23; src/ocr8/lm.py и data/ocr8/lm.pkl"
    },
    "tune": {
     "text": {
-     "en": "About 35 settings of the reading on 77 pieces, then 1 reading of 3 on 67 pieces with a known copy (another tablet with the same text). On such pieces the new reading found 3.5% of rare signs, the site's 9.3%.",
-     "ru": "Около 35 настроек чтения на 77 кусках, потом 1 чтение из 3 на 67 кусках с известной копией (другой табличкой с тем же текстом). На таких кусках новое чтение находило 3,5% редких знаков, чтение сайта — 9,3%."
+     "en": "We tried about 35 settings on 77 pieces. Then we chose one of three readings on 67 pieces with a copy of the text on another tablet. The new method recognised 3.5% of rare signs there and eBL recognised 9.3%.",
+     "ru": "На 77 кусках попробовали около 35 настроек. Затем выбрали одно из трёх чтений на 67 кусках с копией текста на другой табличке. На них новый способ распознал 3,5% редких знаков, а eBL — 9,3%."
     },
     "source": "рабочие заметки, не опубликованы: src/ocr8/plan.md:6, 27, 68; data/ocr8/pipe-choose.log"
    },
    "test": {
     "text": {
-     "en": "193 searches from 95 tablets; without hints 115 from 67. The new reading was counted on them for the first time, but 180 pieces come from tablets of R1, and 88 of them had been in R1 themselves.",
-     "ru": "193 поиска с 95 табличек; без подсказок 115 с 67. Новое чтение на них считали впервые, но 180 кусков — с табличек R1, и 88 из них сами уже были в R1."
+     "en": "We first tried the new reading on these 193 pieces from 95 tablets. Of these pieces, 180 came from tablets used earlier and 88 had themselves been tested before. Removing matching triples left 115 searches on 67 tablets.",
+     "ru": "Новое чтение впервые проверили на этих 193 обломках с 95 табличек. Из них 180 обломков взяли с табличек прежнего опыта, а 88 и сами в нём участвовали. Без общих троек осталось 115 поисков по 67 табличкам."
     },
     "source": "hypotheses/R3/data.csv; рабочие заметки, не опубликованы: data/ocr8/frozen.json, data/rank5/ocr-q.json, src/ocr8/plan.md:22, 39"
    },
    "counts": {
     "text": {
-     "en": "All 193: new reading 50, the site's 49 (25 found only with the new one, 24 only with the site's), another tablet's 1 (quick count). Without hints, 115 searches: 19 and 20. Another 257 searches, from R5: 60 and 65, that is −1.9 per 100 (−6.4 to +2.7).",
-     "ru": "Все 193: новое чтение 50, чтение сайта 49 (25 нашлись только по новому, 24 — только по чтению сайта), чужое 1 (быстрым счётом). Без подсказок, 115 поисков: 19 и 20. Другие 257 поисков, из R5: 60 и 65, то есть −1,9 на 100 (от −6,4 до +2,7)."
+     "en": "The new reading gave 50 hits and eBL gave 49 in 193 searches. Only the new reading succeeded 25 times, only eBL 24 times. An unrelated reading gave 1 hit in a quick count. Without matching triples the two readings gave 19 and 20 hits in 115 searches. In a separate set of 257 searches the counts were 60 and 65, a change of −1.9 per 100 (−6.4 to +2.7).",
+     "ru": "За 193 поиска получили 50 попаданий по новому чтению и 49 по чтению eBL. В 25 случаях помогло только новое чтение, в 24 — только eBL. По чужому чтению при быстром подсчёте получили 1 попадание. Без общих троек получилось 19 и 20 из 115. В отдельной группе из 257 поисков получили 60 и 65, разница на 100 поисков составила −1,9 (от −6,4 до +2,7)."
     },
     "source": "пересчёт hypotheses/R3/data.csv; чужое чтение — рабочие заметки, не опубликованы: data/ocr8/report-final.txt:33; 257 поисков — data/ocr8/indep-report.txt:38 и src/ocr8/plan.md:111"
+   }
+  },
+  "comparison": {
+   "total": 193,
+   "bars": [
+    {
+     "label": {
+      "en": "New reading",
+      "ru": "Новое чтение"
+     },
+     "metric": "new",
+     "count": 50
+    },
+    {
+     "label": {
+      "en": "Automatic reading from eBL",
+      "ru": "Автоматическое чтение eBL"
+     },
+     "metric": "site",
+     "count": 49
+    }
+   ],
+   "note": {
+    "en": "The range includes both a loss of 5.2 hits and a gain of 6.4 per 100 searches.",
+    "ru": "На 100 поисков данные допускают и потерю 5,2 попадания, и прибавку 6,4."
    }
   }
  }

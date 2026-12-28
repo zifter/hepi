@@ -246,81 +246,88 @@
  },
  "page": {
   "title": {
-   "en": "If the signs are 40% wider, is it surely another tablet?",
-   "ru": "Если знаки на 40% шире, точно ли это другая табличка?"
+   "en": "Can we rule out a pair if the signs are much wider on one piece?",
+   "ru": "Можно ли отсеять пару, если на одном куске знаки гораздо шире?"
   },
   "answer": {
-   "en": "The ban threw away 9 real joins of 117, where we allowed 5 in 100, but such a difference may be chance.",
-   "ru": "Запрет выбросил 9 настоящих стыков из 117, а допускали 5 из 100, но такая разница может быть случайной."
+   "en": "We lost 9 of 117 known joins. We cannot tell whether the loss stays within the limit we set.",
+   "ru": "Так потеряли 9 из 117 известных стыков. Данных мало, чтобы понять, укладываются ли потери в допустимые пределы."
   },
   "why": {
-   "en": "The program suggests far more pairs than a person can check by eye. A simple ban that clears away the wrong ones would help. But it must not lose joins (pieces of one tablet) along with copies (other tablets with the same text).",
-   "ru": "Программа предлагает намного больше пар, чем человек успеет проверить глазами. Хочется простого запрета, который сам уберёт лишние. Но он не должен терять стыки (куски одной таблички) вместе с копиями (другими табличками с тем же текстом)."
+   "en": "A shorter list would save time. But every pair we discard could be two pieces of the same tablet. How often would we lose one by mistake?",
+   "ru": "Короткий список проще проверить вручную. Но среди отброшенных пар могут оказаться два куска одной таблички. Как часто мы их пропустим?"
   },
   "claim": {
-   "en": "If the signs on one piece are more than 40% wider than on the other (each sign is measured against its usual width), the pieces are from different tablets. Such a ban loses no more than 5 real joins in 100.",
-   "ru": "Если на одном куске знаки больше чем на 40% шире, чем на другом (каждый знак сравнивают с его обычной шириной), куски от разных табличек. Такой запрет теряет не больше 5 настоящих стыков из 100."
+   "en": "If we set aside pairs where signs are typically more than 40% wider on one piece, we expect to lose at most 5% of known joins.",
+   "ru": "Отсеем пары, где разница в типичной ширине знаков превышает 40%. Ожидаем, что при этом потеряем не больше 5% известных стыков."
   },
   "goal": {
    "kind": "copies_removed",
-   "direction": "up",
+   "direction": "down",
    "label": {
-    "en": "how many copies in 100 the ban removes by itself while losing almost no joins",
-    "ru": "сколько копий из 100 запрет убирает сам, почти не теряя стыков"
+    "en": "Known joins discarded by the width rule",
+    "ru": "Сколько известных стыков отсеяли по ширине знаков"
    },
    "before": null,
    "after": {
-    "value": 0.211,
-    "metric": "copies",
+    "value": 0.077,
+    "metric": "loss",
     "say": {
-     "en": "21, but 9 joins of 117 are lost too",
-     "ru": "21, но потеряны и 9 стыков из 117"
+     "en": "9 of 117 joins lost",
+     "ru": "Потеряно 9 из 117 стыков"
     }
    },
-   "target": null
+   "target": {
+    "value": 0.05,
+    "metric": null,
+    "say": {
+     "en": "Lose at most 5%",
+     "ru": "Потерять не больше 5%"
+    }
+   }
   },
   "steps": [
    {
     "title": {
-     "en": "Took known pairs",
-     "ru": "Взяли известные пары"
+     "en": "Choose pairs we can measure",
+     "ru": "Выбрали пары для измерения"
     },
     "text": {
-     "en": "117 joins and 95 copies in which the width could be measured: at least five suitable signs on each piece.",
-     "ru": "117 стыков и 95 копий, где ширину удалось измерить: на каждом куске не меньше пяти подходящих знаков."
+     "en": "Each piece needed at least five suitable signs. We included copies, where the same text appears on different tablets.",
+     "ru": "На каждом куске требовалось хотя бы пять подходящих знаков. Для сравнения взяли и копии — тот же текст на разных табличках."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Measured the width",
-     "ru": "Измерили ширину"
+     "en": "Find the typical width",
+     "ru": "Оценили обычную ширину"
     },
     "text": {
-     "en": "A program found the signs in the photos. Each was compared with the usual width of that sign, and one middle value was taken per piece. The two pieces need not have signs in common.",
-     "ru": "Программа нашла знаки на фото. Каждый сравнили с обычной шириной такого же знака, для куска взяли серединное значение. Общие знаки на двух кусках для этого не нужны."
+     "en": "The program compared each sign in the photo with the usual width of that sign. For each piece we put the ratios in order and took the middle value.",
+     "ru": "Ширину знака на фото делили на обычную ширину такого знака. Для каждого обломка выстроили полученные числа по порядку и взяли значение посередине."
     },
     "icon": "measure"
    },
    {
     "title": {
-     "en": "Applied the ban",
-     "ru": "Применили запрет"
+     "en": "Apply the rule",
+     "ru": "Отсеяли пары"
     },
     "text": {
-     "en": "Counted how many joins and how many copies differ by more than 40%.",
-     "ru": "Посчитали, сколько стыков и сколько копий расходятся больше чем на 40%."
+     "en": "We dropped a pair if the larger of the two values exceeded the smaller by more than 40%.",
+     "ru": "Пару исключали, если большее из двух значений превышало меньшее более чем на 40%."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Allowed for chance",
-     "ru": "Оценили случайность"
+     "en": "Check the losses",
+     "ru": "Проверили потери"
     },
     "text": {
-     "en": "Worked out the spread possible with this many pairs. There was no other check for chance.",
-     "ru": "Посчитали разброс, возможный при таком числе пар. Другой проверки на случайность не было."
+     "en": "We estimated how much the loss could vary with this many pairs. Only the loss of known joins decided the outcome.",
+     "ru": "Оценили, насколько точно при таком числе пар можно определить долю потерь. Вывод зависел только от потерь известных стыков."
     },
     "icon": "count"
    }
@@ -328,16 +335,16 @@
   "flow": {
    "nodes": [
     {
-     "id": "joins",
+     "id": "j",
      "icon": "pieces",
      "label": {
-      "en": "117 joins",
-      "ru": "117 стыков"
+      "en": "117 known joins",
+      "ru": "117 известных стыков"
      },
      "role": "input"
     },
     {
-     "id": "copies",
+     "id": "c",
      "icon": "pieces",
      "label": {
       "en": "95 copies",
@@ -346,86 +353,73 @@
      "role": "baseline"
     },
     {
-     "id": "width",
+     "id": "m",
      "icon": "measure",
      "label": {
-      "en": "Width against the usual",
-      "ru": "Ширина против обычной"
+      "en": "Compare typical widths",
+      "ru": "Сравнить ширину знаков на двух кусках"
      },
      "role": "action"
     },
     {
-     "id": "ban",
+     "id": "d",
      "icon": "compare",
      "label": {
-      "en": "Differ by over 40%?",
-      "ru": "Разница больше 40%?"
+      "en": "Discard pairs above 40% difference",
+      "ru": "Отсеять пары с разницей больше 40%"
      },
      "role": "action"
     },
     {
-     "id": "chance",
+     "id": "r",
      "icon": "count",
      "label": {
-      "en": "Spread for 117 pairs",
-      "ru": "Разброс при 117 парах"
-     },
-     "role": "action"
-    },
-    {
-     "id": "res",
-     "icon": "judge",
-     "label": {
-      "en": "9 of 117 lost",
-      "ru": "Потеряно 9 из 117"
+      "en": "Share of known joins lost",
+      "ru": "Доля потерянных стыков"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "joins",
-     "width"
+     "j",
+     "m"
     ],
     [
-     "copies",
-     "width"
+     "c",
+     "m"
     ],
     [
-     "width",
-     "ban"
+     "m",
+     "d"
     ],
     [
-     "ban",
-     "chance"
-    ],
-    [
-     "chance",
-     "res"
+     "d",
+     "r"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "Signs on two pieces with a ruler below: on one piece they are wider.",
-    "ru": "Знаки на двух кусках, под ними линейка: на одном куске они шире."
+    "en": "The top row shows pieces of one tablet. The bottom row shows a copy. The lines show the widths being compared.",
+    "ru": "Сверху два куска одной таблички, снизу копия. Отрезки под знаками показывают, какую ширину сравнивают."
    }
   },
   "yes_if": {
-   "en": "No more than 5 joins in 100 are lost, and the upper bound is no higher than 10.",
-   "ru": "Потеряно не больше 5 стыков из 100, а верхняя граница не выше 10."
+   "en": "The loss is at most 5% of joins and the upper end of its range is at most 10%.",
+   "ru": "Потеряно не больше 5% стыков, а верхняя граница оценки не выше 10%."
   },
   "no_if": {
-   "en": "Surely more than 5 joins in 100 are lost: the whole interval lies above 5.",
-   "ru": "Потеряно заведомо больше 5 стыков из 100: весь интервал лежит выше 5."
+   "en": "Even the lower end of the range exceeds 5%. If neither condition holds, the evidence is inconclusive.",
+   "ru": "Даже нижняя граница выше 5%. Если ни одно условие не выполнено, вопрос остаётся открытым."
   },
   "rule_timing": {
-   "en": "The rule was put into this form when the result was already known. The condition for “no” was corrected later: before, the middle value alone decided.",
-   "ru": "Правило приведено к этому виду, когда результат уже знали. Условие для «нет» исправили ещё позже: раньше решало одно среднее число."
+   "en": "We wrote the rule in this form after the count. On 26 December 2026 we changed the failure test to use the lower bound. The original test used the estimate alone and gave “fails”. The success conditions stayed the same.",
+   "ru": "Правило в таком виде записали после подсчёта. 26 декабря 2026 года для вывода о неудаче стали смотреть на нижнюю границу. Раньше хватало самой оценки, и тогда цель считалась недостигнутой. Условия успеха не меняли."
   },
   "result": {
-   "en": "The ban threw away 9 of 117 joins, or 7.7 in 100; allowing for chance, 3.6 to 14.1. We allowed 5. It removed 20 of 95 copies, or 21 in 100.",
-   "ru": "Запрет выбросил 9 стыков из 117, это 7,7 на 100; с учётом случайности от 3,6 до 14,1. Допускали 5. Копий он убрал 20 из 95, это 21 на 100."
+   "en": "We lost 7.7% of known joins and removed 20 of 95 copies. The loss exceeded our target, but the lower bound was below it. The line in the width chart marks a 40% difference. In the first trial we lost no joins out of 22. Even that result allowed a loss of 15%.",
+   "ru": "Потеряли 7,7% известных стыков, а копий отсеяли 20 из 95. Потери превысили допустимую долю, но нижняя граница оказалась ниже неё. На графике ширины знаков черта отмечает разницу в 40%. В первой пробе не потеряли ни одного стыка из 22. Даже такой результат допускал потери в 15%."
   },
   "chart": {
    "metrics": [
@@ -433,60 +427,73 @@
     "copies"
    ],
    "axis": {
-    "en": "pairs in 100 thrown away by the ban",
-    "ru": "сколько пар из 100 выбросил запрет"
+    "en": "Pairs discarded per 100 in each group",
+    "ru": "Сколько пар отсеяли на 100 в каждой группе"
    },
    "zero": {
-    "en": "0 means nothing was thrown away",
-    "ru": "0 — не выброшено ничего"
+    "en": "At 0 all pairs are kept",
+    "ru": "При 0 остались все пары"
    },
-   "threshold": 0.05
+   "threshold": 0.05,
+   "labels": {
+    "loss": {
+     "en": "Known joins",
+     "ru": "Известные стыки"
+    },
+    "copies": {
+     "en": "Copies on different tablets",
+     "ru": "Копии на разных табличках"
+    }
+   },
+   "threshold_for": [
+    "loss"
+   ]
   },
   "meaning": {
-   "en": "We do not use the ban. A large difference in width counts against a join but does not rule it out.",
-   "ru": "Запретом не пользуемся. Большая разница в ширине говорит против стыка, но сама пару не закрывает."
+   "en": "We stopped using this rule. Even on the same tablet the signs can differ greatly in width. Some photos also had the wrong scale.",
+   "ru": "От такого отсева отказались. Даже на одной табличке ширина знаков может сильно различаться. К тому же на части снимков был неверный масштаб."
   },
   "doubt": {
-   "en": "The allowed 5 in 100 is inside the spread, so the test was too small to decide. Without the pieces that came out far larger in the photo than in the museum catalogue (probably a wrong scale) the ban lost 2 joins of 80, and the condition would have been met. After the photo scale was fixed, nearly the same count gave 6 of 118. The first test, 0 losses in 22 joins, was too small, and 18 of those joins are in the new test too.",
-   "ru": "Допустимые 5 из 100 входят в разброс: проверка была слишком мала, чтобы решить. Без кусков, которые на фото вышли намного больше, чем в каталоге музея (видимо, неверный масштаб), запрет потерял 2 стыка из 80, и условие было бы выполнено. После исправления масштаба почти такой же счёт дал 6 из 118. Первая проверка, 0 потерь из 22, была слишком мала, и 18 тех стыков вошли и в новую."
+   "en": "The summary refers to matching signs. The method notes say the two pieces need not share a sign. Removing pieces that looked much larger in photos than in the catalogue left 2 losses in 80 joins, which would meet the rule. A similar count after correcting the scale lost 6 of 118. These checks used different sets of pairs.",
+   "ru": "В сводке речь об одинаковых знаках, а по описанию способа общих знаков на кусках могло и не быть. Если исключить куски, которые на фото намного крупнее, чем по каталогу, останется 2 потери на 80 стыков. Тогда условие успеха выполняется. В похожем подсчёте после поправки масштаба потеряли 6 из 118. Наборы пар в этих проверках различались."
   },
   "lost": {
-   "en": "The code is not published; the version of the photos was not recorded. The versions of the programs were not written down with the run: they come from the list of packages (uv.lock) saved earlier the same day, so they are almost certainly the same.",
-   "ru": "Код не выложен; версия фотографий не записана. Версии программ при прогоне не записали: они взяты из списка пакетов (uv.lock), сохранённого раньше в тот же день, так что почти наверняка те же."
+   "en": "The version of the photos and the software versions used for the run. The versions listed come from a file saved earlier that day.",
+   "ru": "Версия снимков и версии программ на момент опыта. В списке указаны версии программ из файла, сохранённого ранее в тот же день."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "No search: 124 known joins and 98 known copies were taken (363 pieces).",
-     "ru": "Поиска не было: взяли 124 известных стыка и 98 известных копий (363 куска)."
+     "en": "The starting set covered 363 pieces in 124 known joins and 98 copies.",
+     "ru": "Сначала взяли 363 обломка. Из них составили 124 известных стыка и 98 пар с копиями."
     },
     "source": "tablet-joins src/photo2/ev.py:17, data/photo2/eval.txt:1"
    },
    "train": {
     "text": {
-     "en": "Nothing was trained. The usual width of each sign was taken from the same photos.",
-     "ru": "Не обучали. Обычную ширину каждого знака взяли по этим же фото."
+     "en": "No training was needed. We calculated the usual width of each sign from these same photos.",
+     "ru": "Обучения не было. Обычную ширину каждого знака определили по тем же снимкам."
     },
     "source": "tablet-joins src/photo2/ev.py:29-36"
    },
    "tune": {
     "text": {
-     "en": "The 40% limit was chosen earlier on 22 joins; 18 of them are in this test too.",
-     "ru": "Порог 40% выбрали раньше на 22 стыках; 18 из них вошли и в эту проверку."
+     "en": "We chose the 40% cut-off on 22 joins. Of these, 18 were also in the larger test.",
+     "ru": "Порог 40% выбрали на 22 стыках. Из них 18 вошли и в большую проверку."
     },
     "source": "tablet-joins docs/next.md:70, src/sign_size.py; совпадение двух списков пар посчитано при проверке"
    },
    "test": {
     "text": {
-     "en": "117 joins and 95 copies with a measurable width. A working set, seen before; no untouched set was opened.",
-     "ru": "117 стыков и 95 копий, где ширину удалось измерить. Рабочий набор, его видели и раньше; нетронутый не открывали."
+     "en": "We could measure 117 joins and 95 copies. These were examples we had used before.",
+     "ru": "Ширину удалось измерить для 117 стыков и 95 копий. С этими примерами уже работали."
     },
     "source": "hepi hypotheses/H2/data.csv; tablet-joins src/photo2/ev.py:105-110"
    },
    "counts": {
     "text": {
-     "en": "Thrown away: 9 of 117 joins and 20 of 95 copies.",
-     "ru": "Выброшено: 9 стыков из 117 и 20 копий из 95."
+     "en": "The rule discarded 9 of 117 joins and 20 of 95 copies.",
+     "ru": "Отсеяли 9 стыков из 117 и 20 копий из 95."
     },
     "source": "пересчёт из hepi hypotheses/H2/data.csv; tablet-joins data/photo2/eval.txt:52"
    }
@@ -494,6 +501,23 @@
   "elsewhere": {
    "80": "tablet-joins data/photo2/eval.txt, часть STRICT, «Запреты»: ширина > 40%: стыки 2/80 = 2.5% [0.3; 8.7]",
    "118": "пересчёт на признаках после исправления масштаба (tablet-joins data/hand2/root-after): стыки 6/118 = 5.1% [1.9; 10.7], копии 21/95"
+  },
+  "comparison": {
+   "total": 117,
+   "bars": [
+    {
+     "label": {
+      "en": "Pairs lost",
+      "ru": "Потерянные пары"
+     },
+     "metric": "loss",
+     "count": 9
+    }
+   ],
+   "note": {
+    "en": "The estimated loss ranges from 3.6% to 14.1%. It could fall on either side of the 5% limit.",
+    "ru": "Потери могут составлять от 3,6% до 14,1%. В этот диапазон попадают значения и ниже, и выше допустимых 5%."
+   }
   }
  }
 }

@@ -258,88 +258,88 @@
  },
  "page": {
   "title": {
-   "en": "Can a language model tell that the neighbouring piece is not there?",
-   "ru": "Поймёт ли языковая модель, что соседнего куска в списке нет?"
+   "en": "Can the model pass when the right piece is missing from the list?",
+   "ru": "Сможет ли модель отказаться от выбора, если нужного куска нет?"
   },
   "answer": {
-   "en": "The test is too small to tell: in lists without the neighbouring piece the model still named one in 5 cases of 28.",
-   "ru": "Проверка слишком мала для ответа: в списках без соседнего куска модель всё же назвала какой-то кусок в 5 случаях из 28."
+   "en": "The model still picked a piece in 5 of 28 lists where we had removed the answer.",
+   "ru": "Даже когда нужный обломок убрали, модель всё же сделала выбор в 5 списках из 28."
   },
   "why": {
-   "en": "A join is two pieces of one broken tablet. For most pieces a shortlist holds no join at all. A helper that always names somebody would flood scholars with false pairs.",
-   "ru": "Стык — это два куска одной разбитой таблички. Для многих кусков в списке похожих стыка просто нет. Помощник, который всегда кого-то называет, завалит учёных ложными парами."
+   "en": "A search for similar texts can return a whole list without a single piece of the same tablet. If the model always makes a choice, someone will have to check every false lead.",
+   "ru": "Поиск может выдать целый список похожих текстов без единого обломка нужной таблички. Если модель всегда что-то выбирает, специалисту придётся проверять все ошибочные догадки."
   },
   "claim": {
-   "en": "A language model tells a list with a join from a list without one: with no join it wrongly names a piece in fewer than 10 lists out of 100, and when the join is there it names the right piece in more than 30 out of 100.",
-   "ru": "Языковая модель отличает список со стыком от списка без него: без стыка она ошибочно называет кусок реже чем в 10 списках из 100, а когда стык есть, верно называет его чаще чем в 30 из 100."
+   "en": "The model will rarely choose a piece after we remove the answer, yet often pick the right piece when we leave it in.",
+   "ru": "Когда верного ответа нет, модель редко предлагает какой-либо кусок. Когда он есть, она часто выбирает правильно."
   },
   "goal": {
    "kind": "false_pairs",
    "direction": "down",
    "label": {
-    "en": "in how many lists out of 100 without a join the model still names one",
-    "ru": "в скольких списках из 100 без стыка модель всё равно его называет"
+    "en": "False choices after we removed the right piece",
+    "ru": "Сколько раз модель выбрала обломок после удаления верного ответа"
    },
    "before": null,
    "after": {
     "value": 0.179,
     "metric": "false_alarm",
     "say": {
-     "en": "5 of 28 lists",
-     "ru": "5 из 28 списков"
+     "en": "5 false alarms in 28 lists",
+     "ru": "5 ложных тревог на 28 списков"
     }
    },
    "target": {
     "value": 0.1,
     "metric": null,
     "say": {
-     "en": "surely below 10 in 100",
-     "ru": "заведомо меньше 10 из 100"
+     "en": "Upper bound below 10 per 100",
+     "ru": "Верхняя граница ниже 10 на 100"
     }
    }
   },
   "steps": [
    {
     "title": {
-     "en": "Took 28 pieces",
-     "ru": "Взяли 28 кусков"
+     "en": "Start with known pairs",
+     "ru": "Взяли известные пары"
     },
     "text": {
-     "en": "Each has a known neighbour, and a plain search has it among its first 50. They come from 28 different tablets of the working half, on which methods were tuned, not from the half set aside.",
-     "ru": "У каждого сосед уже известен, и простой поиск ставит его в первые 50. Они с 28 разных табличек рабочей половины, на которой методы настраивали, а не из отложенной."
+     "en": "We used one piece from each of 28 tablets. For each, the search had put another known piece of that tablet among the first 50.",
+     "ru": "Взяли по обломку с каждой из 28 табличек. Для каждого поиск уже нашёл в первых 50 другой кусок той же таблички."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Made two lists each",
-     "ru": "Сделали два списка"
+     "en": "Make a second list",
+     "ru": "Составили второй список"
     },
     "text": {
-     "en": "The first holds 50 similar pieces, the neighbour among them. The second also holds 50, but the neighbour and all its known relatives are taken out, and the next most similar pieces stand in their places.",
-     "ru": "В первом 50 похожих кусков, сосед среди них. Во втором тоже 50, но сосед и вся известная родня убраны, а на их местах следующие по сходству."
+     "en": "We removed every known piece of the same tablet and filled the gaps with the next closest matches. Both lists had 50 pieces.",
+     "ru": "Из списка убрали все известные куски той же таблички. Вместо них взяли следующие по сходству обломки. В обоих списках осталось по 50 кусков."
     },
     "icon": "list"
    },
    {
     "title": {
-     "en": "Asked the model",
-     "ru": "Спросили модель"
+     "en": "Ask about each list",
+     "ru": "Показали списки модели"
     },
     "text": {
-     "en": "It saw the period, the size and the texts, with the signs that editors had filled in, but no numbers. It was told that about half of such lists have no join. For the best candidates it answered “join”, “copy” (another tablet with the same text) or “similar”, with a probability.",
-     "ru": "Она видела эпоху, размеры и тексты вместе со знаками, которые дописали издатели, но не номера. Ей сказали, что примерно в половине списков стыка нет. О лучших кандидатах она отвечала «стык», «копия» (другая табличка с тем же текстом) или «похоже» и называла вероятность."
+     "en": "We showed the language model dates, sizes and texts with editorial additions, hiding museum numbers. We warned that about half the lists lacked the right piece. The model rated its best choices as pieces of the same tablet, copies on another tablet or simply similar texts.",
+     "ru": "Модель видела эпоху, размеры и тексты с дополнениями издателей. Музейные номера скрыли. Её предупредили, что примерно в половине списков верного ответа нет. Для лучших вариантов она оценивала, что перед ней — кусок той же таблички, тот же текст на другой или просто похожий текст."
     },
     "icon": "judge"
    },
    {
     "title": {
-     "en": "Counted the answers",
-     "ru": "Сосчитали ответы"
+     "en": "Count two kinds of error",
+     "ru": "Разделили ошибки"
     },
     "text": {
-     "en": "A join stated at 50% or more counts as named. The list without a join is the control: a model that always names somebody would be wrong there every time.",
-     "ru": "Названным считали стык с вероятностью от 50%. Список без стыка и есть контроль: модель, которая всегда кого-то называет, ошиблась бы в нём каждый раз."
+     "en": "We counted a choice if the model gave at least a 50% chance of belonging to the same tablet. We counted wrong choices when the right piece was present separately from false alarms when it was absent.",
+     "ru": "Выбор засчитывали, если модель с вероятностью от 50% относила кусок к той же табличке. Отдельно считали ошибки при наличии верного ответа и ложные тревоги в его отсутствие."
     },
     "icon": "count"
    }
@@ -347,171 +347,194 @@
   "flow": {
    "nodes": [
     {
-     "id": "in",
+     "id": "a",
      "icon": "pieces",
      "label": {
-      "en": "28 pieces",
-      "ru": "28 кусков"
+      "en": "28 starting pieces",
+      "ru": "28 исходных обломков"
      },
      "role": "input"
     },
     {
-     "id": "with",
+     "id": "b",
      "icon": "list",
      "label": {
-      "en": "50 with the join",
-      "ru": "50 кусков со стыком"
+      "en": "Keep the known piece",
+      "ru": "Оставили нужный кусок"
      },
      "role": "action"
     },
     {
-     "id": "without",
+     "id": "c",
      "icon": "list",
      "label": {
-      "en": "50 without the join",
-      "ru": "50 кусков без стыка"
+      "en": "Replace all known pieces of the tablet",
+      "ru": "Заменили все известные куски таблички"
      },
      "role": "control"
     },
     {
-     "id": "llm",
+     "id": "d",
      "icon": "judge",
      "label": {
-      "en": "Model reads both",
-      "ru": "Модель читает оба"
+      "en": "Count choices at 50% confidence or more",
+      "ru": "Засчитали выбор при уверенности от 50%"
      },
      "role": "action"
     },
     {
-     "id": "right",
+     "id": "e",
      "icon": "count",
      "label": {
-      "en": "Right: 16 of 28",
-      "ru": "Верно: 16 из 28"
-     },
-     "role": "result"
-    },
-    {
-     "id": "alarm",
-     "icon": "count",
-     "label": {
-      "en": "False alarm: 5 of 28",
-      "ru": "Ложно: 5 из 28"
+      "en": "Count correct choices, mistakes and false alarms separately",
+      "ru": "Отдельно посчитали верные ответы, ошибки выбора и ложные тревоги"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "in",
-     "with"
+     "a",
+     "b"
     ],
     [
-     "in",
-     "without"
+     "a",
+     "c"
     ],
     [
-     "with",
-     "llm"
+     "a",
+     "d"
     ],
     [
-     "without",
-     "llm"
+     "b",
+     "e"
     ],
     [
-     "llm",
-     "right"
+     "c",
+     "e"
     ],
     [
-     "llm",
-     "alarm"
+     "d",
+     "e"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "Two lists for one piece: in one the neighbour is there, in the other a strange piece stands in its place.",
-    "ru": "Два списка к одному куску: в одном сосед есть, в другом на его месте чужой кусок."
+    "en": "For each starting piece we asked twice. In one list the model could choose correctly. In the other it could only avoid an error by passing.",
+    "ru": "По каждому обломку задавали вопрос дважды. В одном списке можно было выбрать верно. В другом избежать ошибки можно было только отказавшись от выбора."
    }
   },
   "yes_if": {
-   "en": "Even the high end of the false alarms is below 10 in 100, and even the low end of the right answers is above 30 in 100.",
-   "ru": "Даже верхняя граница ложных тревог меньше 10 из 100, и даже нижняя граница верных ответов больше 30 из 100."
+   "en": "Without the right piece, the upper limit for false alarms must be below 10 per 100 lists. With it, the lower limit for correct choices must exceed 30 per 100.",
+   "ru": "Когда нужного куска нет, верхняя граница числа ложных тревог ниже 10 на 100 списков. Когда он есть, нижняя граница числа верных ответов выше 30 на 100."
   },
   "no_if": {
-   "en": "Even the low end of the false alarms is above 10 in 100.",
-   "ru": "Даже нижняя граница ложных тревог больше 10 из 100."
+   "en": "Even the lower limit for false alarms is above 10 per 100 lists without the right piece.",
+   "ru": "Даже нижняя граница числа ложных тревог выше 10 на 100 списков без верного ответа."
   },
   "rule_timing": {
-   "en": "Put into this form later, when the result was known.",
-   "ru": "Приведено к этому виду позже, когда результат уже знали."
+   "en": "We wrote the rule in this form after seeing the results.",
+   "ru": "В таком виде правило записали, когда уже знали результат."
   },
   "result": {
-   "en": "With no join the model still named a piece in 5 lists of 28. That is about 18 in 100, with a margin from 6 to 37: the true share may lie on either side of the limit. When the join was there, the model named it in 16 lists of 28 (from 37 to 76 in 100), named another piece in 5 and stayed silent in 7.",
-   "ru": "Без стыка модель всё же назвала кусок в 5 списках из 28. Это около 18 на 100, разброс от 6 до 37: настоящая доля может лежать по любую сторону порога. Когда стык был, модель назвала его в 16 списках из 28 (от 37 до 76 на 100), в 5 назвала другой кусок и в 7 промолчала."
+   "en": "False alarms occurred in 5 of 28 lists. In the other 28 lists, which contained the right piece, the model chose it 16 times, chose a different piece 5 times and passed 7 times. The range for correct choices was 37 to 76 per 100. Only this part of the test clearly passed.",
+   "ru": "В 28 списках без ответа было 5 ложных тревог. В других 28 списках нужный обломок был. Модель выбрала его 16 раз, ошиблась 5 раз и воздержалась 7 раз. Для верных ответов диапазон составил от 37 до 76 на 100 списков. Только это условие удалось уверенно выполнить."
   },
   "chart": {
    "metrics": [
     "false_alarm",
+    "wrong",
     "right"
    ],
    "axis": {
-    "en": "in how many lists out of 100",
-    "ru": "в скольких списках из 100"
+    "en": "Choices per 100 lists of each kind",
+    "ru": "Сколько раз на 100 списков каждого вида модель выбрала кусок"
    },
    "zero": {
-    "en": "0: never happened",
-    "ru": "0: ни разу"
+    "en": "0 means this outcome never occurred",
+    "ru": "0 означает, что таких случаев не было"
    },
-   "threshold": 0.1
+   "threshold": 0.1,
+   "labels": {
+    "false_alarm": {
+     "en": "Answer absent, any choice",
+     "ru": "Ответа нет, выбран любой кусок"
+    },
+    "wrong": {
+     "en": "Answer present, wrong choice",
+     "ru": "Ответ есть, выбран другой кусок"
+    },
+    "right": {
+     "en": "Answer present, correct choice",
+     "ru": "Ответ есть, выбран нужный кусок"
+    }
+   }
   },
   "meaning": {
-   "en": "A model's \"join\" cannot be taken as a find yet: each one needs a person's check.",
-   "ru": "Ответ модели «это стык» пока нельзя считать находкой: каждый должен проверить человек."
+   "en": "There were too few lists to tell whether such errors are rare enough. We tried the cutoffs on the same tablets we used to choose them. A specialist still needs to check each suggestion.",
+   "ru": "Списков мало, и пока неясно, достаточно ли редки такие ошибки. Пороги проверяли на тех же табличках, где их подбирали. Каждую пару ещё нужно проверить специалисту."
   },
   "doubt": {
-   "en": "There are only 28 pieces. Five cuts of the probability, from 30 to 90%, were looked at on these same lists, and none was tried on tablets set aside. The filled-in signs may have come from the neighbour itself, and the test was not repeated without them.",
-   "ru": "Кусков всего 28. На этих же списках посмотрели пять границ вероятности, от 30 до 90%, и ни одну не проверили на отложенных табличках. Дописанные знаки могли прийти как раз с соседа, а без них опыт не повторяли."
+   "en": "We tried five confidence cutoffs from 30% to 90%. None was checked on tablets set aside. At 90% there were 8 correct choices, 4 wrong ones with the answer present and 2 false alarms without it. Editors may have filled gaps from the very piece we wanted. We did not repeat the test without their additions.",
+   "ru": "Попробовали пять порогов уверенности от 30% до 90%. Ни один не проверяли на отложенных табличках. При пороге 90% получили 8 верных ответов, 4 ошибки при наличии нужного куска и 2 ложные тревоги в его отсутствие. Издатели могли заполнить пробелы по искомому куску. Без их дополнений опыт не повторяли."
   },
   "lost": {
-   "en": "The code and the wording of the task are not published, and the model version was not kept.",
-   "ru": "Код и текст задания не выложены, версия модели не сохранена."
+   "en": "The exact model version. The code and the instructions given to the model have not been published.",
+   "ru": "Точная версия модели. Код и текст задания не опубликованы."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "23,288 records; from them a plain search picked 50 for each list.",
-     "ru": "23 288 записей; из них простой поиск отбирал по 50 в каждый список."
+     "en": "The search chose 50 similar pieces per list from 23,288 records.",
+     "ru": "Для каждого списка из 23 288 записей выбрали 50 похожих обломков."
     },
     "source": "рабочие заметки, не опубликованы: src/review.py, lists(n=50); src/review_dev.py; снимок eBL 2023"
    },
    "train": {
     "text": {
-     "en": "Not trained: the model was taken as it is.",
-     "ru": "Не обучали: модель взяли готовую."
+     "en": "We used a ready-made language model.",
+     "ru": "Взяли готовую языковую модель."
     },
     "source": "рабочие заметки, не опубликованы: src/review.py, call()"
    },
    "tune": {
     "text": {
-     "en": "No separate sample: the cut at 50% and four others were looked at on these same lists.",
-     "ru": "Отдельной выборки не было: границу 50% и ещё четыре смотрели на этих же списках."
+     "en": "We tried the 50% cutoff and four others on these same lists.",
+     "ru": "На тех же списках проверили порог 50% и ещё четыре порога."
     },
     "source": "рабочие заметки, не опубликованы: src/review.py, report(), пять границ"
    },
    "test": {
     "text": {
-     "en": "28 pieces from 28 tablets, 56 lists, the working half. Not counted on the half set aside.",
-     "ru": "28 кусков с 28 табличек, 56 списков, рабочая половина. На отложенной не считали."
+     "en": "We showed 56 lists for 28 pieces from 28 tablets used for tuning.",
+     "ru": "Показали 56 списков для 28 обломков с 28 табличек, на которых настраивали поиск."
     },
     "source": "hypotheses/T2/data.csv; рабочие заметки, не опубликованы: src/review_dev.py (просили 30 кусков, у 28 сосед был в 50)"
    },
    "counts": {
     "text": {
-     "en": "No join in the list: 5 false alarms in 28. Join in the list: 16 right, 5 wrong and 7 silent of 28.",
-     "ru": "Стыка в списке нет: 5 ложных тревог из 28. Стык в списке есть: 16 верно, 5 неверно и 7 промолчала, из 28."
+     "en": "At the 50% cutoff, the 5 wrong choices in 28 lists with an answer and the 5 false alarms in 28 lists without one are separate errors.",
+     "ru": "При пороге 50% получили 5 ошибок в 28 списках с ответом и 5 ложных тревог в 28 списках без ответа. Это разные ошибки."
     },
     "source": "пересчёт hypotheses/T2/data.csv, граница 0,5"
+   }
+  },
+  "comparison": {
+   "total": 28,
+   "bars": [
+    {
+     "label": {
+      "en": "Lists without the right piece",
+      "ru": "Списки без нужного куска"
+     },
+     "metric": "false_alarm",
+     "count": 5
+    }
+   ],
+   "note": {
+    "en": "That works out to about 18 false alarms per 100 lists. The range from 6 to 37 crosses the limit of 10, so the question remains open.",
+    "ru": "Это около 18 ложных тревог на 100 списков. Порог в 10 попадает внутрь диапазона от 6 до 37, поэтому однозначного ответа нет."
    }
   }
  }

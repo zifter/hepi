@@ -417,42 +417,42 @@
  },
  "page": {
   "title": {
-   "en": "Do traces of stylus fibres link the front and back of a tablet?",
-   "ru": "Связывают ли следы волокон палочки лицо и оборот таблички?"
+   "en": "Can reed marks help match the two sides of a tablet?",
+   "ru": "Можно ли по следам тростниковой палочки узнать оборот таблички?"
   },
   "answer": {
-   "en": "The left faces of wedges, where traces of fibres are expected, recognise the tablet’s own other side no better than the right faces: the left did better on 113 tablets of 226, the right on 110. The plain shape of the wedge does as well.",
-   "ru": "Левые грани клиньев, где ждут следы волокон, узнают другую сторону своей таблички не лучше правых: левая лучше у 113 табличек из 226, правая у 110. Простая форма клина справляется не хуже."
+   "en": "The left face of the wedge, where we expected reed marks, fell short of the target. Wedge shape alone did just as well.",
+   "ru": "По левой грани клина, где ждали следов тростника, нужного выигрыша не получили. По форме клина результат был не хуже."
   },
   "why": {
-   "en": "Scribes pressed signs into clay with a cut reed. Its fibres can leave fine grooves on one face of a wedge, like a fingerprint. Such a print could help to find pieces of one tablet.",
-   "ru": "Писец вдавливал знаки в глину срезанным тростником. Его волокна могут оставить на одной грани клина тонкие бороздки, как отпечаток пальца. По такому отпечатку можно было бы искать куски одной таблички."
+   "en": "A scribe pressed the cut end of a reed into soft clay. The fibres can leave tiny grooves on one face of each wedge. If the scribe used the same reed on both sides, the pattern might repeat.",
+   "ru": "Писец вдавливал в мягкую глину срез тростника. На одной из граней получившегося клина могли остаться тонкие бороздки от волокон. Если писали одной палочкой, рисунок мог повториться и на обороте."
   },
   "claim": {
-   "en": "By the left faces of wedges, where fibres are expected, a tablet finds its own other side better than by the right faces, by the size and shape of the wedge and by plain clay nearby.",
-   "ru": "По левым граням клиньев, где ждут следы волокон, табличка находит свою другую сторону лучше, чем по правым граням, по размеру и форме клина и по чистой глине рядом."
+   "en": "The pattern on the left faces should help match the front to its own back more often than the right faces, the size and shape of the wedges, or the bare clay nearby.",
+   "ru": "По рисунку на левых гранях клиньев удастся чаще подобрать к лицевой стороне её оборот, чем по правым граням, по размеру и форме клиньев или по гладкой глине рядом."
   },
   "goal": {
    "kind": "own_vs_other",
    "direction": "up",
    "label": {
-    "en": "how many of 100 similar other tablets are rightly judged less alike than the tablet’s own other side",
-    "ru": "сколько из 100 похожих чужих табличек программа верно считает менее похожими, чем своя другая сторона"
+    "en": "How often the matching back beat one similar alternative",
+    "ru": "Как часто свой оборот оказывался ближе по рисунку, чем чужой"
    },
    "before": {
     "value": 0.619,
     "metric": "right",
     "say": {
-     "en": "62 by the right face, where no fibres are expected",
-     "ru": "62 по правой грани, где волокон не ждут"
+     "en": "62 per 100 using right faces",
+     "ru": "62 на 100 сравнений по правым граням"
     }
    },
    "after": {
     "value": 0.627,
     "metric": "left",
     "say": {
-     "en": "63 by the left face",
-     "ru": "63 по левой грани"
+     "en": "63 per 100 using left faces",
+     "ru": "63 на 100 сравнений по левым граням"
     }
    },
    "target": null
@@ -460,56 +460,56 @@
   "steps": [
    {
     "title": {
-     "en": "Took 3D scans",
-     "ru": "Взяли 3D-сканы"
+     "en": "Select clear impressions",
+     "ru": "Выбрали чёткие оттиски"
     },
     "text": {
-     "en": "300 scans of real tablets were set aside beforehand, with 30,236 wedges. 226 tablets had at least 6 clear wedges on both sides.",
-     "ru": "300 сканов настоящих табличек отложили заранее, на них 30 236 клиньев. У 226 табличек на обеих сторонах не меньше 6 чётких клиньев."
+     "en": "Each side of a tablet had to show at least 6 clear wedges.",
+     "ru": "На каждой стороне таблички требовалось хотя бы 6 хорошо различимых клиньев."
     },
     "icon": "scan3d"
    },
    {
     "title": {
-     "en": "Averaged the grooves",
-     "ru": "Усреднили бороздки"
+     "en": "Trace the grooves",
+     "ru": "Сравнили бороздки"
     },
     "text": {
-     "en": "For each side we averaged the pattern across the left faces of its wedges, usually 30 of them.",
-     "ru": "Для каждой стороны усреднили рисунок поперёк левых граней её клиньев, обычно их 30."
+     "en": "We measured across the left faces of the wedges and averaged the pattern for each side of the tablet, usually over 30 wedges.",
+     "ru": "Измерили неровности поперёк левой грани каждого клина. Для каждой стороны таблички получили средний рисунок, обычно по 30 клиньям."
     },
     "icon": "measure"
    },
    {
     "title": {
-     "en": "Own against others",
-     "ru": "Своя против чужих"
+     "en": "Compare one rival at a time",
+     "ru": "Сравнили со своим и с чужим оборотом"
     },
     "text": {
-     "en": "We counted how many similar tablets are less alike than the own other side. Similar: close in scan detail and in the angle and depth of the wedges.",
-     "ru": "Считали, сколько похожих чужих табличек дальше, чем своя другая сторона. Похожие: близкие по подробности скана, углу и глубине клиньев."
+     "en": "For each tablet we counted how often its own other side was more similar than a rival. We chose rivals with similar scan detail, wedge angles and depths. We then averaged the results across tablets.",
+     "ru": "Для каждой таблички посчитали, как часто её оборот больше похож на лицевую сторону, чем чужой. Подбирали таблички с похожей чёткостью скана, углом и глубиной клиньев. Затем усреднили результаты по табличкам."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Without fibres",
-     "ru": "Без волокон"
+     "en": "Look for other clues",
+     "ru": "Проверили другие подсказки"
     },
     "text": {
-     "en": "The same was done by the right face, by the size and shape of the wedge and by plain clay nearby.",
-     "ru": "То же сделали по правой грани, по размеру и форме клина и по чистой глине рядом."
+     "en": "We repeated the comparison with the right faces, where we did not expect fibre marks, and with wedge shape and nearby clay. We also reflected the pattern or shifted it by 0.16 mm.",
+     "ru": "Повторили сравнение по правым граням, где следов волокон не ожидали, по форме клина и по глине рядом. Ещё попробовали зеркально отразить рисунок или сдвинуть его на 0,16 мм."
     },
-    "icon": "compare"
+    "icon": "judge"
    },
    {
     "title": {
-     "en": "Tested the test",
-     "ru": "Проверили саму проверку"
+     "en": "Add grooves of known depth",
+     "ru": "Добавили бороздки известной глубины"
     },
     "text": {
-     "en": "Grooves 3, 10 and 30 µm deep were drawn into the same scans to see whether the method notices them.",
-     "ru": "В те же сканы врисовали бороздки глубиной 3, 10 и 30 мкм: заметит ли их способ."
+     "en": "We drew grooves 3, 10 and 30 µm deep on the scans. As the grooves grew deeper the scores rose to 67.1%, 79.4% and 94.4% respectively.",
+     "ru": "В сканы добавили бороздки глубиной 3, 10 и 30 мкм. Чем глубже были бороздки, тем чаще побеждал свой оборот. Получили соответственно 67,1%, 79,4% и 94,4%."
     },
     "icon": "search"
    }
@@ -520,8 +520,8 @@
      "id": "in",
      "icon": "scan3d",
      "label": {
-      "en": "226 real tablets",
-      "ru": "226 настоящих табличек"
+      "en": "Scans of 226 tablets",
+      "ru": "Сканы 226 табличек"
      },
      "role": "input"
     },
@@ -529,8 +529,8 @@
      "id": "our",
      "icon": "measure",
      "label": {
-      "en": "Left faces of wedges",
-      "ru": "Левые грани клиньев"
+      "en": "Compare the left faces",
+      "ru": "Сравнить левые грани"
      },
      "role": "action"
     },
@@ -538,8 +538,8 @@
      "id": "rgt",
      "icon": "compare",
      "label": {
-      "en": "Right faces, no fibres",
-      "ru": "Правые грани, без волокон"
+      "en": "Right faces, where we expected no marks",
+      "ru": "Правые грани, где следов не ждали"
      },
      "role": "control"
     },
@@ -547,8 +547,8 @@
      "id": "shp",
      "icon": "compare",
      "label": {
-      "en": "Only wedge shape",
-      "ru": "Только форма клина"
+      "en": "Size and shape of wedges",
+      "ru": "Размер и форма клиньев"
      },
      "role": "control"
     },
@@ -556,8 +556,8 @@
      "id": "cly",
      "icon": "compare",
      "label": {
-      "en": "Plain clay nearby",
-      "ru": "Чистая глина рядом"
+      "en": "Nearby clay",
+      "ru": "Глина рядом"
      },
      "role": "control"
     },
@@ -565,8 +565,8 @@
      "id": "drw",
      "icon": "scan3d",
      "label": {
-      "en": "Drawn test grooves",
-      "ru": "Врисованные пробные бороздки"
+      "en": "Scans with added grooves",
+      "ru": "Сканы с добавленными бороздками"
      },
      "role": "input"
     },
@@ -574,8 +574,8 @@
      "id": "res",
      "icon": "count",
      "label": {
-      "en": "Left is no better",
-      "ru": "Левая не лучше"
+      "en": "How often the matching back wins",
+      "ru": "Как часто выигрывает свой оборот"
      },
      "role": "result"
     }
@@ -621,88 +621,116 @@
   },
   "scene": {
    "idea": {
-    "en": "A reed stylus may leave traces of its fibres on one face of a wedge.",
-    "ru": "Тростниковая палочка может оставить следы волокон на одной грани клина."
+    "en": "Each row compares wedges on the front and back of a tablet. The top row shows the left faces, where reed fibres might leave grooves. The bottom row shows the right faces.",
+    "ru": "В каждом ряду слева клинья с лицевой стороны, справа с оборота. Вверху сравниваем левые грани, где волокна могли оставить бороздки, внизу — правые."
    }
   },
   "yes_if": {
-   "en": "The left face beats the right face, wedge shape, plain clay and its own mirrored and shifted copies; each interval of the difference lies above zero. The same holds among tablets with close numbers.",
-   "ru": "Левая грань обходит правую, форму клина, чистую глину и саму себя в зеркале и со сдвигом: каждый интервал разницы выше нуля. То же верно среди табличек с близкими номерами."
+   "en": "The left face must beat the right face, wedge size and shape, bare clay, and both a mirrored and a shifted pattern. Each difference must stay above zero at its lower bound. Among tablets with nearby numbers only the lead over the right face has to pass this check.",
+   "ru": "Левая грань должна опередить правую, размер и форму клина, чистую глину, а также зеркальный и сдвинутый варианты рисунка. Нижняя граница каждой разницы должна быть выше нуля. Среди табличек с близкими номерами это требуется только для сравнения с правой гранью."
   },
   "no_if": {
-   "en": "The upper end of the interval of “left minus right” is below 10 of 100.",
-   "ru": "Верхний край интервала «левая минус правая» ниже 10 из 100."
+   "en": "Even at the upper end of the range the left face gains fewer than 10 wins per 100 comparisons over the right.",
+   "ru": "Даже по верхней границе левая грань даёт меньше 10 дополнительных побед на 100 сравнений с правой."
   },
   "rule_timing": {
-   "en": "The condition for “yes” was written before counting, but in private notes: an outsider cannot check that. The condition for “no” was added later, with the card, when the result was known.",
-   "ru": "Условие «да» записано до счёта, но в личных заметках: со стороны это не проверить. Условие «нет» добавили позже, вместе с карточкой, когда результат уже знали."
+   "en": "Before counting, the team wrote the success conditions in private notes. Others cannot check the date. The failure threshold came later, when the team wrote the card.",
+   "ru": "Условия успеха заранее записали в личных заметках. Со стороны дату проверить нельзя. Порог неудачи добавили при составлении карточки, уже зная результат."
   },
   "result": {
-   "en": "By the left face 63 other tablets of 100 were less alike than the own side, by the right face 62 (50 is guessing; 226 tablets). The difference is 0.8, interval from −4 to +5.4: it may be zero. The size and shape of the wedge gave 64, plain clay 52. The left face did better than the right on 113 tablets, worse on 110, equally on 3.",
-   "ru": "По левой грани менее похожими, чем своя сторона, оказались 63 чужие таблички из 100, по правой 62 (50 — угадывание; 226 табличек). Разница 0,8, интервал от −4 до +5,4: может быть и нулевой. Размер и форма клина дали 64, чистая глина 52. Левая грань лучше правой у 113 табличек, хуже у 110, поровну у 3."
+   "en": "The left face gained 0.8 wins per 100 over the right. Compared with wedge size and shape it lost 1.1 per 100, with a range from −6 to +3.6. For tablets with nearby numbers the difference between left and right was −1.4 per 100, also consistent with a tie. We do not use reed marks to search for matching pieces.",
+   "ru": "На 100 сравнений по левой грани получили на 0,8 победы больше, чем по правой, и на 1,1 меньше, чем по размеру и форме клина. Во втором случае разброс от −6 до +3,6. Среди табличек с близкими номерами разница между левой и правой гранями составила −1,4 на 100. Здесь тоже возможна ничья. Следы тростника в поиске обломков не используем."
   },
   "chart": {
    "metrics": [
-    "left",
-    "right",
-    "shape",
-    "clay"
+    "gain_right",
+    "gain_shape",
+    "gain_clay",
+    "gain_mirror",
+    "gain_shift",
+    "near"
    ],
    "axis": {
-    "en": "share of other tablets less alike than the own side",
-    "ru": "доля чужих табличек, менее похожих, чем своя сторона"
+    "en": "Extra wins per 100 using the left face",
+    "ru": "Сколько побед на 100 сравнений прибавила левая грань"
    },
    "zero": {
-    "en": "50 of 100 is guessing",
-    "ru": "50 из 100 — угадывание"
+    "en": "0 means a tie. Below 0 the other method did better",
+    "ru": "При 0 ничья. Ниже 0 другой способ лучше"
    },
-   "threshold": null
+   "threshold": 0.1,
+   "labels": {
+    "gain_right": {
+     "en": "Compared with the right face",
+     "ru": "По сравнению с правой гранью"
+    },
+    "gain_shape": {
+     "en": "Compared with size and shape",
+     "ru": "С размером и формой клина"
+    },
+    "gain_clay": {
+     "en": "Compared with bare clay",
+     "ru": "С чистой глиной"
+    },
+    "gain_mirror": {
+     "en": "Compared with a mirror image",
+     "ru": "С зеркальным рисунком"
+    },
+    "gain_shift": {
+     "en": "Compared with a shifted pattern",
+     "ru": "Со сдвинутым рисунком"
+    },
+    "near": {
+     "en": "Compared with the right face, nearby numbers only",
+     "ru": "С правой гранью, только близкие номера"
+    }
+   }
   },
   "meaning": {
-   "en": "We do not use the stylus in the search. The fibres may still be there: the next try needs a scan with points 10–20 µm apart.",
-   "ru": "Палочку в поиске не используем. Сами волокна там могут быть: для новой попытки нужен скан с точками через 10–20 мкм."
+   "en": "We compared both sides of the same scan. These scans could miss very fine grooves. We did not try matching separate fragments.",
+   "ru": "Сравнивали две стороны одного скана. Тонкие бороздки могли остаться незаметными. Подбор отдельных обломков не проверяли."
   },
   "doubt": {
-   "en": "With a limit of 5, as in our other tests, “left minus right” would be “not proven” (upper end 5.4), but “left minus wedge shape” would still fail (3.6). Fibres of 3 µm and finer could be missed: such drawn grooves raised the result only to 67. Stripes left by the scanner were looked for on only 181 sides of 600. Two sides of one scan were compared, not pieces that lay apart.",
-   "ru": "С порогом 5, как в других наших проверках, «левая минус правая» была бы «не доказано» (верхний край 5,4), а «левая минус форма клина» всё равно провал (3,6). Волокна в 3 мкм и тоньше способ мог и пропустить: такие врисованные бороздки подняли результат лишь до 67. Полосы от сканера искали только на 181 стороне из 600. Сравнивали две стороны одного скана, а не куски, лежавшие порознь."
+   "en": "A target of 5 extra wins would leave the comparison with the right face open, but even then the upper bound against shape is only 3.6. We checked for scanner stripes on just 181 of 600 sides. Removing 50 scans with stripes left the gain at 0.8 per 100. Grooves 3 µm deep or shallower may escape detection. A follow-up would need scans with points 10–20 µm apart.",
+   "ru": "При цели в 5 дополнительных побед вывод о правой грани остался бы открытым. Для сравнения с формой даже верхняя граница всего 3,6. Полосы от сканера искали лишь на 181 стороне из 600. Без 50 сканов с полосами прибавка осталась 0,8 на 100. Бороздки глубиной 3 мкм и меньше могли ускользнуть. Для новой попытки нужны сканы с расстоянием между точками 10–20 мкм."
   },
   "lost": {
-   "en": "The code is not published.",
-   "ru": "Код не выложен."
+   "en": "The code is unpublished.",
+   "ru": "Код не опубликован."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "At least 5 similar tablets for each side; how many usually is not recorded",
-     "ru": "Не меньше 5 похожих чужих табличек на сторону; сколько обычно, не записано"
+     "en": "At least 5 similar tablets for each side. The notes give no typical count.",
+     "ru": "Для каждой стороны подобрали не меньше 5 похожих табличек. Сколько их было обычно, не записали."
     },
     "source": "tablet-joins src/fibers/plan.md:5, 16; step2.py:32–33"
    },
    "train": {
     "text": {
-     "en": "Not trained",
-     "ru": "Не обучали"
+     "en": "The method needed no training.",
+     "ru": "Обучение не требовалось."
     },
     "source": "tablet-joins src/fibers/prof.py, step2.py"
    },
    "tune": {
     "text": {
-     "en": "49 other scans, 2 choices of groove width to look for",
-     "ru": "49 других сканов, 2 варианта ширины бороздок"
+     "en": "We tried 2 groove widths on 49 other scans.",
+     "ru": "На 49 других сканах попробовали искать бороздки 2 разных ширин."
     },
     "source": "tablet-joins src/fibers/plan.md:5, 9"
    },
    "test": {
     "text": {
-     "en": "300 scans set aside, 226 suitable. One planned count; a second one with another groove width gave the same answer",
-     "ru": "300 отложенных сканов, годились 226. Один счёт по плану; второй, с другой шириной бороздок, дал тот же ответ"
+     "en": "We set aside 300 scans with 30,236 wedges. The 226 suitable tablets gave the same verdict for both widths.",
+     "ru": "Отложили 300 сканов с 30 236 клиньями. Условиям подошли 226 табличек. При обеих настройках вывод одинаков."
     },
     "source": "tablet-joins data/fibers/step2-test.txt:2–3; docs/next.md:560; card.json S5: rule_note"
    },
    "counts": {
     "text": {
-     "en": "Left face better than right on 113 tablets of 226, worse on 110, equal on 3",
-     "ru": "Левая грань лучше правой у 113 табличек из 226, хуже у 110, поровну у 3"
+     "en": "With the planned setting the left face did better on 113 of 226 tablets, the right on 110 and the two tied on 3. The program’s wider default setting gave 63.1% and 62.4%.",
+     "ru": "При настройке по плану левая грань была лучше на 113 табличках из 226, правая — на 110, на 3 вышла ничья. По умолчанию программа искала более широкие бороздки и давала 63,1% и 62,4%."
     },
     "source": "пересчёт из data.csv S5 (226 строк); поровну 3 и 5"
    }
@@ -711,6 +739,35 @@
    "30236": "tablet-joins data/fibers/step1-test.txt:1",
    "181": "tablet-joins data/fibers/stripes-test.txt:1",
    "600": "300 сканов по две стороны"
+  },
+  "comparison": {
+   "bars": [
+    {
+     "label": {
+      "en": "Left face of the wedge",
+      "ru": "Левая грань клина"
+     },
+     "metric": "left"
+    },
+    {
+     "label": {
+      "en": "Right face",
+      "ru": "Правая грань"
+     },
+     "metric": "right"
+    },
+    {
+     "label": {
+      "en": "Wedge size and shape alone",
+      "ru": "Только размер и форма клина"
+     },
+     "metric": "shape"
+    }
+   ],
+   "note": {
+    "en": "Using the left face instead of the right could cost 4 wins or add 5.4 per 100 comparisons. Even the high end stays below 10 extra wins, the failure threshold we set after the count.",
+    "ru": "На 100 сравнений результат по левой грани мог быть на 4 победы хуже или на 5,4 лучше, чем по правой. Даже верхняя граница ниже 10 дополнительных побед. Этот порог неудачи задали уже после подсчёта."
+   }
   }
  }
 }

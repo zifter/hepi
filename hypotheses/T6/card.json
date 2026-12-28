@@ -264,27 +264,27 @@
  ],
  "page": {
   "title": {
-   "en": "Does the new program find the line shift of two pieces better?",
-   "ru": "Точнее ли новая программа находит, на сколько строк сдвинуты куски?"
+   "en": "Which program better predicts how many lines apart two pieces start?",
+   "ru": "Кто точнее определит, на сколько строк один обломок ниже другого?"
   },
   "answer": {
-   "en": "The new program found the right line shift for 13 joins of 40, the earlier way for 15. The test is small, and one join decided the verdict.",
-   "ru": "Новая программа верно нашла сдвиг строк в 13 стыках из 40, прежний способ в 15. Проверка маленькая, и вывод решил один стык."
+   "en": "The earlier method placed more pairs correctly. Even the highest likely gain for the new program fell short of the target.",
+   "ru": "Прежний способ дал больше верных ответов. У новой программы даже верхняя граница возможной прибавки ниже цели."
   },
   "why": {
-   "en": "Two pieces of one tablet, a join, could stand several lines apart. Once this shift is known, one can see whether their lines continue each other. If the pieces share no text, the shift is looked for on a copy: another tablet with the same text.",
-   "ru": "Два куска одной таблички, то есть стык, могли стоять с разницей в несколько строк. Когда этот сдвиг известен, видно, продолжают ли их строки друг друга. Если общего текста на кусках нет, сдвиг ищут по копии, то есть по другой табличке с тем же текстом."
+   "en": "Two pieces from the same tablet may share no words. A copy of the same text on another tablet can show where each passage starts.",
+   "ru": "На двух кусках одной таблички может не быть общих слов. По копии текста на другой табличке иногда видно, где начинается каждый отрывок."
   },
   "claim": {
-   "en": "The new program tells rightly how many lines lower one piece stands than the other more often than the earlier way does. It learned on tablets cut by the computer and takes the shift from matching lines of the two pieces or, if these match too weakly, from the lines of copies. The earlier way looks at copies too, but more simply: by shared words and with no training.",
-   "ru": "Новая программа чаще прежнего способа верно называет, на сколько строк один кусок ниже другого. Она училась на табличках, разрезанных компьютером, и берёт сдвиг по совпавшим строкам самих кусков, а если те совпали слабо, по строкам копий. Прежний способ тоже смотрит в копии, но проще: по общим словам и без обучения."
+   "en": "A program trained on artificially split tablets will get the relative positions right more often than the earlier method based on shared words. Both can consult copies.",
+   "ru": "Ожидали, что программа, обученная на искусственно разделённых табличках, чаще верно определит сдвиг строк, чем прежний способ по общим словам. Копии доступны обоим."
   },
   "goal": {
    "kind": "place_right",
    "direction": "up",
    "label": {
-    "en": "for how many joins out of 100 the line shift is right (a step towards a better search)",
-    "ru": "для скольких стыков из 100 сдвиг строк найден верно (шаг к лучшему поиску)"
+    "en": "Pairs with the correct side, column and line shift",
+    "ru": "В скольких парах верно определили сторону, столбец и сдвиг строк"
    },
    "before": {
     "value": 0.375,
@@ -298,8 +298,8 @@
     "value": 0.325,
     "metric": "new",
     "say": {
-     "en": "13 of 40, new program",
-     "ru": "13 из 40, новая программа"
+     "en": "New program, 13 of 40",
+     "ru": "Новая программа, 13 из 40"
     }
    },
    "target": null
@@ -307,45 +307,45 @@
   "steps": [
    {
     "title": {
-     "en": "40 known joins",
-     "ru": "40 известных стыков"
+     "en": "Establish the positions",
+     "ru": "Определили, с чем сверять"
     },
     "text": {
-     "en": "Of 270 known joins those were taken whose right shift is clear. The computer itself worked it out from the full text, with the signs that editors had filled in.",
-     "ru": "Из 270 известных стыков взяли те, где верный сдвиг ясен. Его вычислил сам компьютер по полному тексту вместе со знаками, которые дописали издатели."
+     "en": "The computer used the published texts, including signs supplied by editors, to work out how the lines fit together. We kept pairs with a clear answer.",
+     "ru": "По опубликованным текстам, включая восстановленные издателями знаки, компьютер определил, как совместить строки. Оставили пары с однозначным ответом."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "The new program",
-     "ru": "Новая программа"
+     "en": "Try a trained program",
+     "ru": "Испытали обученную программу"
     },
     "text": {
-     "en": "It learned on 4,000 cuts: the computer took two parts of one tablet with a known shift. If the surviving lines of the two pieces match well by themselves, it uses them; if not, it goes through lines of other tablets. It does not see the filled-in signs.",
-     "ru": "Она училась на 4 000 разрезов: компьютер вырезал две части одной таблички с известным сдвигом. Если уцелевшие строки двух кусков хорошо совпадают сами, она берёт сдвиг по ним, если нет, то по строкам других табличек. Дописанных знаков она не видит."
+     "en": "It compared surviving lines on the two pieces. When they matched poorly it looked for the same passages on other tablets. It could not see editorial additions.",
+     "ru": "Программа сравнивала уцелевшие строки двух кусков. При слабом совпадении она искала эти отрывки на других табличках. Дополнений издателей она не видела."
     },
     "icon": "train"
    },
    {
     "title": {
-     "en": "The earlier way",
-     "ru": "Прежний способ"
+     "en": "Look for shared words",
+     "ru": "Сравнили с поиском по общим словам"
     },
     "text": {
-     "en": "It looks for shared surviving words in the lines of the two pieces, directly or through similar lines of other tablets. It is not trained.",
-     "ru": "Он ищет в строках двух кусков общие уцелевшие слова, прямо или через похожие строки других табличек. Его не обучали."
+     "en": "The earlier method used surviving words shared by the pieces or by each piece and a copy. It required no training.",
+     "ru": "Прежний способ искал общие уцелевшие слова на самих кусках или сопоставлял каждый кусок с копией. Для этого обучение не требовалось."
     },
     "icon": "search"
    },
    {
     "title": {
-     "en": "Compared",
-     "ru": "Сравнили"
+     "en": "Check all three details",
+     "ru": "Проверили три условия"
     },
     "text": {
-     "en": "An answer is right if the side, the column and the shift in lines all agree. There was no comparison with random guesses; chance is judged only by the margin of error.",
-     "ru": "Ответ верный, если совпали сторона, колонка и сдвиг в строках. Со случайным угадыванием не сравнивали, случайность оценивает только разброс."
+     "en": "We counted an answer only if it got the side of the tablet, the column of text and the number of lines of shift right. We compared the two methods on the same pairs.",
+     "ru": "Ответ засчитывали только при совпадении стороны таблички, столбца текста и сдвига в строках. У обоих способов пары были одни и те же."
     },
     "icon": "compare"
    }
@@ -353,157 +353,175 @@
   "flow": {
    "nodes": [
     {
-     "id": "in",
+     "id": "a",
      "icon": "pieces",
      "label": {
-      "en": "40 known joins",
-      "ru": "40 известных стыков"
+      "en": "40 known pairs",
+      "ru": "40 известных пар"
      },
      "role": "input"
     },
     {
-     "id": "ours",
+     "id": "b",
      "icon": "train",
      "label": {
-      "en": "New trained program",
-      "ru": "Новая обученная программа"
+      "en": "Match surviving lines and consult copies",
+      "ru": "Сопоставили уцелевшие строки и сверились с копиями"
      },
      "role": "action"
     },
     {
-     "id": "base",
+     "id": "c",
      "icon": "search",
      "label": {
-      "en": "Earlier way, shared words",
-      "ru": "Прежний способ, общие слова"
+      "en": "Earlier method using shared words",
+      "ru": "Прежний способ по общим словам"
      },
      "role": "baseline"
     },
     {
-     "id": "cmp",
-     "icon": "measure",
-     "label": {
-      "en": "Right shift?",
-      "ru": "Сдвиг верный?"
-     },
-     "role": "action"
-    },
-    {
-     "id": "res",
+     "id": "d",
      "icon": "count",
      "label": {
-      "en": "13 against 15",
-      "ru": "13 против 15"
+      "en": "Check all three parts of the answer",
+      "ru": "Проверили все три части ответа"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "in",
-     "ours"
+     "a",
+     "b"
     ],
     [
-     "in",
-     "base"
+     "a",
+     "c"
     ],
     [
-     "ours",
-     "cmp"
+     "b",
+     "d"
     ],
     [
-     "base",
-     "cmp"
-    ],
-    [
-     "cmp",
-     "res"
+     "c",
+     "d"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "Another tablet with the same text works as a ruler: it shows how many lines lie between two pieces.",
-    "ru": "Другая табличка с тем же текстом работает как линейка: по ней видно, сколько строк между кусками."
+    "en": "Find the start of each passage on a copy. The distance between the starts gives the shift in lines.",
+    "ru": "На копии ищут начало каждого отрывка. Разница между номерами начальных строк даёт сдвиг."
    }
   },
   "yes_if": {
-   "en": "The new program is right more often even at the low end of the margin of error.",
-   "ru": "Новая программа права чаще даже по нижней границе разброса."
+   "en": "The lower end of the difference in correct answers must be above zero in favour of the new method.",
+   "ru": "Даже по нижней границе у новой программы больше верных ответов."
   },
   "no_if": {
-   "en": "Even the high end of its gain is below 10 joins in 100.",
-   "ru": "Даже верхняя граница её прибавки меньше 10 стыков из 100."
+   "en": "Even the upper end is below 10 extra correct answers per 100 pairs.",
+   "ru": "Даже верхняя граница прибавки ниже 10 верных ответов на 100 пар."
   },
   "rule_timing": {
-   "en": "Put into this form later, when the result was known.",
-   "ru": "Приведено к этому виду потом, когда результат уже знали."
+   "en": "We wrote the rule in this form after seeing the results.",
+   "ru": "В таком виде правило записали, когда уже знали результат."
   },
   "result": {
-   "en": "The new program was right for 13 joins of 40, the earlier way for 15. Per 100 joins that is 5 fewer; the margin runs from 18.6 fewer to 8.1 more. Both were right for 10 joins, only the new one for 3, only the earlier one for 5, neither for 22.",
-   "ru": "Новая программа права в 13 стыках из 40, прежний способ в 15. На 100 стыков это на 5 меньше, разброс от «на 18,6 меньше» до «на 8,1 больше». Оба правы в 10 стыках, только новая в 3, только прежний в 5, ни один в 22."
+   "en": "The new method gave 5 fewer correct answers per 100 pairs. After we fixed a text reading error, its count fell from 14 to 13 of 40. The upper end of the possible gain fell from 11.9 to 8.1 per 100, below the target of 10.",
+   "ru": "Новый способ дал на 5 верных ответов меньше на 100 пар. После исправления ошибки в разборе текста верных ответов стало 13 из 40 вместо 14. Верхняя граница прибавки снизилась с 11,9 до 8,1 на 100 и оказалась ниже цели в 10."
   },
   "chart": {
    "metrics": [
     "gain"
    ],
    "axis": {
-    "en": "how many more joins out of 100 the new program gets right",
-    "ru": "на сколько стыков из 100 больше верно решает новая программа"
+    "en": "Difference in correct answers per 100 pairs",
+    "ru": "Разница в числе верных ответов на 100 пар"
    },
    "zero": {
-    "en": "0: both are equally good",
-    "ru": "0: оба одинаково хороши"
+    "en": "0 means a tie. Negative values favour the earlier method",
+    "ru": "0 означает ничью. При отрицательных значениях впереди прежний способ"
    },
-   "threshold": 0.1
+   "threshold": 0.1,
+   "labels": {
+    "gain": {
+     "en": "New program compared with the earlier method",
+     "ru": "Новая программа в сравнении с прежним способом"
+    }
+   }
   },
   "meaning": {
-   "en": "There is no reason yet to give up the earlier way. Whether such a shift helps to find an unknown neighbour was not tested here: the neighbours were given. Separately, positions that are physically impossible were ruled out: the search gained nothing, its first ten got slightly worse.",
-   "ru": "Пока нет причин менять прежний способ. Помогает ли такой сдвиг найти неизвестного соседа, здесь не проверяли: соседи были даны. Отдельно пробовали отбрасывать физически невозможные положения: поиску это не помогло, первая десятка стала чуть хуже."
+   "en": "We gave both methods the pairs in advance. We only checked where the pieces belonged relative to each other. A change to one answer was enough to change the verdict.",
+   "ru": "Обе программы получили готовые пары. Проверяли, на сколько строк один кусок ниже другого. Изменения одного ответа хватило, чтобы поменялся вывод."
   },
   "doubt": {
-   "en": "With 40 joins one of them decides: after an error in reading the text was corrected, one answer changed and “not proven” became “fails”. The right shift is itself worked out from a text with additions and may be wrong. A larger test is needed.",
-   "ru": "При 40 стыках всё решает один: после исправления ошибки в чтении текста изменился один ответ, и «не доказано» стало «не подтвердилось». Сам верный сдвиг вычислен по тексту с дописанными знаками и тоже может быть ошибочным. Нужна проверка больше."
+   "en": "The reference position itself may be wrong. On 25 December 2026 applying the written rule first changed “fell short” to “not proven”. The recount reversed that change. Repeating the estimate with different draws of tablets gave “fell short” 489 times out of 500 and “not proven” 11 times. We need more pairs. Random shifts were tried only in a separate check of rules for ruling out impossible positions. Those rules scored 0.696 against 0.603 for random shifts and reduced top-ten hits by 0.8 per 100 searches.",
+   "ru": "В самом ответе для сверки возможна ошибка. 25 декабря 2026 года при сверке с правилом вывод «цель не достигнута» сменился на «не доказано». Пересчёт вернул прежний вывод. Когда заново набирали таблички наугад, в 489 случаях из 500 получалось «цель не достигнута», в 11 — «не доказано». Нужны ещё пары. Случайные сдвиги пробовали только в отдельной проверке правил отсева невозможных положений. Оценка по этим правилам составила 0,696 против 0,603 при случайных сдвигах. С отсевом число попаданий в десятку снизилось на 0,8 на 100 поисков."
   },
   "lost": {
-   "en": "The rules about impossible positions are not in the published code; their number was not recounted.",
-   "ru": "Правил о невозможных положениях нет в открытом коде, их число заново не посчитано."
+   "en": "The code for excluding impossible positions is missing from the published version. Those results were not recounted.",
+   "ru": "Код для отсева невозможных положений не опубликован. Эти результаты заново не пересчитывали."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "Possible shifts of one pair of pieces; how many each of the 40 had is not recorded. Other tablets were looked for among 23,288 records.",
-     "ru": "Возможные сдвиги одной пары кусков; сколько их было у каждой из 40, не записано. Другие таблички искали среди 23 288 записей."
+     "en": "We looked for copies among 23,288 records. The number of positions tried for each pair was not recorded.",
+     "ru": "Копии искали среди 23 288 записей. Сколько положений проверили для каждой пары, неизвестно."
     },
     "source": "src/place.py, candidates(); src/shift.py, through_text()"
    },
    "train": {
     "text": {
-     "en": "The new program: 4,000 cuts made by the computer, 112,542 possible shifts. The earlier way was not trained.",
-     "ru": "Новая программа: 4 000 разрезов, сделанных компьютером, 112 542 возможных сдвига. Прежний способ не обучали."
+     "en": "We trained the new program on 4,000 artificial splits with 112,542 possible shifts.",
+     "ru": "Новую программу обучили на 4 000 искусственных разломах со 112 542 возможными сдвигами."
     },
     "source": "python verify.py T6 --full: «4000 cuts, 112542 possible shifts»; src/shift.py, train()"
    },
    "tune": {
     "text": {
-     "en": "Not recorded.",
-     "ru": "Не записано."
+     "en": "The notes do not say how the settings were chosen.",
+     "ru": "В записях не указано, как выбирали настройки."
     },
     "source": "src/shift.py, src/place.py: пороги заданы числами, откуда они, не сказано"
    },
    "test": {
     "text": {
-     "en": "40 joins from 35 tablets, out of 270 known joins of the working half. Not counted on the half set aside.",
-     "ru": "40 стыков с 35 табличек, из 270 известных стыков рабочей половины. На отложенной не считали."
+     "en": "Of 270 known pairs on the tablets used for tuning, 40 pairs from 35 tablets had a clear shift. The separate test half was not used.",
+     "ru": "Из 270 известных пар на табличках для настройки у 40 пар с 35 табличек удалось однозначно определить сдвиг. Отложенную половину не использовали."
     },
     "source": "hypotheses/T6/data.csv; python verify.py T6 --full: «270 joins, 40 with a clear answer»"
    },
    "counts": {
     "text": {
-     "en": "Right shift: 13 of 40 against 15 of 40. Both right 10, only the new program 3, only the earlier way 5, neither 22.",
-     "ru": "Верный сдвиг: 13 из 40 против 15 из 40. Правы оба 10, только новая 3, только прежний 5, ни один 22."
+     "en": "Both methods were right on 10 pairs. Only the new program was right on 3, only the earlier method on 5. Both missed 22.",
+     "ru": "Для 10 пар оба способа дали верный ответ. Только новая программа справилась с 3 парами, только прежний способ — с 5. На 22 парах ошиблись оба."
     },
     "source": "пересчёт hypotheses/T6/data.csv"
+   }
+  },
+  "comparison": {
+   "total": 40,
+   "bars": [
+    {
+     "label": {
+      "en": "Trained program",
+      "ru": "Обученная программа"
+     },
+     "metric": "new",
+     "count": 13
+    },
+    {
+     "label": {
+      "en": "Earlier method using shared words",
+      "ru": "Прежний способ по общим словам"
+     },
+     "metric": "old",
+     "count": 15
+    }
+   ],
+   "note": {
+    "en": "The range for the difference goes from 18.6 fewer to 8.1 more correct answers per 100 pairs. A small gain is still possible.",
+    "ru": "На 100 пар разброс допускает и потерю 18,6 верного ответа, и прибавку 8,1. Небольшой выигрыш всё ещё возможен."
    }
   }
  }

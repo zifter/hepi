@@ -251,88 +251,88 @@
  },
  "page": {
   "title": {
-   "en": "Are there new joins among 90 pairs picked by our search?",
-   "ru": "Есть ли новые стыки среди 90 пар, отобранных поиском?"
+   "en": "Did any of the 90 pairs reveal a previously unknown join?",
+   "ru": "Нашёлся ли среди 90 пар ранее неизвестный стык?"
   },
   "answer": {
-   "en": "The site confirmed 3 pairs of 90, and scholars already knew all three. A join that nobody has recorded the site cannot confirm at all.",
-   "ru": "Сайт подтвердил 3 пары из 90, и все три учёные уже знали. А стык, которого никто не записал, сайт подтвердить и не может."
+   "en": "All three pairs confirmed by the catalogue were already known to scholars. None was a new discovery.",
+   "ru": "Все три пары, которые подтвердил каталог, учёным уже были известны. Новых стыков подтвердить не удалось."
   },
   "why": {
-   "en": "Pieces of one broken tablet may lie under different numbers, and nobody has compared most of the possible pairs. The point of the whole project is to find such joins, pieces of one tablet, that nobody has recorded.",
-   "ru": "Куски одной разбитой таблички могут лежать под разными номерами, и большинство возможных пар никто не сравнивал. Ради этого всё и затеяно: найти стыки, то есть куски одной таблички, которых никто не записал."
+   "en": "Museums may give pieces of one tablet different numbers. A search across the collection might bring together pieces no one has yet compared.",
+   "ru": "У обломков одной таблички могут быть разные музейные номера. Поиск по всему собранию мог бы подсказать пары, которые ещё никто не сопоставлял."
   },
   "claim": {
-   "en": "Among 90 pairs picked by a search through the whole database there is at least one real join that nobody had recorded.",
-   "ru": "Среди 90 пар, отобранных поиском по всей базе, есть хотя бы один настоящий стык, которого никто не записал."
+   "en": "Among the 90 pairs selected by the search, at least one pair of pieces from the same tablet will be confirmed for the first time.",
+   "ru": "Хотя бы для одной из 90 отобранных пар впервые удастся подтвердить, что оба куска от одной таблички."
   },
   "goal": {
    "kind": "new_joins",
    "direction": "up",
    "label": {
-    "en": "how many new joins are confirmed",
-    "ru": "сколько новых стыков подтверждено"
+    "en": "Which pairs the eBL catalogue already listed together",
+    "ru": "Какие пары уже числились в каталоге eBL частями одной таблички"
    },
    "before": null,
    "after": {
     "value": 0,
     "metric": "new_joins",
     "say": {
-     "en": "none of 90: all three confirmed were known",
-     "ru": "ни одного из 90: все три подтверждённых уже известны"
+     "en": "The catalogue listed 1 of the 60 main pairs and 2 of the 30 additional pairs. We had none of these three in our own records.",
+     "ru": "В каталоге нашлась 1 пара из 60 основных и 2 из 30 дополнительных. В наших записях всех трёх не было."
     }
    },
    "target": {
     "value": 1,
     "metric": null,
     "say": {
-     "en": "at least one",
-     "ru": "хотя бы один"
+     "en": "At least one previously unrecorded join confirmed",
+     "ru": "Подтвердить хотя бы один ранее не записанный стык"
     }
    }
   },
   "steps": [
    {
     "title": {
-     "en": "Searched the database",
-     "ru": "Обыскали базу"
+     "en": "Search the collection",
+     "ru": "Провели поиск по собранию"
     },
     "text": {
-     "en": "The search program of T7, without new training, looked for partners for 19,943 of 23,288 pieces, those with at least 10 surviving signs. It gave 154,638 pairs. We took out joins and copies (other tablets with the same text) already known to us, pairs with much text in common and pairs of different periods.",
-     "ru": "Программа поиска из T7, без нового обучения, искала пару для 19 943 из 23 288 кусков: у остальных уцелело меньше 10 знаков. Вышло 154 638 пар. Убрали уже известные нам стыки и копии (другие таблички с тем же текстом), пары с большим общим текстом и пары разного времени."
+     "en": "We searched for another piece for each fragment with at least 10 surviving signs. We excluded pairs already marked in our records as belonging together or as copies of the same text on different tablets. We also dropped pairs from different periods and those sharing long passages.",
+     "ru": "Для каждого обломка хотя бы с 10 уцелевшими знаками искали второй. Убрали уже известные нам пары с одной таблички и копии текста на разных табличках. Исключили также куски разных эпох и пары с длинными общими отрывками."
     },
     "icon": "search"
    },
    {
     "title": {
-     "en": "Fixed the list",
-     "ru": "Закрепили список"
+     "en": "Fix two lists",
+     "ru": "Составили два списка"
     },
     "text": {
-     "en": "We took the pairs with the best chances: 60 main ones from three large groups of tablets and 30 from the rest. The list was fixed before asking anybody.",
-     "ru": "Взяли пары с наибольшей вероятностью: 60 главных из трёх больших групп табличек и 30 из остальных. Список закрепили до того, как спрашивать."
+     "en": "We kept the 60 highest rated pairs from three large groups of tablets and 30 more from the other groups. We fixed the order before checking the catalogue.",
+     "ru": "Из трёх больших групп табличек взяли 60 пар с самыми высокими оценками, из остальных ещё 30. Порядок закрепили до сверки с каталогом."
     },
     "icon": "lock"
    },
    {
     "title": {
-     "en": "Asked the eBL site",
-     "ru": "Спросили сайт eBL"
+     "en": "Check the records",
+     "ru": "Сверились с записями"
     },
     "text": {
-     "en": "This library of cuneiform texts shows which pieces scholars have already joined, and nothing more. Random pairs were not put to it for comparison.",
-     "ru": "Эта библиотека клинописных текстов показывает, какие куски учёные уже соединили, и только это. Случайные пары для сравнения не проверяли."
+     "en": "We looked for each pair in eBL, a library of cuneiform texts. We did not check a separate list of random pairs.",
+     "ru": "В библиотеке клинописных текстов eBL посмотрели, какие пары учёные уже отнесли к одной табличке. Случайные пары для сравнения не проверяли."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Read 21 pairs",
-     "ru": "Прочли 21 пару"
+     "en": "Look for copies",
+     "ru": "Проверили, нет ли копий"
     },
     "text": {
-     "en": "A language model read 21 of the 60 main pairs to see whether they are only copies. It rejected 14, mostly as copies, and called 5 possible; of the other two, scholars had already suggested one, and the site confirms the other. Its answers do not count as confirmation.",
-     "ru": "Языковая модель прочла 21 из 60 главных пар: не копии ли это. 14 она отклонила, чаще всего как копии, 5 сочла возможными; из двух остальных одну учёные уже предполагали, другую подтвердил сайт. Подтверждением её ответы не считали."
+     "en": "A language model read 21 of the main pairs. It rejected 14, mostly as likely copies, and considered 5 possible. Of the other two, scholars had suggested one and the catalogue confirmed one. The model’s opinion could not confirm a pair.",
+     "ru": "Языковая модель изучила 21 пару из основного списка. Она отклонила 14, чаще всего как вероятные копии, и сочла возможными 5. Из двух оставшихся одну учёные уже предлагали, другая нашлась в каталоге. Мнение модели за подтверждение не считали."
     },
     "icon": "judge"
    }
@@ -340,117 +340,99 @@
   "flow": {
    "nodes": [
     {
-     "id": "in",
+     "id": "a",
      "icon": "search",
      "label": {
-      "en": "19,943 pieces",
-      "ru": "19 943 куска"
+      "en": "19,943 starting pieces",
+      "ru": "19 943 исходных обломка"
      },
      "role": "input"
     },
     {
-     "id": "pairs",
+     "id": "b",
      "icon": "list",
      "label": {
-      "en": "154,638 pairs",
-      "ru": "154 638 пар"
+      "en": "Select 60 main pairs and 30 more",
+      "ru": "Выбрали 60 основных пар и ещё 30"
      },
      "role": "action"
     },
     {
-     "id": "top",
-     "icon": "lock",
-     "label": {
-      "en": "90 pairs fixed",
-      "ru": "Закрепили 90 пар"
-     },
-     "role": "action"
-    },
-    {
-     "id": "site",
+     "id": "c",
      "icon": "compare",
      "label": {
-      "en": "eBL site answers",
-      "ru": "Ответ сайта eBL"
+      "en": "Check the eBL catalogue",
+      "ru": "Сверили с каталогом eBL"
      },
      "role": "action"
     },
     {
-     "id": "read",
+     "id": "d",
      "icon": "judge",
      "label": {
-      "en": "21 pairs: copies?",
-      "ru": "21 пара: не копии?"
+      "en": "Examine 21 pairs for copies",
+      "ru": "Проверили, нет ли копий среди 21 пары"
      },
      "role": "control"
     },
     {
-     "id": "res",
+     "id": "e",
      "icon": "count",
      "label": {
-      "en": "3 joins, 0 new",
-      "ru": "3 стыка, новых 0"
-     },
-     "role": "result"
-    },
-    {
-     "id": "r2",
-     "icon": "count",
-     "label": {
-      "en": "14 of 21 rejected",
-      "ru": "Отклонены 14 из 21"
+      "en": "Separate known pairs from new confirmations",
+      "ru": "Отделили известные пары от новых подтверждений"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "in",
-     "pairs"
+     "a",
+     "b"
     ],
     [
-     "pairs",
-     "top"
+     "a",
+     "c"
     ],
     [
-     "top",
-     "site"
+     "a",
+     "d"
     ],
     [
-     "top",
-     "read"
+     "b",
+     "e"
     ],
     [
-     "site",
-     "res"
+     "c",
+     "e"
     ],
     [
-     "read",
-     "r2"
+     "d",
+     "e"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "A sieve over a sea of pieces; a few pairs remain, and we ask whether anybody knew them.",
-    "ru": "Сито над морем обломков: остаётся несколько пар, и мы спрашиваем, знал ли их кто-нибудь."
+    "en": "We kept the main and additional lists separate. A catalogue entry can show that a pair is missing from our own records even if scholars already know it.",
+    "ru": "Основной и дополнительный списки проверяли отдельно. Пара могла отсутствовать в наших записях, хотя учёные уже внесли её в каталог."
    }
   },
   "yes_if": {
-   "en": "At least one join that nobody had recorded is confirmed.",
-   "ru": "Подтверждён хотя бы один стык, которого никто не записал."
+   "en": "A specialist confirms at least one previously unrecorded pair as pieces of the same tablet.",
+   "ru": "Специалист подтверждает, что хотя бы одна ранее не записанная пара принадлежит одной табличке."
   },
   "no_if": {
-   "en": "Of the 60 main pairs surely fewer than 2 in 100 are confirmed, known joins included.",
-   "ru": "Из 60 главных пар подтверждается заведомо меньше 2 на 100, считая и известные стыки."
+   "en": "Among the 60 main pairs, the upper limit for catalogue confirmations, including known pairs, is below 2 per 100.",
+   "ru": "В основном списке из 60 пар верхняя граница числа подтверждений по каталогу ниже 2 на 100. Учитываются и известные пары."
   },
   "rule_timing": {
-   "en": "The list and its order were fixed before asking the site. The limits for “yes” and “no” came later, with the card, when the answer was known.",
-   "ru": "Список и порядок закрепили до вопроса к сайту. Границы для «да» и «нет» появились позже, вместе с карточкой, когда ответ уже знали."
+   "en": "We fixed both lists and their order before consulting the catalogue. The two decision thresholds were added after seeing the results.",
+   "ru": "Оба списка и порядок пар закрепили до сверки с каталогом. Условия успеха и неудачи записали, когда результат уже знали."
   },
   "result": {
-   "en": "The site confirmed 3 pairs of 90, and all three were known. In the main list it is 1 of 60, about 2 in 100; the interval from 0 to 9 allows both an almost empty list and a useful one.",
-   "ru": "Сайт подтвердил 3 пары из 90, и все три уже известны. В главном списке это 1 из 60, около 2 на 100; интервал от 0 до 9 допускает и почти пустой список, и полезный."
+   "en": "The catalogue confirmed 1 of 60 main pairs, about 2 per 100. The range from 0 to 9 per 100 extends well above the limit of 2. Even with no confirmations, a list this short would have an upper limit of about 6 per 100.",
+   "ru": "В каталоге нашлась 1 из 60 основных пар. Это около 2 подтверждений на 100 пар. Порог в 2 лежит внутри диапазона от 0 до 9. Даже без единого подтверждения верхняя граница для такого короткого списка была бы около 6 на 100."
   },
   "chart": {
    "metrics": [
@@ -458,66 +440,77 @@
     "confirmed"
    ],
    "axis": {
-    "en": "share of pairs the site confirmed",
-    "ru": "доля пар, подтверждённых сайтом"
+    "en": "Pairs listed together in eBL per 100 checked",
+    "ru": "Сколько пар из 100 каталог относит к одной табличке"
    },
    "zero": {
-    "en": "0: nothing confirmed",
-    "ru": "0: ничего не подтвердилось"
+    "en": "0 means no matching records",
+    "ru": "0 означает, что подтверждающих записей нет"
    },
-   "threshold": 0.02
+   "threshold": 0.02,
+   "labels": {
+    "confirmed_main": {
+     "en": "Main list only, 60 pairs",
+     "ru": "Только основной список, 60 пар"
+    },
+    "confirmed": {
+     "en": "Both lists together, 90 pairs",
+     "ru": "Оба списка вместе, 90 пар"
+    }
+   }
   },
   "meaning": {
-   "en": "The search does find real joins: these three were not in our records. But the site knows only what scholars have written down, so a new join has to be judged by a specialist.",
-   "ru": "Поиск действительно находит настоящие стыки: этих трёх в наших записях не было. Но сайт знает лишь то, что учёные уже записали, поэтому новый стык должен оценить специалист."
+   "en": "The catalogue can only show what someone has recorded. A pair missing from it could still be two pieces of the same tablet. A specialist would need to check.",
+   "ru": "Каталог показывает только то, что в него уже внесли. Даже если записи нет, оба куска могут быть от одной таблички. Это должен проверить специалист."
   },
   "doubt": {
-   "en": "This check could give neither a “yes” nor a “no”. The site cannot show a join that nobody has recorded, and with 60 pairs the interval reaches 6 in 100 even if none is confirmed, above the limit of 2. The program's own chances are rough: where a join surely exists, 5 of its 21 surest pairs were right.",
-   "ru": "Такая проверка не могла ответить ни «да», ни «нет». Незаписанный стык сайт не покажет, а у 60 пар интервал даже без единого подтверждения доходит до 6 на 100, выше границы 2. Вероятности самой программы грубы: там, где стык заведомо есть, из 21 самой уверенной пары верны были 5."
+   "en": "The catalogue alone could never establish a first discovery. In a separate check where we knew there was a correct answer, the program got 5 of 21 choices right at a stated chance of at least 0.2. That rate may be lower for unknown pairs. Those 5 correct choices are a different count from the 5 pairs the language model considered possible.",
+   "ru": "Одной сверки с каталогом недостаточно для подтверждения открытия. Отдельно проверили оценки программы там, где заведомо был верный ответ. При оценке вероятности от 0,2 верными оказались 5 ответов из 21. Для неизвестных пар доля может быть ниже. Эту проверку считали отдельно от 5 пар, которые языковая модель сочла возможными."
   },
   "lost": {
-   "en": "The code is not published; the version of the site data, the language model and its task were not recorded.",
-   "ru": "Код не выложен; версия данных с сайта, языковая модель и её задание не записаны."
+   "en": "The catalogue version, the model name and its instructions. The code has not been published.",
+   "ru": "Версия каталога, название модели и текст задания. Код не опубликован."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "19,943 pieces were searched for among 23,288; 154,638 pairs came out.",
-     "ru": "Для 19 943 кусков искали пару среди 23 288; вышло 154 638 пар."
+     "en": "Starting from 19,943 of 23,288 pieces, the search produced 154,638 pairs.",
+     "ru": "Для 19 943 обломков из 23 288 провели поиск и получили 154 638 пар."
     },
     "source": "data/scan/pairs.log:1,14; docs/next.md:249; src/scan/scan.py:2 (порог 10 знаков)"
    },
    "train": {
     "text": {
-     "en": "No new training: the program of T7 had learned from 324 searches on 134 tablets.",
-     "ru": "Заново не обучали: программа из T7 училась на 324 поисках по 134 табличкам."
+     "en": "We reused a program trained on 324 searches across 134 tablets.",
+     "ru": "Взяли готовую программу, обученную на 324 поисках по 134 табличкам."
     },
     "source": "src/scan/scan.py:1,33 (data/rank2/model.pkl); data/rank2/feat-dev-none.pkl: 324 запроса, 134 группы"
    },
    "tune": {
     "text": {
-     "en": "The chance of a join was set on 5,074 pairs, 91 of them joins, from 347 searches already opened in T7.",
-     "ru": "Вероятность стыка настроили на 5 074 парах, среди них 91 стык, из 347 поисков, уже открытых в T7."
+     "en": "The program estimated its chances using 5,074 pairs, including 91 known matches, from 347 searches used in an earlier test.",
+     "ru": "Оценку вероятности настроили на 5 074 парах из 347 поисков прежней проверки. Среди них была 91 известная пара с одной таблички."
     },
     "source": "data/scan/pairs.log:2"
    },
    "test": {
     "text": {
-     "en": "90 pairs: 60 main and 30 further ones. The site was asked about them only after the list was fixed.",
-     "ru": "90 пар: 60 главных и 30 дополнительных. Сайт спросили о них только после того, как список закрепили."
+     "en": "We checked 60 main pairs and 30 additional pairs. The model examined 21 of the main pairs closely.",
+     "ru": "Проверили 60 основных и 30 дополнительных пар. Из основного списка модель подробно разобрала 21 пару."
     },
     "source": "data/scan/freeze.log; src/scan/freeze.py; hypotheses/T9/data.csv"
    },
    "counts": {
     "text": {
-     "en": "3 of 90 confirmed, 1 of them among the 60 main pairs. New: 0.",
-     "ru": "Подтверждены 3 из 90, одна из них среди 60 главных. Новых: 0."
+     "en": "Of 90 pairs, eBL confirmed 3 already known to scholars. There were no new confirmations.",
+     "ru": "Из 90 пар в eBL нашлись 3 уже известные учёным пары. Новых подтверждений не было."
     },
     "source": "hypotheses/T9/data.csv"
    }
   },
   "elsewhere": {
    "14": "tablet-joins docs/next.md, «Круг 4»: 14 «скорее копия» или «отклонено» из 21 разобранной"
-  }
+  },
+  "comparison": null
  }
 }

@@ -368,42 +368,42 @@
  "picture": null,
  "page": {
   "title": {
-   "en": "Which network restores the relief of a tablet best?",
-   "ru": "Какая сеть лучше восстанавливает рельеф таблички?"
+   "en": "Which program best captures the depth of signs from a photo?",
+   "ru": "Какая программа точнее передаёт рельеф знаков по фото?"
   },
   "answer": {
-   "en": "Marigold V2, by the signs. On 45 new tablets it was closer to the 3D scan than each of four other networks. The lead over MoGe-2 is small. In shape it is not the best: it is not worse than MoGe-2, but Depth Anything V2 Small does about as well.",
-   "ru": "По знакам — Marigold V2. На 45 новых табличках она ближе к 3D-скану, чем каждая из четырёх других сетей. Отрыв от MoGe-2 небольшой. По форме она не лучшая: не хуже MoGe-2, но Depth Anything V2 Small справляется примерно так же."
+   "en": "Marigold V2 came closest to the scan on average across 45 tablets. Its lead over the runner-up was small.",
+   "ru": "На 45 табличках ближе всего к скану в среднем оказалась Marigold V2. Отрыв от второго места небольшой."
   },
   "why": {
-   "en": "There are photos of most tablets and 3D scans of few. If a network can restore the relief from a photo, a tablet can be turned in the hand on the screen. We need to know which network to trust.",
-   "ru": "Фото есть у большинства табличек, 3D-сканы у немногих. Если сеть восстановит рельеф по фото, табличку можно будет вертеть на экране. Надо знать, какой сети верить."
+   "en": "Many tablets have photos but no scan. To turn a photo into a model that a reader can rotate, we need a program that preserves the small impressions in the clay.",
+   "ru": "У многих табличек есть фото, а скана нет. Чтобы рассмотреть знаки на объёмной модели с разных сторон, нужно передать мелкие углубления в глине."
   },
   "claim": {
-   "en": "On new tablets the fine relief, mostly the signs, by Marigold V2 with our recipe is closer to the 3D scan than by each of four networks with the same family of recipes: Depth Anything V2 Small and Large, Depth Anything 3 and MoGe-2. And its shape is not worse than that of MoGe-2 by more than 0.05 mm.",
-   "ru": "На новых табличках мелкий рельеф, в основном знаки, у Marigold V2 с нашим рецептом ближе к 3D-скану, чем у каждой из четырёх сетей с тем же семейством рецептов: Depth Anything V2 Small и Large, Depth Anything 3 и MoGe-2. И форма у неё не хуже, чем у MoGe-2, больше чем на 0,05 мм."
+   "en": "With the same method for building models, Marigold V2 should reproduce fine detail more closely than each of four other programs. For overall shape, its extra error compared with MoGe-2 must stay below 0.05 mm.",
+   "ru": "При одинаковом способе построения моделей Marigold V2 точнее каждой из четырёх других программ передаст мелкие неровности. Если в общей форме она уступит MoGe-2, то разница в ошибке должна быть меньше 0,05 мм."
   },
   "goal": {
    "kind": "relief",
    "direction": "up",
    "label": {
-    "en": "how closely the fine relief, mostly the signs, follows the 3D scan, from 0 to 1",
-    "ru": "насколько мелкий рельеф, в основном знаки, совпадает с 3D-сканом, от 0 до 1"
+    "en": "Tablets where Marigold V2 came closer to the scan on fine detail",
+    "ru": "На скольких табличках Marigold V2 точнее передала мелкий рельеф"
    },
    "before": {
     "value": 0.702,
     "metric": null,
     "say": {
-     "en": "0.702 with MoGe-2, the next best",
-     "ru": "0,702 у MoGe-2, ближайшей соперницы"
+     "en": "MoGe-2 scored 0.702",
+     "ru": "У MoGe-2 оценка 0,702"
     }
    },
    "after": {
     "value": 0.75,
     "metric": null,
     "say": {
-     "en": "0.750 with Marigold V2",
-     "ru": "0,750 у Marigold V2"
+     "en": "Marigold V2 scored 0.750",
+     "ru": "У Marigold V2 оценка 0,750"
     }
    },
    "target": null
@@ -411,47 +411,58 @@
   "steps": [
    {
     "title": {
-     "en": "Draw tablets by lot",
-     "ru": "Выбрать жребием"
+     "en": "Select tablets at random",
+     "ru": "Выбрали таблички по жребию"
     },
     "text": {
-     "en": "45 tablets that have both a photo and a 3D scan, and that we have never used.",
-     "ru": "45 табличек, у которых есть и фото, и 3D-скан и которые мы ещё не трогали."
+     "en": "We looked for a front photo that lined up with each scan. We excluded tablets from earlier trials.",
+     "ru": "Для каждого скана искали снимок лицевой стороны, который удавалось совместить со сканом. Таблички из прежних опытов исключили."
     },
     "icon": "shuffle"
    },
    {
     "title": {
-     "en": "Run five networks",
-     "ru": "Запустить пять сетей"
+     "en": "Use the same photo",
+     "ru": "Дали один и тот же снимок"
     },
     "text": {
-     "en": "Each network sees the same grey photo of the front.",
-     "ru": "Каждая сеть видит один и тот же серый снимок лица."
+     "en": "Each program estimated depth from the same grey image, at its own resolution. We used the scan for the outline and alignment.",
+     "ru": "Каждая программа оценивала глубину по одному и тому же чёрно-белому фото со своим разрешением. Контур и положение снимка получили по скану."
     },
     "icon": "photo"
    },
    {
     "title": {
-     "en": "Assemble the same way",
-     "ru": "Собрать одинаково"
+     "en": "Build the models",
+     "ru": "Построили модели"
     },
     "text": {
-     "en": "The large shape comes from the outlines, the signs from the network. Settings are fixed beforehand on five other tablets.",
-     "ru": "Крупную форму дают силуэты, знаки даёт сеть. Настройки закреплены заранее на пяти других табличках."
+     "en": "We combined the overall shape from the outlines with fine detail from each program. We had fixed two settings per program on the same five other tablets.",
+     "ru": "Общую форму получили по контурам, мелкие детали взяли у каждой программы. Две настройки для каждой заранее подобрали на одних и тех же пяти других табличках."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Compare with the scan",
-     "ru": "Сравнить со сканом"
+     "en": "Measure two things separately",
+     "ru": "Разделили две оценки"
     },
     "text": {
-     "en": "For each tablet we count how alike the signs are and how far the surface is off, in millimetres.",
-     "ru": "По каждой табличке считаем, насколько похожи знаки и на сколько миллиметров ошибается поверхность."
+     "en": "We checked how closely the ridges and hollows matched the scan. Chips and scratches count too. For overall shape, we ordered the errors in millimetres on each tablet, took the middle value and averaged these values across tablets.",
+     "ru": "Сначала проверили, совпадают ли мелкие выступы и впадины со сканом. Сюда входят и сколы с царапинами. Для общей формы на каждой табличке расположили ошибки в миллиметрах по порядку и взяли значение посередине. Затем усреднили по табличкам."
     },
     "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Try other explanations",
+     "ru": "Проверили другие объяснения"
+    },
+    "text": {
+     "en": "We tried the relief of another tablet, a mirror image, outlines alone and photo brightness alone. We also compared the programs’ answers before building the models.",
+     "ru": "Подставили рельеф другой таблички и зеркальное отражение. Попробовали обойтись одними контурами или яркостью фото. Отдельно сравнили ответы программ до построения моделей."
+    },
+    "icon": "compare"
    }
   ],
   "flow": {
@@ -460,8 +471,8 @@
      "id": "in",
      "icon": "photo",
      "label": {
-      "en": "45 new photos",
-      "ru": "45 новых снимков"
+      "en": "45 photos and matching scans",
+      "ru": "45 снимков и соответствующие сканы"
      },
      "role": "input"
     },
@@ -469,8 +480,8 @@
      "id": "our",
      "icon": "scan3d",
      "label": {
-      "en": "Marigold V2",
-      "ru": "Marigold V2"
+      "en": "Build models with Marigold V2",
+      "ru": "Построить модели с Marigold V2"
      },
      "role": "action"
     },
@@ -478,8 +489,8 @@
      "id": "riv",
      "icon": "scan3d",
      "label": {
-      "en": "Four other networks",
-      "ru": "Четыре другие сети"
+      "en": "Four other programs",
+      "ru": "Четыре другие программы"
      },
      "role": "baseline"
     },
@@ -487,8 +498,8 @@
      "id": "oth",
      "icon": "shuffle",
      "label": {
-      "en": "Answer for another tablet",
-      "ru": "Ответ для чужой таблички"
+      "en": "Relief from a different tablet",
+      "ru": "Рельеф чужой таблички"
      },
      "role": "control"
     },
@@ -496,8 +507,8 @@
      "id": "res",
      "icon": "compare",
      "label": {
-      "en": "Against the 3D scan",
-      "ru": "Сверка с 3D-сканом"
+      "en": "Compare fine detail and overall shape separately",
+      "ru": "Отдельные оценки мелких деталей и общей формы"
      },
      "role": "result"
     }
@@ -531,25 +542,25 @@
   },
   "scene": {
    "idea": {
-    "en": "One photo, two networks. The better one gives back the signs that the scan shows.",
-    "ru": "Один снимок, две сети. Лучшая возвращает те знаки, что видны на скане."
+    "en": "Imagine slicing through a wedge. Compare the depth and slope of the impression with the line from the scan. Reading the sign was never part of the task.",
+    "ru": "Представьте клин в разрезе. Сравните глубину и наклон стенок углубления с линией на скане. Читать знак программе не требовалось."
    }
   },
   "yes_if": {
-   "en": "The interval of the difference in the signs lies above zero against each of the four others, and the shape is not worse than that of MoGe-2 by more than 0.05 mm.",
-   "ru": "Интервал разницы по знакам выше нуля против каждой из четырёх других, а форма не хуже, чем у MoGe-2, больше чем на 0,05 мм."
+   "en": "For fine detail the lower end of Marigold V2’s lead must exceed zero against all four rivals and 0.3 against a model made with another tablet’s details. For overall shape the upper end of its extra error over MoGe-2 must be below 0.05 mm.",
+   "ru": "По мелкому рельефу нижняя граница преимущества Marigold V2 должна быть выше нуля в сравнении с каждой из четырёх программ и выше 0,3 при сравнении с моделью с чужим рельефом. По общей форме верхняя граница разницы ошибок Marigold V2 и MoGe-2 должна быть ниже 0,05 мм."
   },
   "no_if": {
-   "en": "Against at least one of the four the interval of the difference ends below 0.02: Marigold V2 is not better, or by too little to matter.",
-   "ru": "Хотя бы против одной из четырёх интервал разницы кончается ниже 0,02: Marigold V2 не лучше или лучше на неважную малость."
+   "en": "We check this first. If the upper end of any lead over a rival is below 0.02, the advantage is too small to matter. Passing the rule establishes a lead without guaranteeing its size.",
+   "ru": "Сначала проверяем условие неудачи. Если хотя бы в одном сравнении с другой программой верхняя граница меньше 0,02, выигрыш слишком мал для практики. Успех по правилу не гарантирует отрыва в 0,02."
   },
   "rule_timing": {
-   "en": "The rule, the list of tablets and the checksums were put into a public draft before any network ran on the new tablets. When the rule was written, the exploratory numbers were known.",
-   "ru": "Правило, список табличек и контрольные суммы выложены в открытый черновик до запуска сетей на новых табличках. Когда правило писали, разведочные числа были уже известны."
+   "en": "On 26 December 2026 we made the rule, the list of tablets and the file checksums public before running the programs on these tablets. We already knew the results of earlier trials.",
+   "ru": "26 декабря 2026 года до запуска программ на новых табличках опубликовали правило, список табличек и контрольные суммы файлов. Результаты предварительных опытов уже знали."
   },
   "result": {
-   "en": "Marigold V2 is ahead of MoGe-2 by 0.048 [0.035; 0.062], on 39 of 45 tablets. Ahead of Depth Anything V2 Large by 0.069, of Depth Anything 3 by 0.103, of V2 Small by 0.143. Its error of the shape is 0.128 mm smaller than that of MoGe-2 on average, but a few tablets make up much of that.",
-   "ru": "Marigold V2 впереди MoGe-2 на 0,048 [0,035; 0,062], на 39 из 45 табличек. Впереди Depth Anything V2 Large на 0,069, Depth Anything 3 на 0,103, V2 Small на 0,143. Ошибка формы у неё в среднем на 0,128 мм меньше, чем у MoGe-2, но во многом это заслуга нескольких табличек."
+   "en": "On a scale from 0 to 1, Marigold V2 averaged 0.750 for fine detail and MoGe-2 scored 0.702. The lead was 0.048 (0.035 to 0.062). Using details from the right tablet instead of another one added 0.660 (0.628 to 0.689). For overall shape, the middle error on a tablet averaged 0.286 mm for Marigold V2, 0.128 mm less than for MoGe-2. A few tablets account for much of that difference. We use Marigold V2 for models and Depth Anything V2 Large for quick drafts. We would not take precise measurements from these models.",
+   "ru": "По сходству мелкого рельефа со сканом на шкале от 0 до 1 у Marigold V2 в среднем 0,750, у MoGe-2 — 0,702. Разница составила 0,048 (от 0,035 до 0,062). Когда брали рельеф своей таблички вместо чужой, оценка росла на 0,660 (от 0,628 до 0,689). В общей форме серединная ошибка на табличке у Marigold V2 в среднем составила 0,286 мм, на 0,128 мм меньше, чем у MoGe-2. Многое в этой разнице определили несколько табличек. Для моделей мы выбрали Marigold V2, для быстрых набросков — Depth Anything V2 Large. Для точных измерений мы такие модели не используем."
   },
   "see": {
    "url": "../depth-networks.html",
@@ -566,59 +577,114 @@
     "gain_small"
    ],
    "axis": {
-    "en": "how much closer to the scan the signs by Marigold V2 are, on a scale from 0 to 100",
-    "ru": "насколько знаки у Marigold V2 ближе к скану, по шкале от 0 до 100"
+    "en": "Marigold V2’s lead in points on a 100-point scale",
+    "ru": "Преимущество Marigold V2 в баллах по шкале до 100"
    },
    "zero": {
-    "en": "0: no better than the other network",
-    "ru": "0: не лучше другой сети"
+    "en": "0 is a tie. The dashed mark is the smallest difference of practical interest",
+    "ru": "При 0 ничья. Пунктир показывает, какая разница важна для практики"
    },
-   "threshold": 0.02
+   "threshold": 0.02,
+   "labels": {
+    "gain": {
+     "en": "Over MoGe-2",
+     "ru": "Перед MoGe-2"
+    },
+    "gain_large": {
+     "en": "Over Depth Anything V2 Large",
+     "ru": "Перед Depth Anything V2 Large"
+    },
+    "gain_da3": {
+     "en": "Over Depth Anything 3",
+     "ru": "Перед Depth Anything 3"
+    },
+    "gain_small": {
+     "en": "Over Depth Anything V2 Small",
+     "ru": "Перед Depth Anything V2 Small"
+    }
+   }
   },
   "meaning": {
-   "en": "For 3D models from photos we use Marigold V2, and Depth Anything V2 Large for quick drafts. The model shows the signs well, but it is not a measurement: on the average tablet half of the surface is off by more than 0.286 mm, even when the outlines come from a scan.",
-   "ru": "Для 3D-моделей по фото берём Marigold V2, а для быстрых черновиков Depth Anything V2 Large. Знаки модель передаёт хорошо, но измерять по ней нельзя: на средней табличке половина поверхности ошибается больше чем на 0,286 мм, даже когда силуэты взяты со скана."
+   "en": "We checked only the front and used the scan to outline the tablet and align the photo. In real use there is no scan to rely on. The test did not establish which program best captures the overall shape.",
+   "ru": "Проверяли только лицевую сторону. Контур взяли со скана, по нему же выровняли снимок. В настоящей работе скана нет. Кто точнее передаёт общую форму таблички, не установили."
   },
   "doubt": {
-   "en": "Our assembly was first made for Marigold V2 and may suit it better. The outlines come from the scan, which a real case does not have.",
-   "ru": "Сборку мы сначала сделали под Marigold V2, и ей она может подходить лучше. Силуэты берутся со скана, а в настоящем деле его нет."
+   "en": "We designed the procedure for Marigold V2 first, which may favour it. An independent build and measurement put its lead over MoGe-2 at 0.027 (0.017 to 0.038). The reason for the smaller lead is unknown. A separate check before building the models gave 0.047. That measure wrongly gave four programs zero on HS 1084. After correction the lead was 0.028 (0.019 to 0.038). We do not know whether the programs had seen these images during training.",
+   "ru": "Способ построения модели сначала разработали для Marigold V2. Это могло дать ей преимущество. При независимой сборке и измерении отрыв от MoGe-2 составил 0,027 (от 0,017 до 0,038). Причина расхождения неизвестна. При отдельном сравнении до сборки моделей получили 0,047. Там на табличке HS 1084 четырём программам ошибочно поставили ноль. После поправки отрыв составил 0,028 (от 0,019 до 0,038). Неизвестно, видели ли программы эти снимки при обучении."
   },
   "lost": null,
   "sizes": {
    "base": {
     "text": {
-     "en": "5 networks",
-     "ru": "5 сетей"
+     "en": "We compared 5 programs. We drew from 423 scans of tablets at least 3 cm across the shorter side.",
+     "ru": "Сравнили 5 программ. Выбирали из 423 сканов табличек с короткой стороной не меньше 3 см."
     },
     "source": "plans/depth-networks.md"
    },
    "train": {
     "text": {
-     "en": "Not trained by us",
-     "ru": "Сами не обучали"
+     "en": "We used the programs as trained by their authors.",
+     "ru": "Взяли программы, уже обученные их авторами."
     },
     "source": "src/depth_nets.py"
    },
    "tune": {
     "text": {
-     "en": "5 tablets",
-     "ru": "5 табличек"
+     "en": "On 5 other tablets we tried 27 settings per program. Marigold V2 and MoGe-2 gave two kinds of output, so each had 54 trials.",
+     "ru": "На 5 других табличках проверили по 27 сочетаний настроек. У Marigold V2 и MoGe-2 по два вида результата, поэтому у каждой было 54 пробы."
     },
     "source": "plans/depth-networks.md"
    },
    "test": {
     "text": {
-     "en": "45 new tablets",
-     "ru": "45 новых табличек"
+     "en": "Of 59 tablets drawn, 10 had no photo and 4 scored below 0.6 for alignment. Three of these looked correctly aligned by eye. Only the remaining 45 counted towards the verdict.",
+     "ru": "Из 59 выбранных табличек для 10 не нашли фото. Ещё у 4 оценка совмещения оказалась ниже 0,6, хотя у трёх из них на глаз всё совпадало. В итог вошли оставшиеся 45 табличек."
     },
     "source": "plans/depth-networks.md"
    },
    "counts": {
     "text": {
-     "en": "ahead of the next best network on 39 of 45 tablets",
-     "ru": "впереди ближайшей соперницы на 39 из 45 табличек"
+     "en": "Marigold V2 scored higher than MoGe-2 on 39 of 45 tablets, than V2 Large on 42, than Depth Anything 3 on 43 and than V2 Small on 44. Its average leads over V2 Large, Depth Anything 3 and V2 Small were 0.069, 0.103 and 0.143 respectively.",
+     "ru": "Marigold V2 опередила MoGe-2 на 39 табличках из 45, V2 Large на 42, Depth Anything 3 на 43, V2 Small на 44. Средний отрыв от V2 Large составил 0,069, от Depth Anything 3 — 0,103, от V2 Small — 0,143."
     },
     "source": "hypotheses/S6/data.csv"
+   }
+  },
+  "comparison": {
+   "total": 45,
+   "bars": [
+    {
+     "label": {
+      "en": "Against MoGe-2",
+      "ru": "В сравнении с MoGe-2"
+     },
+     "count": 39
+    },
+    {
+     "label": {
+      "en": "Against Depth Anything V2 Large",
+      "ru": "С Depth Anything V2 Large"
+     },
+     "count": 42
+    },
+    {
+     "label": {
+      "en": "Against Depth Anything 3",
+      "ru": "С Depth Anything 3"
+     },
+     "count": 43
+    },
+    {
+     "label": {
+      "en": "Against Depth Anything V2 Small",
+      "ru": "С Depth Anything V2 Small"
+     },
+     "count": 44
+    }
+   ],
+   "note": {
+    "en": "Each row compares Marigold V2 with one rival on the same tablets. We judged the programs by the average difference in scores. Even allowing for uncertainty, Marigold V2 stayed ahead in each comparison.",
+    "ru": "В каждой строке Marigold V2 сравнивают с одной программой на тех же табличках. Для вывода важна средняя разница оценок. Даже с учётом разброса Marigold V2 опередила каждую из четырёх программ."
    }
   }
  },

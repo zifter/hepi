@@ -278,42 +278,42 @@
  },
  "page": {
   "title": {
-   "en": "Does a sign recogniser help to find copies of a text from a photo?",
-   "ru": "Помогает ли распознаватель знаков находить копии текста по фото?"
+   "en": "Did an extra sign reader help find the text on another tablet?",
+   "ru": "Помогло ли распознавание знаков найти тот же текст на другой табличке?"
   },
   "answer": {
-   "en": "It helps with copies: with the recogniser the copy came into the first ten for 139 of 217 pieces, without it for 120.",
-   "ru": "Копии находить помогает: с распознавателем копия попала в первую десятку у 139 кусков из 217, без него — у 120."
+   "en": "Yes. With the extra reader, a known copy of the text appeared in the first ten more often.",
+   "ru": "Да. Когда добавили программу распознавания знаков, известная копия текста чаще попадала в первую десятку."
   },
   "why": {
-   "en": "Common signs occur on almost every tablet, while rare ones narrow the search at once. But the open program that reads photos does not know many rare signs and misses them.",
-   "ru": "Частые знаки есть почти на каждой табличке, а редкие сразу сужают поиск. Но открытая программа, читающая фото, многих редких знаков не знает и пропускает их."
+   "en": "Many tablets share the most common signs. A rarer sign might help narrow the search, but the original reader missed many of them.",
+   "ru": "Частые знаки встречаются на множестве табличек. Редкий знак мог бы сузить поиск, но многие такие знаки программа пропускала."
   },
   "claim": {
-   "en": "If a recogniser trained on pictures of 316 signs is added to the photo reading, known copies will stand higher in the list of answers than without it. The recogniser changes common signs too, not only rare ones. A copy is another tablet with the same text, not a piece of the same one (that would be a join).",
-   "ru": "Если добавить к чтению фото распознаватель, обученный на картинках 316 знаков, известные копии будут стоять в списке ответов выше, чем без него. Распознаватель меняет и частые знаки, не только редкие. Копия — другая табличка с тем же текстом, а не кусок той же (это был бы стык)."
+   "en": "Adding a program trained to recognise signs in photos will improve the search for copies. We give credit both for reaching the first ten and for a higher place in the list.",
+   "ru": "Если добавить программу, обученную узнавать знаки на фото, искать копии станет легче. Будем учитывать и попадание в десятку, и место копии в списке."
   },
   "goal": {
    "kind": "found_in_ten",
    "direction": "up",
    "label": {
-    "en": "how many of 100 pieces found their copy in the first ten",
-    "ru": "сколько из 100 кусков нашли свою копию в первой десятке"
+    "en": "Searches with a known copy in the first ten",
+    "ru": "Сколько раз известная копия попала в десятку"
    },
    "before": {
     "value": 0.553,
     "metric": "before",
     "say": {
-     "en": "120 of 217 (55.3 of 100) without the recogniser",
-     "ru": "120 из 217 (55,3 из 100) без распознавателя"
+     "en": "Without the extra reader, 120 of 217 (55.3 per 100)",
+     "ru": "Без дополнительного распознавания 120 из 217 (55,3 на 100)"
     }
    },
    "after": {
     "value": 0.641,
     "metric": "after",
     "say": {
-     "en": "139 of 217 (64.1 of 100) with it",
-     "ru": "139 из 217 (64,1 из 100) с ним"
+     "en": "With the extra reader, 139 of 217 (64.1 per 100)",
+     "ru": "С дополнительным распознаванием 139 из 217 (64,1 на 100)"
     }
    },
    "target": null
@@ -321,56 +321,56 @@
   "steps": [
    {
     "title": {
-     "en": "Took pieces with copies",
-     "ru": "Взяли куски с копиями"
+     "en": "Choose pieces with copies",
+     "ru": "Взяли обломки с известными копиями"
     },
     "text": {
-     "en": "217 pieces from 211 tablets with a known copy. No setting had been chosen on them.",
-     "ru": "217 кусков с 211 табличек, у которых известна копия. Никаких настроек на них не выбирали."
+     "en": "For each piece we knew another tablet with the same text. We used other pieces to choose the settings.",
+     "ru": "Для каждого обломка была известна другая табличка с тем же текстом. Настройки выбирали на других кусках."
     },
-    "icon": "photo"
+    "icon": "pieces"
    },
    {
     "title": {
-     "en": "Trained a recogniser",
-     "ru": "Обучили распознаватель"
+     "en": "Teach the program to recognise signs",
+     "ru": "Научили программу узнавать знаки"
     },
     "text": {
-     "en": "It learned from 135,454 labelled pictures of 316 signs; 150 of these the reading program had not known. None came from the tablets in the test.",
-     "ru": "Он учился на 135 454 подписанных картинках 316 знаков; 150 из них программа чтения раньше не знала. Табличек из проверки там не было."
+     "en": "We used labelled pictures of 316 signs. Of these, 150 were new to the original reader. None of the training pictures came from the tablets in this test.",
+     "ru": "Взяли подписанные изображения 316 знаков. Из них 150 прежняя программа не знала. Проверяемые таблички в обучение не попали."
     },
     "icon": "train"
    },
    {
     "title": {
-     "en": "Read twice",
-     "ru": "Прочитали дважды"
+     "en": "Read each photo twice",
+     "ru": "Дважды прочли каждый снимок"
     },
     "text": {
-     "en": "The same photos were read with the recogniser and without it; nothing else was changed. Each reading was used to look for the copy among 23,288 pieces, with a quick, approximate count.",
-     "ru": "Те же фото прочитали с распознавателем и без него, больше ничего не меняли. По каждому чтению искали копию среди 23 288 кусков быстрым, приближённым счётом."
+     "en": "We ran the same search with and without the extra reader. Both times we used a quick estimate of each copy’s place.",
+     "ru": "Поиск запускали с дополнительным распознаванием и без него. В обоих случаях место копии определяли быстрым приближённым подсчётом."
     },
-    "icon": "compare"
+    "icon": "search"
    },
    {
     "title": {
-     "en": "Scored",
-     "ru": "Посчитали баллы"
+     "en": "Give points for place",
+     "ru": "Начислили баллы за место"
     },
     "text": {
-     "en": "A piece scored 1 if the copy was in the first ten, plus one divided by its place.",
-     "ru": "Кусок получал 1, если копия в первой десятке, плюс единицу, делённую на её место."
+     "en": "We divided 1 by the copy’s place in the list. First place earns a full point, second place half a point. A place in the first ten earns 1 more point.",
+     "ru": "Единицу делили на номер места копии в списке. За первое место полагался целый балл, за второе — половина. За попадание в десятку добавляли ещё 1 балл."
     },
     "icon": "count"
    },
    {
     "title": {
-     "en": "Removed a hint",
-     "ru": "Исключили подсказку"
+     "en": "Remove a possible clue",
+     "ru": "Убрали возможную подсказку"
     },
     "text": {
-     "en": "The reading is helped by counts of which signs usually follow each other. They might have remembered the copy itself, so all copies were removed from them and we counted again.",
-     "ru": "Чтению помогает подсчёт: какие знаки обычно идут подряд. Он мог запомнить саму копию, поэтому все копии из него убрали и повторили счёт."
+     "en": "The reader uses counts of signs that often occur together. We repeated the test without using the copies to make those counts. The copies stayed in the search.",
+     "ru": "При чтении программа учитывает, какие знаки часто встречаются рядом. Повторили проверку, исключив копии из подсчёта таких сочетаний. В самом поиске копии оставили."
     },
     "icon": "lock"
    }
@@ -381,26 +381,26 @@
      "id": "p",
      "icon": "photo",
      "label": {
-      "en": "217 photos",
-      "ru": "217 фото"
+      "en": "217 pieces with a known copy",
+      "ru": "217 обломков с известной копией"
      },
      "role": "input"
     },
     {
-     "id": "new",
+     "id": "a",
      "icon": "train",
      "label": {
-      "en": "With the recogniser",
-      "ru": "С распознавателем"
+      "en": "Add a sign reader",
+      "ru": "Добавили распознавание знаков"
      },
      "role": "action"
     },
     {
-     "id": "old",
+     "id": "b",
      "icon": "text",
      "label": {
-      "en": "Without it",
-      "ru": "Без распознавателя"
+      "en": "Earlier reading method",
+      "ru": "Прежний способ чтения"
      },
      "role": "baseline"
     },
@@ -408,8 +408,8 @@
      "id": "s",
      "icon": "search",
      "label": {
-      "en": "Search for copy",
-      "ru": "Поиск копии"
+      "en": "Find another tablet with the same text",
+      "ru": "Искали тот же текст на другой табличке"
      },
      "role": "action"
     },
@@ -417,17 +417,17 @@
      "id": "c",
      "icon": "lock",
      "label": {
-      "en": "Copies removed from counts",
-      "ru": "Копии убраны из подсчёта"
+      "en": "Count sign sequences without copies",
+      "ru": "Посчитали сочетания знаков без копий"
      },
      "role": "control"
     },
     {
      "id": "r",
-     "icon": "compare",
+     "icon": "count",
      "label": {
-      "en": "Copy ranked higher?",
-      "ru": "Копия стала выше?"
+      "en": "Points for place and for reaching the first ten",
+      "ru": "Баллы за место и за попадание в десятку"
      },
      "role": "result"
     }
@@ -435,55 +435,59 @@
    "edges": [
     [
      "p",
-     "new"
+     "a"
     ],
     [
      "p",
-     "old"
+     "b"
     ],
     [
-     "new",
+     "a",
      "s"
     ],
     [
-     "old",
+     "b",
      "s"
     ],
     [
-     "s",
-     "r"
+     "a",
+     "c"
     ],
     [
-     "s",
+     "b",
      "c"
     ],
     [
      "c",
+     "s"
+    ],
+    [
+     "s",
      "r"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "The idea: one recognised rare sign leads to another tablet with the same text.",
-    "ru": "Задумка: один узнанный редкий знак выводит на другую табличку с тем же текстом."
+    "en": "We start with a photo of a fragment. The piece we want to find carries the same text on a different tablet.",
+    "ru": "Начинаем со снимка обломка. В списке ищем другую табличку с тем же текстом."
    }
   },
   "yes_if": {
-   "en": "The lower end of the interval for the gain in points is above zero, and the same holds with copies removed from the counts of sign sequences.",
-   "ru": "Нижний край интервала прибавки баллов выше нуля, и то же верно, когда копии убраны из подсчёта цепочек знаков."
+   "en": "The lower end of the gain in points must be above zero both in the main search and when we leave copies out of the sign counts.",
+   "ru": "Нижняя граница прибавки в баллах должна быть выше нуля и в основном поиске, и когда частоту сочетаний знаков считаем без копий."
   },
   "no_if": {
-   "en": "The lower end of the interval for the gain in points is not above zero.",
-   "ru": "Нижний край интервала прибавки баллов не выше нуля."
+   "en": "In the main search the lower end is zero or below. If only the check without copies falls short, the result is inconclusive.",
+   "ru": "В основном поиске нижняя граница равна нулю или ниже. Если не пройдена только проверка без копий, польза остаётся недоказанной."
   },
   "rule_timing": {
-   "en": "Written before counting, but in private notes, so nobody outside can check it.",
-   "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить."
+   "en": "We wrote the rule in private notes before counting. Others cannot check the date.",
+   "ru": "Правило записали в личных заметках до подсчёта. Со стороны дату проверить нельзя."
   },
   "result": {
-   "en": "The copy came into the first ten for 139 of 217 pieces instead of 120: 22 gained, 3 lost. The points, which also count the place, rose by 12.8 per 100 pieces; the likely range, 6.6 to 19.0, is entirely above zero. With copies removed from the counts it is +12.0.",
-   "ru": "Копия попала в первую десятку у 139 кусков из 217 вместо 120: 22 новых удачи, 3 потеряно. Баллы, где учтено и место, выросли на 12,8 на 100 кусков; вероятный интервал, от 6,6 до 19,0, целиком выше нуля. Когда копии убрали из подсчёта, вышло +12,0."
+   "en": "Counting both the top ten and the copy’s place gave a gain of 12.8 points per 100 searches. The whole range, 6.6 to 19.0, was above zero. After excluding copies from the counts of sign sequences, the gain was still 12.0 points per 100.",
+   "ru": "С учётом и первой десятки, и места копии прибавка составила 12,8 балла на 100 поисков. Весь диапазон от 6,6 до 19,0 лежит выше нуля. Когда частоту сочетаний знаков посчитали без копий, выигрыш составил 12,0 балла на 100 поисков."
   },
   "chart": {
    "metrics": [
@@ -491,62 +495,97 @@
     "gain_clean"
    ],
    "axis": {
-    "en": "Extra points per 100 pieces (217 pieces): 1 for the first ten plus 1/place",
-    "ru": "Прибавка баллов на 100 кусков (всего 217): 1 за первую десятку плюс 1/место"
+    "en": "Extra points per 100 searches for copies",
+    "ru": "Сколько баллов прибавилось на 100 поисков копии"
    },
    "zero": {
-    "en": "0 means the recogniser did not help",
-    "ru": "0 — распознаватель не помог"
+    "en": "0 means equal scores",
+    "ru": "0 означает равенство баллов"
    },
-   "threshold": 0
+   "threshold": 0,
+   "labels": {
+    "gain": {
+     "en": "All 217 searches",
+     "ru": "Все 217 поисков"
+    },
+    "gain_clean": {
+     "en": "Same searches, sign sequences counted without copies",
+     "ru": "Те же поиски, частоты сочетаний подсчитали без копий"
+    }
+   }
   },
   "meaning": {
-   "en": "It becomes easier to learn from a photo which text a fragment holds. For finding neighbouring pieces the benefit is not proven: see R7.",
-   "ru": "По фото легче узнать, какой текст на обломке. Для поиска соседних кусков польза не доказана: см. R7."
+   "en": "We looked for copies on different tablets. Whether this helps find a second piece of the same tablet remains unproven.",
+   "ru": "Мы искали копии на других табличках. Для поиска второго куска той же таблички польза не доказана."
   },
   "doubt": {
-   "en": "Which signs helped, rare or common, was not separated: the recogniser changes both. An earlier attempt missed its condition (83.6% of signs right, 87% needed), and a new one was written for other pieces.",
-   "ru": "Какие знаки помогли, редкие или частые, не разделяли: распознаватель меняет и те и другие. Прежняя попытка не выполнила своё условие (верны 83,6% знаков при нужных 87%), и для других кусков записали новое."
+   "en": "The new reader changed both common and rare signs. We cannot tell which helped. An earlier attempt got 83.6% of signs right against a target of 87%. We wrote a new rule for different pieces and tested how well the search found copies.",
+   "ru": "Программа меняла чтение и частых, и редких знаков. Какие из них помогли, неизвестно. В прежней попытке верно прочли 83,6% знаков при цели 87%. Для других обломков записали новое правило и проверили, как поиск находит копии."
   },
   "lost": {
-   "en": "The code is not published; data versions and the graphics card model were not recorded.",
-   "ru": "Код не выложен; версии данных и модель видеокарты не записаны."
+   "en": "Versions of the image data and the model of the graphics card.",
+   "ru": "Версии наборов изображений и модель видеокарты."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "23,288 pieces, by their texts.",
-     "ru": "23 288 кусков, по их текстам."
+     "en": "We searched the texts of 23,288 pieces.",
+     "ru": "Искали по текстам 23 288 обломков."
     },
     "source": "рабочие заметки, не опубликованы: src/rank5/plan6.md:4; снимок eBL 2023"
    },
    "train": {
     "text": {
-     "en": "Recogniser: 135,454 pictures of 316 signs, 150 of them new to the reading program, from 7,866 pieces. Sign sequences: 1,655,043 signs from 21,549 pieces. Search program: 624 searches from 234 tablets; it learned to find joins, not copies.",
-     "ru": "Распознаватель: 135 454 картинки 316 знаков, из них 150 новых для программы чтения, с 7 866 кусков. Цепочки знаков: 1 655 043 знака с 21 549 кусков. Программа поиска: 624 поиска с 234 табличек; училась находить стыки, не копии."
+     "en": "The reader learned from 135,454 images of 316 signs on 7,866 pieces. Of these signs, 150 were new to the original program. We counted sequences in 1,655,043 signs from 21,549 pieces. The search had learned to find pieces of the same tablet in 624 searches on 234 tablets.",
+     "ru": "Для обучения взяли 135 454 изображения 316 знаков с 7 866 обломков. Прежняя программа не знала 150 из этих знаков. Частоту сочетаний считали по 1 655 043 знакам с 21 549 кусков. Поиск учился находить части одной таблички на 624 поисках по 234 табличкам."
     },
     "source": "рабочие заметки, не опубликованы: data/ocr8/clf.log:1, data/ocr8/crop-snip.pkl; src/ocr8/plan.md:88; data/ocr8/lm.pkl; data/rank5/feat-v2.pkl, часть 0"
    },
    "tune": {
     "text": {
-     "en": "The weight of the recogniser was chosen from 3 on 103 other pieces. The 67 pieces of the earlier attempt were not counted here.",
-     "ru": "Вес распознавателя выбрали из 3 на 103 других кусках. 67 кусков прежней попытки здесь в счёт не вошли."
+     "en": "We tried 3 settings on 103 other pieces to decide how much weight to give the reader. We left out all 67 pieces from the earlier attempt.",
+     "ru": "На 103 других обломках сравнили 3 варианта того, насколько доверять распознаванию. Все 67 кусков из прежней попытки исключили."
     },
     "source": "рабочие заметки, не опубликованы: src/ocr8/plan.md:90; src/ocr9/plan.md:3, 6; data/ocr8/relabel-copies.log"
    },
    "test": {
     "text": {
-     "en": "217 pieces from 211 tablets: working ones, not a sealed set. No setting was chosen on them; the rule was written before counting.",
-     "ru": "217 кусков с 211 табличек: рабочие, не отложенные. Настройки на них не выбирали; правило записали до счёта."
+     "en": "The 217 pieces came from 211 tablets in the part of the collection used for development. We chose no settings on these pieces.",
+     "ru": "Взяли 217 обломков с 211 табличек из той части собрания, где разрабатывали метод. На самих этих обломках настройки не выбирали."
     },
     "source": "hypotheses/R6/data.csv; рабочие заметки, не опубликованы: src/ocr9/plan.md:6-8; data/ocr9/step1.json, data/ocr8/choose.pkl"
    },
    "counts": {
     "text": {
-     "en": "Copy in the first ten: 139 of 217 with the recogniser, 120 without it (22 gained, 3 lost), that is +8.8 per 100 pieces (4.5 to 13.1). With copies removed from the counts: 140 and 122.",
-     "ru": "Копия в первой десятке: 139 из 217 с распознавателем, 120 без него (22 новых удачи, 3 потеряно), то есть +8,8 на 100 кусков (от 4,5 до 13,1). Когда копии убрали из подсчёта: 140 и 122."
+     "en": "With the extra reader we got 139 hits in 217 searches, up from 120. We gained 22 and lost 3. That is 8.8 extra hits per 100 (4.5 to 13.1). Counting sign sequences without copies gave 140 hits with the extra reader and 122 without.",
+     "ru": "С дополнительным распознаванием получили 139 попаданий из 217 вместо 120. Прибавилось 22, потеряли 3. На 100 поисков выигрыш составил 8,8 попадания (от 4,5 до 13,1). Когда сочетания считали без копий, получили 140 попаданий с дополнительным распознаванием и 122 без него."
     },
     "source": "пересчёт hypotheses/R6/data.csv; рабочие заметки, не опубликованы: src/ocr9/plan.md:31, 36"
+   }
+  },
+  "comparison": {
+   "total": 217,
+   "bars": [
+    {
+     "label": {
+      "en": "With the extra sign reader",
+      "ru": "С дополнительным распознаванием знаков"
+     },
+     "metric": "after",
+     "count": 139
+    },
+    {
+     "label": {
+      "en": "Same method without it",
+      "ru": "Тот же способ без него"
+     },
+     "metric": "before",
+     "count": 120
+    }
+   ],
+   "note": {
+    "en": "Here we count only top-ten hits. The gain was 8.8 per 100 searches, with a range of 4.5 to 13.1. The score used for the verdict also rewarded higher places.",
+    "ru": "Это только попадания в десятку. На 100 поисков прибавилось 8,8 попадания, с учётом разброса от 4,5 до 13,1. Для вывода начисляли ещё и баллы за место в списке."
    }
   }
  }

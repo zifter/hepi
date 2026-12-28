@@ -1,15 +1,19 @@
-from draw import arrow, piece, ranks, tx
-from scenes import label, mini
+from draw import arrow, ok, piece, tx
 
 
-def draw(model, program):
-    """A query, its candidates, and where the right one stands in two lists."""
-    grid = "".join(mini(100 + c * 30, 20 + r * 29, c * 7 + r, "on" if (r, c) == (3, 2) else "") for r in range(5) for c in range(4))
-    out = piece(10, 60, 66, 74, ("xxx", "oxx", "xxo"), b=4) + label(43, 156, "a Hittite piece", "хеттский кусок", 80) + arrow(80, 97, 96, 97) + grid
-    out += tx(158, 184, "50 that a program found", "50 найдены программой", "m") + ranks(242, 40, model, w=38) + ranks(304, 40, program, w=38)
-    return out + tx(259, 14, "language model", "языковая модель", "m", width=8, step=15) + tx(323, 29, "program", "программа", "m")
+def draw(right):
+    """The same fifty pieces. Only the top choice counts."""
+    out = tx(108, 24, "50 pieces", "50 обломков")
+    for k in range(50):
+        x, y = 16 + 19 * (k % 10), 53 + 23 * (k // 10)
+        out += piece(x, y, 14, 18, cls="dk" if k == 24 else "")
+        if k == 24:
+            out += f'<rect class="acc" x="{x-1}" y="{y-1}" width="16" height="20" rx="2"/>'
+    out += arrow(210, 108, 239, 108) + tx(294, 24, "First choice", "Первый выбор")
+    out += piece(253, 65, 81, 86, ("ooo", "ooo", "ooo") if right else (), l=4, cls="dk" if right else "cp", s=15, pad=13)
+    return out + ok(296, 179, right, 14)
 
 
-yes, no = draw(1, 3), draw(2, 2)
-say_yes = ("The model reads all the texts and sees where each piece belongs. It puts the piece of the same tablet first; the program puts it lower.", "Модель прочитывает все тексты и видит, где чьё место. Кусок той же таблички она ставит первым, программа ставит его ниже.")
-say_no = ("Both put it in the same place. Reading adds nothing to counting signs.", "Оба ставят его на одно место. Чтение ничего не добавляет к подсчёту знаков.")
+yes, no = draw(True), draw(False)
+say_yes = ("The piece in the frame belongs to this tablet and came first.", "В этом примере первым выбрали нужный обломок в рамке.")
+say_no = ("The right piece is on the list, but a different piece came first.", "Нужный кусок есть в списке, но первым выбрали другой.")
