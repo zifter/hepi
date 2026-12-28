@@ -229,35 +229,35 @@
  ],
  "page": {
   "title": {
-   "en": "Do newly published pieces hold unnoticed joins?",
-   "ru": "Есть ли незамеченные стыки среди новых обломков?"
+   "en": "Did the search link any newly published pieces for the first time?",
+   "ru": "Нашлись ли новые стыки между недавно изданными обломками?"
   },
   "answer": {
-   "en": "Not one of 619 pairs was confirmed, but the search could have missed joins. Of 12 already known ones, 2 got into the queue from which the lists were taken.",
-   "ru": "Ни одна из 619 пар не подтвердилась, но поиск мог стыки и пропустить. Из 12 уже известных в очередь, из которой взяты списки, попали 2."
+   "en": "None of the 619 pairs yielded a newly confirmed join.",
+   "ru": "Среди 619 пар не подтвердили ни одного нового стыка."
   },
   "why": {
-   "en": "When both pieces of a broken tablet are missing from our older copy of the database, a search among the old pieces cannot bring them together. So the new ones also have to be compared with each other.",
-   "ru": "Если обоих кусков разбитой таблички не было в нашей старой копии базы, поиск среди старых кусков их не сведёт. Поэтому новые обломки надо сличать и между собой."
+   "en": "If two pieces of the same tablet both appeared after we saved the earlier catalogue, we could only find the pair by comparing the later entries with one another.",
+   "ru": "Если оба куска одной таблички опубликовали после того, как мы сохранили копию каталога, искать каждый из них среди прежних записей бесполезно. Нужно сравнить новые записи между собой."
   },
   "claim": {
-   "en": "Among the newly published pieces there are joins (pieces of one tablet) that nobody has recorded, and our search brings them into its lists.",
-   "ru": "Среди недавно изданных обломков есть стыки (куски одной таблички), никем ещё не записанные, и наш поиск выносит их в свои списки."
+   "en": "The search will bring together at least one previously unrecorded pair of pieces from the same tablet among the later publications.",
+   "ru": "Среди недавно изданных обломков поиск позволит найти хотя бы одну ранее не записанную пару с одной таблички."
   },
   "goal": {
    "kind": "new_joins",
    "direction": "up",
    "label": {
-    "en": "how many of the chosen pairs are confirmed as new joins",
-    "ru": "сколько отобранных пар подтвердились как новые стыки"
+    "en": "How far already known pairs got in a separate check",
+    "ru": "До какого этапа дошли уже известные пары в отдельной проверке"
    },
    "before": null,
    "after": {
     "value": 0,
     "metric": "proven",
     "say": {
-     "en": "0 of 619 pairs",
-     "ru": "0 из 619 пар"
+     "en": "No newly confirmed joins among 619 pairs",
+     "ru": "Среди 619 пар новых стыков не подтвердили"
     }
    },
    "target": {
@@ -272,242 +272,237 @@
   "steps": [
    {
     "title": {
-     "en": "Compared new with new",
-     "ru": "Сличили новые между собой"
+     "en": "Search the later entries",
+     "ru": "Сравнили поздние записи"
     },
     "text": {
-     "en": "The program looked for pairs among 15,635 pieces that are not in our older copy of the database. Pairs with nearly the same text or from different places were taken out; 1,739 were left in the queue.",
-     "ru": "Программа искала пары среди 15 635 обломков, которых нет в нашей старой копии базы. Убрали пары с почти одинаковым текстом и из разных мест; в очереди осталось 1 739."
+     "en": "We searched among 15,635 pieces missing from our earlier catalogue. We excluded pairs from different places and pairs with almost identical text. This left 1,739 pairs in the queue.",
+     "ru": "Сравнили между собой 15 635 обломков, которых не было в прежнем каталоге. Убрали пары из разных мест и с почти одинаковым текстом. В очереди осталось 1 739 пар."
     },
     "icon": "search"
    },
    {
     "title": {
-     "en": "Took three lists",
-     "ru": "Взяли три списка"
+     "en": "Draw up three lists",
+     "ru": "Составили три списка"
     },
     "text": {
-     "en": "Mostly from the top of the queue we took 60, 158 and 407 pairs. Six could not be checked, because a record did not open: 619 are left.",
-     "ru": "Из очереди, в основном сверху, взяли 60, 158 и 407 пар. Шесть проверить не удалось, запись не открылась; осталось 619."
+     "en": "We took 60, 158 and 407 pairs, mostly from the top of the queue. Six pairs in the last list had an unavailable record. We could count 619 pairs.",
+     "ru": "Взяли 60, 158 и 407 пар, в основном из начала очереди. В последнем списке для шести пар не открылась запись. В подсчёт вошли 619 пар."
     },
     "icon": "list"
    },
    {
     "title": {
-     "en": "Examined the pairs",
-     "ru": "Разобрали пары"
+     "en": "Decide which pairs to read",
+     "ru": "Отобрали пары для чтения"
     },
     "text": {
-     "en": "Most pairs were not read. A program rejected those whose lines do not continue each other, that hold the same place of a text (then it is a copy, another tablet with the same text) or where a piece is nearly whole. In the third list 93 were read by eye; whether by a person or a language model was not recorded.",
-     "ru": "Большинство пар не читали. Программа отбросила те, где строки не продолжают друг друга, где на обоих кусках одно и то же место текста (тогда это копия, другая табличка с тем же текстом) или где кусок почти цел. В третьем списке глазами прочли 93 пары; человек или языковая модель, не записано."
+     "en": "The program dropped pairs if lines failed to continue, the same passage appeared twice or one piece was nearly whole. In the third list 93 pairs reached a reader. One reached a photo check and was rejected.",
+     "ru": "Программа отсеивала пары, если строки не продолжали друг друга, на обоих кусках повторялся один отрывок или один кусок был почти целым. В третьем списке прочли тексты 93 пар. Одну пару проверили по фото и отклонили."
     },
     "icon": "text"
    },
    {
     "title": {
-     "en": "Checked the search",
-     "ru": "Проверили сам поиск"
+     "en": "Look for known pairs",
+     "ru": "Проверили поиск на известных парах"
     },
     "text": {
-     "en": "Of 12 joins between new pieces that were already known, the search put 7 in the first ten, but only 2 were still in the queue after the sorting. For 596 old pieces in the same form the partner was in the first ten in 78 cases of 100.",
-     "ru": "Из 12 уже известных стыков между новыми обломками поиск поставил в первую десятку 7, но после отсева в очереди остались только 2. Для 596 старых кусков в таком же виде сосед был в первой десятке в 78 случаях из 100."
+     "en": "For 12 pairs known from other catalogues we searched in both directions. We counted a hit if either piece placed the other in the first ten. Separately we checked which pairs entered the queue.",
+     "ru": "Для 12 пар из других каталогов запустили поиск в обе стороны. Попадание засчитывали, если хотя бы с одного из кусков находили второй в первой десятке. Отдельно посмотрели, какие пары попали в очередь."
     },
-    "icon": "measure"
+    "icon": "compare"
    }
   ],
   "flow": {
    "nodes": [
     {
-     "id": "in",
+     "id": "a",
      "icon": "pieces",
      "label": {
-      "en": "15,635 new pieces",
-      "ru": "15 635 новых обломков"
+      "en": "15,635 later entries",
+      "ru": "15 635 поздних записей"
      },
      "role": "input"
     },
     {
-     "id": "known",
+     "id": "b",
+     "icon": "search",
+     "label": {
+      "en": "Search among these pieces",
+      "ru": "Искали среди этих обломков"
+     },
+     "role": "action"
+    },
+    {
+     "id": "c",
+     "icon": "list",
+     "label": {
+      "en": "Select three lists from the queue",
+      "ru": "Выбрали три списка из очереди"
+     },
+     "role": "action"
+    },
+    {
+     "id": "d",
      "icon": "compare",
      "label": {
-      "en": "12 known joins",
-      "ru": "12 известных стыков"
+      "en": "Trace 12 known pairs through the search and selection",
+      "ru": "Проследили за 12 известными парами на обоих этапах"
      },
      "role": "control"
     },
     {
-     "id": "s",
-     "icon": "search",
-     "label": {
-      "en": "Search among themselves",
-      "ru": "Поиск между собой"
-     },
-     "role": "action"
-    },
-    {
-     "id": "q",
-     "icon": "list",
-     "label": {
-      "en": "1,739 pairs queued",
-      "ru": "1 739 пар в очереди"
-     },
-     "role": "action"
-    },
-    {
-     "id": "l",
-     "icon": "list",
-     "label": {
-      "en": "Three lists, 619 pairs",
-      "ru": "Три списка, 619 пар"
-     },
-     "role": "action"
-    },
-    {
-     "id": "read",
-     "icon": "text",
-     "label": {
-      "en": "Sorting and reading",
-      "ru": "Отсев и чтение"
-     },
-     "role": "action"
-    },
-    {
-     "id": "res",
+     "id": "e",
      "icon": "count",
      "label": {
-      "en": "0 new joins",
-      "ru": "Новых стыков 0"
-     },
-     "role": "result"
-    },
-    {
-     "id": "found",
-     "icon": "count",
-     "label": {
-      "en": "2 of 12 left",
-      "ru": "Осталось 2 из 12"
+      "en": "Check for new confirmations among 619 pairs",
+      "ru": "Проверили, есть ли новые подтверждения среди 619 пар"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "in",
-     "s"
+     "a",
+     "b"
     ],
     [
-     "known",
-     "s"
+     "a",
+     "c"
     ],
     [
-     "s",
-     "q"
+     "a",
+     "d"
     ],
     [
-     "q",
-     "l"
+     "b",
+     "e"
     ],
     [
-     "l",
-     "read"
+     "c",
+     "e"
     ],
     [
-     "read",
-     "res"
-    ],
-    [
-     "q",
-     "found"
+     "d",
+     "e"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "Two new pieces are tried against each other: parts of one tablet, or the same text twice?",
-    "ru": "Два новых обломка примеряют друг к другу: части одной таблички или один текст дважды?"
+    "en": "For the known pairs we could check the search and the selection against an answer. For the three lists we needed evidence that a pair belonged to one tablet.",
+    "ru": "На известных парах можно было проверить, что пропустили поиск и отбор. Для пар из трёх списков ещё требовалось доказать, что оба куска от одной таблички."
    }
   },
   "yes_if": {
-   "en": "At least one pair is confirmed as a join that nobody has recorded, and the search surely puts more than half of the known joins in the first ten.",
-   "ru": "Хотя бы одна пара подтверждена как стык, которого никто не записал, а известные стыки поиск ставит в первую десятку заведомо чаще чем в половине случаев."
+   "en": "At least one previously unrecorded pair is confirmed. The lower end of the top-ten rate for known pairs must also exceed half.",
+   "ru": "Подтверждена хотя бы одна ранее не записанная пара. Среди известных пар доля попаданий в десятку даже по нижней границе больше половины."
   },
   "no_if": {
-   "en": "The search surely finds fewer than half of the known joins: then it does not bring joins into its lists.",
-   "ru": "Поиск заведомо находит меньше половины известных стыков: тогда он не выносит стыки в свои списки."
+   "en": "Even the upper end of the top-ten rate for known pairs is below half.",
+   "ru": "Среди известных пар даже верхняя граница доли попаданий в десятку ниже половины."
   },
   "rule_timing": {
-   "en": "How to choose and examine the pairs was written before each list, in private notes. The limits for “yes” and “no” came with the card: after the first two lists, before the third was finished. The condition for “no” was replaced later, when the result was known: the old one spoke only about the lists.",
-   "ru": "Как отбирать и разбирать пары, записывали перед каждым списком, в личных заметках. Границы для «да» и «нет» появились вместе с карточкой: после первых двух списков, но до конца третьего. Условие для «нет» потом заменили, уже зная результат: прежнее говорило только о списках."
+   "en": "We recorded how to select and examine each list in private notes beforehand. We set the thresholds after the first two lists. On 25 December 2026 completing the third list changed the verdict from “not proven” to “fell short”. The old failure rule asked whether the lists had fewer than 2 joins per 100 pairs. On 26 December 2026, with the result known, we replaced it with the check on known pairs. The verdict returned to “not proven”.",
+   "ru": "Отбор и разбор каждого списка заранее описали в личных заметках. Пороги выбрали после первых двух списков. Когда 25 декабря 2026 года закончили третий, вывод сменился с «не доказано» на «цель не достигнута». Прежнее условие неудачи касалось только списков — меньше 2 стыков на 100 пар. 26 декабря 2026 года, уже зная результат, его заменили проверкой поиска на известных парах. Вывод снова стал «не доказано»."
   },
   "result": {
-   "en": "Not one of 619 pairs was confirmed as a new join, and the interval goes up to 0.6 in 100. The check of the search was not passed: it found 7 of 12 known joins, too few cases to be sure that it finds more than half.",
-   "ru": "Ни одна из 619 пар не подтвердилась как новый стык, интервал доходит до 0,6 на 100. Проверка самого поиска не пройдена: он нашёл 7 известных стыков из 12, а по 12 случаям нельзя уверенно сказать, что он находит больше половины."
+   "en": "With no new confirmations in 619 pairs, the upper limit of 0.6% applies only to the rate of new confirmations. We do not know how many pairs really belong together. With 7 of 12 known pairs in the first ten, the range of 27.7% to 84.8% spans both sides of half.",
+   "ru": "Среди 619 пар новых подтверждений нет. Верхняя граница 0,6% относится только к доле новых подтверждений. Сколько пар на деле принадлежит одной табличке, неизвестно. В десятку попали 7 из 12 известных пар. Диапазон от 27,7% до 84,8% включает значения и ниже, и выше половины."
   },
   "chart": {
    "metrics": [
-    "proven",
     "known_found"
    ],
    "axis": {
-    "en": "out of 100: pairs of the lists confirmed as new joins; known joins found by the search",
-    "ru": "из 100: пар из списков, подтверждённых как новые стыки; известных стыков, найденных поиском"
+    "en": "Known pairs in the first ten per 100",
+    "ru": "Сколько известных пар из 100 попало в десятку"
    },
    "zero": {
-    "en": "0: none",
-    "ru": "0: ни одного"
+    "en": "0 means the search missed every known pair",
+    "ru": "0 означает, что поиск пропустил все известные пары"
    },
    "threshold": 0.5,
-   "threshold_for": [
-    "known_found"
-   ]
+   "labels": {
+    "known_found": {
+     "en": "Better of the two directions, 12 known pairs",
+     "ru": "Лучшее из двух направлений поиска, 12 известных пар"
+    }
+   }
   },
   "meaning": {
-   "en": "The program's score finds the same text, not the same tablet. We did not go further down the queue: the other 1,100 pairs have lower scores.",
-   "ru": "Балл программы находит тот же текст, а не ту же табличку. Дальше по очереди не пошли: у остальных 1 100 пар балл ниже."
+   "en": "The search and the later selection both missed known pairs. Most pairs never reached a reader. Some still need a decision.",
+   "ru": "И поиск, и последующий отбор теряли даже известные пары. Большинство пар отсеяли до чтения. По некоторым вопрос остался открытым."
   },
   "doubt": {
-   "en": "The sorting also loses real joins. Of those whose pieces touch, the rule of the second list misses most and the rule of the third about 40%; for the first list this was not measured. Of the 3 recorded joins that turned up in the lists it recognised one. So “not confirmed” does not mean “refuted”: four pairs of the first list are neither.",
-   "ru": "Отсев теряет и настоящие стыки. Из тех, где куски касаются, правило второго списка не узнаёт большинство, правило третьего около 40%; для первого списка этого не измеряли. Из 3 уже записанных стыков, которые нашлись в списках, он узнал один. Поэтому «не подтверждено» не значит «опровергнуто»: с четырьмя парами первого списка не ясно ни то, ни другое."
+   "en": "For pieces whose edges meet, the second list’s screening rule missed most pairs and the third missed about 40% on literary texts. We lack a figure for the first list or for archival documents. Most known pairs for the check came from Nineveh, unlike most of the third list. No one independently recounted the first list. Four of its pairs remain open. The notes say the team stopped with 1,100 lower-scoring pairs left. For 596 earlier pieces in the same format, the top-ten rate was 78% (73% to 82%).",
+   "ru": "Среди кусков с общим краем отбор для второго списка пропускал большинство пар. Для третьего на литературных текстах терялось около 40%. Для первого списка и для архивных документов потери не измеряли. Почти все известные пары для проверки происходили из Ниневии, а большинство пар третьего списка — из других мест. Первый список независимо не пересчитывали. Четыре пары из него остаются под вопросом. По записям, на момент остановки оставалось ещё 1 100 пар с более низкими оценками. Для 596 прежних обломков в том же формате доля попаданий в десятку составила 78% (от 73% до 82%)."
   },
   "lost": {
-   "en": "The lists are not published; who read the pairs and what came of the check with wrong partners was not recorded.",
-   "ru": "Списки не выложены; кто читал пары и чем кончилась проверка с чужими соседями, не записано."
+   "en": "Who read the pairs, a person or a language model, and the outcome of the check with unrelated pieces. The lists are unpublished.",
+   "ru": "Кто читал пары, человек или языковая модель, и чем закончилась проверка с чужими кусками. Списки не опубликованы."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "15,635 new pieces compared with each other; 1,739 pairs were left in the queue.",
-     "ru": "15 635 новых обломков сличали между собой; в очереди осталось 1 739 пар."
+     "en": "We compared 15,635 pieces with each other. The queue held 1,739 pairs after selection.",
+     "ru": "Сравнили между собой 15 635 обломков. После отбора в очереди было 1 739 пар."
     },
     "source": "src/fresh7/plan.md:46; data/fresh7/nn-stage1.json (1739 пар); отсев: src/fresh7/nnselect.py"
    },
    "train": {
     "text": {
-     "en": "No new training: the two programs of T11 had learned from 741 searches on 287 tablets and from 3,151 old pieces.",
-     "ru": "Заново не обучали: две программы из T11 учились на 741 поиске по 287 табличкам и на 3 151 старом куске."
+     "en": "We reused two programs. One trained on 741 searches on 287 tablets, the other on 3,151 pieces from the earlier catalogue.",
+     "ru": "Взяли две готовые программы. Одну обучали на 741 поиске по 287 табличкам, другую — на 3 151 обломке из прежнего каталога."
     },
     "source": "data/rank5/feat-v2.pkl (741 запрос с ответом, 287 групп); src/fresh7/second.py:1; plan.md: «второй шаг без переобучения»"
    },
    "tune": {
     "text": {
-     "en": "The sorting rule of the third list was chosen on 778 known pairs and checked on 572 others.",
-     "ru": "Правило отсева для третьего списка выбрали на 778 известных парах и проверили на 572 других."
+     "en": "We chose the third list’s screening rule on 778 known pairs and tested it on 572 others.",
+     "ru": "Правило отбора для третьего списка выбрали на 778 известных парах и проверили на 572 других."
     },
     "source": "data/fresh7/soft-ctl.pkl (поле half); src/fresh7/soft.py:34-39"
    },
    "test": {
     "text": {
-     "en": "619 pairs from lists of 60, 158 and 407; nobody had looked at them before. 93 of the third list were read by eye.",
-     "ru": "619 пар из списков в 60, 158 и 407; раньше их не смотрели. Глазами прочли 93 из третьего списка."
+     "en": "We counted 619 pairs from lists of 60, 158 and 407, excluding six unavailable records. The 93 close readings refer to the third list only.",
+     "ru": "Из списков в 60, 158 и 407 пар после исключения шести недоступных записей в подсчёт вошли 619 пар. Число прочитанных пар, 93, относится только к третьему списку."
     },
     "source": "data/fresh7/nn-final.json (60), nn-cont2.json (158), nn-soft3.json (401), nn-look3.json; docs/next.md:576-583"
    },
    "counts": {
     "text": {
-     "en": "0 new joins in 619 pairs; 3 pairs were joins already recorded. Of 12 known joins the search found 7, and 2 got into the queue.",
-     "ru": "0 новых стыков в 619 парах; 3 пары оказались уже записанными стыками. Из 12 известных поиск нашёл 7, в очередь попали 2."
+     "en": "According to the notes, the three lists included 3 pairs that scholars already knew. Screening recognised one of them. Separately, of 12 known pairs, 7 reached the first ten and 2 entered the queue.",
+     "ru": "По заметкам, в списки попали 3 пары, уже известные учёным. При отборе распознали одну из них. В отдельной проверке из 12 известных пар в десятку попали 7, в очередь — 2."
     },
     "source": "hypotheses/T12/card.json; записи eBL в data/fresh7/api и nn-stage1.json, nn-known.json; пересчёт audit-work/t12_joined.py, t12_known.py"
+   }
+  },
+  "comparison": {
+   "total": 12,
+   "bars": [
+    {
+     "label": {
+      "en": "In the first ten from at least one direction",
+      "ru": "В десятке хотя бы с одной стороны"
+     },
+     "metric": "known_found",
+     "count": 7
+    },
+    {
+     "label": {
+      "en": "In the queue for review after selection",
+      "ru": "В очереди на проверку после отбора"
+     },
+     "count": 2
+    }
+   ],
+   "note": {
+    "en": "Both counts refer to the same known pairs. Reaching the first ten did not guarantee a place in the queue. Neither step confirms a discovery.",
+    "ru": "Оба числа относятся к одним и тем же известным парам. Попадание в десятку не гарантировало места в очереди. Ни на одном из этих этапов новую пару ещё не подтверждают."
    }
   }
  }

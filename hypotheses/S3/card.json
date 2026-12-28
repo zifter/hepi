@@ -279,106 +279,106 @@
  },
  "page": {
   "title": {
-   "en": "Can a precise scan tell a true break from a false one (simulation)?",
-   "ru": "Отличит ли точный скан верный излом от ложного (моделирование)?"
+   "en": "Can a scan tell a matching half from a similar piece?",
+   "ru": "Отличит ли скан подходящую половинку от похожей чужой?"
   },
   "answer": {
-   "en": "On breaks made in a computer it can: with a scan error of 0.3 mm the true break fitted better than a false one in 76,494 comparisons of 84,672. No real broken pieces were tested, so for them there is no answer.",
-   "ru": "На изломах, сделанных в компьютере, отличает: при ошибке скана 0,3 мм верный излом подошёл лучше ложного в 76 494 сравнениях из 84 672. Настоящих обломков не проверяли, поэтому для них ответа нет."
+   "en": "On computer-made breaks the matching halves usually fitted better, even with a scan error of 0.3 mm. We have not tested real broken pieces.",
+   "ru": "На искусственных изломах свои половинки обычно подходили лучше чужих даже при ошибке скана 0,3 мм. На настоящих обломках не проверяли."
   },
   "why": {
-   "en": "A break fits only its own other half, so it could settle whether two pieces are one tablet. Before scanning pieces in museums, we need to know how precise the scan must be.",
-   "ru": "Излом подходит только к своей второй половине, поэтому он мог бы решить, одна ли это табличка. Прежде чем сканировать куски в музеях, надо знать, какая нужна точность."
+   "en": "The bumps on one broken surface can fit the hollows on the other. How precisely would a museum need to scan the two surfaces to see that fit?",
+   "ru": "Выступы на одном изломе могут войти во впадины на другом. Насколько точный скан нужен музею, чтобы это увидеть?"
   },
   "claim": {
-   "en": "With a scan error of 0.3 mm a true break fits better than a false one in more than 80 comparisons of 100, and not only on breaks made by a computer but on real pieces too.",
-   "ru": "При ошибке скана 0,3 мм верный излом подходит лучше ложного больше чем в 80 сравнениях из 100, и не только на изломах, сделанных в компьютере, но и на настоящих обломках."
+   "en": "With a scan error of 0.3 mm, pairs from the same artificial break should fit better than mismatched pairs in over 80% of comparisons. We also expect an advantage on real pieces.",
+   "ru": "При ошибке скана 0,3 мм половинки одного искусственного излома подойдут друг к другу лучше чужих более чем в 80% сравнений. Ожидаем преимущества и на настоящих обломках."
   },
   "goal": {
    "kind": "own_vs_other",
    "direction": "up",
    "label": {
-    "en": "in how many comparisons of 100 a true break fits better than a false one (simulation)",
-    "ru": "в скольких сравнениях из 100 верный излом подходит лучше ложного (моделирование)"
+    "en": "How often the matching pair fitted better in the simulation",
+    "ru": "Как часто при искусственном разломе своя пара подходила лучше"
    },
    "before": {
     "value": 0.561,
     "metric": "outline",
     "say": {
-     "en": "56 by outlines alone",
-     "ru": "56 по одним контурам"
+     "en": "56 per 100 with outlines alone",
+     "ru": "56 на 100 сравнений по одним контурам"
     }
    },
    "after": {
     "value": 0.904,
     "metric": "at_03",
     "say": {
-     "en": "90 with a scan error of 0.3 mm",
-     "ru": "90 при ошибке скана 0,3 мм"
+     "en": "90 per 100 at 0.3 mm error",
+     "ru": "90 на 100 сравнений при ошибке 0,3 мм"
     }
    },
    "target": {
     "value": 0.8,
     "metric": null,
     "say": {
-     "en": "above 80, and tested on real pieces too",
-     "ru": "больше 80, и проверено на настоящих обломках"
+     "en": "Above 80% in the simulation, plus a check on real pieces",
+     "ru": "Выше 80% на искусственных изломах и проверка на настоящих"
     }
    }
   },
   "steps": [
    {
     "title": {
-     "en": "Broke scans virtually",
-     "ru": "Разломали сканы"
+     "en": "Split the scans",
+     "ru": "Разделили сканы на части"
     },
     "text": {
-     "en": "A computer broke scans of 42 real tablets: 168 breaks. A program invented the cracks; their roughness follows 14 real broken tablets.",
-     "ru": "Компьютер разломал сканы 42 настоящих табличек: 168 изломов. Трещины придумала программа, их шероховатость взята с 14 настоящих обломков."
+     "en": "We made 168 artificial breaks in scans of 42 tablets. We used 14 real fragments as a guide to how rough to make the cracks.",
+     "ru": "На сканах 42 табличек программа создала 168 разломов. Шероховатость трещин подобрали по 14 настоящим обломкам."
     },
     "icon": "scan3d"
    },
    {
     "title": {
-     "en": "Made false pairs",
-     "ru": "Собрали ложные пары"
+     "en": "Find similar halves",
+     "ru": "Подобрали похожие половинки"
     },
     "text": {
-     "en": "Each break got 3 false halves from other tablets, close in thickness and length: 504 false pairs.",
-     "ru": "К каждому излому подобрали 3 ложные половинки от других табличек, близкие по толщине и длине: 504 ложные пары."
+     "en": "For each break we chose 3 halves from other tablets with similar thickness and length.",
+     "ru": "К каждому разлому подобрали 3 половинки от других табличек, близкие по толщине и длине."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Spoiled the scan",
-     "ru": "Испортили скан"
+     "en": "Add damage and scan errors",
+     "ru": "Добавили сколы и ошибки скана"
     },
     "text": {
-     "en": "Each half lost some crumbs, and a random error of 0.3, 0.5 or 0.8 mm was added to its shape.",
-     "ru": "У каждой половинки осыпали крошку, а в форму внесли случайную ошибку 0,3, 0,5 или 0,8 мм."
+     "en": "We simulated small chips on each half and introduced random errors of 0.3, 0.5 or 0.8 mm.",
+     "ru": "На каждой половинке изобразили мелкие сколы. Затем в форму внесли случайную ошибку в 0,3, 0,5 или 0,8 мм."
     },
     "icon": "measure"
    },
    {
     "title": {
-     "en": "Fitted the halves",
-     "ru": "Подогнали половинки"
+     "en": "Try different sides",
+     "ru": "Примерили разные стороны"
     },
     "text": {
-     "en": "The halves share only 12 mm of the edge, and where is unknown: 3 random sides were added to the tested one, and the best fit of the four was taken.",
-     "ru": "Общего края у половинок только 12 мм, и где он, неизвестно: к проверяемой стороне добавляли 3 случайные и брали лучшую подгонку из четырёх."
+     "en": "Only 12 mm of edge was shared. To hide its location, we added 3 random sides and kept the best fit of the four. We repeated this with just the outlines from six computer views.",
+     "ru": "Общий участок края был длиной всего 12 мм. Чтобы не подсказывать его место, добавили 3 случайные стороны. Из четырёх выбрали ту, что подошла лучше всего. Повторили проверку по одним контурам с шести нарисованных видов."
     },
     "icon": "search"
    },
    {
     "title": {
-     "en": "Compared with outlines",
-     "ru": "Сравнили с контурами"
+     "en": "Compare pairs",
+     "ru": "Сравнили пары"
     },
     "text": {
-     "en": "The same was done by outlines from six drawn views. Real pieces were not tested.",
-     "ru": "То же сделали по контурам с шести нарисованных видов. Настоящих обломков не проверяли."
+     "en": "We compared the fit of each matching pair with that of every mismatched pair. A tie counts as half a win.",
+     "ru": "Каждую пару из одного разлома сравнили по плотности прилегания со всеми парами из разных табличек. Ничью считали за половину выигрыша."
     },
     "icon": "compare"
    }
@@ -398,8 +398,8 @@
      "id": "brk",
      "icon": "pieces",
      "label": {
-      "en": "168 computer-made breaks",
-      "ru": "168 изломов в компьютере"
+      "en": "Make artificial breaks",
+      "ru": "Создать искусственные изломы"
      },
      "role": "action"
     },
@@ -407,8 +407,8 @@
      "id": "fal",
      "icon": "pieces",
      "label": {
-      "en": "504 false pairs",
-      "ru": "504 ложные пары"
+      "en": "Pairs from different tablets",
+      "ru": "Пары с разных табличек"
      },
      "role": "baseline"
     },
@@ -416,8 +416,8 @@
      "id": "our",
      "icon": "measure",
      "label": {
-      "en": "Fitting with scan error",
-      "ru": "Подгонка с ошибкой скана"
+      "en": "Vary the scan error",
+      "ru": "Менять ошибку скана"
      },
      "role": "action"
     },
@@ -425,8 +425,8 @@
      "id": "out",
      "icon": "compare",
      "label": {
-      "en": "Only outlines",
-      "ru": "Только контуры"
+      "en": "Use only outlines",
+      "ru": "Взять только контуры"
      },
      "role": "baseline"
     },
@@ -434,8 +434,8 @@
      "id": "res",
      "icon": "count",
      "label": {
-      "en": "Works, but in simulation",
-      "ru": "Получилось, но в компьютере"
+      "en": "Which pair fits better?",
+      "ru": "Какая пара подходит лучше?"
      },
      "role": "result"
     }
@@ -473,25 +473,25 @@
   },
   "scene": {
    "idea": {
-    "en": "Two halves of a break fit like a key and a lock, until the scan becomes too coarse.",
-    "ru": "Две половины излома подходят, как ключ к замку, пока скан не слишком груб."
+    "en": "Both breaks are artificial. On the left the halves come from one cut. On the right one half comes from another tablet of similar size.",
+    "ru": "Оба разлома искусственные. Слева половинки одного разлома. Справа одну половинку заменили на кусок другой таблички похожего размера."
    }
   },
   "yes_if": {
-   "en": "In the simulation the whole interval is above 80 of 100, and on real pieces it is above 50.",
-   "ru": "В моделировании весь интервал выше 80 из 100, и на настоящих обломках он выше 50."
+   "en": "At 0.3 mm error the lower end of the range must exceed 80% for artificial breaks. On real pieces the lower end must exceed 50%.",
+   "ru": "При ошибке 0,3 мм нижняя граница на искусственных изломах должна быть выше 80%. Для настоящих обломков нижняя граница должна быть выше 50%."
   },
   "no_if": {
-   "en": "In the simulation the upper end of the interval is below 80 of 100.",
-   "ru": "В моделировании верхний край интервала ниже 80 из 100."
+   "en": "For artificial breaks at 0.3 mm error, even the upper end is below 80%.",
+   "ru": "На искусственных изломах при ошибке 0,3 мм даже верхняя граница ниже 80%."
   },
   "rule_timing": {
-   "en": "Put into this form later, when the result was already known.",
-   "ru": "Приведено к этому виду позже, когда результат уже знали."
+   "en": "We wrote the rule in this form after seeing the results.",
+   "ru": "Правило в таком виде записали, когда уже знали результат."
   },
   "result": {
-   "en": "In the simulation, with an error of 0.3 mm the true break fitted better in 76,494 comparisons of 84,672: 90 of 100, where 50 is guessing; interval from 88 to 93. With 0.5 mm it was 74, with 0.8 mm 60, by outlines alone 56. There is no number for real pieces, so there is no “yes”.",
-   "ru": "В моделировании при ошибке 0,3 мм верный излом подошёл лучше в 76 494 сравнениях из 84 672: 90 из 100, где 50 — угадывание; интервал от 88 до 93. При 0,5 мм вышло 74, при 0,8 мм 60, по одним контурам 56. Для настоящих обломков числа нет, поэтому нет и «да»."
+   "en": "With no added error the matching pairs scored the maximum, 1.000. At 0.3 mm it was 90 wins per 100 comparisons, with a range of 88 to 93. At 0.5 mm it fell to 74, at 0.8 mm to 60. That last result is still above half but falls short of the target. Outlines alone gave 56.",
+   "ru": "Без добавленной ошибки получили наивысшую возможную оценку, 1,000. При ошибке 0,3 мм вышло 90 выигрышей на 100 сравнений с разбросом от 88 до 93. При 0,5 мм осталось 74, при 0,8 мм — 60. Это по-прежнему больше половины, но меньше цели. По одним контурам получили 56."
   },
   "chart": {
    "metrics": [
@@ -501,60 +501,75 @@
     "outline"
    ],
    "axis": {
-    "en": "chance that a true break fits better than a false one, simulation",
-    "ru": "шанс, что верный излом подойдёт лучше ложного, моделирование"
+    "en": "Wins per 100 comparisons of artificial breaks",
+    "ru": "Выигрыши на 100 сравнений искусственных изломов"
    },
    "zero": {
-    "en": "50 of 100 is guessing",
-    "ru": "50 из 100 — угадывание"
+    "en": "50 means the two kinds of pair do equally well",
+    "ru": "При 50 оба вида пар подходят одинаково часто"
    },
-   "threshold": 0.8
+   "threshold": 0.8,
+   "labels": {
+    "at_03": {
+     "en": "Scan error of 0.3 mm",
+     "ru": "Ошибка скана 0,3 мм"
+    },
+    "at_05": {
+     "en": "Scan error of 0.5 mm",
+     "ru": "Ошибка скана 0,5 мм"
+    },
+    "at_08": {
+     "en": "Scan error of 0.8 mm",
+     "ru": "Ошибка скана 0,8 мм"
+    },
+    "outline": {
+     "en": "Only outlines from six views",
+     "ru": "Только контуры с шести видов"
+    }
+   }
   },
   "meaning": {
-   "en": "This gives a target for scanning: a random error of no more than 0.3 mm. The next step is to scan real pieces already known to be joined.",
-   "ru": "Отсюда цель для съёмки: случайная ошибка не больше 0,3 мм. Следующий шаг: отсканировать настоящие куски, про которые уже известно, что они из одной таблички."
+   "en": "The computer made simpler cracks than we see in clay. We still need to try this on real pieces known to fit together.",
+   "ru": "Программа рисовала трещины проще настоящих. Нужна проверка на реальных обломках, про которые известно, что они подходят друг к другу."
   },
   "doubt": {
-   "en": "The cracks in the computer are simpler than real ones, so the numbers are probably too high. All the comparisons come from only 42 tablets.",
-   "ru": "Трещины в компьютере проще настоящих, поэтому числа, скорее всего, завышены. Все сравнения сделаны всего из 42 табличек."
+   "en": "The whole comparison rests on 42 scans. Simplified cracks may make the test too easy. The ranges come from the saved table. The original notes gave no ranges. An error of 0.3 mm is a target to try on real pieces.",
+   "ru": "В основе всех сравнений всего 42 скана. Из-за упрощённой формы трещин задача могла оказаться слишком лёгкой. В исходных записях не было границ разброса, их получили по сохранённой таблице. Точность 0,3 мм пока лишь ориентир для проверки на настоящих обломках."
   },
-  "lost": {
-   "en": "The code is not published.",
-   "ru": "Код не выложен."
-  },
+  "lost": null,
   "sizes": {
    "base": {
     "text": {
-     "en": "For each break one true half and 3 false ones, the most similar in thickness and length",
-     "ru": "На каждый излом одна верная половинка и 3 ложные, самые близкие по толщине и длине"
+     "en": "For each break we used the matching half and the 3 closest in length and thickness from other tablets.",
+     "ru": "Для каждого разлома взяли свою половинку и 3 самые близкие по длине и толщине чужие."
     },
     "source": "tablet-joins src/shape/breaks.py:15–23, 83–85; data/shape/depth (42 файла)"
    },
    "train": {
     "text": {
-     "en": "Not trained",
-     "ru": "Не обучали"
+     "en": "The method needed no training.",
+     "ru": "Обучение не требовалось."
     },
     "source": "tablet-joins src/shape/breaks.py:2, 22; crack.py"
    },
    "tune": {
     "text": {
-     "en": "Not recorded",
-     "ru": "Не записано"
+     "en": "The notes do not say how the settings were chosen.",
+     "ru": "Как подбирали настройки, в записях не указано."
     },
     "source": "card.json S3: plan.variants = null"
    },
    "test": {
     "text": {
-     "en": "168 true and 504 false breaks, all made in the computer from 42 scans; real pairs: none",
-     "ru": "168 верных и 504 ложных излома, все сделаны в компьютере из 42 сканов; настоящих пар нет"
+     "en": "42 scans gave 168 matching pairs and 504 mismatched pairs. All breaks were artificial.",
+     "ru": "Из 42 сканов получили 168 пар от одного разлома и 504 пары от разных табличек. Все разломы искусственные."
     },
     "source": "data.csv S3 (672 строки); tablet-joins data/shape/partial.txt:16"
    },
    "counts": {
     "text": {
-     "en": "The true break fits better than a false one in 76,494 comparisons of 84,672 (168 × 504)",
-     "ru": "Верный излом подошёл лучше ложного в 76 494 сравнениях из 84 672 (168 × 504)"
+     "en": "At 0.3 mm the matching pair won outright in 76,494 of 84,672 comparisons (168 × 504). The percentages also include half credit for ties.",
+     "ru": "При ошибке 0,3 мм своя пара выиграла без ничьих в 76 494 сравнениях из 84 672 (168 × 504). При расчёте процентов добавляли и половину ничьих."
     },
     "source": "пересчёт из data.csv S3"
    }
@@ -562,6 +577,35 @@
   "elsewhere": {
    "14": "tablet-joins src/shape/breaks.py:2 (14 битых табличек)",
    "60": "пересчёт из data.csv S3: 0,60497"
+  },
+  "comparison": {
+   "bars": [
+    {
+     "label": {
+      "en": "Scan with 0.3 mm error",
+      "ru": "Скан с ошибкой 0,3 мм"
+     },
+     "metric": "at_03"
+    },
+    {
+     "label": {
+      "en": "Scan with 0.5 mm error",
+      "ru": "Скан с ошибкой 0,5 мм"
+     },
+     "metric": "at_05"
+    },
+    {
+     "label": {
+      "en": "Outlines from six views",
+      "ru": "Контуры с шести видов"
+     },
+     "metric": "outline"
+    }
+   ],
+   "note": {
+    "en": "At 0.3 mm error the estimate ranges from 88.1% to 92.5%, above the 80% target. The test on real pieces is still missing.",
+    "ru": "При ошибке 0,3 мм весь диапазон от 88,1% до 92,5% выше цели в 80%. Вторую часть проверки, на настоящих обломках, не проводили."
+   }
   }
  }
 }

@@ -254,42 +254,42 @@
  },
  "page": {
   "title": {
-   "en": "Does writing help tell joins from copies beyond photo conditions?",
-   "ru": "Помогает ли вид письма отличить стык от копии сверх условий съёмки?"
+   "en": "If we know how photos were taken, do the signs still help spot a join?",
+   "ru": "Помогает ли письмо отличить стык от копии, если учесть условия съёмки?"
   },
   "answer": {
-   "en": "Writing adds a little to what the photo conditions already give away; it seems to be the letter shapes, not the sign size.",
-   "ru": "Письмо немного добавляет к тому, что и так выдаёт съёмка; похоже, дело в начертании знаков, а не в их размере."
+   "en": "Yes. Adding details of the signs and clay helped the program tell pieces of one tablet from a copy of the text on another.",
+   "ru": "Да. Когда программа учитывала ещё и вид знаков и глины, она чаще отличала два куска одной таблички от копии текста на другой."
   },
   "why": {
-   "en": "A text search brings back both joins (pieces of one tablet) and copies (other tablets with the same text). One scribe wrote one tablet, so its pieces should share a hand and a sign size. But pieces of one tablet are often photographed alike too, and that is easily mistaken for similar writing.",
-   "ru": "Поиск по тексту приносит и стыки (куски одной таблички), и копии (другие таблички с тем же текстом). Писал табличку один писец, поэтому у её кусков должны совпадать рука и размер знаков. Но куски одной таблички часто и сняты одинаково, а это легко принять за сходство почерка."
+   "en": "Two pieces of one tablet often look alike in photos. Is that because one person wrote on both, or because the museum photographed them in the same way?",
+   "ru": "Два куска одной таблички на снимках часто похожи. Может быть, их исписал один человек. А может, в музее их просто одинаково сняли."
   },
   "claim": {
-   "en": "If five measures of the writing (height and width of the signs, line spacing, letter shapes, look of the inscribed surface) are added to the photo conditions all at once, the program ranks a join above a copy more often than by the photo conditions alone.",
-   "ru": "Если к условиям съёмки добавить сразу пять мер письма (высоту и ширину знаков, шаг строк, начертание, вид исписанной поверхности), программа чаще поставит стык выше копии, чем по одной съёмке."
+   "en": "We expect the program to pick the pair from one tablet more often if it uses the size and shape of signs, line spacing and the look of the clay as well as facts about the photos.",
+   "ru": "Предполагаем, что программа чаще выберет пару с одной таблички, если вдобавок к условиям съёмки учтёт размер и форму знаков, расстояние между строками и вид глины."
   },
   "goal": {
    "kind": "join_vs_copy",
    "direction": "up",
    "label": {
-    "en": "in how many cases out of 100 a join ranks above a copy",
-    "ru": "в скольких случаях из 100 стык встаёт выше копии"
+    "en": "How often the pair from one tablet ranked above the copy",
+    "ru": "Сколько раз пара с одной таблички оказалась выше копии"
    },
    "before": {
     "value": 0.612,
     "metric": "photo",
     "say": {
-     "en": "61 by photo conditions alone",
-     "ru": "61 по одной съёмке"
+     "en": "7,433 wins using photo details alone",
+     "ru": "7 433 победы по одним условиям съёмки"
     }
    },
    "after": {
     "value": 0.712,
     "metric": null,
     "say": {
-     "en": "71 by photo and writing together",
-     "ru": "71 по съёмке и письму вместе"
+     "en": "8,654 wins with writing and surface added",
+     "ru": "8 654 победы с учётом письма и поверхности"
     }
    },
    "target": null
@@ -297,56 +297,56 @@
   "steps": [
    {
     "title": {
-     "en": "Took the pairs",
-     "ru": "Взяли пары"
+     "en": "Choose known pairs",
+     "ru": "Взяли известные пары"
     },
     "text": {
-     "en": "124 known joins and 98 known copies. Both pieces of a pair come from one collection and one period.",
-     "ru": "124 известных стыка и 98 известных копий. Оба куска пары из одного собрания и одной эпохи."
+     "en": "We compared each of 124 known joins with each of 98 copies. Both pieces in each pair came from the same collection and period.",
+     "ru": "Каждый из 124 известных стыков сравнили с каждой из 98 копий. Оба куска в паре относились к одной эпохе и хранились в одном собрании."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Measured the writing",
-     "ru": "Измерили письмо"
+     "en": "Start with the photos",
+     "ru": "Начали с условий съёмки"
     },
     "text": {
-     "en": "A program found the signs in the photos and took five measures: height and width of the signs against the usual ones for each sign, line spacing, shapes of the same signs, look of the inscribed surface.",
-     "ru": "Программа нашла знаки на фото и сняла пять мер: высоту и ширину знаков против обычных для каждого знака, шаг строк, начертание одинаковых знаков и вид исписанной поверхности."
-    },
-    "icon": "measure"
-   },
-   {
-    "title": {
-     "en": "Described the photos",
-     "ru": "Описали съёмку"
-    },
-    "text": {
-     "en": "Five facts about the photos themselves: colour chart, scale, kind of ruler, version of the software that processed the photo, days between the two shots.",
-     "ru": "Пять сведений о самих снимках: цветовая шкала, масштаб, вид линейки, версия программы, в которой снимок обработан, сколько дней прошло между снимками."
+     "en": "We used the colour chart, scale, type of ruler, version of the photo editing software and time between shots.",
+     "ru": "Учли цветовую шкалу, масштаб, вид линейки, версию программы для обработки снимков и время между съёмками."
     },
     "icon": "photo"
    },
    {
     "title": {
-     "en": "Compared two formulas",
-     "ru": "Сравнили две формулы"
+     "en": "Add five clues",
+     "ru": "Добавили пять признаков"
     },
     "text": {
-     "en": "One formula saw only the photo facts, the other the writing as well. Each time they were fitted on nine tenths of the tablets and scored the pairs from the last tenth.",
-     "ru": "Одна формула видела только съёмку, вторая ещё и письмо. Каждый раз их подбирали на девяти десятых табличек, а оценивали пары из оставшейся десятой."
+     "en": "We compared the height and width of each sign with its usual dimensions. We also looked at the shapes of matching signs, the spacing between lines and the surface around the writing.",
+     "ru": "Высоту и ширину каждого знака сравнили с обычными для него размерами. Ещё учли, как начертаны одинаковые знаки, сколько места между строками и как выглядит поверхность вокруг знаков."
+    },
+    "icon": "measure"
+   },
+   {
+    "title": {
+     "en": "Compare three ways of choosing",
+     "ru": "Сравнили три способа выбора"
+    },
+    "text": {
+     "en": "We also tried the five clues on their own. Each time we used nine tenths of the tablets to train the program and the other tenth to check its choices.",
+     "ru": "Отдельно проверили пять признаков без сведений о съёмке. Каждый раз программу обучали на девяти десятых табличек, а оставшуюся десятую часть брали для проверки."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Allowed for chance",
-     "ru": "Оценили случайность"
+     "en": "Check how much the gain varies",
+     "ru": "Оценили разброс"
     },
     "text": {
-     "en": "The set of tablets was redrawn a thousand times to see how far the gain moves.",
-     "ru": "Набор табличек тысячу раз собирали заново и смотрели, как гуляет прибавка."
+     "en": "We drew a fresh sample from the same tablets a thousand times, keeping the pieces of each tablet together.",
+     "ru": "Тысячу раз заново набирали таблички наугад из того же набора. Куски каждой таблички всегда брали вместе."
     },
     "icon": "shuffle"
    }
@@ -357,53 +357,44 @@
      "id": "pairs",
      "icon": "pieces",
      "label": {
-      "en": "124 joins, 98 copies",
-      "ru": "124 стыка, 98 копий"
+      "en": "Known joins and copies",
+      "ru": "Известные стыки и копии"
      },
      "role": "input"
-    },
-    {
-     "id": "photo",
-     "icon": "photo",
-     "label": {
-      "en": "Photo conditions only",
-      "ru": "Только съёмка"
-     },
-     "role": "baseline"
     },
     {
      "id": "both",
      "icon": "measure",
      "label": {
-      "en": "Photo plus writing",
-      "ru": "Съёмка плюс письмо"
+      "en": "Add writing and surface to photo details",
+      "ru": "Добавить к съёмке письмо и вид глины"
      },
      "role": "action"
     },
     {
-     "id": "cmp",
-     "icon": "compare",
+     "id": "photo",
+     "icon": "photo",
      "label": {
-      "en": "Join above copy?",
-      "ru": "Стык выше копии?"
+      "en": "Photo details alone",
+      "ru": "Только съёмка"
      },
-     "role": "action"
+     "role": "baseline"
     },
     {
-     "id": "boot",
-     "icon": "shuffle",
+     "id": "writing",
+     "icon": "text",
      "label": {
-      "en": "Redrawn sets of tablets",
-      "ru": "Другие наборы табличек"
+      "en": "Writing and surface alone",
+      "ru": "Только письмо и вид глины"
      },
-     "role": "action"
+     "role": "control"
     },
     {
-     "id": "res",
+     "id": "out",
      "icon": "count",
      "label": {
-      "en": "71 against 61",
-      "ru": "71 против 61"
+      "en": "How often the join wins",
+      "ru": "Как часто стык опережает копию"
      },
      "role": "result"
     }
@@ -411,111 +402,117 @@
    "edges": [
     [
      "pairs",
+     "both"
+    ],
+    [
+     "pairs",
      "photo"
     ],
     [
      "pairs",
-     "both"
-    ],
-    [
-     "photo",
-     "cmp"
+     "writing"
     ],
     [
      "both",
-     "cmp"
+     "out"
     ],
     [
-     "cmp",
-     "boot"
+     "photo",
+     "out"
     ],
     [
-     "boot",
-     "res"
+     "writing",
+     "out"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "Two pieces of one tablet are written by one hand, the copy by another.",
-    "ru": "Два куска одной таблички исписаны одной рукой, копия — другой."
+    "en": "The program compares the same pairs three ways. A ruler in a photo can be a clue even before we look at a sign.",
+    "ru": "Одни и те же пары сравниваем тремя способами. Даже линейка в кадре может подсказать ответ ещё до того, как мы рассмотрим знаки."
    }
   },
   "yes_if": {
-   "en": "The gain over photo conditions is above zero even at its lower bound, and writing by itself reliably beats guessing.",
-   "ru": "Прибавка к съёмке больше нуля даже по нижней границе, и письмо само по себе надёжно лучше угадывания."
+   "en": "Even at the lower end of the range, adding writing and surface details must improve on photo details alone. Without the photo details, the lower bound must still exceed the 50% expected by chance.",
+   "ru": "Даже по нижней границе оценки с учётом письма и глины программа должна побеждать чаще, чем по одной съёмке. Если убрать сведения о съёмке, нижняя граница должна быть выше 50% — уровня случайного выбора."
   },
   "no_if": {
-   "en": "Even the upper bound of the gain is below 5 cases in 100.",
-   "ru": "Даже верхняя граница прибавки меньше 5 случаев из 100."
+   "en": "Even the upper end of the gain is below 5 extra wins per 100 comparisons.",
+   "ru": "Даже по верхней границе прибавляется меньше 5 побед на 100 сравнений."
   },
   "rule_timing": {
-   "en": "The rule was put into this form when the result was already known.",
-   "ru": "Правило приведено к этому виду, когда результат уже знали."
+   "en": "We wrote the rule in this form after seeing the results.",
+   "ru": "В таком виде правило записали уже после подсчёта."
   },
   "result": {
-   "en": "With the writing the join ranked above the copy in 8,654 of 12,152 comparisons (each of 124 joins against each of 98 copies): 71 in 100. By photo conditions alone, in 7,433: 61 in 100. The gain is 10 in 100; allowing for chance, 3.5 to 16.7, so not zero. Writing without the photo facts gives 8,429, or 69 in 100 (62 to 76).",
-   "ru": "Вместе с письмом стык оказался выше копии в 8654 сравнениях из 12 152 (каждый из 124 стыков с каждой из 98 копий), это 71 на 100. По одной съёмке — в 7433, это 61 на 100. Прибавка 10 на 100, с учётом случайности от 3,5 до 16,7, то есть не ноль. Письмо без сведений о съёмке даёт 8429, это 69 на 100 (от 62 до 76)."
+   "en": "Adding the five clues gave 10 extra wins per 100 comparisons. Used alone, they scored 69.4% (62% to 76%). Replacing photo details with those clues gave 8.2 extra wins per 100. The range goes from 1.5 fewer to 17.6 more, so either method could lead.",
+   "ru": "Пять дополнительных признаков дали ещё 10 побед на 100 сравнений. Сами по себе они дали 69,4% (от 62% до 76%). Если заменить ими сведения о съёмке, прибавка составит 8,2 победы на 100 сравнений. Разброс от потери 1,5 до прибавки 17,6 допускает преимущество любого из двух способов."
   },
   "chart": {
    "metrics": [
     "gain"
    ],
    "axis": {
-    "en": "how many more comparisons in 100 come out right when the writing is added",
-    "ru": "на сколько больше верных сравнений из 100, если добавить письмо"
+    "en": "Extra wins per 100 comparisons",
+    "ru": "Сколько побед прибавилось на 100 сравнений"
    },
    "zero": {
-    "en": "0 means the writing adds nothing",
-    "ru": "0 — письмо ничего не добавляет"
+    "en": "At 0 both methods do equally well",
+    "ru": "При 0 оба способа дают одинаковый результат"
    },
-   "threshold": 0
+   "threshold": 0,
+   "labels": {
+    "gain": {
+     "en": "Adding writing and surface to photo details",
+     "ru": "К условиям съёмки добавили письмо и вид глины"
+    }
+   }
   },
   "meaning": {
-   "en": "Writing can serve as one argument for a join, first of all the shapes of the same signs. It cannot decide on its own.",
-   "ru": "Письмо годится как один из доводов в пользу стыка, прежде всего начертание одинаковых знаков. Решать по нему одному нельзя."
+   "en": "We picked the best of seven combinations on these same pairs. Similar writing is a reason to check a pair more closely. It cannot confirm a join.",
+   "ru": "Из семи сочетаний признаков выбрали лучшее на тех же парах. Сходство письма даёт повод присмотреться к паре. Для подтверждения стыка этого мало."
   },
   "doubt": {
-   "en": "Five measures were added at once. Looked at afterwards, letter shapes alone do as well as all five together (69.5 and 69.4 in 100), while size and line spacing added only 3 to the photo conditions (−2.5 to 8.6), and that may be chance. On the same pairs seven sets of measures were compared with the photo conditions; the largest gain is shown. Some photos had a wrong scale; a similar count after the fix gave a gain of 9.8. The text alone separates these copies far better: 97 in 100.",
-   "ru": "Пять мер добавили разом. Разбор задним числом: одно начертание отличает не хуже всех пяти вместе (69,5 и 69,4 на 100), а размер и шаг строк прибавили к съёмке только 3 (от −2,5 до 8,6), и это может быть случайностью. На тех же парах со съёмкой сравнили семь наборов мер, показан самый большой выигрыш. У части снимков был неверный масштаб; похожий счёт после исправления дал прибавку 9,8. Сам текст отличает эти копии куда лучше: 97 на 100."
+   "en": "We chose copies with a shared passage, so the text alone scored 97%. We have not repeated that count since fixing a reading error. Some photos had the wrong scale. A similar test after the fix gave a gain of 9.8 per 100. In a later breakdown, sign shapes alone scored 69.5% against 69.4% for all five clues. Adding just size and spacing to photo details gave 3 extra wins per 100, with a range from −2.5 to 8.6 that includes no gain.",
+   "ru": "Копии брали с общим отрывком, поэтому по одному тексту получили 97%. После исправления ошибки в чтении этот результат не пересчитывали. На части фото был неверный масштаб. В похожем опыте после поправки прибавка составила 9,8 на 100. Позже отдельно проверили начертание знаков. Оно дало 69,5% против 69,4% у всех пяти признаков. Если к съёмке добавить только размеры и расстояние между строками, прибавка составит 3 на 100. Разброс от −2,5 до 8,6 допускает и отсутствие пользы."
   },
   "lost": {
-   "en": "The code is not published; the version of the photos was not recorded.",
-   "ru": "Код не выложен; версия фотографий не записана."
+   "en": "The code is unpublished and the photo version was never recorded.",
+   "ru": "Код не опубликован, версию снимков не записали."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "No search: 140 known joins and 111 known copies were picked, 124 and 98 of them had usable photos (363 pieces).",
-     "ru": "Поиска не было: отобрали 140 известных стыков и 111 известных копий, годные фото есть у 124 и 98 (363 куска)."
+     "en": "We started with 140 known joins and 111 copies. Usable photos covered 124 joins and 98 copies, involving 363 pieces.",
+     "ru": "Взяли 140 известных стыков и 111 копий. Подходящие снимки нашлись для 124 стыков и 98 копий. На них 363 обломка."
     },
     "source": "tablet-joins src/photo2/get2.py:11-22, data/photo2/pairs2.json, data/photo2/eval.txt:1; число кусков посчитано по списку пар"
    },
    "train": {
     "text": {
-     "en": "About 200 of the 222 pairs each time (190 to 205). The pairs being scored were left out.",
-     "ru": "Каждый раз примерно 200 пар из 222 (от 190 до 205). Оцениваемые пары в обучение не входили."
+     "en": "We trained on 190 to 205 of the 222 pairs at a time, leaving out the pairs being scored.",
+     "ru": "Каждый раз для обучения брали от 190 до 205 пар из 222. Пары для проверки оставляли за пределами обучения."
     },
     "source": "tablet-joins src/photo2/ev.py:81-89; пересчёт деления на 10 частей, 5 раз"
    },
    "tune": {
     "text": {
-     "en": "No separate set: seven sets of measures were compared with the photo conditions on the same 222 pairs.",
-     "ru": "Отдельного набора нет: семь наборов мер сравнили со съёмкой на тех же 222 парах."
+     "en": "We tried seven sets of clues on these same pairs.",
+     "ru": "На этих же парах опробовали семь наборов признаков."
     },
     "source": "tablet-joins src/photo2/ev.py:102, data/photo2/eval.txt:40-46"
    },
    "test": {
     "text": {
-     "en": "The same 222 pairs, 150 independent groups of tablets. A working set, seen before; no untouched set was opened.",
-     "ru": "Те же 222 пары, 150 независимых групп табличек. Рабочий набор, его видели и раньше; нетронутый не открывали."
+     "en": "The 222 pairs came from 150 groups of tablets. We had used them before and did no separate test on fresh tablets.",
+     "ru": "В 222 пары вошли обломки из 150 групп табличек. С ними уже работали. На других табличках результат не проверяли."
     },
     "source": "hepi hypotheses/H1/data.csv; tablet-joins src/photo2/ev.py:20-26, docs/next.md «Круг 2»"
    },
    "counts": {
     "text": {
-     "en": "Join above copy: 8,654 of 12,152 comparisons with the writing, 7,433 without it.",
-     "ru": "Стык выше копии: 8654 сравнения из 12 152 с письмом, 7433 без письма."
+     "en": "In 12,152 comparisons the join won 8,654 times with all clues, 7,433 times with photo details alone and 8,429 times with writing and surface alone.",
+     "ru": "В 12 152 сравнениях стык победил 8 654 раза по всем признакам, 7 433 раза по одной съёмке и 8 429 раз по письму и поверхности."
     },
     "source": "пересчёт из hepi hypotheses/H1/data.csv, столбцы photo_and_writing и photo_conditions"
    }
@@ -527,6 +524,38 @@
    "0.025": "tablet-joins data/photo2/eval.txt:44 (съёмка + размер и шаг строк: +0.030 [−0.025; +0.086])",
    "0.086": "там же",
    "0.098": "tablet-joins data/hand2: после исправления масштаба съёмка 0.590, съёмка + письмо 0.687, разница +0.098 [0.018; 0.178]; формулу учили и на трудных копиях, деление на 5 частей"
+  },
+  "comparison": {
+   "total": 12152,
+   "bars": [
+    {
+     "label": {
+      "en": "Photo details, writing and surface",
+      "ru": "Съёмка, письмо и поверхность"
+     },
+     "count": 8654
+    },
+    {
+     "label": {
+      "en": "Photo details alone",
+      "ru": "Только условия съёмки"
+     },
+     "metric": "photo",
+     "count": 7433
+    },
+    {
+     "label": {
+      "en": "Writing and surface alone",
+      "ru": "Только письмо и поверхность"
+     },
+     "metric": "writing",
+     "count": 8429
+    }
+   ],
+   "note": {
+    "en": "The bars count outright wins. Giving half credit for ties, adding writing and surface details gave 10 extra wins per 100 comparisons. The range for the gain, 3.5 to 16.7, stays above zero.",
+    "ru": "Полосы показывают победы без ничьих. Если за ничью дать полбалла, учёт письма и глины добавил 10 побед на 100 сравнений. Даже с учётом разброса есть выигрыш — от 3,5 до 16,7."
+   }
   }
  }
 }

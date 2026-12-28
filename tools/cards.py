@@ -404,6 +404,10 @@ def page_texts(p):
     out += [(f"goal: {k}", p["goal"][k]["say"]) for k in ("before", "after", "target") if p["goal"].get(k)]
     out += [(f"step {n + 1}", s[k]) for n, s in enumerate(p["steps"]) for k in ("title", "text")]
     out += [(f"sizes: {k}", p["sizes"][k]["text"]) for k in SIZES]
+    if plot := p.get("comparison"):
+        out += [("comparison", plot.get("note"))]
+        out += [("comparison label", bar.get("label")) for bar in plot["bars"]]
+    out += [(f"chart: {key}", label) for key, label in p["chart"].get("labels", {}).items()]
     return out + [("flow", x["label"]) for x in p["flow"]["nodes"]] + [("chart", p["chart"][k]) for k in ("axis", "zero")]
 
 
@@ -438,6 +442,15 @@ def page_problems(c, text):
     known += [v for b in c.get("before", []) for x in b["numbers"].values() for v in x if v is not None] + [r["value"] for k in ("success", "failure", "controls") for r in c["rule"][k]]
     source = {float(x) for s in [text, *strings(c)] for x in figures(s)} | {float(x) for x in p.get("elsewhere", {})}  # {number: where it comes from}
     source |= {float(x) for k in SIZES for x in figures(z[k]["text"]["en"])}  # each of them names its own source
+    if plot := p.get("comparison"):  # the bars: a small number is no exception here
+        own = {float(x) for k in SIZES for x in figures(z[k]["text"]["en"])}
+        total, bars = plot.get("total"), plot["bars"]
+        for b in bars if total is not None else ():
+            hits, v = b.get("count", -1), (m.get(b.get("metric")) or {}).get("value")
+            if total not in own or not 0 <= hits <= total or not (hits in own if v is None else abs(hits / total - v) <= 0.000501):
+                out.append(f"page: comparison: {hits} of {total} is neither in the texts of sizes nor the value of its metric")
+        if total is None and any(b.get("metric") not in m for b in bars):
+            out.append("page: comparison: a bar without a total needs a metric of the card")
     for k in ("before", "after", "target"):
         x = g.get(k)
         if x and x.get("metric") and (x["metric"] not in m or m[x["metric"]]["value"] != x["value"]):

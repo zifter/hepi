@@ -304,151 +304,133 @@
  },
  "page": {
   "title": {
-   "en": "Is the look of the writing enough to tell a join from a hard copy?",
-   "ru": "Хватит ли вида письма, чтобы отличить стык от трудной копии?"
+   "en": "Can photos distinguish a join from a copy with no shared lines?",
+   "ru": "Помогут ли фото отличить стык от копии, если общих строк не осталось?"
   },
   "answer": {
-   "en": "Writing helps, but falls short of the level at which it could be trusted to choose.",
-   "ru": "Письмо помогает, но не дотягивает до уровня, на котором ему можно доверить отбор."
+   "en": "The program picked the pair from one tablet in 70.4% of comparisons. It beat chance but fell short of our 80% target.",
+   "ru": "В 70,4% сравнений программа выбирала пару с одной таблички. Это лучше случайного выбора, но ниже цели в 80%."
   },
   "why": {
-   "en": "Two pieces of one composition may have kept different passages, with no text in common. The text then cannot tell a join (pieces of one tablet) from a hard copy (a piece of another tablet of the same composition). What is left is the scribe's hand and the clay.",
-   "ru": "Бывает, что на двух кусках одного сочинения уцелели разные места и общего текста нет. Тогда текст не подскажет, стык это (куски одной таблички) или трудная копия (кусок другой таблички того же сочинения). Остаются рука писца и глина."
+   "en": "Different tablets can carry the same work. If different passages survive on each, we cannot spot a copy by a repeated line. The way the signs were written might still help.",
+   "ru": "На разных табличках бывает одно и то же произведение. Если уцелели разные отрывки, по повтору строк копию не узнать. Возможно, поможет то, как написаны знаки."
   },
   "claim": {
-   "en": "From the look of the writing in photos (sign size, line spacing, letter shapes, look of the inscribed surface and the score of a ready-made neural network, all together) the program ranks a join above a hard copy in at least 80 cases out of 100.",
-   "ru": "По виду письма на фото (размер знаков, шаг строк, начертание, вид исписанной поверхности и оценка готовой нейросети, всё вместе) программа ставит стык выше трудной копии не реже чем в 80 случаях из 100."
+   "en": "We measure the writing and compare close-ups of the signs. We expect the program to pick the known join over a copy with no shared passage in at least 80% of comparisons.",
+   "ru": "Измерим знаки и сравним их снимки крупным планом. Ожидаем, что хотя бы в 80% сравнений программа предпочтёт известный стык копии без общих строк."
   },
   "goal": {
    "kind": "join_vs_copy",
    "direction": "up",
    "label": {
-    "en": "in how many cases out of 100 a join ranks above a hard copy",
-    "ru": "в скольких случаях из 100 стык встаёт выше трудной копии"
+    "en": "How often the join ranked above the copy",
+    "ru": "Как часто стык опережал копию"
    },
-   "before": {
-    "value": 0.52,
-    "metric": "text",
-    "say": {
-     "en": "52 by text alone",
-     "ru": "52 по одному тексту"
-    }
-   },
+   "before": null,
    "after": {
     "value": 0.704,
     "metric": "score",
     "say": {
-     "en": "70 by the writing",
-     "ru": "70 по письму"
+     "en": "7,767 wins in 11,036 comparisons",
+     "ru": "7 767 побед в 11 036 сравнениях"
     }
    },
    "target": {
     "value": 0.8,
     "metric": null,
     "say": {
-     "en": "80, set in advance",
-     "ru": "80, назначено заранее"
+     "en": "At least 80%",
+     "ru": "Не меньше 80%"
     }
    }
   },
   "steps": [
    {
     "title": {
-     "en": "Took the pairs",
-     "ru": "Взяли пары"
+     "en": "Identify copies indirectly",
+     "ru": "Как определили копии"
     },
     "text": {
-     "en": "124 known joins and 89 hard copies. The copies were named by a rule: a copy of one piece of a tablet is a copy of the other. Nobody checked them by eye.",
-     "ru": "124 известных стыка и 89 трудных копий. Копии назначило правило: копия одного куска таблички — копия и другого. Глазами их не проверяли."
+     "en": "If a passage on another tablet matched one piece of a known join, we treated that tablet as a copy for the other piece too. This gave 89 pairs with no shared passage.",
+     "ru": "Если на другой табличке повторялся отрывок с одного куска известного стыка, её считали копией и для второго куска. Так получили 89 пар без общего отрывка."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Measured the writing",
-     "ru": "Измерили письмо"
+     "en": "Compare the photos",
+     "ru": "Сравнили снимки"
     },
     "text": {
-     "en": "A program took the five measures of H1: height and width of the signs, line spacing, letter shapes, look of the surface. A ready-made neural network compared cut-outs of the same signs and gave a sixth number.",
-     "ru": "Программа сняла пять мер, как в H1: высоту и ширину знаков, шаг строк, начертание, вид поверхности. Готовая нейросеть сравнила вырезки одинаковых знаков и дала шестое число."
+     "en": "We measured sign height, width, shape, spacing between lines and the look of the clay. A program called DINOv2 also compared close-ups of matching signs.",
+     "ru": "Сравнили высоту, ширину и начертание знаков, расстояние между строками и вид глины. Программа DINOv2 отдельно сопоставила снимки одинаковых знаков крупным планом."
     },
     "icon": "measure"
    },
    {
     "title": {
-     "en": "Fitted a formula",
-     "ru": "Подобрали формулу"
+     "en": "Combine the clues",
+     "ru": "Объединили признаки"
     },
     "text": {
-     "en": "A formula turns the six numbers into one score. It was fitted on four fifths of the tablets and scored the pairs from the last fifth.",
-     "ru": "Формула сводит шесть чисел в одну оценку. Её подбирали на четырёх пятых табличек, а оценивали пары из оставшейся пятой."
+     "en": "We used four fifths of the tablets to learn how to combine the six measures. We then scored the pairs from the remaining fifth.",
+     "ru": "На четырёх пятых табличек подобрали способ свести шесть оценок в одну. На оставшейся пятой части проверили, какую пару программа ставит выше."
     },
     "icon": "train"
    },
    {
     "title": {
-     "en": "Compared with simpler clues",
-     "ru": "Сравнили с простым"
+     "en": "Try simpler comparisons",
+     "ru": "Проверили другие объяснения"
     },
     "text": {
-     "en": "The same pairs were scored by text alone and by photo conditions alone.",
-     "ru": "Те же пары оценили только по тексту и только по условиям съёмки."
+     "en": "We tried the text alone, the photo conditions alone and patches of clay with no signs. Ties counted as half a win. We estimated the range by drawing whole tablets again.",
+     "ru": "Отдельно проверили текст, условия съёмки и участки глины без знаков. За ничью давали полбалла. Чтобы оценить разброс, заново выбирали таблички наугад, со всеми их кусками."
     },
     "icon": "compare"
-   },
-   {
-    "title": {
-     "en": "Looked for giveaways",
-     "ru": "Искали подсказки"
-    },
-    "text": {
-     "en": "The network was shown clay without signs: if it still guesses right, writing is not the whole story. The spread was counted by tablet.",
-     "ru": "Сети показали глину без знаков: если она угадывает и так, дело не только в письме. Разброс считали по табличкам."
-    },
-    "icon": "shuffle"
    }
   ],
   "flow": {
    "nodes": [
     {
-     "id": "pairs",
+     "id": "p",
      "icon": "pieces",
      "label": {
-      "en": "124 joins, 89 copies",
-      "ru": "124 стыка, 89 копий"
+      "en": "124 joins and 89 possible copies",
+      "ru": "124 стыка и 89 предполагаемых копий"
      },
      "role": "input"
     },
     {
-     "id": "hand",
+     "id": "m",
      "icon": "photo",
      "label": {
-      "en": "Writing and network",
-      "ru": "Письмо и нейросеть"
+      "en": "Writing and image comparison",
+      "ru": "Письмо и сравнение снимков"
      },
      "role": "action"
     },
     {
-     "id": "text",
+     "id": "b",
      "icon": "text",
      "label": {
-      "en": "Text only",
+      "en": "Text alone",
       "ru": "Только текст"
      },
      "role": "baseline"
     },
     {
-     "id": "photo",
+     "id": "c",
      "icon": "photo",
      "label": {
-      "en": "Photo conditions only",
-      "ru": "Только съёмка"
+      "en": "Photo conditions alone",
+      "ru": "Только условия съёмки"
      },
-     "role": "baseline"
+     "role": "control"
     },
     {
-     "id": "blank",
-     "icon": "shuffle",
+     "id": "d",
+     "icon": "measure",
      "label": {
       "en": "Clay without signs",
       "ru": "Глина без знаков"
@@ -456,147 +438,155 @@
      "role": "control"
     },
     {
-     "id": "cmp",
-     "icon": "compare",
+     "id": "r",
+     "icon": "count",
      "label": {
-      "en": "Join above copy?",
-      "ru": "Стык выше копии?"
-     },
-     "role": "action"
-    },
-    {
-     "id": "res",
-     "icon": "judge",
-     "label": {
-      "en": "70, target 80",
-      "ru": "70 при цели 80"
+      "en": "Share of wins against the 80% target",
+      "ru": "Доля побед при цели 80%"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "pairs",
-     "hand"
+     "p",
+     "m"
     ],
     [
-     "pairs",
-     "text"
+     "p",
+     "b"
     ],
     [
-     "pairs",
-     "photo"
+     "p",
+     "c"
     ],
     [
-     "pairs",
-     "blank"
+     "p",
+     "d"
     ],
     [
-     "hand",
-     "cmp"
+     "m",
+     "r"
     ],
     [
-     "text",
-     "cmp"
+     "b",
+     "r"
     ],
     [
-     "photo",
-     "cmp"
+     "c",
+     "r"
     ],
     [
-     "blank",
-     "cmp"
-    ],
-    [
-     "cmp",
-     "res"
+     "d",
+     "r"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "Three pieces of one composition with no words in common: whose writing matches?",
-    "ru": "Три куска одного сочинения без общих слов: чей почерк совпадёт?"
+    "en": "In each comparison the program picks one of two pairs. Only one pair comes from a single tablet. The other shows different passages of the same work on two tablets.",
+    "ru": "Программа выбирает из двух пар. В одной оба куска с одной таблички. В другой на разных табличках сохранились разные места одного произведения."
    }
   },
   "yes_if": {
-   "en": "At least 80 cases in 100, a lower bound of at least 65, and writing reliably better than photo conditions.",
-   "ru": "Не меньше 80 случаев из 100, нижняя граница не ниже 65, и письмо надёжно лучше съёмки."
+   "en": "The join wins at least 80% of comparisons and the lower bound is at least 65%. The gain over photo conditions alone must stay above zero even at its lower bound.",
+   "ru": "Стык выигрывает не меньше 80% сравнений, нижняя граница оценки не ниже 65%. Выигрыш по сравнению с одними условиями съёмки должен оставаться выше нуля и по нижней границе."
   },
   "no_if": {
-   "en": "Even the upper bound is below 80.",
-   "ru": "Даже верхняя граница ниже 80."
+   "en": "Even the upper end of the range for wins is below 80%.",
+   "ru": "Даже верхняя граница доли побед ниже 80%."
   },
   "rule_timing": {
-   "en": "The rule was written before counting, but in private notes: nobody outside can check that.",
-   "ru": "Правило записано до счёта, но в личных заметках: проверить это снаружи нельзя."
+   "en": "We wrote the target in private notes before counting. Others cannot check the date. On 25 December 2026 the verdict changed from “holds” to “fell short”. The first verdict reflected the gain we saw. The revised verdict asks whether we reached the target.",
+   "ru": "Цель заранее записали в личных заметках. Со стороны дату проверить нельзя. 25 декабря 2026 года вывод сменили с «подтвердилось» на «цель не достигнута». Сначала оценивали сам выигрыш. Затем проверили, достигнута ли цель."
   },
   "result": {
-   "en": "The join ranked above the hard copy in 7,767 of 11,036 comparisons (each of 124 joins against each of 89 hard copies): 70 in 100; allowing for chance, 63 to 77. The target of 80 was missed. Still, this beats guessing and photo conditions alone: those give 5,680, or 51.5 in 100.",
-   "ru": "Стык оказался выше трудной копии в 7767 сравнениях из 11 036 (каждый из 124 стыков с каждой из 89 трудных копий), это 70 на 100; с учётом случайности от 63 до 77. Цель 80 не достигнута. Но это лучше угадывания и лучше одной съёмки: по ней 5680, это 51,5 на 100."
+   "en": "After correcting the photo scale the join won 70.4% of comparisons. A “hard copy” in the chart is one with no matching passage left. Before the fix it won 70.3%. At that point it gained 18.9 wins per 100 over photo conditions alone (8.4 to 30.7). Even areas without signs gave 60.4%, so the program could use clues outside the writing.",
+   "ru": "После поправки масштаба фото стык выиграл в 70,4% сравнений. «Трудная копия» на графике — та, у которой не осталось общих строк с другим куском. До поправки было 70,3%. Тогда по сравнению с одними условиями съёмки прибавилось 18,9 победы на 100 сравнений (от 8,4 до 30,7). Даже по участкам без знаков получили 60,4%. Значит, подсказки были и за пределами письма."
   },
   "chart": {
    "metrics": [
     "score",
-    "text",
     "photo",
+    "text",
     "blank"
    ],
    "axis": {
-    "en": "cases out of 100 in which the join ranks above the hard copy",
-    "ru": "в скольких случаях из 100 стык оказался выше трудной копии"
+    "en": "Wins per 100 comparisons, with half credit for ties",
+    "ru": "Победы на 100 сравнений, за ничью полбалла"
    },
    "zero": {
-    "en": "50 is guessing",
-    "ru": "50 — угадывание"
+    "en": "50 is the score for a random choice",
+    "ru": "50 даёт случайный выбор"
    },
-   "threshold": 0.8
+   "threshold": 0.8,
+   "labels": {
+    "score": {
+     "en": "Writing and images after the scale correction",
+     "ru": "Письмо и снимки после поправки масштаба"
+    },
+    "photo": {
+     "en": "Photo conditions before the correction",
+     "ru": "Условия съёмки до поправки"
+    },
+    "text": {
+     "en": "Text alone, before the text-reading error was fixed",
+     "ru": "Только текст, до исправления ошибки в чтении текста"
+    },
+    "blank": {
+     "en": "Areas without signs, where available",
+     "ru": "Участки без знаков там, где их удалось взять"
+    }
+   },
+   "threshold_for": [
+    "score"
+   ]
   },
   "meaning": {
-   "en": "Writing is one argument where the text is silent. It cannot decide a pair or shorten a list.",
-   "ru": "Письмо — один из доводов там, где текст молчит. Решить судьбу пары или сократить список оно не может."
+   "en": "Writing and surface details can help us check a pair. They are too weak to rule pairs in or out on their own. Nobody checked the copies one by one.",
+   "ru": "Вид письма и глины можно учесть при проверке пары. Одного такого сходства мало, чтобы признать или отбросить стык. Сами копии по отдельности не проверяли."
   },
   "doubt": {
-   "en": "Nobody checked the hard copies by eye; if some of them are unnoticed joins, the true number is higher. Clay without signs gives 60, so part of the signal is not writing. Most of the work is done by the network: alone it gives 72, the five measures without it 64. Among pairs photographed the same way the score is 68. Photo conditions were counted before the photo scale was fixed; after it they give 52.5, and the conclusion stands. The verdict used to be “holds”: it judged the difference, not the target.",
-   "ru": "Трудные копии глазами никто не проверял; если среди них есть незамеченные стыки, настоящее число выше. Глина без знаков даёт 60, значит, часть сигнала не от письма. Основную работу делает нейросеть: она одна даёт 72, пять мер без неё 64. Среди пар, снятых одинаково, выходит 68. Съёмку считали до исправления масштаба фото; после него она даёт 52,5, вывод тот же. Раньше вывод был «подтвердилось»: судили о самом различии, а не о цели."
+   "en": "Errors in identifying copies could change the result in either direction. Against 98 other copies the join won 71.0% of comparisons (64.1% to 77.8%). On pairs photographed alike it won 68.4%. The image program alone scored 72% and the five measures alone 64%. After the scale fix, photo conditions alone gave 52.5%. We have not repeated the text comparisons since correcting a reading error.",
+   "ru": "Ошибки при отборе копий могли повлиять на результат в любую сторону. С 98 другими копиями доля побед составила 71,0% (от 64,1% до 77,8%), а на одинаково снятых парах — 68,4%. Отдельно программа сравнения снимков дала 72% побед, пять признаков письма и глины — 64%. По одной съёмке после поправки масштаба получили 52,5%. После исправления ошибки в чтении текста сравнение по тексту не повторяли."
   },
   "lost": {
-   "en": "The code is not published; the version of the photos was not recorded.",
-   "ru": "Код не выложен; версия фотографий не записана."
+   "en": "The code is unpublished and the photo version was never recorded.",
+   "ru": "Код не опубликован, версию снимков не записали."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "No search: 124 known joins and 97 hard copies of the 118 suitable ones; 89 of the copies had usable photos (299 pieces in all).",
-     "ru": "Поиска не было: 124 известных стыка и 97 трудных копий из 118 подходящих; годные фото есть у 89 копий (всего 299 кусков)."
+     "en": "We started with 124 joins and chose 97 of 118 eligible copies. For 89 copies we had usable photos. The pairs involved 299 pieces in all.",
+     "ru": "Взяли 124 стыка и отобрали 97 копий из 118 подходящих. Для 89 копий нашлись годные снимки. Всего в парах 299 обломков."
     },
     "source": "tablet-joins src/hand/hard.py:16-23, data/hand/get.log:1, data/hand2/ev3-after.txt:1; число кусков посчитано по списку пар"
    },
    "train": {
     "text": {
-     "en": "The network was ready-made. The formula: each time 246 to 252 of 311 pairs (124 joins, 98 ordinary and 89 hard copies).",
-     "ru": "Нейросеть готовая. Формулу каждый раз подбирали на 246–252 парах из 311 (124 стыка, 98 обычных и 89 трудных копий)."
+     "en": "We used an existing image program. Each round used 246 to 252 of 311 pairs to combine the clues. The pool included 124 joins, 98 ordinary copies and 89 with no matching passage.",
+     "ru": "Программу для снимков взяли готовую. Для подбора общей оценки каждый раз брали от 246 до 252 пар из 311. В наборе было 124 стыка, 98 обычных копий и 89 без общего отрывка."
     },
     "source": "tablet-joins src/hand/ev3.py:30-40, data/hand2/ev3-after.txt:1"
    },
    "tune": {
     "text": {
-     "en": "One of three versions of the network's score was chosen, each time on the same training pairs.",
-     "ru": "Из трёх вариантов оценки нейросети один выбирали каждый раз на тех же обучающих парах."
+     "en": "We chose one of three ways to score images on the training pairs each time.",
+     "ru": "Каждый раз на парах для обучения выбирали один из трёх способов оценить сходство снимков."
     },
     "source": "tablet-joins src/hand/ev3.py:26-29, data/hand2/ev3-after.txt, «вложенный выбор варианта»"
    },
    "test": {
     "text": {
-     "en": "124 joins (102 groups) and 89 hard copies (55 groups). A working set, seen before. The untouched half was not opened, because the target was missed.",
-     "ru": "124 стыка (102 группы) и 89 трудных копий (55 групп). Рабочий набор, его видели и раньше. Нетронутую половину не открывали: цель не достигнута."
+     "en": "We checked 124 joins from 102 groups and 89 copies from 55 groups. We had used these tablets before. The score fell short, so we left the other half untouched.",
+     "ru": "Проверили 124 стыка из 102 групп и 89 копий из 55 групп. С этими табличками уже работали. До цели не дошли, поэтому вторую половину табличек не открывали."
     },
     "source": "hepi hypotheses/H3/data.csv; tablet-joins docs/next.md, «Круг 3: почерк»"
    },
    "counts": {
     "text": {
-     "en": "Join above hard copy: 7,767 of 11,036 comparisons by the writing, 5,680 by photo conditions, 5,702 by text.",
-     "ru": "Стык выше трудной копии: 7767 сравнений из 11 036 по письму, 5680 по съёмке, 5702 по тексту."
+     "en": "In 11,036 comparisons the join won outright 7,767 times with writing and images. Earlier counts gave 5,680 wins using photo conditions and 5,702 using text.",
+     "ru": "Из 11 036 сравнений по письму и снимкам стык выиграл 7 767 без ничьих. В прежних подсчётах по условиям съёмки получили 5 680 побед, по тексту — 5 702."
     },
     "source": "пересчёт из hepi hypotheses/H3/data.csv"
    }
@@ -605,6 +595,23 @@
    "0.72": "tablet-joins data/hand2/ev3-after.txt:34 (одна нейросеть: 0.720 [0.65; 0.79])",
    "0.638": "tablet-joins data/hand2/ev3-after.txt:33 (пять мер без нейросети: 0.638 [0.56; 0.72])",
    "0.525": "tablet-joins data/hand2/ev3-after.txt:32 (одна съёмка после исправления масштаба: 0.525 [0.44; 0.61])"
+  },
+  "comparison": {
+   "total": 11036,
+   "bars": [
+    {
+     "label": {
+      "en": "Writing and close-up photos",
+      "ru": "Письмо и снимки знаков"
+     },
+     "metric": "score",
+     "count": 7767
+    }
+   ],
+   "note": {
+    "en": "Each known join faced each copy once. The range of 63% to 77% stays above a random choice and below the target.",
+    "ru": "Каждый стык по очереди сравнили с каждой копией. Весь диапазон от 63% до 77% выше уровня случайного выбора и ниже цели."
+   }
   }
  }
 }

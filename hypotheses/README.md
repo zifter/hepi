@@ -109,6 +109,8 @@ With data other than those named in the card the run is a trial, and nothing fol
 | `scene` | `idea`: what the drawing shows |
 | `yes_if`, `no_if`, `rule_timing` | the rule in words, and whether it was written before the count |
 | `result`, `chart` | the main number in plain words; which metrics to draw, the axis, the meaning of zero, the limit. `threshold_for` names the rows of the limit if the rule does not |
+| `comparison` | the bars at the top of the page, used instead of `before` and `after`: `bars`, each with a `label` and either `count` (out of `total`; both must stand in the texts of `sizes`, or the bar names the `metric` it must agree with) or `metric`, `halfway` for a mark at one half, and a `note` with the range in plain words |
+| `chart.labels` | plain names for the rows of the chart, if the names of the metrics are technical |
 | `meaning`, `doubt`, `lost` | what follows; why not to believe it; what was not kept, or `null` |
 | `elsewhere` | only if a number of the text is in neither place: `{number: where it comes from}` |
 

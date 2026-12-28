@@ -234,8 +234,8 @@
   "type": "forest"
  },
  "verdict_differs": {
-  "en": "By the rule the result is \"fails\". But every hard copy here was named by a rule and not looked at, so we do not count this as a failure.",
-  "ru": "По правилу итог: «не работает». Но все трудные копии здесь назвало правило, их никто не смотрел, поэтому провалом мы это не считаем."
+  "en": "By the rule we set, the result is “Fell short”. But a formal rule picked the hard copies and nobody looked at them, so we do not count this as a failure.",
+  "ru": "По заданному правилу итог — «Цель не достигнута». Но трудные копии отобрали по формальному признаку и глазами не проверяли, поэтому провалом мы это не считаем."
  },
  "before": [
   {
@@ -266,35 +266,35 @@
  ],
  "page": {
   "title": {
-   "en": "Does the look of the break help tell the same tablet from a copy?",
-   "ru": "Помогает ли вид излома отличить кусок той же таблички от копии?"
+   "en": "Does the clay inside a break help tell a match from a copy?",
+   "ru": "Помогает ли глина на изломе отличить свой обломок от копии?"
   },
   "answer": {
-   "en": "The look of the break added almost nothing: with it the program ranked a join (pieces of one tablet) above a copy (another tablet with the same composition) in 7,942 comparisons of 11,036, without it in 7,763. But only about half of the pairs show a break, and nobody looked at the copies.",
-   "ru": "Вид излома почти ничего не добавил: с ним программа поставила стык (куски одной таблички) выше копии (другой таблички с тем же сочинением) в 7 942 сравнениях из 11 036, без него в 7 763. Но излом виден лишь примерно у половины пар, а копии никто не просмотрел."
+   "en": "We could not show that seeing the break improved on the writing and surface alone.",
+   "ru": "Не удалось доказать, что вид излома помогает, когда уже учли письмо и поверхность."
   },
   "why": {
-   "en": "It is hard to tell a join (pieces of one tablet) from a copy (a piece of another tablet with the same composition). The break shows the inside of the clay: grain and impurities. They might give away a shared tablet.",
-   "ru": "Стык (куски одной таблички) трудно отличить от копии (куска другой таблички с тем же сочинением). На изломе видно нутро глины: зерно и примеси. Они могли бы выдать общую табличку."
+   "en": "A copy is another tablet with the same work. If the matching lines have broken off, the grains and flecks inside the clay might help us tell which pieces belong together.",
+   "ru": "Копия — другая табличка с тем же произведением. Когда общих строк не осталось, узнать куски одной таблички могли бы помочь крупинки и примеси, видные на изломе."
   },
   "claim": {
-   "en": "If the look of the break is added to the size and spacing of the writing, the handwriting and the look of the surface, the program will more often rank a join above a hard copy: a piece of another tablet with the same composition but no words in common.",
-   "ru": "Если к размеру и шагу письма, почерку и виду поверхности добавить вид излома, программа будет чаще ставить стык выше трудной копии: куска другой таблички с тем же сочинением, но без общих слов."
+   "en": "We already compare sign size and spacing, handwriting and the surface with writing on it. We expect the look of the break to help us pick out pieces of the same tablet more often.",
+   "ru": "Уже известны размер знаков, расстояния между ними, почерк и вид исписанной поверхности. Если учесть ещё и вид излома, программа чаще отличит пару с одной таблички от пары с копией."
   },
   "goal": {
    "kind": "join_vs_copy",
    "direction": "up",
    "label": {
-    "en": "how many more comparisons of 100 the program gets right once the break is added",
-    "ru": "на сколько сравнений из 100 программа права чаще, если добавить излом"
+    "en": "How often pairs from the same tablet beat pairs with a copy",
+    "ru": "Сколько сравнений с копиями выиграли пары с одной таблички"
    },
    "before": null,
    "after": {
     "value": 0.016,
     "metric": "gain",
     "say": {
-     "en": "+1.6 on all pairs, which may be chance",
-     "ru": "+1,6 на всех парах, но это может быть случайность"
+     "en": "1.6 extra wins per 100 comparisons across all pairs",
+     "ru": "На 1,6 победы больше на 100 сравнений по всем парам"
     }
    },
    "target": null
@@ -302,56 +302,45 @@
   "steps": [
    {
     "title": {
-     "en": "Took known pairs",
-     "ru": "Взяли известные пары"
+     "en": "Identify the copies",
+     "ru": "Отобрали копии"
     },
     "text": {
-     "en": "Real pieces: 124 joins and 89 hard copies. A rule named the copies: if A is a copy of B, and B belongs with C, then A is a copy of C.",
-     "ru": "Настоящие куски: 124 стыка и 89 трудных копий. Копии назначило правило: если A копия B, а B из одной таблички с C, то A копия C."
+     "en": "We needed copies of the same work with no matching lines left. If we found a copy for one piece, we also counted it as a copy for the other pieces of that tablet.",
+     "ru": "Нужны были копии того же произведения без общих уцелевших строк. Если для одного обломка нашли копию, её считали копией и для остальных кусков той же таблички."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Found the breaks",
-     "ru": "Нашли изломы"
+     "en": "Crop the photographs",
+     "ru": "Вырезали участки снимков"
     },
     "text": {
-     "en": "A program marked the broken surface on the photos. Both pieces show it in only 64 joins and 51 copies.",
-     "ru": "Программа отметила на фото поверхность излома. У обоих кусков она видна лишь в 64 стыках и 51 копии."
+     "en": "A program marked the broken surfaces. A ready-made image model compared patches 5.6 mm wide showing only the exposed clay.",
+     "ru": "Программа отметила изломы на снимках. Готовая нейросеть сравнила вырезки шириной 5,6 мм, где видна только глина на изломе."
     },
     "icon": "photo"
    },
    {
     "title": {
-     "en": "Compared the breaks",
-     "ru": "Сличили изломы"
+     "en": "Compare all pairs",
+     "ru": "Сравнили все пары"
     },
     "text": {
-     "en": "A ready-made image network compared cut-outs 5.6 mm wide that show only the break.",
-     "ru": "Готовая нейросеть сравнила вырезки шириной 5,6 мм, где виден только излом."
-    },
-    "icon": "measure"
-   },
-   {
-    "title": {
-     "en": "With the break and without",
-     "ru": "С изломом и без"
-    },
-    "text": {
-     "en": "We compared the program with the break and without it on all pairs. Pairs that show no break pull the gain towards zero.",
-     "ru": "Сравнили программу с изломом и без него на всех парах. Пары, где излома не видно, тянут прибавку к нулю."
+     "en": "We compared each pair of pieces from the same tablet with every pair involving a copy. We ran the comparison with and without the extra information about the clay.",
+     "ru": "Каждую пару кусков одной таблички сопоставили со всеми парами с копиями. Сравнили два способа — с подсказкой по излому и без неё."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "A test without clay",
-     "ru": "Проверка без глины"
+     "en": "Look only at visible breaks",
+     "ru": "Отдельно взяли видимые изломы"
     },
     "text": {
-     "en": "Pairs with a visible break were also told apart by one thing only: how much the number of views on the photos differs.",
-     "ru": "Пары с видимым изломом различали и по одному: насколько отличается число видов на фото."
+     "en": "Where both pieces showed a break we compared the clay alone. We also tried using only the difference in the number of views in the photos.",
+     "ru": "Когда у обоих кусков был виден излом, сравнили только глину на нём. Затем взяли лишь разницу в числе ракурсов на фотографиях."
     },
     "icon": "count"
    }
@@ -362,8 +351,8 @@
      "id": "in",
      "icon": "photo",
      "label": {
-      "en": "124 joins, 89 copies",
-      "ru": "124 стыка, 89 копий"
+      "en": "124 pairs from one tablet and 89 with copies",
+      "ru": "124 пары с одной таблички и 89 с копиями"
      },
      "role": "input"
     },
@@ -371,8 +360,8 @@
      "id": "cut",
      "icon": "search",
      "label": {
-      "en": "Break visible in half",
-      "ru": "Излом виден у половины"
+      "en": "Crop visible breaks",
+      "ru": "Вырезать участки изломов"
      },
      "role": "action"
     },
@@ -380,8 +369,8 @@
      "id": "base",
      "icon": "compare",
      "label": {
-      "en": "Writing, handwriting, surface",
-      "ru": "Письмо, почерк, поверхность"
+      "en": "Writing and surface",
+      "ru": "Письмо и поверхность"
      },
      "role": "baseline"
     },
@@ -389,8 +378,8 @@
      "id": "our",
      "icon": "measure",
      "label": {
-      "en": "The same plus break",
-      "ru": "То же и излом"
+      "en": "Add the break when visible",
+      "ru": "Учесть излом, если он виден"
      },
      "role": "action"
     },
@@ -398,8 +387,8 @@
      "id": "ctl",
      "icon": "count",
      "label": {
-      "en": "Only number of views",
-      "ru": "Только число видов"
+      "en": "Number of views alone",
+      "ru": "Только число ракурсов"
      },
      "role": "control"
     },
@@ -407,8 +396,8 @@
      "id": "res",
      "icon": "judge",
      "label": {
-      "en": "Gain not proven",
-      "ru": "Прибавка не доказана"
+      "en": "Change in wins over copies",
+      "ru": "Изменение числа побед над копиями"
      },
      "role": "result"
     }
@@ -446,85 +435,91 @@
   },
   "scene": {
    "idea": {
-    "en": "The inside of the clay as a fingerprint: the same grain on both sides of a break.",
-    "ru": "Нутро глины как отпечаток: по обе стороны излома одинаковое зерно."
+    "en": "A box marks the patch cut out of a photograph. We wanted to see whether the clay in these patches offered a clue beyond the writing.",
+    "ru": "Рамка показывает участок излома, который вырезали из снимка. Мы проверяли, даёт ли глина на таких вырезках подсказку в дополнение к письму."
    }
   },
   "yes_if": {
-   "en": "The whole interval for the gain from the break lies above zero.",
-   "ru": "Весь интервал прибавки от излома лежит выше нуля."
+   "en": "Across all pairs the lower end of the range for the gain from showing the break is above zero.",
+   "ru": "По всем парам нижняя граница прибавки от вида излома выше нуля."
   },
   "no_if": {
-   "en": "The upper end of the interval is below 5 comparisons of 100. It was so (4.1), but about half of the pairs show no break, and they pull the gain towards zero.",
-   "ru": "Верхний край интервала ниже 5 сравнений из 100. Так и вышло (4,1), но примерно у половины пар излома не видно, и они тянут прибавку к нулю."
+   "en": "Even the upper end is below 5 additional wins per 100 comparisons. This condition was met, but the team left the question open because the copies had not been checked by eye.",
+   "ru": "Даже верхняя граница ниже 5 дополнительных побед на 100 сравнений. Условие выполнилось, но вопрос оставили открытым, поскольку копии не проверили вручную."
   },
   "rule_timing": {
-   "en": "Put into this form later, when the result was already known.",
-   "ru": "Приведено к этому виду позже, когда результат уже знали."
+   "en": "We wrote the rule in this form after seeing the results.",
+   "ru": "Правило в таком виде записали, когда уже знали результат."
   },
   "result": {
-   "en": "With the break the program was right in 7,942 comparisons of 11,036, without it in 7,763: a gain of 1.6 of 100, interval from −0.9 to +4.1. Where the break is visible, the gain is 2.3 (2,424 against 2,349 of 3,264), interval from −2.4 to +6.6: a useful 5 is still possible. The break alone was right in 70 of 100 of those comparisons, the number of views in 69.",
-   "ru": "С изломом программа была права в 7 942 сравнениях из 11 036, без него в 7 763: прибавка 1,6 из 100, интервал от −0,9 до +4,1. Там, где излом виден, прибавка 2,3 (2 424 против 2 349 из 3 264), интервал от −2,4 до +6,6: полезные 5 ещё возможны. Один излом был прав в 70 из 100 таких сравнений, одно число видов в 69."
+   "en": "Across all pairs, showing the breaks added 1.6 wins per 100 comparisons. Where both breaks were visible, the gain was 2.3, with a range from −2.4 to +6.6. A gain of 5 remains possible there. On that same subset, using only the breaks gave 70 wins per 100 and counting views alone gave 69.",
+   "ru": "На всех парах вид излома прибавил 1,6 победы на 100 сравнений. Там, где видны оба излома, прибавка составила 2,3 при разбросе от −2,4 до +6,6. Здесь выигрыш в 5 ещё возможен. На тех же парах по одним изломам получили 70 побед на 100 сравнений, по одному числу ракурсов — 69."
   },
   "chart": {
    "metrics": [
     "gain"
    ],
    "axis": {
-    "en": "change in the chance to rank a join above a copy",
-    "ru": "насколько изменился шанс поставить стык выше копии"
+    "en": "Change in wins per 100 comparisons with copies",
+    "ru": "Изменение числа побед на 100 сравнений с копиями"
    },
    "zero": {
-    "en": "the break changes nothing",
-    "ru": "излом ничего не меняет"
+    "en": "At 0 the extra clue makes no difference",
+    "ru": "При 0 подсказка не меняет результат"
    },
-   "threshold": 0.05
+   "threshold": 0.05,
+   "labels": {
+    "gain": {
+     "en": "Adding the break, all pairs",
+     "ru": "Добавили вид излома, все пары"
+    }
+   }
   },
   "meaning": {
-   "en": "We do not use the break in the search yet. Any sign taken from photos must first be compared with the number of views.",
-   "ru": "Пока излом в поиске не используем. Любую примету с фото надо сначала сравнить с числом видов."
+   "en": "Only about half the pairs showed both breaks. On those pairs, simply counting the views in each photo did almost as well as examining the clay.",
+   "ru": "Лишь примерно у половины пар на фото видны оба излома. У этих пар простое сравнение числа ракурсов дало почти тот же результат, что и вид глины."
   },
   "doubt": {
-   "en": "The ordinary surface tells these pairs apart no worse than the break: the reason may be the photo and not the clay. On 25 December 2026 the verdict changed from “does not work” to “not proven”.",
-   "ru": "Обычная поверхность различает эти пары не хуже излома: дело может быть в съёмке, а не в глине. 25 декабря 2026 вывод сменили с «не работает» на «не доказано»."
+   "en": "Pairs with no visible break can dilute the gain. The ordinary surface did as well as the break, so the photos themselves may explain the resemblance. Nobody checked the copies one by one. On 25 December 2026 the team changed the verdict from “fell short” to “not proven”. We have not repeated the test since correcting the photo scale. For now we leave the look of the break out of the search.",
+   "ru": "Пары без видимых изломов могут уменьшать общую прибавку. Обычная поверхность дала не худший результат, поэтому сходство может объясняться съёмкой. Копии по одной не проверяли. 25 декабря 2026 года вывод сменили с «цель не достигнута» на «не доказано». После исправления масштаба фото опыт не повторяли. Пока при поиске обломков мы не учитываем вид излома."
   },
   "lost": {
-   "en": "The code is not published; which version of the photos was used is not recorded.",
-   "ru": "Код не выложен; какая версия фотографий взята, не записано."
+   "en": "The code is unpublished. The version of the photos was not recorded.",
+   "ru": "Код не опубликован. Версию фотографий не записали."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "Not a search: known pairs, 124 joins and 89 hard copies (118 were suitable, 97 taken, 89 have usable photos)",
-     "ru": "Не поиск, а известные пары: 124 стыка и 89 трудных копий (подходили 118, взяли 97, годные фото у 89)"
+     "en": "We had 124 pairs from the same tablet. Of 118 eligible pairs with copies, we took 97 and found usable photos for 89.",
+     "ru": "Взяли 124 пары кусков одной таблички. Из 118 подходящих пар с копиями отобрали 97. Для 89 нашлись годные снимки."
     },
     "source": "tablet-joins data/hand/get.log:1; data/clay/tile.txt:1"
    },
    "train": {
     "text": {
-     "en": "246–252 pairs of 311 (98 ordinary copies among them), scored on the rest",
-     "ru": "246–252 пары из 311 (среди них 98 обычных копий), оценивали на остальных"
+     "en": "Each round used 246–252 of 311 pairs for training and scored the rest. The 311 included 98 other pairs with copies.",
+     "ru": "Из 311 пар в каждом раунде на 246–252 обучали программу, на остальных проверяли. В эти 311 входили ещё 98 пар с копиями."
     },
     "source": "tablet-joins data/clay/tile.txt:1 (размеры частей); src/clay/evc.py:27–37"
    },
    "tune": {
     "text": {
-     "en": "8 kinds of cut-outs, chosen inside the training part",
-     "ru": "8 видов вырезок, выбирали внутри обучающей части"
+     "en": "We chose among 8 ways of cropping the images using the training examples.",
+     "ru": "На примерах для обучения выбирали из 8 способов вырезать участки снимка."
     },
     "source": "tablet-joins src/clay/tile.py:14, 18, 21; src/clay/evc.py:20–33"
    },
    "test": {
     "text": {
-     "en": "124 joins and 89 hard copies, the break is visible in 64 and 51; the half set aside was not opened",
-     "ru": "124 стыка и 89 трудных копий, излом виден у 64 и 51; отложенную половину не открывали"
+     "en": "Both breaks were visible in 64 of 124 pairs from one tablet and 51 of 89 pairs with copies. We left the tablets reserved for testing untouched.",
+     "ru": "Оба излома видны в 64 из 124 пар с одной таблички и в 51 из 89 пар с копиями. Отложенные для проверки таблички не использовали."
     },
     "source": "data.csv C2 (213 строк); tablet-joins src/hand/hard.py:1–16"
    },
    "counts": {
     "text": {
-     "en": "7,942 right comparisons of 11,036 with the break, 7,763 without it; where the break is visible, 2,424 of 3,264 against 2,349",
-     "ru": "7 942 верных сравнения из 11 036 с изломом, 7 763 без него; где излом виден, 2 424 из 3 264 против 2 349"
+     "en": "With and without the break, outright wins were 7,942 and 7,763 in 11,036 comparisons. On visible breaks alone the corresponding counts were 2,424 and 2,349 in 3,264.",
+     "ru": "Во всех 11 036 сравнениях без учёта ничьих получили 7 942 победы с подсказкой об изломе и 7 763 без неё. В 3 264 сравнениях с видимыми изломами вышло соответственно 2 424 и 2 349."
     },
     "source": "пересчёт из data.csv C2: 124 × 89 и 64 × 51 сравнений"
    }
@@ -537,6 +532,29 @@
    "2424": "tablet-joins data/clay/tile.txt:22–23, пересчёт из data.csv C2",
    "2349": "то же",
    "3264": "64 × 51, data.csv C2"
+  },
+  "comparison": {
+   "total": 11036,
+   "bars": [
+    {
+     "label": {
+      "en": "Writing, surface and any visible break",
+      "ru": "Письмо, поверхность и видимый излом"
+     },
+     "count": 7942
+    },
+    {
+     "label": {
+      "en": "Writing and surface alone",
+      "ru": "Только письмо и поверхность"
+     },
+     "count": 7763
+    }
+   ],
+   "note": {
+    "en": "The bars count outright wins across all pairs, including those with hidden breaks. With half credit for ties, the change ranges from 0.9 fewer to 4.1 more wins per 100 comparisons. That range includes no change.",
+    "ru": "Полосы показывают только победы. Учитывали и пары со скрытыми изломами. Если считать ничью за полпобеды, на 100 сравнений возможна потеря до 0,9 победы или прибавка до 4,1. В этот диапазон попадает и ноль."
+   }
   }
  }
 }

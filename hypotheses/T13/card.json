@@ -607,42 +607,42 @@
  ],
  "page": {
   "title": {
-   "en": "Does a search taught on Babylonian joins work on Hittite tablets?",
-   "ru": "Сработает ли на хеттских табличках поиск, обученный на вавилонских?"
+   "en": "Does training on Babylonian tablets help find Hittite pieces?",
+   "ru": "Помогает ли опыт с вавилонскими табличками искать части хеттских?"
   },
   "answer": {
-   "en": "On Hittite tablets the trained search finds more too: 306 of 748 against 243 by the simple one. But it failed a check that we had set in advance, so this does not count as proof.",
-   "ru": "И на хеттских табличках обученный поиск находит больше: 306 из 748 против 243 у простого. Но он не прошёл проверку, которую мы сами назначили заранее, поэтому доказательством это не считаем."
+   "en": "The trained search put the right piece in the first ten more often. But it failed the original check with shuffled signs.",
+   "ru": "Обученный поиск чаще выводил нужный кусок в десятку. Но первую проверку с перемешанными знаками он не прошёл."
   },
   "why": {
-   "en": "A join is pieces of one tablet. A program learns to find them from joins already known. If the skill carries over to another language, examples need not be collected anew for each one.",
-   "ru": "Стык — это куски одной таблички. Программа учится находить их на уже известных стыках. Если умение переносится на другой язык, не придётся каждый раз собирать примеры заново."
+   "en": "Scholars have already identified pieces of the same tablet in different collections. If a program can use what it learned in one language to search in another, fewer examples may be needed for each language.",
+   "ru": "Учёные уже установили, какие обломки относятся к одной табличке. Если программа применит опыт с одним языком к другому, для каждого языка понадобится меньше примеров."
   },
   "claim": {
-   "en": "A search trained on Babylonian joins, which uses many clues, puts the right Hittite piece in the first ten more often than a simple search by shared signs that was not trained at all.",
-   "ru": "Поиск, который обучен на вавилонских стыках и учитывает много подсказок, чаще ставит нужный хеттский кусок в первую десятку, чем простой поиск по общим знакам, который ничему не учили."
+   "en": "A search trained on known Babylonian pairs and using several clues will put a piece of the same Hittite tablet in the first ten more often than an untrained search for matching signs.",
+   "ru": "Ожидали, что поиск с несколькими признаками, обученный на известных вавилонских парах, чаще выведет в десятку другой кусок той же хеттской таблички, чем простой поиск по совпадениям знаков без обучения."
   },
   "goal": {
    "kind": "found_in_ten",
    "direction": "up",
    "label": {
-    "en": "how many Hittite searches out of 100 have the right piece in the first ten, every tablet counted once",
-    "ru": "в скольких хеттских поисках из 100 нужный кусок есть в первой десятке, если каждую табличку считать один раз"
+    "en": "Top-ten hits, averaged across Hittite tablets",
+    "ru": "Доля попаданий в десятку в среднем по хеттским табличкам"
    },
    "before": {
     "value": 0.303,
     "metric": "simple",
     "say": {
-     "en": "30.3 with the simple search",
-     "ru": "30,3 простым поиском"
+     "en": "Simple search, 30.3%",
+     "ru": "Простой поиск, 30,3%"
     }
    },
    "after": {
     "value": 0.374,
     "metric": "babylonian",
     "say": {
-     "en": "37.4 with the trained one",
-     "ru": "37,4 обученным"
+     "en": "Trained on Babylonian pairs, 37.4%",
+     "ru": "Обучение на вавилонских парах, 37,4%"
     }
    },
    "target": null
@@ -650,180 +650,173 @@
   "steps": [
    {
     "title": {
-     "en": "Hittite joins",
-     "ru": "Хеттские стыки"
+     "en": "Start with known Hittite pairs",
+     "ru": "Взяли известные хеттские пары"
     },
     "text": {
-     "en": "748 searches on 283 joined tablets, among 21,141 pieces. These tablets had been set aside in advance.",
-     "ru": "748 поисков по 283 склеенным табличкам среди 21 141 куска. Эти таблички отложили заранее."
+     "en": "We searched for another piece of the same tablet. We left out signs supplied by editors in brackets and lines that ran across two pieces.",
+     "ru": "Для каждого обломка искали другой кусок той же таблички. Убрали знаки, которые издатели восстановили в скобках, и строки, переходившие с куска на кусок."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Search without words",
-     "ru": "Поиск без слов"
+     "en": "Use examples in another language",
+     "ru": "Взяли примеры на другом языке"
     },
     "text": {
-     "en": "The Babylonian program sees how rare a run of signs is, how high a piece stands in several lists and other such clues, never the words.",
-     "ru": "Вавилонская программа видит, насколько редка цепочка знаков, какое место у куска в нескольких списках и другие такие подсказки, но не сами слова."
+     "en": "The program trained on Babylonian pairs used clues such as how rare a sequence of signs was and where a piece ranked on several lists. It never saw the words themselves.",
+     "ru": "Программа, обученная на вавилонских парах, учитывала, например, редкость сочетания знаков и место обломка в нескольких списках. Самих слов она не видела."
     },
-    "icon": "search"
+    "icon": "train"
    },
    {
     "title": {
-     "en": "Against simple search",
-     "ru": "Сравнили"
+     "en": "Compare simpler searches",
+     "ru": "Сравнили с простыми способами"
     },
     "text": {
-     "en": "The same searches by shared runs of up to three signs, without any training. So two things differ at once: the training and the number of clues.",
-     "ru": "Те же поиски по общим цепочкам до трёх знаков, без всякого обучения. Значит, отличий сразу два: обучение и число подсказок."
+     "en": "One search used matching sequences of one to three signs. Another used only matching triples. Neither needed training. We also trained the same program on Hittite pairs for comparison.",
+     "ru": "Один поиск учитывал общие цепочки длиной от одного до трёх знаков, другой — только тройки. Оба обходились без обучения. Для сравнения ту же программу обучили и на хеттских парах."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Shuffled signs",
+     "en": "Shuffle the signs",
      "ru": "Перемешали знаки"
     },
     "text": {
-     "en": "If the signs are shuffled, a fair search should fail: at most 10 successes per 100. First we shuffled only the pieces we asked about, then every piece.",
-     "ru": "Если знаки перемешать, честный поиск должен провалиться: не больше 10 удач на 100. Сначала перемешали только куски-вопросы, потом все куски."
+     "en": "First we changed the order of signs only on the pieces we started from. Those pieces stood out among intact texts and found one another. We then shuffled the signs within every piece in the collection.",
+     "ru": "Сначала поменяли порядок знаков только на обломках, с которых начинали поиск. На фоне обычных текстов эти куски выделялись и находили друг друга. Затем перемешали знаки на каждом обломке собрания."
     },
     "icon": "shuffle"
+   },
+   {
+    "title": {
+     "en": "Check for other clues",
+     "ru": "Проверили другие подсказки"
+    },
+    "text": {
+     "en": "We checked how often a piece from a different tablet reached the first ten. We also compared real pairs with pieces of whole tablets split by computer.",
+     "ru": "Проверили, как часто в десятку попадает кусок с чужой таблички. Ещё сравнили настоящие пары с частями целых табличек, которые искусственно разделили."
+    },
+    "icon": "lock"
    }
   ],
   "flow": {
    "nodes": [
     {
-     "id": "in",
+     "id": "a",
      "icon": "pieces",
      "label": {
-      "en": "748 Hittite searches",
-      "ru": "748 хеттских поисков"
+      "en": "748 searches on 283 Hittite tablets",
+      "ru": "748 поисков по 283 хеттским табличкам"
      },
      "role": "input"
     },
     {
-     "id": "ours",
-     "icon": "search",
+     "id": "b",
+     "icon": "train",
      "label": {
-      "en": "Trained on Babylonian",
-      "ru": "Обучен на вавилонском"
+      "en": "Search trained on Babylonian pairs",
+      "ru": "Поиск обучили на вавилонских парах"
      },
      "role": "action"
     },
     {
-     "id": "base",
-     "icon": "compare",
+     "id": "c",
+     "icon": "search",
      "label": {
-      "en": "Simple search, untrained",
-      "ru": "Простой поиск, необученный"
+      "en": "Simple search and matching triples",
+      "ru": "Простой поиск и поиск по тройкам знаков"
      },
      "role": "baseline"
     },
     {
-     "id": "c1",
+     "id": "d",
      "icon": "shuffle",
      "label": {
-      "en": "Questions shuffled",
-      "ru": "Перемешаны вопросы"
+      "en": "Shuffle starting pieces only, then all pieces",
+      "ru": "Перемешали знаки сначала на исходных кусках, потом на всех"
      },
      "role": "control"
     },
     {
-     "id": "c2",
-     "icon": "shuffle",
+     "id": "e",
+     "icon": "compare",
      "label": {
-      "en": "Everything shuffled",
-      "ru": "Перемешано всё"
+      "en": "Wrong tablet and artificial splits",
+      "ru": "Чужая табличка и искусственные разломы"
      },
      "role": "control"
     },
     {
-     "id": "r0",
+     "id": "f",
      "icon": "count",
      "label": {
-      "en": "306 against 243",
-      "ru": "306 против 243"
-     },
-     "role": "result"
-    },
-    {
-     "id": "r1",
-     "icon": "judge",
-     "label": {
-      "en": "131: check failed",
-      "ru": "131: не прошёл"
-     },
-     "role": "result"
-    },
-    {
-     "id": "r2",
-     "icon": "judge",
-     "label": {
-      "en": "51: check passed",
-      "ru": "51: прошёл"
+      "en": "Average top-ten rates across tablets",
+      "ru": "Усреднили доли попаданий в десятку по табличкам"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "in",
-     "ours"
+     "a",
+     "b"
     ],
     [
-     "in",
-     "base"
+     "a",
+     "c"
     ],
     [
-     "ours",
-     "r0"
+     "a",
+     "d"
     ],
     [
-     "base",
-     "r0"
+     "a",
+     "e"
     ],
     [
-     "in",
-     "c1"
+     "b",
+     "f"
     ],
     [
-     "in",
-     "c2"
+     "c",
+     "f"
     ],
     [
-     "c1",
-     "r1"
+     "d",
+     "f"
     ],
     [
-     "c2",
-     "r2"
+     "e",
+     "f"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "The program learned on pieces in one language and looks for neighbours among pieces in another.",
-    "ru": "Программа училась на обломках одного языка, а соседей ищет среди обломков другого."
+    "en": "We shuffled signs in two different ways. For each check we asked how often the right piece still made the first ten.",
+    "ru": "Знаки перемешали двумя способами. В каждом случае смотрели, как часто нужный кусок всё ещё попадает в десятку."
    }
   },
   "yes_if": {
-   "en": "The gain is above zero even at the low end, both over the simple search and over shared triples of signs, and over the simple search it is at least 5 per 100. All checks are passed: at most 10 successes per 100 with shuffled signs, at most 2 with the partner of another tablet, and real joins are found only a little more often than pieces of tablets cut by the computer: the difference is below 10 per 100. The first rule shuffles the questions, the corrected one shuffles everything.",
-   "ru": "Прибавка больше нуля даже по нижней границе, и к простому поиску, и к поиску по общим тройкам знаков, а к простому она не меньше 5 на 100. Пройдены все проверки: на перемешанных знаках не больше 10 удач на 100, с соседом от чужой таблички не больше 2, а настоящие стыки находятся лишь немного чаще, чем куски табличек, разрезанных компьютером: разница меньше 10 на 100. В исходном правиле перемешаны вопросы, в исправленном всё."
+   "en": "The gain over simple search must be at least 5 hits per 100. The lower ends of both gains, over simple search and over triples, must exceed zero. We allow at most 10 hits per 100 after shuffling and at most 2 for a piece of a different tablet. The lead for real pairs over artificial splits must be less than 10 per 100.",
+   "ru": "Нужна прибавка хотя бы 5 попаданий на 100 по сравнению с простым поиском. Нижние границы обеих прибавок, к простому поиску и к поиску по тройкам, должны быть выше нуля. После перемешивания допускается не больше 10 попаданий на 100, с чужой табличкой — не больше 2. Преимущество настоящих пар над искусственными должно быть меньше 10 на 100."
   },
   "no_if": {
-   "en": "Even the high end of the gain is below 5 per 100. A failed check gives “not proven”.",
-   "ru": "Даже верхняя граница прибавки меньше 5 на 100. Если не пройдена проверка, ответ «не доказано»."
+   "en": "Even the upper end of the gain over simple search is below 5 per 100. Here the gain met the target, but a failed check leaves it unproven.",
+   "ru": "Даже верхняя граница прибавки к простому поиску ниже 5 на 100. В этом опыте прибавка достигла цели, но из-за непройденной проверки вывод остаётся недоказанным."
   },
   "rule_timing": {
-   "en": "The first rule was written before counting and decides; the corrected one after the first numbers. Both are in private notes.",
-   "ru": "Исходное записано до счёта, и решает оно; исправленное — после первых чисел. Оба в личных заметках."
+   "en": "The original rule was in private notes before counting and still decides the verdict. The team recorded the revised check after seeing the first scores but before trying it on these tablets. Only the set of pieces shuffled changed. Both versions use the same limit.",
+   "ru": "Первое правило заранее записали в личных заметках. По нему и сделан вывод. Второй вариант записали после первых результатов, но до его проверки на этих табличках. Изменили только набор кусков, на которых перемешивали знаки. Предел остался тем же."
   },
   "result": {
-   "en": "The trained search found 306 of 748, the simple one 243. With every tablet counted once this is 7 more per 100, probably between 3.5 and 10.4. But with the questions shuffled it still found 131; counted by tablet in the same way this is 16.9 per 100, above the limit of 10. With everything shuffled it found 51, or 6.7 per 100 by tablet. The two other checks were passed.",
-   "ru": "Обученный поиск нашёл 306 из 748, простой 243. Если каждую табличку считать один раз, это на 7 больше на каждые 100, вероятно, от 3,5 до 10,4. Но с перемешанными вопросами он всё равно нашёл 131; при том же счёте по табличкам это 16,9 на 100, больше предела 10. Когда перемешали всё, нашёл 51, по табличкам 6,7 на 100. Две другие проверки пройдены."
+   "en": "Giving each tablet equal weight, the trained search gained 7 hits per 100 over simple search and 9.3 over matching triples. Shuffling only the starting pieces still gave 16.9 hits per 100, above the limit of 10. Shuffling every piece gave 6.7. The other checks passed. A piece from another tablet scored 0.2 per 100 and real pairs led artificial splits by 5 per 100.",
+   "ru": "При равном весе табличек обученный поиск дал на 7 попаданий больше на 100 поисков, чем простой, и на 9,3 больше, чем поиск по тройкам. После перемешивания знаков только на исходных кусках осталось 16,9 попадания на 100 при пределе 10. После перемешивания на всех кусках — 6,7. Остальные проверки пройдены. У чужих кусков 0,2 попадания на 100. Настоящие пары опередили искусственные на 5 попаданий на 100."
   },
   "chart": {
    "metrics": [
@@ -833,66 +826,106 @@
     "all_shuffled"
    ],
    "axis": {
-    "en": "share of searches with the neighbour in the first ten, every tablet counted once; the limit applies to shuffled signs only",
-    "ru": "доля поисков с соседом в десятке, каждая табличка считается один раз; предел относится только к перемешанным знакам"
+    "en": "Top-ten hits per 100 searches, averaged by tablet",
+    "ru": "Попадания в десятку на 100 поисков в среднем по табличкам"
    },
    "zero": {
-    "en": "nothing found",
-    "ru": "ничего не нашли"
+    "en": "0 means no hits. The limit applies only to the two checks with shuffled signs",
+    "ru": "0 означает, что попаданий нет. Порог относится только к двум проверкам с перемешанными знаками"
    },
    "threshold": 0.1,
+   "labels": {
+    "babylonian": {
+     "en": "Trained on Babylonian pairs",
+     "ru": "Обучение на вавилонских парах"
+    },
+    "simple": {
+     "en": "Simple search",
+     "ru": "Простой поиск"
+    },
+    "only_queries": {
+     "en": "Original check, signs shuffled on starting pieces only",
+     "ru": "Первая проверка, знаки перемешали только на исходных кусках"
+    },
+    "all_shuffled": {
+     "en": "Revised check, signs shuffled on every piece",
+     "ru": "Повторная проверка, знаки перемешали на всех кусках"
+    }
+   },
    "threshold_for": [
     "only_queries",
     "all_shuffled"
    ]
   },
   "meaning": {
-   "en": "Such a search seems to work on another language too. How much of this is due to the training was not measured: the simple search also had fewer clues. Training on Hittite joins was not clearly better, 318 of 748. A new test is needed, with the corrected rule fixed in advance.",
-   "ru": "Похоже, такой поиск годится и для другого языка. Сколько здесь даёт само обучение, не измерено: у простого поиска и подсказок меньше. Обучение на хеттских стыках заметно лучше не сделало, 318 из 748. Нужна новая проверка, где исправленное правило задано заранее."
+   "en": "The revised check passed. We changed it after seeing the first result, so the finding is preliminary. The trained search also used more clues.",
+   "ru": "Повторную проверку поиск прошёл. Её изменили, уже зная первый результат, поэтому вывод предварительный. У обученного поиска было и больше признаков."
   },
   "doubt": {
-   "en": "The first check was badly built: shuffled questions stood out among whole texts and found each other. We corrected it after seeing the numbers, so it does not count as proof. These pieces were also published already joined, which could give the answer away.",
-   "ru": "Исходная проверка была устроена плохо: перемешанные вопросы выделялись среди целых текстов и находили друг друга. Но исправили её, уже увидев числа, поэтому доказательством она не служит. К тому же куски издавали уже склеенными, и это могло выдать ответ."
+   "en": "The comparison cannot isolate the effect of training. Training on Hittite pairs instead gave 38.4%, with no clear advantage. Only 15 tablets had their pieces published separately before joining. An edition made after assembly may give away the answer. Artificially split texts can carry the same clues. A fresh test would need the revised rule in advance.",
+   "ru": "Вклад самого обучения здесь не отделить. Обучение на хеттских парах дало 38,4% без явного преимущества. Лишь у 15 табличек обломки опубликовали по отдельности до соединения. Издание уже собранной таблички может выдавать ответ. В искусственно разделённых текстах такие подсказки тоже возможны. Для новой проверки изменённое правило надо закрепить заранее."
   },
   "lost": {
-   "en": "Some joins used for training in the first count cannot be passed on.",
-   "ru": "Часть стыков, на которых учили в первом счёте, передать нельзя."
+   "en": "Some training pairs from the first count cannot be shared.",
+   "ru": "Часть учебных пар из первого подсчёта нельзя передать другим."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "21,141 Hittite pieces. In 158 of the 748 searches the right one was not among the candidates of the trained search.",
-     "ru": "21 141 хеттский кусок. В 158 из 748 поисков нужного не было среди кандидатов обученного поиска."
+     "en": "Of 21,141 Hittite pieces, the trained search selected a list for each search. In 158 of 748 searches the right piece missed that list.",
+     "ru": "Из 21 141 хеттского обломка обученная программа для каждого поиска отбирала список. В 158 поисках из 748 нужный кусок в него не попал."
     },
     "source": "pf-T13.log:36; hypotheses/T13/data.csv (место 100000 у 158 строк)"
    },
    "train": {
     "text": {
-     "en": "324 Babylonian searches on 134 tablets. For comparison the same program also learned from 1,263 Hittite searches on 466 tablets.",
-     "ru": "324 вавилонских поиска по 134 табличкам. Для сравнения та же программа училась и на 1 263 хеттских поисках по 466 табличкам."
+     "en": "We trained on 324 searches across 134 Babylonian tablets. The alternative training used 1,263 searches on 466 Hittite tablets.",
+     "ru": "Для обучения взяли 324 поиска по 134 вавилонским табличкам. В другом варианте использовали 1 263 поиска по 466 хеттским табличкам."
     },
     "source": "pf-T13.log:82 (324), :37 (1263, 466); data/rank2/feat-dev-none.pkl (134 группы)"
    },
    "tune": {
     "text": {
-     "en": "The plan and its limits were set on those 466 Hittite tablets.",
-     "ru": "План и его границы выбирали на тех же 466 хеттских табличках."
+     "en": "We used those 466 Hittite tablets to plan the test and set the limits.",
+     "ru": "По тем же 466 хеттским табличкам составили план и выбрали пороги."
     },
     "source": "src/hittite/plan.md: «Что уже видели», «Мера, эффект, мощность»"
    },
    "test": {
     "text": {
-     "en": "748 searches on 283 tablets. Counted twice: the second time after an error in the Babylonian texts was corrected. 257 more tablets are still closed.",
-     "ru": "748 поисков по 283 табличкам. Считали дважды: второй раз после исправления ошибки в вавилонских текстах. Ещё 257 табличек не открывали."
+     "en": "We ran 748 searches on 283 tablets. The record describes a second count after a correction to the Babylonian texts. A further 257 tablets were kept for a later test.",
+     "ru": "Провели 748 поисков по 283 табличкам. В описании опыта указан повторный подсчёт после исправления вавилонских текстов. Ещё 257 табличек оставили для будущей проверки."
     },
     "source": "pf-T13.log:39,41; hypotheses/T13/README.md («Recounted», «Not used»)"
    },
    "counts": {
     "text": {
-     "en": "306 of 748 against 243 of 748. Questions shuffled: 131. Everything shuffled: 51. Trained on Hittite joins: 318.",
-     "ru": "306 из 748 против 243 из 748. Перемешаны вопросы: 131. Перемешано всё: 51. Обучен на хеттских стыках: 318."
+     "en": "Counting all 748 searches individually gives 306 hits with Babylonian training, 243 with simple search and 318 with Hittite training. Shuffling only starting pieces gave 131 hits and shuffling all pieces gave 51. These counts give more weight to tablets with more searches.",
+     "ru": "Если считать каждый из 748 поисков отдельно, при обучении на вавилонских парах было 306 попаданий, при простом поиске 243, при обучении на хеттских парах 318. Перемешивание знаков на исходных кусках дало 131 попадание, на всех — 51. При таком подсчёте таблички с большим числом поисков влияют сильнее."
     },
     "source": "hypotheses/T13/data.csv: места ≤ 10; пересчёт audit-work/recount_t13.py"
+   }
+  },
+  "comparison": {
+   "bars": [
+    {
+     "label": {
+      "en": "Search trained on Babylonian pairs",
+      "ru": "Поиск, обученный на вавилонских парах"
+     },
+     "metric": "babylonian"
+    },
+    {
+     "label": {
+      "en": "Simple search by matching signs",
+      "ru": "Простой поиск по общим знакам"
+     },
+     "metric": "simple"
+    }
+   ],
+   "note": {
+    "en": "We averaged the shares of successful searches across tablets and took the difference before rounding. The gain was 7 hits per 100 searches, with a range from 3.5 to 10.4.",
+    "ru": "Для каждой таблички посчитали долю удачных поисков, затем усреднили эти доли. Разницу считали до округления. Прибавка составила 7 попаданий на 100 поисков с разбросом от 3,5 до 10,4."
    }
   }
  }

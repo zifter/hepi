@@ -258,42 +258,42 @@
  },
  "page": {
   "title": {
-   "en": "Do two readings of a photo find more neighbours than one?",
-   "ru": "Лучше ли искать соседа по двум чтениям фото, чем по одному?"
+   "en": "Is it worth combining two search lists from one photo?",
+   "ru": "Стоит ли объединять списки из двух поисков по одному фото?"
   },
   "answer": {
-   "en": "The early success did not repeat: on new pieces two readings together found the neighbour in 67 of 257 searches, the site's reading alone in 66.",
-   "ru": "Удача разведки не повторилась: на новых кусках два чтения вместе нашли соседа в 67 поисках из 257, одно чтение сайта — в 66."
+   "en": "The early gain did not repeat. On the new pieces the combined list gave just one more top-ten hit.",
+   "ru": "Первый выигрыш не повторился. На других обломках общий список дал всего на одно попадание в десятку больше."
   },
   "why": {
-   "en": "A photo of a tablet can be read by machine in different ways. The eBL site's reading and our new one (R3) err in different places, and each finds neighbouring pieces where the other misses. We hoped to add up their strengths.",
-   "ru": "Одно и то же фото таблички можно прочитать программой по-разному. Чтение сайта eBL и наше новое (R3) ошибаются в разных местах, и каждое находит соседние куски там, где другое промахивается. Хотелось сложить их сильные стороны."
+   "en": "Two programs can read the same signs differently. Sometimes only the eBL reading leads to the right piece. Sometimes only ours does.",
+   "ru": "Две программы могут по-разному прочесть одни и те же знаки. Иногда нужный кусок удаётся найти только по чтению библиотеки eBL, а иногда только по нашему."
   },
   "claim": {
-   "en": "With two readings of one photo together, the eBL site's and our new one from R3, the program puts the neighbour in the first ten answers more often than with the site's reading alone. eBL is an open cuneiform database. A neighbour is another piece of the same tablet; such a pair is called a join.",
-   "ru": "По двум чтениям одного фото вместе, сайта eBL и нашему новому из R3, программа чаще ставит соседа в первую десятку ответов, чем по одному чтению сайта. eBL — открытая база клинописи. Сосед — другой кусок той же таблички; такая пара называется стыком."
+   "en": "Combining the search results from eBL’s automatic reading and our reading will put a known piece of the same tablet in the first ten more often than eBL alone.",
+   "ru": "Если объединить списки по двум чтениям, известный кусок той же таблички попадёт в десятку чаще, чем при поиске только по чтению eBL."
   },
   "goal": {
    "kind": "found_in_ten",
    "direction": "up",
    "label": {
-    "en": "how many of 100 pieces found their neighbour in the first ten",
-    "ru": "сколько из 100 кусков нашли соседа в первой десятке"
+    "en": "Top-ten hits in the repeat",
+    "ru": "Попадания в десятку при повторной проверке"
    },
    "before": {
     "value": 0.257,
     "metric": null,
     "say": {
-     "en": "66 of 257 (25.7 of 100) with one reading",
-     "ru": "66 из 257 (25,7 из 100) по одному чтению"
+     "en": "eBL alone, 66 of 257 (25.7 per 100)",
+     "ru": "Только eBL, 66 из 257 (25,7 на 100)"
     }
    },
    "after": {
     "value": 0.261,
     "metric": null,
     "say": {
-     "en": "67 of 257 (26.1 of 100) with two",
-     "ru": "67 из 257 (26,1 из 100) по двум"
+     "en": "Combined list, 67 of 257 (26.1 per 100)",
+     "ru": "Общий список, 67 из 257 (26,1 на 100)"
     }
    },
    "target": null
@@ -301,56 +301,56 @@
   "steps": [
    {
     "title": {
-     "en": "Merged two lists",
-     "ru": "Сложили два списка"
+     "en": "Combine two lists",
+     "ru": "Составили общий список"
     },
     "text": {
-     "en": "The search with each reading gives its own list. The higher a piece stands, the more points it gets: one divided by 60 plus its place. The points from both lists are added.",
-     "ru": "Поиск по каждому чтению даёт свой список. Чем выше кусок, тем больше у него баллов: единица, делённая на 60 плюс место. Баллы из двух списков складывают."
+     "en": "Each reading gave a list of pieces. We gave more points for a higher place in each list, then added the points for each piece and sorted again.",
+     "ru": "По каждому чтению получили список обломков. Чем выше место в списке, тем больше баллов. Для каждого куска сложили баллы из двух списков и заново расставили обломки."
     },
     "icon": "list"
    },
    {
     "title": {
-     "en": "Tried it out",
-     "ru": "Прикинули"
+     "en": "Try the idea",
+     "ru": "Проверили догадку"
     },
     "text": {
-     "en": "On the 193 searches of R3 there were 60 hits instead of 48, that is +6.2 per 100. This was exploration: we already knew that on these pieces the two readings hit in different searches.",
-     "ru": "На 193 поисках из R3 вышло 60 удач вместо 48, то есть +6,2 на 100. Это была разведка: уже знали, что на этих кусках чтения удачны в разных поисках."
+     "en": "We first tried 193 searches where we already knew that the two readings sometimes succeeded on different pieces. The combined list gave 60 hits and eBL gave 48.",
+     "ru": "Сначала взяли 193 поиска, где уже знали, что разные чтения порой помогают найти разные куски. Общий список дал 60 попаданий, список eBL — 48."
     },
     "icon": "search"
    },
    {
     "title": {
-     "en": "Tested afresh",
-     "ru": "Проверили заново"
+     "en": "Repeat on other pieces",
+     "ru": "Повторили на других обломках"
     },
     "text": {
-     "en": "The method was fixed and applied to another 257 pieces from 173 tablets; 43 of the pieces come from tablets of the exploration.",
-     "ru": "Способ зафиксировали и взяли другие 257 кусков со 173 табличек; 43 из этих кусков — с табличек разведки."
+     "en": "We kept the method fixed for 257 more searches. In each list we looked for a known piece of the same tablet among the first ten.",
+     "ru": "Не меняя способа, провели ещё 257 поисков. В первой десятке каждого списка искали известный кусок той же таблички."
     },
     "icon": "lock"
    },
    {
     "title": {
-     "en": "Compared with one",
-     "ru": "Сравнили с одним"
+     "en": "Check the scoring",
+     "ru": "Проверили подсчёт"
     },
     "text": {
-     "en": "For the same pieces we searched with the site's reading alone, among the same 23,288 pieces. The main count is a quick, approximate one; an exact count checked it.",
-     "ru": "Для тех же кусков искали только по чтению сайта, среди тех же 23 288 кусков. Главный счёт быстрый, приближённый; потом сверили точным."
+     "en": "The quick count decided the outcome. We checked it with exact scoring on the same pieces.",
+     "ru": "Итог определял быстрый приближённый подсчёт. На тех же обломках сверили его с точным."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Slipped in a wrong one",
-     "ru": "Подсунули чужое"
+     "en": "Try an unrelated photo",
+     "ru": "Подставили чужой снимок"
     },
     "text": {
-     "en": "As the second reading we used that of another tablet. If any second list helped, this result would rise too.",
-     "ru": "Вторым чтением взяли чтение чужой таблички. Если бы помогал любой второй список, вырос бы и этот результат."
+     "en": "To see whether any second list would help, we used a reading from an unrelated tablet for the second search.",
+     "ru": "Чтобы проверить, помогает ли любой второй список, во второй раз искали по чтению чужой таблички."
     },
     "icon": "shuffle"
    }
@@ -359,55 +359,55 @@
    "nodes": [
     {
      "id": "p",
-     "icon": "pieces",
+     "icon": "photo",
      "label": {
-      "en": "257 new pieces",
-      "ru": "257 новых кусков"
+      "en": "Two readings of each photo",
+      "ru": "Два чтения каждого фото"
      },
      "role": "input"
     },
     {
-     "id": "two",
+     "id": "a",
      "icon": "list",
      "label": {
-      "en": "Two readings merged",
-      "ru": "Два чтения вместе"
+      "en": "Add points for places in both lists",
+      "ru": "Сложили баллы за места в двух списках"
      },
      "role": "action"
     },
     {
-     "id": "one",
+     "id": "b",
      "icon": "text",
      "label": {
-      "en": "The site's reading alone",
-      "ru": "Одно чтение сайта"
+      "en": "eBL list alone",
+      "ru": "Только список eBL"
      },
      "role": "baseline"
     },
     {
-     "id": "al",
+     "id": "c",
      "icon": "shuffle",
      "label": {
-      "en": "Site plus wrong reading",
-      "ru": "Сайт плюс чужое чтение"
+      "en": "Add an unrelated list",
+      "ru": "Добавили список по чужому фото"
      },
      "role": "control"
     },
     {
-     "id": "s",
-     "icon": "search",
+     "id": "d",
+     "icon": "count",
      "label": {
-      "en": "Search for neighbour",
-      "ru": "Поиск соседа"
+      "en": "Exact count",
+      "ru": "Точный подсчёт"
      },
-     "role": "action"
+     "role": "control"
     },
     {
      "id": "r",
      "icon": "compare",
      "label": {
-      "en": "Did the gain repeat?",
-      "ru": "Повторилась ли прибавка?"
+      "en": "Did the top-ten gain repeat?",
+      "ru": "Повторился ли выигрыш в десятке?"
      },
      "role": "result"
     }
@@ -415,55 +415,63 @@
    "edges": [
     [
      "p",
-     "two"
+     "a"
     ],
     [
      "p",
-     "one"
+     "b"
     ],
     [
      "p",
-     "al"
+     "c"
     ],
     [
-     "two",
-     "s"
+     "a",
+     "d"
     ],
     [
-     "one",
-     "s"
+     "b",
+     "d"
     ],
     [
-     "al",
-     "s"
+     "a",
+     "r"
     ],
     [
-     "s",
+     "b",
+     "r"
+    ],
+    [
+     "c",
+     "r"
+    ],
+    [
+     "d",
      "r"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "Two imperfect readings of one photo are merged into one list, hoping their errors differ.",
-    "ru": "Два неточных чтения одного фото складывают в один список в надежде, что ошибки не совпадут."
+    "en": "The same piece has a place in each list. We use both places to work out where it goes in the combined list.",
+    "ru": "У одного и того же обломка есть место в каждом из двух списков. От обоих мест зависит, где он окажется в общем списке."
    }
   },
   "yes_if": {
-   "en": "On new pieces the lower end of the interval for the gain is above zero, and with a wrong reading the result clearly falls.",
-   "ru": "На новых кусках нижний край интервала прибавки выше нуля, а с чужим чтением результат надёжно падает."
+   "en": "On the new pieces, the lower end of the gain must be above zero. Adding an unrelated reading must make the search worse even at the upper end of its range.",
+   "ru": "Для новых обломков нижняя граница прибавки должна быть выше нуля. При добавлении чужого чтения даже верхняя граница изменения должна быть ниже нуля."
   },
   "no_if": {
-   "en": "On new pieces the lower end of the interval for the gain is not above zero.",
-   "ru": "На новых кусках нижний край интервала прибавки не выше нуля."
+   "en": "The lower end of the gain on the new pieces is zero or below. The first trial cannot decide the outcome.",
+   "ru": "На новых обломках нижняя граница прибавки равна нулю или ниже. Первая проба на вывод не влияет."
   },
   "rule_timing": {
-   "en": "Written before counting, but in private notes, so nobody outside can check it.",
-   "ru": "Записано до счёта, но в личных заметках: снаружи это не проверить."
+   "en": "We fixed the method and the rule before the repeat. The notes were private, so others cannot check the date.",
+   "ru": "Способ и правило записали до повторной проверки. Заметки личные, со стороны дату проверить нельзя."
   },
   "result": {
-   "en": "On 257 new pieces there were 67 hits instead of 66: 11 gained, 10 lost. That is +0.4 per 100 searches instead of +6.2 in the exploration, with a likely range of −3.1 to +3.9. An exact count gave 68 instead of 65, +1.2. With another tablet's reading it got worse: 44 hits, −8.6.",
-   "ru": "На 257 новых кусках вышло 67 удач вместо 66: 11 новых, 10 потеряно. На 100 поисков это +0,4 вместо +6,2 в разведке, вероятный интервал — от −3,1 до +3,9. Точный счёт дал 68 вместо 65, +1,2. С чужим чтением стало хуже: 44 удачи, −8,6."
+   "en": "The first trial gained 6.2 hits per 100 searches. On the new pieces we gained 11 hits and lost 10, just 0.4 extra per 100. Exact scoring gave a gain of 1.2 per 100, again with a range that includes zero. Adding an unrelated reading cost 8.6 hits per 100.",
+   "ru": "Первая проба дала прибавку 6,2 попадания на 100 поисков. На других кусках прибавилось 11 попаданий, а 10 потеряли. Выигрыш составил всего 0,4 на 100. При точном подсчёте получилось 1,2 на 100, и снова в диапазон попал ноль. С чужим чтением потеряли 8,6 попадания на 100 поисков."
   },
   "chart": {
    "metrics": [
@@ -473,62 +481,103 @@
     "wrong"
    ],
    "axis": {
-    "en": "Extra hits per 100 searches (257 new ones, 193 in the exploration)",
-    "ru": "Прибавка удач на 100 поисков (новых 257, в разведке 193)"
+    "en": "Change in top-ten hits per 100 searches",
+    "ru": "Как изменилось число попаданий в десятку на 100 поисков"
    },
    "zero": {
-    "en": "0 means two readings are no better than one",
-    "ru": "0 — два чтения не лучше одного"
+    "en": "0 means both methods had the same number of hits",
+    "ru": "0 означает, что оба способа дали поровну попаданий"
    },
-   "threshold": 0
+   "threshold": 0,
+   "labels": {
+    "explored": {
+     "en": "First trial, 193 searches",
+     "ru": "Первая проба, 193 поиска"
+    },
+    "gain": {
+     "en": "Repeat, quick count, 257 searches",
+     "ru": "Повторная проверка, быстрый подсчёт, 257 поисков"
+    },
+    "exact": {
+     "en": "Repeat, exact count, same pieces",
+     "ru": "Точный подсчёт на тех же обломках"
+    },
+    "wrong": {
+     "en": "Repeat with an unrelated second photo",
+     "ru": "Повторная проверка с чужим вторым снимком"
+    }
+   }
   },
   "meaning": {
-   "en": "For now there is no point in merging these two readings for search. And a gain found while exploring must not be accepted without a test on new pieces.",
-   "ru": "Складывать эти два чтения смысла пока нет. А прибавку, найденную в разведке, нельзя принимать без проверки на новых кусках."
+   "en": "Each reading of the photo gave us a list. We combined the ranks without changing either text. Some new pieces came from tablets used in the first trial.",
+   "ru": "По каждому чтению фото получили свой список. Сложили баллы за места в списках, а сами чтения оставили как есть. Часть обломков взяли с табличек первой пробы."
   },
   "doubt": {
-   "en": "In the exploration the gain came from pieces whose reading shows signs of the neighbour: without them there were 20 hits either way in 115 searches. 43 new pieces come from tablets of the exploration; without them it is +1.4 (−2.4 to +5.2), with the same conclusion.",
-   "ru": "В разведке прибавку дали куски, в чтении которых видны знаки соседа: без них вышло 20 удач и так и так на 115 поисков. 43 новых куска — с табличек разведки; без них +1,4 (от −2,4 до +5,2), вывод тот же."
+   "en": "The other piece could be in the photo. The first trial ended in a tie when we excluded readings that shared three consecutive signs with that piece. The notes list 43 pieces from previously used tablets, while the written account says 45 searches. Excluding repeats gave +1.4 hits per 100 (−2.4 to +5.2). A separate gain of 4.7 per 100 in the first fifty also remained uncertain with exact scoring, at +3.1 (−0.7 to +6.8).",
+   "ru": "Второй кусок мог попасть в кадр. Когда в первой пробе исключили чтения, где с ним совпали три знака подряд, получилась ничья. В заметках указаны 43 обломка с уже использованных табличек, в описании опыта — 45 поисков. Без повторов прибавка составила 1,4 на 100 (от −2,4 до +5,2). Для первых пятидесяти мест сначала получили прибавку 4,7 на 100. Точный подсчёт её не подтвердил, получилось +3,1 (от −0,7 до +6,8)."
   },
   "lost": {
-   "en": "The code is not published; the versions of the photos and readings were not recorded.",
-   "ru": "Код не выложен; версии фото и чтений не записаны."
+   "en": "Versions of the photos and automatic readings.",
+   "ru": "Версии снимков и автоматических чтений."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "23,288 pieces, by their texts.",
-     "ru": "23 288 кусков, по их текстам."
+     "en": "We searched the texts of 23,288 pieces.",
+     "ru": "Искали по текстам 23 288 обломков."
     },
     "source": "рабочие заметки, не опубликованы: src/rank5/plan6.md:4; снимок eBL 2023"
    },
    "train": {
     "text": {
-     "en": "Nothing was trained again: the new reading comes from R3, the search program from R1 (scholars' texts, 574–624 searches from 223–234 tablets).",
-     "ru": "Заново ничего не обучали: новое чтение из R3, программа поиска из R1 (тексты учёных, 574–624 поиска с 223–234 табличек)."
+     "en": "We reused the reader and the search program. The search had learned from scholars’ texts in 574–624 searches on 223–234 tablets.",
+     "ru": "Взяли готовые программы чтения и поиска. Поиск учился на текстах учёных в 574–624 поисках по 223–234 табличкам."
     },
     "source": "рабочие заметки, не опубликованы: src/ocr8/plan.md:80; data/rank5/feat-v2.pkl"
    },
    "tune": {
     "text": {
-     "en": "1 way of merging out of 4, chosen on 67 pieces with a known copy (another tablet with the same text): 1/(60 + place). Exploration: 193 searches from 95 tablets.",
-     "ru": "1 способ сложения из 4, выбран на 67 кусках с известной копией (другой табличкой с тем же текстом): 1/(60 + место). Разведка: 193 поиска с 95 табличек."
+     "en": "We chose one of four ways to combine lists on 67 pieces with a copy on another tablet. Each place earned 1/(60 + place) points. The first trial used 193 searches on 95 tablets.",
+     "ru": "Выбирали из четырёх способов на 67 обломках с копией текста на другой табличке. За место в списке давали 1/(60 + место) балла. Первая проба охватила 193 поиска по 95 табличкам."
     },
     "source": "рабочие заметки, не опубликованы: src/ocr8/plan.md:42, 45; src/ocr8/blend.py; hypotheses/R5/data-exploratory.csv"
    },
    "test": {
     "text": {
-     "en": "257 searches from 173 tablets; without hints 149 from 117. The list had 262, but in 5 the reading showed the neighbour. First count with the new reading; the result with the site's was known from R4. 43 pieces come from tablets of the exploration, 223 from tablets of R1.",
-     "ru": "257 поисков со 173 табличек; без подсказок 149 со 117. В списке было 262, у 5 в чтении виден сосед. По новому чтению искали впервые, результат по чтению сайта знали из R4. 43 куска — с табличек разведки, 223 — с табличек R1."
+     "en": "Of 262 pieces, 5 readings showed the other piece. That left 257 searches on 173 tablets, or 149 on 117 without matching triples. We already knew the eBL result, but tried the new reading here for the first time. The notes count 43 pieces from tablets in the first trial and 223 from tablets in an earlier photo test.",
+     "ru": "Из 262 обломков исключили 5, где в чтении виден второй кусок. Осталось 257 поисков по 173 табличкам, без общих троек — 149 по 117. Результат eBL уже знали, а по новому чтению искали впервые. По заметкам 43 обломка взяли с табличек первой пробы, а 223 — с табличек более раннего опыта с фото."
     },
-    "source": "hypotheses/R5/data.csv; рабочие заметки, не опубликованы: src/ocr8/plan.md:74, 94, 99; data/ocr8/indep-frozen.json, data/ocr8/frozen.json, data/rank5/ocr-q.json"
+    "source": "hypotheses/R5/data.csv; рабочие заметки, не опубликованы: src/ocr8/plan.md:74, 94, 99; data/ocr8/indep-frozen.json, data/ocr8/frozen.json, data/rank5/ocr-q.json. See also hypotheses/R5/README.md (45 searches)."
    },
    "counts": {
     "text": {
-     "en": "Quick count, 257 searches: two readings 67, one 66 (26.1 and 25.7 of 100; 11 gained, 10 lost), with another tablet's reading 44. Exact count: 68 and 65. Without hints, 149: 24 and 26, exact 25 and 25. Exploration, 193 searches: 60 and 48; without hints, 115: 20 and 20.",
-     "ru": "Быстрый счёт, 257 поисков: два чтения 67, одно 66 (26,1 и 25,7 из 100; 11 новых удач, 10 потеряно), с чужим чтением 44. Точный счёт: 68 и 65. Без подсказок, 149: 24 и 26, точный 25 и 25. Разведка, 193 поиска: 60 и 48; без подсказок, 115: 20 и 20."
+     "en": "In the repeat the combined list and eBL alone gave 67 and 66 hits (26.1 and 25.7 per 100, 11 gained and 10 lost). With an unrelated list we got 44. Exact scoring gave 68 and 65. Without matching triples the counts were 24 and 26 of 149, or 25 each with exact scoring. The trial table gives 60 and 48 of 193, or 20 each of 115 without matching triples.",
+     "ru": "В повторной проверке общий список и eBL дали 67 и 66 попаданий (26,1 и 25,7 на 100, прибавилось 11 и потеряли 10). С чужим списком вышло 44. При точном подсчёте получили 68 и 65. Без общих троек — 24 и 26 из 149, при точном подсчёте по 25. В таблице первой пробы записаны 60 и 48 из 193, без общих троек по 20 из 115."
     },
     "source": "пересчёт hypotheses/R5/data.csv, data-exact.csv и data-exploratory.csv"
+   }
+  },
+  "comparison": {
+   "total": 257,
+   "bars": [
+    {
+     "label": {
+      "en": "Combined list",
+      "ru": "Общий список"
+     },
+     "count": 67
+    },
+    {
+     "label": {
+      "en": "List from the eBL reading alone",
+      "ru": "Список только по чтению eBL"
+     },
+     "count": 66
+    }
+   ],
+   "note": {
+    "en": "The quick count allows a loss of 3.1 hits or a gain of 3.9 per 100 searches. Exact scoring also left room for no gain.",
+    "ru": "По быстрому подсчёту на 100 поисков могли потерять до 3,1 попадания или выиграть до 3,9. При точном подсчёте разницы тоже могло не быть."
    }
   }
  }

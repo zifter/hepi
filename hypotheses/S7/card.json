@@ -736,97 +736,108 @@
  },
  "page": {
   "title": {
-   "en": "Are tablets from one spot of a dig alike in size?",
-   "ru": "Похожи ли по размеру таблички из одного места раскопа?"
+   "en": "Are tablets found together at Uruk similar in size?",
+   "ru": "Похожи ли по размеру таблички, найденные рядом в Уруке?"
   },
   "answer": {
-   "en": "By our rule yes, but only slightly, and we do not know why. The look of a tablet is not enough to say where it was found.",
-   "ru": "По нашему правилу да, но совсем немного, и почему, неизвестно. Чтобы назвать место, где нашли табличку, одного вида мало."
+   "en": "Slightly. Finds grouped under the same field number tended to be closer in size. We do not know why.",
+   "ru": "Немного. Находки, которым при раскопках дали общий номер, чаще были близки по размеру. Почему — неизвестно."
   },
   "why": {
-   "en": "Many tablets have lost the record of where they were found. If tablets that lay together were alike in thickness, width and height, their look would help to bring a scattered set back together. Lying side by side is no guarantee, though: finds could be mixed up.",
-   "ru": "У многих табличек потеряна запись о том, где их нашли. Будь таблички, лежавшие вместе, похожи по толщине, ширине и длине, вид помогал бы собрать разрозненный комплект. Но находка рядом не гарантия: вещи могли перепутать."
+   "en": "For many tablets we have lost the record of where they were found. If tablets found together are similar in size, measurements might suggest where to look first.",
+   "ru": "Для многих табличек утрачены записи о месте находки. Если найденные рядом таблички похожи по размеру, их измерения подскажут, с какого места начать проверку."
   },
   "claim": {
-   "en": "In Uruk, two tablets that the excavators put under one field number are closer in size than two tablets from different places of the dig, if period, genre, museum and group of publication are the same.",
-   "ru": "В Уруке две таблички, записанные раскопщиками под одним полевым номером, ближе по размеру, чем две таблички из разных мест раскопа, если эпоха, жанр, музей и группа издания одни и те же."
+   "en": "Given a tablet from Uruk, a find with the same main excavation number will be closer in size than one from a different spot in at least 55% of comparisons.",
+   "ru": "Для таблички из Урука находка с тем же основным полевым номером окажется ближе по размеру, чем находка из другого места, хотя бы в 55% сравнений."
   },
   "goal": {
    "kind": "own_vs_other",
    "direction": "up",
    "label": {
-    "en": "how often a tablet of the same lot is closer in size than one from another place",
-    "ru": "как часто табличка из того же лота ближе по размеру, чем табличка из другого места"
+    "en": "How often the find with the same field number was closer in size",
+    "ru": "Как часто находка с общим полевым номером была ближе по размеру"
    },
    "before": {
     "value": 0.5,
     "metric": null,
     "say": {
-     "en": "50 of 100, a coin toss",
-     "ru": "50 из 100, бросок монеты"
+     "en": "At 50% the two alternatives tie",
+     "ru": "При 50% оба варианта равны"
     }
    },
    "after": {
     "value": 0.576,
     "metric": "sizes",
     "say": {
-     "en": "57.6 of 100",
-     "ru": "57,6 из 100"
+     "en": "57.6% across find spots",
+     "ru": "57,6% в среднем по местам находок"
     }
    },
    "target": {
     "value": 0.55,
     "metric": null,
     "say": {
-     "en": "at least 55 of 100",
-     "ru": "не меньше 55 из 100"
+     "en": "At least 55% for all three dimensions together",
+     "ru": "Не меньше 55% по трём размерам вместе"
     }
    }
   },
   "steps": [
    {
     "title": {
-     "en": "Take what was measured",
-     "ru": "Взять измеренное"
+     "en": "Read the excavation records",
+     "ru": "Разобрали записи раскопок"
     },
     "text": {
-     "en": "The CDLI catalogue gives sizes and field numbers. All finds under one main field number are a lot; lots with the same description of the spot are one place.",
-     "ru": "Каталог CDLI даёт размеры и полевые номера. Находки под одним главным номером — это лот; лоты с одинаковым описанием точки — одно место."
+     "en": "We grouped finds under one main field number in the CDLI catalogue. Several groups can come from the same place if the catalogue links them or gives the same location details.",
+     "ru": "По каталогу CDLI собрали в одну группу находки с одним и тем же основным полевым номером. Несколько групп могли относиться к одному месту, если на это указывали ссылки или описание места в каталоге."
     },
     "icon": "list"
    },
    {
     "title": {
-     "en": "Split by place",
-     "ru": "Разделить по местам"
+     "en": "Keep each place together",
+     "ru": "Разделили данные по местам"
     },
     "text": {
-     "en": "One half to find mistakes, the other opened once. No place is in both.",
-     "ru": "Одна половина для поиска ошибок, другую открыли один раз. Ни одно место не попало в обе."
+     "en": "We used one half to look for mistakes and kept the other for the test. No place appeared in both.",
+     "ru": "На первой половине искали ошибки, вторую оставили для проверки. Все находки из одного места попадали в одну половину."
     },
     "icon": "shuffle"
    },
    {
     "title": {
-     "en": "Compare like with like",
-     "ru": "Сравнить подобное"
+     "en": "Compare three finds",
+     "ru": "Сопоставили три находки"
     },
     "text": {
-     "en": "For each tablet: is one of its lot closer in thickness, width and height than one from another place? Period, genre, museum and group of publication are the same.",
-     "ru": "Для каждой таблички: ближе ли к ней по толщине, ширине и длине табличка её лота, чем табличка из другого места? Эпоха, жанр, музей и группа издания одни."
+     "en": "For each tablet we compared a find from its group with one from another place and square. We matched period, kind of text, museum and publication group. We counted a tie as half a win.",
+     "ru": "К каждой табличке брали находку из её группы и находку из другого места и квадрата раскопа. Совпадали эпоха, вид текста, музей и группа издания. За ничью давали полпобеды."
     },
     "icon": "measure"
    },
    {
     "title": {
-     "en": "Look for other reasons",
-     "ru": "Искать другие причины"
+     "en": "Check whether breakage matters",
+     "ru": "Проверили влияние сколов"
     },
     "text": {
-     "en": "Thickness alone among pieces of similar area, and only large lots, where two pieces of one tablet are rare.",
-     "ru": "Отдельно толщина среди кусков близкой площади и отдельно большие лоты, где два куска одной таблички редки."
+     "en": "We compared thickness alone for pieces of similar area. We repeated both checks in groups of 10 or more, where two pieces are less likely to be from one tablet.",
+     "ru": "У обломков близкой площади сравнили одну толщину. Обе проверки повторили в группах от 10 находок, где реже попадаются два куска одной таблички."
     },
     "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Give each place equal weight",
+     "ru": "Уравняли вклад разных мест"
+    },
+    "text": {
+     "en": "We averaged results first by tablet, then by group and finally by place. To see how much the result could vary we drew new samples of whole places.",
+     "ru": "Сначала усреднили результаты для каждой таблички, потом для каждой группы и каждого места. Чтобы оценить разброс, много раз заново выбирали места со всеми их находками."
+    },
+    "icon": "count"
    }
   ],
   "flow": {
@@ -835,8 +846,8 @@
      "id": "in",
      "icon": "pieces",
      "label": {
-      "en": "Tablets of Uruk",
-      "ru": "Таблички Урука"
+      "en": "Measured finds from Uruk",
+      "ru": "Измеренные находки Урука"
      },
      "role": "input"
     },
@@ -844,8 +855,8 @@
      "id": "own",
      "icon": "measure",
      "label": {
-      "en": "Same lot",
-      "ru": "Тот же лот"
+      "en": "Compare with the same field group",
+      "ru": "Сравнить с находкой своей группы"
      },
      "role": "action"
     },
@@ -853,8 +864,8 @@
      "id": "oth",
      "icon": "measure",
      "label": {
-      "en": "Another place",
-      "ru": "Другое место"
+      "en": "A find from another place",
+      "ru": "Находка из другого места"
      },
      "role": "baseline"
     },
@@ -862,8 +873,8 @@
      "id": "ctl",
      "icon": "compare",
      "label": {
-      "en": "Thickness; large lots",
-      "ru": "Толщина; большие лоты"
+      "en": "Thickness alone and large groups",
+      "ru": "Только толщина и отдельно крупные группы"
      },
      "role": "control"
     },
@@ -871,8 +882,8 @@
      "id": "res",
      "icon": "count",
      "label": {
-      "en": "Which is closer?",
-      "ru": "Кто ближе?"
+      "en": "Which is closer in size?",
+      "ru": "Что ближе по размеру?"
      },
      "role": "result"
     }
@@ -906,87 +917,131 @@
   },
   "scene": {
    "idea": {
-    "en": "Two spots of one dig. Does each have tablets of its own size?",
-    "ru": "Две точки одного раскопа. Свой ли размер у табличек в каждой?"
+    "en": "Start with one tablet. Compare it with a second find from its group and a third from a different spot on the dig.",
+    "ru": "Возьмите одну табличку. Сравните с ней ещё две находки — из той же группы и из другого места раскопа."
    }
   },
   "yes_if": {
-   "en": "A tablet of the same lot is closer at least 55 times in 100, and even the cautious end of the interval is above 50. Thickness alone and the large lots must also stay above 50.",
-   "ru": "Табличка своего лота ближе хотя бы 55 раз из 100, и даже осторожный край интервала выше 50. Одна толщина и большие лоты тоже должны остаться выше 50."
+   "en": "The score for all three dimensions must reach 55%. Its lower bound must exceed 50%. The lower bound must also exceed 50% for thickness alone and for both methods in groups of at least 10 tablets.",
+   "ru": "По трём размерам вместе нужно набрать не меньше 55% при нижней границе выше 50%. Нижняя граница должна быть выше 50% и для одной толщины. В группах от 10 табличек этого требуем для обоих способов."
   },
   "no_if": {
-   "en": "Even the upper end of the interval is below 55 of 100.",
-   "ru": "Даже верхний край интервала ниже 55 из 100."
+   "en": "Even the upper end for the three dimensions together is below 55%.",
+   "ru": "По трём размерам вместе даже верхняя граница ниже 55%."
   },
   "rule_timing": {
-   "en": "The rule was written before the count, in private notes. A separate reviewer should have read the code before the second half was opened. That step was skipped; the code was reviewed only afterwards, which does not replace it.",
-   "ru": "Правило записали до счёта, в личных заметках. До открытия второй половины код должен был прочитать отдельный рецензент. Этот шаг пропустили; рецензент прочитал код только потом, и это не замена."
+   "en": "A critic read the rule in private notes before counting. We kept the thresholds and later grouped one intermediate outcome under “not proven”. We missed the separate code review before opening the second half. That review came only after the count.",
+   "ru": "Критик прочёл правило в личных заметках до подсчёта. Пороги сохранили, один промежуточный исход позднее отнесли к «не доказано». До открытия второй половины пропустили отдельную проверку кода. Её провели уже после подсчёта."
   },
   "result": {
-   "en": "A tablet of the same lot was closer in 57.6 of 100 comparisons, a coin toss gives 50. The rule is met, but the link is weak. Counted afterwards: without neighbours in the museum's list only 82 of the 124 places are left, and there it is 53.9 of 100, which may be a coin toss; with the neighbours the same tablets give 55.1. When the places were split in other ways, the whole rule came out in 8 halves of 20. For rooms at Nuzi, another site, no link was shown; that test was too small to see a weak one.",
-   "ru": "Табличка своего лота оказалась ближе в 57,6 сравнения из 100, бросок монеты даёт 50. Правило выполнено, но связь слабая. Посчитано потом: без соседей по музейной описи остаются 82 места из 124, и там выходит 53,9 из 100, а это может быть и бросок монеты; с соседями у тех же табличек 55,1. Когда места делили иначе, всё правило выполнилось в 8 половинах из 20. Для комнат Нузи, другого памятника, связь не показана; для слабой связи та проверка мала."
+   "en": "The find with the same field number scored 57.6% across places. Thickness alone gave 54.3% for pieces of similar area. In groups of at least 10 tablets we got 58.2% and 54.7% respectively. In a separate task we tried naming the place. For 1,314 tablets the right place came first 307 times by size, 424 by number of finds and 533 using both. A list usually had 10 places.",
+   "ru": "Находка с тем же полевым номером выиграла в среднем по местам в 57,6% сравнений. По одной толщине у кусков близкой площади получилось 54,3%. В группах от 10 табличек вышло соответственно 58,2% и 54,7%. Отдельно пробовали определить место находки для 1 314 табличек. По размерам верное место оказалось первым 307 раз, по числу находок — 424, по обоим признакам — 533. Обычно в списке было 10 мест."
   },
   "chart": {
    "metrics": [
     "sizes",
     "thickness",
+    "sizes10",
+    "thickness10",
     "no_neighbours",
-    "nuzi"
+    "all_pairs"
    ],
    "axis": {
-    "en": "how many comparisons of 100 the tablet of the same lot or room wins",
-    "ru": "сколько сравнений из 100 выигрывает табличка своего лота или комнаты"
+    "en": "Wins per 100 comparisons, averaged across places",
+    "ru": "Победы на 100 сравнений в среднем по местам"
    },
    "zero": {
-    "en": "0.5: a coin toss",
-    "ru": "0.5: бросок монеты"
+    "en": "At 50 the alternatives do equally well",
+    "ru": "При 50 оба варианта выигрывают одинаково часто"
    },
-   "threshold": 0.55
+   "threshold": 0.55,
+   "labels": {
+    "sizes": {
+     "en": "Three dimensions, 124 places",
+     "ru": "Три размера, 124 места"
+    },
+    "thickness": {
+     "en": "Thickness alone, similar area",
+     "ru": "Только толщина при близкой площади"
+    },
+    "sizes10": {
+     "en": "Three dimensions, groups of 10 or more",
+     "ru": "Три размера, группы от 10 находок"
+    },
+    "thickness10": {
+     "en": "Thickness, groups of 10 or more",
+     "ru": "Толщина, группы от 10 находок"
+    },
+    "no_neighbours": {
+     "en": "Later check, nearby museum numbers excluded, 82 places",
+     "ru": "Дополнительная проверка без близких музейных номеров, 82 места"
+    },
+    "all_pairs": {
+     "en": "Same tablets, nearby numbers included",
+     "ru": "Те же таблички с близкими номерами в подсчёте"
+    }
+   }
   },
   "meaning": {
-   "en": "The look is a weak hint and not enough to name the place. Put in order by the number of finds alone, the right place came first for 424 of 1,314 tablets; with the look added, for 533. In six cases of ten the first place is still wrong, and these lists were short: usually 10 places of the same period, genre, museum and group of publication. Size is a weak hint about where to look first. We did not test it as an argument for a join.",
-   "ru": "Вид — слабая подсказка: чтобы назвать место, его мало. Если ставить места по одному числу находок, верное было первым у 424 табличек из 1 314, а если добавить вид, у 533. В шести случаях из десяти первое место всё равно неверное, а списки были короткими: обычно 10 мест той же эпохи, жанра, музея и группы издания. Размер — слабая подсказка, где смотреть сначала. Как довод за стык мы его не проверяли."
+   "en": "Even finds from different places were a little alike if their museum numbers were close. Size alone cannot locate a find. We did not test whether it links pieces of one tablet.",
+   "ru": "Даже находки из разных мест немного похожи, если их музейные номера близки. Одних размеров мало, чтобы установить место находки. Помогают ли они подбирать куски одной таблички, здесь не проверяли."
   },
   "doubt": {
-   "en": "The cause is not known. Tablets with neighbouring museum numbers are slightly alike even when they come from different places: 54.7 of 100, counted afterwards. Most records are broken pieces, so their width and height often say how the clay broke. The catalogue says neither who measured nor whether the surface is lost. And most of these tablets were thrown out in antiquity as fill: this is no test of an archive on its shelf.",
-   "ru": "Причина неизвестна. Таблички с соседними музейными номерами немного похожи, даже если найдены в разных местах: 54,7 из 100, посчитано потом. Большинство записей — обломки, и ширина с длиной часто говорят лишь о том, как раскололась глина. Кто мерил и цела ли поверхность, каталог не сообщает. И большинство этих табличек ещё в древности выбросили в засыпку: архив на полке так не проверить."
+   "en": "Later we excluded pairs with museum numbers at most 3 apart. That left 82 of 124 places. On the same tablets the score was 53.9% without those pairs and 55.1% with them. Nearby numbers from different places scored 54.7%. The full rule held in 8 of 20 other, overlapping halves. At Nuzi a smaller check by room was inconclusive. Most Uruk finds are fragments from ancient fill. Their size may reflect how they broke. The catalogue does not say who measured them or how much surface was lost.",
+   "ru": "Позже исключили пары, чьи музейные номера различались не больше чем на 3. Осталось 82 места из 124. Для тех же табличек без этих пар получили 53,9%, с ними — 55,1%. У соседей по музейной описи из разных мест получилось 54,7%. При другом делении все условия выполнились в 8 из 20 половин. В них повторялись одни и те же места. Меньшая проверка по комнатам в Нузи ясного ответа не дала. Большинство находок Урука — обломки из древней засыпки. Размеры могут зависеть от того, как раскололась глина. Кто измерял куски и сколько поверхности утрачено, каталог не сообщает."
   },
   "lost": null,
   "sizes": {
    "base": {
     "text": {
-     "en": "4,352 measured tablets of Uruk with a field number, from 902 lots.",
-     "ru": "4 352 измеренные таблички Урука с полевым номером, из 902 лотов."
+     "en": "CDLI listed measurements and field numbers for 4,352 Uruk tablets in 902 groups.",
+     "ru": "В каталоге CDLI нашлись размеры и полевые номера для 4 352 табличек из Урука. Они образовали 902 группы."
     },
     "source": "src/same_lot.py, first line of its output"
    },
    "train": {
     "text": {
-     "en": "None: nothing is trained.",
-     "ru": "Нет: программа ничему не учится."
+     "en": "The method needed no training.",
+     "ru": "Обучение не требовалось."
     },
     "source": "nothing is trained"
    },
    "tune": {
     "text": {
-     "en": "1,615 tablets from 121 lots and 103 places. Nothing was chosen on them.",
-     "ru": "1 615 табличек из 121 лота и 103 мест. По ним ничего не выбирали."
+     "en": "We checked for mistakes on 1,615 tablets from 121 groups at 103 places. We did not choose settings on these tablets. Thickness alone fell short of the success condition here.",
+     "ru": "Искали ошибки на 1 615 табличках из 121 группы и 103 мест. Настройки по ним не выбирали. Здесь одна толщина не прошла условие успеха."
     },
     "source": "src/same_lot.py, output for the tuning half"
    },
    "test": {
     "text": {
-     "en": "1,670 tablets from 160 lots and 124 places, opened once. Beside them 648 tablets from 40 rooms at Nuzi.",
-     "ru": "1 670 табличек из 160 лотов и 124 мест, открыты один раз. Рядом 648 табличек из 40 комнат Нузи."
+     "en": "The main check used 1,670 tablets in 160 groups from 124 places. We treated 617 unpublished records as a single publication group. Separately we checked 648 tablets from 40 rooms at Nuzi.",
+     "ru": "Основная проверка охватила 1 670 табличек из 160 групп и 124 мест. Все 617 неопубликованных записей объединили в одну группу издания. Отдельно проверили 648 табличек из 40 комнат в Нузи."
     },
     "source": "src/same_lot.py, output for the held-out half"
    },
    "counts": {
     "text": {
-     "en": "57.6 of 100 comparisons on average over 124 places. This is a share of comparisons, not of tablets whose place was found.",
-     "ru": "57,6 сравнения из 100 в среднем по 124 местам. Это доля сравнений, а не табличек, у которых нашли место."
+     "en": "The main score averaged 57.6% over 124 places. The check in larger groups used 995 tablets from 35 groups at 23 places.",
+     "ru": "В среднем по 124 местам получилось 57,6%. В проверку по крупным группам вошли 995 табличек из 35 групп и 23 мест."
     },
-    "source": "hypotheses/S7/data.csv: mean over 124 places"
+    "source": "hypotheses/S7/data.csv: mean over 124 places; hypotheses/S7/README.md"
+   }
+  },
+  "comparison": {
+   "halfway": true,
+   "bars": [
+    {
+     "label": {
+      "en": "Thickness and both dimensions of the face",
+      "ru": "Толщина и оба размера лицевой стороны"
+     },
+     "metric": "sizes"
+    }
+   ],
+   "note": {
+    "en": "The mark shows half. Each of the 124 places counts equally. The range from 54.3% to 61% stays above half. We tested how often size suggests the right place separately.",
+    "ru": "Черта отмечает половину. Каждое из 124 мест учитывали наравне с остальными. Весь диапазон от 54,3% до 61% выше половины. Как часто по размеру удавалось угадать место, проверяли отдельно."
    }
   }
  }

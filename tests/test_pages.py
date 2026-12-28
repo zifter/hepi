@@ -17,6 +17,16 @@ def wrong(change):
     return C.page_problems(c, C.entry("R5"))
 
 
+class Bars(unittest.TestCase):
+    def test_wrong_bar_is_refused(self):
+        """A bar with a changed count, or a changed total, does not pass."""
+        for field, bad in (("count", 70), ("count", -1), ("total", 97)):
+            c = copy.deepcopy(CARDS["R7"])
+            plot = c["page"]["comparison"]
+            (plot["bars"][0] if field == "count" else plot)[field] = bad
+            self.assertTrue(any("comparison" in x for x in C.page_problems(c, C.entry("R7"))), (field, bad))
+
+
 class Planned(unittest.TestCase):
     def test_no_verdict_before_the_count(self):
         """A planned test shows that it is planned, claims no number and links to what was seen before."""
@@ -54,6 +64,41 @@ class Texts(unittest.TestCase):
 class Pages(unittest.TestCase):
     def test_every_hypothesis_has_its_drawing(self):
         self.assertEqual(set(scenes.SCENES), set(CARDS))
+
+    def test_one_example_above_the_folds(self):
+        for i, card in CARDS.items():
+            main = page.html(i, card, list(CARDS), None, None).split("<main>")[1]
+            overview, compare, *_ = main.split("<details>")
+            self.assertEqual(overview.count('aria-labelledby="scene-'), 1, i)
+            self.assertEqual(compare.count('aria-labelledby="scene-'), 1, i)
+            for key in ("true", "false"):
+                self.assertEqual(main.count(f'id="scene-{key}"'), 1, i)
+            self.assertLessEqual(main.count('<dl class="glossary">'), 1, i)
+            if i in ("K1", "T14", "G1", "T7"):
+                self.assertIn('<dl class="glossary">', overview)
+            if '<figure class="comparison">' in overview:
+                self.assertLess(overview.index('<figure class="comparison">'), overview.index('<figure class="idea'), i)
+
+    def test_program_names_on_the_chart_and_links_in_the_details(self):
+        c = CARDS["T14"]
+        html = page.html("T14", c, list(CARDS), None, None)
+        for code in ("K6", "T13"):
+            self.assertNotIn(code, page.comparison(c))
+            self.assertNotIn(code, page.chart(c, c["page"]))
+            self.assertIn(f'href="{code}.html">{code}</a>', html.split("<details>", 1)[1])
+
+    def test_catalogue_answers(self):
+        for i, (en, ru) in build_site.ANSWERS.items():
+            c = CARDS[i]
+            self.assertEqual(set(C.figures(en)), set(C.figures(ru, "ru")), i)
+            source = [C.entry(i)] + [text["en"] for _, text in C.page_texts(c["page"])]
+            figures = {float(n) for text in source for n in C.figures(text)}
+            for n in C.figures(en):
+                self.assertTrue(any(C.same(n, value) for value in figures), (i, n))
+            for answer in (en, ru):
+                self.assertEqual(len(re.findall(r"[.!?](?:\s|$)", answer)), 1, i)
+            plan = c | {"status": "planned", "page": c["page"] | {"answer": C.PLANNED}}
+            self.assertEqual(build_site.one(i, plan, [])["answer"], build_site.two(C.PLANNED))
 
     def test_without_a_script(self):
         order = list(CARDS)

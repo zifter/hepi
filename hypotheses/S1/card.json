@@ -234,88 +234,88 @@
  },
  "page": {
   "title": {
-   "en": "Do the ends of text lines on photos show which two pieces fit?",
-   "ru": "Видно ли по концам строк на фото, какие два куска подходят?"
+   "en": "Can the spacing between signs show which pieces go together?",
+   "ru": "Видно ли по расстоянию между знаками, какие куски подходят?"
   },
   "answer": {
-   "en": "The gap between line ends did not reveal joins (pieces of one tablet): a join ranked above a pair from different tablets in 2,387 comparisons of 4,947, almost as in guessing. There are only 17 joins, so a useful result is still possible.",
-   "ru": "По просвету между концами строк стыки (куски одной таблички) узнать не удалось: стык встал выше пары из разных табличек в 2 387 сравнениях из 4 947, почти как при угадывании. Но стыков всего 17, полезный результат ещё возможен."
+   "en": "We could not show that the gaps were more even for pieces of the same tablet.",
+   "ru": "Не удалось показать, что у кусков одной таблички просветы между знаками ровнее."
   },
   "why": {
-   "en": "Two touching pieces of one tablet share one broken line. If the fit could be seen on ordinary museum photos, joins (pieces of one tablet) could be found without holding them in hand.",
-   "ru": "У двух касающихся кусков одной таблички общая линия излома. Если бы совпадение было видно на обычных музейных фото, стыки (куски одной таблички) можно было бы находить, не держа их в руках."
+   "en": "A line of writing may begin on one piece and end on another. Could a museum photo help us decide which pieces to try side by side?",
+   "ru": "Начало строки может уцелеть на одном обломке, а конец на другом. Как по музейным снимкам выбрать куски, которые стоит приложить друг к другу?"
   },
   "claim": {
-   "en": "If two pieces are laid side by side with their lines matched, the gap between the outermost signs of the lines is more even for a join (pieces of one tablet) than for pieces of different tablets.",
-   "ru": "Если положить два куска рядом, совместив строки, просвет между крайними знаками строк у стыка (кусков одной таблички) ровнее, чем у кусков разных табличек."
+   "en": "If the pieces belong together, the distance from the last sign on the left to the first on the right should vary less from line to line.",
+   "ru": "Если куски подходят, расстояние от последнего знака слева до первого справа будет меньше меняться от строки к строке."
   },
   "goal": {
    "kind": "own_vs_other",
    "direction": "up",
    "label": {
-    "en": "how many comparisons of 100 rank a join above a pair of pieces from different tablets",
-    "ru": "в скольких сравнениях из 100 стык стоит выше пары кусков от разных табличек"
+    "en": "How often the known pair had more even spacing",
+    "ru": "Как часто у известной пары просветы были ровнее"
    },
    "before": null,
    "after": {
     "value": 0.483,
     "metric": "score",
     "say": {
-     "en": "48, almost guessing",
-     "ru": "48, почти угадывание"
+     "en": "48 per 100 comparisons",
+     "ru": "48 на 100 сравнений"
     }
    },
    "target": {
     "value": 0.6,
     "metric": null,
     "say": {
-     "en": "60 would already be useful",
-     "ru": "польза началась бы с 60"
+     "en": "60 per 100 would be useful",
+     "ru": "Для практики важны 60 на 100 сравнений"
     }
    }
   },
   "steps": [
    {
     "title": {
-     "en": "Took photos",
-     "ru": "Взяли фото"
+     "en": "Choose photos with readable lines",
+     "ru": "Отобрали снимки с разборчивыми строками"
     },
     "text": {
-     "en": "Real pieces: 17 joins with readable lines on both pieces. In 9 the pieces touch, in 8 there is a gap between them.",
-     "ru": "Настоящие куски: 17 стыков, где строки читаются на обоих кусках. В 9 куски касаются, в 8 между ними промежуток."
+     "en": "We knew that each of 17 pairs came from a single tablet. In 9 pairs the edges meet. In 8 some clay is missing between the pieces.",
+     "ru": "Взяли 17 пар, где оба куска заведомо от одной таблички. У 9 пар края сходятся, у 8 между кусками недостаёт глины."
     },
     "icon": "photo"
    },
    {
     "title": {
-     "en": "Matched the lines",
+     "en": "Line up the writing",
      "ru": "Совместили строки"
     },
     "text": {
-     "en": "The program slid one piece along the other, matching at least 3 lines, only to its left or right, and kept the best position.",
-     "ru": "Программа сдвигала один кусок вдоль другого, совмещая не меньше 3 строк, только слева или справа, и брала лучшее положение."
+     "en": "The program tried placing one piece to the left or right of the other. It slid the pieces up and down to find the best match across at least 3 lines.",
+     "ru": "Программа ставила один обломок слева или справа от другого и сдвигала вверх и вниз. Выбирала положение, в котором лучше всего совпали хотя бы 3 строки."
     },
     "icon": "text"
    },
    {
     "title": {
-     "en": "Measured the gap",
-     "ru": "Измерили просвет"
+     "en": "Measure the gaps",
+     "ru": "Измерили просветы"
     },
     "text": {
-     "en": "How even is the gap between the outermost recognised signs of the lines? The edge of the clay itself was not traced.",
-     "ru": "Насколько ровный просвет между крайними распознанными знаками строк? Сам край глины не обводили."
+     "en": "For each line we measured the gap between the two nearest signs the program could recognise across the break. We checked how much the gap varied.",
+     "ru": "В каждой строке по обе стороны разрыва нашли ближайшие знаки, которые распознала программа. Измерили расстояние между ними и проверили, как оно меняется от строки к строке."
     },
     "icon": "measure"
    },
    {
     "title": {
-     "en": "Against false pairs",
-     "ru": "Против чужих пар"
+     "en": "Change the second piece",
+     "ru": "Подставили другие куски"
     },
     "text": {
-     "en": "The same was done with 291 false pairs from the same pieces: the first piece of one join with the second of another, writing of one period.",
-     "ru": "То же сделали с 291 чужой парой из этих же кусков: первый кусок одного стыка и второй другого, письмо одной эпохи."
+     "en": "We paired pieces from different tablets of the same period and repeated the steps. We compared each known pair with each of these 291 pairs.",
+     "ru": "Составили 291 пару из кусков разных табличек одной эпохи. Повторили измерения и каждую известную пару сравнили со всеми такими парами."
     },
     "icon": "compare"
    }
@@ -326,8 +326,8 @@
      "id": "in",
      "icon": "photo",
      "label": {
-      "en": "Photos of 17 joins",
-      "ru": "Фото 17 стыков"
+      "en": "Photos of known pairs",
+      "ru": "Фото известных пар"
      },
      "role": "input"
     },
@@ -335,8 +335,8 @@
      "id": "base",
      "icon": "pieces",
      "label": {
-      "en": "291 false pairs",
-      "ru": "291 чужая пара"
+      "en": "Pieces from different tablets",
+      "ru": "Куски разных табличек"
      },
      "role": "baseline"
     },
@@ -344,8 +344,8 @@
      "id": "row",
      "icon": "text",
      "label": {
-      "en": "Lines matched",
-      "ru": "Строки совмещены"
+      "en": "Line up the rows",
+      "ru": "Совместить строки"
      },
      "role": "action"
     },
@@ -353,8 +353,8 @@
      "id": "our",
      "icon": "measure",
      "label": {
-      "en": "Evenness of the gap",
-      "ru": "Ровность просвета"
+      "en": "Measure gaps between signs",
+      "ru": "Измерить просветы между знаками"
      },
      "role": "action"
     },
@@ -362,8 +362,8 @@
      "id": "tch",
      "icon": "pieces",
      "label": {
-      "en": "Only 9 touching joins",
-      "ru": "Только 9 касающихся"
+      "en": "Only pieces whose edges meet",
+      "ru": "Только пары с общим изломом"
      },
      "role": "control"
     },
@@ -371,8 +371,8 @@
      "id": "res",
      "icon": "count",
      "label": {
-      "en": "No difference seen",
-      "ru": "Разницы не видно"
+      "en": "Which pair has more even gaps?",
+      "ru": "У какой пары просветы ровнее?"
      },
      "role": "result"
     }
@@ -406,25 +406,25 @@
   },
   "scene": {
    "idea": {
-    "en": "Two pieces are lined up by their lines of text, and the gap between the signs is measured.",
-    "ru": "Два куска совмещены по строкам, между знаками измеряют просвет."
+    "en": "Compare the marks between the signs from one line to the next. The pair on the left belongs to one tablet. The pair on the right comes from different tablets.",
+    "ru": "Сравните длину мерок от строки к строке. Слева два куска одной таблички, справа — разных."
    }
   },
   "yes_if": {
-   "en": "The whole interval lies above 50 of 100.",
-   "ru": "Весь интервал лежит выше 50 из 100."
+   "en": "The known pair wins more than 50% of comparisons even at the lower end of the range.",
+   "ru": "Даже по нижней границе оценки известная пара выигрывает больше 50% сравнений."
   },
   "no_if": {
-   "en": "The upper end of the interval is below 60 of 100.",
-   "ru": "Верхний край интервала ниже 60 из 100."
+   "en": "Even the upper end is below 60%.",
+   "ru": "Даже верхняя граница ниже 60%."
   },
   "rule_timing": {
-   "en": "Put into this form later, when the result was already known.",
-   "ru": "Приведено к этому виду позже, когда результат уже знали."
+   "en": "We wrote the rule in this form after seeing the results.",
+   "ru": "Правило в таком виде записали, когда уже знали результат."
   },
   "result": {
-   "en": "A join ranked above a false pair in 2,387 comparisons of 4,947: 48 of 100, where 50 is guessing. The interval runs from 33 to 63: both no use and a small use fit in. The 9 touching joins gave 43 of 100 (1,128 of 2,619), the 8 with a gap 54 (1,259 of 2,328).",
-   "ru": "Стык оказался выше чужой пары в 2 387 сравнениях из 4 947: 48 из 100, где 50 — угадывание. Интервал от 33 до 63: помещается и полная бесполезность, и небольшая польза. У 9 касающихся стыков 43 из 100 (1 128 из 2 619), у 8 с промежутком 54 (1 259 из 2 328)."
+   "en": "The known pair had more even spacing in 2,387 of 4,947 comparisons (48 per 100). Restricting the count to pieces whose edges meet gave 43 wins per 100. Pairs with missing clay between them scored 54 per 100. We do not use spacing to match pieces at present.",
+   "ru": "У известной пары просветы оказались ровнее в 2 387 сравнениях из 4 947 (48 на 100). Когда края кусков соприкасались, получилось 43 выигрыша на 100 сравнений. Когда между ними не хватало глины, вышло 54 на 100. Пока мы не подбираем куски по этим расстояниям."
   },
   "chart": {
    "metrics": [
@@ -432,60 +432,70 @@
     "touching"
    ],
    "axis": {
-    "en": "chance to rank a join above a pair from different tablets",
-    "ru": "шанс поставить стык выше пары из разных табличек"
+    "en": "Comparisons won by the known pair per 100",
+    "ru": "Сколько сравнений из 100 выиграла известная пара"
    },
    "zero": {
-    "en": "50 of 100 is guessing",
-    "ru": "50 из 100 — угадывание"
+    "en": "At 50 the two pairs win equally often",
+    "ru": "При 50 обе пары выигрывают одинаково часто"
    },
-   "threshold": 0.6
+   "threshold": 0.6,
+   "labels": {
+    "score": {
+     "en": "All 17 known pairs",
+     "ru": "Все 17 известных пар"
+    },
+    "touching": {
+     "en": "Only the 9 pairs whose edges meet",
+     "ru": "Только 9 пар, где края сходятся"
+    }
+   }
   },
   "meaning": {
-   "en": "We do not match pieces this way for now. What was tested is the ends of the lines; the outline of the clay itself was not.",
-   "ru": "Пока так куски не сличаем. Проверяли концы строк; контур самой глины здесь не проверяли."
+   "en": "We lined up the rows in photos and measured the gaps across the break. We did not trace the edges of the clay. With only 17 known pairs, we could have missed a useful difference.",
+   "ru": "На фото совмещали строки и измеряли расстояния между знаками по обе стороны разрыва. Край глины не обводили. Известных пар всего 17, поэтому мы могли пропустить полезную разницу."
   },
   "doubt": {
-   "en": "In 8 joins of 17 only 3 lines could be matched. Places above and below were not tried. On 25 December 2026 the verdict changed from “does not work” to “not proven”: a useful result still fits the interval.",
-   "ru": "У 8 стыков из 17 совместились лишь 3 строки. Положения сверху и снизу не пробовали. 25 декабря 2026 вывод сменили с «не работает» на «не доказано»: полезный результат ещё помещается в интервал."
+   "en": "In 8 of the 17 pairs we could line up only 3 rows. We never tried placing one piece above the other. On 25 December 2026 the team changed the verdict from “fell short” to “not proven” because the range still includes a useful result.",
+   "ru": "У 8 пар из 17 удалось совместить всего 3 строки. Положение одного куска над другим не проверяли. 25 декабря 2026 года вывод сменили с «цель не достигнута» на «не доказано». Разброс всё ещё допускает полезную разницу."
   },
   "lost": {
-   "en": "The code is not published; which version of the photos was used is not recorded.",
-   "ru": "Код не выложен; какая версия фотографий взята, не записано."
+   "en": "The code is unpublished. The notes do not identify the version of the photos.",
+   "ru": "Код не опубликован. Версию фотографий не записали."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "Not a search: 60 known joins chosen for photos, 24 usable; in 19 the photo shows an already glued tablet",
-     "ru": "Не поиск, а известные пары: для фото выбрали 60 стыков, годных 24; у 19 на снимке уже склеенная табличка"
+     "en": "We chose 60 known pairs. In 19 the photo showed the pieces already glued together, so we left them out. After other exclusions, 24 usable pairs remained.",
+     "ru": "Выбрали 60 известных пар. У 19 на снимке куски уже склеены, их исключили. После остальных исключений осталось 24 годные пары."
     },
     "source": "tablet-joins src/photo_get.py; src/photo_eval.py:40–42, пересчитано тем же отбором"
    },
    "train": {
     "text": {
-     "en": "Not trained",
-     "ru": "Не обучали"
+     "en": "The method needed no training.",
+     "ru": "Обучение не требовалось."
     },
     "source": "tablet-joins src/fit2d.py"
    },
    "tune": {
     "text": {
-     "en": "Not recorded",
-     "ru": "Не записано"
+     "en": "The notes do not say how the settings were chosen.",
+     "ru": "Как подбирали настройки, в записях не указано."
     },
     "source": "card.json S1: plan.variants = null"
    },
    "test": {
     "text": {
-     "en": "17 of the 24 joins and 291 of 464 false pairs, those with readable lines; the half set aside was not opened",
-     "ru": "17 из 24 стыков и 291 из 464 чужих пар, где читаются строки; отложенную половину не открывали"
+     "en": "We could read lines on both pieces in 17 of 24 known pairs and 291 of 464 pairs from different tablets. We left the tablets reserved for testing untouched.",
+     "ru": "Строки читались на обоих кусках у 17 известных пар из 24 и у 291 пары с разных табличек из 464. Таблички, отложенные для проверки, не использовали."
     },
     "source": "data.csv S1 (308 строк); tablet-joins src/photo_eval.py:41–44"
    },
    "counts": {
     "text": {
-     "en": "The join is above a false pair in 2,387 comparisons of 4,947 (17 × 291)",
-     "ru": "Стык выше чужой пары в 2 387 сравнениях из 4 947 (17 × 291)"
+     "en": "Of 4,947 comparisons (17 × 291), the known pair won 2,387. Pairs whose edges meet won 1,128 of 2,619 and pairs with a gap won 1,259 of 2,328.",
+     "ru": "Известная пара выиграла 2 387 сравнений из 4 947 (17 × 291). У пар с общим изломом 1 128 выигрышей из 2 619, у пар с промежутком — 1 259 из 2 328."
     },
     "source": "пересчёт из data.csv S1; то же число 0,4825 в tablet-joins data/photo-eval.json"
    }
@@ -496,6 +506,22 @@
    "1259": "пересчёт из data.csv S1",
    "2328": "8 × 291, data.csv S1",
    "54": "пересчёт из data.csv S1: 0,5408"
+  },
+  "comparison": {
+   "halfway": true,
+   "bars": [
+    {
+     "label": {
+      "en": "Against a pair from different tablets",
+      "ru": "При сравнении с парой от разных табличек"
+     },
+     "metric": "score"
+    }
+   ],
+   "note": {
+    "en": "The mark shows half. The same 17 pairs appear many times. The range of 33% to 63% includes both a tie and the 60% we would find useful.",
+    "ru": "Черта отмечает половину. Те же 17 пар сравнивали много раз. В диапазон от 33% до 63% попадают и ничья, и полезный для нас результат в 60%."
+   }
   }
  }
 }

@@ -4,7 +4,7 @@
 
 The goal is to restore broken tablets: find the pieces, say what text they carry, fill the gaps from copies, and put the tablet together again. There are [five tracks](#tracks), and all five are open to you and your agent.
 
-**So far we have not proven a single new join.** The search finds real pieces of the same tablet, but every one confirmed so far was already known to scholars. Only the first track, joins, has results. This repository holds the method and every test we ran; many of them failed or are not proven.
+**No new join has been proven yet.** Scholars already knew every pair the project has confirmed. The first three tracks have published results on finding pieces, identifying texts and filling gaps. We keep every test here, including failures and inconclusive results.
 
 Thousands of clay tablets from Mesopotamia survive as pieces, scattered over museum drawers under different numbers. When two pieces of one tablet are put back together (a *join*), broken lines become readable again. Most of our material is Assyrian, Babylonian and Sumerian: omens, prayers, myths, medicine, word lists, letters and contracts.
 
@@ -29,7 +29,7 @@ How we look for pieces of the same tablet (track 1, joins):
 7. **Dossier.** Arguments for and against, on one page.
 8. **Specialist.** A person confirms or rejects.
 
-**No new join has been proven yet.** The other four tracks (identify a fragment, restore lost text, reassemble a tablet, undeciphered scripts) have no published results yet.
+The search helps decide which pieces to check first. Only a specialist can confirm a join.
 
 <sub>Visual design follows the research-visuals and gemini-frontend-design skills from [google-gemini/demolab](https://github.com/google-gemini/demolab) (commit 19edd061, Apache-2.0). No files from it are included.</sub>
 
@@ -100,7 +100,7 @@ Results of track 1, except where the row says otherwise.
 | Weak, of no practical use yet | **The size of a tablet and its find-spot.** At Uruk tablets of one lot are slightly more alike than others: 0.576, a coin toss is 0.5. The cause is not known, and the look is not enough to name the place. | [S7](hypotheses/S7/README.md) |
 | Short of the target | **Handwriting on photos** separates joins from hard copies a little: 0.704, and we asked for 0.80. Good for one argument, not for a decision. | [H3](hypotheses/H3/README.md), [K4](hypotheses/K4/README.md) |
 | Works on exact 3D scans, pieces cut by a computer | **The size of the whole tablet from one piece.** The curve of the clay cuts the error by 13.3% beyond what the old edges tell. The gain is fragile, and too small on scans spoiled like models made from photos. | [S8](hypotheses/S8/README.md) |
-| Does not work | **Telling a join from a copy.** Many tablets carry the same text. When a query has both a known join and a known copy, the copy ranks higher in about half of the cases. | [K1](hypotheses/K1/README.md) |
+| Not proven | **Telling a join from a copy.** When both were available, a copy on another tablet ranked higher in 68 of 127 searches (53.5%, 95% interval 43.9–63.5%). That range includes an even split. | [K1](hypotheses/K1/README.md) |
 | Does not work | **3D shape from photos** (too coarse for a break), fibres of the stylus on 3D scans, and clay colour. | [S2](hypotheses/S2/README.md), [S5](hypotheses/S5/README.md), [C1](hypotheses/C1/README.md) |
 | Not shown | **Matching broken edges on photos.** We saw no signal, but the test was too small to rule one out. | [S1](hypotheses/S1/README.md) |
 | Not shown | **A network trained to know the scribe**, and the material of the break. Neither helped, but the copies they were tested on had not been checked by eye. | [H4](hypotheses/H4/README.md), [C2](hypotheses/C2/README.md) |
@@ -150,11 +150,19 @@ python src/feats.py dev
 python src/final.py half                    # a check on the tuning half
 ```
 
-The whole block took **about 8 minutes** on an Apple silicon Mac with two threads: 45 seconds for the download, 6 minutes for the search. The packages add about 200 MB on disk. The last command should print `strict ... top-10 0.491` and `baseline ... top-10 0.377`, as in [results](results/README.md).
+The whole block took **about 8 minutes** on an Apple silicon Mac with two threads, including 45 seconds for the download and 6 minutes for the search. The packages add about 200 MB on disk. The last command checks the pipeline on a subset of the tuning data. It should print `strict ... top-10 0.491` and `baseline ... top-10 0.377`. They come from the tuning tablets, not from the held-out tablets of T7.
+
+For the [published T7 result](hypotheses/T7/README.md), continue with the commands below. On the [held-out tablets](results/README.md), the right piece made the top ten in **160 of 347 searches** with the new program (`strict`) and **117 of 347** with the earlier one (`baseline`). We had used these tablets before. Use them only to check the published result.
+
+```bash
+python src/final.py train
+python src/feats.py test
+python src/final.py heldout
+```
 
 All published numbers were counted with the old parser, `src/parse_old.py`, and `verify.py --full` uses it for them too. **For new work leave `JOINS_PARSER` out:** then `src/parse.py` reads the text with the corrected parser. It mends [an error in the old one](log/2026-12-27-corrected-parser.md) and gives slightly different numbers. After a change of parser, count the files in between in your `work/` again too, such as `blocks.pkl` and `feat-dev.pkl`: only `parse.pkl` has a label that says which parser made it.
 
-To reproduce the held-out number of T7, continue with `final.py train`, `feats.py test` and `final.py heldout`, or let `python verify.py T7 --full` do all of it and compare. That half is spent: use it to check our number, never to choose a method. The plain search and the simple rival of T1 are `baseline.py` and `rerank_simple.py`; `agent.py test 55 MODEL EFFORT`, `score.py MODEL EFFORT` and `stress.py` need the `claude` command line tool and cost tokens.
+You can also run `python verify.py T7 --full` to repeat the whole test and compare results. The plain search and the simple rival of T1 are `baseline.py` and `rerank_simple.py`. The commands `agent.py test 55 MODEL EFFORT`, `score.py MODEL EFFORT` and `stress.py` need the `claude` command line tool and cost tokens.
 
 Data comes in four tiers, and only the first is needed to start. Sizes, licences and authors: [SOURCES.md](SOURCES.md).
 

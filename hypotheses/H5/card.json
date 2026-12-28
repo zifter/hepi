@@ -265,229 +265,192 @@
  },
  "page": {
   "title": {
-   "en": "Does the width of identical words remove copies and spare joins?",
-   "ru": "Отсеет ли ширина одинаковых слов копии, не задев стыков?"
+   "en": "Can the width of matching groups of signs help rule out copies?",
+   "ru": "Можно ли отсеять копии по ширине одинаковых групп знаков?"
   },
   "answer": {
-   "en": "The filter threw away 7 joins of 100, where we allowed 5, and that may be chance; at an equal loss it removes hardly more copies than the older one.",
-   "ru": "Фильтр выбросил 7 стыков из 100 при допустимых 5, и это может быть случайностью; при равной потере он убирает почти столько же копий, сколько прежний."
+   "en": "The rule lost 7 of the 100 known joins we could measure. We cannot tell whether the loss stays within the limit we set.",
+   "ru": "Из 100 известных стыков, где удалось измерить знаки, потеряли 7. Пока неясно, останутся ли потери в допустимых пределах."
   },
   "why": {
-   "en": "Many of the pairs found are copies: other tablets with the same text, while we want joins, pieces of one tablet. A ban by the width of single signs (H2) was not shown to spare joins. The same word written by one hand should have the same width, so we tried words.",
-   "ru": "Среди найденных пар много копий: это другие таблички с тем же текстом, а нужны стыки, куски одной таблички. Что запрет по ширине отдельных знаков (H2) щадит стыки, доказать не удалось. Одно и то же слово, написанное одной рукой, должно быть одинаковой ширины, поэтому попробовали слова."
+   "en": "When the same signs appear on different tablets, their spacing may differ. Measuring a whole group might help us spot another copy of a text without losing too many pieces of the same tablet.",
+   "ru": "На разных табличках одинаковые знаки могут стоять плотнее или свободнее. Возможно, по ширине всей группы удастся узнать другую копию текста и сохранить почти все стыки."
   },
   "claim": {
-   "en": "A filter by the width of identical words (runs of two or three signs) that allows for how many such words the pieces share loses no more than 5 joins in 100 and removes at least 10 copies in 100 more than the older filter (by single signs and without such an allowance).",
-   "ru": "Фильтр по ширине одинаковых слов (цепочек из двух-трёх знаков) с поправкой на то, сколько таких слов у кусков общих, теряет не больше 5 стыков из 100 и убирает хотя бы на 10 копий из 100 больше, чем прежний фильтр (по отдельным знакам и без такой поправки)."
+   "en": "We expected to lose at most 5% of joins and discard at least 10 more copies per 100 than by measuring single signs. We changed both what we measured and how much difference we allowed when few groups matched.",
+   "ru": "Рассчитывали потерять не больше 5% стыков и отсеять хотя бы на 10 копий из каждой сотни больше, чем по отдельным знакам. Мы измеряли целые группы и делали поправку на число совпавших групп."
   },
   "goal": {
    "kind": "copies_removed",
-   "direction": "up",
+   "direction": "down",
    "label": {
-    "en": "how many copies in 100 the filter removes by itself at an equal loss of joins",
-    "ru": "сколько копий из 100 фильтр убирает сам при одинаковой потере стыков"
+    "en": "Known joins lost where we could measure both pieces",
+    "ru": "Потери среди стыков, где удалось измерить оба куска"
    },
-   "before": {
-    "value": 0.13,
-    "metric": null,
-    "say": {
-     "en": "13 by single signs (18 of 134)",
-     "ru": "13 по отдельным знакам (18 из 134)"
-    }
-   },
+   "before": null,
    "after": {
-    "value": 0.14,
-    "metric": null,
+    "value": 0.07,
+    "metric": "loss",
     "say": {
-     "en": "14 by words (19 of 134)",
-     "ru": "14 по словам (19 из 134)"
+     "en": "7 of 100 lost",
+     "ru": "Потеряно 7 из 100"
     }
    },
-   "target": null
+   "target": {
+    "value": 0.05,
+    "metric": null,
+    "say": {
+     "en": "Lose at most 5%",
+     "ru": "Потерять не больше 5%"
+    }
+   }
   },
   "steps": [
    {
     "title": {
-     "en": "Set half aside",
-     "ru": "Отложили половину"
+     "en": "Set aside whole works",
+     "ru": "Разделили по произведениям"
     },
     "text": {
-     "en": "Known pairs were split in half by composition. Everything was chosen on one half; the other was opened once.",
-     "ru": "Известные пары разделили пополам по сочинениям. Всё выбирали на одной половине, вторую открыли один раз."
+     "en": "We kept all tablets bearing the same work together. We chose the method on one half of the material and tested it once on the other.",
+     "ru": "Таблички с одним произведением оставляли вместе. На одной половине материала выбрали способ, на другой один раз его проверили."
     },
     "icon": "lock"
    },
    {
     "title": {
-     "en": "Measured the words",
-     "ru": "Измерили слова"
+     "en": "Measure matching groups",
+     "ru": "Измерили одинаковые группы"
     },
     "text": {
-     "en": "A ready-made program found the signs in the photos. Where both pieces have the same run of two or three signs, the widths were compared. The fewer runs in common, the larger the difference that was let pass.",
-     "ru": "Готовая программа нашла знаки на фото. Где на обоих кусках есть одинаковая цепочка из двух-трёх знаков, сравнили её ширину. Чем меньше общих цепочек, тем большую разницу прощали."
+     "en": "We looked for the same two or three signs in a row on both pieces and measured the width of each group in the photos. A group need not be a word.",
+     "ru": "Искали на обоих кусках одинаковые цепочки из двух или трёх знаков подряд. По снимкам измеряли ширину всей цепочки. Она не обязательно совпадает со словом."
     },
     "icon": "measure"
    },
    {
     "title": {
-     "en": "Dropped the pairs",
-     "ru": "Отбросили лишние"
+     "en": "Set a limit",
+     "ru": "Выбрали порог"
     },
     "text": {
-     "en": "Pairs with too large a difference were thrown out. The limit was set so that 5 joins in 100 of the first half would be lost.",
-     "ru": "Пары со слишком большой разницей выбросили. Порог поставили так, чтобы на первой половине терялось 5 стыков из 100."
-    },
-    "icon": "count"
-   },
-   {
-    "title": {
-     "en": "Against the older filter",
-     "ru": "Сравнили с прежним"
-    },
-    "text": {
-     "en": "The older filter, by the width of single signs, judged the same pairs. The spread was counted by tablet.",
-     "ru": "Те же пары пропустили через прежний фильтр, по ширине отдельных знаков. Разброс считали по табличкам."
+     "en": "The fewer matches we had, the more variation we allowed. We set the cut-off to lose 5% of joins in the first half. We also tried the earlier rule based on single signs.",
+     "ru": "Чем меньше групп совпало, тем большую разницу допускали. Порог подобрали так, чтобы потерять 5% стыков на первой половине. Проверили и прежнее правило по отдельным знакам."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Evened out the loss",
-     "ru": "Уравняли потерю"
+     "en": "Compare the losses",
+     "ru": "Сопоставили потери"
     },
     "text": {
-     "en": "When the result was already known, both filters were set to lose the same number of joins: was the gain bought by being stricter?",
-     "ru": "Уже зная результат, настроили оба фильтра на одинаковую потерю стыков: не куплен ли выигрыш лишней строгостью?"
+     "en": "We counted discarded pairs in each group and estimated the spread by tablet. After seeing the results, we also adjusted both rules to lose the same share of joins.",
+     "ru": "Для каждой группы посчитали отброшенные пары. Разброс оценили по табличкам. Уже после подсчёта подобрали для обоих способов пороги с одинаковой долей потерянных стыков."
     },
-    "icon": "shuffle"
+    "icon": "count"
    }
   ],
   "flow": {
    "nodes": [
     {
-     "id": "tune",
-     "icon": "lock",
-     "label": {
-      "en": "Half for the limit",
-      "ru": "Половина для порога"
-     },
-     "role": "input"
-    },
-    {
-     "id": "held",
+     "id": "p",
      "icon": "pieces",
      "label": {
-      "en": "Half set aside",
-      "ru": "Отложенная половина"
+      "en": "Pairs with matching groups",
+      "ru": "Пары с общими группами знаков"
      },
      "role": "input"
     },
     {
-     "id": "words",
+     "id": "g",
      "icon": "measure",
      "label": {
-      "en": "Width of same words",
-      "ru": "Ширина одинаковых слов"
+      "en": "Group width and number of matches",
+      "ru": "Ширина групп и число совпадений"
      },
      "role": "action"
     },
     {
-     "id": "signs",
+     "id": "s",
      "icon": "measure",
      "label": {
-      "en": "Width of single signs",
-      "ru": "Ширина отдельных знаков"
+      "en": "Single signs",
+      "ru": "Отдельные знаки"
      },
      "role": "baseline"
     },
     {
-     "id": "cmp",
+     "id": "e",
      "icon": "compare",
      "label": {
-      "en": "What was dropped?",
-      "ru": "Кого отбросили?"
-     },
-     "role": "action"
-    },
-    {
-     "id": "equal",
-     "icon": "shuffle",
-     "label": {
-      "en": "Equal loss of joins",
-      "ru": "Равная потеря стыков"
+      "en": "Later check at equal losses",
+      "ru": "Позднее сравнение при равных потерях"
      },
      "role": "control"
     },
     {
-     "id": "res",
-     "icon": "judge",
+     "id": "r",
+     "icon": "count",
      "label": {
-      "en": "7 of 100 lost",
-      "ru": "Потеряно 7 из 100"
+      "en": "Joins lost and copies removed",
+      "ru": "Потери стыков и отсев копий"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "tune",
-     "words"
+     "p",
+     "g"
     ],
     [
-     "tune",
-     "signs"
+     "p",
+     "s"
     ],
     [
-     "held",
-     "words"
+     "g",
+     "e"
     ],
     [
-     "held",
-     "signs"
+     "s",
+     "e"
     ],
     [
-     "words",
-     "cmp"
+     "g",
+     "r"
     ],
     [
-     "signs",
-     "cmp"
+     "s",
+     "r"
     ],
     [
-     "cmp",
-     "equal"
-    ],
-    [
-     "cmp",
-     "res"
-    ],
-    [
-     "equal",
-     "res"
+     "e",
+     "r"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "The same word on two pieces with a measuring line under it.",
-    "ru": "Одно и то же слово на двух кусках, под ним размерная линия."
+    "en": "The line under each pair of signs spans both signs and the space between them. The upper pair of pieces belongs to one tablet. The lower pair shows a copy.",
+    "ru": "Под двумя знаками отмечена их общая ширина вместе с промежутком. В верхнем ряду два куска одной таблички, в нижнем — копия."
    }
   },
   "yes_if": {
-   "en": "By the plan written before counting: no more than 5 joins in 100 lost, with an upper bound of at most 10; and at least 10 copies in 100 more than the older filter removes, an advantage above zero even at its lower bound.",
-   "ru": "По плану, записанному до счёта: потеряно не больше 5 стыков из 100 при верхней границе не выше 10; копий ушло хотя бы на 10 из 100 больше, чем у прежнего фильтра, и этот перевес больше нуля даже по нижней границе."
+   "en": "The card requires a loss of at most 5%, an upper bound of at most 10% and a lower bound above zero for the share of copies discarded. The written plan instead asks for at least 10 extra copies discarded per 100 compared with single signs, with the lower bound of that gain above zero.",
+   "ru": "В карточке для успеха нужно потерять не больше 5% стыков при верхней границе не выше 10%. Нижняя граница доли отсеянных копий должна быть выше нуля. В описании плана к копиям другое требование — отсеять хотя бы на 10 из 100 больше, чем по отдельным знакам, при нижней границе прибавки выше нуля."
   },
   "no_if": {
-   "en": "The plan had no separate condition for “no”. In the card “no” means that surely more than 5 joins in 100 are lost: the whole interval lies above 5.",
-   "ru": "Отдельного условия для «нет» в плане не было. В карточке «нет» значит, что потеряно заведомо больше 5 стыков из 100: весь интервал лежит выше 5."
+   "en": "The lower bound for lost joins exceeds 5%. The original plan had no separate failure condition.",
+   "ru": "Нижняя граница потерь стыков выше 5%. В исходном плане отдельного условия неудачи не было."
   },
   "rule_timing": {
-   "en": "The conditions for “yes” were written before counting, but in private notes: nobody outside can check that. The condition for “no” was added later. It was corrected later still, when the result was known.",
-   "ru": "Условия для «да» записаны до счёта, но в личных заметках: проверить это снаружи нельзя. Условие для «нет» добавили позже. Потом его исправили, уже зная результат."
+   "en": "The team recorded the success conditions privately before counting. Others cannot check the date. A later rule treated any missed loss limit as failure. On 26 December 2026 the team changed it to allow for uncertainty. The verdict changed from “fell short” to “not proven”.",
+   "ru": "Условия успеха заранее записали в личных заметках. Со стороны дату проверить нельзя. Позже любое превышение допустимых потерь стали считать неудачей. 26 декабря 2026 года в этом условии учли разброс, и вывод сменился с «цель не достигнута» на «не доказано»."
   },
   "result": {
-   "en": "The filter threw away 7 joins of 100; allowing for chance, 2.7 to 11.7 in 100. We allowed 5, with an upper bound of 10: this condition was not met. It removed 23 of 134 copies, the older filter 9: here the plan was met, but the gain was bought by losing more joins, 7 against 3. Once the loss is evened out, almost nothing is left of it: 19 copies against 18. Of 304 unrelated pairs the new filter removed 48, the older one 44.",
-   "ru": "Фильтр выбросил 7 стыков из 100; с учётом случайности от 2,7 до 11,7 на 100. Допускали 5 при верхней границе 10: это условие не выполнено. Копий ушло 23 из 134, а прежним фильтром 9: здесь план выполнен, но выигрыш куплен лишней потерей стыков, 7 против 3. Если её уравнять, от него почти ничего не остаётся: 19 копий против 18. Из 304 чужих пар новый фильтр убрал 48, прежний 44."
+   "en": "At the original cut-offs, measuring groups discarded 23 of 134 copies and lost 7 of 100 joins. Measuring single signs discarded 9 copies and lost 3 joins. When we later set both methods to lose 5% of joins, the difference nearly disappeared. Groups removed 19 copies and single signs 18. The width chart calls groups of two or three signs “words”.",
+   "ru": "При исходных порогах по группам знаков отсеяли 23 копии из 134 и потеряли 7 стыков из 100. По отдельным знакам отсеяли 9 копий и потеряли 3 стыка. Когда позже оба порога подобрали под потерю 5% стыков, разница почти исчезла. По группам отсеяли 19 копий, по отдельным знакам — 18. На графике ширины «словами» названы группы из двух или трёх знаков."
   },
   "chart": {
    "metrics": [
@@ -496,60 +459,77 @@
     "strangers"
    ],
    "axis": {
-    "en": "pairs in 100 thrown away by the filter",
-    "ru": "сколько пар из 100 выбросил фильтр"
+    "en": "Pairs discarded per 100 in each group at the original cut-off",
+    "ru": "Сколько пар из 100 отсеяли в каждой группе при исходном пороге"
    },
    "zero": {
-    "en": "0 means nothing was thrown away",
-    "ru": "0 — не выброшено ничего"
+    "en": "At 0 all pairs are kept",
+    "ru": "При 0 остались все пары"
    },
-   "threshold": 0.05
+   "threshold": 0.05,
+   "labels": {
+    "loss": {
+     "en": "Known joins",
+     "ru": "Известные стыки"
+    },
+    "copies": {
+     "en": "Copies on different tablets",
+     "ru": "Копии на разных табличках"
+    },
+    "strangers": {
+     "en": "Unrelated pairs",
+     "ru": "Пары с посторонних табличек"
+    }
+   },
+   "threshold_for": [
+    "loss"
+   ]
   },
   "meaning": {
-   "en": "Pairs must not be dropped automatically by word width: the condition for that was not met. That words do better than single signs was not shown either.",
-   "ru": "Автоматически отбрасывать пары по ширине слов нельзя: условие для этого не выполнено. Что слова лучше отдельных знаков, тоже не показано."
+   "en": "For most known joins, we could not measure matching groups on both pieces. We do not use this rule to discard pairs.",
+   "ru": "У большинства стыков измерить одинаковые группы знаков на обоих кусках не удалось. В проекте этот способ отсева не используют."
   },
   "doubt": {
-   "en": "The allowed 5 in 100 is still inside the spread, so the test was too small to decide. Copies have about four times as many words in common as joins, and the measure makes use of that: without it words tell copies no better than signs. Only 100 of 263 joins could be measured. The same pair of signs varies in width by 15% even within one piece. The count was not repeated after an error in reading the text was fixed.",
-   "ru": "Допустимые 5 из 100 ещё входят в разброс: проверка была слишком мала, чтобы решить. У копий общих слов раза в четыре больше, чем у стыков, и мера этим пользуется: без этого слова отличают копии не лучше знаков. Измерить удалось 100 стыков из 263. Одно и то же сочетание знаков даже внутри куска гуляет по ширине на 15%. После исправления ошибки в чтении текста счёт не повторяли."
+   "en": "Even on a single piece, the typical difference in width for the same two signs was 15%. The program sometimes misplaced the edges of a sign. Copies shared about four times as many groups as joins. Without using that count, groups did no better than single signs. We have not repeated the test since correcting a text reading error.",
+   "ru": "Даже на одном куске ширина одной и той же пары знаков обычно различалась на 15%. Иногда программа ошибалась в границах знака. У копий общих групп было примерно вчетверо больше, чем у стыков. Без поправки на это число группы не дали преимущества перед отдельными знаками. После исправления ошибки в чтении текста опыт не повторяли."
   },
   "lost": {
-   "en": "The code is not published; the version of the photos was not recorded.",
-   "ru": "Код не выложен; версия фотографий не записана."
+   "en": "The version of the photos.",
+   "ru": "Версия снимков."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "No search. The half set aside held 263 known joins, 218 known copies and 1,930 unrelated pairs.",
-     "ru": "Поиска не было. В отложенной половине 263 известных стыка, 218 известных копий и 1930 чужих пар."
+     "en": "The half set aside contained 263 joins, 218 copies and 1,930 unrelated pairs.",
+     "ru": "Для проверки оставили 263 стыка, 218 копий и 1 930 пар с посторонних табличек."
     },
     "source": "tablet-joins data/wordsize/check.log:1"
    },
    "train": {
     "text": {
-     "en": "Nothing was trained: a ready-made open program found the signs in the photos.",
-     "ru": "Не обучали: знаки на фото нашла готовая открытая программа."
+     "en": "We used an existing program to locate signs in photos without further training.",
+     "ru": "Знаки на снимках нашла готовая программа. Дополнительно её не обучали."
     },
     "source": "tablet-joins src/ocr8/detect.py:1, src/sign_net.py:1"
    },
    "tune": {
     "text": {
-     "en": "The other half: 226 joins, 254 copies, 1,576 unrelated pairs. About 120 versions were tried; 69 joins set the limit.",
-     "ru": "Другая половина: 226 стыков, 254 копии, 1576 чужих пар. Испытали около 120 вариантов; порог поставлен по 69 стыкам."
+     "en": "We tried about 120 versions on 226 joins, 254 copies and 1,576 unrelated pairs. We set the cut-off using 69 joins.",
+     "ru": "На 226 стыках, 254 копиях и 1 576 посторонних парах испытали около 120 вариантов. Порог выбрали по 69 стыкам."
     },
     "source": "tablet-joins src/wordsize/plan.md:9-12, data/wordsize/result-tune.json"
    },
    "test": {
     "text": {
-     "en": "The half set aside, opened once. Words in common were found in 100 joins, 134 copies and 304 unrelated pairs.",
-     "ru": "Отложенная половина, открыта один раз. Общие слова нашлись у 100 стыков, 134 копий и 304 чужих пар."
+     "en": "In the half set aside we could measure matching groups on just 100 of 263 joins, 134 copies and 304 unrelated pairs.",
+     "ru": "В проверочной половине общие группы знаков удалось измерить лишь у 100 стыков из 263, а также у 134 копий и 304 посторонних пар."
     },
     "source": "tablet-joins data/wordsize/check.log:9-12; hepi hypotheses/H5/data.csv"
    },
    "counts": {
     "text": {
-     "en": "Each filter with its own limit threw away: the new one 7 of 100 joins, 23 of 134 copies, 48 of 304 unrelated pairs; the older one 3, 9 and 44.",
-     "ru": "Каждый фильтр со своим порогом выбросил: новый 7 стыков из 100, 23 копии из 134, 48 чужих пар из 304; прежний 3, 9 и 44."
+     "en": "At the original cut-offs the two methods lost 7 and 3 of 100 joins and discarded 23 and 9 of 134 copies. Of 304 unrelated pairs, groups removed 48 and single signs 44.",
+     "ru": "При исходных порогах два способа потеряли 7 и 3 стыка из 100 и отсеяли 23 и 9 копий из 134. Из 304 посторонних пар по группам убрали 48, по отдельным знакам — 44."
     },
     "source": "пересчёт из hepi hypotheses/H5/data.csv"
    }
@@ -557,6 +537,23 @@
   "elsewhere": {
    "18": "tablet-joins data/wordsize/posthoc.log:13-14 и пересчёт из hypotheses/H5/data.csv: при потере 5% стыков прежний фильтр убирает 18 копий из 134",
    "19": "там же: фильтр по словам убирает 19 копий из 134"
+  },
+  "comparison": {
+   "total": 100,
+   "bars": [
+    {
+     "label": {
+      "en": "Discarded by group width",
+      "ru": "Отсеяли по ширине групп"
+     },
+     "metric": "loss",
+     "count": 7
+    }
+   ],
+   "note": {
+    "en": "The range for the loss is 2.7% to 11.7%. It includes the 5% we allowed and also much higher losses.",
+    "ru": "По этим данным потери могут составлять от 2,7% до 11,7%. Сюда входят и допустимые 5%, и гораздо большие потери."
+   }
   }
  }
 }

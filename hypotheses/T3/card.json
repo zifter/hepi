@@ -469,27 +469,27 @@
  ],
  "page": {
   "title": {
-   "en": "Do many clues together find more than a search by shared signs?",
-   "ru": "Находят ли много подсказок вместе больше, чем поиск по общим знакам?"
+   "en": "Does combining clues find more pieces than matching signs alone?",
+   "ru": "Чаще ли удаётся найти обломок, если учесть не только общие знаки?"
   },
   "answer": {
-   "en": "All the clues together put the neighbouring piece among the first 50 in 170 searches of 237, a search by shared signs in 138. The neural network added almost nothing.",
-   "ru": "Все подсказки вместе поставили соседний кусок в первые 50 в 170 поисках из 237, поиск по общим знакам в 138. Нейросеть почти ничего не добавила."
+   "en": "Yes. With several clues the search put a known piece of the same tablet among the first 50 more often.",
+   "ru": "Да. Когда программа учитывала несколько признаков, известный кусок той же таблички чаще попадал в первые 50."
   },
   "why": {
-   "en": "Tablets are broken, and their pieces lie in museums under different numbers. A join is two pieces of one tablet. To find one among 23,288 records, a person needs a short list, and matching signs alone often leave the right piece out of it.",
-   "ru": "Таблички разбиты, их куски лежат в музеях под разными номерами. Стык — это куски одной таблички. Чтобы найти его среди 23 288 записей, человеку нужен короткий список, а по одним общим знакам нужный кусок часто туда не попадает."
+   "en": "If the right piece drops out of the first 50, someone checking only that list will miss it. Even texts from the same tablet may share few signs.",
+   "ru": "Человек, который просмотрит первые 50 ответов, пропустит всё, что ниже. А на двух кусках одной таблички общих знаков может быть мало."
   },
   "claim": {
-   "en": "A trained program that adds up six measures of likeness of the texts, catalogue data and the answer of a neural network puts the right piece among the first 50 more often than a search by shared signs alone, which is not trained.",
-   "ru": "Обученная программа, которая складывает шесть мер сходства текста, данные каталога и ответ нейросети, чаще ставит нужный кусок в первые 50, чем один поиск по общим знакам, который не обучали."
+   "en": "A program trained to use text, catalogue information and a neural network will include the right piece more often than a search based only on matching signs.",
+   "ru": "Ожидали, что обученная программа, которая учитывает сходство текстов, данные каталога и ответ нейросети, чаще включит нужный кусок в список, чем поиск по одним общим знакам."
   },
   "goal": {
    "kind": "found_in_ten",
    "direction": "up",
    "label": {
-    "en": "how many searches out of 100 have the right piece among the first 50",
-    "ru": "в скольких поисках из 100 нужный кусок есть среди первых 50"
+    "en": "Searches with the right piece among the first 50",
+    "ru": "Сколько раз нужный кусок попал в первые 50"
    },
    "before": {
     "value": 0.582,
@@ -503,8 +503,8 @@
     "value": 0.717,
     "metric": "with_encoder",
     "say": {
-     "en": "170 of 237, everything together",
-     "ru": "170 из 237, всё вместе"
+     "en": "All clues and the network, 170 of 237",
+     "ru": "Все признаки и нейросеть, 170 из 237"
     }
    },
    "target": null
@@ -512,158 +512,162 @@
   "steps": [
    {
     "title": {
-     "en": "Known joins",
-     "ru": "Известные стыки"
+     "en": "Look for a known piece",
+     "ru": "Искали известный обломок"
     },
     "text": {
-     "en": "237 searches with pieces of 105 tablets: scholars have already named the neighbour of each.",
-     "ru": "237 поисков по кускам 105 табличек: соседа каждого куска учёные уже назвали."
+     "en": "For each starting piece we knew another from the same tablet. We first searched by shared signs alone, without training or catalogue information.",
+     "ru": "Для каждого обломка уже знали другой кусок той же таблички. Сначала искали по общим знакам без обучения и без каталога."
     },
     "icon": "pieces"
    },
    {
     "title": {
-     "en": "Added up clues",
-     "ru": "Сложили подсказки"
+     "en": "Combine clues",
+     "ru": "Объединили признаки"
     },
     "text": {
-     "en": "A program learned to weigh six measures of likeness (by signs and by words, directly and through the ten most similar pieces), catalogue data (period, collection, number, size) and the answer of a neural network. The program was always tested on tablets it had not learned from.",
-     "ru": "Программа училась взвешивать шесть мер сходства (по знакам и по словам, прямо и через десять самых похожих кусков), данные каталога (эпоха, собрание, номер, размеры) и ответ нейросети. Проверяли её каждый раз на табличках, на которых она не училась."
+     "en": "The program learned to weigh six ways of comparing signs and words, directly and through the ten closest matches. It also used period, collection, museum number and size.",
+     "ru": "Программа училась сочетать шесть способов сравнения знаков и слов. Она сопоставляла куски напрямую и через десять самых похожих обломков. Ещё она учитывала эпоху, собрание, музейный номер и размер."
     },
     "icon": "train"
    },
    {
     "title": {
-     "en": "Against sign search",
-     "ru": "Сравнили"
+     "en": "Add a neural network",
+     "ru": "Добавили нейросеть"
     },
     "text": {
-     "en": "The same searches by shared signs only, with no training and no catalogue.",
-     "ru": "Те же поиски по одним общим знакам, без обучения и без каталога."
+     "en": "We added a network trained on pieces split by computer. We tried it on its own too. We divided the searches into five groups by tablet. Each time we taught the program how to combine clues on four groups and checked it on the fifth.",
+     "ru": "Добавили нейросеть, которая училась на искусственно разделённых обломках. Испытали её и отдельно. Поиски разделили на пять групп по табличкам. Каждый раз на четырёх группах учили программу сочетать признаки, на пятой проверяли."
     },
     "icon": "compare"
    },
    {
     "title": {
-     "en": "Without editors’ additions",
-     "ru": "Убрали дописанное"
+     "en": "Use only signs visible on the clay",
+     "ru": "Оставили только уцелевшие знаки"
     },
     "text": {
-     "en": "Editors, the scholars who publish a tablet, sometimes fill in lost signs from the neighbour itself. Everything was counted again on surviving signs, with a network trained anew. There was no test on shuffled texts.",
-     "ru": "Издатели, то есть опубликовавшие текст учёные, иногда дописывают утраченное по самому соседу. Всё посчитали ещё раз по уцелевшим знакам, и нейросеть обучили заново. На перемешанных текстах не проверяли."
+     "en": "An editor might have supplied missing signs from the piece we wanted. We repeated the searches, recalculated the clues and trained the network again without these additions.",
+     "ru": "Издатель мог восстановить знаки по искомому куску. Без таких дополнений заново обучили нейросеть, пересчитали признаки и повторили поиск."
     },
-    "icon": "text"
+    "icon": "lock"
    }
   ],
   "flow": {
    "nodes": [
     {
-     "id": "in",
+     "id": "a",
      "icon": "pieces",
      "label": {
       "en": "237 searches",
-      "ru": "237 поисков соседа"
+      "ru": "237 поисков"
      },
      "role": "input"
     },
     {
-     "id": "ours",
+     "id": "b",
      "icon": "train",
      "label": {
-      "en": "All clues together",
-      "ru": "Все подсказки вместе"
+      "en": "Combine text, catalogue and network",
+      "ru": "Учли текст, каталог и ответ нейросети"
      },
      "role": "action"
     },
     {
-     "id": "base",
+     "id": "c",
      "icon": "search",
      "label": {
-      "en": "Shared signs only",
+      "en": "Matching signs alone",
       "ru": "Только общие знаки"
      },
      "role": "baseline"
     },
     {
-     "id": "clean",
-     "icon": "text",
+     "id": "d",
+     "icon": "compare",
      "label": {
-      "en": "Surviving signs only",
-      "ru": "Только уцелевшие знаки"
+      "en": "Combined clues without the network",
+      "ru": "Те же признаки без сети"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "e",
+     "icon": "lock",
+     "label": {
+      "en": "Omit editorial additions throughout",
+      "ru": "Везде убрали дополнения издателей"
      },
      "role": "control"
     },
     {
-     "id": "cmp",
-     "icon": "compare",
-     "label": {
-      "en": "Neighbour in first 50?",
-      "ru": "Сосед в первых 50?"
-     },
-     "role": "action"
-    },
-    {
-     "id": "res",
+     "id": "f",
      "icon": "count",
      "label": {
-      "en": "170 against 138",
-      "ru": "170 против 138"
+      "en": "Check the first 50",
+      "ru": "Проверили первые 50 мест"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "in",
-     "ours"
+     "a",
+     "b"
     ],
     [
-     "in",
-     "base"
+     "a",
+     "c"
     ],
     [
-     "in",
-     "clean"
+     "a",
+     "d"
     ],
     [
-     "ours",
-     "cmp"
+     "a",
+     "e"
     ],
     [
-     "base",
-     "cmp"
+     "b",
+     "f"
     ],
     [
-     "clean",
-     "cmp"
+     "c",
+     "f"
     ],
     [
-     "cmp",
-     "res"
+     "d",
+     "f"
+    ],
+    [
+     "e",
+     "f"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "Several weak clues point at one piece; one clue alone points at many.",
-    "ru": "Несколько слабых подсказок сходятся на одном куске, а одна указывает сразу на многие."
+    "en": "We compared three ways to make the same length list. A hit means that the reader would see the right piece somewhere among the first 50.",
+    "ru": "Сравнили три способа составить список одной длины. Попадание засчитывали на любом из первых 50 мест."
    }
   },
   "yes_if": {
-   "en": "The gain of everything together is above zero even at the low end, with all signs and with surviving signs only.",
-   "ru": "Прибавка от всего вместе больше нуля даже по нижней границе, и на всех знаках, и на одних уцелевших."
+   "en": "The full program must beat sign search even at the lower end of the range, both with and without editorial additions.",
+   "ru": "Даже по нижней границе полная программа опережает поиск по знакам и с дополнениями издателей, и без них."
   },
   "no_if": {
-   "en": "Even the high end of the gain is below 5 searches in 100.",
-   "ru": "Даже верхняя граница прибавки меньше 5 поисков из 100."
+   "en": "Even the upper end of the main gain is below 5 extra hits per 100 searches.",
+   "ru": "В основном сравнении даже верхняя граница прибавки ниже 5 попаданий на 100 поисков."
   },
   "rule_timing": {
-   "en": "Written down when the main number was already known, but before the check without additions. The first version of the rule judged only the network.",
-   "ru": "Записано, когда главное число уже знали, но до проверки без дописанного. Первый вариант правила судил только о нейросети."
+   "en": "The first rule covered only the network. On 25 December 2026 we changed it to cover the full program. We knew the main result by then. The check without editorial additions came next and changed the verdict from “not proven” to “holds in this test”.",
+   "ru": "Первое правило касалось только нейросети. 25 декабря 2026 года его изменили, чтобы оценить программу в целом. Основной результат уже знали. После проверки без дополнений издателей вывод сменился с «не доказано» на «подтвердилось в опыте»."
   },
   "result": {
-   "en": "Everything together put the neighbour among the first 50 in 170 searches of 237, sign search in 138. Per 100 searches the gain is 13.5; with another set of tablets it would probably lie between 8.7 and 18.8. On surviving signs it is 138 against 83 of 237, a gain of 23.2. The network’s own share is 5 searches of 237, on surviving signs 3: that may be chance.",
-   "ru": "Всё вместе поставило соседа в первые 50 в 170 поисках из 237, поиск по знакам в 138. На 100 поисков прибавка 13,5; с другим набором табличек вышло бы, вероятно, от 8,7 до 18,8. По уцелевшим знакам 138 против 83 из 237, прибавка 23,2. Из этого сама нейросеть дала 5 поисков из 237, а по уцелевшим знакам 3: это может быть случайностью."
+   "en": "The full program gained 13.5 hits per 100 searches over sign search. The range from 8.7 to 18.8 favours the full program throughout. Without editorial additions both methods found fewer pieces, but sign search lost more. The gap grew to 23.2 per 100. Adding the network to the other clues accounted for 5 extra hits in 237 searches and just 3 without additions. Both ranges for its contribution include zero.",
+   "ru": "На 100 поисков полная программа дала на 13,5 попадания больше, чем поиск по знакам. Весь диапазон от 8,7 до 18,8 говорит в её пользу. Без дополнений издателей оба способа находили меньше обломков, но поиск по знакам потерял больше. Разница выросла до 23,2 на 100. Если к остальным признакам добавить нейросеть, получается на 5 попаданий больше за 237 поисков, а без дополнений издателей на 3. Оба диапазона для вклада сети включают ноль."
   },
   "chart": {
    "metrics": [
@@ -673,59 +677,110 @@
     "clean_encoder"
    ],
    "axis": {
-    "en": "how many more searches out of 100 have the neighbour among the first 50",
-    "ru": "на сколько поисков из 100 больше сосед есть в первых 50"
+    "en": "Extra hits in the first 50 per 100 searches",
+    "ru": "Дополнительные попадания в первые 50 на 100 поисков"
    },
    "zero": {
-    "en": "0: no gain",
-    "ru": "0: прибавки нет"
+    "en": "0 means equal numbers of hits",
+    "ru": "0 означает, что попаданий поровну"
    },
-   "threshold": 0.05
+   "threshold": 0.05,
+   "labels": {
+    "gain": {
+     "en": "Full program over signs alone",
+     "ru": "Вся программа по сравнению с поиском по знакам"
+    },
+    "clean": {
+     "en": "Same comparison using only surviving signs",
+     "ru": "То же сравнение по уцелевшим знакам"
+    },
+    "gain_encoder": {
+     "en": "What the network adds to the other clues",
+     "ru": "Что добавила нейросеть к остальным признакам"
+    },
+    "clean_encoder": {
+     "en": "What the network adds using only surviving signs",
+     "ru": "Вклад сети по уцелевшим знакам"
+    }
+   }
   },
   "meaning": {
-   "en": "It pays to add up clues, and the network can be left out. Which of the other clues did most of the work was not tested here.",
-   "ru": "Подсказки стоит складывать, а без нейросети можно обойтись. Какая из остальных подсказок сделала главное, здесь не проверяли."
+   "en": "We chose the clues on these same searches. The program also learned from examples and used the catalogue. The extra benefit of a neural network is unclear.",
+   "ru": "Признаки подбирали на этих же поисках. Программу ещё и обучили на примерах и дали ей сведения из каталога. Отдельная польза нейросети не доказана."
   },
   "doubt": {
-   "en": "The clues were chosen on these same searches, so the gain may be too high. The two sides differ in more than the texts: one is trained and sees the catalogue, the other is not and does not. How much each of these gave was not measured. Before the check without additions the conclusion was “not proven”.",
-   "ru": "Подсказки выбирали на этих же поисках, поэтому прибавка может быть завышена. Стороны отличаются не только текстом: одна обучена и видит каталог, другая нет. Сколько дало каждое отличие, не измеряли. До проверки без дописанного вывод был «не доказано»."
+   "en": "Choosing clues on these searches may have inflated the gain. We did not isolate the effect of training or the catalogue. The network saw pieces used for checking, though it was never told which ones belonged together. On its own it found the right piece in 39.2% of searches. We did not try shuffling the texts.",
+   "ru": "Подбор признаков на этих же поисках мог завысить выигрыш. Вклад обучения и данных каталога по отдельности не измеряли. Нейросеть видела и проверяемые обломки, хотя ей не сообщали, какие относятся к одной табличке. Одна нейросеть нашла нужный кусок в 39,2% поисков. Тексты не перемешивали."
   },
   "lost": null,
   "sizes": {
    "base": {
     "text": {
-     "en": "23,288 records. The program ordered those that were among the first 300 by at least one clue.",
-     "ru": "23 288 записей. Программа упорядочивала те, что попали в первые 300 хотя бы по одной подсказке."
+     "en": "From 23,288 records the program ranked pieces that made the first 300 by at least one clue.",
+     "ru": "Из 23 288 записей программа отобрала для сравнения те, что хотя бы по одному признаку попали в первые 300."
     },
     "source": "src/combine.py: TOP = 300, build(); python verify.py T3 --full: «fragments 23288»"
    },
    "train": {
     "text": {
-     "en": "The program: four fifths of the 237 searches each time. The network: 11,022 pieces torn by the computer, 9,211 for surviving signs; it saw pieces under test too, but was told nothing about joins.",
-     "ru": "Программа: каждый раз четыре пятых из 237 поисков. Нейросеть: 11 022 куска, разорванных компьютером, для уцелевших знаков 9 211; среди них были и проверяемые, но о стыках ей не говорили."
+     "en": "The program learned from four fifths of the 237 searches at a time. For the network we split 11,022 pieces by computer, or 9,211 when using only surviving signs.",
+     "ru": "Программу каждый раз обучали на четырёх пятых из 237 поисков. Для нейросети искусственно разделили 11 022 обломка, а для обучения по уцелевшим знакам — 9 211."
     },
     "source": "src/combine.py, crossval(); python verify.py T3 --full: «11022 tablets to learn from», «9211 tablets to learn from»; src/encoder.py, heldout(): исключена только отложенная половина"
    },
    "tune": {
     "text": {
-     "en": "The same 237 searches: the clues were chosen on them.",
-     "ru": "Те же 237 поисков: подсказки выбирали на них."
+     "en": "We chose clues on the same 237 searches.",
+     "ru": "Признаки выбирали по тем же 237 поискам."
     },
     "source": "hypotheses/T3/README.md (Weak point); рабочие заметки, не опубликованы: docs/next.md, раздел 1"
    },
    "test": {
     "text": {
-     "en": "237 searches from 105 tablets, the working half. Not counted on the half set aside.",
-     "ru": "237 поисков со 105 табличек, рабочая половина. На отложенной не считали."
+     "en": "We used 237 searches on 105 tablets. We left the half reserved for a separate test untouched.",
+     "ru": "Провели 237 поисков по 105 табличкам. Отложенную для отдельной проверки половину не использовали."
     },
     "source": "hypotheses/T3/data.csv: 237 строк, 105 групп"
    },
    "counts": {
     "text": {
-     "en": "Neighbour among the first 50: 170 of 237 against 138 of 237. On surviving signs 138 against 83. Without the network 165, and 135 on surviving signs.",
-     "ru": "Сосед в первых 50: 170 из 237 против 138 из 237. По уцелевшим знакам 138 против 83. Без нейросети 165, по уцелевшим знакам 135."
+     "en": "Of 237 searches, the full program, the program without the network and sign search had 170, 165 and 138 hits. With surviving signs only the counts were 138, 135 and 83 in the same order.",
+     "ru": "За 237 поисков полная программа дала 170 попаданий, вариант без сети — 165, поиск по знакам — 138. По одним уцелевшим знакам в том же порядке получилось 138, 135 и 83."
     },
     "source": "пересчёт hypotheses/T3/data.csv"
+   }
+  },
+  "comparison": {
+   "total": 237,
+   "bars": [
+    {
+     "label": {
+      "en": "Several clues and a neural network",
+      "ru": "Несколько признаков и нейросеть"
+     },
+     "metric": "with_encoder",
+     "count": 170
+    },
+    {
+     "label": {
+      "en": "Same clues without the network",
+      "ru": "Те же признаки без нейросети"
+     },
+     "metric": "combined",
+     "count": 165
+    },
+    {
+     "label": {
+      "en": "Matching signs alone",
+      "ru": "Только общие знаки"
+     },
+     "metric": "sign_search",
+     "count": 138
+    }
+   ],
+   "note": {
+    "en": "Even without the network, combining clues added 11.4 hits per 100 searches over matching signs alone. The range of 6.4 to 16.5 stays above zero.",
+    "ru": "Даже без нейросети сочетание признаков дало на 11,4 попадания больше на 100 поисков по сравнению с поиском по знакам. Весь диапазон от 6,4 до 16,5 выше нуля."
    }
   }
  }

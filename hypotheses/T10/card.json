@@ -237,95 +237,95 @@
  },
  "page": {
   "title": {
-   "en": "Do pairs picked in four other ways turn out to be joins?",
-   "ru": "Оказываются ли стыками пары, отобранные четырьмя другими способами?"
+   "en": "How often did the catalogue confirm pairs across four lists?",
+   "ru": "Сколько пар из четырёх списков вместе подтвердил каталог?"
   },
   "answer": {
-   "en": "Of 159 pairs picked in four other ways the site confirmed one, and scholars already knew it. The ways were counted together, so a single good one is not ruled out.",
-   "ru": "Из 159 пар, отобранных четырьмя другими способами, сайт подтвердил одну, и её учёные уже знали. Способы считали вместе, поэтому один хороший среди них не исключён."
+   "en": "The catalogue confirmed 1 of 159 pairs. The combined result fell short of the target.",
+   "ru": "В каталоге нашлась 1 пара из 159. По четырём спискам вместе цель не достигнута."
   },
   "why": {
-   "en": "We look for joins, pieces of one broken tablet. One search always looks in the same way and may miss some of them. Perhaps another way of picking pairs would show what it cannot see.",
-   "ru": "Мы ищем стыки, то есть куски одной разбитой таблички. Один поиск всегда смотрит одинаково и что-то может упускать. Вдруг другой способ отбирать пары покажет то, чего он не видит."
+   "en": "Searches can miss pieces of the same tablet for different reasons. Could we find more pairs by looking for a continuation of a line or a piece that fills a gap?",
+   "ru": "Один способ поиска может пропустить то, что заметит другой. Например, можно искать продолжение строки или кусок, который заполнит пробел в табличке."
   },
   "claim": {
-   "en": "Of the pairs picked in four other ways, all counted together, the eBL site confirms more than 5 in 100 as joins.",
-   "ru": "Из пар, отобранных четырьмя другими способами, если считать их вместе, сайт eBL подтверждает как стыки больше 5 на 100."
+   "en": "We wanted to know whether any method beat random selection. The rule tests whether the eBL catalogue lists more than 5 in 100 pairs from the four lists together as parts of the same tablet.",
+   "ru": "Хотели узнать, даёт ли хотя бы один способ больше подтверждений, чем случайный выбор. По правилу проверяли, относит ли каталог eBL к одной табличке больше 5 пар из 100 по всем четырём спискам вместе."
   },
   "goal": {
-   "kind": "new_joins",
+   "kind": "pairs_right",
    "direction": "up",
    "label": {
-    "en": "how many proposed pairs out of 100 are confirmed as joins",
-    "ru": "сколько из 100 предложенных пар подтвердились как стыки"
+    "en": "Pairs the catalogue identified as parts of one tablet",
+    "ru": "Для скольких пар каталог подтвердил, что куски от одной таблички"
    },
    "before": {
     "value": 0,
     "metric": "control",
     "say": {
-     "en": "random pairs: 0 of 40",
-     "ru": "случайные пары: 0 из 40"
+     "en": "Random pairs, 0 of 40",
+     "ru": "Случайные пары, 0 из 40"
     }
    },
    "after": {
     "value": 0.006,
     "metric": "confirmed",
     "say": {
-     "en": "four ways: 1 of 159",
-     "ru": "четыре способа: 1 из 159"
+     "en": "Four lists together, 1 of 159",
+     "ru": "Все четыре списка, 1 из 159"
     }
    },
    "target": {
     "value": 0.05,
     "metric": null,
     "say": {
-     "en": "more than 5 in 100",
-     "ru": "больше 5 из 100"
+     "en": "More than 5 confirmations per 100",
+     "ru": "Больше 5 подтверждений на 100 пар"
     }
    }
   },
   "steps": [
    {
     "title": {
-     "en": "Picked in four ways",
-     "ru": "Отобрали четырьмя способами"
+     "en": "Try four ways to pick pairs",
+     "ru": "Отобрали пары четырьмя способами"
     },
     "text": {
-     "en": "Lines of two pieces interlock along a third tablet with the same text; a piece suits a tablet already assembled from parts; two pieces choose each other first; a piece falls into a gap of a tablet.",
-     "ru": "Строки двух кусков смыкаются по третьей табличке с тем же текстом; кусок подходит к уже собранной табличке; два куска выбирают друг друга первыми; кусок ложится в пробел таблички."
+     "en": "We looked for lines that fit together on a copy, a piece that matched a partly assembled tablet, two pieces that ranked each other first, or a piece that filled a gap.",
+     "ru": "Искали строки, которые продолжают друг друга на копии текста, обломок к уже собранной части таблички, пару с взаимным первым местом в поиске или кусок на место пробела."
     },
     "icon": "search"
    },
    {
     "title": {
-     "en": "Fixed the lists",
-     "ru": "Закрепили списки"
+     "en": "Fix the lists",
+     "ru": "Составили списки"
     },
     "text": {
-     "en": "We took out the pairs that scholars had already joined or suggested in our copy of the database and kept the 40 best from each way. The lists were fixed before asking. One pair has no record on the site, so 159 are counted.",
-     "ru": "Убрали пары, которые учёные уже соединили или предполагали в нашей копии базы, и взяли по 40 лучших от каждого способа. Списки закрепили до вопроса к сайту. Для одной пары на сайте нет записи, поэтому считаем 159."
+     "en": "We excluded pairs already joined or suggested in our records. Each method supplied its 40 highest rated pairs. We fixed the lists before looking them up in eBL.",
+     "ru": "Убрали пары, уже отмеченные в наших записях как подтверждённые или возможные. От каждого способа взяли по 40 лучших пар. Списки закрепили до сверки с eBL."
     },
-    "icon": "lock"
+    "icon": "list"
    },
    {
     "title": {
-     "en": "Added random pairs",
-     "ru": "Добавили случайные"
+     "en": "Try random partners",
+     "ru": "Подобрали случайные пары"
     },
     "text": {
-     "en": "In 40 pairs the second piece was replaced by a random one from the same work, period and collection: such pairs may also turn out to be joined.",
-     "ru": "В 40 парах второй кусок заменили случайным из того же сочинения, времени и собрания: вдруг и такие часто соединены."
+     "en": "For a separate check we replaced the second piece in 40 pairs with one drawn at random from the same work, period and collection.",
+     "ru": "Для отдельной проверки в 40 парах заменили второй кусок случайным обломком с тем же произведением, из той же эпохи и того же собрания."
     },
     "icon": "shuffle"
    },
    {
     "title": {
-     "en": "Asked the eBL site",
-     "ru": "Спросили сайт eBL"
+     "en": "Check the catalogue",
+     "ru": "Сверили с каталогом"
     },
     "text": {
-     "en": "This library of cuneiform texts shows which pieces scholars have joined. The four ways were not compared with our main search.",
-     "ru": "Эта библиотека клинописных текстов показывает, какие куски учёные соединили. С нашим основным поиском эти способы не сравнивали."
+     "en": "We looked up the pairs in eBL, a library of cuneiform texts. The published count leaves out one pair for which no record was available. There was no comparison with the main search.",
+     "ru": "Пары проверили по библиотеке клинописных текстов eBL. В опубликованном подсчёте пропустили одну пару, для которой не было записи. С основным поиском эти способы не сравнивали."
     },
     "icon": "compare"
    }
@@ -333,108 +333,99 @@
   "flow": {
    "nodes": [
     {
-     "id": "in",
+     "id": "a",
      "icon": "pieces",
      "label": {
-      "en": "Pieces of the database",
-      "ru": "Куски из базы"
+      "en": "Pieces from the catalogue",
+      "ru": "Обломки из каталога"
      },
      "role": "input"
     },
     {
-     "id": "four",
-     "icon": "search",
+     "id": "b",
+     "icon": "list",
      "label": {
-      "en": "Four ways, 159 pairs",
-      "ru": "Четыре способа, 159 пар"
+      "en": "Four lists of 40 pairs",
+      "ru": "Четыре списка по 40 пар"
      },
      "role": "action"
     },
     {
-     "id": "rnd",
+     "id": "c",
+     "icon": "compare",
+     "label": {
+      "en": "Look for known pairs in eBL",
+      "ru": "Проверили пары по eBL"
+     },
+     "role": "action"
+    },
+    {
+     "id": "d",
      "icon": "shuffle",
      "label": {
-      "en": "40 random pairs",
-      "ru": "40 случайных пар"
+      "en": "40 random pairs from the same works",
+      "ru": "40 случайных пар с теми же произведениями"
      },
      "role": "control"
     },
     {
-     "id": "site",
-     "icon": "compare",
-     "label": {
-      "en": "eBL site answers",
-      "ru": "Ответ сайта eBL"
-     },
-     "role": "action"
-    },
-    {
-     "id": "r1",
+     "id": "e",
      "icon": "count",
      "label": {
-      "en": "1 of 159, known",
-      "ru": "1 из 159, известная"
-     },
-     "role": "result"
-    },
-    {
-     "id": "r0",
-     "icon": "count",
-     "label": {
-      "en": "0 of 40 random",
-      "ru": "0 из 40 случайных"
+      "en": "Compare the combined rate with 5%",
+      "ru": "Сравнили общую долю с порогом 5%"
      },
      "role": "result"
     }
    ],
    "edges": [
     [
-     "in",
-     "four"
+     "a",
+     "b"
     ],
     [
-     "in",
-     "rnd"
+     "a",
+     "c"
     ],
     [
-     "four",
-     "site"
+     "a",
+     "d"
     ],
     [
-     "rnd",
-     "site"
+     "b",
+     "e"
     ],
     [
-     "site",
-     "r1"
+     "c",
+     "e"
     ],
     [
-     "site",
-     "r0"
+     "d",
+     "e"
     ]
    ]
   },
   "scene": {
    "idea": {
-    "en": "Four different hands draw pairs from one heap of pieces; a fifth draws at random.",
-    "ru": "Четыре разные руки тянут пары из одной кучи обломков, пятая тянет наугад."
+    "en": "Each method supplied a list. Only the combined rate of catalogue confirmations decides the outcome. The random pairs stay separate.",
+    "ru": "Каждый способ дал свой список. Вывод зависит от общей доли подтверждений по каталогу. Случайные пары считали отдельно."
    }
   },
   "yes_if": {
-   "en": "Of all pairs from the four ways, surely more than 5 in 100 are confirmed.",
-   "ru": "Из всех пар четырёх способов подтверждается заведомо больше 5 из 100."
+   "en": "The lower end of the range for all four lists together exceeds 5 confirmations per 100 pairs.",
+   "ru": "По всем четырём спискам вместе нижняя граница выше 5 подтверждений на 100 пар."
   },
   "no_if": {
-   "en": "Surely fewer than 5 in 100 are confirmed.",
-   "ru": "Подтверждается заведомо меньше 5 из 100."
+   "en": "The upper end of that same range is below 5 confirmations per 100 pairs.",
+   "ru": "Верхняя граница того же диапазона ниже 5 подтверждений на 100 пар."
   },
   "rule_timing": {
-   "en": "The lists were fixed before asking the site; the limit of 5 in 100 was set later, when the result was known.",
-   "ru": "Списки закрепили до ответа сайта, а порог в 5 из 100 поставили позже, когда результат уже знали."
+   "en": "We fixed the lists before consulting the catalogue. We chose the 5% threshold after the count. The rule sets no condition for the random pairs.",
+   "ru": "Списки закрепили до сверки с каталогом. Порог 5% выбрали после подсчёта. Условия для случайных пар в правиле нет."
   },
   "result": {
-   "en": "The site confirmed 1 of 159 pairs, and scholars already knew it: fewer than 1 in 100. The interval from 0 to 3.4 stays below the limit of 5. Random pairs gave 0 of 40, so no difference from chance can be seen either.",
-   "ru": "Сайт подтвердил 1 пару из 159, и её учёные уже знали: меньше 1 на 100. Интервал от 0 до 3,4 целиком ниже порога 5. Случайные пары дали 0 из 40, так что и разницы со случаем не видно."
+   "en": "The catalogue confirmed 1 of 159 pairs in the published count. Each of the two pieces came first in a search starting from the other. The catalogue confirmed 0 of 40 random pairs. These small lists cannot show whether one method beats random selection by a few percentage points.",
+   "ru": "В опубликованном подсчёте подтверждена 1 пара из 159. В ней каждый кусок оказался первым при поиске от другого. Среди случайных пар подтверждений 0 из 40. Списки слишком малы, чтобы заметить преимущество отдельного способа над случайным выбором в несколько процентных пунктов."
   },
   "chart": {
    "metrics": [
@@ -442,66 +433,93 @@
     "control"
    ],
    "axis": {
-    "en": "share of pairs the site confirmed",
-    "ru": "доля пар, подтверждённых сайтом"
+    "en": "Catalogue confirmations per 100 pairs",
+    "ru": "Подтверждения по каталогу на 100 пар"
    },
    "zero": {
-    "en": "0: nothing confirmed",
-    "ru": "0: ничего не подтвердилось"
+    "en": "0 means no matching records",
+    "ru": "0 означает, что подтверждающих записей нет"
    },
-   "threshold": 0.05
+   "threshold": 0.05,
+   "labels": {
+    "confirmed": {
+     "en": "Four lists together, 159 pairs",
+     "ru": "Все четыре списка, 159 пар"
+    },
+    "control": {
+     "en": "Separate comparison, 40 random pairs",
+     "ru": "Отдельная проверка, 40 случайных пар"
+    }
+   }
   },
   "meaning": {
-   "en": "There is no reason to go on with these four ways as they are. This is not a comparison with the main search, though. And the site is a poor judge of new pairs: it knows only joins already recorded.",
-   "ru": "Продолжать с этими способами в нынешнем виде причин нет. Но это не сравнение с основным поиском. А сайт плохо судит о новых парах: он знает только записанные стыки."
+   "en": "The catalogue could only confirm pairs that scholars already knew. The combined result leaves open whether any one method beats random selection.",
+   "ru": "Каталог мог подтвердить только пары, уже известные учёным. По общему итогу нельзя судить, опережает ли какой-то из способов случайный выбор."
   },
   "doubt": {
-   "en": "Joins known to us had been taken out beforehand, so only those that the site knows and we did not could count. Each way alone has about 40 pairs, and its true share could still be 9 or even 13 in 100.",
-   "ru": "Известные нам стыки убрали заранее, поэтому засчитаться могли только те, что сайт знает, а мы нет. По отдельности у каждого способа около 40 пар, и настоящая доля у него может доходить до 9 и даже 13 на 100."
+   "en": "We had removed pairs we already knew. Only pairs recorded in eBL but missing from our own list could count. With about 40 pairs per method, the upper limit for an individual method can reach 9 or even 13 per 100.",
+   "ru": "Известные нам пары исключили заранее. Засчитать можно было лишь те, о которых в eBL уже знали, а у нас записи не было. При таком числе пар, около 40 на способ, верхняя граница для отдельного списка может доходить до 9 и даже до 13 на 100."
   },
   "lost": {
-   "en": "The code is not published, and the version of the site data was not recorded.",
-   "ru": "Код не выложен, версия данных с сайта не записана."
+   "en": "The catalogue data version. The code has not been published.",
+   "ru": "Версия данных каталога. Код не опубликован."
   },
   "sizes": {
    "base": {
     "text": {
-     "en": "23,288 pieces. The four ways had 41,383, 20,692, 963 and 1,147 suitable pairs to choose from.",
-     "ru": "23 288 кусков. Подходящих пар у четырёх способов было 41 383, 20 692, 963 и 1 147."
+     "en": "The collection had 23,288 pieces. In the order described above, the methods could choose from 41,383, 20,692, 963 and 1,147 pairs.",
+     "ru": "В собрании 23 288 обломков. У четырёх способов в порядке описания было на выбор 41 383, 20 692, 963 и 1 147 пар."
     },
     "source": "docs/next.md:354; пары: data/sets/{A2,B,C,D}.pkl с отсевом из src/sets/freeze.py:6-13"
    },
    "train": {
     "text": {
-     "en": "No training of their own. Two of the ways use the program of T7, which had learned from 324 searches on 134 tablets.",
-     "ru": "Отдельно не обучали. Два способа используют программу из T7, она училась на 324 поисках по 134 табличкам."
+     "en": "We did no new training. Two methods used a program trained on 324 searches across 134 tablets.",
+     "ru": "Программы заново не обучали. В двух способах использовали поиск, обученный на 324 поисках по 134 табличкам."
     },
     "source": "data/sets/plan.md:3,6,7; src/sets/group.py:2, mutual.py:1; data/rank2/feat-dev-none.pkl"
    },
    "tune": {
     "text": {
-     "en": "The scoring was chosen on known joins from 32 variants: 10, 18, 3 and 1 for the four ways.",
-     "ru": "Формулы подбирали на известных стыках из 32 вариантов: 10, 18, 3 и 1 для четырёх способов."
+     "en": "We tried 32 ways to score known pairs, with 10, 18, 3 and 1 versions for the four methods respectively.",
+     "ru": "На известных парах проверили 32 варианта оценки. На четыре способа пришлось соответственно 10, 18, 3 и 1 вариант."
     },
     "source": "data/sets/plan.md:12"
    },
    "test": {
     "text": {
-     "en": "160 pairs, 40 from each way; one has no record on the site, 159 are left. And 40 random pairs. Nobody had looked them up before.",
-     "ru": "160 пар, по 40 от каждого способа; у одной нет записи на сайте, осталось 159. И ещё 40 случайных. Раньше их не проверяли."
+     "en": "The published comparison counted 159 of the 160 selected pairs. We checked 40 random pairs separately. These pairs had not been looked up before.",
+     "ru": "В опубликованное сравнение вошли 159 из 160 отобранных пар. Ещё 40 случайных пар проверили отдельно. Раньше эти пары по каталогу не проверяли."
     },
     "source": "data/sets/order.json, judge.json; data/sets/plan.md:3 (просмотренные раньше пары убраны), :10, :14; hypotheses/T10/data.csv (160 строк, у одной статус пуст)"
    },
    "counts": {
     "text": {
-     "en": "1 of 159 confirmed. By way: 0 of 39, 0 of 40, 1 of 40, 0 of 40. Random pairs: 0 of 40.",
-     "ru": "Подтверждена 1 из 159. По способам: 0 из 39, 0 из 40, 1 из 40, 0 из 40. Случайные пары: 0 из 40."
+     "en": "The published counts were 0 of 39 for lines on a copy, 0 of 40 for a partly assembled tablet, 1 of 40 for mutual first places and 0 of 40 for a gap.",
+     "ru": "По опубликованным данным у поиска по строкам копии 0 из 39, по собранной части таблички 0 из 40, по взаимным первым местам 1 из 40, по пробелам 0 из 40."
     },
     "source": "hypotheses/T10/data.csv; data/sets/judge.json"
    }
   },
   "elsewhere": {
    "13": "точный 95% интервал для 1 из 40: до 13,2 на 100 (для 0 из 39 и 0 из 40: до 9,0 и 8,8)"
+  },
+  "comparison": {
+   "total": 159,
+   "bars": [
+    {
+     "label": {
+      "en": "Four lists together, published count",
+      "ru": "Четыре списка вместе, по опубликованному подсчёту"
+     },
+     "metric": "confirmed",
+     "count": 1
+    }
+   ],
+   "note": {
+    "en": "The range for the combined share runs from 0 to 3.4%. Even its upper end is below the target of 5%.",
+    "ru": "По всем спискам вместе доля подтверждений может составлять от 0 до 3,4%. Даже верхняя граница ниже цели в 5%."
+   }
   }
  }
 }
