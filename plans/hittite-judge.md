@@ -61,10 +61,19 @@ The published form was read on 2026-12-28, after the result, first as "fit after
 - **Weak points:** [T14](../hypotheses/T14/README.md). The 30 lists without the right piece are too few to say how far a stated chance can be trusted in a real search.
 - **To repeat:** `python verify.py T14` recounts the table. The lists come from `python src/hit_judge.py`, after the steps of T13 and K6. They will not be the same as ours: our search had also learned from joins that we cannot pass on, and 15 more pieces were kept out for another test. We built them once from open data. The layout control had 287 lists there instead of 292 and gave 0.080 [0.049; 0.111] instead of 0.086 [0.055; 0.120]. The same query was drawn in 26 of the 100 tuning lists and in 92 of the 184 held-out ones, because one query more or less with the right piece among its 50 can shift every later random draw. Where the query is the same, half of the lists share 46 or more of the 50 candidates. The numbers of the model and of K6 were not counted on that build. Asking the model costs 628 calls, and it never gives exactly the same answers.
 
+## Two later runs
+
+Added on 2026-12-28. They are no part of the rule above and do not touch its verdict. Results: [T14](../hypotheses/T14/README.md#two-later-runs). The rules stood in private notes before the first answer; this is a shorter English version made after the count. Model, effort and task are those of T14.
+
+- **Lists without the right piece,** 237 calls. *Question:* can a sure answer be trusted enough to look at the pair? *Two rules, named in advance:* the model alone (0.5 or more), and both (K6 puts the same piece first too). *Decides:* the share of right pieces among those named, if one list in ten holds the right one. *Fit for a trial search if* its lower end is at least 0.20, the share is still at least 0.20 after a correction for the length of the queries, and at least 10% of the right pieces are found, before and after that correction. *Not fit if* the upper end is below 0.20. Everything else is *not proven*. Each end is a 98.75% limit. *Result:* the model alone not proven, both fit; after the correction both find 10.8%, just above the limit.
+- **Trial search,** 270 calls: 170 random pieces without a known join and 100 known joins edited apart, mixed, all queries longer than 29 signs. The 100 were drawn from the 117 groups, of 222, whose right piece was among the first 50. *Decides, in this order:* stop if both find at most 4 of the 100 known joins, undecided below 10; go on if the live Concordance confirms a new pair; **stop if no pair named by both survives the check in the Concordance**; otherwise a blind reading. *Result:* 12 of 100, then no pair left, so stop. The blind reading was not needed. The comparison of the model with K6 in first place, 58 and 35, was not part of this rule.
+- **Checked so far:** the totals were counted again from the saved answers with separate code. The published form has not been reviewed yet.
+- **Not published:** lists, answers and numbers of pieces, and the code of these two runs.
+
 ## What would settle more
 
 Pieces edited apart, whose join was published after the model had been trained. That tests memory and the trace of the edition at once.
 
 ## Sources used
 
-[TLHdig 0.4](../SOURCES.md#tier-2-text), the eBL text snapshot of 2023 (the search of T13 learned from it), Claude Opus 5.6 through Claude Code. No articles.
+[TLHdig 0.4](../SOURCES.md#tier-2-text), the eBL text snapshot of 2023 (the search of T13 learned from it), Claude Opus 5.6 through Claude Code. For the two later runs also the [Concordance](../SOURCES.md#tier-2-text) of S. Košak, the headers of TLHdig 0.2 and 0.3, and the CDLI catalogue of August 2022, to find known joins. No articles.

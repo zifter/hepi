@@ -551,6 +551,56 @@
     "over": "right",
     "weight": "answers"
    }
+  },
+  "later_none_model": {
+   "label": {
+    "en": "Later run, 237 lists without the right piece: the model alone names a wrong piece with 0.5 or more",
+    "ru": "Позже, 237 списков без верного куска: модель одна называет чужой с вероятностью 0.5 и выше"
+   },
+   "value": 0.114,
+   "low": 0.076,
+   "high": 0.161,
+   "shown": "27 of 237"
+  },
+  "later_none_both": {
+   "label": {
+    "en": "The same lists, and K6 puts the same wrong piece first",
+    "ru": "Те же списки, и K6 ставит первым тот же чужой кусок"
+   },
+   "value": 0.017,
+   "low": 0.005,
+   "high": 0.043,
+   "shown": "4 of 237"
+  },
+  "later_apart_model": {
+   "label": {
+    "en": "Later trial, 100 known joins edited apart: the model puts the right piece first (compared after the decision)",
+    "ru": "Позже, 100 известных стыков, изданных порознь: модель ставит верный кусок первым (сравнение после решения)"
+   },
+   "value": 0.58,
+   "low": 0.477,
+   "high": 0.678,
+   "shown": "58 of 100"
+  },
+  "later_apart_k6": {
+   "label": {
+    "en": "The same 100 lists: K6 puts it first",
+    "ru": "Те же 100 списков: K6 ставит его первым"
+   },
+   "value": 0.35,
+   "low": 0.257,
+   "high": 0.452,
+   "shown": "35 of 100"
+  },
+  "later_apart_both": {
+   "label": {
+    "en": "The same 100 lists: the model says 0.5 or more, K6 agrees, and the piece is right",
+    "ru": "Те же 100 списков: у модели 0.5 и выше, K6 согласна, и кусок верный"
+   },
+   "value": 0.12,
+   "low": 0.064,
+   "high": 0.2,
+   "shown": "12 of 100"
   }
  },
  "conclusion": {
@@ -558,8 +608,8 @@
   "ru": "Если известно, что кусок той же таблички среди 50 есть, модель выбирает его чаще наших программ: 144 списка из 284 против 71 и 49. Что она находит стыки, это не показывает."
  },
  "weak": {
-  "en": "Nearly all pieces were edited after they had been joined, and a trace of that remains. Memory is not ruled out: for 49 of 284 tablets the model named a right join from one text. In the strictest count, made after the result, the gain over K6 is only just above zero. Real search, where the right piece is usually missing, was tried on 30 lists only.",
-  "ru": "Почти все куски изданы уже после склейки, и след этого остался. Память не исключена: у 49 табличек из 284 модель назвала верный стык по одному тексту. В самом строгом подсчёте, сделанном после итога, прирост к K6 едва выше нуля. Настоящий поиск, где верного куска обычно нет, испытан лишь на 30 списках."
+  "en": "Nearly all pieces were edited after they had been joined, and a trace of that remains. Memory is not ruled out: for 49 of 284 tablets the model named a right join from one text. In the strictest count, made after the result, the gain over K6 is only just above zero. In later runs the model alone was sure of a wrong piece in 27 of 237 lists without the right one, and a first trial search with 170 random pieces found no new join.",
+  "ru": "Почти все куски изданы уже после склейки, и след этого остался. Память не исключена: у 49 табличек из 284 модель назвала верный стык по одному тексту. В самом строгом подсчёте, сделанном после итога, прирост к K6 едва выше нуля. В более поздних запусках модель одна уверенно назвала чужой кусок в 27 из 237 списков без верного, а первая проба поиска на 170 случайных кусках новых стыков не дала."
  },
  "learned": {
   "en": "In a second language too, a model orders such a shortlist better than our programs; the test does not say whether reading or knowledge of the texts does it. The model takes a copy of the same text for the right piece less often than the search does.",
@@ -635,6 +685,44 @@
      "en": "The question about memory: one text, no list.",
      "ru": "Вопрос о памяти: один текст, без списка."
     }
+   },
+   {
+    "role": "judge",
+    "used": "yes",
+    "model": "claude-opus-5-6",
+    "asked_as": "claude-opus-5-6",
+    "effort": "high",
+    "program": "Claude Code",
+    "program_version": "2.1.355",
+    "prompt": "src/hit_judge.py",
+    "prompt_sha256": "780732abb1eea79b",
+    "tools": "none",
+    "calls": 237,
+    "date": "2026-12-27",
+    "fallback": "no",
+    "note": {
+     "en": "Later run: 237 new lists without the right piece. The same task, model and effort.",
+     "ru": "Более поздний запуск: 237 новых списков без верного куска. Задание, модель и effort те же."
+    }
+   },
+   {
+    "role": "judge",
+    "used": "yes",
+    "model": "claude-opus-5-6",
+    "asked_as": "claude-opus-5-6",
+    "effort": "high",
+    "program": "Claude Code",
+    "program_version": "2.1.355",
+    "prompt": "src/hit_judge.py",
+    "prompt_sha256": "780732abb1eea79b",
+    "tools": "none",
+    "calls": 270,
+    "date": "2026-12-28",
+    "fallback": "no",
+    "note": {
+     "en": "Later trial search: 170 random pieces and 100 known joins edited apart. The same task, model and effort.",
+     "ru": "Более поздняя проба поиска: 170 случайных кусков и 100 известных стыков, изданных порознь. Задание, модель и effort те же."
+    }
    }
   ]
  },
@@ -682,6 +770,10 @@
   {
    "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
    "url": "https://zenodo.org/records/10018951"
+  },
+  {
+   "text": "S. Košak, Konkordanz der hethitischen Keilschrifttafeln, hethiter.net/: hetkonk (2.plus), edition of 2025-02-18, CC BY-SA 4.0: known joins for the two later runs",
+   "url": "https://hethport.net/hetkonk/"
   }
  ],
  "review": [],
@@ -1084,12 +1176,12 @@
    }
   },
   "meaning": {
-   "en": "The model may help decide what to check first. We have not shown that it helps in a real search, where the right piece is usually missing from the list. This preliminary test found no new joins. Almost all the texts were edited after the pieces were joined. The model may remember some of them.",
-   "ru": "Модель может подсказать, что проверить первым. Польза в настоящем поиске, где нужного куска в списке обычно нет, не показана. Опыт предварительный, новых стыков он не дал. Почти все тексты издали после соединения обломков. Часть текстов модель могла помнить."
+   "en": "The model may help decide what to check first. It has not yet helped in a real search: a first trial with 170 random pieces found no new joins. This test is preliminary. Almost all its texts were edited after the pieces were joined. The model may remember some of them.",
+   "ru": "Модель может подсказать, что проверить первым. В настоящем поиске она пока не помогла: первая проба на 170 случайных кусках новых стыков не дала. Опыт предварительный. Почти все тексты в нём издали после соединения обломков. Часть текстов модель могла помнить."
   },
   "doubt": {
-   "en": "We checked recall for the starting piece only. In a stricter count made afterwards, treating every doubtful win as a tie cut the gain over K6 to 3.1 per 100 (0.1 to 5.8). On 30 lists missing the right piece, the model gave a wrong answer a probability of at least 0.5 in 4 cases and at least 0.8 in 1. With so few lists the second rate could still be about 15%. High confidence cannot confirm a join.",
-   "ru": "Память проверяли только для исходного куска. Позже все сомнительные победы приравняли к ничьим. Прибавка к K6 сократилась до 3,1 на 100 (от 0,1 до 5,8). В 30 списках без нужного обломка модель приписала чужому куску вероятность от 0,5 в 4 случаях и от 0,8 в 1 случае. Списков так мало, что вторая доля может достигать примерно 15%. Уверенность модели не подтверждает стык."
+   "en": "We checked recall for the starting piece only. In a stricter count made afterwards, treating every doubtful win as a tie cut the gain over K6 to 3.1 per 100 (0.1 to 5.8). On 30 lists missing the right piece, the model gave a wrong answer a probability of at least 0.5 in 4 cases and at least 0.8 in 1. With so few lists the second rate could still be about 15%. High confidence cannot confirm a join. Two later runs found no new joins. On 237 new lists missing the right piece, the model gave a wrong piece at least 0.5 in 27. If K6 had to agree, 4 errors remained. We then tried 100 joins known for a long time, whose pieces were edited apart. With K6 agreeing, the model found 12 and was wrong in 2. The search has the right piece among its first 50 for only 53% of such joins, so the whole path finds about 6%. On its own the model put the right piece first in 58 lists and K6 in 35, but we compared this after the decision, it was not the main measure, and the model may remember these joins. We stopped the trial by a rule written in advance. On random pieces, 8 confident answers are still being checked.",
+   "ru": "Память проверяли только для исходного куска. Позже все сомнительные победы приравняли к ничьим. Прибавка к K6 сократилась до 3,1 на 100 (от 0,1 до 5,8). В 30 списках без нужного обломка модель приписала чужому куску вероятность от 0,5 в 4 случаях и от 0,8 в 1 случае. Списков так мало, что вторая доля может достигать примерно 15%. Уверенность модели не подтверждает стык. Два более поздних запуска новых стыков не дали. В 237 новых списках без нужного обломка модель дала чужому куску вероятность от 0,5 в 27. Если требовать согласия K6, остаётся 4 ошибки. Потом взяли 100 давно известных стыков, куски которых изданы порознь. С согласием K6 модель нашла 12 и ошиблась в 2. Поиск ставит нужный кусок в первые 50 лишь у 53% таких стыков, поэтому весь путь находит около 6%. Сама модель поставила нужный кусок первым в 58 списках, K6 — в 35, но сравнили это уже после решения, главной мерой оно не было, и модель могла помнить эти стыки. Пробу остановили по правилу, записанному заранее. На случайных кусках 8 уверенных ответов ещё проверяются."
   },
   "lost": null,
   "sizes": {
@@ -1160,6 +1252,13 @@
    "note": {
     "en": "The model chose correctly about half the time. For similar lists, the data suggest a range of 45.4% to 56.3%.",
     "ru": "Модель выбирала верно примерно в половине случаев. Для похожих списков оценка колеблется от 45,4% до 56,3%."
+   }
+  },
+  "see": {
+   "url": "https://github.com/zifter/hepi/blob/main/hypotheses/T14/README.md#two-later-runs",
+   "text": {
+    "en": "Two later runs: lists without the right piece, and a first trial search",
+    "ru": "Два более поздних запуска: списки без нужного куска и первая проба поиска (на английском)"
    }
   }
  }
