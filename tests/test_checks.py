@@ -49,6 +49,13 @@ class Repo(unittest.TestCase):
         self.assertTrue(whole(good + b' srcset="https://example.org/b.jpg"'))  # another picture beside the listed one
         self.assertTrue(whole(b'src="https://example.org/b.jpg" ' + good))
 
+    def test_listed_picture_in_markdown(self):
+        listed = {"docs/candidates/a.webp": {}}
+        md = lambda src: check_repo.problems("notes/x.md", b"!" + b"[x](" + src + b")", listed)
+        self.assertFalse(md(b"../docs/candidates/a.webp"))
+        for src in (b"../docs/candidates/b.webp", b"docs/candidates/a.webp", b"https://example.org/docs/candidates/a.webp"):
+            self.assertTrue(md(src), src)
+
     def test_the_list_itself(self):
         files = check_repo.media()
         self.assertTrue(files)

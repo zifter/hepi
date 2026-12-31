@@ -80,7 +80,7 @@ There are **no tablet photos** in this tier. The museums own them, and most may 
 
 ## Pictures on our page
 
-[docs/depth-networks/](docs/depth-networks) holds the only photos and 3D models of this repository. **The MIT licence does not cover them.** Author, licence, source and checksum of each file: [docs/media.json](docs/media.json).
+[docs/depth-networks/](docs/depth-networks) holds the only photos and 3D models of this repository. [docs/candidates/](docs/candidates) holds four drawings of candidate pairs, made by our program after the photographs that the Konkordanz shows; the photographs themselves are not included. **The MIT licence does not cover them.** Author, licence, source and checksum of each file: [docs/media.json](docs/media.json).
 
 | What | Author | Licence |
 | --- | --- | --- |

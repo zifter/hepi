@@ -36,3 +36,4 @@ __pycache__/
 # the only pictures and models here: each is named in docs/media.json, and tools/check_repo.py refuses any other
 !docs/depth-networks/*.webp
 !docs/depth-networks/*.bin
+!docs/candidates/*.webp

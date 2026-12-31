@@ -1,5 +1,5 @@
 {
- "note": "The only photos, pictures of tablets and 3D models in this repository. The MIT licence does not cover them. Any other file is refused by tools/check_repo.py.",
+ "note": "The only photos, pictures of tablets and 3D models in this repository, with four drawings of candidate pairs. The MIT licence does not cover them. Any other file is refused by tools/check_repo.py.",
  "heicubeda": {
   "cite": "Mara, Hubert, 2019, \"HeiCuBeDa Hilprecht - Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection\", https://doi.org/10.11588/data/IE8CCN, heiDATA, V2",
   "licence": "CC BY-SA 4.0, read on 2026-12-26 on the tab \"Terms\" of the record"
@@ -304,6 +304,46 @@
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "source": "https://cdli.earth/P020575",
    "changes": "only the computed relief is shown; the photo and its colour are not in the picture"
+  },
+  {
+   "file": "candidates/DAAM-3.100--KBo-59.95.webp",
+   "sha256": "e0ba7903b54010118879f848feed931fb16a8050205e7e502fb8944a9631a3b6",
+   "what": "pencil-style drawing of DAAM 3.100 and KBo 59.95, made by a program; not a photo and not a scholarly hand copy",
+   "author": "hepi, after the photographs shown by the Konkordanz (Mainzer Fotoarchiv)",
+   "licence": "CC BY-SA 4.0 for our drawing. The photographs it was drawn after are not ours and not included",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://hethport.net/hetkonk/bildpraep.php?fundnr=Bo%203862",
+   "changes": "outlines, wedges and rulings redrawn from the photographs, light and shading invented; second piece: https://hethport.net/hetkonk/bildpraep.php?fundnr=974%2Fz"
+  },
+  {
+   "file": "candidates/IBoT-2.137--IBoT-3.20.webp",
+   "sha256": "fa4ae5bec0f6e1de4bf21228e130222ab1290b7ab3a820434682e0862e0b54db",
+   "what": "pencil-style drawing of IBoT 2.137 and IBoT 3.20, made by a program; not a photo and not a scholarly hand copy",
+   "author": "hepi, after the photographs shown by the Konkordanz (Mainzer Fotoarchiv)",
+   "licence": "CC BY-SA 4.0 for our drawing. The photographs it was drawn after are not ours and not included",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://hethport.net/hetkonk/bildpraep.php?fundnr=Bo%20467",
+   "changes": "outlines, wedges and rulings redrawn from the photographs, light and shading invented; second piece: https://hethport.net/hetkonk/bildpraep.php?fundnr=Bo%201368"
+  },
+  {
+   "file": "candidates/KBo-54.197--KBo-52.206.webp",
+   "sha256": "d0676b7124e9a542cf968a233eea31365aca4d1b4cdf3882aecff3ba78d8ff71",
+   "what": "pencil-style drawing of KBo 54.197 and KBo 52.206, made by a program; not a photo and not a scholarly hand copy",
+   "author": "hepi, after the photographs shown by the Konkordanz (Mainzer Fotoarchiv)",
+   "licence": "CC BY-SA 4.0 for our drawing. The photographs it was drawn after are not ours and not included",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://hethport.net/hetkonk/bildpraep.php?fundnr=112%2Fv",
+   "changes": "outlines, wedges and rulings redrawn from the photographs, light and shading invented; second piece: https://hethport.net/hetkonk/bildpraep.php?fundnr=1317%2Fu"
+  },
+  {
+   "file": "candidates/ABoT-2.37--KUB-39.71.webp",
+   "sha256": "d536a2080ca8d15227be14ac02f3fe1ad616aea110fff79e0ba5c3b63a52b89c",
+   "what": "pencil-style drawing of ABoT 2.37 and KUB 39.71+, made by a program; not a photo and not a scholarly hand copy",
+   "author": "hepi, after the photographs shown by the Konkordanz (Mainzer Fotoarchiv)",
+   "licence": "CC BY-SA 4.0 for our drawing. The photographs it was drawn after are not ours and not included",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://hethport.net/hetkonk/bildpraep.php?fundnr=AnAr%208357",
+   "changes": "outlines, wedges and rulings redrawn from the photographs, light and shading invented; second piece: https://hethport.net/hetkonk/bildpraep.php?fundnr=500%2Fd"
   }
  ]
 }
