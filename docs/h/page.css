@@ -1,12 +1,13 @@
 /* The pages of the hypotheses. One language is hidden; without a script the page is in English. */
-:root{
-  --bg:#fff;--ink:#111;--muted:#575b5f;--line:#d8dce0;--accent:#1f45c4;--on-accent:#fff;--tint:#f5f5f7;--soft:#e8edfc;
-  --clay:#e3e7eb;--clay2:#bcc4cc;--edge:#7b838b;--wedge:#444b53;--good:#1a7a3c;--bad:#b3261e;--wait:#8a5a00;--base:#6a4bb0;--ctl:#8a5a00;
+:root{color-scheme:light;
+  --bg:#faf7f0;--ink:#241e17;--muted:#645a4d;--line:#e1d8c8;--accent:#2b509f;--on-accent:#fff;--tint:#f2ebde;--soft:#e6e9f3;--clay:#ead9bd;--clay2:#cfb68f;--edge:#8c795e;--wedge:#5a4631;--good:#28693b;--bad:#a63122;--wait:#7f5000;--base:#674699;--ctl:#7f5000;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0b0d11;--ink:#f1f3f5;--muted:#a7afb8;--line:#2c323a;--accent:#8fb0ff;--on-accent:#0b0d11;--tint:#14181e;--soft:#182340;
-  --clay:#272d35;--clay2:#46505c;--edge:#77818d;--wedge:#bcc5cf;--good:#6fd08c;--bad:#ff9a90;--wait:#f0bd5b;--base:#c0a6ff;--ctl:#f0bd5b;
-}}
+/* light for everyone; the soft dark theme is switched on by the button in the header */
+:root[data-theme=dark]{color-scheme:dark;
+  --bg:#302c27;--ink:#f1eadf;--muted:#c4baaa;--line:#4e473e;--accent:#adc8f6;--on-accent:#1c2333;--tint:#3a352f;--soft:#3c4559;--clay:#5a4f40;--clay2:#7f6f58;--edge:#a4957e;--wedge:#eadabd;--good:#8fd09f;--bad:#f4a99d;--wait:#e6bf76;--base:#c9b3f5;--ctl:#e6bf76;
+}
+.theme{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--edge);border-radius:8px;padding:0}
+.theme:hover{color:var(--accent)}.theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html:not([lang=ru]) .ru,html[lang=ru] .en{display:none}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -18,7 +19,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 header{display:flex;align-items:center;gap:20px;padding:12px clamp(16px,4vw,40px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
 .brand{font-size:1.65rem;font-weight:800;letter-spacing:-.05em;color:var(--ink);text-decoration:none;line-height:1}
 .all{font-size:.9375rem}
-.seg{display:inline-flex;border:1px solid var(--edge);border-radius:8px;overflow:hidden;margin-left:auto}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:8px;overflow:hidden;margin-left:auto}.theme+.seg{margin-left:0}.theme{margin-left:auto}
 .seg button{padding:10px 12px;font-size:.875rem;line-height:1.3;font-weight:600}
 .seg [aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 main{max-width:860px;margin:0 auto;padding:clamp(24px,5vw,48px) clamp(16px,4vw,24px) 64px}
