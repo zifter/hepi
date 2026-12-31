@@ -8,16 +8,15 @@
 <title>hepi: finding and restoring broken cuneiform tablets</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 7Q14 11 16 29Q18 11 27 7Z' fill='%233560d8'/%3E%3C/svg%3E">
 <style>
-:root{
-  --bg:#fff; --ink:#111; --muted:#575b5f; --line:#d8dce0; --accent:#1f45c4; --on-accent:#fff;
-  --clay:#e3e7eb; --clay2:#bcc4cc; --edge:#7b838b; --wedge:#444b53; --tint:#f5f5f7; --good:#1b7a3d; --bad:#b3261e; --wait:#8a5a00;
+:root{color-scheme:light;
+  --bg:#faf7f0;--ink:#241e17;--muted:#645a4d;--line:#e1d8c8;--accent:#2b509f;--on-accent:#fff;--tint:#f2ebde;--soft:#e6e9f3;--clay:#ead9bd;--clay2:#cfb68f;--edge:#8c795e;--wedge:#5a4631;--good:#28693b;--bad:#a63122;--wait:#7f5000;--base:#674699;--ctl:#7f5000;
   --heading:clamp(1.65rem,3.2vw,2.35rem); --body:1.0625rem; --sm:.875rem;
   --ease:cubic-bezier(.22,1,.36,1); --pad:clamp(20px,5vw,72px);
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0b0d11; --ink:#f1f3f5; --muted:#a7afb8; --line:#2c323a; --accent:#8fb0ff; --on-accent:#0b0d11;
-  --clay:#272d35; --clay2:#46505c; --edge:#77818d; --wedge:#bcc5cf; --tint:#14181e; --good:#6fce8d; --bad:#ff9a90; --wait:#e8b45a;
-}}
+/* light for everyone; the soft dark theme is switched on by the button in the header */
+:root[data-theme=dark]{color-scheme:dark;
+  --bg:#302c27;--ink:#f1eadf;--muted:#c4baaa;--line:#4e473e;--accent:#adc8f6;--on-accent:#1c2333;--tint:#3a352f;--soft:#3c4559;--clay:#5a4f40;--clay2:#7f6f58;--edge:#a4957e;--wedge:#eadabd;--good:#8fd09f;--bad:#f4a99d;--wait:#e6bf76;--base:#c9b3f5;--ctl:#e6bf76;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--body)/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:hidden}
@@ -47,6 +46,9 @@ nav a:hover{color:var(--accent)}
 .seg label+label span{border-left:1px solid var(--line)}
 .seg input:checked+span{background:var(--accent);color:var(--on-accent)}
 .seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:-5px;outline-color:currentColor}
+
+.theme{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--edge);border-radius:8px;padding:0}
+.theme:hover{color:var(--accent)}.theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 .hero{padding:clamp(28px,5vw,64px) 0 0}
 .hero h1{padding:0 var(--pad);font-size:clamp(2.65rem,6.4vw,6.6rem);line-height:.98;letter-spacing:-.05em;font-weight:780;text-wrap:balance}
@@ -112,7 +114,7 @@ svg text.m{fill:var(--muted)}svg text.a{fill:var(--accent);font-weight:700}
 
 /* game */
 .game{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
-.board{background:var(--tint);padding:clamp(8px,2vw,28px)}
+.board{border-radius:16px;background:var(--tint);padding:clamp(8px,2vw,28px)}
 .mv{transition:transform .7s var(--ease)}
 .reveal{opacity:0;transition:opacity .24s .5s var(--ease)}.hit .reveal{opacity:1}
 .ans{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--edge);border-radius:8px;overflow:hidden;margin:18px 0}
@@ -185,7 +187,7 @@ footer p+p{margin-top:12px}
 
 @media (max-width:1100px){.map{--lh:84px}.node i{white-space:normal;width:max-content;max-width:92px;text-align:center}}
 @media (max-width:1240px){.stages{grid-template-columns:repeat(3,minmax(0,1fr))}.stages>li:nth-child(4)::before{display:none}}
-@media (max-width:1040px){nav{display:none}header .seg{margin-left:auto}}
+@media (max-width:1040px){nav{display:none}header{gap:12px}header .theme{margin-left:auto}}
 @media (max-width:820px){
   .back svg{display:none}.seg label{display:grid}
   .step,.game{grid-template-columns:minmax(0,1fr)}.scene{position:static}
@@ -210,16 +212,20 @@ footer p+p{margin-top:12px}
 .find label{width:100%;font-weight:700}
 .find input{flex:0 1 20rem;min-width:0;min-height:44px;padding:0 14px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--edge);border-radius:4px}
 .find button{min-height:44px;padding:0 20px;font:inherit;font-weight:700;color:var(--on-accent);background:var(--accent);border:0;border-radius:4px;cursor:pointer}
-#pairs{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}#pairs img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#f7f4ed;border-radius:8px;margin-bottom:8px}
+#pairs{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}#pairs li{background:var(--tint);border-radius:16px;padding:14px 14px 18px}#pairs img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#f7f4ed;border-radius:8px;margin-bottom:12px}
+:root[data-theme=dark] #pairs img{filter:brightness(.86)}
 #found{margin-top:24px;overflow-wrap:anywhere}#found>*+*{margin-top:14px}#found ul{list-style:none;border-top:1px solid var(--line)}#found li{padding:10px 0;border-bottom:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>/* the chosen theme, before the page is drawn */
+(()=>{const R=document.documentElement,K='hepi-theme',get=()=>{try{return localStorage.getItem(K)}catch(e){return null}},v=get();if(v==='light'||v==='dark')R.dataset.theme=v})();</script>
 </head>
 <body>
 <a class="skip" href="#process" data-t="skip"></a>
 <header>
   <a class="brand" href="#top">hepi</a>
   <nav data-label="navl"><a href="#tracks" data-t="n0"></a><a href="#process" data-t="n1"></a><a href="#game" data-t="n2"></a><a href="#research" data-t="n3"></a><a href="#hypotheses" data-t="n4"></a><a href="#known" data-t="n5"></a><a href="https://github.com/zifter/hepi">GitHub</a></nav>
+  <button type="button" class="theme" id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg></button>
   <div class="seg" role="radiogroup" aria-label="Language / Язык">
     <label><input type="radio" name="lang" value="en"><span lang="en">English</span></label>
     <label><input type="radio" name="lang" value="ru"><span lang="ru">Русский</span></label>
@@ -651,7 +657,11 @@ function setLang(l){L=l==='ru'?1:0;document.documentElement.lang=L?'ru':'en';doc
  document.querySelector(`input[name=lang][value=${L?'ru':'en'}]`).checked=true;
  drawTracks();drawMap();go(cur);drawGame();seg($('#cases'),'case',cases.map((c,i)=>[i,t(c.n)]),cs,v=>{cs=+v;drawLoop()});drawLoop();
  $('#pairs').innerHTML=PAIRS.map(p=>`<li><a href="${REPO}candidates/${p.f}.md">${p.i}<strong>${p.n}</strong></a><br><span class="sm">${t(['Main doubt','Главное сомнение'])}: ${t(p.d)}</span></li>`).join('');
- drawStages();drawFilters();drawHyp();if(lastK)find(lastK)}
+ drawStages();drawFilters();drawHyp();if(lastK)find(lastK);themeName()}
+/* theme: light until the button is pressed; the choice is kept in this browser */
+const dark=()=>document.documentElement.dataset.theme==='dark';
+const themeName=()=>{const n=t(dark()?['Switch to the light theme','Включить светлую тему']:['Switch to the dark theme','Включить тёмную тему']);$('#theme').setAttribute('aria-label',n);$('#theme').title=n};
+$('#theme').onclick=()=>{const v=dark()?'light':'dark';document.documentElement.dataset.theme=v;try{localStorage.setItem('hepi-theme',v)}catch(e){}themeName()};
 document.querySelectorAll('input[name=lang]').forEach(i=>i.onchange=()=>{setLang(i.value);try{const u=new URL(location);i.value==='ru'?u.searchParams.set('lang','ru'):u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}});
 (()=>{const o={txt:41,y:12,lh:42,sw:46,nr:5},A=frag({...o,tl:[-20,8],tr:[742,8],br:[690,222],bl:[-20,222],s:{r:[7,16]},x:-10,nc:17}),B=frag({...o,tl:[742,8],tr:[1460,8],br:[1460,222],bl:[690,222],s:{l:[7,16]},x:-10,nc:32});
  $('#band').innerHTML=`<g class="L"><g transform="translate(-26 0)">${A.svg}</g></g><g class="R"><g transform="translate(26 0)">${B.svg}</g></g>`})();
