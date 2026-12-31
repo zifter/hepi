@@ -2,6 +2,10 @@
 
 Status: unverified
 
+![Drawing of IBoT 2.137 and IBoT 3.20 side by side](../docs/candidates/IBoT-2.137--IBoT-3.20.webp)
+
+*An illustration, not a photograph and not a scholarly hand copy. A program drew it after the photographs linked below. The outlines, wedges and rulings follow the photographs; light, shading and part of the roughness of the clay are invented. The pieces are placed by their lines and paragraph rulings, so the picture shows our proposal and is no evidence for it. Do not read signs from it.*
+
 - **Pieces:** IBoT 2.137 (Bo 467, [photos](https://hethport.net/hetkonk/bildpraep.php?fundnr=Bo%20467)) on the left, IBoT 3.20 (Bo 1368, [photos](https://hethport.net/hetkonk/bildpraep.php?fundnr=Bo%201368)) on the right
 - **Composition and place:** festival rituals. The Konkordanz has IBoT 2.137 under CTH 670.1704 and IBoT 3.20 now under CTH 593. The lines of IBoT 2.137 are from the back, column IV. The side of IBoT 3.20 is unknown.
 - **How it was found:** A program compared the broken line ends of the fragments in TLHdig 0.4. It looked for pairs in which the same sign is broken on both pieces in several lines, at one line offset. This pair stood at place 1 in its list. The search covered about 255 million pairs, so some agreement by chance is expected. Of 21 known direct joins, the program put the right piece among its first ten answers for only 4. Two AI models, Claude and GPT, then read the best pairs line by line and looked for reasons to reject them.

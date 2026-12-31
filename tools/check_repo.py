@@ -2,7 +2,7 @@
 
 Usage: check_repo.py. Looks at every file git knows about or would add. Exit code 1 if something is wrong."""
 
-import csv, hashlib, json, re, subprocess, sys
+import csv, hashlib, json, posixpath, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -149,8 +149,8 @@ def media_problems(path, data, line):
     """Problems of a listed photo, picture or model."""
     p = Path(path)
     out = [f"docs/media.json: {k} missing" for k in MEDIA_FIELDS if not str(line.get(k) or "").strip()]
-    if p.suffix not in MEDIA_TYPES or p.parts[:2] != ("docs", "depth-networks"):
-        out.append(f"a listed file must be {' or '.join(sorted(MEDIA_TYPES))} in docs/depth-networks/")
+    if p.suffix not in MEDIA_TYPES or p.parts[:2] not in (("docs", "depth-networks"), ("docs", "candidates")):
+        out.append(f"a listed file must be {' or '.join(sorted(MEDIA_TYPES))} in docs/depth-networks/ or docs/candidates/")
     if len(data) > MEDIA_MAX:
         out.append(f"larger than {MEDIA_MAX // 1000} kB")
     if hashlib.sha256(data).hexdigest() != line.get("sha256"):
@@ -169,6 +169,14 @@ def without_listed(path, text, listed):
         return "" if len(src) == 1 and src[0][0].lower() == "src" and (here / src[0][1]).as_posix() in listed else m[0]
 
     return re.sub(r"<im[g]\b[^>]*>", one, text)
+
+
+def without_listed_md(path, text, listed):
+    """A Markdown file without its links to listed pictures: any other picture is still found."""
+    here = posixpath.dirname(path)
+    return re.sub(
+        r"!\[[^\]]*\]\(([^()\s]+)\)", lambda m: "" if posixpath.normpath(posixpath.join(here, m[1])) in listed else m[0], text
+    )
 
 
 def problems(path, data, listed=None):
@@ -194,6 +202,8 @@ def problems(path, data, listed=None):
         out.append("a drawing may not contain scripts or outside links")
     if page:
         text = without_listed(path, text, listed)
+    if p.suffix == ".md":
+        text = without_listed_md(path, text, listed)
     for n, line in enumerate(text.split("\n"), 1):
         out += [f"line {n}: {what}" for what, rx in BAD.items() if rx.search(line)]
     if p.parts[0] == "candidates" and p.suffix == ".md" and p.name != "README.md":

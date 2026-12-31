@@ -2,6 +2,10 @@
 
 Status: unverified
 
+![Drawing of KBo 54.197 and KBo 52.206 side by side](../docs/candidates/KBo-54.197--KBo-52.206.webp)
+
+*An illustration, not a photograph and not a scholarly hand copy. A program drew it after the photographs linked below. The outlines, wedges and rulings follow the photographs; light, shading and part of the roughness of the clay are invented. The pieces are placed by their lines and paragraph rulings, so the picture shows our proposal and is no evidence for it. Do not read signs from it.*
+
 - **Pieces:** KBo 54.197 (112/v, [photos](https://hethport.net/hetkonk/bildpraep.php?fundnr=112%2Fv)) on the left, KBo 52.206 (1317/u, [photos](https://hethport.net/hetkonk/bildpraep.php?fundnr=1317%2Fu)) on the right
 - **Composition and place:** the Konkordanz has KBo 54.197 under CTH 670.3790 and KBo 52.206 under CTH 712.7. The side and column of both pieces are unknown.
 - **How it was found:** A program compared the broken line ends of the fragments in TLHdig 0.4. It looked for pairs in which the same sign is broken on both pieces in several lines, at one line offset. This pair stood at place 12 in its list. The search covered about 255 million pairs, so some agreement by chance is expected. Of 21 known direct joins, the program put the right piece among its first ten answers for only 4. Two AI models, Claude and GPT, then read the best pairs line by line and looked for reasons to reject them.

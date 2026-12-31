@@ -2,6 +2,10 @@
 
 Status: unverified
 
+![Drawing of ABoT 2.37 and KUB 39.71+ side by side](../docs/candidates/ABoT-2.37--KUB-39.71.webp)
+
+*An illustration, not a photograph and not a scholarly hand copy. A program drew it after the photographs linked below. The outlines, wedges and rulings follow the photographs; light, shading and part of the roughness of the clay are invented. The pieces are placed by their lines and paragraph rulings, so the picture shows our proposal and is no evidence for it. Do not read signs from it. The straight sides of KUB 39.71+ are where our drawing stops, not edges of the tablet.*
+
 - **Pieces:** ABoT 2.37 (AnAr 8357, [photos](https://hethport.net/hetkonk/bildpraep.php?fundnr=AnAr%208357)) on the left, KUB 39.71+ (500/d+, [photos](https://hethport.net/hetkonk/bildpraep.php?fundnr=500%2Fd)), back, column IV 25–33, on the right. KUB 39.71 is already joined with other pieces: TLHdig lists ABoT 1.41, KBo 40.93 and KBo 41.75
 - **Composition and place:** the Konkordanz has ABoT 2.37 under CTH 470.2158 and KUB 39.71+ under CTH 718.1.A. The side of ABoT 2.37 is unknown.
 - **How it was found:** A program compared the broken line ends of the fragments in TLHdig 0.4. It looked for pairs in which the same sign is broken on both pieces in several lines, at one line offset. This pair stood at place 14 in its list. The search covered about 255 million pairs, so some agreement by chance is expected. Of 21 known direct joins, the program put the right piece among its first ten answers for only 4. Two AI models, Claude and GPT, then read the best pairs line by line and looked for reasons to reject them.

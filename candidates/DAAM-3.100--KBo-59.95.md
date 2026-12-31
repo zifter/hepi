@@ -2,6 +2,10 @@
 
 Status: unverified
 
+![Drawing of DAAM 3.100 and KBo 59.95 side by side](../docs/candidates/DAAM-3.100--KBo-59.95.webp)
+
+*An illustration, not a photograph and not a scholarly hand copy. A program drew it after the photographs linked below. The outlines, wedges and rulings follow the photographs; light, shading and part of the roughness of the clay are invented. The pieces are placed by their lines and paragraph rulings, so the picture shows our proposal and is no evidence for it. Do not read signs from it.*
+
 - **Pieces:** DAAM 3.100 (Bo 3862, [photos](https://hethport.net/hetkonk/bildpraep.php?fundnr=Bo%203862)) on the left, KBo 59.95 (974/z, [photos](https://hethport.net/hetkonk/bildpraep.php?fundnr=974%2Fz)) on the right
 - **Composition and place:** the Konkordanz has DAAM 3.100 under CTH 470.201 and KBo 59.95 under CTH 668. DAAM 3.100 is from the back, column III or V. The side of KBo 59.95 is unknown.
 - **How it was found:** A program compared the broken line ends of the fragments in TLHdig 0.4. It looked for pairs in which the same sign is broken on both pieces in several lines, at one line offset. This pair stood at place 24 in its list. The search covered about 255 million pairs, so some agreement by chance is expected. Of 21 known direct joins, the program put the right piece among its first ten answers for only 4. Two AI models, Claude and GPT, then read the best pairs line by line and looked for reasons to reject them.
