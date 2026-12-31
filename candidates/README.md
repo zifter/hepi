@@ -11,7 +11,7 @@ To propose one, copy [TEMPLATE.md](TEMPLATE.md) to `candidates/<number>--<number
 
 ## Waiting for confirmation
 
-*Ждём подтверждения.* Four pairs of Hittite fragments, all `unverified`. The first looks strongest to us, the last is the most doubtful.
+*Ждём подтверждения.* Four pairs of Hittite fragments, all `unverified`. The order says nothing about their strength.
 
 | Pair | Main doubt |
 | --- | --- |
