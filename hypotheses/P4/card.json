@@ -185,8 +185,8 @@
  "full": {
   "steps": [],
   "note": {
-   "en": "The pairs are withheld until specialists have looked at them.",
-   "ru": "Пары не называем, пока их не посмотрят специалисты."
+   "en": "These 21 pairs are withheld until specialists have looked at them. Four other pairs, found later, are listed in candidates/.",
+   "ru": "Пары из этого списка не называем, пока их не посмотрят специалисты. Четыре другие пары, найденные позже, перечислены в candidates/."
   }
  },
  "code": [],

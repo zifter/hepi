@@ -7,4 +7,5 @@
 - **Verdict: not proven.** Many need photos of the edges, a 3D scan or a look at the originals.
 - **Weak point:** nobody outside the project has reviewed them.
 - **Not recounted:** the comparison of the texts: counted before [an error in reading the text](../../traps/16-bar.md) was corrected.
+- **Not among the 21:** four pairs of Hittite fragments, found later by another search. They are listed in [candidates/](../../candidates/README.md#waiting-for-confirmation), also unverified, and change no number here.
 - **Code:** not published.
