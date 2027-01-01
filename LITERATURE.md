@@ -4,7 +4,7 @@ Every article, book and web page this project relies on or has looked at. Datase
 
 Many of these works were seen only as a search result or in the references of another work. The column *Read* says so. The list is a map of the field, not a claim that we know all of it.
 
-**What is not here:** the editions and catalogues of single tablets that came up while we studied unverified pairs. They would point to those pairs, so they will come together with them, in [candidates/](candidates/README.md).
+**What is not here:** the editions and catalogues of single tablets that came up while we studied unverified pairs. They would point to those pairs, so they will come together with them, in [candidates/](candidates/README.md). The pages of museums and projects behind the facts in [docs/sources.html](docs/sources.html) are linked there, each with the day it was read.
 
 - **Read:** *whole*, *part*, *abstract*, *not read* (known only through a search result or another work; the table says which) or *not recorded* (our notes do not say whether anyone read it; treat it as not read).
 - **Link checked:** the date on which someone compared authors, title and year with the page, or with the record at Crossref or arXiv.
