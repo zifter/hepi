@@ -15,6 +15,7 @@ MAX = 300_000  # bytes per file
 # picture under a listed name, is refused. Only the maintainer adds a line, after reading the licence at the source.
 MEDIA = ROOT / "docs/media.json"
 MEDIA_TYPES, MEDIA_MAX = {".webp", ".bin"}, 1_000_000
+MEDIA_DIRS = (("docs", "depth-networks"), ("docs", "candidates"), ("docs", "cuneiform"))
 MEDIA_FIELDS = ("file", "sha256", "what", "author", "licence", "licence_url", "source", "changes")
 TEXT = {".md", ".py", ".c", ".csv", ".txt", ".toml", ".yml", ".yaml", ".json", ".bib"}
 NAMES = {"LICENSE", ".gitignore"}
@@ -24,7 +25,7 @@ BAD = {
     "e-mail address": re.compile(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", re.I),
     # an image link may only point to a drawing in assets/
     "embedded image": re.compile(
-        r"data:imag[e]/(?!svg)|!\[[^\]]*\]\((?!(?:\.\./)*assets/[\w./-]+\.svg\))|<im[g]\b(?![^>]*\bsrc=[\"'](?:\.\./)*assets/[\w./-]+\.svg[\"'])",
+        r"data:imag[e]/(?!svg)|<imag[e]\b|!\[[^\]]*\]\((?!(?:\.\./)*assets/[\w./-]+\.svg\))|<im[g]\b(?![^>]*\bsrc=[\"'](?:\.\./)*assets/[\w./-]+\.svg[\"'])",
         re.I,
     ),
 }
@@ -149,8 +150,8 @@ def media_problems(path, data, line):
     """Problems of a listed photo, picture or model."""
     p = Path(path)
     out = [f"docs/media.json: {k} missing" for k in MEDIA_FIELDS if not str(line.get(k) or "").strip()]
-    if p.suffix not in MEDIA_TYPES or p.parts[:2] not in (("docs", "depth-networks"), ("docs", "candidates")):
-        out.append(f"a listed file must be {' or '.join(sorted(MEDIA_TYPES))} in docs/depth-networks/ or docs/candidates/")
+    if p.suffix not in MEDIA_TYPES or p.parts[:2] not in MEDIA_DIRS:
+        out.append(f"a listed file must be {' or '.join(sorted(MEDIA_TYPES))} in {', '.join('/'.join(d) + '/' for d in MEDIA_DIRS)}")
     if len(data) > MEDIA_MAX:
         out.append(f"larger than {MEDIA_MAX // 1000} kB")
     if hashlib.sha256(data).hexdigest() != line.get("sha256"):
@@ -168,7 +169,11 @@ def without_listed(path, text, listed):
         src = re.findall(r"""[\s"'/]((?:[\w-]+-)?src(?:set)?)\s*=\s*["']?([^"'\s>]*)""", m[0], re.I)
         return "" if len(src) == 1 and src[0][0].lower() == "src" and (here / src[0][1]).as_posix() in listed else m[0]
 
-    return re.sub(r"<im[g]\b[^>]*>", one, text)
+    def drawn(m):  # a photo inside an SVG drawing
+        src = re.findall(r"""[\s"'/]((?:[\w-]+[:-])?(?:href|src))\s*=\s*["']?([^"'\s>]*)""", m[0], re.I)
+        return "" if len(src) == 1 and src[0][0].lower() == "href" and (here / src[0][1]).as_posix() in listed else m[0]
+
+    return re.sub(r"<imag[e]\b[^>]*>", drawn, re.sub(r"<im[g]\b[^>]*>", one, text))
 
 
 def without_listed_md(path, text, listed):
