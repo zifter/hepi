@@ -1,0 +1,909 @@
+{
+ "id": "I2",
+ "track": "identify",
+ "stage": "text",
+ "author": "zifter",
+ "first_done": "2027-01-02",
+ "status": "partial",
+ "verdict": "not proven",
+ "evidence": {
+  "en": "Fresh check",
+  "ru": "Свежая проверка"
+ },
+ "result": {
+  "en": "sure names: 53 of 58 right (91.4% [81.0; 97.1], limit 80), with nothing to spare; right series first in 46.2%, we asked for more than half",
+  "ru": "уверенные имена: верны 53 из 58 (91.4% [81.0; 97.1], порог 80), без запаса; верная серия первой в 46.2%, просили больше половины"
+ },
+ "observation": {
+  "en": "Many pieces in the eBL collection have no name. Between the snapshot of 2023 and the end of 2026 specialists named some of them, so a program can be tested on real pieces.",
+  "ru": "У многих кусков в собрании eBL нет имени. Между снимком 2023 года и концом 2026 года специалисты часть из них назвали, и программу можно проверить на настоящих обломках."
+ },
+ "question": {
+  "en": "Can a program tell which series an unnamed piece belongs to?",
+  "ru": "Может ли программа сказать, из какой серии безымянный обломок?"
+ },
+ "hypothesis": {
+  "en": "On real pieces that specialists named after 2023, a program that compares the surviving signs with named tablets puts the right series first for more than half of the pieces and more often than the eBL way does; it is sure of at least 10% of the pieces, and more than 80% of its sure names are right.",
+  "ru": "На настоящих обломках, которые специалисты назвали после 2023 года, программа, сравнивая уцелевшие знаки с названными табличками, ставит верную серию первой больше чем у половины и чаще, чем способ eBL; уверена она не меньше чем в 10% обломков, и верны больше 80% уверенных имён."
+ },
+ "if_true": {
+  "en": "The right series first in more than half of the pieces, a gain over the eBL way, and a list of sure names with few mistakes.",
+  "ru": "Верная серия первой больше чем у половины обломков, прибавка к способу eBL и список уверенных имён с небольшим числом ошибок."
+ },
+ "if_false": {
+  "en": "The right series first in less than half, almost no sure names, or many wrong ones among them.",
+  "ru": "Верная серия первой меньше чем у половины, уверенных имён почти нет или среди них много неверных."
+ },
+ "h0": {
+  "en": "The right series comes first for no more than half of the pieces, or no more often than with the eBL way, or it is sure of less than 10% of the pieces, or no more than 80% of the sure names are right.",
+  "ru": "Верная серия первой не больше чем у половины обломков, или не чаще, чем способом eBL, или уверена она меньше чем в 10% обломков, или верны не больше 80% уверенных имён."
+ },
+ "h1": {
+  "en": "The opposite of H0, in the direction of the hypothesis.",
+  "ru": "Обратное H0, в сторону гипотезы."
+ },
+ "rivals": [
+  {
+   "what": {
+    "en": "The program is sure of something even if the right series is not there.",
+    "ru": "Программа в чём-то уверена и тогда, когда верной серии нет."
+   },
+   "how": {
+    "en": "The right series was taken out of the library: 6 sure names for 441 pieces.",
+    "ru": "Верную серию убрали из библиотеки: 6 уверенных имён на 441 обломок."
+   },
+   "metric": "false_removed"
+  },
+  {
+   "what": {
+    "en": "It gives a series to texts that belong to none.",
+    "ru": "Она приписывает серию текстам, у которых её нет."
+   },
+   "how": {
+    "en": "400 letters, accounts and royal inscriptions: 2 sure names.",
+    "ru": "400 писем, хозяйственных и царских записей: 2 уверенных имени."
+   },
+   "metric": "false_letters"
+  },
+  {
+   "what": {
+    "en": "The kinds of signs alone give the genre away, without any passage.",
+    "ru": "Жанр выдаёт уже сам набор знаков, без всякого отрывка."
+   },
+   "how": {
+    "en": "The signs of each piece were shuffled: no sure name. The right series still came first in 19.8%, so part of the plain first choices rests on the kinds of signs.",
+    "ru": "Знаки каждого обломка перемешали: ни одного уверенного имени. Верная серия всё же выходила первой в 19.8%, так что часть обычных первых ответов держится на наборе знаков."
+   },
+   "metric": "false_shuffled"
+  },
+  {
+   "what": {
+    "en": "Another piece of the same tablet, or the same piece under another number, stood in the library.",
+    "ru": "В библиотеке лежал другой кусок той же таблички или тот же кусок под другим номером."
+   },
+   "how": {
+    "en": "All tablets of the questions were taken out with every stated neighbour. The verifier searched again in more lists: none of the 58 sure answers had a stated neighbour there. For one of them the remarks ask whether it is a join with the document it rests on.",
+    "ru": "Таблички вопросов убраны вместе со всеми названными соседями. Проверяющий искал ещё раз по большему числу списков: ни у одного из 58 уверенных ответов названного соседа там нет. Об одном из них пометки спрашивают, не стык ли это с документом, на котором держится ответ."
+   },
+   "metric": null
+  },
+  {
+   "what": {
+    "en": "The library of today holds close copies that the same people named at the same time, or the names were found with a similar search by computer.",
+    "ru": "В сегодняшней библиотеке лежат близкие копии, которые те же люди назвали в то же время, или имена нашли похожим поиском на компьютере."
+   },
+   "how": {
+    "en": "Not ruled out. With the library of 2023 the list did not pass, and the gain over the eBL way was not shown: +0.028 [−0.013; 0.067].",
+    "ru": "Не исключено. С библиотекой 2023 года список не прошёл, и прибавка к способу eBL не показана: +0.028 [−0.013; 0.067]."
+   },
+   "metric": null
+  }
+ ],
+ "plan": {
+  "data": {
+   "en": "441 pieces of the eBL snapshot of 2023 that had no name then and whose eBL record names a series now; no mention of the name was found in the old record; a wider search later found one in older records for 48. For the first choice 318 of them, at most 10 of one series. The signs are those of 2023, only surviving ones. The library is what is named today, without the tablets of the questions: 5,248 documents of 710 series.",
+   "ru": "441 кусок из снимка eBL 2023 года, у которого тогда имени не было, а теперь карточка eBL называет серию; в старой записи упоминаний имени не нашли; более широкий поиск потом нашёл их в старых записях у 48. Для первого ответа 318 из них, не больше 10 на серию. Знаки взяты из снимка 2023 года, только уцелевшие. Библиотека: всё, что названо сегодня, без табличек из вопросов, 5 248 документов из 710 серий."
+  },
+  "unit": {
+   "en": "tablet",
+   "ru": "табличка"
+  },
+  "measure": "first",
+  "smallest_effect": 0.05,
+  "variants": 4,
+  "correction": "One variant, named before the count, decides. The other three are shown beside it and decide nothing.",
+  "power": {
+   "en": "Worked out before the count from a rehearsal on 1,108 other pieces: the list of sure names was expected to pass in 36% to 59% of the cases. For success in full there is only an earlier judgement, about 3%, from a first rehearsal; that forecast was later withdrawn. For the first choice 177 of 318 were needed: a true share of 60% reaches that in 95% of the cases, one of 55% in 43% (this line was worked out with the card).",
+   "ru": "Посчитано до счёта по репетиции на 1 108 других обломках: для списка уверенных имён ждали успеха в 36–59% случаев. О полном успехе есть только более раннее суждение, около 3%, по первой репетиции; тот прогноз потом отменили. Для первого ответа нужно было 177 из 318: при настоящей доле 60% это выходит в 95% случаев, при 55% в 43% (эта строка посчитана вместе с карточкой)."
+  }
+ },
+ "rule": {
+  "success": [
+   {
+    "metric": "first",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.5
+   },
+   {
+    "metric": "sure",
+    "bound": "value",
+    "op": ">=",
+    "value": 0.1
+   },
+   {
+    "metric": "sure_right",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0.8
+   },
+   {
+    "metric": "gain",
+    "bound": "ci_low",
+    "op": ">",
+    "value": 0
+   }
+  ],
+  "failure": [
+   {
+    "metric": "first",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.5
+   },
+   {
+    "metric": "sure",
+    "bound": "value",
+    "op": "<",
+    "value": 0.02
+   },
+   {
+    "metric": "sure_right",
+    "bound": "ci_high",
+    "op": "<",
+    "value": 0.8
+   }
+  ],
+  "controls": [
+   {
+    "metric": "false_removed",
+    "bound": "ci_low",
+    "op": "<=",
+    "value": 0.01
+   },
+   {
+    "metric": "false_letters",
+    "bound": "ci_low",
+    "op": "<=",
+    "value": 0.01
+   },
+   {
+    "metric": "false_shuffled",
+    "bound": "ci_low",
+    "op": "<=",
+    "value": 0.01
+   }
+  ]
+ },
+ "rule_written": "private",
+ "prereg": null,
+ "rule_note": {
+  "en": "The rule stood in private notes before the count, with checksums of the plan and the code: from outside this cannot be checked. The plan had five outcomes. The one that came out, “only the list of sure names is fit”, needs the two conditions on sure names and the controls, and has no word of its own here: by our rule it is part of “not proven”. In the plan “does not work” needed both failures, the first choice and the sure names; here one is enough. Neither happened. The controls at first asked for no more than 1% false sure names. After the rehearsal, before the count, this became “the lower limit is not above 1%”. With the first wording the control with the series removed, 1.4%, would not have passed. Another control was dropped after the first rehearsal: with shuffled signs the right series was to come first no more often than the commonest series plus 5 per 100. The rehearsal gave 17%; the count gave 19.8% and would have been void by that wording.",
+  "ru": "Правило записано в личных заметках до счёта, с контрольными суммами плана и кода: снаружи это не проверить. В плане было пять исходов. Тот, что вышел, «годен только список уверенных имён», требует двух условий об уверенных именах и контролей; своего слова здесь у него нет, по нашим правилам это часть «не доказано». В плане для «не работает» нужны были обе неудачи, и первый ответ, и уверенные имена; здесь хватает одной. Ни одной не случилось. Контроли сначала требовали не больше 1% ложных уверенных имён. После репетиции, но до счёта, это стало «нижняя граница не выше 1%». По первой записи контроль с убранной серией, 1.4%, не прошёл бы. Ещё один контроль после первой репетиции убрали: с перемешанными знаками верная серия должна была выходить первой не чаще самой частой серии плюс 5 на 100. На репетиции вышло 17%; счёт дал 19.8% и по той записи был бы недействителен."
+ },
+ "metrics": {
+  "first": {
+   "label": {
+    "en": "right series in first place",
+    "ru": "верная серия на первом месте"
+   },
+   "value": 0.462,
+   "low": 0.406,
+   "high": 0.519,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "program_first",
+    "where": {
+     "in_main_count": "1"
+    },
+    "interval": "exact"
+   }
+  },
+  "sure_right": {
+   "label": {
+    "en": "right among the sure names",
+    "ru": "верных среди уверенных имён"
+   },
+   "value": 0.914,
+   "low": 0.81,
+   "high": 0.971,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "sure_right",
+    "where": {
+     "set": "named after 2023"
+    },
+    "interval": "exact"
+   }
+  },
+  "sure": {
+   "label": {
+    "en": "share of pieces with a sure name",
+    "ru": "доля обломков с уверенным именем"
+   },
+   "value": 0.132,
+   "low": 0.101,
+   "high": 0.167,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "sure",
+    "where": {
+     "set": "named after 2023"
+    },
+    "interval": "exact"
+   }
+  },
+  "gain": {
+   "label": {
+    "en": "gain over the eBL way, right series first",
+    "ru": "прибавка к способу eBL, верная серия первой"
+   },
+   "value": 0.107,
+   "low": 0.065,
+   "high": 0.148,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean_gain",
+    "column": "program_first",
+    "over": "ebl_first",
+    "where": {
+     "in_main_count": "1"
+    }
+   }
+  },
+  "ebl_first": {
+   "label": {
+    "en": "the eBL way: right series in first place",
+    "ru": "способ eBL: верная серия на первом месте"
+   },
+   "value": 0.355,
+   "low": 0.303,
+   "high": 0.411,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "ebl_first",
+    "where": {
+     "in_main_count": "1"
+    },
+    "interval": "exact"
+   }
+  },
+  "false_removed": {
+   "label": {
+    "en": "sure, although the right series was taken out of the library",
+    "ru": "уверена, хотя верная серия убрана из библиотеки"
+   },
+   "value": 0.014,
+   "low": 0.005,
+   "high": 0.029,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "sure_when_series_removed",
+    "where": {
+     "set": "named after 2023"
+    },
+    "interval": "exact"
+   },
+   "shown": "1.4%"
+  },
+  "false_letters": {
+   "label": {
+    "en": "sure of a series for letters, accounts and royal inscriptions",
+    "ru": "уверенно назвала серию у писем, хозяйственных и царских записей"
+   },
+   "value": 0.005,
+   "low": 0.001,
+   "high": 0.018,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "sure",
+    "where": {
+     "set": "letters and records"
+    },
+    "interval": "exact"
+   },
+   "shown": "0.5%"
+  },
+  "false_shuffled": {
+   "label": {
+    "en": "sure, although the signs were shuffled",
+    "ru": "уверена, хотя знаки перемешаны"
+   },
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.008,
+   "compute": {
+    "file": "data.csv",
+    "kind": "mean",
+    "column": "sure_when_shuffled",
+    "where": {
+     "set": "named after 2023"
+    },
+    "interval": "exact"
+   }
+  }
+ },
+ "conclusion": {
+  "en": "The hypothesis as a whole is not proven: the right series came first in 46.2%, and we asked for more than half. One part of it passed, with nothing to spare: of 58 sure names 53 are right, and with 52 the limit of 80% would have been missed. With today's library the program beats our own version of the eBL way on the same pieces; with the library of 2023 this was not shown.",
+  "ru": "Гипотеза целиком не доказана: верная серия первой в 46.2%, а просили больше половины. Одна её часть прошла, но без запаса: из 58 уверенных имён верны 53, при 52 порог 80% не был бы взят. С сегодняшней библиотекой программа на тех же обломках лучше способа eBL в нашем исполнении; с библиотекой 2023 года это не показано."
+ },
+ "weak": {
+  "en": "At least five of the 58 sure answers can be disputed, in both directions. The right series was always in the library, which is not so for pieces without a name. Three side counts with another library did not pass. The reference is the eBL record; no specialist looked at the disputed cases.",
+  "ru": "Спорить можно не меньше чем о пяти из 58 уверенных ответов, и в обе стороны. Верная серия всегда была в библиотеке, а у безымянных обломков это не так. Три справочных счёта с другой библиотекой не прошли. Эталон взят из карточек eBL, спорных случаев специалист не смотрел."
+ },
+ "learned": {
+  "en": "The names the program was sure of were right more often, 53 of 58, than its first choices over all 441 pieces, 228. And a limit on the lower end needs more than 58 answers, or one disputed answer decides the outcome.",
+  "ru": "Имена, в которых программа уверена, верны чаще, 53 из 58, чем её первые ответы на всех 441 обломке, 228. А для порога по нижней границе нужно больше 58 ответов, иначе исход решает один спорный."
+ },
+ "look": {
+  "en": "The same counts from the table, 53 of 58 and 147 of 318, and the same answer from the rule.",
+  "ru": "Те же числа из таблицы, 53 из 58 и 147 из 318, и тот же ответ правила."
+ },
+ "needs": {
+  "tier": 2,
+  "download_gb": 0.32,
+  "memory_gb": 8
+ },
+ "made_with": {
+  "programs": {
+   "Python": "3.13.18",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0"
+  },
+  "programs_from": "working copy",
+  "data": [
+   {
+    "name": "eBL text snapshot 2023, Zenodo 10018951",
+    "version": "2023",
+    "md5": "71538e2d86c8ba6d47f499892bb3e5d3"
+   },
+   {
+    "name": "Records of the eBL site, 45,216, not published by us",
+    "version": "read until 2026-12-31",
+    "md5": "462a3c92b11118ab147247fc07c6ada3"
+   },
+   {
+    "name": "CDLI texts",
+    "version": "August 2022",
+    "md5": "ca59106f3e6626f478cb4e1ad6c23846"
+   },
+   {
+    "name": "CDLI catalogue",
+    "version": "August 2022",
+    "md5": "4e650930b429f9127780201632ddc5aa"
+   }
+  ],
+  "seed": "20270102; nine splits 20270201 to 20270209",
+  "hardware": null,
+  "llm": []
+ },
+ "full": {
+  "parser": "new",
+  "steps": [],
+  "note": {
+   "en": "The program that gives the names is not published: it needs today's eBL records, which we may not pass on. From here only the last step can be recounted, from the saved table. python src/sure_names.py also applies the full table of outcomes of the plan.",
+   "ru": "Программа, которая называет обломки, не выложена: ей нужны нынешние карточки eBL, а раздавать их мы не можем. Отсюда можно пересчитать только последний шаг, по сохранённой таблице. Команда python src/sure_names.py применяет и полную таблицу исходов из плана."
+  }
+ },
+ "code": [
+  "src/sure_names.py"
+ ],
+ "sources": [
+  {
+   "text": "eBL text snapshot, Zenodo 10018951, CC BY-NC-SA 4.0",
+   "url": "https://zenodo.org/records/10018951"
+  },
+  {
+   "text": "electronic Babylonian Library, records of fragments",
+   "url": "https://www.ebl.lmu.de/"
+  },
+  {
+   "text": "CDLI catalogue and texts",
+   "url": "https://github.com/cdli-gh/data"
+  },
+  {
+   "text": "Simonjetz and others 2024, the measure of eBL that we compare with",
+   "url": "https://aclanthology.org/2024.lrec-main.1197/"
+  }
+ ],
+ "review": [
+  {
+   "reason": "weak test",
+   "note": {
+    "en": "58 sure answers: with one more wrong the limit of 80% would have been missed.",
+    "ru": "58 уверенных ответов: ещё одна ошибка, и порог 80% не взят."
+   },
+   "link": ""
+  }
+ ],
+ "reviewers": {
+  "critic": {
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "high",
+   "program_version": "2.1.355",
+   "date": "2027-01-02",
+   "decision": "go",
+   "by": "zifter, critic session",
+   "saw": "ede96828d2f10c01585ba95726602fccab215eeeec79cfd54f7e3d37aa4ecdc9",
+   "note": "This session read the published form after the count, against the private plan frozen before it: first stop, then go. Before the count, on 2027-01-01, another session had read the first private draft and said count after changes; it did not see the final table of conditions.",
+   "findings": [
+    {
+     "what": "Before the count, first draft: a smaller group of pieces was the main test, and the rule said nothing about sure names.",
+     "answer": "The 441 pieces became the main test, and a condition on sure names was added."
+    },
+    {
+     "what": "A dropped control was not told: shuffled signs were to put the right series first no more often than the commonest series plus 5 per 100.",
+     "answer": "Told in the rule note, the entry, the plan and on the page, with the 19.8% that came out."
+    },
+    {
+     "what": "\"Less than half of the pieces\" claims more than was measured.",
+     "answer": "Now: more than half was not shown."
+    },
+    {
+     "what": "In the private plan \"does not work\" needed two failures, in the card one is enough; only the rule note said so.",
+     "answer": "The plan says so too."
+    },
+    {
+     "what": "The forecast of 3% for full success came from the first rehearsal and had been withdrawn.",
+     "answer": "Said so."
+    },
+    {
+     "what": "The sure names stand beside the eBL way, which was never allowed to say \"sure\".",
+     "answer": "A note under the bars and a weak point in the entry say that they cannot be compared."
+    },
+    {
+     "what": "Two rival explanations were missing: close copies named at the same time, and names found with a similar search.",
+     "answer": "Added as not ruled out, with the count on the library of 2023."
+    },
+    {
+     "what": "H0 left out the condition of 10% sure names.",
+     "answer": "Added to H0 after the count; the rule did not change."
+    },
+    {
+     "what": "The eBL way is our own version of it.",
+     "answer": "Said in the card, on the page and in the entry."
+    }
+   ]
+  },
+  "code": {
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "high",
+   "program_version": "2.1.355",
+   "date": "2027-01-02",
+   "decision": "go",
+   "by": "zifter, code session",
+   "saw": "39652567d4f79f19",
+   "note": "This session read the published code, which recounts the saved table, and compared it and the texts with the private program. Another session had reviewed the private program before the count: first no, then, after changes, it may be run.",
+   "ran": "sure_names.py, verify.py I2 and the tests; outcome() against the private decision function on edge cases and 20,000 random counts, no difference; the answers shuffled 301 times, on average 30 of 58 right and never a pass. The private count was not run again.",
+   "findings": [
+    {
+     "what": "Before the count, private program: the number of sure names depended on one random split, 77 to 137 in the rehearsal.",
+     "answer": "Averaged over nine splits."
+    },
+    {
+     "what": "Before the count, private program: the control of no more than 1% would fail a sound count by chance in 9% to 37% of the runs.",
+     "answer": "It fails now only if the lower end is above 1%; told as a change of the rule."
+    },
+    {
+     "what": "The plan did not say that near doubles are removed only for pieces with at least 60 runs.",
+     "answer": "Added."
+    },
+    {
+     "what": "The limit for \"sure\" was set by two conditions, the page named one.",
+     "answer": "Both are named."
+    },
+    {
+     "what": "The gain resamples the tablets of the 318 pieces, not 428.",
+     "answer": "Corrected: 309."
+    },
+    {
+     "what": "The length of the piece is one more input of the program.",
+     "answer": "Added to the plan."
+    },
+    {
+     "what": "The order of the rows must not come from a published seed.",
+     "answer": "It came from the random source of the system and was not kept."
+    },
+    {
+     "what": "The script takes the lower end of the gain from the card.",
+     "answer": "Said in the entry."
+    }
+   ]
+  },
+  "verifier": {
+   "kind": "model",
+   "model": "claude-opus-5-6",
+   "effort": "high",
+   "program_version": "2.1.355",
+   "date": "2027-01-02",
+   "decision": "go",
+   "by": "zifter, verifier session",
+   "saw": "020741933bcd1a0c",
+   "numbers": {
+    "first": 0.462,
+    "sure_right": 0.914,
+    "sure": 0.132,
+    "gain": 0.107
+   },
+   "verdict": "not proven",
+   "note": "Own code, from the saved table; the texts were compared with the private reports. This session did not look at single cases, because they name pieces. Another session had repeated the private deciding count after the result, with the same numbers, and had read all 58 sure answers; the disputed ones in the entry are its findings.",
+   "findings": [
+    {
+     "what": "With one answer for each series the lower end is 0.75; this was left out.",
+     "answer": "Added to the entry and the page."
+    },
+    {
+     "what": "The doubt about one answer that may rest on its own tablet was softened in the card.",
+     "answer": "Said plainly in the card and on the page."
+    },
+    {
+     "what": "The name was found in older records for 48 of the 441; the card gave only the 4 sure ones.",
+     "answer": "Added."
+    },
+    {
+     "what": "\"Two are mistakes\" is too firm, for one the reference could not be checked.",
+     "answer": "Said so."
+    },
+    {
+     "what": "The worst case, 50 of 58, was missing from the table.",
+     "answer": "Added."
+    },
+    {
+     "what": "The text compared 91.4% and 46.2%, which stand on different sets of pieces.",
+     "answer": "It now gives 53 of 58 and 228 of 441."
+    },
+    {
+     "what": "The gain is not shown with the library of 2023.",
+     "answer": "Said in the conclusion and on the page."
+    },
+    {
+     "what": "For two sure answers a good part of the match comes from a scribe's note.",
+     "answer": "Added to the entry."
+    }
+   ]
+  }
+ },
+ "picture": {
+  "type": "forest"
+ },
+ "page": {
+  "title": {
+   "en": "Can a program tell which series an unnamed piece belongs to?",
+   "ru": "Узнает ли программа, из какой серии безымянный обломок?"
+  },
+  "answer": {
+   "en": "Not as a whole. Only the list of sure names passed, with nothing to spare: 53 of 58 were right. The program did not show that its first choice is right for more than half of the pieces.",
+   "ru": "Целиком не доказано. Прошёл только список уверенных имён, и без всякого запаса: верны 53 из 58. Что первый ответ верен больше чем у половины обломков, показать не удалось."
+  },
+  "why": {
+   "en": "Babylonian scholars copied long works, such as collections of omens, in numbered tablets that we call a series. Thousands of pieces still have no name, so nobody knows what to compare them with.",
+   "ru": "Вавилонские учёные переписывали большие сочинения, например сборники примет, на пронумерованные таблички; такой ряд называют серией. У тысяч обломков имени до сих пор нет, и непонятно, с чем их сравнивать."
+  },
+  "claim": {
+   "en": "On real pieces named after 2023, the program puts the right series first for more than half, and more often than the way eBL compares texts. It is sure of at least 10% of the pieces, and more than 80% of those names are right.",
+   "ru": "На настоящих обломках, названных после 2023 года, программа ставит верную серию первой больше чем у половины и чаще, чем способ сравнения eBL. Уверена она не меньше чем в 10% обломков, и верны больше 80% таких имён."
+  },
+  "goal": {
+   "kind": "piece_named",
+   "direction": "up",
+   "label": {
+    "en": "How often the name of the series was right",
+    "ru": "Как часто имя серии было верным"
+   },
+   "before": null,
+   "after": null,
+   "target": null
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "Take pieces that were named later",
+     "ru": "Взяли обломки, названные позже"
+    },
+    "text": {
+     "en": "441 pieces had no name in the eBL snapshot of 2023 and have one now. We used the signs as read in 2023 and left out everything an editor had restored.",
+     "ru": "У 441 обломка в снимке eBL 2023 года имени не было, а теперь оно есть. Знаки взяли в чтении 2023 года, без всего, что восстановили издатели."
+    },
+    "icon": "pieces"
+   },
+   {
+    "title": {
+     "en": "Clear the library",
+     "ru": "Очистили библиотеку"
+    },
+    "text": {
+     "en": "The program searched 5,248 named documents. We had removed the tablets of the 441 pieces with all their known neighbours.",
+     "ru": "Программа искала среди 5 248 названных документов. Таблички, от которых эти 441 обломок, убрали вместе со всеми известными соседними кусками."
+    },
+    "icon": "lock"
+   },
+   {
+    "title": {
+     "en": "Compare the signs",
+     "ru": "Сравнили знаки"
+    },
+    "text": {
+     "en": "Six measures count shared runs of one to three signs. The program learned on other named pieces how to turn them into one confidence. Our own version of the eBL way, the first of the six, is the rival.",
+     "ru": "Шесть мер считают общие цепочки от одного до трёх знаков. На других названных обломках программа научилась сводить их в одну уверенность. Способ eBL в нашем исполнении, первая из шести мер, служит соперником."
+    },
+    "icon": "compare"
+   },
+   {
+    "title": {
+     "en": "Let it say “I am sure”",
+     "ru": "Разрешили сказать «уверена»"
+    },
+    "text": {
+     "en": "The limit for “sure” was chosen on the other pieces so that at least 95% of such names were right there and, with the right series removed, about 0.5% were false.",
+     "ru": "Порог для «уверена» выбрали на других обломках так, чтобы там было верно не меньше 95% таких имён, а без верной серии ложных выходило около 0,5%."
+    },
+    "icon": "judge"
+   },
+   {
+    "title": {
+     "en": "Try to mislead it",
+     "ru": "Попробовали её обмануть"
+    },
+    "text": {
+     "en": "We removed the right series, gave it letters and accounts, and shuffled the signs. Each time it should not be sure.",
+     "ru": "Убирали верную серию, давали письма и хозяйственные записи, перемешивали знаки. Каждый раз уверенности быть не должно."
+    },
+    "icon": "shuffle"
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "a",
+     "icon": "pieces",
+     "label": {
+      "en": "441 pieces named after 2023",
+      "ru": "441 обломок, названный после 2023 года"
+     },
+     "role": "input"
+    },
+    {
+     "id": "b",
+     "icon": "compare",
+     "label": {
+      "en": "Program with six measures",
+      "ru": "Программа с шестью мерами"
+     },
+     "role": "action"
+    },
+    {
+     "id": "c",
+     "icon": "search",
+     "label": {
+      "en": "The eBL way",
+      "ru": "Способ eBL"
+     },
+     "role": "baseline"
+    },
+    {
+     "id": "d",
+     "icon": "lock",
+     "label": {
+      "en": "Right series removed",
+      "ru": "Верная серия убрана"
+     },
+     "role": "control"
+    },
+    {
+     "id": "e",
+     "icon": "text",
+     "label": {
+      "en": "400 letters and accounts",
+      "ru": "400 писем и хозяйственных записей"
+     },
+     "role": "control"
+    },
+    {
+     "id": "g",
+     "icon": "shuffle",
+     "label": {
+      "en": "Signs shuffled",
+      "ru": "Знаки перемешаны"
+     },
+     "role": "control"
+    },
+    {
+     "id": "f",
+     "icon": "count",
+     "label": {
+      "en": "First choices and sure names, counted apart",
+      "ru": "Отдельно первые ответы и уверенные имена"
+     },
+     "role": "result"
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "a",
+     "c"
+    ],
+    [
+     "a",
+     "d"
+    ],
+    [
+     "a",
+     "g"
+    ],
+    [
+     "b",
+     "f"
+    ],
+    [
+     "c",
+     "f"
+    ],
+    [
+     "d",
+     "f"
+    ],
+    [
+     "e",
+     "f"
+    ],
+    [
+     "g",
+     "f"
+    ]
+   ]
+  },
+  "scene": {
+   "idea": {
+    "en": "Follow the arrow from the piece to the two series. Do its signs fit one of them, or could the lines stand in both?",
+    "ru": "Проследите за стрелкой от обломка к двум сериям. Подходят ли его знаки только к одной или такие строки есть в обеих?"
+   }
+  },
+  "yes_if": {
+   "en": "All of this together: the right series first in more than half of 318 pieces, by the lower limit; sure names for at least 10% of 441 pieces; more than 80% of them right, by the lower limit; a gain over the eBL way; the three controls hold.",
+   "ru": "Всё сразу: верная серия первой больше чем у половины из 318 обломков по нижней границе; уверенные имена хотя бы у 10% из 441 обломка; верны больше 80% из них по нижней границе; есть прибавка к способу eBL; все три контроля пройдены."
+  },
+  "no_if": {
+   "en": "The upper limit for the first choice is below half, or below 80% for the sure names, or the program is sure of less than 2% of the pieces. Anything between is not proven.",
+   "ru": "Верхняя граница для первого ответа ниже половины, или ниже 80% для уверенных имён, или программа уверена меньше чем в 2% обломков. Всё, что между, не доказано."
+  },
+  "rule_timing": {
+   "en": "The rule was written before the count, but in private notes, so nobody outside can check that, and the result counts as exploratory. It had a separate outcome for what happened here, “only the list of sure names is fit”. Our scale has no such word, so the page says not proven. Two controls were made milder after a rehearsal and before the count. At first no more than 1% false sure names were allowed, then the lower limit had to be no higher than 1%. And with shuffled signs the right series was to come first hardly more often than the commonest series; this was dropped, because the kinds of signs alone show the genre. By those first wordings the count would not have stood.",
+   "ru": "Правило записали до счёта, но в личных заметках, и посторонний это проверить не может, поэтому результат считается разведочным. Для того, что вышло, в нём был отдельный исход: «годен только список уверенных имён». В нашей шкале такого слова нет, поэтому на странице стоит «не доказано». Два контроля смягчили после репетиции, но до счёта. Сначала допускали не больше 1% ложных уверенных имён, потом стали требовать, чтобы нижняя граница была не выше 1%. А с перемешанными знаками верная серия должна была выходить первой почти не чаще самой частой серии; это условие убрали, потому что жанр виден уже по набору знаков. По первоначальным записям счёт не был бы принят."
+  },
+  "result": {
+   "en": "The program was sure of 58 of 441 pieces (13.2%), and 53 of these names were right: 91.4%, range 81.0 to 97.1, where the lower end had to be above 80. The right series came first in 147 of 318 pieces: 46.2%, range 40.6 to 51.9, so “more than half” was not reached. The eBL way put it first in 113 of 318. That is a gain of 10.7 per 100 pieces, range 6.5 to 14.8.",
+   "ru": "Программа была уверена в 58 обломках из 441 (13,2%), и 53 из этих имён верны: 91,4%, диапазон от 81,0 до 97,1, а нижний край должен был быть выше 80. Верная серия вышла первой у 147 обломков из 318: 46,2%, диапазон от 40,6 до 51,9, то есть «больше половины» не достигнуто. Способ eBL поставил её первой у 113 из 318. Прибавка 10,7 на 100 обломков, диапазон от 6,5 до 14,8."
+  },
+  "chart": {
+   "metrics": [
+    "sure_right",
+    "first",
+    "ebl_first"
+   ],
+   "axis": {
+    "en": "Right names per 100",
+    "ru": "Верных имён на 100"
+   },
+   "zero": {
+    "en": "0 means that no name was right",
+    "ru": "0 означает, что ни одно имя не верно"
+   },
+   "threshold": 0.8,
+   "threshold_for": [
+    "sure_right"
+   ],
+   "labels": {
+    "sure_right": {
+     "en": "When the program is sure, 58 pieces",
+     "ru": "Когда программа уверена, 58 обломков"
+    },
+    "first": {
+     "en": "First choice of the program, 318 pieces",
+     "ru": "Первый ответ программы, 318 обломков"
+    },
+    "ebl_first": {
+     "en": "First choice of the eBL way, same pieces",
+     "ru": "Первый ответ способа eBL, те же обломки"
+    }
+   }
+  },
+  "meaning": {
+   "en": "There is nothing to spare: with 52 right instead of 53 the list would not have passed, and at least five of the 58 answers can be disputed, in both directions. If answers of one series count as alike, the lower limit is between 78 and 81 per 100, and 75 with one answer for each series. In three side counts with another library the list did not pass. Two controls were made milder before the count; by their first wording the count would not have stood. The rule stood in private notes, which nobody outside can check. The right series was always in the library here, so 91% must not be expected for pieces that have no name at all. A sure name is a proposal for a specialist, not a finding.",
+   "ru": "Запаса нет: будь верных 52, а не 53, список бы не прошёл, а спорить можно не меньше чем о пяти из 58 ответов, и в обе стороны. Если учесть, что ответы одной серии похожи, нижняя граница от 78 до 81 на 100, а если брать по одному ответу на серию, 75. В трёх справочных счётах с другой библиотекой список не прошёл. Два контроля смягчили до счёта; по первоначальной записи счёт не был бы принят. Само правило лежало в личных заметках, и посторонний это проверить не может. Верная серия здесь всегда была в библиотеке, поэтому ждать 91% на обломках совсем без имени нельзя. Уверенное имя — это предложение специалисту, а не находка."
+  },
+  "doubt": {
+   "en": "Of the five names counted wrong, one is probably right, two are unclear and two look like mistakes, though for one of these we could not check the reference. Of the 53 counted right, one is not confirmed. One rests on a single document, and the remarks ask whether the two belong to one tablet. Counting the first as right gives 54 of 58 and a lower limit of 83.3; counting only the unconfirmed one as wrong gives 52 and 78.8, below 80. We changed nothing. With the right series removed the program was still sure for 6 of 441 pieces (1.4%). This control passed only by the milder wording fixed before the count. The reference is the eBL record, and no specialist looked at the disputed cases. Some of these names may have been found with a similar search by computer, and close copies in today's library may have been named at the same time; we could not rule this out. A wider search found the name already in older records for 48 of the 441, among them 4 of the 58; the program does not read those words. With the library of 2023 the gain over the eBL way was not shown either: 2.8 per 100, range −1.3 to 6.7.",
+   "ru": "Из пяти имён, засчитанных как неверные, одно, скорее всего, верно, два неясны и два похожи на ошибки, но для одного из них эталон проверить не удалось. Из 53 засчитанных как верные одно не подтверждено. Ещё одно держится на единственном документе, и пометки спрашивают, не от одной ли они таблички. Если первое считать верным, выходит 54 из 58 и нижняя граница 83,3; если неверным считать только неподтверждённое, выходит 52 и 78,8, ниже 80. Мы ничего не меняли. Когда верную серию убрали, программа всё же была уверена у 6 обломков из 441 (1,4%). Этот контроль прошёл только по смягчённой записи, сделанной до счёта. Эталоном служит карточка eBL, спорных случаев специалист не смотрел. Часть этих имён могли найти похожим компьютерным поиском, а близкие копии в сегодняшней библиотеке могли назвать тогда же; исключить это мы не смогли. У 48 из 441, в том числе у 4 из 58, более широкий поиск нашёл имя уже в старых записях; программа этих слов не читает. С библиотекой 2023 года не показана и прибавка к способу eBL: 2,8 на 100, диапазон от −1,3 до 6,7."
+  },
+  "lost": null,
+  "sizes": {
+   "base": {
+    "text": {
+     "en": "5,248 named documents from 710 series, from eBL and CDLI, without the tablets of the questions.",
+     "ru": "5 248 названных документов из 710 серий, из eBL и CDLI, без табличек, от которых обломки в вопросах."
+    },
+    "source": "private log of the count, line ГЛАВНЫЙ (README.md of this entry)"
+   },
+   "train": {
+    "text": {
+     "en": "4,115 other named pieces taught the program how to weigh the six measures, each time without its own tablet.",
+     "ru": "На 4 115 других названных обломках программа училась сводить шесть мер вместе, каждый раз без своей таблички."
+    },
+    "source": "review of the code and verifier, private reports; plans/names-of-pieces.md"
+   },
+   "tune": {
+    "text": {
+     "en": "The limit for “sure” comes from the same pieces. A rehearsal on 1,108 pieces named after 2023, but with a hint in the old record or with changed signs, gave 153 right of 160 sure names.",
+     "ru": "Порог для «уверена» взят на тех же обломках. На репетиции было 1 108 обломков, названных после 2023 года, но с подсказкой в старой записи или с изменёнными знаками; там верны 153 из 160 уверенных имён."
+    },
+    "source": "rehearsal log, plans/names-of-pieces.md"
+   },
+   "test": {
+    "text": {
+     "en": "441 pieces from 428 tablets. For the first choice 318 of them, at most 10 of one series. Counted once.",
+     "ru": "441 обломок от 428 табличек. Для первого ответа взяли 318 из них, не больше 10 на серию. Счёт был один."
+    },
+    "source": "hypotheses/I2/data.csv; the number of tablets from the private count"
+   },
+   "counts": {
+    "text": {
+     "en": "Sure names: 58, of them 53 right. Right series first: 147 of 318, by the eBL way 113 of 318. Sure by mistake: 6 of 441 with the right series removed, 2 of 400 letters, accounts and royal inscriptions, 0 of 441 with shuffled signs.",
+     "ru": "Уверенных имён 58, из них верны 53. Верная серия первой: 147 из 318, способом eBL 113 из 318. Уверена по ошибке: 6 из 441 без верной серии, 2 из 400 писем, хозяйственных и царских записей, 0 из 441 с перемешанными знаками."
+    },
+    "source": "hypotheses/I2/data.csv"
+   }
+  },
+  "comparison": {
+   "bars": [
+    {
+     "label": {
+      "en": "When the program is sure (58 of 441 pieces)",
+      "ru": "Когда программа уверена (58 обломков из 441)"
+     },
+     "metric": "sure_right"
+    },
+    {
+     "label": {
+      "en": "First choice of the program (318 pieces)",
+      "ru": "Первый ответ программы (318 обломков)"
+     },
+     "metric": "first"
+    },
+    {
+     "label": {
+      "en": "First choice of the eBL way (same 318)",
+      "ru": "Первый ответ способа eBL (те же 318)"
+     },
+     "metric": "ebl_first"
+    }
+   ],
+   "note": {
+    "en": "53 of 58, 147 of 318 and 113 of 318. The range for the sure names is 81.0 to 97.1, and the lower end had to be above 80. The first choice had to be right in more than half. The first bar counts only pieces that the program chose itself, so it cannot be compared with the other two. We did not test how often the eBL way is right when it is sure.",
+    "ru": "53 из 58, 147 из 318 и 113 из 318. Диапазон для уверенных имён от 81,0 до 97,1, нижний край должен был быть выше 80. Первый ответ должен был быть верен больше чем у половины. В первой полосе только обломки, которые программа выбрала сама, поэтому с двумя другими её сравнивать нельзя. Насколько часто прав способ eBL, когда он уверен, мы не проверяли."
+   }
+  }
+ }
+}
