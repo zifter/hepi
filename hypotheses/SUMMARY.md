@@ -482,4 +482,13 @@ What the words mean: [how to read an entry](../HYPOTHESES.md#how-to-read-this-pa
 <td>holds</td>
 <td>from the open data</td>
 </tr>
+<!-- I2 -->
+<tr>
+<td><a id="i2" href="I2/README.md">I2</a></td>
+<td>Can a program tell which series an unnamed piece belongs to?</td>
+<td>Fresh check</td>
+<td>sure names: 53 of 58 right (91.4% [81.0; 97.1], limit 80), with nothing to spare; right series first in 46.2%, we asked for more than half</td>
+<td>not proven</td>
+<td>from a saved table</td>
+</tr>
 </table>
