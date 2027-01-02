@@ -5,7 +5,7 @@
 <a href="candidates/README.md">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/progress-dark.svg">
-    <img src="assets/progress.svg" width="960" alt="25 candidate pairs, 4 of them sent for verification, 0 new joins confirmed.">
+    <img src="assets/progress.svg" width="960" alt="4 candidate pairs, all 4 sent for verification, 0 new joins confirmed.">
   </picture>
 </a>
 
@@ -63,7 +63,7 @@ Thousands of clay tablets from Mesopotamia survive as pieces, scattered over mus
 
 We want to find the pieces, say what text they carry, fill the gaps from copies, and put the tablet together again. **No new join has been proven yet.** Scholars already knew every pair the project has confirmed. We keep every test here, including failures and inconclusive results.
 
-Of the 25 candidate pairs, 21 are [early ones, kept back until someone reviews them](hypotheses/P4/README.md), and [4 are published](candidates/README.md#waiting-for-confirmation) and were sent to a specialist.
+The numbers at the top count [the candidate pairs that you can open and check](candidates/README.md#waiting-for-confirmation).
 
 <details>
 <summary><strong>Why "hepi"?</strong> It is what a scribe wrote when his source was broken.</summary>

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" role="img" aria-labelledby="t">
-<title id="t">25 candidate pairs, 4 sent for verification, 0 new joins confirmed. 2 January 2027</title>
+<title id="t">4 candidate pairs, 4 sent for verification, 0 new joins confirmed. 2 January 2027</title>
 <style>text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}</style>
 <rect width="960" height="232" fill="#0d1117"/>
-<text x="24" y="66" font-size="64" font-weight="700" fill="#f0f3f6">25</text>
+<text x="24" y="66" font-size="64" font-weight="700" fill="#f0f3f6">4</text>
 <text x="24" y="96" font-size="19" font-weight="650" fill="#f0f3f6">candidate pairs</text>
 <text x="24" y="118" font-size="14" fill="#a5adb5">found by our search, not proven</text>
 <text x="340" y="66" font-size="64" font-weight="700" fill="#8ab0ff">4</text>
@@ -11,30 +11,9 @@
 <text x="656" y="66" font-size="64" font-weight="700" fill="#56d364">0</text>
 <text x="656" y="96" font-size="19" font-weight="650" fill="#f0f3f6">new joins confirmed</text>
 <text x="656" y="118" font-size="14" fill="#a5adb5">by a specialist</text>
-<g transform="translate(24.0 146) scale(0.912)" fill="#8ab0ff" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(60.5 146) scale(0.912)" fill="#8ab0ff" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(97.0 146) scale(0.912)" fill="#8ab0ff" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(133.4 146) scale(0.912)" fill="#8ab0ff" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(169.9 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(206.4 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(242.9 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(279.4 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(315.8 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(352.3 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(388.8 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(425.3 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(461.8 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(498.2 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(534.7 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(571.2 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(607.7 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(644.2 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(680.6 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(717.1 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(753.6 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(790.1 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(826.6 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(863.0 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
-<g transform="translate(899.5 146) scale(0.912)" fill="none" stroke="#59616a" stroke-width="2" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
+<g transform="translate(24.0 146) scale(1.200)" fill="#8ab0ff" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
+<g transform="translate(72.0 146) scale(1.200)" fill="#8ab0ff" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
+<g transform="translate(120.0 146) scale(1.200)" fill="#8ab0ff" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
+<g transform="translate(168.0 146) scale(1.200)" fill="#8ab0ff" stroke-linejoin="round"><path d="M4 1H15L12 9L17 17L12 26L16 35L13 43H4Q1 43 1 40V4Q1 1 4 1Z"/><path d="M20 1H29Q32 1 32 4V40Q32 43 29 43H18L21 35L17 26L22 17L17 9Z"/></g>
 <text x="24" y="216" font-size="13" fill="#a5adb5">One tablet = one pair of fragments. 2 January 2027</text>
 </svg>
