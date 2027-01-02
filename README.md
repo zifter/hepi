@@ -5,7 +5,7 @@
 <a href="candidates/README.md">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/progress-dark.svg">
-    <img src="assets/progress.svg" width="960" alt="4 candidate pairs, all 4 sent for verification, 0 new joins confirmed.">
+    <img src="assets/progress.svg" width="960" alt="8 candidate pairs, 4 of them sent for verification, 0 new joins confirmed.">
   </picture>
 </a>
 

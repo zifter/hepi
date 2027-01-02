@@ -460,7 +460,7 @@ What the words mean: [how to read an entry](../HYPOTHESES.md#how-to-read-this-pa
 <td><a id="p4" href="P4/README.md">P4</a></td>
 <td>Are our own candidates joins?</td>
 <td>Case work</td>
-<td>21 candidates, none proven</td>
+<td>None of 21 proven, at most 19 open</td>
 <td>not proven</td>
 <td>needs data</td>
 </tr>
