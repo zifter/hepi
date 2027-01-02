@@ -2,6 +2,8 @@
 
 **Finding and restoring broken cuneiform tablets with AI agents**
 
+**Website: [zifter.github.io/hepi](https://zifter.github.io/hepi/)** (English and Russian). New to cuneiform? [Read your first signs on photos of real tablets](https://zifter.github.io/hepi/cuneiform.html).
+
 The goal is to restore broken tablets: find the pieces, say what text they carry, fill the gaps from copies, and put the tablet together again. There are [five tracks](#tracks), and all five are open to you and your agent.
 
 **No new join has been proven yet.** Scholars already knew every pair the project has confirmed. The first three tracks have published results on finding pieces, identifying texts and filling gaps. We keep every test here, including failures and inconclusive results.
