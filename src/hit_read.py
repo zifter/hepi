@@ -21,6 +21,12 @@ common.RESULTS = WORK / "results"
 TOKEN = re.compile(r"<([^<>]*)>|([^<]+)")
 TAG = re.compile(r"/?\s*([\w:]+)")
 MARK = re.compile(r"\{([^{}]*)\}")
+ELEMENT = re.compile(r"<AO:(Te?xt?Publ|InvNr|CTH-Nr)\b([^<>]*)>(.*?)</AO:\1>|<AO:(InDirectJoin|DirectJoin)\s*/>|([^<]+)|<[^<>]*>", re.S)  # 'TextPubl' is a slip in the source
+SPLIT_JOIN = re.compile(r"\((?:\s|<[^<>]*>)*\+(?:\s|<[^<>]*>)*(\??)(?:\s|<[^<>]*>)*\)")  # '(+ <AO:TxtPubl>) KBo 1.1': a tag cuts the joiner
+PART = re.compile(r"(\{[^{}]*\})|(\(\s*\+\s*\??\s*\)\s*\??|\+\s*\??)|([^{}+]+?)(?=\{|\(\s*\+|\+|$)")
+PUBLICATION = re.compile(r"(?:KBo|KUB|IBoT|ABoT|VBoT|HT|VSNF|FHL|FHG|CHDS|DAAM|DBH|HKM|UBT|HFAC) ?\d")
+NUMBER = re.compile(r"(?:(?:KBo|KUB|IBoT|ABoT|VBoT|HT|VSNF|FHL|FHG|CHDS|DAAM|DBH|HKM|UBT|HFAC|Bo|BM|VAT|AnAr) ?\d[\w./]*|\d+/[a-z][A-Z]?\b)")
+BESIDE = re.compile(rf"{NUMBER.pattern}(?: {NUMBER.pattern})+")
 OPEN, CLOSE = "<\u3008\u2329\u27e8", ">\u3009\u232a\u27e9"  # < > added by the editor, << >> superfluous on the clay: neither is evidence
 WORDTAG = {"d", "sGr", "aGr", "num", "c", "ann"}
 
@@ -39,42 +45,99 @@ def members(label):
     return sorted(set(out))
 
 
-def header(xml):
-    """[(name, mark or None, joiner before it: '' | '+' | '(+)', doubtful)]"""
+def stream(xml):
+    """The header in reading order: [(kind, value, element)], kind = pub | inv (a number) | mark | join | doubt. Text outside the tags has element None."""
+    o = []
+
+    def text(s, kind, e):
+        s = html.unescape(re.sub(r"<[^<>]*>", "", s)).split("#")[0]  # after '#' a remark of the editor
+        s = re.sub(r"(?<!\{)(€\d+\})", r"{\1", s)  # 'KBo 1.1 €3}': the first bracket is missing
+        for m in PART.finditer(s):
+            if m[1]:
+                n = members(m[1])
+                if n and n[0]:
+                    o.append(("mark", n[0], e))
+            elif m[2]:
+                o.append(("join", "(+)" if "(" in m[2] else "+", e))
+                if "?" in m[2]:
+                    o.append(("doubt", None, e))
+            elif name(m[3]):
+                o.append((kind, m[3], e))
+
     h = " ".join(re.findall(r"<AO:Manuscripts>(.*?)</AO:Manuscripts>", xml, re.S))
-    h = re.sub(r'<AO:\w+ nr="€(\d+)">([^<]*)', r" \2 {€\1} ", h)
-    h = re.sub(r"<AO:InDirectJoin\s*/>", " (+) ", h)
-    h = re.sub(r"<AO:DirectJoin\s*/>", " + ", h)
-    alias = re.findall(r"<AO:InvNr>([^<{+]*)</AO:InvNr>", h)
-    single = len(re.findall(r"<AO:TxtPubl", h)) == 1
-    h = re.sub(r"<AO:CTH-Nr>.*?</AO:CTH-Nr>", " ", h)
-    if single and "€" not in h and "+" not in re.sub(r"<AO:InvNr>.*?</AO:InvNr>", "", h):  # publication number + excavation number of ONE fragment
-        t = re.sub(r"<AO:InvNr>.*?</AO:InvNr>|<[^>]*>", " ", h)
-        return [(name(t), None, "", False)], [name(a) for a in alias if a.strip()]
-    h = html.unescape(re.sub(r"<[^>]*>", " ", h))
-    h = re.sub(r"\(\s*\+\s*(\??)\s*\)", r" (+)\1 ", h)
-    out, join, doubt = [], "", False
-    for p in re.split(r"(\(\+\)\??|\+\s*\??|\{[^{}]*\})", h):
-        p = p.strip()
-        if not p:
-            continue
-        if p[0] == "{":
-            m = members(p)
-            if m and out:
-                out[-1][1] = m[0]
-        elif "+" in p:
+    h = SPLIT_JOIN.sub(lambda m: "(+)" + m[1] + "".join(re.findall(r"<[^<>]*>", m[0])), h)
+    for e, m in enumerate(ELEMENT.finditer(h)):
+        if m[1] and m[1] != "CTH-Nr":
+            text(m[3], "inv" if m[1] == "InvNr" else "pub", e)
+            n = re.search(r'nr="\s*\{?[€A]?(\d+)\}?\s*"', m[2])  # €1, A1, 1 or {€1}
+            if n:
+                o.append(("mark", int(n[1]), e))
+        elif m[4]:
+            o.append(("join", "(+)" if m[4] == "InDirectJoin" else "+", e))
+        elif m[5]:
+            text(m[5], "pub", None)
+    # beside numbers, words without a figure are a remark of the editor, unless a mark follows ('Fragment {€2}'); alone they are a name ('Kelly A')
+    figure = lambda x: x[0] in ("pub", "inv") and re.search(r"\d", x[1])
+    after = [x[0] for x in o[1:]] + [""]
+    return [x for x, a in zip(o, after) if x[0] not in ("pub", "inv") or figure(x) or a == "mark"] if any(map(figure, o)) else o
+
+
+def header(xml):
+    """[(name, mark or None, joiner before it: '' | '+' | '(+)', doubtful)] and [other numbers of the same pieces].
+
+    A mark stands after its number ('KBo 1.1 {€1} +') or before it ('{€1} KBo 1.1 +'). It stands before if the element begins with a mark and ends with a number.
+    A list of excavation numbers after the list of publications ('KUB 1.1 {€1} + KUB 1.2 {€2}', then 'Bo 1 {€1} + Bo 2 {€2}') names the same pieces again.
+    One number may stand there with several marks: it was published as one and edited in parts."""
+    S = stream(xml)
+    first, last = {}, {}
+    for k, _, e in S:
+        if k in ("pub", "inv", "mark"):
+            first.setdefault(e, k)
+            last[e] = k
+    P, again, joiner, doubt, cur, second, where = [], [], "", False, None, None, None
+    to = P
+    for k, v, e in S:
+        ahead = e is not None and first.get(e) == "mark" and last[e] != "mark"
+        if e != where:
+            where, cur, second = e, None, None
+        if k == "join":
             # 'A (+){€1} + B': two joiners in a row, the first one is the more careful
-            join = "(+)" if "(" in p or join == "(+)" else "+"
-            doubt = doubt or "?" in p
-        elif name(p):
-            out.append([name(p), None, join if out else "", doubt or "?" in p])
-            join, doubt = "", False
-    seen, uniq = set(), []
-    for x in out:  # some files repeat the header
-        if x[0] not in seen:
-            seen.add(x[0])
-            uniq.append(tuple(x))
-    return uniq, []
+            joiner = "(+)" if "(+)" in (v, joiner) else "+"
+        elif k == "doubt":
+            doubt = True
+        elif k == "mark":
+            if ahead:
+                cur = v
+            elif to and to[-1][1] is None:
+                to[-1][1] = v
+        else:
+            if k == "inv" and not joiner and any(x[4] == "pub" for x in P):
+                second = e
+            to = again if k == "inv" and second == e else P
+            n, *more = beside(v)
+            again += [[x, None, "", False, "inv"] for x in more]
+            to.append([n, cur if ahead else None, joiner if to else "", doubt or "?" in v, k])
+            joiner, doubt = "", False
+    # a mark that only the second list has: a piece without a publication of its own
+    used = {x[1] for x in P}
+    P += [x for x in again if x[1] and x[1] not in used]
+    again = [x for x in again if not x[1] or x[1] in used]
+    marked = {x[0] for x in P if x[1]}
+    seen, out = set(), []
+    for n, m, j, q, _ in P:  # some files repeat the header, or name a piece once without its mark
+        if (n, m) not in seen and (m or n not in marked):
+            seen.add((n, m))
+            out.append((n, m, j if out else "", q))
+    return out, sorted({x[0] for x in again} - {x[0] for x in out})
+
+
+def beside(s):
+    """Numbers that stand side by side without '+': 'KUB 31.9 Bo 4003' is one piece, its publication and its excavation number."""
+    n = name(s)
+    if not BESIDE.fullmatch(n):
+        return [n]
+    first, *more = NUMBER.findall(n)
+    return [first] + [x for x in more if not PUBLICATION.match(x)]
 
 
 def name(s):
@@ -149,7 +212,7 @@ def line_tokens(body):
 
 
 def document(path, xml):
-    names, alias = header(xml)
+    names, also = header(xml)
     cut = xml.rfind("</AO:Manuscripts>")
     lines = []
     for l in re.split(r"(?=<lb\b)", xml[max(cut, 0) :])[1:]:
@@ -172,8 +235,9 @@ def document(path, xml):
     p = Path(path)
     top = p.parts[1]
     m = re.match(r"CTH ([\d.]+)_XML_(\w+)", top)
+    alias = also if len({n for n, *_ in names}) == 1 else []  # the numbers of one piece; with more pieces they only tie the tablet together
     merged = bool(re.search(r"<merged?\b", xml[: max(cut, 0) + 1]))
-    return dict(file="/".join(p.parts[1:]), cth=m[1] if m else top, project=m[2] if m else "", names=names, alias=alias, merged=merged, lines=lines)
+    return dict(file="/".join(p.parts[1:]), cth=m[1] if m else top, project=m[2] if m else "", names=names, alias=alias, also=also, merged=merged, lines=lines)
 
 
 def archive():
