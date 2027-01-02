@@ -43,9 +43,9 @@ Start private, wait until the checks are green, change the settings below, and o
    JSON
    ```
    The review count is 0 because a sole maintainer cannot approve their own pull request. Raise it to 1 when there are two.
-2. **No issues, wiki, projects or discussions.**
+2. **Issues on; no wiki, projects or discussions.** Issues show the work under way, see [CONTRIBUTING.md](../CONTRIBUTING.md).
    ```bash
-   gh repo edit zifter/hepi --enable-issues=false --enable-wiki=false --enable-projects=false --enable-discussions=false
+   gh repo edit zifter/hepi --enable-issues=true --enable-wiki=false --enable-projects=false --enable-discussions=false
    ```
 3. **Actions:** read-only token, and no approval of pull requests by workflows.
    ```bash
