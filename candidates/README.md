@@ -6,7 +6,7 @@ To propose one, copy [TEMPLATE.md](TEMPLATE.md) to `candidates/<number>--<number
 
 - **Status** is always `unverified` when you propose a pair. It changes only in a PR that adds a specialist's verdict: `confirmed` or `rejected`.
 - Search the published record first. Run `python known.py A B` and paste its output into the PR; it searches [the list of known joins](../known-joins/README.md). That list is incomplete, so also open the eBL page of both pieces and [CDLI](https://cdli.earth/). If the pair is known, it is not a candidate.
-- Links only. No photos, no cut-outs, no drawings from publications. The four drawings of the Hittite pairs are our own; they are listed in [docs/media.json](../docs/media.json).
+- Links only. No photos, no cut-outs, no drawings from publications. The four drawings of the Hittite pairs are our own; they are listed in [docs/media.json](../docs/media.json). So are the photos of the four weaker pairs on the [home page](https://zifter.github.io/hepi/#candidates).
 - Rejected pairs stay here. They are the best test material we can get.
 
 ## Waiting for confirmation
