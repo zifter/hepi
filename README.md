@@ -106,6 +106,7 @@ The search helps decide which pieces to check first. Only a specialist can confi
 | Works | **An agent that reads the shortlist** puts the right piece first in 33 of 55 cases. A trained simple model does it in 16 of 55. | [T1](hypotheses/T1/README.md) |
 | Works, track 3 | **Filling gaps from copies.** On hidden signs the program is sure about one place in nine and right in 95.9% of those. On real losses it is sure about roughly 5–6% of the places. Where the editor had named the sign nearest to the break without a question mark, its sure answer agreed with the editor in 97% of cases, and in 92% for a new word. This is agreement, not proof that the answer is right: the editor may have looked at the same copies. | [G1](hypotheses/G1/README.md), [real losses](log/2026-12-27-four-cards-and-real-losses.md#real-losses) |
 | Works in part, track 2 | **Naming the text** of a small piece: 90% on literary pieces from CDLI. On eBL it falls short: the line is right in 57%, and we asked for 85%. | [I1](hypotheses/I1/README.md) |
+| Not proven as a whole, track 2 | **Naming the series** of real pieces that were named after 2023. When the program is sure, 53 of 58 names are right, which passes our limit with nothing to spare. Its first choice is right in 147 of 318, and we asked for more than half. Do not expect this on pieces that nobody has named. | [I2](hypotheses/I2/README.md) |
 
 <details>
 <summary><strong>What is weak, not proven or does not work</strong></summary>
@@ -131,7 +132,7 @@ All five are open to everyone.
 | Track | Question | Status |
 | --- | --- | --- |
 | 1. Joins | Which fragments belong to the same tablet? | **Open, work in progress.** No new join proven: [summary of all tests](hypotheses/SUMMARY.md) |
-| 2. Identify a fragment | Which composition is it, and which part of it? | **Open, first test done.** Works on literary pieces from CDLI, falls short on eBL: [I1](hypotheses/I1/README.md) |
+| 2. Identify a fragment | Which composition is it, and which part of it? | **Open, two tests done.** Works on literary pieces from CDLI, falls short on eBL: [I1](hypotheses/I1/README.md). On real pieces only a short list of sure names passed, barely: [I2](hypotheses/I2/README.md) |
 | 3. Restore lost text | What stood in the gap, judging by copies of the same text? | **Open, first test done.** Copies help. On hidden signs the program is sure about one place in nine and right in 95.9% of those: [G1](hypotheses/G1/README.md). On real losses it is sure about roughly 5–6% of the places, and there we can measure only agreement with editors |
 | 4. Reassemble a tablet | Where does each known piece go, and what is still missing? | **Open.** For 3D models from photos we recommend Marigold V2, the best of five networks by the signs on 45 new tablets; Depth Anything V2 Large also works, for drafts: [comparison](https://zifter.github.io/hepi/depth-networks.html) |
 | 5. Undeciphered scripts | Can the same methods help with proto-Elamite? | **Open.** First test done on artificially broken tablets. The write-up will come as a pull request |
@@ -140,7 +141,7 @@ What is known and what would settle each question: [one page per track](tracks/R
 
 ## Open questions
 
-Track 4 is open as a whole: a fair first test with a simple baseline would be a real contribution. Tracks 2 and 3 have one test each, and their pages say what comes next: [identify](tracks/identify.md), [restore](tracks/restore.md). In track 1, these come next. Each of these can be done with the first data tier (74 MB) unless it says otherwise.
+Track 4 is open as a whole: a fair first test with a simple baseline would be a real contribution. Track 2 has two tests and track 3 has one, and their pages say what comes next: [identify](tracks/identify.md), [restore](tracks/restore.md). In track 1, these come next. Each of these can be done with the first data tier (74 MB) unless it says otherwise.
 
 1. **Join or copy?** Find any signal in the text that ranks a join above a copy when the two pieces share no surviving text ([K2](hypotheses/K2/README.md)). This is the main obstacle.
 2. **"No partner here."** Agents are told that a partner exists. Can one learn to say no, with a threshold checked on tablets it was not chosen on ([T2](hypotheses/T2/README.md))?
