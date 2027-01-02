@@ -167,7 +167,7 @@ def main():
         ps = pieces(d, best, canon)
         kd = kinds(d)
         nm = {m: x for x, m, *_ in d["names"] if m is not None}
-        if len(ps) == 1 and len(d["names"]) == 1:
+        if len(ps) == 1 and len({x[0] for x in d["names"]}) == 1:
             nm = {0: d["names"][0][0]}
         for k, ls in ps.items():
             i = "%05d.%d" % (n, k)
@@ -178,7 +178,7 @@ def main():
                 kinds={"%05d.%d" % (n, b if a == k else a): v for (a, b), v in kd.items() if k in (a, b)},
             )
             U.u(i, "d%d" % n)
-            for x in sorted({I[i]["name"], *I[i]["alias"]} | ({x[0] for x in d["names"]} if k == min(ps) else set())):
+            for x in sorted({I[i]["name"], *I[i]["alias"]} | ({x[0] for x in d["names"]} | set(d["also"]) if k == min(ps) else set())):
                 if len(x) > 3:
                     U.u(i, "n" + x)
             for x in sorted({I[i]["name"], *I[i]["alias"]}):

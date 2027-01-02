@@ -776,7 +776,16 @@
    "url": "https://hethport.net/hetkonk/"
   }
  ],
- "review": [],
+ "review": [
+  {
+   "reason": "old text",
+   "note": {
+    "en": "The program that reads the headings of the Hittite files gave 29 pieces in 11 documents a wrong name and 39 pieces in 27 documents none. Corrected and counted again on 2027-01-02: without the one list it touches, a gain of +0.144 instead of +0.143 over K6, and +0.193 as before over T13. The model was not asked again. The conclusion is the same. The page shows the first numbers.",
+    "ru": "Программа, которая читает заголовки хеттских файлов, дала 29 обломкам в 11 документах чужое имя, а 39 обломкам в 27 документах не дала никакого. Исправлено и пересчитано 2027-01-02: без одного задетого списка прирост к K6 +0.144 вместо +0.143, к T13 +0.193, как и было. Модель заново не спрашивали. Вывод тот же. На странице первые числа."
+   },
+   "link": ""
+  }
+ ],
  "reviewers": {
   "critic": {
    "kind": "model",
@@ -851,8 +860,8 @@
    "date": "2026-12-28",
    "decision": "go",
    "by": "zifter, code session",
-   "note": "Read the published code after the result was known: first stop, then go on the changed code.",
-   "ran": "On the private working files: hit_judge.py texts, lists, rivals, trace and hit_judge_table.py stage, table: the same texts, lists and scores, all five tables byte for byte. On a build from open data: lists and trace. An own count of the tables; verify.py T14 and --all; the tests; ask only with a stand-in for the model. On the changed code: ask with a stand-in that reports a usage limit, 40 questions, 6 calls, nothing saved, all 40 asked afterwards; stage and table on the private files; right answers shuffled 500 times, first place 0.027 for the model, 0.026 for K6, 0.026 for T13, chance 0.026; verify.py T14. Not run: the steps of T13 and K6 from the start.",
+   "note": "Read the published code after the result was known: first stop, then go on the changed code. The date is that of this first look. On 2027-01-02 hit_read.py and hit_pieces.py were corrected, and another code session read only that change: stop, stop, then go. The checksum is of the code after it.",
+   "ran": "On the private working files: hit_judge.py texts, lists, rivals, trace and hit_judge_table.py stage, table: the same texts, lists and scores, all five tables byte for byte. On a build from open data: lists and trace. An own count of the tables; verify.py T14 and --all; the tests; ask only with a stand-in for the model. On the changed code: ask with a stand-in that reports a usage limit, 40 questions, 6 calls, nothing saved, all 40 asked afterwards; stage and table on the private files; right answers shuffled 500 times, first place 0.027 for the model, 0.026 for K6, 0.026 for T13, chance 0.026; verify.py T14. Not run: the steps of T13 and K6 from the start. On 2027-01-02, by the other session: old and new reading of all 24,131 documents compared, pieces and questions built from both, the tests of hit_read.py and hit_judge.py. It ran no search and asked no model.",
    "findings": [
     {
      "what": "A usage limit or any failed call was saved as a wrong answer after three tries, and the queue went on.",
@@ -881,9 +890,21 @@
     {
      "what": "The order of the rows could be worked out from a published seed.",
      "answer": "New random order that is not kept; the word anonymous is gone."
+    },
+    {
+     "what": "2027-01-02: the new reading of headings took a join sign cut by a tag for another sign, in 7 documents.",
+     "answer": "Corrected, and a test covers it."
+    },
+    {
+     "what": "2027-01-02: a remark of the editor was read as a name and made one tablet of two.",
+     "answer": "Words without a figure beside real numbers are no name now, unless a mark of a piece follows."
+    },
+    {
+     "what": "2027-01-02: marks written in an unusual way were not read, in 10 documents.",
+     "answer": "They are read now."
     }
    ],
-   "saw": "393e93f7684bd3f8"
+   "saw": "3506bb63f643177f"
   },
   "verifier": {
    "kind": "model",

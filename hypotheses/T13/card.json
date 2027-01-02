@@ -15,6 +15,14 @@
     "ru": "Посчитано со старым разбором текстов. Потом в нём нашли и исправили ошибку; с новым разбором заново не считали."
    },
    "link": ""
+  },
+  {
+   "reason": "old text",
+   "note": {
+    "en": "The program that reads the headings of the Hittite files gave 29 pieces in 11 documents a wrong name and 39 pieces in 27 documents none. Corrected and counted again on 2027-01-02: 0.368 instead of 0.374, a gain of +0.067 instead of +0.070. The conclusions are the same. The page shows the first numbers.",
+    "ru": "Программа, которая читает заголовки хеттских файлов, дала 29 обломкам в 11 документах чужое имя, а 39 обломкам в 27 документах не дала никакого. Исправлено и пересчитано 2027-01-02: 0.368 вместо 0.374, прирост +0.067 вместо +0.070. Выводы те же. На странице первые числа."
+   },
+   "link": ""
   }
  ],
  "needs": {
