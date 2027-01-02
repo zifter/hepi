@@ -23,9 +23,9 @@ PAGE = {".html", ".css", ".js"}  # only in docs/, for GitHub Pages
 BAD = {
     "local path": re.compile(r"(?:/Users/|/home/|[A-Z]:\\Users\\)(?!runner\b)[\w.-]+"),
     "e-mail address": re.compile(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", re.I),
-    # an image link may only point to a drawing in assets/
+    # an image link may only point to a drawing in assets/; an HTML image tag also to a CC0 photo in docs/cuneiform/, listed in docs/media.json
     "embedded image": re.compile(
-        r"data:imag[e]/(?!svg)|<imag[e]\b|!\[[^\]]*\]\((?!(?:\.\./)*assets/[\w./-]+\.svg\))|<im[g]\b(?![^>]*\bsrc=[\"'](?:\.\./)*assets/[\w./-]+\.svg[\"'])",
+        r"data:imag[e]/(?!svg)|<imag[e]\b|!\[[^\]]*\]\((?!(?:\.\./)*assets/[\w./-]+\.svg\))|<im[g]\b(?![^>]*\bsrc=[\"'](?:(?:\.\./)*assets/[\w./-]+\.svg|docs/cuneiform/[\w-]+\.webp)[\"'])",
         re.I,
     ),
 }
