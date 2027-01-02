@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import check_links, check_repo, cover
+import check_links, check_repo, progress
 
 
 class Repo(unittest.TestCase):
@@ -29,9 +29,9 @@ class Repo(unittest.TestCase):
         self.assertTrue(check_repo.problems("a.md", img % b"docs/depth-networks/a.webp"))
         self.assertTrue(check_repo.problems("a.md", img % b"https://example.org/docs/cuneiform/a.webp"))
 
-    def test_cover_is_up_to_date(self):
-        for path, new in cover.built().items():
-            self.assertEqual(path.read_text(encoding="utf-8"), new, f"{path.name}: run python tools/cover.py")
+    def test_progress_is_up_to_date(self):
+        for path, new in progress.built().items():
+            self.assertEqual(path.read_text(encoding="utf-8"), new, f"{path.name}: run python tools/progress.py")
 
     def test_only_listed_pictures(self):
         photo, name = b"RIFF\x00\xff a photo", "docs/depth-networks/a.webp"

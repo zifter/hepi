@@ -2,9 +2,12 @@
 
 **Finding and restoring broken cuneiform tablets with AI agents**
 
-<p align="center">
-  <a href="https://zifter.github.io/hepi/"><img src="assets/cover.svg" width="876" alt="Pixel art: a clay tablet in two pieces that drift together, and a bar of seven stages on the way to a whole tablet: name, search, pick, join or copy, fit, fill the gaps, rebuild. The table below has the same numbers. No new join is proven yet."></a>
-</p>
+<a href="candidates/README.md">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/progress-dark.svg">
+    <img src="assets/progress.svg" width="960" alt="25 candidate pairs, 4 of them sent for verification, 0 new joins confirmed.">
+  </picture>
+</a>
 
 <p align="center">
   <a href="https://zifter.github.io/hepi/"><strong>Website</strong></a> ·
@@ -60,24 +63,7 @@ Thousands of clay tablets from Mesopotamia survive as pieces, scattered over mus
 
 We want to find the pieces, say what text they carry, fill the gaps from copies, and put the tablet together again. **No new join has been proven yet.** Scholars already knew every pair the project has confirmed. We keep every test here, including failures and inconclusive results.
 
-<!-- progress-table:start -->
-<details>
-<summary><strong>How far along are we?</strong> 10 of 28 checks passed. No new join is proven yet.</summary>
-
-| Stage | What it takes | Checks | Where it stands |
-| --- | --- | :---: | --- |
-| 1 · Name | Say which work a fragment belongs to, and which part of it. | 2 / 4 | On literary pieces from CDLI, cut by a computer, the program names the text and the line in 90.3% of cases: [I1](hypotheses/I1/README.md). On pieces from eBL it fell short, so the third check is open. |
-| 2 · Search | Bring the other piece of the same tablet into a short list, out of tens of thousands. | 2 / 4 | Clues from the text [were found on tuning tablets](hypotheses/T3/README.md) and [held on tablets kept aside](hypotheses/T7/README.md): 160 of 347 searches against 117 with the earlier program. In Hittite the gain is [not proven](hypotheses/T13/README.md): a control failed. |
-| 3 · Pick | Choose the right piece from the short list. | 3 / 4 | An agent that reads the list is right in [33 of 55 cases](hypotheses/T1/README.md), a trained simple model in 16. It also worked [in Hittite](hypotheses/T14/README.md): 144 of 284 against 71. Both times the partner was in the list. Memory and traces of old editing are not ruled out, so the fourth check is open. |
-| 4 · Join or copy? | Tell another piece of the same tablet from a piece of another tablet with the same text. | 1 / 4 | Shared surviving text [gives a copy away](hypotheses/K2/README.md) on tuning tablets. When the two pieces share nothing, which matters most for new finds, we are close to a coin toss. [A second method](hypotheses/K6/README.md) was right in 72%, and we needed 80%. |
-| 5 · Fit | Show that the two broken edges meet. | 0 / 4 | No signal [on photos](hypotheses/S1/README.md), in a small test. 3D shape from photos is [too coarse](hypotheses/S2/README.md). Precise scans looked promising [in a simulation only](hypotheses/S3/README.md). |
-| 6 · Fill the gaps | Restore lost signs from copies of the same text. | 2 / 4 | On hidden signs the program is sure about one place in nine, and right in 95.9% of those: [G1](hypotheses/G1/README.md). On real losses we can only measure [agreement with editors](log/2026-12-27-four-cards-and-real-losses.md#real-losses). |
-| 7 · Rebuild | Put every known piece in its place and show what is still missing. | 0 / 4 | Not done yet. One piece can tell a little [about the size of its tablet](hypotheses/S8/README.md), on exact scans only. |
-
-Each stage needs four checks, in order: **found** (a signal, even if only on tuning tablets), **held** (a rule fixed in advance held on tablets kept aside), **transferred** (it held in another collection or language), **settled** (the strongest rival explanation is ruled out). The checks count evidence, not tablets. The cover and this table are made from [assets/progress.json](assets/progress.json) by `python tools/cover.py`.
-
-</details>
-<!-- progress-table:end -->
+Of the 25 candidate pairs, 21 are [early ones, kept back until someone reviews them](hypotheses/P4/README.md), and [4 are published](candidates/README.md#waiting-for-confirmation) and were sent to a specialist.
 
 <details>
 <summary><strong>Why "hepi"?</strong> It is what a scribe wrote when his source was broken.</summary>
@@ -232,6 +218,6 @@ Data comes in four tiers, and only the first is needed to start. Sizes, licences
 
 ## Licence and credit
 
-Code: [MIT](LICENSE). Tables of numbers derived from eBL data: CC BY-NC-SA 4.0, see [results/README.md](results/README.md). **Pictures and 3D models in [docs/depth-networks/](docs/depth-networks) are not under MIT:** the photo of Sm.922 (Ashurbanipal Library Project, © The Trustees of the British Museum) and the models made from it are CC BY-NC-SA 4.0; the drawings of 3D scans, changed by us from [HeiCuBeDa Hilprecht](https://doi.org/10.11588/data/IE8CCN) (Hubert Mara, 2019), and our part of the reliefs are CC BY-SA 4.0. The photos in [docs/cuneiform/](docs/cuneiform) are free of copyright claims (CC0 1.0). All are listed in [docs/media.json](docs/media.json). The texts were read and edited by the scholars of the [electronic Babylonian Library](https://www.ebl.lmu.de/) and many others: [SOURCES.md](SOURCES.md) for data, [LITERATURE.md](LITERATURE.md) for articles and books. They have not reviewed this project and are not responsible for our mistakes. The layout of this repository and several working rules were inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human). The cover and the order of this page follow its README; the drawing is ours, made by [tools/cover.py](tools/cover.py).
+Code: [MIT](LICENSE). Tables of numbers derived from eBL data: CC BY-NC-SA 4.0, see [results/README.md](results/README.md). **Pictures and 3D models in [docs/depth-networks/](docs/depth-networks) are not under MIT:** the photo of Sm.922 (Ashurbanipal Library Project, © The Trustees of the British Museum) and the models made from it are CC BY-NC-SA 4.0; the drawings of 3D scans, changed by us from [HeiCuBeDa Hilprecht](https://doi.org/10.11588/data/IE8CCN) (Hubert Mara, 2019), and our part of the reliefs are CC BY-SA 4.0. The photos in [docs/cuneiform/](docs/cuneiform) are free of copyright claims (CC0 1.0). All are listed in [docs/media.json](docs/media.json). The texts were read and edited by the scholars of the [electronic Babylonian Library](https://www.ebl.lmu.de/) and many others: [SOURCES.md](SOURCES.md) for data, [LITERATURE.md](LITERATURE.md) for articles and books. They have not reviewed this project and are not responsible for our mistakes. The layout of this repository and several working rules were inspired by [whales2human](https://github.com/DenisSergeevitch/whales2human).
 
 <sub>Visual design follows the research-visuals and gemini-frontend-design skills from [google-gemini/demolab](https://github.com/google-gemini/demolab) (commit 19edd061, Apache-2.0). No files from it are included.</sub>
