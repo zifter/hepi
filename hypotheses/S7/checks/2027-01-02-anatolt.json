@@ -1,0 +1,132 @@
+{
+ "date": "2027-01-02",
+ "by": "Anatolt",
+ "result": "match",
+ "scope": "full",
+ "verdict": "holds",
+ "numbers": {
+  "sizes": [
+   0.576,
+   0.542,
+   0.609
+  ],
+  "thickness": [
+   0.543,
+   0.51,
+   0.574
+  ],
+  "sizes10": [
+   0.582,
+   0.55,
+   0.614
+  ],
+  "thickness10": [
+   0.547,
+   0.515,
+   0.579
+  ],
+  "tuning_sizes": [
+   0.602,
+   0.567,
+   0.636
+  ],
+  "tuning_thickness": [
+   0.529,
+   0.496,
+   0.562
+  ],
+  "tuning_sizes10": [
+   0.562,
+   0.537,
+   0.588
+  ],
+  "tuning_thickness10": [
+   0.521,
+   0.486,
+   0.56
+  ],
+  "no_neighbours": [
+   0.539,
+   0.498,
+   0.578
+  ],
+  "all_pairs": [
+   0.551,
+   0.514,
+   0.587
+  ],
+  "strict_sizes": [
+   0.579,
+   0.546,
+   0.612
+  ],
+  "strict_thickness": [
+   0.537,
+   0.506,
+   0.568
+  ],
+  "strict_sizes10": [
+   0.583,
+   0.55,
+   0.614
+  ],
+  "strict_thickness10": [
+   0.546,
+   0.517,
+   0.577
+  ],
+  "neighbours": [
+   0.547,
+   0.519,
+   0.576
+  ],
+  "nuzi": [
+   0.534,
+   0.48,
+   0.586
+  ],
+  "nuzi_thickness": [
+   0.479,
+   0.433,
+   0.528
+  ],
+  "halves": [
+   0.4,
+   0.25,
+   0.5
+  ],
+  "first_number": [
+   0.323,
+   0.09,
+   0.56
+  ],
+  "first_look": [
+   0.234,
+   0.159,
+   0.312
+  ],
+  "first_both": [
+   0.406,
+   0.233,
+   0.541
+  ]
+ },
+ "commit": "20996937c0ac5c88b95f4d0cbf98e7d9cb70183f",
+ "data_md5": {
+  "cdli/cdli_cat.csv": "4e650930b429f9127780201632ddc5aa"
+ },
+ "data_sha256": "3542e00d795b1201",
+ "code_sha256": "df160a311a6e3ed2",
+ "at": "03:43:08",
+ "rule_sha256": "2cbcd8ddcda051bf552ac2df811385f3ff02175d68fd7190f97541a5fb88a1be",
+ "same_code": true,
+ "new_data": false,
+ "python": "3.15.2",
+ "numpy": "2.5.5",
+ "programs": {
+  "Python": "3.15.2",
+  "numpy": "2.5.5"
+ },
+ "seconds": 22.2,
+ "note": ""
+}
