@@ -168,7 +168,7 @@ Data comes in four tiers, and only the first is needed to start. Sizes, licences
 
 ## Take part
 
-**Everything happens in pull requests**: a new hypothesis, a negative result, a repeat, a correction, a question, a candidate pair, a specialist's verdict. There is no mailing list, no chat and no issue tracker. How to do it: [CONTRIBUTING.md](CONTRIBUTING.md).
+**Every contribution is a pull request**: a new hypothesis, a negative result, a repeat, a correction, a candidate pair, a specialist's verdict. **[Issues](https://github.com/zifter/hepi/issues) show what we are working on now**; you can ask a question there. There is no mailing list and no chat. How to do it: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Are you an Assyriologist?** You can give a verdict on a pair in the web browser, without git: [how](CONTRIBUTING.md#for-specialists).
 

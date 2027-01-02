@@ -1,6 +1,6 @@
 # Contributing
 
-**Every contribution is a pull request (PR).** That includes questions, negative results and corrections. We do not use issues, email or chat.
+**Every contribution is a pull request (PR).** That includes negative results and corrections. [Issues](https://github.com/zifter/hepi/issues) show what we are working on now; ask a question or name a source there. We do not use email or chat.
 
 You need a [GitHub account](https://github.com/signup). GitHub does not accept anonymous pull requests, and the fork it comes from lives in your account.
 
