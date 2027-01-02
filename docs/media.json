@@ -344,6 +344,176 @@
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "source": "https://hethport.net/hetkonk/bildpraep.php?fundnr=AnAr%208357",
    "changes": "outlines, wedges and rulings redrawn from the photographs, light and shading invented; second piece: https://hethport.net/hetkonk/bildpraep.php?fundnr=500%2Fd"
+  },
+  {
+   "file": "cuneiform/table-thirty.webp",
+   "sha256": "901b2b342de84092c10d35455a1b6a45bc24bc65882a6e860c9c708b80dd0d24",
+   "what": "photo of Met 57.16.2, multiplication table: front, lines 5 to 7, right column",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/324587",
+   "changes": "cut out"
+  },
+  {
+   "file": "cuneiform/table-front.webp",
+   "sha256": "9a1243eb376f48ef38eec3c93c45b5c306edd0a07b39b4d55a9c5e5d27b56d13",
+   "what": "photo of Met 57.16.2, multiplication table: front",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/324587",
+   "changes": "cut out, made smaller"
+  },
+  {
+   "file": "cuneiform/table-eighty.webp",
+   "sha256": "c321eb65cdaf79b5852de6da43eb482edeb9860fb83e86681b056530637a13ff",
+   "what": "photo of Met 57.16.2, multiplication table: back, line 1, right column",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/324587",
+   "changes": "cut out"
+  },
+  {
+   "file": "cuneiform/oxen-sheep.webp",
+   "sha256": "0fc7771b3111ee96380f8ba4d5f2ecbc1a42fce75f3977fe4fdf107f0d5ce9a9",
+   "what": "photo of Met 11.217.21, receipt of oxen and sheep: front",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/322465",
+   "changes": "saved as WebP"
+  },
+  {
+   "file": "cuneiform/lambs.webp",
+   "sha256": "0f3be2f517e4af73985eedc126440db3e3d0e8492017e5554b102835ecd43bc1",
+   "what": "photo of Met 11.217.19, receipt of lambs: front",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/322463",
+   "changes": "saved as WebP"
+  },
+  {
+   "file": "cuneiform/gudea-text.webp",
+   "sha256": "baa63a64e03520660572b8d043f6ea0e40ecba4a43919183cabad6f358e62c1a",
+   "what": "photo of Met 59.2, statue of Gudea: the inscription on the side",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/329072",
+   "changes": "cut out, turned by 90 degrees to the left"
+  },
+  {
+   "file": "cuneiform/gudea-statue.webp",
+   "sha256": "af71892f5b6f9bb8fc63a15c6a85e62318a9ce81f3459488016af1f8246bc37e",
+   "what": "photo of Met 59.2, statue of Gudea: front",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/329072",
+   "changes": "cut out, made smaller"
+  },
+  {
+   "file": "cuneiform/seal.webp",
+   "sha256": "ad3add5e96da7509258d8074c9c2fb72432c74e8c5dbc454d394e86a6045092f",
+   "what": "photo of the modern impression of Met 1988.380.2, cylinder seal: the inscription",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/329060",
+   "changes": "cut out, turned by 90 degrees to the left, contrast raised"
+  },
+  {
+   "file": "cuneiform/barley.webp",
+   "sha256": "97b9b94cf80fea0c468f8ff4e4db2cefb6efe36910545be8d48b0dc275398e2c",
+   "what": "photo of Met 1988.433.1, proto-cuneiform account of barley: front",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/329081",
+   "changes": "cut out, made smaller"
+  },
+  {
+   "file": "cuneiform/barley-ear.webp",
+   "sha256": "9ed38ce8e89e49a50606c7f0ef6895b5b4ae05294d76086c226dbb58b9773d82",
+   "what": "photo of Met 1988.433.1, proto-cuneiform account of barley: one sign",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/329081",
+   "changes": "cut out"
+  },
+  {
+   "file": "cuneiform/assyrian-letter.webp",
+   "sha256": "2f108d76c10b2380f6ac4e1b01a356e0f6e23768fce8561621c640de2a8b9140",
+   "what": "photo of Met 66.245.7, Old Assyrian private letter",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/325848",
+   "changes": "cut out, made smaller"
+  },
+  {
+   "file": "cuneiform/elamite-brick.webp",
+   "sha256": "3a3871dc46cc2d3ad0f04cb96aef8d0ecfd3dd5fbb55a503fa9a4c30066e49c0",
+   "what": "photo of Met 50.132, brick with an Elamite royal inscription",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/324102",
+   "changes": "cut out, made smaller"
+  },
+  {
+   "file": "cuneiform/hurrian-lion.webp",
+   "sha256": "a158e59a4dadc9ee22a577123094419287450b8f2587f61eb7567448d0b6daf2",
+   "what": "photo of Met 48.180, foundation peg in the form of a lion",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/329078",
+   "changes": "cut out, made smaller"
+  },
+  {
+   "file": "cuneiform/urartian-plaque.webp",
+   "sha256": "0bbee5b55bea80dee610b39ee1282bbc507834d1504fc371f54dba9fc6f69d5d",
+   "what": "photo of Met 1976.5, Urartian plaque with the royal name Argishti",
+   "author": "The Metropolitan Museum of Art, New York, Open Access",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.metmuseum.org/art/collection/search/326172",
+   "changes": "cut out, made smaller"
+  },
+  {
+   "file": "cuneiform/hittite.webp",
+   "sha256": "541e5281cc8025171b99abb0714425251d6cc2068500ed66c25afc677c559d9d",
+   "what": "photo of A6007 (VBot 32), Hittite festival ritual, Oriental Institute, Chicago",
+   "author": "Mx. Granger, Wikimedia Commons",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Hittite_Cuneiform_Tablet-_Cultic_Festival_Script.jpg",
+   "changes": "made smaller"
+  },
+  {
+   "file": "cuneiform/proto-elamite.webp",
+   "sha256": "4a3f76dbf50f5c3fde7bce60d9a53249e0a21a0c642c2798f2f27c0279a09f3f",
+   "what": "photo of Sb 2801 (AS 5242), proto-Elamite tablet, Louvre",
+   "author": "Shonagon, Wikimedia Commons",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Tablette_proto%C3%A9lamite_avec_empreinte_de_sceau_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_orientales_AS_5242_;_SB_2801.jpg",
+   "changes": "made smaller"
+  },
+  {
+   "file": "cuneiform/behistun.webp",
+   "sha256": "e51fb105ebe147158d2232e101346473a2b5890d87b873ca28d940ddc2200c7b",
+   "what": "photo of King Darius on the relief of Behistun",
+   "author": "Leen van Dorp, Wikimedia Commons",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Behistun_Darius_the_Great.jpg",
+   "changes": "cut out, made smaller"
   }
  ]
 }
