@@ -42,6 +42,8 @@ The rule stood in private notes before the count, so nobody outside can check th
 
 None after a result. The critic's changes came before the count: large lots became a condition, records with one museum number stopped counting as a pair, lots with the same description became one place, the halves were made again, and the usefulness for finding the place became a side number.
 
+**Correction to the description, 2027-01-02.** “All pairs” above was too broad. The museum number, sub-number and possible join checks apply to the two records from one lot (`i`, `j`). A record flagged for a possible join can still be a stranger (`k`). [The repeat](../log/2027-01-02-s7-cdli.md) also checked what happens if flagged strangers are excluded. The original rule and scores stand.
+
 ## Reviewers
 
 - **Critic**, 2026-12-26, before the count: first "correct it", then "go" for the tuning half. The critic read the code twice. The first version had errors, among them a limit on the weight of one place that did not work; in the second none was found that changes a deciding number. One last change, asked for by the critic, was not read again before the count: records with one museum number are no pair (1,621 tablets became 1,615, and 1,675 became 1,670).

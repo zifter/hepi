@@ -49,8 +49,8 @@
     "ru": "В лоте лежат куски одной таблички, и толщина у них общая."
    },
    "how": {
-    "en": "Counted again in lots of 10 or more, where such pairs are few. Pairs with exactly the same museum number, or named as a possible join, never count. Numbers that differ only by a letter did count; without them the rule still holds.",
-    "ru": "Посчитано отдельно в лотах от 10 табличек, где таких пар мало. Пары с одинаковым музейным номером и названные возможным стыком не считаются. Номера, разные лишь буквой, считались; без них правило тоже выполнено."
+    "en": "Counted again in lots of 10 or more, where such pairs are few. The two tablets from the same lot must have no flag for a possible join and cannot share a museum number. These checks do not apply to strangers. Numbers that differ only by a letter did count. Without them the rule still holds.",
+    "ru": "Посчитано отдельно в лотах от 10 табличек, где таких пар мало. У двух табличек из одного лота не должно быть пометки о возможном стыке или общего музейного номера. К чужим табличкам эти ограничения не применяются. Номера, разные лишь буквой, считались. Без них правило тоже выполнено."
    },
    "metric": "sizes10"
   },
@@ -546,11 +546,12 @@
  },
  "needs": {
   "tier": 2,
-  "download_gb": 0.229,
+  "download_gb": 0.155,
+  "snapshot": false,
   "memory_gb": 2,
   "minutes": 1,
   "files": {
-   "cdli/cdli_cat.csv": "the CDLI catalogue: python src/fetch.py text --only cdli"
+   "cdli/cdli_cat.csv": "the CDLI catalogue (cdli/cdli_cat.csv, 155 MB). The command `python src/fetch.py text --only cdli` also downloads texts."
   }
  },
  "made_with": {

@@ -183,12 +183,16 @@ def compare(card, got, full=False):
     return out
 
 
+def full_inputs(card):
+    """Files to ask for and checksum in a full run. Some cards use no eBL text."""
+    needs = card["needs"]
+    files = {SNAPSHOT: "the eBL text snapshot (74 MB): python src/fetch.py"} if needs.get("snapshot", True) else {}
+    return files | needs.get("files", {})
+
+
 def missing(card):
     """What a full run still needs, in words."""
-    out = []
-    if not (DATA / SNAPSHOT).is_file():
-        out.append("the eBL text snapshot (74 MB): python src/fetch.py")
-    out += [how for f, how in card["needs"].get("files", {}).items() if not (DATA / f).is_file()]
+    out = [how for f, how in full_inputs(card).items() if not (DATA / f).is_file()]
     for name, file in card["needs"].get("packages", {}).items():
         if importlib.util.find_spec(name) is None:
             out.append(f"the package {name}: pip install -r {file}")
@@ -244,9 +248,12 @@ def check(i, card, full=False, answers=None, llm=None):
             p = Path(answers) if own else where(i, m["compute"]["file"], full and full_work(card))
             if p.is_file():
                 got[k] = [None if v is None else round(v, 3) for v in count(m["compute"], p)]
-                md5[p.name if full or own else str(p.relative_to(C.CARDS))] = hashlib.md5(p.read_bytes()).hexdigest()
+                if not full:
+                    md5[p.name if own else str(p.relative_to(C.CARDS))] = hashlib.md5(p.read_bytes()).hexdigest()
     if full:
-        md5 = {SNAPSHOT: hashlib.md5((DATA / SNAPSHOT).read_bytes()).hexdigest()}
+        for name in full_inputs(card):
+            with (DATA / name).open("rb") as f:
+                md5[name] = hashlib.file_digest(f, "md5").hexdigest()
     how = compare(card, got, full)
     known = {k: got.get(k, v) for k, v in C.numbers(card).items()}
     result = "none" if not got else "mismatch" if "mismatch" in how.values() else "partial" if "quoted" in how.values() else "match"
