@@ -160,8 +160,8 @@
   "ru": "На самых трудных случаях наши средства не показали преимущества над размером куска."
  },
  "weak": {
-  "en": "42 pairs and wide intervals.",
-  "ru": "42 пары и широкие интервалы."
+  "en": "42 pairs and wide intervals. \"Not a join\" does not mean \"different tablets\": at least two of the 42 pairs come from one tablet.",
+  "ru": "42 пары и широкие интервалы. «Не стык» не значит «разные таблички»: минимум две из 42 пар от одной таблички."
  },
  "learned": {
   "en": "The test that matters most has the fewest examples.",
@@ -446,8 +446,8 @@
    "ru": "Подходящие фото нашлись лишь у 42 пар, которые отвергли учёные. На таком наборе легко пропустить даже заметное преимущество. Одной оценки программы мало, чтобы оспорить решение специалиста."
   },
   "doubt": {
-   "en": "The rejected pairs came from only 31 groups. Among pairs photographed alike, writing and image comparison without the text scored 54.3%. We have not repeated this study since fixing an error in the way the program read bilingual lines.",
-   "ru": "Отвергнутые пары относятся всего к 31 группе. На одинаково снятых парах по письму и снимкам без текста доля побед составила 54,3%. После исправления ошибки в разборе двуязычных строк опыт не повторяли."
+   "en": "“Not a join” does not always mean “different tablets”. Most of the scholars’ notes say only that the two pieces do not join, and at least two of the 42 pairs come from one tablet according to eBL. We counted them as rejected. The rejected pairs came from only 31 groups. Among pairs photographed alike, writing and image comparison without the text scored 54.3%. We have not repeated this study since fixing an error in the way the program read bilingual lines.",
+   "ru": "«Не стык» не всегда значит «разные таблички». Чаще всего учёные пишут лишь, что два куска не стыкуются, а минимум две из 42 пар, по данным eBL, от одной таблички. Мы считали их отвергнутыми. Отвергнутые пары относятся всего к 31 группе. На одинаково снятых парах по письму и снимкам без текста доля побед составила 54,3%. После исправления ошибки в разборе двуязычных строк опыт не повторяли."
   },
   "lost": {
    "en": "The code is unpublished and the photo version was never recorded.",
