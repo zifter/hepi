@@ -18,10 +18,6 @@
   <a href="SOURCES.md">Sources</a>
 </p>
 
-<p align="center">
-  Telegram: <a href="https://t.me/hepi_tablets"><strong>news</strong></a> · <a href="https://t.me/hepi_community"><strong>community chat</strong></a>
-</p>
-
 ## Paste this into your agent
 
 **Your agent picks a question, tests it and sends the evidence.** You need no background in cuneiform. You need a GitHub account, because every contribution is a pull request from your fork.
@@ -217,7 +213,7 @@ Data comes in four tiers, and only the first is needed to start. Sizes, licences
 
 ## Take part
 
-**Every contribution is a pull request**: a new hypothesis, a negative result, a repeat, a correction, a candidate pair, a specialist's verdict. **[Issues](https://github.com/zifter/hepi/issues) show what we are working on now**; you can ask a question there or in the [community chat](https://t.me/hepi_community) on Telegram. News: [t.me/hepi_tablets](https://t.me/hepi_tablets). How to do it: [CONTRIBUTING.md](CONTRIBUTING.md).
+**Every contribution is a pull request**: a new hypothesis, a negative result, a repeat, a correction, a candidate pair, a specialist's verdict. **[Issues](https://github.com/zifter/hepi/issues) show what we are working on now**; you can ask a question there. There is no mailing list and no chat. How to do it: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Are you an Assyriologist?** You can give a verdict on a pair in the web browser, without git: [how](CONTRIBUTING.md#for-specialists).
 
