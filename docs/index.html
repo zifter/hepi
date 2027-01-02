@@ -213,8 +213,9 @@ footer p+p{margin-top:12px}
 .find label{width:100%;font-weight:700}
 .find input{flex:0 1 20rem;min-width:0;min-height:44px;padding:0 14px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--edge);border-radius:4px}
 .find button{min-height:44px;padding:0 20px;font:inherit;font-weight:700;color:var(--on-accent);background:var(--accent);border:0;border-radius:4px;cursor:pointer}
-#pairs{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}#pairs li{background:var(--tint);border-radius:16px;padding:14px 14px 18px}#pairs img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#f7f4ed;border-radius:8px;margin-bottom:12px}
-:root[data-theme=dark] #pairs img{filter:brightness(.86)}
+#pairs,#weak{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}:is(#pairs,#weak) li{background:var(--tint);border-radius:16px;padding:14px 14px 18px}:is(#pairs,#weak) img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#f7f4ed;border-radius:8px;margin-bottom:12px}
+:root[data-theme=dark] :is(#pairs,#weak) img{filter:brightness(.86)}
+#weakh{font-size:1.35rem;margin-top:56px}#weak img{aspect-ratio:4/3;height:auto;background:#000;margin-bottom:6px}#weak .cap{display:block;margin-bottom:10px}
 #found{margin-top:24px;overflow-wrap:anywhere}#found>*+*{margin-top:14px}#found ul{list-style:none;border-top:1px solid var(--line)}#found li{padding:10px 0;border-bottom:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -282,6 +283,8 @@ footer p+p{margin-top:12px}
 <section id="candidates">
   <h2 data-t="ch"></h2><p class="intro" data-t="ci"></p>
   <ul id="pairs"></ul>
+  <h3 id="weakh" data-t="wh"></h3><p class="intro" data-t="wi"></p>
+  <ul id="weak"></ul>
 </section>
 <section id="known">
   <h2 data-t="kh"></h2><p class="intro" data-t="ki"></p>
@@ -329,11 +332,22 @@ const PAIRS=[
 {n:'KBo 54.197 + KBo 52.206',f:'KBo-54.197--KBo-52.206',i:'<img src="candidates/KBo-54.197--KBo-52.206.webp" alt="" loading="lazy">',d:['blank clay where text is expected','пустая глина там, где ждём текст']},
 {n:'ABoT 2.37 + KUB 39.71+, IV 25–33',f:'ABoT-2.37--KUB-39.71',i:'<img src="candidates/ABoT-2.37--KUB-39.71.webp" alt="" loading="lazy">',d:['the sign ŠA may be on both pieces','знак ŠA, возможно, есть на обоих кусках']},
 ];
+/* weaker pairs, also unverified, not sent to specialists; the pictures are photos side by side, not a fit */
+const WEAK=[
+{n:'K.10896 + K.9003',f:'K.10896--K.9003',i:'<img src="candidates/K.10896--K.9003.webp" alt="" width="1200" height="900" loading="lazy">',d:['K.9003 may belong with another piece, K.5919','K.9003, возможно, подходит к другому куску, K.5919']},
+{n:'K.11133 + K.10162',f:'K.11133--K.10162',i:'<img src="candidates/K.11133--K.10162.webp" alt="" width="1200" height="900" loading="lazy">',d:['K.11133 has no word that tells its place in the text','на K.11133 нет ни одного слова, по которому видно его место в тексте']},
+{n:'1880,0719.330 + K.12401',f:'1880,0719.330--K.12401',i:'<img src="candidates/1880,0719.330--K.12401.webp" alt="" width="1200" height="900" loading="lazy">',d:['the edition puts the pieces into two versions of the text. They do not touch','издание относит куски к двум разным версиям текста. Куски не касаются']},
+{n:'K.10525 + K.13339',f:'K.10525--K.13339',i:'<img src="candidates/K.10525--K.13339.webp" alt="" width="1200" height="900" loading="lazy">',d:['only the layout and a stock formula link the pieces. They do not touch','куски связывают только разметка и стандартная формула. Они не касаются']},
+{n:'1879,0708.343 + K.14064',f:'1879,0708.343--K.14064',i:'<img src="candidates/1879,0708.343--K.14064.webp" alt="" width="1200" height="900" loading="lazy">',d:['the text between the pieces is known only from restorations. They do not touch','текст между кусками известен только по восстановлениям издателей. Куски не касаются']},
+];
 const T={
 skip:['Skip to the steps','К шагам поиска'],navl:['Sections','Разделы'],
 n0:['Tracks','Задачи'],n1:['How it works','Как ищем'],n2:['Join or copy?','Стык или копия?'],n3:['Tests','Опыты'],n4:['Questions','Вопросы'],n5:['Known joins','Известные стыки'],n6:['Sources','Источники'],
 ch:['Candidates, waiting for confirmation','Кандидаты, ждём подтверждения'],
 ci:[`These four pairs of Hittite fragments may each come from one tablet. They are not confirmed. A pair becomes a result of this project only when the <a href="https://hethport.net/hetkonk/">Konkordanz</a>, the catalogue of Hittite tablets, lists it, or when a specialist confirms it in writing and agrees to be mentioned. Each page gives the reasons for and against, with links to the photographs. The pictures are drawings made by our program after those photographs. They show how we place the pieces and prove nothing.`,`Куски в каждой из этих четырёх пар хеттских обломков, возможно, от одной таблички. Пары не подтверждены. Результатом проекта пара станет, только когда появится в <a href="https://hethport.net/hetkonk/">Konkordanz</a>, каталоге хеттских табличек, или когда её письменно подтвердит специалист, согласный на упоминание. На странице каждой пары есть доводы за и против и ссылки на фотографии (на английском). Картинки — рисунки, которые наша программа сделала по этим фотографиям. Они показывают, как мы прикладываем куски, и ничего не доказывают.`],
+wh:['Weaker, not sent to specialists','Слабее, специалистам не отправляли'],
+wi:[`Five pairs from Nineveh, not confirmed. We tried to reject them and could not, but that does not mean that the pieces belong together. In three pairs they do not touch. Each picture shows two photos side by side at the same scale. It is not a fit. Photos: Ashurbanipal Library Project, © The Trustees of the British Museum, from <a href="https://www.ebl.lmu.de/">eBL</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; cut out and put together by us.`,`Пять пар из Ниневии, не подтверждены. Мы пытались их опровергнуть и не смогли, но это не значит, что куски от одной таблички. В трёх парах они не касаются друг друга. На каждой картинке два снимка рядом в одном масштабе. Это не совмещение. Фото: Ashurbanipal Library Project, © The Trustees of the British Museum, из <a href="https://www.ebl.lmu.de/">eBL</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; вырезали и поставили рядом мы.`],
+wc:['Two photos at the same scale, not a fit','Два снимка в одном масштабе, не совмещение'],
 kh:['Known joins','Известные стыки'],
 ki:['Enter a museum number to look for related pieces in TLHdig, CDLI and notes from eBL in 2023. <strong>The list is incomplete.</strong> If a pair is missing, it may still be known.','Введите музейный номер. Мы поищем связанные с ним обломки в TLHdig, CDLI и пометках eBL за 2023 год. <strong>Список неполный.</strong> Даже если пары здесь нет, она может быть известна учёным.'],
 kl:['Museum number','Музейный номер'],kb:['Search','Найти'],
@@ -662,6 +676,7 @@ function setLang(l){L=l==='ru'?1:0;document.documentElement.lang=L?'ru':'en';doc
  document.querySelector(`input[name=lang][value=${L?'ru':'en'}]`).checked=true;
  drawTracks();drawMap();go(cur);drawGame();seg($('#cases'),'case',cases.map((c,i)=>[i,t(c.n)]),cs,v=>{cs=+v;drawLoop()});drawLoop();
  $('#pairs').innerHTML=PAIRS.map(p=>`<li><a href="${REPO}candidates/${p.f}.md">${p.i}<strong>${p.n}</strong></a><br><span class="sm">${t(['Main doubt','Главное сомнение'])}: ${t(p.d)}</span></li>`).join('');
+ $('#weak').innerHTML=WEAK.map(p=>`<li><a href="${REPO}candidates/${p.f}.md">${p.i}</a><span class="sm cap">${t(T.wc)}</span><a href="${REPO}candidates/${p.f}.md"><strong>${p.n}</strong></a><br><span class="sm">${t(['Main doubt','Главное сомнение'])}: ${t(p.d)}</span></li>`).join('');
  drawStages();drawFilters();drawHyp();if(lastK)find(lastK);themeName()}
 /* theme: light until the button is pressed; the choice is kept in this browser */
 const dark=()=>document.documentElement.dataset.theme==='dark';

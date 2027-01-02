@@ -1,5 +1,5 @@
 {
- "note": "The only photos, pictures of tablets and 3D models in this repository, with four drawings of candidate pairs. The MIT licence does not cover them. Any other file is refused by tools/check_repo.py.",
+ "note": "The only photos, pictures of tablets and 3D models in this repository, with four drawings of candidate pairs and photos of five more. The MIT licence does not cover them. Any other file is refused by tools/check_repo.py.",
  "heicubeda": {
   "cite": "Mara, Hubert, 2019, \"HeiCuBeDa Hilprecht - Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection\", https://doi.org/10.11588/data/IE8CCN, heiDATA, V2",
   "licence": "CC BY-SA 4.0, read on 2026-12-26 on the tab \"Terms\" of the record"
@@ -514,6 +514,56 @@
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://commons.wikimedia.org/wiki/File:Behistun_Darius_the_Great.jpg",
    "changes": "cut out, made smaller"
+  },
+  {
+   "file": "candidates/K.10896--K.9003.webp",
+   "sha256": "dfc742310e9cbf409c6b3fefe8b076ca9aa91578978cd637cac526a94a6f8ca6",
+   "what": "photos of K.10896 (left) and K.9003 (right), side by side at the same scale; not a fit",
+   "author": "Ashurbanipal Library Project, © The Trustees of the British Museum",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "source": "https://www.ebl.lmu.de/library/K.10896",
+   "changes": "one view of each piece cut out, both brought to one scale by the rulers in the photos and put side by side, made smaller, numbers, a 1 cm bar and the credit added; second piece: https://www.ebl.lmu.de/library/K.9003"
+  },
+  {
+   "file": "candidates/K.11133--K.10162.webp",
+   "sha256": "b69b361025df35e25ad63f6bb42cbd80bbb95dc06041307640a9203b7822729d",
+   "what": "photos of K.11133 (left) and K.10162 (right), side by side at the same scale; not a fit",
+   "author": "Ashurbanipal Library Project, © The Trustees of the British Museum",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "source": "https://www.ebl.lmu.de/library/K.11133",
+   "changes": "one view of each piece cut out, both brought to one scale by the rulers in the photos and put side by side, made smaller, numbers, a 1 cm bar and the credit added; second piece: https://www.ebl.lmu.de/library/K.10162"
+  },
+  {
+   "file": "candidates/1880,0719.330--K.12401.webp",
+   "sha256": "64b37d27008cf2c447acd5766cd86f373af19813c687d93477ed84a7dfbaa76f",
+   "what": "photos of 1880,0719.330 (left) and K.12401 (right), side by side at the same scale; not a fit",
+   "author": "Ashurbanipal Library Project, © The Trustees of the British Museum",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "source": "https://www.ebl.lmu.de/library/1880,0719.330",
+   "changes": "one view of each piece cut out, both brought to one scale by the rulers in the photos and put side by side, made smaller, numbers, a 1 cm bar and the credit added; second piece: https://www.ebl.lmu.de/library/K.12401"
+  },
+  {
+   "file": "candidates/K.10525--K.13339.webp",
+   "sha256": "eabc7c885a04a0251c04f4fe91fe33d58fa80564e182d14f5b0d2e99c0016872",
+   "what": "photos of K.13339 (left) and K.10525 (right), side by side at the same scale; not a fit",
+   "author": "Ashurbanipal Library Project, © The Trustees of the British Museum",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "source": "https://www.ebl.lmu.de/library/K.13339",
+   "changes": "one view of each piece cut out, both brought to one scale by the rulers in the photos and put side by side, made smaller, numbers, a 1 cm bar and the credit added; second piece: https://www.ebl.lmu.de/library/K.10525"
+  },
+  {
+   "file": "candidates/1879,0708.343--K.14064.webp",
+   "sha256": "4651dc08267a7b61146a5b5875b684601b968b6ba548f8f1f1ecb2e46d79fb3e",
+   "what": "photos of 1879,0708.343 (left) and K.14064 (right), side by side at the same scale; not a fit",
+   "author": "Ashurbanipal Library Project, © The Trustees of the British Museum",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "source": "https://www.ebl.lmu.de/library/1879,0708.343",
+   "changes": "one view of each piece cut out, both brought to one scale by the rulers in the photos and put side by side, made smaller, numbers, a 1 cm bar and the credit added; second piece: https://www.ebl.lmu.de/library/K.14064"
   }
  ]
 }
