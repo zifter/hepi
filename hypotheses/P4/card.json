@@ -185,8 +185,8 @@
  "full": {
   "steps": [],
   "note": {
-   "en": "The pairs still open on this list are withheld until specialists have looked at them. Nine other pairs, found later, are published in candidates/: four Hittite ones and five weaker ones from Nineveh.",
-   "ru": "Пары из этого списка, которые ещё открыты, не называем, пока их не посмотрят специалисты. Девять других пар, найденных позже, опубликованы в candidates/: четыре хеттские и пять более слабых из Ниневии."
+   "en": "The pairs still open on this list are withheld until specialists have looked at them. Eight other pairs, found later, are published in candidates/: four Hittite ones and four weaker ones from Nineveh.",
+   "ru": "Пары из этого списка, которые ещё открыты, не называем, пока их не посмотрят специалисты. Восемь других пар, найденных позже, опубликованы в candidates/: четыре хеттские и четыре более слабые из Ниневии."
   }
  },
  "code": [],
@@ -373,8 +373,8 @@
    "ru": "В таком виде правило записали после первого подсчёта."
   },
   "result": {
-   "en": "On 24 December 2026 none of the 21 pairs was confirmed as a previously unrecorded join. We later dropped two because the CDLI catalogue already links the pieces. At most 19 remain open. One of them is probably not a join, and the other 18 are weak. Another pair may already be in print. Later we tried to reject 17 other pairs. Five withstood that, which does not prove them. They are now published as weak candidates.",
-   "ru": "На 24 декабря 2026 года в списке была 21 пара. Подтвердить ранее не записанный стык не удалось. Позже две пары сняли, найдя записи о них в каталоге CDLI. Открытыми остались не больше 19 пар. Одна из них, скорее всего, не стык, остальные 18 слабые. Ещё одну пару, возможно, уже описали в печати. Позже мы пытались опровергнуть 17 других пар. Пять опровергнуть не удалось, но это их не доказывает. Теперь они опубликованы как слабые кандидаты."
+   "en": "On 24 December 2026 none of the 21 pairs was confirmed as a previously unrecorded join. We later dropped two because the CDLI catalogue already links the pieces. At most 19 remain open. One of them is probably not a join, and the other 18 are weak. Another pair may already be in print. Later we tried to reject 17 other pairs. Five withstood that, which does not prove them. We withdrew one of the five, because the edition puts its pieces into different recensions of the text. The other four are published as weak candidates.",
+   "ru": "На 24 декабря 2026 года в списке была 21 пара. Подтвердить ранее не записанный стык не удалось. Позже две пары сняли, найдя записи о них в каталоге CDLI. Открытыми остались не больше 19 пар. Одна из них, скорее всего, не стык, остальные 18 слабые. Ещё одну пару, возможно, уже описали в печати. Позже мы пытались опровергнуть 17 других пар. Пять опровергнуть не удалось, но это их не доказывает. Одну из пяти мы сняли: издание относит её куски к разным рецензиям текста. Остальные четыре опубликованы как слабые кандидаты."
   },
   "chart": {
    "metrics": [],
@@ -432,8 +432,8 @@
    },
    "counts": {
     "text": {
-     "en": "On 24 December 2026 the count was 0 confirmed out of 21. After two pairs were removed, at most 19 remained open. Of 17 pairs studied later, 6 were rejected, 6 became weaker and 5 could not be rejected.",
-     "ru": "На 24 декабря 2026 года из 21 пары не подтвердили ни одной. После исключения двух пар на проверку осталось не больше 19. Из 17 пар, разобранных позже, 6 опровергли, 6 ослабли, 5 опровергнуть не удалось."
+     "en": "On 24 December 2026 the count was 0 confirmed out of 21. After two pairs were removed, at most 19 remained open. Of 17 pairs studied later, 6 were rejected, 6 became weaker and 5 could not be rejected. One of the 5 was withdrawn later.",
+     "ru": "На 24 декабря 2026 года из 21 пары не подтвердили ни одной. После исключения двух пар на проверку осталось не больше 19. Из 17 пар, разобранных позже, 6 опровергли, 6 ослабли, 5 опровергнуть не удалось. Одну из этих 5 позже сняли."
     },
     "source": "hypotheses/P4/card.json, hypotheses/P4/README.md; рабочие заметки, не опубликованы: docs/next.md:448, 460, 619, 644, src/refute/verdicts.md"
    }
