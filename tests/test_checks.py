@@ -49,6 +49,13 @@ class Repo(unittest.TestCase):
         self.assertTrue(whole(good + b' srcset="https://example.org/b.jpg"'))  # another picture beside the listed one
         self.assertTrue(whole(b'src="https://example.org/b.jpg" ' + good))
 
+    def test_listed_picture_in_a_drawing(self):
+        listed = {"docs/cuneiform/a.webp": {}}
+        page = lambda inside: check_repo.problems("docs/x.html", b"<svg><im" + b"age " + inside + b"/></svg>", listed)
+        self.assertFalse(page(b'href="cuneiform/a.webp" width="5"'))
+        for inside in (b'href="cuneiform/b.webp"', b'href="https://example.org/a.webp"', b'xlink:href="cuneiform/a.webp"', b'href="cuneiform/a.webp" xlink:href="b.webp"', b""):
+            self.assertTrue(page(inside), inside)
+
     def test_listed_picture_in_markdown(self):
         listed = {"docs/candidates/a.webp": {}}
         md = lambda src: check_repo.problems("notes/x.md", b"!" + b"[x](" + src + b")", listed)

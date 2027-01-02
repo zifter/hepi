@@ -37,3 +37,4 @@ __pycache__/
 !docs/depth-networks/*.webp
 !docs/depth-networks/*.bin
 !docs/candidates/*.webp
+!docs/cuneiform/*.webp
