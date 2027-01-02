@@ -546,11 +546,12 @@
  },
  "needs": {
   "tier": 2,
-  "download_gb": 0.229,
+  "download_gb": 0.155,
+  "snapshot": false,
   "memory_gb": 2,
   "minutes": 1,
   "files": {
-   "cdli/cdli_cat.csv": "the CDLI catalogue: python src/fetch.py text --only cdli"
+   "cdli/cdli_cat.csv": "the CDLI catalogue (cdli/cdli_cat.csv, 155 MB). The command `python src/fetch.py text --only cdli` also downloads texts."
   }
  },
  "made_with": {

@@ -1,6 +1,6 @@
 """Cards: the verdict follows from the rule, changes are noticed, and the measures count correctly."""
 
-import copy, json, subprocess, sys, tempfile, unittest, unittest.mock
+import copy, hashlib, json, subprocess, sys, tempfile, unittest, unittest.mock
 from datetime import date
 from pathlib import Path
 
@@ -354,6 +354,24 @@ class Recorded(unittest.TestCase):
 
 
 class Counting(unittest.TestCase):
+    @unittest.mock.patch.object(verify, "run_steps")
+    def test_full_inputs(self, run_steps):
+        """The files requested before a run are also the ones credited in its report."""
+        cat, texts = "cdli/cdli_cat.csv", "cdli/cdliatf_unblocked.atf"
+        for i, files in [("S7", [cat]), ("K2", ["fragments.json"]), ("I1", ["fragments.json", texts, cat])]:
+            with self.subTest(i=i), tempfile.TemporaryDirectory() as d, unittest.mock.patch.multiple(verify, DATA=Path(d), WORK=Path(d)):
+                c = card(i)
+                c["needs"]["memory_gb"] = 0
+                self.assertEqual(len(verify.missing(c)), len(files))
+                expected = {}
+                for name in files:
+                    path = Path(d, name)
+                    path.parent.mkdir(exist_ok=True)
+                    path.write_bytes(name.encode())
+                    expected[name] = hashlib.md5(name.encode()).hexdigest()
+                self.assertEqual(verify.missing(c), [])
+                self.assertEqual(verify.check(i, c, full=True)["md5"], expected)
+
     def count(self, text, **spec):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "t.csv"

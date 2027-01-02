@@ -28,6 +28,8 @@ python verify.py --stale         # what is due for another look, and why
 - **not portable yet:** the code or the deciding table is not published yet. A side table may be there.
 - **planned:** the rule is recorded, nothing is counted.
 
+For a full run, list the input files and how to get them in `needs.files`. The eBL snapshot is included by default. Set `"snapshot": false` in `needs` if the test uses no snapshot, as in [S7](S7/card.json). The report and the check record give the md5 of each declared input. For T13 and K6, keep only the listed archive in `data/tlhdig/`. The [reader](../src/hit_read.py) takes the first `TLHbasis*.zip` in name order.
+
 ## New material
 
 Found new pieces, joins or copies? Put them into a folder and count an old question again:
